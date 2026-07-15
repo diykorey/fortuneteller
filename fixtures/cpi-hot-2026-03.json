@@ -8,7 +8,14 @@
     "actual": 3.4,
     "surprise_sd": 1.8,
     "vix_t0": 17.0,
-    "rate_regime": "easing-expected"
+    "rate_regime": "on-hold"
   },
-  "instruments": ["SPY / ES", "GC / XAU", "BUND / FGBL"]
+  "instruments": ["SPY / ES", "BUND / FGBL", "DXY", "GC / XAU", "VIX"],
+  "expect": {
+    "SPY / ES": "down",
+    "BUND / FGBL": "down",
+    "DXY": "up",
+    "GC / XAU": "down",
+    "VIX": "up"
+  }
 }

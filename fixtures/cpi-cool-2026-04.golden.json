@@ -1,0 +1,57 @@
+[
+  {
+    "instrument": "SPY / ES",
+    "direction": "up",
+    "magnitude": "0.5-1.5%",
+    "half_life": "minutes_hours",
+    "confidence": "high",
+    "event_type": "CPI / inflation surprise",
+    "surprise_sign": "below",
+    "as_of": "2026-04-10T12:30:00Z",
+    "disclaimer": "Not investment advice."
+  },
+  {
+    "instrument": "BUND / FGBL",
+    "direction": "up",
+    "magnitude": "3-10 bps",
+    "half_life": "minutes_hours",
+    "confidence": "high",
+    "event_type": "CPI / inflation surprise",
+    "surprise_sign": "below",
+    "as_of": "2026-04-10T12:30:00Z",
+    "disclaimer": "Not investment advice."
+  },
+  {
+    "instrument": "DXY",
+    "direction": "down",
+    "magnitude": "0.3-1%",
+    "half_life": "minutes_hours",
+    "confidence": "high",
+    "event_type": "CPI / inflation surprise",
+    "surprise_sign": "below",
+    "as_of": "2026-04-10T12:30:00Z",
+    "disclaimer": "Not investment advice."
+  },
+  {
+    "instrument": "GC / XAU",
+    "direction": "up",
+    "magnitude": "0.4-1.2%",
+    "half_life": "minutes_hours",
+    "confidence": "medium",
+    "event_type": "CPI / inflation surprise",
+    "surprise_sign": "below",
+    "as_of": "2026-04-10T12:30:00Z",
+    "disclaimer": "Not investment advice."
+  },
+  {
+    "instrument": "VIX",
+    "direction": "down",
+    "magnitude": "3-15%",
+    "half_life": "seconds_minutes",
+    "confidence": "medium",
+    "event_type": "CPI / inflation surprise",
+    "surprise_sign": "below",
+    "as_of": "2026-04-10T12:30:00Z",
+    "disclaimer": "Not investment advice."
+  }
+]
