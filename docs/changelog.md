@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-11-28 | Step 64, step 2: housing starts (`housing`) from TradingView, 155 releases, 150 alone in some market (44 above, 51 as expected, 55 below), read in millions though TradingView mixes thousands and millions to 2017, *above* from 0.039 m; `ppi`'s header 146; nothing else moved; three releases equal to the Census Bureau's first release; the rebuild at 1,086 s | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
 | 2026-11-28 | Step 64, step 1: producer prices (`ppi`) from TradingView, 162 releases, 147 alone in some market (67 above, 20 as expected, 60 below), a new `Producer prices` event type; nothing else moved; three releases equal to the BLS's first release; the rebuild at 1,051 s | [#490](https://github.com/diykorey/fortuneteller/pull/490) |
 | 2026-11-28 | Step 64's spec: producer prices, housing starts, durable goods, job openings and Michigan sentiment from TradingView, each against its forecast, as lesser flows; nothing expected to hold | [#489](https://github.com/diykorey/fortuneteller/pull/489) |
 | 2026-11-27 | Step 63's Results: the 2-year yield holds walk-forward after a jobs report above the forecast (69 of 105) and after ISM above it (36 of 49); the jobs report's called live; retail sales and CPI give none, against the expected outcome | [#487](https://github.com/diykorey/fortuneteller/pull/487) |

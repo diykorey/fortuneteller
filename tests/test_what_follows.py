@@ -2032,16 +2032,51 @@ def test_a_ppi_release_s_kind_is_read_at_its_print_s_step_and_a_cpi_day_is_left_
 
 
 def _store_ppi(
-    days: list[date], prints: list[tuple[float, float]], at: time = time(8, 30)
+    days: list[date],
+    prints: list[tuple[float, float]],
+    at: time = time(8, 30),
+    flow: flows.TradingViewFlow = PPI,
 ) -> list[flows.EventInstance]:
-    return _store_china(PPI, dict(zip(days, prints, strict=True)), at)
+    return _store_china(flow, dict(zip(days, prints, strict=True)), at)
 
 
-def test_a_ppi_release_stamped_an_hour_late_reacts_on_that_day_s_new_york_and_frankfurt_close(
-    tmp_db: Path,
+HOUSING = flows.HOUSING_FLOW
+
+
+def test_a_housing_release_s_kind_is_read_at_its_thousand_and_a_ppi_day_is_left_out_of_both(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, weekday_closes: Callable[..., None]
 ) -> None:
-    # given a producer price release stamped 09:30 New York, as TradingView stamps some of 2013's
-    (event,) = _store_ppi([date(2013, 4, 12)], [(-0.6, -0.2)], time(9, 30))
+    # given four housing starts releases at 08:30 New York, the first on a producer price day; the
+    # others 0.0385m over the forecast (0.039 once rounded half up to the print's thousand), 0.0384
+    # over (0.038) and 0.039 under; and the S&P 500's and the DAX's closes
+    monkeypatch.setattr(
+        study, "MVP_PRICE_SERIES", {m: study.MVP_PRICE_SERIES[m] for m in ("SPY / ES", "DAX")}
+    )
+    days = [date(2024, 1, 18), date(2024, 2, 15), date(2024, 3, 19), date(2024, 4, 16)]
+    prints = [(1.5, 1.3), (1.3385, 1.3), (1.3384, 1.3), (1.261, 1.3)]
+    events = _store_ppi(days, prints, flow=HOUSING)
+    (ppi,) = _store_ppi([days[0]], [(0.5, 0.2)])
+    weekday_closes(("SPY / ES", "DAX"), date(2024, 1, 1), date(2024, 4, 30))
+
+    # when each flow's shared releases and kinds are read
+    shared = study.shared_by_market(HOUSING)
+    alone = study.lone_release_kinds(HOUSING)
+    ppi_alone = study.lone_release_kinds(PPI)
+
+    # then the shared day's release is in neither flow's table; the others are above, as expected
+    # and below
+    assert shared == {"SPY / ES": {events[0].event_id}, "DAX": {events[0].event_id}}
+    assert [alone.get(e.event_id) for e in events] == [None, ABOVE, AS_EXPECTED, BELOW]
+    assert ppi.event_id not in ppi_alone
+    assert HOUSING.lesser and HOUSING in study.ALONE_FOLLOWED
+
+
+@pytest.mark.parametrize(("flow", "actual", "forecast"), [(PPI, -0.6, -0.2), (HOUSING, 1.0, 1.1)])
+def test_a_us_release_stamped_an_hour_late_reacts_on_that_day_s_new_york_and_frankfurt_close(
+    tmp_db: Path, flow: flows.TradingViewFlow, actual: float, forecast: float
+) -> None:
+    # given a release stamped 09:30 New York, as TradingView stamps some of 2013's
+    (event,) = _store_ppi([date(2013, 4, 12)], [(actual, forecast)], time(9, 30), flow)
 
     # when its reaction days are read
     days = {
@@ -2052,10 +2087,21 @@ def test_a_ppi_release_stamped_an_hour_late_reacts_on_that_day_s_new_york_and_fr
     assert days == {"SPY / ES": date(2013, 4, 12), "DAX": date(2013, 4, 12)}
 
 
-def test_follows_for_ppi_prints_its_lone_releases_and_the_page_s_cells_are_its_lines(
-    tmp_db: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(
+    ("flow", "prints"),
+    [
+        (PPI, ((0.3, 0.2), (0.2, 0.2), (0.1, 0.2))),
+        (HOUSING, ((1.4, 1.3), (1.3, 1.3), (1.2, 1.3))),
+    ],
+)
+def test_follows_for_a_us_release_prints_its_lone_releases_and_the_page_s_cells_are_its_lines(
+    tmp_db: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+    flow: flows.TradingViewFlow,
+    prints: tuple[tuple[float, float], ...],
 ) -> None:
-    # given the S&P 500's and the 10-year's closes and 46 producer price releases, above, as
+    # given the S&P 500's and the 10-year's closes and 46 of the flow's releases, above, as
     # expected and below in turn, the first on a US retail sales day
     two = {k: study.MVP_PRICE_SERIES[k] for k in ("SPY / ES", "UST10Y / ZN")}
     monkeypatch.setattr(study, "MVP_PRICE_SERIES", two)
@@ -2067,12 +2113,11 @@ def test_follows_for_ppi_prints_its_lone_releases_and_the_page_s_cells_are_its_l
         "INSERT INTO daily_bars (instrument, day, close, source) VALUES (?, ?, ?, 'test')",
         [[m, c.day, c.price] for m in two for c in closes],
     )
-    prints = ((0.3, 0.2), (0.2, 0.2), (0.1, 0.2))
-    _store_ppi([closes[k].day for k in keys], [prints[j % 3] for j in range(len(keys))])
+    _store_ppi([closes[k].day for k in keys], [prints[j % 3] for j in range(len(keys))], flow=flow)
     db.insert_models("event_instances", [_report(closes[keys[0]].day, RETAIL)])
 
     # when follows prints the table and the page's data is built
-    assert main(["follows", "--event", "ppi"]) == 0
+    assert main(["follows", "--event", flow.cli_name]) == 0
     out = capsys.readouterr().out.splitlines()
     printed = [FOLLOWS_LINE.match(line) for line in out[2:-1]]
     ask = cli.ask_data(db.get_connection())
@@ -2080,9 +2125,9 @@ def test_follows_for_ppi_prints_its_lone_releases_and_the_page_s_cells_are_its_l
     # then the header leaves out the retail day's, and every line has one cell on the page
     first, last = closes[keys[1]].day, closes[keys[-1]].day
     assert out[0] == (
-        f"follows: 45 producer price releases {first} … {last}: 15 above, 15 as expected, 15 below"
+        f"follows: 45 {flow.noun} {first} … {last}: 15 above, 15 as expected, 15 below"
     )
-    (entry,) = [entry for entry in ask["ask"] if entry["name"] == "ppi"]
+    (entry,) = [entry for entry in ask["ask"] if entry["name"] == flow.cli_name]
     cells = {(c["kind"], c["span"], c["market"]): c for c in entry["cells"]}  # type: ignore[union-attr]
     assert len(printed) == len(cells) == 3 * 3 * 2
     for line in printed:

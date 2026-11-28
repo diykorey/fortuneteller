@@ -60,6 +60,7 @@ CLAIMS_EVENT_TYPE = "Jobless claims"
 OTHER_MACRO_EVENT_TYPE = "Other macro data (GDP/PMI/PCE/retail/claims)"
 TRADE_EVENT_TYPE = "Trade data"
 PPI_EVENT_TYPE = "Producer prices"
+HOUSING_EVENT_TYPE = "Real-estate / housing data"
 INVESTOR_SURVEY_EVENT_TYPE = "Investor sentiment survey"
 BUSINESS_SURVEY_EVENT_TYPE = "Business climate survey"
 UNITED_STATES = "United States"
@@ -404,6 +405,7 @@ def actual_mismatches(
 PERCENT = "percent"
 THOUSANDS = "thousands"
 POINTS = "points"
+MILLIONS = "millions"
 
 
 def to_actuals(
@@ -721,6 +723,17 @@ PPI_SURPRISE_RULE = SurpriseRule(
     alone=True,
     predicted_from=TRADINGVIEW_FORECAST,
     kind_decimals=1,
+)
+# US housing starts: growth news, so the jobs report's signs; noticeable from 0.039m, two thirds of
+# the forecast's median miss at the print's step of a thousand homes (docs/steps/us-releases.md).
+HOUSING_SURPRISE_RULE = SurpriseRule(
+    ((sources.US_HOUSING, TRADINGVIEW_FORECAST),),
+    NFP_EXPECTED_SIGN,
+    0.039,
+    "0.039m",
+    alone=True,
+    predicted_from=TRADINGVIEW_FORECAST,
+    kind_decimals=3,
 )
 # Canada's CPI: TradingView's forecast, noticeable from 0.1pp, the print's own step and its median
 # miss; the actual rounded to that step before its kind is read. No market signed, so no live link
@@ -1890,6 +1903,19 @@ PPI_FLOW = TradingViewFlow(
     surprise_rule=PPI_SURPRISE_RULE,
     lesser=True,
 )
+HOUSING_FLOW = TradingViewFlow(
+    HOUSING_EVENT_TYPE,
+    UNITED_STATES,
+    NEW_YORK,
+    47,
+    "housing",
+    "Housing",
+    (sources.US_HOUSING,),
+    MILLIONS,
+    "housing starts releases",
+    surprise_rule=HOUSING_SURPRISE_RULE,
+    lesser=True,
+)
 RETAIL_FLOW = LevelFlow(
     RETAIL_EVENT_TYPE,
     4,
@@ -2264,12 +2290,13 @@ EVENT_FLOWS: list[EventFlow] = [
     SNB_FLOW,
     CH_CPI_FLOW,
     PPI_FLOW,
+    HOUSING_FLOW,
 ]
 # China's flows: each reads its days alone on the weekday it reacts on, without the others' days
 # (docs/steps/china.md).
 CHINA_FLOWS: tuple[EventFlow, ...] = (CN_CPI_FLOW, CN_PMI_FLOW, CN_IP_FLOW, CN_TRADE_FLOW)
 # The US releases with forecasts: lesser, each without the others' days (docs/steps/us-releases.md).
-US_RELEASE_FLOWS: tuple[EventFlow, ...] = (PPI_FLOW,)
+US_RELEASE_FLOWS: tuple[EventFlow, ...] = (PPI_FLOW, HOUSING_FLOW)
 # Lesser flows that share each other's days, each group within itself.
 SHARING_GROUPS = (CHINA_FLOWS, US_RELEASE_FLOWS)
 
