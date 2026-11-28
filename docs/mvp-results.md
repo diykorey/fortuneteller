@@ -763,13 +763,13 @@ outcome: on its 1 bp grid their days' median move ties the ordinary day's.
 
 Measured 2026-11-28. Detail in [the US releases](steps/us-releases.md#results).
 
-Five more US reports, each against TradingView's forecast and counted only on days no bigger
-report shares. The counts are each release alone in some market (`follows --event <flow>`):
+Five more US reports, each against TradingView's forecast and counted in each market only on the
+days it has to itself there. The counts are each release alone in some market (`follows --event <flow>`):
 141 producer price releases (`ppi`), 144 housing starts (`housing`), 146 durable goods orders
 (`durable`), 122 job openings releases (`jolts`) and 108 of Michigan's consumer sentiment
-(`umich`). They were tested against every market. **None tells which way markets go.** Every
-flow gives no more answers than chance plus 2, in both runs (2 to 11 against 9.9 to 10.3), and
-nothing holds walk-forward, so no live call is added. Against the expected outcome, producer
+(`umich`). They were tested against every market. **None gives a lean that holds when replayed
+in order**, so no live call is added. Every flow gives no more answers on all history than chance
+plus 2, in both runs (2 to 11 against 9.9 to 10.3). Against the expected outcome, producer
 prices' and job openings' days move the 2-year and 5-year yields no more than other days (ratios
 0.96 to 1.00, `raw-move`). No market follows any of the five surprises (`surprise`).
 
