@@ -149,6 +149,22 @@ own.)
   has no close yet, but leave housing's tables in every other market. 2019-06-11's producer prices
   share Frankfurt's and Zurich's close with the day before's job openings, those markets shut on
   Whit Monday, so `ppi`'s tables change there.
+
+  *Amended 2026-11-28, in step 5, before `umich`'s table was read:* `follows: 108 Michigan
+  sentiment releases 2015-02-13 … 2026-10-09: 29 above, 44 as expected, 35 below`, against the
+  hand count's 60, with 142 loaded, every one with a forecast; and after it `ppi` 141: 63 / 20 /
+  58, `housing` 144: 41 / 49 / 54, `durable` 146 unchanged and `jolts` 122: 46 / 47 / 29, against
+  103, 110, 125 and 119. Read by step 1's rule: Michigan's Friday falls on another release's day
+  more often than any of the five's, and the header keeps 48 releases on such a day because
+  Coinbase or ether has no close yet, or Shanghai is shut. It keeps 19 on a producer price day,
+  21 on a retail sales day, 8 on a housing starts day, 7 on a CPI day, 6 on a job openings day,
+  3 on a jobs report day and 1 on a Fed day, some with two. It leaves out 34, shared in every
+  market: with the jobs report (7, the last 2026-11-06, so the header ends at 2026-10-09), retail
+  sales (10), housing starts (6), producer prices (5), CPI (4), job openings (2), core PCE (2), the
+  ECB (1) and durable goods (1), some with two. Those shared days leave the other flows' headers
+  too: `ppi` loses five (2022-12-09, 2023-08-11, 2024-07-12, 2024-10-11, 2025-04-11), `housing`
+  five (2021-04-16, 2024-08-16, 2025-05-16, 2025-07-18, 2026-07-17), and `jolts` one
+  (2021-11-12). Durable goods' one shared day, 2026-03-13, was already out on core PCE's.
 - **The bars, unchanged:** rung 1's `raw-move` (*moves*: a median move ratio ≥ 1.10 to ordinary
   days and p < 0.01); step 4's `surprise` (*tracks*: rank correlation p < 0.01 and the expected
   way on ≥ 60% of noticeable surprises); `predict`'s walk-forward (*holds*: right on ≥ 60% of ≥ 30
@@ -290,6 +306,31 @@ forecast; every actual between 4.64 and 11.55 million).
 - **First prints:** 145 of 147, as counted before the step; the three above equal the first
   release.
 - **The seed row:** `Job openings,3,both` in `data/seed/event_types.csv`, as amended in step 1.
+
+**Step 5, done 2026-11-28.** The tests pass. The comparison was run on step 4's copy, with `umich`
+loaded into it (142 releases, 2015-02-13 to 2026-11-06; 142 surprises; every actual between 46.3
+and 102.4 points).
+- **The headers:** `follows --event umich` prints the amended one above, 108: 29 / 44 / 35; `ppi`
+  141: 63 / 20 / 58; `housing` 144: 41 / 49 / 54; `durable` 146: 57 / 52 / 37; `jolts` 122: 46 /
+  47 / 29.
+- **The diff:** with the five flows' lines and the chance lines dropped, it is empty. *Ask* gains
+  `umich`'s cells; the scoreboard counts 50 events, from 49.
+- **The rebuild:** 1,160 s (`scoreboard`'s `rebuild` line), timed while the test suite ran
+  beside it, under the evening job's 60 minutes.
+- **The hour:** 132 releases are stamped 10:00 New York, seven 11:00 and one 10:30, all before
+  Frankfurt's close, so each reacts on that day's close, as tested.
+- **The threshold:** read again from the 140 releases with a forecast to 2026-09-30, the median
+  miss is 2.3 points, as above, so *above* stays at 1.5 points.
+- **By hand**, against the University of Michigan's preliminary reading:
+
+  | Release | Month | Michigan | Ours | Forecast | Kind |
+  | --- | --- | --- | --- | --- | --- |
+  | 2015-02-13 | February 2015 | 93.6 ([Bond Buyer](https://www.bondbuyer.com/news/preliminary-february-u-of-mich-index-at-936-vs-981-in-january)) | 93.6 | 98.1 | *below* (−4.5) |
+  | 2020-04-09 | April 2020 | 71.0 ([Floor Daily](https://www.floordaily.net/flooring-news/consumer-sentiment-posts-203-decline-in-early-april)) | 71.0 | 75.0 | *below* (−4.0) |
+  | 2026-11-06 | November 2026 | 51.0 ([Floor Daily](https://www.floordaily.net/flooring-news/consumer-sentiment-rose-6-3-to-51-in-early-november/)) | 51.0 | 48.0 | *above* (+3.0), shared with the jobs report |
+
+- **The seed row:** `Consumer sentiment survey,3,both` in `data/seed/event_types.csv`, as amended
+  in step 1.
 
 ## How you know it is right
 
