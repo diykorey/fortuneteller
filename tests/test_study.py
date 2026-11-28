@@ -311,6 +311,7 @@ def test_load_releases_prints_count_range_and_skipped_months(
                 (sources.CN_EXPORTS, 7, 3),
                 (sources.CH_CPI, 13, 7),
                 (sources.US_PPI, 13, 13),
+                (sources.US_HOUSING, 19, 13),
             )
         },
     }
@@ -465,8 +466,9 @@ def test_load_releases_prints_count_range_and_skipped_months(
     report += "  1 from the Bank's changes the calendar lacks: 2015-01-15\n"
     report += "loaded 1 Swiss CPI releases, 2025-02-13 … 2025-02-13\n"
     report += "loaded 1 producer price releases, 2025-02-13 … 2025-02-13\n"
+    report += "loaded 1 housing starts releases, 2025-02-19 … 2025-02-19\n"
     assert capsys.readouterr().out == report * 2
-    assert db.count_rows("event_instances", con=db.get_connection()) == 61
+    assert db.count_rows("event_instances", con=db.get_connection()) == 62
 
 
 def test_load_releases_stores_nothing_when_any_flow_fails(
