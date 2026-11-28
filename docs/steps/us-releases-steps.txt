@@ -4627,3 +4627,137 @@ below       month  USDCHF        20   7    6    7      3/0  0.32/0.33/0.35     c
 below       month  SMI           17   8    4    5      3/2  0.39/0.33/0.28     can't say       0.5104  -        0: 0 right, too few
 below       month  UST2Y / ZT    20   7    5    8      3/0  0.38/0.36/0.26     can't say       0.2195  -        0: 0 right, too few
 by chance: about 10.1 answers on all history, 0.0 holds walk-forward
+
+$ the comparisons: each step's outputs before and after its flow was added (the 230-odd files of outputs.sh: raw-move, surprise and predict for every flow, follows both runs, follows --event fomc --long, the scoreboard's data.json); files that differ, each a new or earlier flow of the five unless named; then data.json compared entry by entry with the five's entries dropped, every remaining difference printed; then the scoreboard's lines, its rebuild time last
+
+-- step 1: c64/before -> c64/after
+  differs: data.json
+  only after: follows-after-ppi.txt
+  only after: follows-ppi.txt
+  only after: predict-ppi.txt
+  only after: raw-ppi.txt
+  differs: scoreboard.txt
+  only after: surprise-ppi.txt
+  data.json, the five dropped:
+    ['ahead', 1, 'consensus_from'] Nasdaq -> TradingView
+    ['chance', 'raw_move', 'by_chance'] 15.48 -> 15.86
+    ['chance', 'raw_move', 'cells'] 1548 -> 1586
+    ['chance', 'surprise', 'by_chance'] 6.84 -> 7.22
+    ['chance', 'surprise', 'cells'] 684 -> 722
+    ['chance', 'walk_forward', 'by_chance'] 0.9 -> 1.05
+    ['chance', 'walk_forward', 'cells'] 90 -> 105
+  scoreboard before: scoreboard: 45 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1018 s
+  scoreboard after:  scoreboard: 46 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1051 s
+
+-- step 2: c64/after -> c65/after
+  differs: data.json
+  only after: follows-after-housing.txt
+  differs: follows-after-ppi.txt
+  only after: follows-housing.txt
+  differs: follows-ppi.txt
+  only after: predict-housing.txt
+  differs: predict-ppi.txt
+  only after: raw-housing.txt
+  differs: raw-ppi.txt
+  differs: scoreboard.txt
+  only after: surprise-housing.txt
+  differs: surprise-ppi.txt
+  data.json, the five dropped:
+    ['ahead', 1, 'consensus_from'] TradingView -> Nasdaq
+    ['chance', 'raw_move', 'by_chance'] 15.86 -> 16.24
+    ['chance', 'raw_move', 'cells'] 1586 -> 1624
+    ['chance', 'surprise', 'by_chance'] 7.22 -> 7.6
+    ['chance', 'surprise', 'cells'] 722 -> 760
+    ['chance', 'walk_forward', 'by_chance'] 1.05 -> 1.11
+    ['chance', 'walk_forward', 'cells'] 105 -> 111
+  scoreboard before: scoreboard: 46 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1051 s
+  scoreboard after:  scoreboard: 47 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1086 s
+
+-- step 3: c65/after -> c66/after
+  differs: data.json
+  only after: follows-after-durable.txt
+  differs: follows-after-housing.txt
+  differs: follows-after-ppi.txt
+  only after: follows-durable.txt
+  differs: follows-housing.txt
+  differs: follows-ppi.txt
+  only after: predict-durable.txt
+  differs: predict-housing.txt
+  differs: predict-ppi.txt
+  only after: raw-durable.txt
+  differs: raw-housing.txt
+  differs: raw-ppi.txt
+  differs: scoreboard.txt
+  only after: surprise-durable.txt
+  differs: surprise-housing.txt
+  differs: surprise-ppi.txt
+  data.json, the five dropped:
+    ['chance', 'raw_move', 'by_chance'] 16.24 -> 16.62
+    ['chance', 'raw_move', 'cells'] 1624 -> 1662
+    ['chance', 'surprise', 'by_chance'] 7.6 -> 7.98
+    ['chance', 'surprise', 'cells'] 760 -> 798
+    ['chance', 'walk_forward', 'by_chance'] 1.11 -> 1.17
+    ['chance', 'walk_forward', 'cells'] 111 -> 117
+  scoreboard before: scoreboard: 47 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1086 s
+  scoreboard after:  scoreboard: 48 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1112 s
+
+-- step 4: c66/after -> c67/after
+  differs: data.json
+  differs: follows-after-housing.txt
+  only after: follows-after-jolts.txt
+  differs: follows-after-ppi.txt
+  differs: follows-housing.txt
+  only after: follows-jolts.txt
+  differs: follows-ppi.txt
+  differs: predict-housing.txt
+  only after: predict-jolts.txt
+  differs: predict-ppi.txt
+  differs: raw-housing.txt
+  only after: raw-jolts.txt
+  differs: raw-ppi.txt
+  differs: scoreboard.txt
+  differs: surprise-housing.txt
+  only after: surprise-jolts.txt
+  differs: surprise-ppi.txt
+  data.json, the five dropped:
+    ['chance', 'raw_move', 'by_chance'] 16.62 -> 17.0
+    ['chance', 'raw_move', 'cells'] 1662 -> 1700
+    ['chance', 'surprise', 'by_chance'] 7.98 -> 8.36
+    ['chance', 'surprise', 'cells'] 798 -> 836
+    ['chance', 'walk_forward', 'by_chance'] 1.17 -> 1.23
+    ['chance', 'walk_forward', 'cells'] 117 -> 123
+  scoreboard before: scoreboard: 48 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1112 s
+  scoreboard after:  scoreboard: 49 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1135 s
+
+-- step 5: c67/after -> c68/after
+  differs: data.json
+  differs: follows-after-housing.txt
+  differs: follows-after-jolts.txt
+  differs: follows-after-ppi.txt
+  only after: follows-after-umich.txt
+  differs: follows-housing.txt
+  differs: follows-jolts.txt
+  differs: follows-ppi.txt
+  only after: follows-umich.txt
+  differs: predict-housing.txt
+  differs: predict-jolts.txt
+  differs: predict-ppi.txt
+  only after: predict-umich.txt
+  differs: raw-housing.txt
+  differs: raw-jolts.txt
+  differs: raw-ppi.txt
+  only after: raw-umich.txt
+  differs: scoreboard.txt
+  differs: surprise-housing.txt
+  differs: surprise-jolts.txt
+  differs: surprise-ppi.txt
+  only after: surprise-umich.txt
+  data.json, the five dropped:
+    ['chance', 'raw_move', 'by_chance'] 17.0 -> 17.38
+    ['chance', 'raw_move', 'cells'] 1700 -> 1738
+    ['chance', 'surprise', 'by_chance'] 8.36 -> 8.74
+    ['chance', 'surprise', 'cells'] 836 -> 874
+    ['chance', 'walk_forward', 'by_chance'] 1.23 -> 1.29
+    ['chance', 'walk_forward', 'cells'] 123 -> 129
+  scoreboard before: scoreboard: 49 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1135 s
+  scoreboard after:  scoreboard: 50 events, 76 call rows, data to 2026-11-27; written to docs/scoreboard | rebuild 1160 s
