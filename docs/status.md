@@ -64,8 +64,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   TradingView's forecast, as lesser flows. Chosen by the owner 2026-11-27. Step 1, producer
   prices, done: 147 releases alone, nothing else changed. Step 2, housing starts, done: 150
   alone, read in millions whatever TradingView's scale says; `ppi` 146; nothing else changed.
-  Step 3, durable goods, done: 146 alone, `housing` 149; nothing else changed. Next: step 4, job
-  openings.
+  Step 3, durable goods, done: 146 alone, `housing` 149; nothing else changed. Step 4, job
+  openings, done: 123 alone; nothing else changed. Next: step 5, Michigan sentiment.
 - **Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md)): each weekday's
   big moves in our markets checked against our calls and guesses and explained from the news; the
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
@@ -161,7 +161,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 64's step 4, job openings. The Results of step 58, after the first Saturday under the schedule (2026-11-28), and of step 59
+Step 64's step 5, Michigan sentiment. The Results of step 58, after the first Saturday under the schedule (2026-11-28), and of step 59
 after that weekend; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
