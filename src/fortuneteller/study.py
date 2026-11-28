@@ -2542,6 +2542,7 @@ TRIGGER_KINDS = {
     "cacpi": SURPRISE_KINDS,
     "chcpi": SURPRISE_KINDS,
     "ppi": SURPRISE_KINDS,
+    "housing": SURPRISE_KINDS,
     "cncpi": SURPRISE_KINDS,
     "cnpmi": SURPRISE_KINDS,
     "cnip": SURPRISE_KINDS,

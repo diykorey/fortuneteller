@@ -364,6 +364,8 @@ CN_IP = "cn_ip"
 CN_EXPORTS = "cn_exports"
 # US producer prices, month on month in percent, the headline (docs/steps/us-releases.md).
 US_PPI = "us_ppi"
+# US housing starts, new homes begun at a yearly rate in millions (docs/steps/us-releases.md).
+US_HOUSING = "us_housing"
 NOWCAST = "nowcast"
 ACTUAL = "actual"
 # The chart series step 4 reads, by name in the file; the PCE series are left out.
@@ -930,13 +932,17 @@ def parse_statements(payload: bytes, prefix: str) -> list[tuple[datetime, str]]:
 class TradingViewRow:
     """A release read from TradingView's calendar alone: the calendar's country, the row's title,
     the first quarter it is listed in, and the zone its day is told in. A ``weekly`` row's period
-    is the week's end, where a monthly row's is its month."""
+    is the week's end, where a monthly row's is its month. A row with ``thousands_above`` is read in
+    millions, a shown value above it taken as thousands: TradingView shows housing starts in
+    thousands on some releases to 2017 and in millions on the rest, whatever its scale label and
+    its raw counts say (each wrong on one release)."""
 
     country: str
     title: str
     since: date
     zone: ZoneInfo
     weekly: bool = False
+    thousands_above: float | None = None
 
 
 # Checked 2026-10-22: flashes from 2014-11-28; 2026-10-23: ISM from 2013-04-01; 2026-10-26: claims
@@ -962,6 +968,8 @@ CN_EXPORTS_FROM = date(2008, 1, 1)
 CH_CPI_FROM = date(2008, 1, 1)
 # Checked 2026-11-28: producer prices' forecasts from 2013-03-14.
 US_PPI_FROM = date(2013, 1, 1)
+# Checked 2026-11-28: housing starts' forecasts from 2013-03-19.
+US_HOUSING_FROM = date(2013, 1, 1)
 TRADINGVIEW_ROWS = {
     EURO_CORE: TradingViewRow("EU", "Core Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
     EURO_HEADLINE: TradingViewRow("EU", "Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
@@ -977,6 +985,9 @@ TRADINGVIEW_ROWS = {
     CN_EXPORTS: TradingViewRow("CN", "Exports YoY", CN_EXPORTS_FROM, SHANGHAI),
     CH_CPI: TradingViewRow("CH", "Inflation Rate YoY", CH_CPI_FROM, ZURICH),
     US_PPI: TradingViewRow("US", "PPI MoM", US_PPI_FROM, NEW_YORK),
+    US_HOUSING: TradingViewRow(
+        "US", "Housing Starts", US_HOUSING_FROM, NEW_YORK, thousands_above=100
+    ),
 }
 
 
@@ -992,6 +1003,13 @@ class TradingViewRelease:
     forecast: float | None
 
 
+def _in_millions(value: float, thousands_above: float | None) -> float:
+    """``value`` as a float, divided by a thousand when it is above ``thousands_above``."""
+    if thousands_above is not None and value > thousands_above:
+        return float(value) / 1000
+    return float(value)
+
+
 def parse_tradingview_releases(payload: bytes, measures: Iterable[str]) -> list[TradingViewRelease]:
     """The releases of ``measures`` in a TradingView calendar reply; one not yet out is left out."""
     rows = {(TRADINGVIEW_ROWS[m].country, TRADINGVIEW_ROWS[m].title): m for m in measures}
@@ -1002,13 +1020,17 @@ def parse_tradingview_releases(payload: bytes, measures: Iterable[str]) -> list[
             if measure is None or row.get("actual") is None:
                 continue
             period = _utc(row["referenceDate"]).date()
+            cut = TRADINGVIEW_ROWS[measure].thousands_above
+            actual, forecast = (_in_millions(row["actual"], cut), row.get("forecast"))
+            if forecast is not None:
+                forecast = _in_millions(forecast, cut)
             releases.append(
                 TradingViewRelease(
                     measure,
                     _utc(row["date"]),
                     period if TRADINGVIEW_ROWS[measure].weekly else period.replace(day=1),
-                    float(row["actual"]),
-                    None if row.get("forecast") is None else float(row["forecast"]),
+                    actual,
+                    forecast,
                 )
             )
         return releases

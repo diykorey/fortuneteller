@@ -49,6 +49,13 @@ own.)
   `housing` keeps `Real-estate / housing data`; `durable`, `jolts` and `umich` each get a new row
   in their step.) Loaded from 2013-01-01, as ISM;
   a release with no forecast has no kind and is in no surprise or `follows` table.
+  *Amended 2026-11-28, in step 2, before `housing`'s table was read:* housing starts' median miss
+  was read wrong. TradingView shows 52 of them, from 2013 to 2017, in thousands (one, 2015-07-17,
+  labelled millions all the same), the rest in millions; the 0.111 above is the median of the two
+  mixed. Read in millions, a shown value above 100 taken as thousands (`thousands_above` on the
+  row; the calendar's scale label is wrong on 2015-07-17 and its raw forecast count on 2014-10-17,
+  so neither is used), the 155 releases with a forecast to 2026-09-30 miss by a median 0.058 m, so
+  *noticeable from* is 0.039 m, not 0.074 m. No other row mixes scales.
 - **First prints.** In the cached quarters the actual is the figure first published, not a
   revision: it differs from the next release's *previous* (TradingView's revised figure) on 154 of
   157 housing starts, 149 of 162 durable goods and 145 of 147 job openings; producer prices are
@@ -104,6 +111,18 @@ own.)
   in their steps. Also: on 2026-01-14, after the shutdown, October's and November's producer
   prices came out at one time; as for claims' weeks, the day is one event, November's, the one
   with a forecast.
+
+  *Amended 2026-11-28, in step 2, before `housing`'s table was read:* `follows: 150 housing starts
+  releases 2013-03-19 … 2026-11-18: 44 above, 51 as expected, 55 below`, against the hand count's
+  124, with 155 loaded and 154 with a forecast; and `ppi`'s 146: 66 / 20 / 60, against 119. Read by
+  step 1's rule: of housing's releases on a day with a flow that is not lesser, the header keeps 13
+  on a Fed day, 9 on a CPI day, 2 on an ECB day and 1 on a jobs day, and leaves out 3 on an ECB
+  day (2021-12-16, 2023-03-16, 2025-04-17). Six days have both releases. Only 2023-02-16 is
+  left out of both headers. The other five are alone where a market has no close near them:
+  Coinbase, ether or bitcoin before their first close (2014-02-19, 2015-02-18, 2016-02-17,
+  2020-02-19), Brent on 2014-02-19, and Shanghai on its New Year holiday (2015-02-18,
+  2024-02-16). So
+  `ppi`'s header loses one release, 147 to 146.
 - **The bars, unchanged:** rung 1's `raw-move` (*moves*: a median move ratio ≥ 1.10 to ordinary
   days and p < 0.01); step 4's `surprise` (*tracks*: rank correlation p < 0.01 and the expected
   way on ≥ 60% of noticeable surprises); `predict`'s walk-forward (*holds*: right on ≥ 60% of ≥ 30
@@ -141,7 +160,7 @@ own.)
 | # | Step | Done when |
 | --- | --- | --- |
 | 1 | Producer prices: `ppi`, a TradingView row, a surprise rule, the flow, its trigger kind and *Ask*; `Producer prices` in `event_types.csv` | Tests: the surprise is the actual less the forecast, *above* from 0.1; a day shared with CPI is left out of its table; a 09:30 stamp reacts on that day's New York close; a `ppi` trigger of kind *above* gets `follows`' answers for *above*; *Ask*'s `ppi` cells are as many as `follows --event ppi`'s lines, each with the same counts. The header equal to the one above, or amended; the comparison's diff empty; the scoreboard's rebuild time here, under the evening job's `TimeoutStartSec` of 60 minutes ([the evening score](evening-score.md)) |
-| 2 | Housing starts: `housing` | As step 1, *above* from 0.074 m; a day shared with `ppi` left out of both tables, and `ppi`'s header after step 2 as above; the diff empty outside the five |
+| 2 | Housing starts: `housing` | As step 1, *above* from 0.074 m (*amended 2026-11-28:* 0.039 m, see *The way to reach it*); a day shared with `ppi` left out of both tables, and `ppi`'s header after step 2 as above; the diff empty outside the five |
 | 3 | Durable goods: `durable` | As step 2, *above* from 0.8 pp |
 | 4 | Job openings: `jolts` | As step 2, *above* from 0.14 m; a 10:00 release reacts on that day's New York close |
 | 5 | Michigan sentiment: `umich` | As step 2, *above* from 1.5 points |
@@ -170,6 +189,32 @@ surprises, every release with a forecast).
   counted before the step (*First prints* above); the three above equal the BLS's first release.
 - **The seed row:** `Producer prices,3,both` in `data/seed/event_types.csv` (the amendment above);
   the technical details' "no new row" was written before it.
+
+**Step 2, done 2026-11-28.** The tests pass. The comparison was run on the copy with `ppi`, with
+`housing` loaded into it (155 releases, 2013-03-19 to 2026-11-18; 154 surprises, 2026-01-09's
+without a forecast; every actual and forecast stored between 0.88 and 1.80 million).
+- **The header:** `follows --event housing` prints the amended one above, 150: 44 / 51 / 55, and
+  `follows --event ppi` 146: 66 / 20 / 60.
+- **The diff:** with `ppi`'s and `housing`'s lines and the chance lines dropped, it is empty.
+  Step 1's jobs consensus is Nasdaq's again in both runs. *Ask* gains `housing`'s cells; the
+  scoreboard counts 47 events, from 46.
+- **The rebuild:** 1,086 s (`scoreboard`'s `rebuild` line), timed while the test suite ran
+  beside it, under the evening job's 60 minutes.
+- **The scale:** see the amendment in *The way to reach it*. Neither TradingView's scale label nor its raw
+  counts can be trusted: the label says millions for 2015-07-17's 1,174 thousand, and the raw
+  forecast count for 2014-10-17 is 1,010,000,000. A shown value above 100 is read as thousands,
+  which puts all 158 cached rows between 0.87 and 1.81 million.
+- **By hand**, against the Census Bureau's first release, read from the day's reports (census.gov
+  refuses the fetch):
+
+  | Release | Month | Census | Ours | Forecast | Kind |
+  | --- | --- | --- | --- | --- | --- |
+  | 2013-03-19 | February 2013 | 917,000 ([Calculated Risk](https://www.calculatedriskblog.com/2013/03/housing-starts-increase-to-917-thousand.html)) | 0.917 | 0.880 | *as expected* (+0.037) |
+  | 2020-05-19 | April 2020 | 891,000 ([HUD](https://archives.hud.gov/news/2020/pr20-068.cfm)) | 0.891 | 0.927 | *as expected* (−0.036) |
+  | 2026-11-18 | October 2026 | 1,309,000 ([NAHB](https://www.nahb.org/news-and-economics/press-releases/2026/11/single-family-starts-post-modest-rebound-amid-challenging-conditions)) | 1.309 | 1.245 | *above* (+0.064) |
+
+- **First prints:** 154 of 157, as counted before the step; the three above equal the Census
+  Bureau's first release.
 
 ## How you know it is right
 
