@@ -63,6 +63,7 @@ PPI_EVENT_TYPE = "Producer prices"
 HOUSING_EVENT_TYPE = "Real-estate / housing data"
 DURABLE_EVENT_TYPE = "Durable goods orders"
 JOLTS_EVENT_TYPE = "Job openings"
+UMICH_EVENT_TYPE = "Consumer sentiment survey"
 INVESTOR_SURVEY_EVENT_TYPE = "Investor sentiment survey"
 BUSINESS_SURVEY_EVENT_TYPE = "Business climate survey"
 UNITED_STATES = "United States"
@@ -759,6 +760,18 @@ JOLTS_SURPRISE_RULE = SurpriseRule(
     alone=True,
     predicted_from=TRADINGVIEW_FORECAST,
     kind_decimals=3,
+)
+# Michigan consumer sentiment, the preliminary reading: growth news, so the jobs report's signs;
+# noticeable from 1.5 points, two thirds of the forecast's median miss at the print's step
+# (docs/steps/us-releases.md).
+UMICH_SURPRISE_RULE = SurpriseRule(
+    ((sources.US_UMICH, TRADINGVIEW_FORECAST),),
+    NFP_EXPECTED_SIGN,
+    1.5,
+    "1.5 points",
+    alone=True,
+    predicted_from=TRADINGVIEW_FORECAST,
+    kind_decimals=1,
 )
 # Canada's CPI: TradingView's forecast, noticeable from 0.1pp, the print's own step and its median
 # miss; the actual rounded to that step before its kind is read. No market signed, so no live link
@@ -1967,6 +1980,19 @@ JOLTS_FLOW = TradingViewFlow(
     surprise_rule=JOLTS_SURPRISE_RULE,
     lesser=True,
 )
+UMICH_FLOW = TradingViewFlow(
+    UMICH_EVENT_TYPE,
+    UNITED_STATES,
+    NEW_YORK,
+    50,
+    "umich",
+    "UMich",
+    (sources.US_UMICH,),
+    POINTS,
+    "Michigan sentiment releases",
+    surprise_rule=UMICH_SURPRISE_RULE,
+    lesser=True,
+)
 RETAIL_FLOW = LevelFlow(
     RETAIL_EVENT_TYPE,
     4,
@@ -2344,6 +2370,7 @@ EVENT_FLOWS: list[EventFlow] = [
     HOUSING_FLOW,
     DURABLE_FLOW,
     JOLTS_FLOW,
+    UMICH_FLOW,
 ]
 # China's flows: each reads its days alone on the weekday it reacts on, without the others' days
 # (docs/steps/china.md).
@@ -2354,6 +2381,7 @@ US_RELEASE_FLOWS: tuple[EventFlow, ...] = (
     HOUSING_FLOW,
     DURABLE_FLOW,
     JOLTS_FLOW,
+    UMICH_FLOW,
 )
 # Lesser flows that share each other's days, each group within itself.
 SHARING_GROUPS = (CHINA_FLOWS, US_RELEASE_FLOWS)

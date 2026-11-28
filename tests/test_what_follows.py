@@ -2133,13 +2133,52 @@ def test_a_job_openings_release_is_read_at_its_thousand_and_a_durable_day_is_lef
     assert JOLTS.lesser and JOLTS in study.ALONE_FOLLOWED
 
 
-@pytest.mark.parametrize("at", [time(10, 0), time(11, 0)])
-def test_a_job_openings_release_at_10_or_11_reacts_on_that_day_s_new_york_and_frankfurt_close(
-    tmp_db: Path, at: time
+UMICH = flows.UMICH_FLOW
+
+
+def test_a_michigan_release_is_above_from_1_5_points_and_a_job_openings_day_is_left_out_of_both(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, weekday_closes: Callable[..., None]
 ) -> None:
-    # given a job openings release stamped 10:00 New York, or 11:00 as TradingView stamps some
-    # summers of 2014 and 2015
-    (event,) = _store_ppi([date(2014, 7, 8)], [(4.64, 4.53)], at, JOLTS)
+    # given four Michigan sentiment releases at 10:00 New York, the first on a job openings day;
+    # the others 1.5 points over the forecast, 1.44 over (1.4 once rounded to the print's step) and
+    # 1.5 under; and the S&P 500's and the DAX's closes
+    monkeypatch.setattr(
+        study, "MVP_PRICE_SERIES", {m: study.MVP_PRICE_SERIES[m] for m in ("SPY / ES", "DAX")}
+    )
+    days = [date(2024, 1, 12), date(2024, 2, 2), date(2024, 3, 15), date(2024, 4, 12)]
+    prints = [(78.8, 78.1), (80.5, 79.0), (78.04, 76.6), (77.5, 79.0)]
+    events = _store_ppi(days, prints, time(10, 0), UMICH)
+    (jolts,) = _store_ppi([days[0]], [(7.8, 7.6)], time(10, 0), JOLTS)
+    weekday_closes(("SPY / ES", "DAX"), date(2024, 1, 1), date(2024, 4, 30))
+
+    # when each flow's shared releases and kinds are read
+    shared = study.shared_by_market(UMICH)
+    alone = study.lone_release_kinds(UMICH)
+    jolts_alone = study.lone_release_kinds(JOLTS)
+
+    # then the shared day's release is in neither flow's table; the others are above, as expected
+    # and below
+    assert shared == {"SPY / ES": {events[0].event_id}, "DAX": {events[0].event_id}}
+    assert [alone.get(e.event_id) for e in events] == [None, ABOVE, AS_EXPECTED, BELOW]
+    assert jolts.event_id not in jolts_alone
+    assert UMICH.lesser and UMICH in study.ALONE_FOLLOWED
+
+
+@pytest.mark.parametrize(
+    ("flow", "at", "prints"),
+    [
+        (JOLTS, time(10, 0), (4.64, 4.53)),
+        (JOLTS, time(11, 0), (4.64, 4.53)),
+        (UMICH, time(10, 30), (93.6, 91.0)),
+        (UMICH, time(11, 0), (93.6, 91.0)),
+    ],
+)
+def test_a_us_release_at_10_to_11_reacts_on_that_day_s_new_york_and_frankfurt_close(
+    tmp_db: Path, flow: flows.TradingViewFlow, at: time, prints: tuple[float, float]
+) -> None:
+    # given a release stamped 10:00 New York, or 10:30 or 11:00 as TradingView stamps some of
+    # 2014's and 2015's
+    (event,) = _store_ppi([date(2014, 7, 8)], [prints], at, flow)
 
     # when its reaction days are read
     days = {
@@ -2175,6 +2214,7 @@ def test_a_us_release_stamped_an_hour_late_reacts_on_that_day_s_new_york_and_fra
         (HOUSING, ((1.4, 1.3), (1.3, 1.3), (1.2, 1.3))),
         (DURABLE, ((1.8, 1.0), (1.7, 1.0), (0.2, 1.0))),
         (JOLTS, ((7.8, 7.6), (7.6, 7.6), (7.4, 7.6))),
+        (UMICH, ((73.0, 71.0), (71.5, 71.0), (69.0, 71.0))),
     ],
 )
 def test_follows_for_a_us_release_prints_its_lone_releases_and_the_page_s_cells_are_its_lines(

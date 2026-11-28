@@ -1788,6 +1788,32 @@ def test_job_openings_are_stored_at_10_in_millions_of_their_own_event_type(
     assert [round(s.surprise, 3) for s in surprises] == [-0.063, -0.219]
 
 
+def test_michigan_sentiment_is_stored_at_10_in_points_of_its_own_event_type(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # given a quarter of the US calendar with two preliminary Michigan readings at 10:00 New York,
+    # in index points, and a third not yet out
+    title = sources.TRADINGVIEW_ROWS[sources.US_UMICH].title
+    rows = [
+        _flash_row(title, "2026-07-10T14:00:00.000Z", 61.8, 61.5, country="US"),
+        _flash_row(title, "2026-08-14T14:00:00.000Z", 58.6, 62.0, country="US"),
+        _flash_row(title, "2026-09-11T14:00:00.000Z", None, 58.0, country="US"),
+    ]
+    _tradingview_quarter(monkeypatch, tmp_path, "US", rows)
+
+    # when the flow's events are stored and their actuals paired with TradingView's forecast
+    stored, actuals, surprises = _stored_with_surprises(flows.UMICH_FLOW)
+
+    # then the two out are stored at 10:00 New York under Michigan's event type, in points, each
+    # surprise the actual less the forecast
+    assert [e.event_ts.replace(tzinfo=UTC).astimezone(sources.NEW_YORK).time() for e in stored] == [
+        time(10, 0)
+    ] * 2
+    assert {e.event_type for e in stored} == {flows.UMICH_EVENT_TYPE}
+    assert {a.unit for a in actuals} == {flows.POINTS}
+    assert [round(s.surprise, 1) for s in surprises] == [0.3, -3.4]
+
+
 def test_housing_starts_are_read_in_millions_whatever_the_scale_label_and_raw_counts_say(
     tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
