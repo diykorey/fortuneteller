@@ -313,6 +313,7 @@ def test_load_releases_prints_count_range_and_skipped_months(
                 (sources.US_PPI, 13, 13),
                 (sources.US_HOUSING, 19, 13),
                 (sources.US_DURABLE, 26, 13),
+                (sources.US_JOLTS, 4, 15),
             )
         },
     }
@@ -469,8 +470,9 @@ def test_load_releases_prints_count_range_and_skipped_months(
     report += "loaded 1 producer price releases, 2025-02-13 … 2025-02-13\n"
     report += "loaded 1 housing starts releases, 2025-02-19 … 2025-02-19\n"
     report += "loaded 1 durable goods releases, 2025-02-26 … 2025-02-26\n"
+    report += "loaded 1 job openings releases, 2025-02-04 … 2025-02-04\n"
     assert capsys.readouterr().out == report * 2
-    assert db.count_rows("event_instances", con=db.get_connection()) == 63
+    assert db.count_rows("event_instances", con=db.get_connection()) == 64
 
 
 def test_load_releases_stores_nothing_when_any_flow_fails(

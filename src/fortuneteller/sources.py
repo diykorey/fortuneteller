@@ -368,6 +368,8 @@ US_PPI = "us_ppi"
 US_HOUSING = "us_housing"
 # US durable goods orders, month on month in percent, the headline (docs/steps/us-releases.md).
 US_DURABLE = "us_durable"
+# US job openings (JOLTS), in millions (docs/steps/us-releases.md).
+US_JOLTS = "us_jolts"
 NOWCAST = "nowcast"
 ACTUAL = "actual"
 # The chart series step 4 reads, by name in the file; the PCE series are left out.
@@ -974,6 +976,8 @@ US_PPI_FROM = date(2013, 1, 1)
 US_HOUSING_FROM = date(2013, 1, 1)
 # Checked 2026-11-28: durable goods' forecasts from 2013-03-26.
 US_DURABLE_FROM = date(2013, 1, 1)
+# Checked 2026-11-28: job openings' forecasts from 2014-07-08.
+US_JOLTS_FROM = date(2014, 1, 1)
 TRADINGVIEW_ROWS = {
     EURO_CORE: TradingViewRow("EU", "Core Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
     EURO_HEADLINE: TradingViewRow("EU", "Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
@@ -993,6 +997,7 @@ TRADINGVIEW_ROWS = {
         "US", "Housing Starts", US_HOUSING_FROM, NEW_YORK, thousands_above=100
     ),
     US_DURABLE: TradingViewRow("US", "Durable Goods Orders MoM", US_DURABLE_FROM, NEW_YORK),
+    US_JOLTS: TradingViewRow("US", "JOLTs Job Openings", US_JOLTS_FROM, NEW_YORK),
 }
 
 
