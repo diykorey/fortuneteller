@@ -123,6 +123,18 @@ own.)
   2020-02-19), Brent on 2014-02-19, and Shanghai on its New Year holiday (2015-02-18,
   2024-02-16). So
   `ppi`'s header loses one release, 147 to 146.
+
+  *Amended 2026-11-28, in step 3, before `durable`'s table was read:* `follows: 146 durable goods
+  releases 2013-03-26 … 2026-11-25: 57 above, 52 as expected, 37 below`, against the hand count's
+  125, with 165 loaded, every one with a forecast; `housing`'s 149: 43 / 51 / 55, against 123; and
+  `ppi`'s 146 unchanged, against 118. Read by step 1's rule: of durable goods' releases on a day
+  with a flow that is not lesser, the header keeps 12 on a core PCE day, 6 on an ECB day, 3 on a
+  Fed day, 3 on a GDP day and 1 on a CPI day, and leaves out 19, on days shared in every market
+  with core PCE (11), GDP (7), the ECB (4) or the Fed (1), some with two. It shares three days with
+  the other two. 2026-04-29, with housing starts and the Fed, is left out of both headers, so
+  `housing` loses one, 150 to 149. 2026-02-18, with housing starts, is kept in both: Shanghai is
+  on its New Year holiday. 2019-03-13, with producer prices, is kept in both: Coinbase has no close
+  yet. So `ppi` keeps 146, though its tables change in every market but Coinbase.
 - **The bars, unchanged:** rung 1's `raw-move` (*moves*: a median move ratio ≥ 1.10 to ordinary
   days and p < 0.01); step 4's `surprise` (*tracks*: rank correlation p < 0.01 and the expected
   way on ≥ 60% of noticeable surprises); `predict`'s walk-forward (*holds*: right on ≥ 60% of ≥ 30
@@ -215,6 +227,30 @@ without a forecast; every actual and forecast stored between 0.88 and 1.80 milli
 
 - **First prints:** 154 of 157, as counted before the step; the three above equal the Census
   Bureau's first release.
+
+**Step 3, done 2026-11-28.** The tests pass. The comparison was run on step 2's copy, with
+`durable` loaded into it (165 releases, 2013-03-26 to 2026-11-25; 165 surprises, every release
+with a forecast; actuals from −18.2% to 22.6%, the large ones aircraft months).
+- **The header:** `follows --event durable` prints the amended one above, 146: 57 / 52 / 37;
+  `housing` 149: 43 / 51 / 55; `ppi` 146: 66 / 20 / 60.
+- **The diff:** with the three flows' lines and the chance lines dropped, it is empty. *Ask* gains
+  `durable`'s cells; the scoreboard counts 48 events, from 47.
+- **The rebuild:** 1,112 s (`scoreboard`'s `rebuild` line), timed while the test suite ran
+  beside it, under the evening job's 60 minutes.
+- **The threshold:** read again from the 163 releases with a forecast to 2026-09-30, the median
+  miss is 1.2 pp, as above; every row is in percent, so *above* stays at 0.8 pp.
+- **By hand**, against the Census Bureau's advance report:
+
+  | Release | Month | Census | Ours | Forecast | Kind |
+  | --- | --- | --- | --- | --- | --- |
+  | 2013-03-26 | February 2013 | +5.7% ([Census](https://census.gov/manufacturing/m3/historical_data/pressreleases/adv/2013/feb13adv.pdf)) | 5.7 | 2.5 | *above* (+3.2) |
+  | 2020-04-24 | March 2020 | −14.4% ([First Trust](https://ftportfolios.com/Commentary/EconomicResearch/2020/4/24/new-orders-for-durable-goods-declined-14.4percent-in-march)) | −14.4 | −11.9 | *below* (−2.5) |
+  | 2026-11-25 | October 2026 | +0.2% ([MHW](https://www.mhwmag.com/nuts-bolts/equipment-investment-off-to-a-slightly-slower-than-expected-start-to-q4/)) | 0.2 | 0.6 | *as expected* (−0.4) |
+
+- **First prints:** 149 of 162, as counted before the step; the three above equal the Census
+  Bureau's advance report.
+- **The seed row:** `Durable goods orders,3,both` in `data/seed/event_types.csv`, as amended in
+  step 1.
 
 ## How you know it is right
 

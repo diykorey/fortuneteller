@@ -2071,7 +2071,40 @@ def test_a_housing_release_s_kind_is_read_at_its_thousand_and_a_ppi_day_is_left_
     assert HOUSING.lesser and HOUSING in study.ALONE_FOLLOWED
 
 
-@pytest.mark.parametrize(("flow", "actual", "forecast"), [(PPI, -0.6, -0.2), (HOUSING, 1.0, 1.1)])
+DURABLE = flows.DURABLE_FLOW
+
+
+def test_a_durable_goods_release_is_above_from_0_8pp_and_a_housing_day_is_left_out_of_both(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, weekday_closes: Callable[..., None]
+) -> None:
+    # given four durable goods releases at 08:30 New York, the first on a housing starts day; the
+    # others 0.8pp over the forecast, 0.74 over (0.7 once rounded to the print's step) and 0.8
+    # under; and the S&P 500's and the DAX's closes
+    monkeypatch.setattr(
+        study, "MVP_PRICE_SERIES", {m: study.MVP_PRICE_SERIES[m] for m in ("SPY / ES", "DAX")}
+    )
+    days = [date(2024, 1, 18), date(2024, 2, 27), date(2024, 3, 26), date(2024, 4, 24)]
+    prints = [(2.0, 1.0), (1.8, 1.0), (1.74, 1.0), (0.2, 1.0)]
+    events = _store_ppi(days, prints, flow=DURABLE)
+    (housing,) = _store_ppi([days[0]], [(1.5, 1.3)], flow=HOUSING)
+    weekday_closes(("SPY / ES", "DAX"), date(2024, 1, 1), date(2024, 4, 30))
+
+    # when each flow's shared releases and kinds are read
+    shared = study.shared_by_market(DURABLE)
+    alone = study.lone_release_kinds(DURABLE)
+    housing_alone = study.lone_release_kinds(HOUSING)
+
+    # then the shared day's release is in neither flow's table; the others are above, as expected
+    # and below
+    assert shared == {"SPY / ES": {events[0].event_id}, "DAX": {events[0].event_id}}
+    assert [alone.get(e.event_id) for e in events] == [None, ABOVE, AS_EXPECTED, BELOW]
+    assert housing.event_id not in housing_alone
+    assert DURABLE.lesser and DURABLE in study.ALONE_FOLLOWED
+
+
+@pytest.mark.parametrize(
+    ("flow", "actual", "forecast"), [(PPI, -0.6, -0.2), (HOUSING, 1.0, 1.1), (DURABLE, 2.0, 1.0)]
+)
 def test_a_us_release_stamped_an_hour_late_reacts_on_that_day_s_new_york_and_frankfurt_close(
     tmp_db: Path, flow: flows.TradingViewFlow, actual: float, forecast: float
 ) -> None:
@@ -2092,6 +2125,7 @@ def test_a_us_release_stamped_an_hour_late_reacts_on_that_day_s_new_york_and_fra
     [
         (PPI, ((0.3, 0.2), (0.2, 0.2), (0.1, 0.2))),
         (HOUSING, ((1.4, 1.3), (1.3, 1.3), (1.2, 1.3))),
+        (DURABLE, ((1.8, 1.0), (1.7, 1.0), (0.2, 1.0))),
     ],
 )
 def test_follows_for_a_us_release_prints_its_lone_releases_and_the_page_s_cells_are_its_lines(
