@@ -62,6 +62,7 @@ TRADE_EVENT_TYPE = "Trade data"
 PPI_EVENT_TYPE = "Producer prices"
 HOUSING_EVENT_TYPE = "Real-estate / housing data"
 DURABLE_EVENT_TYPE = "Durable goods orders"
+JOLTS_EVENT_TYPE = "Job openings"
 INVESTOR_SURVEY_EVENT_TYPE = "Investor sentiment survey"
 BUSINESS_SURVEY_EVENT_TYPE = "Business climate survey"
 UNITED_STATES = "United States"
@@ -746,6 +747,18 @@ DURABLE_SURPRISE_RULE = SurpriseRule(
     alone=True,
     predicted_from=TRADINGVIEW_FORECAST,
     kind_decimals=1,
+)
+# US job openings: labour news, so the jobs report's signs; noticeable from 0.14m, two thirds of the
+# forecast's median miss, the actual read at the print's step of a thousand jobs
+# (docs/steps/us-releases.md).
+JOLTS_SURPRISE_RULE = SurpriseRule(
+    ((sources.US_JOLTS, TRADINGVIEW_FORECAST),),
+    NFP_EXPECTED_SIGN,
+    0.14,
+    "0.14m",
+    alone=True,
+    predicted_from=TRADINGVIEW_FORECAST,
+    kind_decimals=3,
 )
 # Canada's CPI: TradingView's forecast, noticeable from 0.1pp, the print's own step and its median
 # miss; the actual rounded to that step before its kind is read. No market signed, so no live link
@@ -1941,6 +1954,19 @@ DURABLE_FLOW = TradingViewFlow(
     surprise_rule=DURABLE_SURPRISE_RULE,
     lesser=True,
 )
+JOLTS_FLOW = TradingViewFlow(
+    JOLTS_EVENT_TYPE,
+    UNITED_STATES,
+    NEW_YORK,
+    49,
+    "jolts",
+    "JOLTS",
+    (sources.US_JOLTS,),
+    MILLIONS,
+    "job openings releases",
+    surprise_rule=JOLTS_SURPRISE_RULE,
+    lesser=True,
+)
 RETAIL_FLOW = LevelFlow(
     RETAIL_EVENT_TYPE,
     4,
@@ -2317,12 +2343,18 @@ EVENT_FLOWS: list[EventFlow] = [
     PPI_FLOW,
     HOUSING_FLOW,
     DURABLE_FLOW,
+    JOLTS_FLOW,
 ]
 # China's flows: each reads its days alone on the weekday it reacts on, without the others' days
 # (docs/steps/china.md).
 CHINA_FLOWS: tuple[EventFlow, ...] = (CN_CPI_FLOW, CN_PMI_FLOW, CN_IP_FLOW, CN_TRADE_FLOW)
 # The US releases with forecasts: lesser, each without the others' days (docs/steps/us-releases.md).
-US_RELEASE_FLOWS: tuple[EventFlow, ...] = (PPI_FLOW, HOUSING_FLOW, DURABLE_FLOW)
+US_RELEASE_FLOWS: tuple[EventFlow, ...] = (
+    PPI_FLOW,
+    HOUSING_FLOW,
+    DURABLE_FLOW,
+    JOLTS_FLOW,
+)
 # Lesser flows that share each other's days, each group within itself.
 SHARING_GROUPS = (CHINA_FLOWS, US_RELEASE_FLOWS)
 

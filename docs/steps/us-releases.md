@@ -135,6 +135,20 @@ own.)
   `housing` loses one, 150 to 149. 2026-02-18, with housing starts, is kept in both: Shanghai is
   on its New Year holiday. 2019-03-13, with producer prices, is kept in both: Coinbase has no close
   yet. So `ppi` keeps 146, though its tables change in every market but Coinbase.
+
+  *Amended 2026-11-28, in step 4, before `jolts`'s table was read:* `follows: 123 job openings
+  releases 2014-07-08 … 2026-11-03: 46 above, 48 as expected, 29 below`, against the hand count's
+  123: 44 / 49 / 30, with 148 loaded and 143 with a forecast; `housing` 149, `durable` 146 and
+  `ppi` 146 unchanged, against 119, 125 and 118. The count is the same but the set is not. It adds
+  2026-11-03, *above*, after the cached quarters. It leaves out 20 days shared in every market:
+  with the euro area's flash inflation (11, a flow the hand count left out), ISM (11), the Fed
+  (2023-02-01, 2023-11-01, 2024-05-01), the ECB (2026-02-05), and core PCE and durable goods
+  (2026-03-13), some with two. Step 1's rule keeps 3 on an ISM day, 2 on a flash inflation day,
+  1 on a retail sales day and 1 on an ECB day. It shares four days with housing starts
+  (2017-03-16, 2018-03-16, 2019-12-17, 2020-01-17); all four stay in both headers, since Coinbase
+  has no close yet, but leave housing's tables in every other market. 2019-06-11's producer prices
+  share Frankfurt's and Zurich's close with the day before's job openings, those markets shut on
+  Whit Monday, so `ppi`'s tables change there.
 - **The bars, unchanged:** rung 1's `raw-move` (*moves*: a median move ratio ≥ 1.10 to ordinary
   days and p < 0.01); step 4's `surprise` (*tracks*: rank correlation p < 0.01 and the expected
   way on ≥ 60% of noticeable surprises); `predict`'s walk-forward (*holds*: right on ≥ 60% of ≥ 30
@@ -251,6 +265,31 @@ with a forecast; actuals from −18.2% to 22.6%, the large ones aircraft months)
   Bureau's advance report.
 - **The seed row:** `Durable goods orders,3,both` in `data/seed/event_types.csv`, as amended in
   step 1.
+
+**Step 4, done 2026-11-28.** The tests pass. The comparison was run on step 3's copy, with `jolts`
+loaded into it (148 releases, 2014-07-08 to 2026-11-03; 143 surprises, the rest without a
+forecast; every actual between 4.64 and 11.55 million).
+- **The header:** `follows --event jolts` prints the amended one above, 123: 46 / 48 / 29; the
+  other three's are as in step 3.
+- **The diff:** with the four flows' lines and the chance lines dropped, it is empty. *Ask* gains
+  `jolts`'s cells; the scoreboard counts 49 events, from 48.
+- **The rebuild:** 1,135 s (`scoreboard`'s `rebuild` line), timed while the test suite ran
+  beside it, under the evening job's 60 minutes.
+- **The hour:** 137 releases are stamped 10:00 New York and 11, in the summers of 2014 and 2015,
+  11:00. Both are before Frankfurt's close, so both react on that day's close, as tested.
+- **The threshold:** read again from the 143 releases with a forecast to 2026-09-30, the median
+  miss is 0.21 m, as above; every row is in millions, so *above* stays at 0.14 m.
+- **By hand**, against the BLS's first release:
+
+  | Release | Month | BLS | Ours | Forecast | Kind |
+  | --- | --- | --- | --- | --- | --- |
+  | 2014-07-08 | May 2014 | 4.6 million ([BLS](https://www.bls.gov/news.release/archives/jolts_07082014.htm)) | 4.64 | 4.53 | *as expected* (+0.11) |
+  | 2020-06-09 | April 2020 | 5.0 million, 5.046 to the thousand ([BLS](https://www.bls.gov/news.release/archives/jolts_06092020.htm), [Haver](https://www.haver.com/articles/archive-economy-u-s-jolts-the-job-market-shuts-down-in-april)) | 5.046 | 5.0 | *as expected* (+0.046) |
+  | 2026-11-03 | September 2026 | 7.523 million ([Elliott Wave Monitor](https://elliottwavemonitor.com/en/us-jolts-job-openings-rise-to-7523-million-beating-forecast-by-423000/)) | 7.523 | 7.1 | *above* (+0.423) |
+
+- **First prints:** 145 of 147, as counted before the step; the three above equal the first
+  release.
+- **The seed row:** `Job openings,3,both` in `data/seed/event_types.csv`, as amended in step 1.
 
 ## How you know it is right
 

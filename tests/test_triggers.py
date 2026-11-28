@@ -681,7 +681,9 @@ def test_a_chinese_trigger_is_answered_not_refused(
     assert not any("is not one of" in line for line in lines)
 
 
-@pytest.mark.parametrize("flow", [flows.PPI_FLOW, flows.HOUSING_FLOW, flows.DURABLE_FLOW])
+@pytest.mark.parametrize(
+    "flow", [flows.PPI_FLOW, flows.HOUSING_FLOW, flows.DURABLE_FLOW, flows.JOLTS_FLOW]
+)
 def test_a_us_release_trigger_is_answered_for_its_kind(
     tmp_db: Path, one_market: None, flow: flows.TradingViewFlow
 ) -> None:
