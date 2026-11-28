@@ -1708,3 +1708,57 @@ def test_two_months_of_producer_prices_published_at_once_are_one_event_the_newer
         ("2025-12", flows.PPI_EVENT_TYPE),
     ]
     assert [round(r.surprise, 2) for r in rows_out] == [0.0, 0.3]
+
+
+def test_housing_starts_are_stored_at_their_hour_in_millions_of_its_own_event_type(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # given a quarter of the US calendar with two housing starts releases at 08:30 New York, in
+    # millions of homes a year, and a third not yet out
+    title = sources.TRADINGVIEW_ROWS[sources.US_HOUSING].title
+    rows = [
+        _flash_row(title, "2026-07-17T12:30:00.000Z", 1.427, 1.31, country="US"),
+        _flash_row(title, "2026-08-18T12:30:00.000Z", 1.239, 1.35, country="US"),
+        _flash_row(title, "2026-09-17T12:30:00.000Z", None, 1.31, country="US"),
+    ]
+    _tradingview_quarter(monkeypatch, tmp_path, "US", rows)
+
+    # when the flow's events are stored and their actuals paired with TradingView's forecast
+    stored, actuals, surprises = _stored_with_surprises(flows.HOUSING_FLOW)
+
+    # then the two out are stored at 08:30 New York under housing's event type, in millions, each
+    # surprise the actual less the forecast
+    assert [e.event_ts.replace(tzinfo=UTC).astimezone(sources.NEW_YORK).time() for e in stored] == [
+        time(8, 30)
+    ] * 2
+    assert {e.event_type for e in stored} == {flows.HOUSING_EVENT_TYPE}
+    assert {a.unit for a in actuals} == {flows.MILLIONS}
+    assert [round(s.surprise, 3) for s in surprises] == [0.117, -0.111]
+
+
+def test_housing_starts_are_read_in_millions_whatever_the_scale_label_and_raw_counts_say(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # given a US quarter with four housing starts releases, as TradingView gives them: one shown in
+    # thousands, one in millions, one in thousands though labelled millions, and one whose raw
+    # forecast count is a thousand times too big
+    title = sources.TRADINGVIEW_ROWS[sources.US_HOUSING].title
+    shown = [
+        ("2013-03-19T12:30:00.000Z", 917, 880, "K", 917_000, 880_000),
+        ("2014-01-17T13:30:00.000Z", 0.999, 0.99, "M", 999_000, 990_000),
+        ("2014-10-17T12:30:00.000Z", 1017, 1010, "K", 1_017_000, 1_010_000_000),
+        ("2015-07-17T13:30:00.000Z", 1174, 1110, "M", 1_174_000, 1_110_000),
+    ]
+    rows = [
+        _flash_row(title, when, actual, forecast, country="US")
+        | {"scale": scale, "actualRaw": actual_raw, "forecastRaw": forecast_raw}
+        for when, actual, forecast, scale, actual_raw, forecast_raw in shown
+    ]
+    _tradingview_quarter(monkeypatch, tmp_path, "US", rows)
+
+    # when the flow's events are stored and their actuals paired with TradingView's forecast
+    _, actuals, surprises = _stored_with_surprises(flows.HOUSING_FLOW)
+
+    # then each is in millions
+    assert [a.value for a in actuals] == [0.917, 0.999, 1.017, 1.174]
+    assert [round(s.surprise, 3) for s in surprises] == [0.037, 0.009, 0.007, 0.064]
