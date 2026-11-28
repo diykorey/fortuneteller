@@ -2102,6 +2102,54 @@ def test_a_durable_goods_release_is_above_from_0_8pp_and_a_housing_day_is_left_o
     assert DURABLE.lesser and DURABLE in study.ALONE_FOLLOWED
 
 
+JOLTS = flows.JOLTS_FLOW
+
+
+def test_a_job_openings_release_is_read_at_its_thousand_and_a_durable_day_is_left_out_of_both(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, weekday_closes: Callable[..., None]
+) -> None:
+    # given four job openings releases at 10:00 New York, the first on a durable goods day; the
+    # others 0.1395m over the forecast (0.140 once rounded half up to the print's thousand), 0.1394
+    # over (0.139) and 0.14 under; and the S&P 500's and the DAX's closes
+    monkeypatch.setattr(
+        study, "MVP_PRICE_SERIES", {m: study.MVP_PRICE_SERIES[m] for m in ("SPY / ES", "DAX")}
+    )
+    days = [date(2024, 1, 26), date(2024, 2, 6), date(2024, 3, 6), date(2024, 4, 2)]
+    prints = [(7.8, 7.6), (7.7395, 7.6), (7.7394, 7.6), (7.46, 7.6)]
+    events = _store_ppi(days, prints, time(10, 0), JOLTS)
+    (durable,) = _store_ppi([days[0]], [(2.0, 1.0)], flow=DURABLE)
+    weekday_closes(("SPY / ES", "DAX"), date(2024, 1, 1), date(2024, 4, 30))
+
+    # when each flow's shared releases and kinds are read
+    shared = study.shared_by_market(JOLTS)
+    alone = study.lone_release_kinds(JOLTS)
+    durable_alone = study.lone_release_kinds(DURABLE)
+
+    # then the shared day's release is in neither flow's table; the others are above, as expected
+    # and below
+    assert shared == {"SPY / ES": {events[0].event_id}, "DAX": {events[0].event_id}}
+    assert [alone.get(e.event_id) for e in events] == [None, ABOVE, AS_EXPECTED, BELOW]
+    assert durable.event_id not in durable_alone
+    assert JOLTS.lesser and JOLTS in study.ALONE_FOLLOWED
+
+
+@pytest.mark.parametrize("at", [time(10, 0), time(11, 0)])
+def test_a_job_openings_release_at_10_or_11_reacts_on_that_day_s_new_york_and_frankfurt_close(
+    tmp_db: Path, at: time
+) -> None:
+    # given a job openings release stamped 10:00 New York, or 11:00 as TradingView stamps some
+    # summers of 2014 and 2015
+    (event,) = _store_ppi([date(2014, 7, 8)], [(4.64, 4.53)], at, JOLTS)
+
+    # when its reaction days are read
+    days = {
+        m: study.first_reaction_day(event, study.MVP_PRICE_SERIES[m]) for m in ("SPY / ES", "DAX")
+    }
+
+    # then New York and Frankfurt both carry it that day
+    assert days == {"SPY / ES": date(2014, 7, 8), "DAX": date(2014, 7, 8)}
+
+
 @pytest.mark.parametrize(
     ("flow", "actual", "forecast"), [(PPI, -0.6, -0.2), (HOUSING, 1.0, 1.1), (DURABLE, 2.0, 1.0)]
 )
@@ -2126,6 +2174,7 @@ def test_a_us_release_stamped_an_hour_late_reacts_on_that_day_s_new_york_and_fra
         (PPI, ((0.3, 0.2), (0.2, 0.2), (0.1, 0.2))),
         (HOUSING, ((1.4, 1.3), (1.3, 1.3), (1.2, 1.3))),
         (DURABLE, ((1.8, 1.0), (1.7, 1.0), (0.2, 1.0))),
+        (JOLTS, ((7.8, 7.6), (7.6, 7.6), (7.4, 7.6))),
     ],
 )
 def test_follows_for_a_us_release_prints_its_lone_releases_and_the_page_s_cells_are_its_lines(
