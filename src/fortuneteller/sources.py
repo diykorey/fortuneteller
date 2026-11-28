@@ -366,6 +366,8 @@ CN_EXPORTS = "cn_exports"
 US_PPI = "us_ppi"
 # US housing starts, new homes begun at a yearly rate in millions (docs/steps/us-releases.md).
 US_HOUSING = "us_housing"
+# US durable goods orders, month on month in percent, the headline (docs/steps/us-releases.md).
+US_DURABLE = "us_durable"
 NOWCAST = "nowcast"
 ACTUAL = "actual"
 # The chart series step 4 reads, by name in the file; the PCE series are left out.
@@ -970,6 +972,8 @@ CH_CPI_FROM = date(2008, 1, 1)
 US_PPI_FROM = date(2013, 1, 1)
 # Checked 2026-11-28: housing starts' forecasts from 2013-03-19.
 US_HOUSING_FROM = date(2013, 1, 1)
+# Checked 2026-11-28: durable goods' forecasts from 2013-03-26.
+US_DURABLE_FROM = date(2013, 1, 1)
 TRADINGVIEW_ROWS = {
     EURO_CORE: TradingViewRow("EU", "Core Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
     EURO_HEADLINE: TradingViewRow("EU", "Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
@@ -988,6 +992,7 @@ TRADINGVIEW_ROWS = {
     US_HOUSING: TradingViewRow(
         "US", "Housing Starts", US_HOUSING_FROM, NEW_YORK, thousands_above=100
     ),
+    US_DURABLE: TradingViewRow("US", "Durable Goods Orders MoM", US_DURABLE_FROM, NEW_YORK),
 }
 
 

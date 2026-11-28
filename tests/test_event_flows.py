@@ -1736,6 +1736,32 @@ def test_housing_starts_are_stored_at_their_hour_in_millions_of_its_own_event_ty
     assert [round(s.surprise, 3) for s in surprises] == [0.117, -0.111]
 
 
+def test_durable_goods_are_stored_at_their_hour_in_percent_of_their_own_event_type(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # given a quarter of the US calendar with two durable goods releases at 08:30 New York, month on
+    # month in percent, one a Boeing month's 22.6, and a third not yet out
+    title = sources.TRADINGVIEW_ROWS[sources.US_DURABLE].title
+    rows = [
+        _flash_row(title, "2026-07-27T12:30:00.000Z", 22.6, 1.0, country="US"),
+        _flash_row(title, "2026-08-26T12:30:00.000Z", -0.5, 0.3, country="US"),
+        _flash_row(title, "2026-09-25T12:30:00.000Z", None, 0.3, country="US"),
+    ]
+    _tradingview_quarter(monkeypatch, tmp_path, "US", rows)
+
+    # when the flow's events are stored and their actuals paired with TradingView's forecast
+    stored, actuals, surprises = _stored_with_surprises(flows.DURABLE_FLOW)
+
+    # then the two out are stored at 08:30 New York under durable goods' event type, in percent,
+    # each surprise the actual less the forecast
+    assert [e.event_ts.replace(tzinfo=UTC).astimezone(sources.NEW_YORK).time() for e in stored] == [
+        time(8, 30)
+    ] * 2
+    assert {e.event_type for e in stored} == {flows.DURABLE_EVENT_TYPE}
+    assert {a.unit for a in actuals} == {flows.PERCENT}
+    assert [round(s.surprise, 1) for s in surprises] == [21.6, -0.8]
+
+
 def test_housing_starts_are_read_in_millions_whatever_the_scale_label_and_raw_counts_say(
     tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
