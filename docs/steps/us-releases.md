@@ -366,3 +366,82 @@ signs of other flows or the front page's areas.
   2026-11-28, in step 1:* a row each for `ppi`, `durable`, `jolts` and `umich`; see *Which row*.)
 - **Docs, each step:** this spec's note, `docs/schema.md` (the event types filled), the glossary,
   status, the changelog. **Results:** here, `docs/mvp-results.md`, the roadmap row.
+
+## Results
+
+*2026-11-28.* Every number is in [the evidence](us-releases-steps.txt), each command's whole output
+for the five flows. The run used step 5's copy of the store (closes to 2026-11-27), with all five
+flows loaded one per step. The judged tables are step 5's. The comparisons that kept every other
+flow unchanged are in each step's note above.
+
+**In plain words:** five more US reports with a forecast were added: producer prices, housing
+starts, durable goods orders, job openings and Michigan's consumer sentiment. Each was counted
+only on days no bigger report shares. None tells which way markets go. Nothing holds when
+replayed in order, and every flow gives fewer answers than chance, from the close before and from
+the day's close alike. The expected outcome was wrong in one place: producer prices and job
+openings were expected to move the 2-year and 5-year yields more than usual, and on their days
+those yields move no more than on other days.
+
+- **The sources, the rows, the thresholds, the signs, the hours and the bars, unchanged by what a
+  run showed: right, with two dated amendments to the threshold and the event types.**
+  - *Housing starts' threshold:* 0.039 m, not 0.074 m. It was amended in step 2, before housing's
+    table was read: TradingView mixes thousands and millions, and the spec's median miss came from
+    the mixed rows.
+  - *The event types:* a new row each for four flows, amended in step 1.
+  - The other four thresholds were read again in their steps and stand.
+- **The headers: right, as amended,** each with its date and the days named before its table was
+  read (*The way to reach it*). After step 5, from `follows --event <flow>`:
+
+  | Flow | Header | The hand count's |
+  | --- | --- | --- |
+  | `ppi` | 141: 63 / 20 / 58 | 103 |
+  | `housing` | 144: 41 / 49 / 54 | 110 |
+  | `durable` | 146: 57 / 52 / 37 | 125 |
+  | `jolts` | 122: 46 / 47 / 29 | 119 |
+  | `umich` | 108: 29 / 44 / 35 | 60 |
+
+  The hand count misread step 1's rule, so it counts too few: the header keeps a release alone in
+  any market.
+- **The arithmetic: wrong in four of its ten kinds, not a finding.** The cells with 40 events of
+  their kind in a market (`follows`' *n*), against those expected:
+  - `ppi` *above*, 44, as expected; *below*, at most 39, expected 40.
+  - `housing` *below*, 44, not expected; *as expected*, at most 37, expected 40.
+  - `durable` *above* 45 and *as expected* 43, as expected.
+  - `jolts` *as expected*, 45, as expected; *above*, at most 38, expected 40.
+  - `umich`: none, as expected.
+
+  The cause is a release that is alone in the header but shared in most markets: a cell counts
+  only its market's lone releases. One cell reached 30 graded: durable goods *above*, gold over
+  the week, 7 right of 30, *doesn't hold*.
+- **`raw-move`: wrong for producer prices and job openings, right for the other three.**
+  - Producer prices' 96 days: the 2-year's median move 2.0 bp against 2.0 bp, ratio 1.00,
+    p 0.99; the 5-year's 1.00, p 0.51; both *doesn't*. Job openings' 113 days: 1.00, p 0.999,
+    and 0.96, p 0.57, both *doesn't*.
+  - Housing starts: no market *moves* (0 of 38). Durable goods: none. Michigan's 60 days:
+    one, aerospace and defence stocks (ITA, 1.44, p 0.0076), within the bar of 2.
+  - Outside the bar, recorded: job openings' days *move* the FTSE 100 (1.35, p 0.0100).
+- **`surprise`: right.** No market *tracks* on any flow (0 of 38 each). The nearest is producer
+  prices and the 2-year: rank correlation 0.30, p 0.0013, but the expected way on 52% of 73
+  noticeable surprises, *unclear*.
+- **`predict`, walk-forward: nothing holds, right.** Every row of `predict --event <flow>` is
+  *doesn't hold* or *too few*, so no live call is added.
+- **`follows`, on all history: no more answers than chance plus 2, right,** in all ten checks.
+  Answers from the close before, then from the reaction close (`--after-the-day`), against the
+  chance line (`follows`' last line):
+
+  | Flow | Answers | Chance |
+  | --- | --- | --- |
+  | `ppi` | 11 and 7 | 9.9 |
+  | `housing` | 7 and 5 | 10.3 |
+  | `durable` | 5 and 3 | 10.3 |
+  | `jolts` | 3 and 2 | 10.2 |
+  | `umich` | 9 and 9 | 10.1 |
+
+  `ppi`'s 11 is the only count above its chance line, within the limit of 11.9.
+- **Every existing row unchanged: right.** At each step, with the five flows' lines and the chance
+  lines dropped, the diff of every other flow's outputs and of `data.json` was empty. Step 1's one
+  exception, the jobs report's consensus fetched from TradingView when Nasdaq did not answer, was
+  Nasdaq's again in step 2's run. The five built earlier changed only by the days the new one
+  shares, as each step's amendment names.
+- **The rebuild:** 1,160 s after step 5, from 1,018 s before step 1 (`scoreboard`'s `rebuild` line).
+  It stays under the evening job's 60 minutes.
