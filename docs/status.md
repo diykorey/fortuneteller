@@ -12,6 +12,12 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+Step 64: the US releases with forecasts ([results](steps/us-releases.md#results)). Producer
+prices, housing starts, durable goods, job openings and Michigan sentiment, each against
+TradingView's forecast on its days alone: none tells which way markets go, nothing holds
+walk-forward. Against the expected outcome, producer prices and job openings do not move the
+short yields more than other days.
+
 Step 63: the 2-year yield ([results](steps/two-year-yield.md#results)). It rises after a jobs
 report above its forecast (69 of 105 right walk-forward) and after ISM above it (36 of 49); the
 jobs report's is called live from 2026-12-04. Nothing on retail sales or CPI, against the expected
@@ -59,14 +65,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 64: the US releases with forecasts** ([the spec](steps/us-releases.md)): producer
-  prices, housing starts, durable goods, job openings and Michigan sentiment, each against
-  TradingView's forecast, as lesser flows. Chosen by the owner 2026-11-27. Step 1, producer
-  prices, done: 147 releases alone, nothing else changed. Step 2, housing starts, done: 150
-  alone, read in millions whatever TradingView's scale says; `ppi` 146; nothing else changed.
-  Step 3, durable goods, done: 146 alone, `housing` 149; nothing else changed. Step 4, job
-  openings, done: 123 alone; nothing else changed. Step 5, Michigan sentiment, done: 108 alone,
-  the others' headers 141, 144, 146 and 122; nothing else changed. Next: step 6, the Results.
 - **Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md)): each weekday's
   big moves in our markets checked against our calls and guesses and explained from the news; the
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
@@ -162,7 +160,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 64's step 6, the Results. The Results of step 58, after the first Saturday under the schedule (2026-11-28), and of step 59
+The Results of step 58, after the first Saturday under the schedule (2026-11-28), and of step 59
 after that weekend; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
