@@ -682,7 +682,8 @@ def test_a_chinese_trigger_is_answered_not_refused(
 
 
 @pytest.mark.parametrize(
-    "flow", [flows.PPI_FLOW, flows.HOUSING_FLOW, flows.DURABLE_FLOW, flows.JOLTS_FLOW]
+    "flow",
+    [flows.PPI_FLOW, flows.HOUSING_FLOW, flows.DURABLE_FLOW, flows.JOLTS_FLOW, flows.UMICH_FLOW],
 )
 def test_a_us_release_trigger_is_answered_for_its_kind(
     tmp_db: Path, one_market: None, flow: flows.TradingViewFlow

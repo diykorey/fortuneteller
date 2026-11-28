@@ -370,6 +370,8 @@ US_HOUSING = "us_housing"
 US_DURABLE = "us_durable"
 # US job openings (JOLTS), in millions (docs/steps/us-releases.md).
 US_JOLTS = "us_jolts"
+# Michigan consumer sentiment, the preliminary reading, in index points (docs/steps/us-releases.md).
+US_UMICH = "us_umich"
 NOWCAST = "nowcast"
 ACTUAL = "actual"
 # The chart series step 4 reads, by name in the file; the PCE series are left out.
@@ -978,6 +980,8 @@ US_HOUSING_FROM = date(2013, 1, 1)
 US_DURABLE_FROM = date(2013, 1, 1)
 # Checked 2026-11-28: job openings' forecasts from 2014-07-08.
 US_JOLTS_FROM = date(2014, 1, 1)
+# Checked 2026-11-28: Michigan sentiment's forecasts from 2015-02-13.
+US_UMICH_FROM = date(2015, 1, 1)
 TRADINGVIEW_ROWS = {
     EURO_CORE: TradingViewRow("EU", "Core Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
     EURO_HEADLINE: TradingViewRow("EU", "Inflation Rate YoY Flash", EURO_FLASH_FROM, FRANKFURT),
@@ -998,6 +1002,7 @@ TRADINGVIEW_ROWS = {
     ),
     US_DURABLE: TradingViewRow("US", "Durable Goods Orders MoM", US_DURABLE_FROM, NEW_YORK),
     US_JOLTS: TradingViewRow("US", "JOLTs Job Openings", US_JOLTS_FROM, NEW_YORK),
+    US_UMICH: TradingViewRow("US", "Michigan Consumer Sentiment Prel", US_UMICH_FROM, NEW_YORK),
 }
 
 
