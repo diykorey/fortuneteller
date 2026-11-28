@@ -202,6 +202,7 @@ def test_the_page_asks_about_each_kind_the_store_answers(
         "chcpi",
         "ppi",
         "housing",
+        "durable",
         "cacpi",
         "cncpi",
         "cnpmi",
