@@ -574,6 +574,37 @@ def test_earnings_refresh_fetches_again_the_last_three_weeks_and_takes_the_last_
     assert script.weekdays()[-1] == date(2026, 11, 18)
 
 
+def test_the_refresh_fetches_every_older_filing_page_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given step 33's filing script, one member whose index lists an older page already saved
+    spec = importlib.util.spec_from_file_location(
+        "sec_8k_times", Path(__file__).parents[1] / "scripts" / "sec_8k_times.py"
+    )
+    assert spec is not None and spec.loader is not None
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    members = tmp_path / "dow.csv"
+    members.write_text("day,ticker\n2008-01-02,V\n")
+    (tmp_path / "CIK0001403161-submissions-001.json").write_text("{}")
+    asked: list[tuple[str, bool]] = []
+
+    def get(url: str, path: Path, again: bool = False) -> bytes:
+        asked.append((path.name, again))
+        if path.name == "company_tickers.json":
+            return b'{"0": {"ticker": "V", "cik_str": 1403161}}'
+        return b'{"filings": {"files": [{"name": "CIK0001403161-submissions-001.json"}]}}'
+
+    monkeypatch.setattr(script, "_get", get)
+
+    # when it fetches
+    script.fetch(tmp_path, members)
+
+    # then the index and the saved older page are both fetched again
+    assert ("CIK0001403161.json", True) in asked
+    assert ("CIK0001403161-submissions-001.json", True) in asked
+
+
 def test_an_exact_meet_nasdaq_prints_as_n_a_is_as_expected() -> None:
     # given step 31's seed script (docs/steps/exact-meet.md)
     spec = importlib.util.spec_from_file_location(

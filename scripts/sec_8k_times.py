@@ -56,7 +56,9 @@ def fetch(folder: Path, members_file: Path = Path("data/seed/dow.csv")) -> None:
             name = f"CIK{cik:010d}.json"
             index = json.loads(_get(INDEX.format(name=name), folder / name, again=True))
             for page in index["filings"]["files"]:
-                _get(INDEX.format(name=page["name"]), folder / page["name"])
+                # Every older page again (step 33, amended 2026-11-30): the SEC regroups them as
+                # filings leave the index's newest thousand, so a saved one misses filings.
+                _get(INDEX.format(name=page["name"]), folder / page["name"], again=True)
         print(ticker, ciks[ticker], MORE_FILERS.get(ticker, []))
 
 
