@@ -65,6 +65,9 @@ end: 2026-11-24's front pull request (#458) was published 7 hours after the job 
   holds only the job's commit, as today, and proposes afresh, so a draft never published is
   replaced, not lost: only shown guesses stay. This amends [front staging](front-staging.md)'s
   *the job never merges it*.
+  *Amended 2026-11-29, recording #481 (merged 2026-11-26 New York):* a draft whose proposal keeps
+  every card of the page as it stands, in the page's order, opens no front pull request and sends
+  no notification.
 - **A late wake does not publish unseen.** The timers keep `Persistent=true`: a laptop asleep at
   14:00 drafts when it wakes, and the 3-hour rule keeps an evening that wakes with it from
   publishing at once; the lock runs the two one after the other.
@@ -127,4 +130,63 @@ keep the crypto weekend closes (step 59).
 
 ## Results
 
-Not yet measured.
+*2026-11-29.* The units were installed on 2026-11-25 at 10:29 New York (the unit files' time,
+`stat ~/.config/systemd/user/fortuneteller-draft.timer`), before that day's 14:00 draft. The
+rule's two days are therefore Wednesday 2026-11-25 and Saturday 2026-11-28. Times are New York's:
+a pull request's from `gh pr view N --json createdAt,mergedAt`, a unit's run from
+`systemctl --user show -p ExecMainStartTimestamp,ExecMainExitTimestamp fortuneteller-UNIT.service`
+(which keeps only the last run), and *graded* from `gh pr view N --json files`, `data/score.txt`
+among the evening's files.
+
+**In plain words:** on both days the guesses were written soon after 14:00. On the Wednesday the
+proposal was opened on time and merged within the hour, but that evening's run was held up by
+another open pull request, so the page did not show it until the next evening. On the Saturday
+no proposal was opened, because it matched the page already shown. The evening still ran: it
+graded nothing and wrote the pages, merged at 18:38. Neither day tested the 16:00 reminder or
+the evening's own merge, so those two are still unproven.
+
+| | Wed 11-25 | Sat 11-28 |
+| --- | --- | --- |
+| Guesses' pull request merged | 14:16 (#470) | 14:13 (#495) |
+| Front pull request opened | 14:16 (#471) | none: the proposal was the page |
+| Front pull request merged | 15:11, on the owner's account | |
+| Open at 16:00 | no | none to be open |
+| Evening's page merged | none: held | 18:38 (#497) |
+| Rows graded | none | none, as expected |
+
+**Wednesday 2026-11-25:**
+- *A front pull request between 14:00 and 14:30:* **right**, 14:16.
+- *A notification with it:* **not confirmed.** `popup` in `scripts/release-day.sh` ignores
+  `notify-send`'s exit and leaves no record; step 5's *seen on the screen* is the owner's to say.
+- *A second notification at 16:00 only if still open:* **not exercised**, merged at 15:11.
+- *Merged at 18:00 as it stood, or earlier by `approve`:* **right, the earlier way.** It was merged
+  on the owner's account; which of `approve` or a merge by hand is not recorded.
+- *The page showing it by 18:30:* **wrong.** The page is written by the evening, and that evening
+  was held before its load, score and page by an open triggers' pull request (#457), fixed by
+  #474. The page kept 2026-11-24's cards until the next evening.
+- *The score graded as before:* **wrong**, held as above; no row graded.
+
+**Saturday 2026-11-28:**
+- *A front pull request between 14:00 and 14:30, with a notification:* **wrong as written.** None
+  opened, because the proposal kept every card (#481, amended above). The guesses' pull request
+  merged at 14:13.
+- *The 16:00 notification only if still open:* **not exercised.** None was open; the remind unit
+  ran from 16:00:02 to 16:00:04 and exited 0.
+- *The 18:00 merge, or `approve`:* **not exercised**, nothing to merge.
+- *The page showing it by 18:30:* **wrong, by 8 minutes.** The page already showed the proposal,
+  but the evening's pages merged at 18:38 (`scoreboard-2026-11-28`, #497). The run went from
+  18:00:02 to 18:38:33.
+- *No row graded and the pages written:* **right.** `data/score.txt` is not among #497's files.
+
+**Recorded, outside the rule's days:**
+- *Thursday 11-26:* the guesses' pull request opened at 14:31 (#477, `gh pr view 477`), 31
+  minutes after the timer's 14:00. The front pull request opened at 14:41 (#478) and was merged
+  at 15:31. The evening's page merged at 18:39, graded (#480).
+- *Friday 11-27:* the guesses at 14:14 (#486); no front pull request, the proposal was the page.
+  The evening's page merged at 18:34, graded (#488).
+- On all three evenings that ran, the page merged after 18:30: 18:34 to 18:39.
+- *Nothing graded changes* was not compared against a run made before this step.
+
+**Still open:**
+- The owner's word on the notifications.
+- The evening's 18:00 merge of a proposal, on the first day the owner leaves one open.
