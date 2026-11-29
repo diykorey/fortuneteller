@@ -14,8 +14,8 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 Step 64: the US releases with forecasts ([results](steps/us-releases.md#results)). Producer
 prices, housing starts, durable goods, job openings and Michigan sentiment, each against
-TradingView's forecast on its days alone: none tells which way markets go, nothing holds
-walk-forward. Against the expected outcome, producer prices and job openings do not move the
+TradingView's forecast on its days alone: none gives a lean that holds walk-forward, and each
+gives no more answers than chance plus 2. Against the expected outcome, producer prices and job openings do not move the
 short yields more than other days.
 
 Step 63: the 2-year yield ([results](steps/two-year-yield.md#results)). It rises after a jobs
@@ -78,8 +78,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   the Results.
 - **Step 58: the publishing schedule** ([the spec](steps/publishing-schedule.md)): guesses
   drafted at 14:00 New York, a reminder at 16:00, published at 18:00 as they stand, every day.
-  Chosen by the owner 2026-11-24. Spec merged (#468); built. Next: the units installed, then the
-  first weekday and the first Saturday read for the Results.
+  Chosen by the owner 2026-11-24. Spec merged (#468); built; installed 2026-11-25.
+  [Results](steps/publishing-schedule.md#results) of 11-25 and 11-28: drafts on time, the
+  Saturday graded nothing; the page after 18:30 every evening (18:34 to 18:39). Next: the owner's
+  word on the notifications, and the evening's merge on the first day a proposal is left open.
 - **Step 55: guesses against the base rate** ([the spec](steps/guesses-vs-base-rate.md)): each
   guess carries its base rate; a grounded guesser, given the record, runs beside today's news
   guesser as the control. Asked for 2026-11-23 by the owner. Spec merged (#420); step 1, the
@@ -160,8 +162,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-The Results of step 58, after the first Saturday under the schedule (2026-11-28), and of step 59
-after that weekend; then step 60 after the 2027-01-31 gate.
+The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
