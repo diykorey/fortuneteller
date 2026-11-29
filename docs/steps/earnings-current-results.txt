@@ -146,3 +146,50 @@ for i in sorted(set(stored) ^ set(expected)):
 for i in sorted(set(stored) & set(expected)):
     if stored[i] != expected[i]:
         print("differs", i, stored[i], expected[i])
+
+
+Step 33's refresh of 2026-11-30, LAST 2026-11-27, on the same caches.
+
+$ uv run python -I scripts/nasdaq_earnings.py fetch data/cache/earnings/nasdaq 2026-11-27
+4933 pages saved; 0 failed
+$ uv run python -I scripts/sec_8k_times.py fetch data/cache/earnings/sec
+V 1403161 []
+VZ 732712 []
+WBA 1618921 []
+WMT 104169 []
+XOM 2115436 [34088]
+$ uv run python -I scripts/nasdaq_earnings.py seed data/cache/earnings/nasdaq data/cache/earnings/sec 2026-11-27
+wrote 2210 reports to data/seed/earnings.csv: above 1512, as expected 456, below 242
+left out: no 8-K 7, no kind 8
+no 8-K: 2008-01-30 MRK, 2008-04-21 MRK, 2009-05-15 HPQ, 2015-04-30 V, 2015-07-23 V, 2017-04-21 GE, 2017-10-24 RTX
+$ git diff -U0 data/seed/earnings.csv            (the rule stops the refresh: two lines removed)
+@@ -862 +861,0 @@ day,time,ticker,kind
+-2015-04-30,20:14,V,as expected
+@@ -887 +885,0 @@ day,time,ticker,kind
+-2015-07-23,20:11,V,above
+(Visa's saved older page CIK0001403161-submissions-001.json held 718 filings, 2007-06-22 to 2015-03-03; the index now lists it with 732, to 2015-10-31, and its newest thousand start 2015-11-02)
+
+$ uv run python -I scripts/sec_8k_times.py fetch data/cache/earnings/sec            (a first fix, not kept: an older page fetched again when its count differs from the index's)
+WMT 104169 []
+XOM 2115436 [34088]
+$ uv run python -I scripts/nasdaq_earnings.py seed data/cache/earnings/nasdaq data/cache/earnings/sec 2026-11-27
+wrote 2211 reports to data/seed/earnings.csv: above 1513, as expected 457, below 241
+left out: no 8-K 6, no kind 8
+no 8-K: 2008-01-15 C, 2008-01-30 MRK, 2008-04-21 MRK, 2009-05-15 HPQ, 2017-04-21 GE, 2017-10-24 RTX
+$ git diff -U0 data/seed/earnings.csv
+diff --git a/data/seed/earnings.csv b/data/seed/earnings.csv
+index 6c01534..ff391e7 100644
+--- a/data/seed/earnings.csv
++++ b/data/seed/earnings.csv
+@@ -3 +2,0 @@ day,time,ticker,kind
+-2008-01-15,11:40,C,below
+
+$ uv run python -I scripts/sec_8k_times.py fetch data/cache/earnings/sec            (the fix kept: every older page fetched again; Citigroup's page 039 had kept its 2,002 filings over 2004-08-10 to 2007-10-25, the index now lists 2005-04-15 to 2008-03-11)
+XOM 2115436 [34088]
+$ uv run python -I scripts/nasdaq_earnings.py seed data/cache/earnings/nasdaq data/cache/earnings/sec 2026-11-27
+wrote 2212 reports to data/seed/earnings.csv: above 1513, as expected 457, below 242
+left out: no 8-K 5, no kind 8
+no 8-K: 2008-01-30 MRK, 2008-04-21 MRK, 2009-05-15 HPQ, 2017-04-21 GE, 2017-10-24 RTX
+$ git diff -U0 data/seed/earnings.csv
+
+Nasdaq's pages of 2026-11-20 to 2026-11-27 against data/seed/dow.csv: 154 reports; one ticker ever a member, HPQ on 2026-11-24 (EPS $0.83 against $0.74), out of the Dow since 2013; none a member.
