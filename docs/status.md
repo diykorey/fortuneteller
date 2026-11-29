@@ -136,8 +136,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   done, Yahoo's kind is Nasdaq's on 102 of 110 reports (92.7%, bar 90%). Next: the speed, asked on
   each member's report from 2026-11-23 to 2027-01-31.
 - **Step 33: the earnings kept current** ([the spec](steps/earnings-current.md)): steps 1 and 2
-  done; the first refresh, 2026-11-23, added Walmart's report of 2026-11-19 and changed no answer.
-  Next: the refresh of Monday 2026-11-30, LAST 2026-11-27.
+  done; the first refresh, 2026-11-23, added Walmart's report of 2026-11-19 and changed no answer; the
+  second, 2026-11-30, none, after the SEC's filing pages are all fetched again. Next: the refresh
+  of Monday 2026-12-07, LAST 2026-12-04.
 - **Step 23: be seen, and count it** ([the spec](steps/be-seen.md)): a cookie-free Umami counter
   on the page and a weekly LinkedIn post drafted by `weekly-post`, both the owner's choice. Step 1
   done: the counter is live and counts a visit once, read through Umami's share link. The first

@@ -27,6 +27,11 @@ At the end: a refresh, run by hand in a session each Monday, adds the week's rep
 - **The filing indexes fetched again.** `scripts/sec_8k_times.py fetch DIR` fetches each
   member's current index again (the newest 8-Ks are in it); its older pages and the SEC's ticker
   list are kept as saved.
+  *Amended 2026-11-30, at the second refresh:* every older page is fetched again too. The SEC
+  regroups them as filings leave the index's newest thousand, so a saved page misses filings:
+  Visa's held 718 of the 732 it now lists, Citigroup's page 039 the same count over other dates,
+  and the seed lost Visa's 8-Ks of 2015-04-30 and 2015-07-23, then Citigroup's of 2008-01-15.
+  The ticker list stays as saved.
 - **The members.** `data/seed/dow.csv` gets a dated row in the refresh's pull request when the
   Dow's members change (S&P Dow Jones Indices announces it); a new member's closes load with the
   others ([step 32](ask-earnings.md)).
@@ -121,3 +126,23 @@ stood at 229 of 368, not 183 of 303.
 The expected outcome was **right**: exactly one new row, Walmart's of 2026-11-19, no line
 removed, and no answer or verdict changed. Nasdaq had filled the report by 2026-11-23, four days after it.
 
+### Step 3: the refresh of 2026-11-30
+
+*2026-11-30, LAST 2026-11-27.* Every line quoted is in [the evidence](earnings-current-results.txt),
+under its date.
+
+**In plain words:** no Dow member reported in Thanksgiving week, so the seed is unchanged and
+the page with it. The first run lost three old reports, because the SEC had regrouped the
+filing pages the refresh keeps; the refresh now fetches them all again, and they are back.
+
+- **The new rows:** none. Nasdaq's pages of 2026-11-20 to 2026-11-27 hold 154 reports, one of
+  a former member (HP, out of the Dow since 2013, on 2026-11-24) and none of a member.
+  `seed ... 2026-11-27`: `wrote 2212 reports`, as on 2026-11-23.
+- **History unchanged:** right, after the fix. The first run removed Visa's lines of 2015-04-30
+  and 2015-07-23 (no 8-K found), which stopped the refresh under the rule. Fetching a page again
+  when its count differed brought them back but removed Citigroup's of 2008-01-15, whose page
+  kept its count over other dates. With every older page fetched again, `git diff -U0
+  data/seed/earnings.csv` is empty.
+- **The seed test** (`uv run pytest -q tests/test_seed_data.py -k earnings`): passed, with the
+  new test that the index's older pages are fetched again.
+- **The hand check and the page's change:** none due, no new report and no seed change.
