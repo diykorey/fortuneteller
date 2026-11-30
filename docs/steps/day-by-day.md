@@ -73,7 +73,22 @@ it draws grades that are already kept.
 
 ## Results
 
-None yet.
+**Step 1, 2026-11-30: built; the counts equal the files.** The three tests of step 1 pass
+(`pytest tests/test_day_by_day.py`). The page, rendered from the files on `main` at 6926c8d
+(which adds 2026-11-30's guesses to 9b84952's), was totalled from its own tables against the
+files' rows:
+
+- News guesses: 88 rows on 9 days made; 1 *did not*, 87 still waiting; one day decided,
+  2026-11-27, at 0%. Grounded guesses: 51, all waiting, none decided. Stated forecasts: 3
+  waiting. Live calls: 3 came true and 3 did not on 3 days, 1 void left out. Food basket: *None
+  yet*, as step 65 had not yet had an evening.
+- Against the expected outcome: *right* for every kind. The news and grounded counts are higher because the files gained 2026-11-30's guesses, as the expected outcome allowed.
+- The colours were checked with the chart rules' validator: came true blue and did not orange
+  pass the colour-blind check in light and dark (worst separation 26.6 and 27.5, against a floor
+  of 8); green and orange, the list's colours, failed it (3.6), so the charts do not use them.
+  Each band also has its label in the legend and its numbers in a table.
+- Seen at 390 px (a frame of that width) and at desktop width: no sideways scroll; the axis
+  labels were enlarged after the first look, when they were too small to read on a phone.
 
 ## How you know it is right
 
