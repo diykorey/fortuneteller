@@ -3893,7 +3893,9 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         " <span class='key line'></span>share right, all days so far</p>"
         + chart2
         + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Outcome known</th>"
-        "<th>Right that day</th><th>Right so far</th></tr>" + rows2 + "</table></div></details></section>"
+        "<th>Right that day</th><th>Right so far</th></tr>"
+        + rows2
+        + "</table></div></details></section>"
     )
 
 
