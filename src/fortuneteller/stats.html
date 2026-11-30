@@ -9,10 +9,12 @@
   data-do-not-track="true" data-domains="diykorey.github.io"></script>
 <style>
 :root { --bg: #ffffff; --card: #ffffff; --ink: #111827; --muted: #4b5563; --accent: #7c3aed;
-  --line: #e5e7eb; --up: #15803d; --down: #c2410c; }
+  --line: #e5e7eb; --up: #15803d; --down: #c2410c;
+  --true: #257de0; --false: #f47230; --wait: #d1d5db; --share: #6a4ce2; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #111318; --card: #1a1d24; --ink: #f9fafb; --muted: #b0b6c1; --accent: #b79cff;
-    --line: #2d313b; --up: #4ade80; --down: #fb923c; }
+    --line: #2d313b; --up: #4ade80; --down: #fb923c;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink);
@@ -32,6 +34,24 @@ ol.all li.did-not { border-left: 4px solid var(--down); }
 .meta { font-size: 13px; color: var(--muted); }
 .statement { font-weight: 600; margin: 6px 0; }
 ol.all p { margin: 6px 0; font-size: 14px; }
+.switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.switch button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+section.kind h3 { margin: 18px 0 2px; font-size: 17px; }
+section.kind svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 4px 0 8px; overflow: visible; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .tick { fill: var(--muted); font-size: 14px; }
+svg .true { fill: var(--true); } svg .false { fill: var(--false); } svg .wait { fill: var(--wait); }
+svg .so-far { fill: none; stroke: var(--share); stroke-width: 2; }
+svg .day { fill: var(--card); stroke: var(--share); stroke-width: 2; }
+.legend { font-size: 13px; color: var(--muted); margin: 4px 0; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.key:first-child { margin-left: 0; }
+.key.true { background: var(--true); } .key.false { background: var(--false); } .key.wait { background: var(--wait); }
+.key.dot { border: 2px solid var(--share); border-radius: 50%; background: var(--card); }
+.key.line { height: 2px; vertical-align: 4px; background: var(--share); border-radius: 0; }
+details { font-size: 14px; margin-bottom: 8px; }
 </style>
 </head>
 <body>
