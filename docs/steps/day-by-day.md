@@ -98,3 +98,18 @@ commands and holds both scripts: the page is rendered from `main` at 6926c8d as 
   run (record's last lines): blue and orange pass its colour-blind check (26.6 light, 27.5 dark;
   its floor is 8); the list's green and orange fail it (3.6), so they are not used. The page was
   also looked at once in a 390 px frame; the width, light and dark checks are step 2's bar.
+
+**Step 2, 2026-11-30: the words; the page waits for the evening job.** Two fresh readers with no
+financial training were each shown a 390 px screenshot of *Live calls* and the section's HTML.
+- **First reader:** said what the 11-10 bar means (3 made, 2 came true, 1 did not) and what its
+  dot means (2 of 3 that day, the line 3 of 6 so far): right. It found "void", "live calls",
+  "decided" and the bare legend unclear.
+- **Changes:** the words were changed. Each kind got a line saying what it is, void became "could
+  not be judged fairly", "decided" became "the outcome was known", and the intro now says the
+  charts sort the same predictions two ways.
+- **Second reader:** asked again once, it read the bar and the dot right. Its legend wording was
+  taken, and a line saying why live calls show the same days in both charts was added. Its wish
+  for a note on tiny numbers was not taken, because the table shows the counts.
+- **Owner:** approved the words, printed in full in the console, on 2026-11-30.
+- **Still to check:** the 390 px and 1280 px widths, light and dark, on the published page after
+  the evening job.
