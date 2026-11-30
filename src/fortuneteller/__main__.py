@@ -3735,6 +3735,16 @@ STATS_KEYS = (
 # Step 66, day by day (docs/steps/day-by-day.md): each kind of prediction counted by the day it
 # was made and the day it was decided, never added to another kind.
 CAME_TRUE, DID_NOT = "came true", "did not"
+KIND_WORDS = {
+    "News guesses": "Guesses drawn each evening from the day's news, for fun.",
+    "Grounded guesses": "Guesses from the same news that also look at how markets moved after"
+    " past events of the kind.",
+    "Stated forecasts": "Long-run forecasts that held on years of past data before they were"
+    " stated.",
+    "Food basket": "Food prices a year ahead, for the foods whose past held up.",
+    "Live calls": "Calls on a market, made on the day a scheduled report such as inflation or"
+    " jobs comes out, and judged at that day's close, so both charts show the same days.",
+}
 
 
 def day_by_day(
@@ -3767,8 +3777,12 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
     from html import escape
 
     bars, points, void = day_by_day(rows)
+    words = KIND_WORDS.get(name, "")
+    head = f"<section class='kind' data-kind='{escape(name)}'><h3>{escape(name)}</h3>" + (
+        f"<p class='meta'>{escape(words)}</p>" if words else ""
+    )
     if not bars:
-        return f"<section class='kind' data-kind='{escape(name)}'><h3>{escape(name)}</h3><p>None yet.</p></section>"
+        return head + "<p>None yet.</p></section>"
     w, h, left, bottom, top = 480, 220, 38, 28, 12
     most = max(a + b + c for _, a, b, c in bars)
     step = (w - left - 8) / len(bars)
@@ -3814,10 +3828,15 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
     rows1 = "".join(
         f"<tr><td>{day}</td><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for day, a, b, c in bars
     )
-    voided = f"<p class='meta'>{void} void, left out.</p>" if void else ""
+    voided = (
+        f"<p class='meta'>{void} could not be judged fairly and {'is' if void == 1 else 'are'}"
+        " not counted.</p>"
+        if void
+        else ""
+    )
     out = (
-        f"<section class='kind' data-kind='{escape(name)}'><h3>{escape(name)}</h3>"
-        "<p class='meta'>By the day each was made.</p>"
+        head
+        + "<p class='meta'><b>By the day each was made.</b></p>"
         + legend1
         + chart1
         + voided
@@ -3827,7 +3846,10 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         + "</table></div></details>"
     )
     if not points:
-        return out + "<p class='meta'>By the day decided: none decided yet.</p></section>"
+        return (
+            out
+            + "<p class='meta'><b>By the day the outcome was known:</b> none known yet.</p></section>"
+        )
     step2 = (w - left - 24) / max(len(points) - 1, 1)
 
     def px(i: int) -> float:
@@ -3865,11 +3887,15 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         for day, rd, nd, r, n in points
     )
     return (
-        out + "<p class='meta'>By the day decided: the share that came true.</p>"
-        "<p class='legend'><span class='key dot'></span>that day <span class='key line'></span>so far</p>"
+        out
+        + "<p class='meta'><b>By the day the outcome was known:</b> the share that came true.</p>"
+        "<p class='legend'><span class='key dot'></span>share right that day"
+        " <span class='key line'></span>share right, all days so far</p>"
         + chart2
-        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Decided</th>"
-        "<th>That day</th><th>So far</th></tr>" + rows2 + "</table></div></details></section>"
+        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Outcome known</th>"
+        "<th>Right that day</th><th>Right so far</th></tr>"
+        + rows2
+        + "</table></div></details></section>"
     )
 
 
@@ -3883,8 +3909,11 @@ def day_section(kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]]) -> str
         f"<button type='button' data-kind='{escape(n)}'>{escape(n)}</button>" for n, _ in kinds
     )
     return (
-        "<h2>Day by day</h2><p>How each kind of prediction is doing, day by day. Kinds are never"
-        " added together: guesses are scored apart from tested forecasts.</p>"
+        "<h2>Day by day</h2><p>How each kind of prediction is doing, day by day. The first chart"
+        " sorts a kind's predictions by the day they were made; the second sorts the same"
+        " predictions by the day their outcome was known. Kinds are never added together: guesses"
+        " are scored apart from tested forecasts. Dates are month-day; the numbers are in the"
+        " table under each chart.</p>"
         f"<div class='switch' role='group' aria-label='Kind of prediction'>{switch}</div>"
         + "".join(day_charts(n, rows) for n, rows in kinds)
         + "<script>(() => { const b = [...document.querySelectorAll('.switch button')];"
