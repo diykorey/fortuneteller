@@ -44,6 +44,11 @@ coming 12 months with its record, or why there is none.
   months after October 2026*", with its counts: from October 2026's price, the latest, to
   October 2027's. It is kept and graded in
   `docs/predicts/forecasts.csv` as the home prices' forecast is, about a year after it is made.
+  *Amended 2026-11-30, while building step 1, before `forecasts` was first run:* kept in
+  `docs/predicts/basket.csv` instead, with the same columns and the same keeping and grading. In
+  `forecasts.csv`, rows of near-certain *up* would swamp the page's count of stated forecasts
+  that came true. A row is graded from the latest price at or before its last month, as the home
+  prices' row is.
 - **The usual way.** An item that holds says what prices have generally done. The line says so
   in [what the page claims](honest-page.md)' words, with the count of past years the price rose.
   It is never written up as a finding: a food price that holds *up* mostly restates that prices
@@ -77,13 +82,62 @@ coming 12 months with its record, or why there is none.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The 52 items and 3 indexes read from FRED by `forecasts` and the evening job, tested with gaps left out, and stated and graded like home prices | Tests: a span with a missing end month is left out; an item that holds is kept once in `forecasts.csv`. The verdicts written here, against the expected outcome |
+| 1 | The 52 items and 3 indexes read from FRED by `forecasts` and the evening job, tested with gaps left out, and stated and graded like home prices | Tests: a span with a missing end month is left out; an item that holds is kept once in `basket.csv` (*amended 2026-11-30*). The verdicts written here, against the expected outcome |
 | 2 | The page's section *The food basket* | At phone (390 px) and desktop width, light and dark, no line cut off or overlapping and no sideways scroll. A fresh reader with no financial training, given the lines for eggs, whole milk and ground chuck, says for each whether a forecast is made, over what months, and if not why; all three right. The owner approves the words, printed in full in the console |
 | 3 | USDA's food plans and Food Price Outlook looked for on USDA's own sites (FNS, ERS) as a CSV or spreadsheet with at least 10 years of monthly values | Each found or not, with the pages looked at, written here; one found gets its own spec |
 
 ## Results
 
-None yet.
+**Step 1, 2026-11-30: of the 32 items with 35 or more spans, 1 holds, against 15 to 25
+expected; the three indexes hold.** Every number here, unless said otherwise, is a line of
+`fortuneteller forecasts`, run that evening on a copy of the store with FRED's values. All 55
+lines are in [the evidence](food-basket-step1.txt): each series' spans, the years it rose and
+fell, its forecasts right of made, p, verdict and forecast now. A series makes no forecast in
+its first five spans, nor in a span when its rises and falls so far are tied, nor in a span left
+out for a missing month. So eggs, with 46 spans, made 35.
+
+- **Holds, *up*:**
+  - Potato chips (16 ounces), right 29 of 41, p 0.0058. It rose in 34 of its 46 years.
+  - Food prices overall (CPI): rose in 91 years and fell in 20 of its 113 spans from 1913 (2 left
+    out), right 86 of 106, p 3.1e-11.
+  - Food at home: rose in 67, fell in 11, right 60 of 69, p 1.1e-10.
+  - Food away from home: rose in all 73 of its spans from 1953, right 68 of 68, p 3.4e-21.
+- **Doesn't hold (24 items).** The 25 items with 30 or more forecasts rose in 48% to 74% of
+  their years. Holding needs about 73% of forecasts right (30 of 41), and only potato chips got
+  there. Eggs rose in 23 years and fell in 23 (right 14 of 35). White bread came nearest at 28
+  of 41 (p 0.014). Each of the 24 is in the evidence.
+- **Too few (27 items):**
+  - The 20 items starting in 1995 or later, as expected. That includes whole milk (26 forecasts),
+    butter (2), yogurt (3) and boneless chicken breast (15).
+  - Seven of the 32, which fell below 30 forecasts for the reasons above: coffee 25 (41 months
+    missing), iceberg lettuce 25 (44 missing), sirloin steak 27, chuck roast 29, lean ground beef
+    28, beef for stew 26 and boneless ham 28.
+  - Beer rose in 27 of 30 years, right 22 of 25 (p 7.8e-05), but has only 31 spans.
+- **By chance:** about 0.55 of the 55 would hold by luck at p 0.01, and 4 hold: the three indexes
+  and potato chips, each with p of 0.0058 or less. The command's own last line, 0.8, counts step
+  48's pairs too.
+- **Against the expected outcome:**
+  - *Wrong* on the 32: 1 held, not 15 to 25.
+  - *Wrong* that oranges and strawberries fall to too few. Both doesn't hold, with 35 and 37
+    forecasts.
+  - *Wrong* for coffee, which is too few, not doesn't hold.
+  - *Right* that eggs and sugar don't hold, that the 20 late items are too few, that the three
+    indexes hold *up*, and that no item holds *down*.
+- **What it means in plain words:** food as a whole rose in price in 91 of the 111 years it moved
+  since 1913, and eating out in every one of 73 years since 1953. A single item in the shop often
+  did not. Only one item, potato chips, has a past steady enough to forecast; the other 51 get no
+  forecast.
+
+**The checks.**
+- Step 1's two tests pass: a span missing its end month is left out and the grid stays, and an
+  item that holds is kept once in `basket.csv` (`pytest tests/test_stated_forecasts.py`).
+- Recounted by hand from FRED's values, outside the code, all equal to the command's:
+  - eggs: 46 spans, 23 up, 23 down, right 14 of 35, p 0.91;
+  - strawberries, which start 1980-04 and miss 104 months: 46 spans, 27 up, 17 down, right 22
+    of 37, p 0.16;
+  - potato chips: right 29 of 41, p 0.0058.
+- Each plain name was written from its FRED title, all 55 ([the list](food-basket-items.csv)).
+- The latest price on the page waits for step 2.
 
 ## How you know it is right
 
@@ -105,7 +159,7 @@ those) and no prices outside the US city average. No guess by the guessers about
   `study.py`; `long_run` given months with a gap, or a month-wise twin of it; `home_prices`
   made to read any series. One FRED request per series each evening, through the retries of
   [step 46](loop-nets.md).
-- **Files:** `docs/predicts/forecasts.csv` (one row per stated forecast), the predictions page's
+- **Files:** `docs/predicts/basket.csv` (one row per stated forecast, *amended 2026-11-30*), the predictions page's
   data and template.
 - **Docs:** this spec, the roadmap row 65, status, the changelog, the Glossary (*average price*,
   *the food basket*) and [Decisions](../decisions.md).
