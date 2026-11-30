@@ -11,6 +11,23 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-11-30: The shadow's second fail: the stores made equal, the shadow run again, by the owner
+
+- **What:** after the shadow's second fail (2026-11-25, *the same evening*), the runner's store
+  is replaced once with the laptop's (its database and its Nasdaq, TradingView and Fed caches),
+  uploaded 2026-11-30 14:13 UTC. The shadow is run again on two new release days, from claims on
+  2026-12-03 and the jobs report on 2026-12-04, with the three bars and the 2026-12-18 date
+  unchanged. Of the choices on the table, the owner declined loosening the evening bar to the
+  logged rows' grades and ending the shadow with the loop kept on the laptop.
+- **Why:** the two stores differed, not the jobs. On 2026-11-25 #465 asked Nasdaq again for the
+  324 days whose cached reply was a vendor error, on the laptop alone; the runner's store still
+  held those 324 errors. So for 7 old claims weeks the runner took TradingView's forecast, while
+  the laptop, now holding Nasdaq's, left them out as the two disagree. That gave one line of
+  `score.txt` (claims' XLU replay) that differed. The laptop's store is the record, and its
+  `load-surprises`, replayed on a copy, reproduces its 700 claims weeks.
+- **Retires:** nothing. A third fail comes back here.
+- **Where:** [step 21](steps/loop-off-the-laptop.md#results).
+
 ## 2026-11-27: New sources: the 2-year yield first, then US releases with forecasts, by the owner
 
 - **What:** the next sources are the US 2-year Treasury yield (FRED's `DGS2`) as a new market
