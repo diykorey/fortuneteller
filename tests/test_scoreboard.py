@@ -5,6 +5,7 @@ import html.parser
 import importlib.util
 import io
 import json
+import os
 import random
 import urllib.request
 import re
@@ -819,7 +820,7 @@ def test_a_linkedin_export_gives_its_post_s_date_address_and_counts(tmp_path: Pa
     script = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(script)
     labels = ["Post URL", "https://example.com/p", "Post Date", "11/23/2026", "Impressions", "320"]
-    labels += ["Reactions", "3", "Job title", "Software Engineer"]
+    labels += ["Reactions", "3", "Category", "Value", "Job title", "Software Engineer"]
     main_ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
     shared = "".join(f"<si><t>{s}</t></si>" for s in labels)
     sheet = "".join(
@@ -834,15 +835,26 @@ def test_a_linkedin_export_gives_its_post_s_date_address_and_counts(tmp_path: Pa
             "xl/worksheets/sheet1.xml",
             f'<worksheet xmlns="{main_ns}"><sheetData>{sheet}</sheetData></worksheet>',
         )
-    out = tmp_path / "posts.csv"
+    os.utime(export, (datetime(2026, 11, 30, 8, tzinfo=UTC).timestamp(),) * 2)
+    posts, viewers = tmp_path / "posts.csv", tmp_path / "viewers.csv"
 
-    # when the folder is written out
-    count = script.write(tmp_path, out)
+    # when the folder is written out twice, the second time on a checkout's later file date
+    script.write(tmp_path, posts, viewers)
+    os.utime(tmp_path / "2026-11-30_SinglePostAnalytics_x.xlsx")
+    count = script.write(tmp_path, posts, viewers)
 
-    # then one row, the date as YYYY-MM-DD, the counts given, the absent ones empty, no viewers
-    rows = list(csv.DictReader(out.open()))
+    # then the export keeps the day it was saved in its name, one row of counts, one of viewers
+    counts = list(csv.DictReader(posts.open()))
+    seen = list(csv.DictReader(viewers.open()))
     assert count == 1
-    assert rows[0]["post_date"] == "2026-11-23"
-    assert rows[0]["post_url"] == "https://example.com/p"
-    assert (rows[0]["impressions"], rows[0]["reactions"], rows[0]["comments"]) == ("320", "3", "")
-    assert "Software Engineer" not in out.read_text()
+    assert [p.name for p in tmp_path.glob("*.xlsx")] == ["2026-11-30_SinglePostAnalytics_x.xlsx"]
+    assert (counts[0]["read"], counts[0]["post_date"]) == ("2026-11-30", "2026-11-23")
+    assert counts[0]["post_url"] == "https://example.com/p"
+    assert (counts[0]["impressions"], counts[0]["reactions"], counts[0]["comments"]) == (
+        "320",
+        "3",
+        "",
+    )
+    assert [(v["category"], v["value"], v["percent"]) for v in seen] == [
+        ("Job title", "Software Engineer", "")
+    ]

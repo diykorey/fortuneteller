@@ -145,14 +145,18 @@ repository.
   pick, so a post can link to the answer it quotes. A test reads the order and the script.
 - **The post's numbers** (*amended 2026-11-30, by the owner, to keep every LinkedIn number for
   later analysis*): the owner saves LinkedIn's *Single post analytics* export of each post, each
-  Monday it is read, into `linkedin/` in the main checkout, which git ignores: the export holds
-  the owner's name and the post's viewers by job, place, seniority, company and industry.
-  `scripts/linkedin_stats.py linkedin docs/steps/be-seen-posts.csv` writes one row per export:
-  `read` (the export file's date, UTC), `post_date`, `post_url`, and the post's counts,
-  `impressions`, `members_reached`, `profile_viewers`, `followers_gained`, `reactions`,
-  `comments`, `reposts`, `saves`, `sends` and `link_engagements`, so a post read on several Mondays
-  has a row for each. The viewers' breakdown stays in the exports only. Nothing in the bars reads
-  this file; the weeks file keeps its `reactions`. A test reads a made-up export.
+  Monday it is read, into `linkedin/`, committed with the rest (the owner's choice: the
+  viewers' breakdown is shares of the post's viewers, no person's name). `scripts/linkedin_stats.py
+  linkedin docs/steps/be-seen-posts.csv docs/steps/be-seen-viewers.csv` puts the day it was saved
+  (the file's date, UTC) in front of an export's name the first time, so the day survives a
+  checkout, then writes two files. The posts file has one row per export: `read`, `post_date`,
+  `post_url`, and the post's counts, `impressions`, `members_reached`, `profile_viewers`,
+  `followers_gained`, `reactions`, `comments`, `reposts`, `saves`, `sends` and
+  `link_engagements`. The viewers file has one row per line of the viewers' breakdown: `read`,
+  `post_date`, `category` (job title, location, seniority, company, industry, company size),
+  `value` and `percent`, as LinkedIn gives them. A post read on several Mondays has rows for each.
+  Nothing in the bars reads these files; the weeks file keeps its `reactions`. A test reads a
+  made-up export.
 - **Command:** `weekly-post` in `__main__.py`, reading `study.read_calls`; it writes nothing. The
   owner or the session adds the week's row to the weeks file. Tests in `tests/test_scoreboard.py`.
 - **File:** `docs/steps/be-seen-weeks.csv`: `week_start, unique_visitors, crosses_month, posted,
