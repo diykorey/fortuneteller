@@ -3732,11 +3732,176 @@ STATS_KEYS = (
 )
 
 
+# Step 66, day by day (docs/steps/day-by-day.md): each kind of prediction counted by the day it
+# was made and the day it was decided, never added to another kind.
+CAME_TRUE, DID_NOT = "came true", "did not"
+
+
+def day_by_day(
+    rows: Sequence[Mapping[str, str]],
+) -> tuple[list[tuple[str, int, int, int]], list[tuple[str, int, int, int, int]], int]:
+    """``rows``' bars by ``stated`` day (came true, did not, still waiting), their points by
+    ``last`` day of those graded (that day's came true and decided, and so far), and the void
+    rows left out."""
+    kept = [r for r in rows if r.get("grade") != "void"]
+    made: dict[str, list[int]] = {}
+    for r in kept:
+        bar = made.setdefault(r["stated"], [0, 0, 0])
+        bar[{CAME_TRUE: 0, DID_NOT: 1}.get(r.get("grade") or "", 2)] += 1
+    decided: dict[str, list[int]] = {}
+    for r in kept:
+        if r.get("grade") in (CAME_TRUE, DID_NOT):
+            counts = decided.setdefault(r["last"], [0, 0])
+            counts[0] += r["grade"] == CAME_TRUE
+            counts[1] += 1
+    points, right, total = [], 0, 0
+    for day, (r_day, n_day) in sorted(decided.items()):
+        right, total = right + r_day, total + n_day
+        points.append((day, r_day, n_day, right, total))
+    bars = [(day, a, b, c) for day, (a, b, c) in sorted(made.items())]
+    return bars, points, len(rows) - len(kept)
+
+
+def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
+    """One kind's two charts as inline SVG, with their numbers in a table beneath."""
+    from html import escape
+
+    bars, points, void = day_by_day(rows)
+    if not bars:
+        return f"<section class='kind' data-kind='{escape(name)}'><h3>{escape(name)}</h3><p>None yet.</p></section>"
+    w, h, left, bottom, top = 480, 220, 38, 28, 12
+    most = max(a + b + c for _, a, b, c in bars)
+    step = (w - left - 8) / len(bars)
+    width = max(min(step - 4, 40), 2)
+
+    def y(v: float, top_v: float) -> float:
+        return top + (h - top - bottom) * (1 - v / top_v)
+
+    grid = "".join(
+        f"<line class='grid' x1='{left}' x2='{w - 8}' y1='{y(v, most):.1f}' y2='{y(v, most):.1f}'/>"
+        f"<text class='tick' x='{left - 6}' y='{y(v, most) + 4:.1f}' text-anchor='end'>{v}</text>"
+        for v in sorted({0, most // 2, most})
+    )
+    marks, labels = [], []
+    every = max(1, len(bars) // 6)
+    for i, (day, a, b, c) in enumerate(bars):
+        x = left + i * step + (step - width) / 2
+        base = 0
+        tip = f"{day}: {a} came true, {b} did not, {c} still waiting"
+        for count, cls in ((a, "true"), (b, "false"), (c, "wait")):
+            if count:
+                y0, y1 = y(base, most), y(base + count, most)
+                marks.append(
+                    f"<rect class='{cls}' x='{x:.1f}' y='{y1 + 1:.1f}' width='{width:.1f}'"
+                    f" height='{max(y0 - y1 - 2, 1):.1f}' rx='2'><title>{escape(tip)}</title></rect>"
+                )
+                base += count
+        if i % every == 0 or i == len(bars) - 1:
+            labels.append(
+                f"<text class='tick' x='{x + width / 2:.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
+            )
+    chart1 = (
+        f"<svg viewBox='0 0 {w} {h}' role='img' aria-label='{escape(name)} by the day made'>"
+        + grid
+        + "".join(marks)
+        + "".join(labels)
+        + "</svg>"
+    )
+    legend1 = (
+        "<p class='legend'><span class='key true'></span>came true <span class='key false'></span>did not"
+        " <span class='key wait'></span>still waiting</p>"
+    )
+    rows1 = "".join(
+        f"<tr><td>{day}</td><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for day, a, b, c in bars
+    )
+    voided = f"<p class='meta'>{void} void, left out.</p>" if void else ""
+    out = (
+        f"<section class='kind' data-kind='{escape(name)}'><h3>{escape(name)}</h3>"
+        "<p class='meta'>By the day each was made.</p>"
+        + legend1
+        + chart1
+        + voided
+        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Made</th>"
+        "<th>Came true</th><th>Did not</th><th>Still waiting</th></tr>"
+        + rows1
+        + "</table></div></details>"
+    )
+    if not points:
+        return out + "<p class='meta'>By the day decided: none decided yet.</p></section>"
+    step2 = (w - left - 24) / max(len(points) - 1, 1)
+
+    def px(i: int) -> float:
+        return left + 8 + (i * step2 if len(points) > 1 else (w - left - 24) / 2)
+
+    grid2 = "".join(
+        f"<line class='grid' x1='{left}' x2='{w - 8}' y1='{y(v, 100):.1f}' y2='{y(v, 100):.1f}'/>"
+        f"<text class='tick' x='{left - 6}' y='{y(v, 100) + 4:.1f}' text-anchor='end'>{v}%</text>"
+        for v in (0, 50, 100)
+    )
+    line = " ".join(
+        f"{px(i):.1f},{y(100 * r / n, 100):.1f}" for i, (_, _, _, r, n) in enumerate(points)
+    )
+    dots, labels2 = [], []
+    every2 = max(1, len(points) // 6)
+    for i, (day, rd, nd, r, n) in enumerate(points):
+        tip = f"{day}: {rd} of {nd} came true that day; {r} of {n} so far"
+        dots.append(
+            f"<circle class='day' cx='{px(i):.1f}' cy='{y(100 * rd / nd, 100):.1f}' r='4'><title>{escape(tip)}</title></circle>"
+        )
+        if i % every2 == 0 or i == len(points) - 1:
+            labels2.append(
+                f"<text class='tick' x='{px(i):.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
+            )
+    chart2 = (
+        f"<svg viewBox='0 0 {w} {h}' role='img' aria-label='{escape(name)} by the day decided'>"
+        + grid2
+        + f"<polyline class='so-far' points='{line}'/>"
+        + "".join(dots)
+        + "".join(labels2)
+        + "</svg>"
+    )
+    rows2 = "".join(
+        f"<tr><td>{day}</td><td>{rd} of {nd}</td><td>{r} of {n}</td></tr>"
+        for day, rd, nd, r, n in points
+    )
+    return (
+        out + "<p class='meta'>By the day decided: the share that came true.</p>"
+        "<p class='legend'><span class='key dot'></span>that day <span class='key line'></span>so far</p>"
+        + chart2
+        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Decided</th>"
+        "<th>That day</th><th>So far</th></tr>" + rows2 + "</table></div></details></section>"
+    )
+
+
+def day_section(kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]]) -> str:
+    """The *Day by day* section: a switch between the kinds and each kind's charts."""
+    from html import escape
+
+    if not kinds:
+        return ""
+    switch = "".join(
+        f"<button type='button' data-kind='{escape(n)}'>{escape(n)}</button>" for n, _ in kinds
+    )
+    return (
+        "<h2>Day by day</h2><p>How each kind of prediction is doing, day by day. Kinds are never"
+        " added together: guesses are scored apart from tested forecasts.</p>"
+        f"<div class='switch' role='group' aria-label='Kind of prediction'>{switch}</div>"
+        + "".join(day_charts(n, rows) for n, rows in kinds)
+        + "<script>(() => { const b = [...document.querySelectorAll('.switch button')];"
+        " const s = [...document.querySelectorAll('section.kind')];"
+        " const show = k => { s.forEach(x => x.hidden = x.dataset.kind !== k);"
+        " b.forEach(x => x.setAttribute('aria-pressed', x.dataset.kind === k)); };"
+        " b.forEach(x => x.addEventListener('click', () => show(x.dataset.kind)));"
+        " if (b.length) show(b[0].dataset.kind); })();</script>"
+    )
+
+
 def write_stats(
     path: Path,
     rows: Sequence[Mapping[str, str]],
     promoted: set[str],
     ledger: Sequence[Mapping[str, str]] = (),
+    kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]] = (),
 ) -> None:
     """The stats page: the tally, the record by kind, and every guess with its grade and review."""
     from html import escape
@@ -3809,6 +3974,7 @@ def write_stats(
             else ""
         )
         + "</p>"
+        + day_section(kinds)
         + against_base(ledger)
         + "".join(table(k, title) for k, title in STATS_KEYS)
         + "<h2>Every guess, newest first</h2><ol class='all'>"
@@ -3854,7 +4020,28 @@ def stated_forecasts(
     if ledger:
         _write_rows(ledger_path, GUESS_FIELDS, ledger)
     guesses = [g for g in ledger if g["guesser"] == "news"]
-    write_stats(kept_path.parent / "stats" / "index.html", guesses, promoted_tags(guesses), ledger)
+    calls = data.get("calls") or []
+    assert isinstance(calls, list)
+    grades = {"right": CAME_TRUE, "wrong": DID_NOT, "void": "void"}
+    live = [
+        {"stated": c["day"], "last": c["day"], "grade": grades.get(c.get("grade") or "", "")}
+        for c in calls
+        if c.get("direction")
+    ]
+    kinds = [
+        ("News guesses", guesses),
+        ("Grounded guesses", [g for g in ledger if g["guesser"] == "grounded"]),
+        ("Stated forecasts", rows),
+        ("Food basket", kept),
+        ("Live calls", live),
+    ]
+    write_stats(
+        kept_path.parent / "stats" / "index.html",
+        guesses,
+        promoted_tags(guesses),
+        ledger,
+        kinds,
+    )
     shown = [g for g in ledger if g.get("shown") and g.get("grade") != "void"]
     return {
         "front_tally": forecast_tally(shown),

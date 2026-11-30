@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-11-30 | Step 66, step 1: the stats page's *Day by day*, two inline SVG charts per kind (by the day made: came true, did not, still waiting; by the day decided: that day's share and so far), a switch between the five kinds, the numbers in a table; the counts equal the files for every kind | [#512](https://github.com/diykorey/fortuneteller/pull/512) |
 | 2026-11-30 | Step 66's spec, day by day, by the owner: the stats page's two charts per kind of prediction, by the day made and the day decided, kinds never mixed; goldfish review 9 findings, 8 fixed | [#511](https://github.com/diykorey/fortuneteller/pull/511) |
 | 2026-11-30 | Step 65, step 1: the food basket tested. 52 BLS items and CPI's three food indexes from FRED, over the year with missing months left out; 1 of the 32 items with enough years holds (potato chips, *up*, 29 of 41), against 15 to 25 expected; the three indexes hold *up*; forecasts kept in `basket.csv` | [#509](https://github.com/diykorey/fortuneteller/pull/509) |
 | 2026-11-30 | Step 65's spec, the food basket, by the owner: BLS's average prices of 52 foods and drinks and CPI's three food indexes from FRED, each tested over the year and stated where it holds; the item list committed; goldfish review 9 findings, 9 fixed | [#508](https://github.com/diykorey/fortuneteller/pull/508) |
