@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-11-30 | Step 65, step 1: the food basket tested. 52 BLS items and CPI's three food indexes from FRED, over the year with missing months left out; 1 of the 32 items with enough years holds (potato chips, *up*, 29 of 41), against 15 to 25 expected; the three indexes hold *up*; forecasts kept in `basket.csv` | [#509](https://github.com/diykorey/fortuneteller/pull/509) |
 | 2026-11-30 | Step 65's spec, the food basket, by the owner: BLS's average prices of 52 foods and drinks and CPI's three food indexes from FRED, each tested over the year and stated where it holds; the item list committed; goldfish review 9 findings, 9 fixed | [#508](https://github.com/diykorey/fortuneteller/pull/508) |
 | 2026-11-30 | Step 21, by the owner: the fallback. The runner's 08:45 watch opens `calls-runner-DAY` with the rows the laptop has not logged, merged when every row is silent; the laptop's late `live` skips that day | [#507](https://github.com/diykorey/fortuneteller/pull/507) |
 | 2026-11-30 | Step 21, by the owner after the shadow's second fail: the runner's store replaced with the laptop's, whose Nasdaq cache alone had #465's 324 days asked again; the shadow runs again from claims 2026-12-03 and the jobs report 2026-12-04 | [#506](https://github.com/diykorey/fortuneteller/pull/506) |
