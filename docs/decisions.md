@@ -11,6 +11,18 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-11-30: The food basket, item by item, by the owner
+
+- **What:** step 65 adds US food prices to the predictions, each item separately. These are the
+  52 foods and drinks in BLS's monthly average prices and CPI's three food indexes, tested and
+  stated as home prices are (step 48). USDA's food plans and Food Price Outlook follow if they
+  can be read.
+- **Why:** asked for by the owner, after a question about a US food basket index. It reverses
+  the same evening's answer "nothing new before the gate", as a phase 5 step, one a pull request
+  (2026-11-20, answer 1). The forecasts are a year ahead and graded a year out, after the gate.
+- **Retires:** nothing.
+- **Where:** [step 65](steps/food-basket.md).
+
 ## 2026-11-30: The runner logs a day the laptop misses, by the owner
 
 - **What:** before the shadow passes, the runner's morning opens its own calls pull request for
