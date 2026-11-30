@@ -226,6 +226,11 @@ runner's `loads.txt` counts 706 claims surprises against Nasdaq's consensus. The
 more, holds 700. Which side is right is not known. By the 2026-11-17 amendment, this second fail goes to a
 decisions entry before a third try.
 
+*The owner's choice, 2026-11-30* ([Decisions](../decisions.md)): the runner's store was made the
+laptop's. The cause was a cache refreshed on one side alone: #465's re-asked Nasdaq days were on
+the laptop only, and the runner still held the 324 vendor errors. The shadow is run again from
+claims on 2026-12-03 and the jobs report on 2026-12-04, the bars and the date unchanged.
+
 ## How you know it is right
 
 *The store's three checks amended 2026-11-14 with the store's carrying above.*
