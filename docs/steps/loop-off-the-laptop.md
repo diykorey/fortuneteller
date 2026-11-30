@@ -109,6 +109,14 @@ logged within 15 minutes, none missed.
     run starts late, fails *on time* as this one did; it is not dropped. Re-running the shadow
     after a fail is the owner's choice, written in [Decisions](../decisions.md), not a rule a
     later fail can lean on: a second fail goes to a decisions entry before a third try.
+  - *Amended 2026-11-30, by the owner: the fallback.* Before step 3, the runner logs a day the
+    laptop misses. When its 08:45 watch finds rows of the day neither `main` nor a `calls-`
+    branch holds, it opens `calls-runner-DAY` with those rows only, each with the runner's own
+    `logged_at`. A pull request whose rows are all silent is merged, as the laptop merges its own;
+    one with a call waits for a person. The laptop's `live` skips a day whose `calls-runner-DAY` is
+    open or merged. A day the fallback logs is still a day the laptop missed: it does not count
+    for the shadow, and the issue *The laptop did not log DAY's calls* is still opened. It needs
+    the owner's setting *Allow GitHub Actions to create and approve pull requests*.
 - **Expected outcome, written first:** *fails on the sources*: Yahoo, FRED, the Fed and TradingView
   answer the runner; Nasdaq's calendar refuses it with 403. The rebuild reproduces the laptop's
   `score.txt` in under 20 minutes. Were Nasdaq to answer, the shadow would pass.
@@ -244,6 +252,7 @@ claims on 2026-12-03 and the jobs report on 2026-12-04, the bars and the date un
 - A shadow run opens no pull request and no issue. *Amended 2026-11-23, by step 46
   ([the safety nets](loop-nets.md)):* its morning opens two issues, *The laptop did not log DAY's
   calls* and *The runner's evening was not started on DAY*, and nothing else.
+  *Amended 2026-11-30, by the fallback:* and, on a day the laptop missed, `calls-runner-DAY`.
 - The store restored on the next run holds the closes the previous evening uploaded.
 - Without `FT_STORE_KEY`, a run fails before any command and opens an issue; it never rebuilds.
 - The release asset cannot be read without the key (`tar` refuses the downloaded file).

@@ -18,7 +18,8 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read
+  # The fallback (step 21, amended 2026-11-30) opens and merges a calls pull request.
+  pull-requests: write
   # The morning's watches (docs/steps/loop-nets.md) list the runs and open their issues.
   actions: read
   issues: write
@@ -118,7 +119,38 @@ jobs:
             missing=$(uv run fortuneteller unlogged "$day" data/calls.csv "${theirs[@]}")
             if [ -n "$missing" ]; then
               echo "$missing"
-              issue "The laptop did not log $day's calls" "$missing"
+              # The fallback (docs/steps/loop-off-the-laptop.md, amended 2026-11-30): the rows the
+              # laptop lacks go to main in the runner's own pull request, with its logged_at; one
+              # that is all silent is merged, as the laptop merges its own, a call waits for a
+              # person. The laptop's job skips a day with this pull request open or merged.
+              printf '%s\n' "$missing" | sed -E "s/^$day ([^:]+): (.*)$/\1,\2/" >"$RUNNER_TEMP/keys"
+              grep '^+[0-9]' out/calls.diff | cut -c2- |
+                awk -F, 'NR == FNR { want[$0] = 1; next } ($2 "," $5) in want' \
+                  "$RUNNER_TEMP/keys" - >"$RUNNER_TEMP/rows.csv"
+              branch="calls-runner-$day"
+              fallback="no fallback pull request"
+              if [ -s "$RUNNER_TEMP/rows.csv" ] &&
+                git checkout -q -f -B "$branch" origin/main &&
+                cat "$RUNNER_TEMP/rows.csv" >>data/calls.csv &&
+                git -c user.name="github-actions[bot]" \
+                  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                  commit -q -m "Log the runner's calls of $day" -- data/calls.csv &&
+                git push -q origin "$branch" &&
+                url=$(gh pr create -R "$REPO" --base main --head "$branch" \
+                  --title "Log the runner's calls of $day" \
+                  --body "The laptop had not logged these rows by 08:45 New York; logged by the runner at 08:30.")
+              then
+                fallback="fallback: $url"
+                if [ "$(cut -d, -f6 "$RUNNER_TEMP/rows.csv" | sort -u)" = silent ]; then
+                  gh pr merge -R "$REPO" --merge "$branch" &&
+                    fallback="$fallback, merged: every row silent" &&
+                    git push -q origin --delete "$branch"
+                else
+                  fallback="$fallback, open for review"
+                fi
+              fi
+              echo "$fallback"
+              issue "The laptop did not log $day's calls" "$(printf '%s\n%s' "$missing" "$fallback")"
             fi
           fi
           # The outside timer asks the evening every weekday; Monday checks Friday's.
