@@ -11,6 +11,19 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-11-30: The runner logs a day the laptop misses, by the owner
+
+- **What:** before the shadow passes, the runner's morning opens its own calls pull request for
+  the rows the laptop has not logged by 08:45 New York, and merges it when every row is silent;
+  the laptop's late job then skips the day. Waiting for the two counting days (step 3) was the
+  other choice on the table.
+- **Why:** one lost release breaks the gate's loop bar, and the lid has lost one (2026-11-06).
+  The runner's mornings were on time with the laptop's rows on both days compared (2026-11-19
+  and 2026-11-25); its fails were in the evening.
+- **Retires:** step 21's "a shadow run opens no pull request", for this one pull request.
+- **Where:** [step 21](steps/loop-off-the-laptop.md), `.github/workflows/jobs.yml`,
+  `scripts/release-day.sh`.
+
 ## 2026-11-30: The shadow's second fail: the stores made equal, the shadow run again, by the owner
 
 - **What:** after the shadow's second fail (2026-11-25, *the same evening*), the runner's store

@@ -122,6 +122,15 @@ checks_pass() {
 if [ "$step" = live ]; then
     file=data/calls.csv
     files=$file
+    # The runner's fallback (docs/steps/loop-off-the-laptop.md, amended 2026-11-30): a day it
+    # logged in its own pull request, open or merged, is not logged again by a late laptop.
+    runner=$(gh pr list -R "$repo" --state all --head "calls-runner-$day" --json state,url \
+        --jq '.[] | select(.state != "CLOSED") | .url')
+    if [ -n "$runner" ]; then
+        echo "live: the runner logged $day's calls: $runner"
+        popup "The runner logged $day's calls" "$runner"
+        exit 0
+    fi
     FT_CALLS_PATH="$job_tree/$file" uv run --directory "$job_tree" fortuneteller live
     live=$?
     if ! git -C "$job_tree" diff --quiet -- "$file"; then
