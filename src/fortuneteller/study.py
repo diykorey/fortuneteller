@@ -3169,6 +3169,87 @@ def long_run(closes: Sequence[DailyClosingPrice], length: int) -> LongRun:
     the forecast for the span ahead."""
     ends = range(length, len(closes), length)
     moves = [closes[e].price - closes[e - length].price for e in ends]
+    return _walk(closes[0].day, moves)
+
+
+# Step 65, the food basket (docs/steps/food-basket.md): BLS's average prices of foods and drinks
+# and CPI's three food indexes, monthly from FRED, each tested over the year as home prices are.
+FOOD_SERIES = (
+    ("APU0000708111", "Eggs, a dozen"),
+    ("APU0000717311", "Ground coffee, a pound"),
+    ("APU0000702111", "White bread, a pound"),
+    ("APU0000706111", "Whole chicken, a pound"),
+    ("APU0000701111", "White flour, a pound"),
+    ("APU0000712311", "Tomatoes, a pound"),
+    ("APU0000711211", "Bananas, a pound"),
+    ("APU0000715211", "White sugar, a pound"),
+    ("APU0000701312", "White rice, a pound"),
+    ("APU0000704111", "Sliced bacon, a pound"),
+    ("APU0000718311", "Potato chips, 16 ounces"),
+    ("APU0000710411", "Ice cream, a half gallon"),
+    ("APU0000702421", "Chocolate chip cookies, a pound"),
+    ("APU0000703111", "Ground chuck, a pound"),
+    ("APU0000711412", "Lemons, a pound"),
+    ("APU0000711311", "Navel oranges, a pound"),
+    ("APU0000706212", "Chicken legs, a pound"),
+    ("APU0000712211", "Iceberg lettuce, a pound"),
+    ("APU0000703511", "Round steak, a pound"),
+    ("APU0000711411", "Grapefruit, a pound"),
+    ("APU0000703311", "Round roast, a pound"),
+    ("APU0000711415", "Strawberries, 12 ounces"),
+    ("APU0000703112", "Ground beef, a pound"),
+    ("APU0000710212", "Cheddar cheese, a pound"),
+    ("APU0000701322", "Spaghetti and macaroni, a pound"),
+    ("APU0000710211", "American cheese, a pound"),
+    ("APU0000712112", "White potatoes, a pound"),
+    ("APU0000703613", "Sirloin steak, a pound"),
+    ("APU0000703213", "Chuck roast, a pound"),
+    ("APU0000703113", "Lean ground beef, a pound"),
+    ("APU0000703432", "Beef for stew, a pound"),
+    ("APU0000704312", "Boneless ham, a pound"),
+    ("APU0000709112", "Whole milk, a gallon"),
+    ("APU0000714233", "Dried beans, a pound"),
+    ("APU0000720311", "Table wine, a liter"),
+    ("APU0000714221", "Canned corn, a pound"),
+    ("APU0000720111", "Beer, 16 ounces"),
+    ("APU0000704212", "Boneless pork chops, a pound"),
+    ("APU0000FC3101", "Beef steaks, all kinds, a pound"),
+    ("APU0000FD4101", "Other pork, a pound"),
+    ("APU0000FD3101", "Pork chops, all kinds, a pound"),
+    ("APU0000FC1101", "Ground beef, all kinds, a pound"),
+    ("APU0000FC2101", "Beef roasts, all kinds, a pound"),
+    ("APU0000FD2101", "Ham, all kinds, a pound"),
+    ("APU0000FC4101", "Other beef, a pound"),
+    ("APU0000FF1101", "Boneless chicken breast, a pound"),
+    ("APU0000FL2101", "Romaine lettuce, a pound"),
+    ("APU0000FS1101", "Butter, a pound"),
+    ("APU0000FN1102", "Soft drinks in cans, 12 ounces"),
+    ("APU0000FN1101", "Soft drinks, 2 liters"),
+    ("APU0000FJ4101", "Yogurt, 8 ounces"),
+    ("APU0000FJ1101", "Low-fat milk, a gallon"),
+    ("CPIUFDNS", "Food prices overall (CPI)"),
+    ("CUUR0000SAF11", "Food at home (CPI)"),
+    ("CUUR0000SEFV", "Food away from home (CPI)"),
+)
+
+
+def long_run_months(closes: Sequence[DailyClosingPrice], months: int) -> LongRun:
+    """``long_run`` over calendar months, for monthly series with gaps: the spans are cut forward
+    from the first month on a fixed grid, and a span with no value at its first or last month is
+    left out, as an unchanged one is."""
+    price = {(c.day.year, c.day.month): c.price for c in closes}
+    start = closes[0].day.year * 12 + closes[0].day.month - 1
+    last = closes[-1].day.year * 12 + closes[-1].day.month - 1
+    moves: list[float | None] = []
+    for end in range(start + months, last + 1, months):
+        a = price.get(((end - months) // 12, (end - months) % 12 + 1))
+        b = price.get((end // 12, end % 12 + 1))
+        moves.append(None if a is None or b is None else b - a)
+    return _walk(closes[0].day, moves)
+
+
+def _walk(first: date, moves: Sequence[float | None]) -> LongRun:
+    """Step 48's walk-forward over ``moves``, oldest first; a move of none or zero is left out."""
     up = down = right = called = 0
 
     def ahead() -> str | None:
@@ -3177,7 +3258,7 @@ def long_run(closes: Sequence[DailyClosingPrice], length: int) -> LongRun:
         return "up" if up > down else "down"
 
     for move in moves:
-        if move == 0:
+        if not move:
             continue
         went = "up" if move > 0 else "down"
         said = ahead()
@@ -3192,4 +3273,4 @@ def long_run(closes: Sequence[DailyClosingPrice], length: int) -> LongRun:
         verdict = "holds"
     else:
         verdict = "doesn't hold"
-    return LongRun(closes[0].day, len(moves), up, down, right, called, p, verdict, ahead())
+    return LongRun(first, len(moves), up, down, right, called, p, verdict, ahead())
