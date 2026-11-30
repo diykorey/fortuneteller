@@ -73,37 +73,28 @@ it draws grades that are already kept.
 
 ## Results
 
-**Step 1, 2026-11-30: built; the counts equal the files.** The three tests of step 1 pass
-(`pytest tests/test_day_by_day.py`). The page, rendered from the files on `main` at 6926c8d
-(which adds 2026-11-30's guesses to 9b84952's), was totalled from its own tables against the
-files' rows:
+**Step 1, 2026-11-30: built; every day's bar and points equal the files.** Numbers below are
+printed by the recount in [`day-by-day-step1.txt`](day-by-day-step1.txt), which names its
+commands and holds both scripts: the page is rendered from `main` at 6926c8d as the evening's
+`write_stats` would write it, and each kind is counted again straight from its CSV, not by
+`day_by_day`, then compared day by day with the page's tables.
 
-- News guesses: 88 rows on 9 days made; 1 *did not*, 87 still waiting; one day decided,
-  2026-11-27, at 0%. Grounded guesses: 51, all waiting, none decided. Stated forecasts: 3
-  waiting. Live calls: 3 came true and 3 did not on 3 days, 1 void left out. Food basket: *None
-  yet*, as step 65 had not yet had an evening.
-- Against the expected outcome: *right* for every kind. The news and grounded counts are higher because the files gained 2026-11-30's guesses, as the expected outcome allowed.
-- The colours were checked with the chart rules' validator: came true blue and did not orange
-  pass the colour-blind check in light and dark (worst separation 26.6 and 27.5, against a floor
-  of 8); green and orange, the list's colours, failed it (3.6), so the charts do not use them.
-  Each band also has its label in the legend and its numbers in a table.
-- Seen at 390 px (a frame of that width) and at desktop width: no sideways scroll; the axis
-  labels were enlarged after the first look, when they were too small to read on a phone.
-
-## How you know it is right
-
-- The news guesses' bars on the first evening are recounted by hand from `our-guesses.csv`, a
-  day at a time.
-- The live calls' six graded rows are checked one by one against the scoreboard's grade.
-
-## What this step does not do
-
-No new grading: every grade comes from where it is made today. No chart mixing kinds, no chart by
-market or tag (the tables below keep those), and no other page.
-
-## Technical details
-
-- **Code:** `write_stats` in `src/fortuneteller/__main__.py` and the template `stats.html`; the
-  live calls' grades as the scoreboard computes them.
-- **Docs:** this spec, roadmap row 66, status, the changelog, the Glossary (*day made*, *day
-  decided*) and [Decisions](../decisions.md).
+- **Tests** (`uv run pytest tests/test_day_by_day.py`, 3 passed): one places 7 rows on their
+  `stated` and `last` days, not their `first`, with a void and a waiting row; one checks that a
+  kind with no rows prints *None yet* and no chart; one checks the switch and a point's hover.
+- **Counts: met.** For all five kinds, every day's three bar parts and every decided day's two
+  points equal the recount ("all equal"). News: 88 rows on 9 days made, 1 *did not* (made
+  2026-11-22) and 87 waiting; 1 day decided, 2026-11-27, 0 of 1. Grounded: 51 waiting on 8 days.
+  Stated forecasts: 3 waiting, made 2026-11-21. Food basket: *None yet*. Live calls: 3 days,
+  points 1 of 2, then 1 of 3 and 3 of 6 so far; 1 void left out.
+- **Expected outcome: right for every kind.** It was written from 9b84952; 6926c8d adds
+  2026-11-30's evening, 17 news guesses and 4 grounded, all waiting, as the outcome allowed.
+  Without that day, news is 71 with 1 *did not* and grounded 47, as expected; stated forecasts
+  3; food basket none; live calls 3 and 3 with 1 void.
+- **How you know it is right:** the news bars recounted from the CSV, day by day: equal. The
+  live calls checked one by one against the scoreboard's grades (listed in the record): equal.
+- **Not judged here, no bar was set:** the colours. Told apart by more than colour, as the rule
+  asks: a legend, a gap between bands and a table. Beyond that, the chart rules' validator was
+  run (record's last lines): blue and orange pass its colour-blind check (26.6 light, 27.5 dark;
+  its floor is 8); the list's green and orange fail it (3.6), so they are not used. The page was
+  also looked at once in a 390 px frame; the width, light and dark checks are step 2's bar.
