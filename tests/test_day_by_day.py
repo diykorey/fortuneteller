@@ -44,7 +44,7 @@ def test_a_kind_with_no_rows_says_none_yet_and_draws_no_chart() -> None:
 
     # then the first says so with no chart, and the second draws only its bars
     assert "None yet." in empty and "<svg" not in empty
-    assert waiting.count("<svg") == 1 and "none decided yet" in waiting
+    assert waiting.count("<svg") == 1 and "none known yet" in waiting
 
 
 def test_the_section_has_a_switch_button_and_charts_per_kind() -> None:
