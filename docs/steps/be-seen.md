@@ -97,6 +97,13 @@ draft: *No call this week*, releases retail sales 2026-11-17 and jobless claims 
 record 0 right, 0 wrong. No post went out that week. The row is in
 [the weeks file](be-seen-weeks.csv).
 
+**The second week, 2026-11-23 to 2026-11-29, read 2026-11-30.** The owner posted the first post
+on LinkedIn on Monday 2026-11-23. `fortuneteller weekly-post` printed `visitors: 45` for the
+week, within the expected outcome's 30 to 50 for the week of the first post. LinkedIn's export of
+the post's analytics, read 2026-11-30, shows 3 reactions, the count beside the icons, and also 1
+comment, 1 save, 320 impressions and 219 members reached. Its draft for the week: *No call
+this week*, releases core PCE and jobless claims 2026-11-25, the record 0 right, 1 wrong.
+
 ## How you know it is right
 
 - The page written by `fortuneteller scoreboard` has the tag exactly once; the page opened from a
