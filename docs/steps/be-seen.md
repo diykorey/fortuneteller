@@ -97,6 +97,14 @@ draft: *No call this week*, releases retail sales 2026-11-17 and jobless claims 
 record 0 right, 0 wrong. No post went out that week. The row is in
 [the weeks file](be-seen-weeks.csv).
 
+**The second week, 2026-11-23 to 2026-11-29, read 2026-11-30.** The owner posted the first post
+on LinkedIn on Monday 2026-11-23. `fortuneteller weekly-post` printed `visitors: 45` for the
+week, within the expected outcome's 30 to 50 for the week of the first post. LinkedIn's export of
+the post's analytics, read 2026-11-30, shows 3 reactions, the count beside the icons, and also 1
+comment, 1 save, 320 impressions and 219 members reached. Its draft for the week: *No call
+this week*, releases core PCE and jobless claims 2026-11-25, the record 0 right, 1 wrong.
+The export's counts are the first row of [the posts file](be-seen-posts.csv).
+
 ## How you know it is right
 
 - The page written by `fortuneteller scoreboard` has the tag exactly once; the page opened from a
@@ -135,6 +143,20 @@ repository.
   comes first, before the week ahead, whose rows are mostly *silent*; and an address ending
   `#ask/FLOW/KIND` (`#ask/earnings/below`) opens on that kind, the address following the reader's
   pick, so a post can link to the answer it quotes. A test reads the order and the script.
+- **The post's numbers** (*amended 2026-11-30, by the owner, to keep every LinkedIn number for
+  later analysis*): the owner saves LinkedIn's *Single post analytics* export of each post, each
+  Monday it is read, into `linkedin/`, committed with the rest (the owner's choice: the
+  viewers' breakdown is shares of the post's viewers, no person's name). `scripts/linkedin_stats.py
+  linkedin docs/steps/be-seen-posts.csv docs/steps/be-seen-viewers.csv` puts the day it was saved
+  (the file's date, UTC) in front of an export's name the first time, so the day survives a
+  checkout, then writes two files. The posts file has one row per export: `read`, `post_date`,
+  `post_url`, and the post's counts, `impressions`, `members_reached`, `profile_viewers`,
+  `followers_gained`, `reactions`, `comments`, `reposts`, `saves`, `sends` and
+  `link_engagements`. The viewers file has one row per line of the viewers' breakdown: `read`,
+  `post_date`, `category` (job title, location, seniority, company, industry, company size),
+  `value` and `percent`, as LinkedIn gives them. A post read on several Mondays has rows for each.
+  Nothing in the bars reads these files; the weeks file keeps its `reactions`. A test reads a
+  made-up export.
 - **Command:** `weekly-post` in `__main__.py`, reading `study.read_calls`; it writes nothing. The
   owner or the session adds the week's row to the weeks file. Tests in `tests/test_scoreboard.py`.
 - **File:** `docs/steps/be-seen-weeks.csv`: `week_start, unique_visitors, crosses_month, posted,

@@ -1,13 +1,17 @@
 """The scoreboard: its data holds what the commands print, and each call its popup's numbers."""
 
+import csv
 import html.parser
+import importlib.util
 import io
 import json
+import os
 import random
 import urllib.request
 import re
 import shutil
 import subprocess
+import zipfile
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
@@ -805,3 +809,52 @@ def test_the_weekly_post_carries_the_first_hold_and_the_largest_reports_ahead() 
     assert len(named) == 5 and "Company 0" not in " ".join(named)
     assert lines.count("If it misses: down.") == 1
     assert lines[-1] == cli.DISCLAIMER
+
+
+def test_a_linkedin_export_gives_its_post_s_date_address_and_counts(tmp_path: Path) -> None:
+    # given step 23's script and a made-up export, its labels in shared strings as LinkedIn's are
+    spec = importlib.util.spec_from_file_location(
+        "linkedin_stats", Path(__file__).parents[1] / "scripts" / "linkedin_stats.py"
+    )
+    assert spec is not None and spec.loader is not None
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    labels = ["Post URL", "https://example.com/p", "Post Date", "11/23/2026", "Impressions", "320"]
+    labels += ["Reactions", "3", "Category", "Value", "Job title", "Software Engineer"]
+    main_ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    shared = "".join(f"<si><t>{s}</t></si>" for s in labels)
+    sheet = "".join(
+        f'<row r="{n + 1}"><c r="A{n + 1}" t="s"><v>{2 * n}</v></c>'
+        f'<c r="B{n + 1}" t="s"><v>{2 * n + 1}</v></c></row>'
+        for n in range(len(labels) // 2)
+    )
+    export = tmp_path / "SinglePostAnalytics_x.xlsx"
+    with zipfile.ZipFile(export, "w") as book:
+        book.writestr("xl/sharedStrings.xml", f'<sst xmlns="{main_ns}">{shared}</sst>')
+        book.writestr(
+            "xl/worksheets/sheet1.xml",
+            f'<worksheet xmlns="{main_ns}"><sheetData>{sheet}</sheetData></worksheet>',
+        )
+    os.utime(export, (datetime(2026, 11, 30, 8, tzinfo=UTC).timestamp(),) * 2)
+    posts, viewers = tmp_path / "posts.csv", tmp_path / "viewers.csv"
+
+    # when the folder is written out twice, the second time on a checkout's later file date
+    script.write(tmp_path, posts, viewers)
+    os.utime(tmp_path / "2026-11-30_SinglePostAnalytics_x.xlsx")
+    count = script.write(tmp_path, posts, viewers)
+
+    # then the export keeps the day it was saved in its name, one row of counts, one of viewers
+    counts = list(csv.DictReader(posts.open()))
+    seen = list(csv.DictReader(viewers.open()))
+    assert count == 1
+    assert [p.name for p in tmp_path.glob("*.xlsx")] == ["2026-11-30_SinglePostAnalytics_x.xlsx"]
+    assert (counts[0]["read"], counts[0]["post_date"]) == ("2026-11-30", "2026-11-23")
+    assert counts[0]["post_url"] == "https://example.com/p"
+    assert (counts[0]["impressions"], counts[0]["reactions"], counts[0]["comments"]) == (
+        "320",
+        "3",
+        "",
+    )
+    assert [(v["category"], v["value"], v["percent"]) for v in seen] == [
+        ("Job title", "Software Engineer", "")
+    ]

@@ -457,6 +457,10 @@ Terms are grouped by what they are about, alphabetical within each group.
   cookie-free web analytics service; its free cloud tier counts the scoreboard page's visits. A
   unique visitor is one browser on one address in a month, by a hash Umami re-salts monthly;
   step 23 counts them per week, Monday to Sunday UTC.
+- **Impressions / members reached** — *added 2026-11-30* ([be seen](steps/be-seen.md)): LinkedIn's
+  counts in a post's analytics export. Impressions are the times the post was shown on a screen;
+  members reached, the distinct LinkedIn members it was shown to. Kept per post in
+  `docs/steps/be-seen-posts.csv`; neither is a bar.
 - **Disabled flag / seen / not seen** — *added 2026-11-15* ([be seen](steps/be-seen.md)): the
   disabled flag is Umami's browser storage key `umami.disabled`, set to `1` in the owner's browsers
   so their visits are not counted. *Seen* is step 23's verdict when one week of the window reaches
