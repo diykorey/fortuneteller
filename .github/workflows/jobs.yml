@@ -146,9 +146,23 @@ jobs:
         env:
           FT_FRED_API_KEY: ${{ secrets.FT_FRED_API_KEY }}
         run: |
-          waiting=$(gh pr list -R "$REPO" --state open --json headRefName --jq \
-            '.[].headRefName | select(startswith("calls-") or startswith("score-") or startswith("triggers-"))')
-          if [ -n "$waiting" ]; then
+          # The laptop's evening starts at 18:00 New York and opens its score pull request, on a
+          # day it has one, as late as 18:31; the shadow waits up to 45 minutes for that pull
+          # request to merge, or till 18:45 with none open, so the same evening is compared
+          # (docs/steps/loop-off-the-laptop.md, amended 2026-11-30). The branches are the laptop's
+          # own guard's (scripts/release-day.sh): a held triggers pull request holds neither.
+          day=$(TZ=America/New_York date +%F)
+          until=$(TZ=America/New_York date -d "18:45" +%s)
+          for _ in $(seq 45); do
+            merged=$(gh pr list -R "$REPO" --state merged --head "score-$day" --json number --jq length)
+            waiting=$(gh pr list -R "$REPO" --state open --json headRefName --jq \
+              '.[].headRefName | select(startswith("calls-") or startswith("score-") or startswith("scoreboard-"))')
+            [ "${merged:-0}" = 0 ] || break
+            [ -n "$waiting" ] || [ "$(date +%s)" -lt "$until" ] || break
+            echo "score: ${waiting:-no score-$day yet} at $(TZ=America/New_York date +%H:%M) New York"
+            sleep 60
+          done
+          if [ "${merged:-0}" = 0 ] && [ -n "$waiting" ]; then
             echo "score: waiting for $waiting to be merged" | tee out/score.txt
             exit 0
           fi

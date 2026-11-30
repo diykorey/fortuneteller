@@ -207,6 +207,25 @@ runner's score asked again after it merged, run 44651957050: its `score.txt` and
 `trigger-log.csv` equal `main`'s after #373, byte for byte. Late rows are never logged, so the
 first run left nothing to undo. Two counting days are still needed by 2026-12-18.
 
+**Claims and PCE, 2026-11-25. Fails the shadow, *the same evening*: the second fail.**
+*On time:* the 07:30 New York ask started run 45614360703 (created 12:30:12 UTC); it logged 14
+PCE rows at 13:30:12 UTC and 5 claims rows at 13:37:20 UTC, 12 seconds and 7 minutes 20 seconds
+after the release at 13:30 UTC (its log's `calls.diff`, `gh run view 45614360703 --log`). *The
+same rows:* those 19 rows equal the laptop's 19, merged to `main` in PR #467 (`logged_at`
+13:30:23 and 13:37:34 UTC), in every column but `logged_at` (`diff` of the two sets, each cut of
+its first column and sorted). *The same evening:* both evenings of 2026-11-25 waited, the
+laptop's and the runner's (run 45721845513, `score: waiting for triggers-2026-11-24 to be
+merged`), on the triggers pull request #457, so by the rule above they are compared on the next
+evening both ran, 2026-11-26. The runner's run 45911302566 began grading at 23:30:20 UTC, before
+the laptop opened `score-2026-11-26` at 23:31:16 UTC. Its `trigger-log.csv` equals the laptop's at
+that pull request's merge, b16b292, byte for byte; its `score.txt` does not (`cmp`, then `diff`):
+one line of 265, the claims replay's XLU row, reads 2 predicted and 1 right on the runner against
+5 and 3 on the laptop. The two stores hold different Nasdaq consensus for old claims weeks: the
+runner's `loads.txt` counts 706 claims surprises against Nasdaq's consensus. The laptop's
+`load-surprises` output of that evening is not kept, and its store, since loaded four evenings
+more, holds 700. Which side is right is not known. By the 2026-11-17 amendment, this second fail goes to a
+decisions entry before a third try.
+
 ## How you know it is right
 
 *The store's three checks amended 2026-11-14 with the store's carrying above.*
@@ -240,6 +259,12 @@ their own steps.
   workflow until a second caller needs them in a script.
   *Amended 2026-11-20, by the owner:* the laptop's evening merges its score pull request once
   the checks pass, so the runner's evening at 18:30 New York no longer waits on it.
+  *Amended 2026-11-30:* it still did. The laptop's evening takes 25 to 40 minutes, and its score
+  pull request stayed open at 18:30 on 2026-11-27 (run 46082838583 held on `score-2026-11-27`)
+  or was not yet opened on 2026-11-26. The runner's evening now waits up to 45 minutes for
+  `score-DAY` to merge, or till 18:45 with none open, and holds on the laptop's own branches
+  (`calls-`, `score-`, `scoreboard-`); an open triggers pull request no longer holds it, as on the
+  laptop since #474.
 - **The outside timer** (*amended 2026-11-17*): each cron-job.org job sends `POST
   https://api.github.com/repos/diykorey/fortuneteller/actions/workflows/jobs.yml/dispatches` with
   the headers `Authorization: Bearer` and the token, `Accept: application/vnd.github+json` and
