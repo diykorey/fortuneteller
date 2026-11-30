@@ -220,3 +220,6 @@ __marimo__/
 # FortuneTeller — local DuckDB store
 *.duckdb
 data/cache/
+
+# LinkedIn's post-analytics exports: the owner's name and the post's viewers (docs/steps/be-seen.md)
+linkedin/

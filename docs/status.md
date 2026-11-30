@@ -143,7 +143,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   on the page and a weekly LinkedIn post drafted by `weekly-post`, both the owner's choice. Step 1
   done: the counter is live and counts a visit once, read through Umami's share link. The first
   week's row: 8 visitors, no post; the second, 45 visitors, the first post (2026-11-23), 3
-  reactions. Next: the row of the week of 2026-11-30, on Monday 2026-12-07.
+  reactions; each export's counts kept in `be-seen-posts.csv`. Next: the row of the week of
+  2026-11-30, on Monday 2026-12-07.
 - **Step 21: the loop off the laptop** ([the spec](steps/loop-off-the-laptop.md)): the jobs on
   GitHub Actions. Step 1 done: every source answers the runner; the store cannot be rebuilt from
   empty (TradingView rewrote 2025's claims weeks), so it must travel encrypted. Step 2, the shadow
