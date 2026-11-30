@@ -1,0 +1,59 @@
+# fortuneteller forecasts, 2026-11-30, on a copy of the store, with FRED's values that evening (step 65, step 1).
+# Columns: series, span, first month, spans, rose, fell, forecasts right of made, p, verdict, forecast now.
+Eggs, a dozen year from 1980-01-01 spans 46 up 23 down 23 right 14 of 35 p 0.91 doesn't hold now None
+Ground coffee, a pound year from 1980-01-01 spans 46 up 22 down 19 right 8 of 25 p 0.98 too few now up
+White bread, a pound year from 1980-01-01 spans 46 up 33 down 13 right 28 of 41 p 0.014 doesn't hold now up
+Whole chicken, a pound year from 1980-01-01 spans 46 up 25 down 20 right 16 of 34 p 0.7 doesn't hold now up
+White flour, a pound year from 1980-01-01 spans 46 up 24 down 21 right 14 of 33 p 0.85 doesn't hold now up
+Tomatoes, a pound year from 1980-01-01 spans 46 up 23 down 21 right 16 of 35 p 0.75 doesn't hold now up
+Bananas, a pound year from 1980-01-01 spans 46 up 28 down 16 right 24 of 39 p 0.1 doesn't hold now up
+White sugar, a pound year from 1980-01-01 spans 46 up 28 down 16 right 23 of 37 p 0.094 doesn't hold now up
+White rice, a pound year from 1980-01-01 spans 46 up 24 down 19 right 12 of 30 p 0.9 doesn't hold now up
+Sliced bacon, a pound year from 1980-01-01 spans 46 up 27 down 19 right 23 of 41 p 0.27 doesn't hold now up
+Potato chips, 16 ounces year from 1980-01-01 spans 46 up 34 down 12 right 29 of 41 p 0.0058 holds now up
+Ice cream, a half gallon year from 1980-01-01 spans 46 up 29 down 15 right 24 of 39 p 0.1 doesn't hold now up
+Chocolate chip cookies, a pound year from 1980-01-01 spans 46 up 30 down 16 right 25 of 41 p 0.11 doesn't hold now up
+Ground chuck, a pound year from 1980-01-01 spans 46 up 30 down 16 right 22 of 37 p 0.16 doesn't hold now up
+Lemons, a pound year from 1980-01-01 spans 46 up 28 down 16 right 25 of 39 p 0.054 doesn't hold now up
+Navel oranges, a pound year from 1980-01-01 spans 46 up 25 down 19 right 18 of 35 p 0.5 doesn't hold now up
+Chicken legs, a pound year from 1980-01-01 spans 46 up 21 down 23 right 13 of 32 p 0.89 doesn't hold now down
+Iceberg lettuce, a pound year from 1980-01-01 spans 46 up 23 down 17 right 10 of 25 p 0.89 too few now up
+Round steak, a pound year from 1980-01-01 spans 46 up 29 down 17 right 24 of 41 p 0.17 doesn't hold now up
+Grapefruit, a pound year from 1980-01-01 spans 46 up 23 down 19 right 17 of 34 p 0.57 doesn't hold now up
+Round roast, a pound year from 1980-01-01 spans 46 up 29 down 17 right 21 of 36 p 0.2 doesn't hold now up
+Strawberries, 12 ounces year from 1980-04-01 spans 46 up 27 down 17 right 22 of 37 p 0.16 doesn't hold now up
+Ground beef, a pound year from 1984-01-01 spans 42 up 28 down 14 right 22 of 34 p 0.061 doesn't hold now up
+Cheddar cheese, a pound year from 1984-01-01 spans 42 up 24 down 16 right 18 of 32 p 0.3 doesn't hold now up
+Spaghetti and macaroni, a pound year from 1984-01-01 spans 42 up 28 down 13 right 24 of 36 p 0.033 doesn't hold now up
+American cheese, a pound year from 1984-01-01 spans 42 up 22 down 18 right 16 of 33 p 0.64 doesn't hold now up
+White potatoes, a pound year from 1986-03-01 spans 40 up 24 down 14 right 20 of 32 p 0.11 doesn't hold now up
+Sirloin steak, a pound year from 1989-01-01 spans 37 up 23 down 14 right 15 of 27 p 0.35 too few now up
+Chuck roast, a pound year from 1989-01-01 spans 37 up 24 down 12 right 19 of 29 p 0.068 too few now up
+Lean ground beef, a pound year from 1991-01-01 spans 35 up 24 down 10 right 20 of 28 p 0.018 too few now up
+Beef for stew, a pound year from 1991-01-01 spans 35 up 23 down 10 right 18 of 26 p 0.038 too few now up
+Boneless ham, a pound year from 1991-01-01 spans 35 up 23 down 12 right 18 of 28 p 0.092 too few now up
+Whole milk, a gallon year from 1995-07-01 spans 31 up 20 down 11 right 16 of 26 p 0.16 too few now up
+Dried beans, a pound year from 1995-07-01 spans 31 up 21 down 10 right 17 of 25 p 0.054 too few now up
+Table wine, a liter year from 1995-07-01 spans 31 up 23 down 8 right 19 of 26 p 0.014 too few now up
+Canned corn, a pound year from 1995-07-01 spans 31 up 3 down 2 right 0 of 0 p 1 too few now up
+Beer, 16 ounces year from 1995-07-01 spans 31 up 27 down 3 right 22 of 25 p 7.8e-05 too few now up
+Boneless pork chops, a pound year from 1995-07-01 spans 31 up 18 down 13 right 10 of 21 p 0.67 too few now up
+Beef steaks, all kinds, a pound year from 1998-01-01 spans 28 up 21 down 7 right 16 of 23 p 0.047 too few now up
+Other pork, a pound year from 1998-01-01 spans 28 up 18 down 10 right 15 of 23 p 0.11 too few now up
+Pork chops, all kinds, a pound year from 1998-01-01 spans 28 up 17 down 11 right 14 of 23 p 0.2 too few now up
+Ground beef, all kinds, a pound year from 1998-01-01 spans 28 up 24 down 4 right 19 of 23 p 0.0013 too few now up
+Beef roasts, all kinds, a pound year from 1998-01-01 spans 28 up 18 down 10 right 14 of 23 p 0.2 too few now up
+Ham, all kinds, a pound year from 1998-01-01 spans 28 up 19 down 9 right 12 of 19 p 0.18 too few now up
+Other beef, a pound year from 1998-01-01 spans 28 up 20 down 8 right 15 of 21 p 0.039 too few now up
+Boneless chicken breast, a pound year from 2006-01-01 spans 20 up 8 down 12 right 8 of 15 p 0.5 too few now down
+Romaine lettuce, a pound year from 2006-01-01 spans 20 up 11 down 7 right 7 of 13 p 0.5 too few now up
+Butter, a pound year from 2018-04-01 spans 8 up 4 down 4 right 0 of 2 p 1 too few now None
+Soft drinks in cans, 12 ounces year from 2018-04-01 spans 8 up 7 down 1 right 2 of 3 p 0.5 too few now up
+Soft drinks, 2 liters year from 2018-04-01 spans 8 up 5 down 3 right 1 of 3 p 0.88 too few now up
+Yogurt, 8 ounces year from 2018-04-01 spans 8 up 5 down 3 right 1 of 3 p 0.88 too few now up
+Low-fat milk, a gallon year from 2018-04-01 spans 8 up 6 down 2 right 1 of 3 p 0.88 too few now up
+Food prices overall (CPI) year from 1913-01-01 spans 113 up 91 down 20 right 86 of 106 p 3.1e-11 holds now up
+Food at home (CPI) year from 1947-01-01 spans 79 up 67 down 11 right 60 of 69 p 1.1e-10 holds now up
+Food away from home (CPI) year from 1953-01-01 spans 73 up 73 down 0 right 68 of 68 p 3.4e-21 holds now up
+# The command's last line, over all its pairs (step 48's and these):
+84 pairs, 9 hold; by chance at p 0.01: 0.8

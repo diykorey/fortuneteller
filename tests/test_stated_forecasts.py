@@ -288,3 +288,60 @@ def test_a_page_written_on_a_saturday_counts_from_friday_s_close() -> None:
     assert (
         told[0]["when"] == "Stated Sat, Nov 21, 2026 · checked after the close on Mon, Dec 21, 2026"
     )
+
+
+def _months(start: date, prices: list[float | None]) -> list[DailyClosingPrice]:
+    out = []
+    for i, p in enumerate(prices):
+        total = start.year * 12 + start.month - 1 + i
+        if p is not None:
+            out.append(DailyClosingPrice(date(total // 12, total % 12 + 1, 1), p))
+    return out
+
+
+def test_a_food_span_missing_its_end_month_is_left_out_and_the_grid_stays() -> None:
+    # given 41 Januaries to Januaries of a price rising every month, with the 7th January missing
+    # and an October inside a span missing
+    prices: list[float | None] = [float(i) for i in range(12 * 40 + 1)]
+    prices[12 * 7] = None
+    prices[12 * 3 + 9] = None
+    months = _months(date(1980, 1, 1), prices)
+
+    # when its long run is tested over 12 calendar months
+    run = study.long_run_months(months, 12)
+
+    # then the two spans ending or starting at the missing January are left out, the one with a
+    # missing October inside counts, and the other 38 spans are on the January grid
+    assert run.spans == 40 and run.up == 38 and run.down == 0
+    assert run.called == 33 and run.right == 33 and run.verdict == "holds" and run.now == "up"
+
+
+def test_a_food_item_that_holds_is_kept_once_for_its_twelve_months() -> None:
+    # given eggs holding up, their latest price October 2026, the page written on three evenings
+    run = {
+        "market": "Eggs, a dozen",
+        "verdict": "holds",
+        "now": "up",
+        "up": 38,
+        "down": 2,
+        "right": 33,
+        "called": 35,
+        "first": "1980-01-01",
+        "latest": "2026-10-01",
+    }
+    kept: list[dict[str, str]] = []
+    for day in (date(2026, 11, 30), date(2026, 12, 1), date(2026, 12, 2)):
+        lines = cli.basket([run], kept, day)
+        kept = cli.keep_forecasts(kept, [x for x in lines if "row" in x], day)
+
+    # when the item does not hold, it gets a line and no row
+    quiet = cli.basket([run | {"market": "Butter, a pound", "verdict": "too few"}], kept, day)
+
+    # then one row is kept, from November 2026 to October 2027, and butter's line keeps nothing
+    assert len(kept) == 1
+    assert (kept[0]["first"], kept[0]["last"], kept[0]["direction"]) == (
+        "2026-11-01",
+        "2027-10-01",
+        "up",
+    )
+    assert "row" not in quiet[0] and quiet[0]["verdict"] == "too few"
