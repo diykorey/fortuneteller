@@ -156,8 +156,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   matched once a one-commit checkout, which made the trigger read late, was fixed (#372). Claims
   and PCE 2026-11-25 failed *the same evening*: on time with the same rows, but one line of
   `score.txt` differs, the two stores holding different Nasdaq consensus for old claims weeks.
-  The second fail waits for the owner's decisions entry before a third try. The runner's evening
-  now waits for the laptop's score pull request. Two counting days are owed by 2026-12-18.
+  By the owner, the runner's store was made the laptop's, and the shadow runs again. The runner's evening
+  now waits for the laptop's score pull request. Two counting days are owed by 2026-12-18:
+  claims 2026-12-03 and the jobs report 2026-12-04 are next.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
   from the headline instead of the core print. It waits for the next one.
