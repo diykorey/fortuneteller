@@ -1,0 +1,28 @@
+read,post_date,category,value,percent
+2026-11-30,2026-11-23,Job title,Software Engineer,17%
+2026-11-30,2026-11-23,Job title,Java Software Engineer,7%
+2026-11-30,2026-11-23,Job title,Founder,6%
+2026-11-30,2026-11-23,Job title,Chief Technology Officer,6%
+2026-11-30,2026-11-23,Job title,Co-Founder,4%
+2026-11-30,2026-11-23,Location,Lviv,21%
+2026-11-30,2026-11-23,Location,San Francisco Bay Area,3%
+2026-11-30,2026-11-23,Location,Zürich Metropolitan Area,3%
+2026-11-30,2026-11-23,Seniority,Senior,36%
+2026-11-30,2026-11-23,Seniority,Entry,19%
+2026-11-30,2026-11-23,Seniority,CXO,10%
+2026-11-30,2026-11-23,Seniority,Owner,7%
+2026-11-30,2026-11-23,Seniority,Manager,6%
+2026-11-30,2026-11-23,Seniority,Director,3%
+2026-11-30,2026-11-23,Company,EPAM Systems,4%
+2026-11-30,2026-11-23,Industry,Software Development,39%
+2026-11-30,2026-11-23,Industry,IT Services and IT Consulting,25%
+2026-11-30,2026-11-23,Industry,"Technology, Information and Internet",9%
+2026-11-30,2026-11-23,Industry,Financial Services,5%
+2026-11-30,2026-11-23,Company size,11-50 employees,20%
+2026-11-30,2026-11-23,Company size,"10,001+ employees",17%
+2026-11-30,2026-11-23,Company size,51-200 employees,12%
+2026-11-30,2026-11-23,Company size,2-10 employees,10%
+2026-11-30,2026-11-23,Company size,"1,001-5,000 employees",9%
+2026-11-30,2026-11-23,Company size,201-500 employees,6%
+2026-11-30,2026-11-23,Company size,"5,001-10,000 employees",4%
+2026-11-30,2026-11-23,Company size,"501-1,000 employees",3%
