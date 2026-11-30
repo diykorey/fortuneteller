@@ -1077,19 +1077,38 @@ LONG_RUN_MARKETS = ("SPY / ES", "COMP", "GC / XAU", "BRN", "DXY", "UST10Y / ZN",
 HOME = "US home prices"
 
 
-def home_prices(fred_key: str) -> list[sources.DailyClosingPrice]:
-    """The Case-Shiller national index by month from FRED; none without a key."""
+def home_prices(fred_key: str, series: str = study.HOME_SERIES) -> list[sources.DailyClosingPrice]:
+    """A monthly FRED series, the Case-Shiller national index unless ``series`` names another;
+    none without a key."""
     if not fred_key:
         return []
-    payload = sources.fetch_series(fred_key, study.HOME_SERIES)
+    payload = sources.fetch_series(fred_key, series)
     return [sources.DailyClosingPrice(d, v) for d, v in sources.parse_series(payload)]
 
 
+def food_prices(fred_key: str) -> dict[str, list[sources.DailyClosingPrice]]:
+    """Step 65 (docs/steps/food-basket.md): each item of the food basket by month, keyed by its
+    plain name; an item FRED does not answer is named on stderr and left out."""
+    food = {}
+    for series, name in study.FOOD_SERIES:
+        try:
+            months = home_prices(fred_key, series)
+        except sources.FredError as exc:
+            print(f"food basket: {name}: {exc}", file=sys.stderr)
+            continue
+        if months:
+            food[name] = months
+    return food
+
+
 def long_runs(
-    con: duckdb.DuckDBPyConnection, home: Sequence[sources.DailyClosingPrice] = ()
+    con: duckdb.DuckDBPyConnection,
+    home: Sequence[sources.DailyClosingPrice] = (),
+    food: Mapping[str, Sequence[sources.DailyClosingPrice]] | None = None,
 ) -> list[dict[str, object]]:
-    """Step 48's pairs: each market's long run over each span, and home prices' when ``home``
-    holds their months."""
+    """Step 48's pairs: each market's long run over each span, home prices' when ``home`` holds
+    their months, and each food basket item's over the year (step 65) in ``food``."""
+    food = food or {}
     runs: list[tuple[str, str, study.LongRun]] = []
     for market in LONG_RUN_MARKETS:
         try:
@@ -1099,6 +1118,9 @@ def long_runs(
         runs += [(market, s, study.long_run(closes, n)) for s, n in study.LONG_RUN_SPANS.items()]
     if home:
         runs += [(HOME, s, study.long_run(home, n)) for s, n in study.HOME_SPANS.items()]
+    runs += [(name, "year", study.long_run_months(months, 12)) for name, months in food.items()]
+    latest = {HOME: home[-1].day.isoformat() if home else None}
+    latest.update({name: months[-1].day.isoformat() for name, months in food.items()})
     return [
         {
             "market": m,
@@ -1112,7 +1134,7 @@ def long_runs(
             "p": r.p,
             "verdict": r.verdict,
             "now": r.now,
-            "latest": home[-1].day.isoformat() if m == HOME else None,
+            "latest": latest.get(m),
         }
         for m, s, r in runs
     ]
@@ -1120,7 +1142,8 @@ def long_runs(
 
 def _forecasts(_args: argparse.Namespace) -> int:
     con = db.get_connection()
-    rows = long_runs(con, home_prices(_fred_key("forecasts")))
+    key = _fred_key("forecasts")
+    rows = long_runs(con, home_prices(key), food_prices(key))
     for r in rows:
         print(
             f"{r['market']:<14} {r['span']:<9} from {r['first']}  spans {r['spans']:>5}"
@@ -2739,6 +2762,42 @@ def stated(
     return one_per_area(out, lambda t: str(t["market"]), ())[:STATED_MAX]
 
 
+def basket(
+    runs: Sequence[Mapping[str, object]], kept: Sequence[Mapping[str, str]], today: date
+) -> list[dict[str, object]]:
+    """Step 65 (docs/steps/food-basket.md): a line per food basket item in ``runs``, its latest
+    month and its record; an item that holds carries, under ``row``, the forecast ``basket.csv``
+    keeps for the 12 months after its latest month, or the one still open in ``kept``."""
+    lines: list[dict[str, object]] = []
+    for r in runs:
+        latest = date.fromisoformat(str(r["latest"]))
+        line: dict[str, object] = {
+            k: r[k] for k in ("market", "verdict", "now", "up", "down", "right", "called", "first")
+        }
+        line["latest"] = latest.isoformat()
+        held = [k for k in kept if k["market"] == r["market"] and k["last"] >= today.isoformat()]
+        if r["verdict"] == "holds" and r["now"] is not None:
+            first, last = _months_after(latest, 1), _months_after(latest, 12)
+            direction = str(r["now"])
+            if held:
+                first, last = (
+                    date.fromisoformat(held[-1]["first"]),
+                    date.fromisoformat(held[-1]["last"]),
+                )
+                direction = held[-1]["direction"]
+            line["row"] = {
+                "kind": "long run",
+                "market": r["market"],
+                "span": "year",
+                "direction": direction,
+                "first": first.isoformat(),
+                "last": last.isoformat(),
+                "event": "",
+            }
+        lines.append(line)
+    return lines
+
+
 def keep_forecasts(
     rows: list[dict[str, str]], told: Sequence[Mapping[str, object]], today: date
 ) -> list[dict[str, str]]:
@@ -3771,8 +3830,16 @@ def stated_forecasts(
     except sources.FredError as exc:
         print(f"scoreboard: home prices: {exc}", file=sys.stderr)
         home = []
-    runs = long_runs(con, home)
+    food = food_prices(_fred_key("scoreboard"))
+    every = long_runs(con, home, food)
+    runs = [r for r in every if r["market"] not in food]
     rows = _read_rows(kept_path)
+    basket_path = kept_path.parent / "basket.csv"
+    kept = grade_forecasts(_read_rows(basket_path), lambda m: food.get(m, []))
+    lines = basket([r for r in every if r["market"] in food], kept, today)
+    kept = keep_forecasts(kept, [line for line in lines if "row" in line], today)
+    if kept:
+        _write_rows(basket_path, FORECAST_FIELDS, kept)
 
     def closes(market: str) -> Sequence[sources.DailyClosingPrice]:
         return home if market == HOME else study.stored_closes(market, con)
@@ -3795,6 +3862,8 @@ def stated_forecasts(
         "stated": [{k: v for k, v in t.items() if k != "row"} for t in told],
         "tally": forecast_tally(rows),
         "kept_since": rows[0]["stated"] if rows else None,
+        "basket": [{k: v for k, v in line.items() if k != "row"} for line in lines],
+        "basket_tally": forecast_tally(kept),
     }
 
 

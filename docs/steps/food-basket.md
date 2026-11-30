@@ -44,6 +44,10 @@ coming 12 months with its record, or why there is none.
   months after October 2026*", with its counts: from October 2026's price, the latest, to
   October 2027's. It is kept and graded in
   `docs/predicts/forecasts.csv` as the home prices' forecast is, about a year after it is made.
+  *Amended 2026-11-30, before measuring:* kept in `docs/predicts/basket.csv` instead, with the
+  same columns and the same keeping and grading. In `forecasts.csv`, rows of near-certain *up*
+  would swamp the page's count of stated forecasts that came true. A row is graded from the
+  latest price at or before its last month, as the home prices' row is.
 - **The usual way.** An item that holds says what prices have generally done. The line says so
   in [what the page claims](honest-page.md)' words, with the count of past years the price rose.
   It is never written up as a finding: a food price that holds *up* mostly restates that prices
@@ -77,7 +81,7 @@ coming 12 months with its record, or why there is none.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The 52 items and 3 indexes read from FRED by `forecasts` and the evening job, tested with gaps left out, and stated and graded like home prices | Tests: a span with a missing end month is left out; an item that holds is kept once in `forecasts.csv`. The verdicts written here, against the expected outcome |
+| 1 | The 52 items and 3 indexes read from FRED by `forecasts` and the evening job, tested with gaps left out, and stated and graded like home prices | Tests: a span with a missing end month is left out; an item that holds is kept once in `basket.csv` (*amended 2026-11-30*). The verdicts written here, against the expected outcome |
 | 2 | The page's section *The food basket* | At phone (390 px) and desktop width, light and dark, no line cut off or overlapping and no sideways scroll. A fresh reader with no financial training, given the lines for eggs, whole milk and ground chuck, says for each whether a forecast is made, over what months, and if not why; all three right. The owner approves the words, printed in full in the console |
 | 3 | USDA's food plans and Food Price Outlook looked for on USDA's own sites (FNS, ERS) as a CSV or spreadsheet with at least 10 years of monthly values | Each found or not, with the pages looked at, written here; one found gets its own spec |
 
@@ -105,7 +109,7 @@ those) and no prices outside the US city average. No guess by the guessers about
   `study.py`; `long_run` given months with a gap, or a month-wise twin of it; `home_prices`
   made to read any series. One FRED request per series each evening, through the retries of
   [step 46](loop-nets.md).
-- **Files:** `docs/predicts/forecasts.csv` (one row per stated forecast), the predictions page's
+- **Files:** `docs/predicts/basket.csv` (one row per stated forecast, *amended 2026-11-30*), the predictions page's
   data and template.
 - **Docs:** this spec, the roadmap row 65, status, the changelog, the Glossary (*average price*,
   *the food basket*) and [Decisions](../decisions.md).
