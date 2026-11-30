@@ -103,6 +103,7 @@ week, within the expected outcome's 30 to 50 for the week of the first post. Lin
 the post's analytics, read 2026-11-30, shows 3 reactions, the count beside the icons, and also 1
 comment, 1 save, 320 impressions and 219 members reached. Its draft for the week: *No call
 this week*, releases core PCE and jobless claims 2026-11-25, the record 0 right, 1 wrong.
+The export's counts are the first row of [the posts file](be-seen-posts.csv).
 
 ## How you know it is right
 
@@ -142,6 +143,16 @@ repository.
   comes first, before the week ahead, whose rows are mostly *silent*; and an address ending
   `#ask/FLOW/KIND` (`#ask/earnings/below`) opens on that kind, the address following the reader's
   pick, so a post can link to the answer it quotes. A test reads the order and the script.
+- **The post's numbers** (*amended 2026-11-30, by the owner, to keep every LinkedIn number for
+  later analysis*): the owner saves LinkedIn's *Single post analytics* export of each post, each
+  Monday it is read, into `linkedin/` in the main checkout, which git ignores: the export holds
+  the owner's name and the post's viewers by job, place, seniority, company and industry.
+  `scripts/linkedin_stats.py linkedin docs/steps/be-seen-posts.csv` writes one row per export:
+  `read` (the export file's date, UTC), `post_date`, `post_url`, and the post's counts,
+  `impressions`, `members_reached`, `profile_viewers`, `followers_gained`, `reactions`,
+  `comments`, `reposts`, `saves`, `sends` and `link_engagements`, so a post read on several Mondays
+  has a row for each. The viewers' breakdown stays in the exports only. Nothing in the bars reads
+  this file; the weeks file keeps its `reactions`. A test reads a made-up export.
 - **Command:** `weekly-post` in `__main__.py`, reading `study.read_calls`; it writes nothing. The
   owner or the session adds the week's row to the weeks file. Tests in `tests/test_scoreboard.py`.
 - **File:** `docs/steps/be-seen-weeks.csv`: `week_start, unique_visitors, crosses_month, posted,

@@ -1,6 +1,8 @@
 """The scoreboard: its data holds what the commands print, and each call its popup's numbers."""
 
+import csv
 import html.parser
+import importlib.util
 import io
 import json
 import random
@@ -8,6 +10,7 @@ import urllib.request
 import re
 import shutil
 import subprocess
+import zipfile
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
@@ -805,3 +808,41 @@ def test_the_weekly_post_carries_the_first_hold_and_the_largest_reports_ahead() 
     assert len(named) == 5 and "Company 0" not in " ".join(named)
     assert lines.count("If it misses: down.") == 1
     assert lines[-1] == cli.DISCLAIMER
+
+
+def test_a_linkedin_export_gives_its_post_s_date_address_and_counts(tmp_path: Path) -> None:
+    # given step 23's script and a made-up export, its labels in shared strings as LinkedIn's are
+    spec = importlib.util.spec_from_file_location(
+        "linkedin_stats", Path(__file__).parents[1] / "scripts" / "linkedin_stats.py"
+    )
+    assert spec is not None and spec.loader is not None
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    labels = ["Post URL", "https://example.com/p", "Post Date", "11/23/2026", "Impressions", "320"]
+    labels += ["Reactions", "3", "Job title", "Software Engineer"]
+    main_ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    shared = "".join(f"<si><t>{s}</t></si>" for s in labels)
+    sheet = "".join(
+        f'<row r="{n + 1}"><c r="A{n + 1}" t="s"><v>{2 * n}</v></c>'
+        f'<c r="B{n + 1}" t="s"><v>{2 * n + 1}</v></c></row>'
+        for n in range(len(labels) // 2)
+    )
+    export = tmp_path / "SinglePostAnalytics_x.xlsx"
+    with zipfile.ZipFile(export, "w") as book:
+        book.writestr("xl/sharedStrings.xml", f'<sst xmlns="{main_ns}">{shared}</sst>')
+        book.writestr(
+            "xl/worksheets/sheet1.xml",
+            f'<worksheet xmlns="{main_ns}"><sheetData>{sheet}</sheetData></worksheet>',
+        )
+    out = tmp_path / "posts.csv"
+
+    # when the folder is written out
+    count = script.write(tmp_path, out)
+
+    # then one row, the date as YYYY-MM-DD, the counts given, the absent ones empty, no viewers
+    rows = list(csv.DictReader(out.open()))
+    assert count == 1
+    assert rows[0]["post_date"] == "2026-11-23"
+    assert rows[0]["post_url"] == "https://example.com/p"
+    assert (rows[0]["impressions"], rows[0]["reactions"], rows[0]["comments"]) == ("320", "3", "")
+    assert "Software Engineer" not in out.read_text()
