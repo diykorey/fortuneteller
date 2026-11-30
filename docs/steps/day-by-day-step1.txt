@@ -1,0 +1,115 @@
+Step 66, step 1's recount, on main at 6926c8d (2026-11-30).
+The page: uv run python -I render_stats.py . view (writes view/index.html as the evening's write_stats does).
+The recount: python3 -I recount.py . view/index.html, counting the CSVs by hand, not by day_by_day.
+Both scripts are below the output.
+
+News guesses: 88 rows, 0 void; 9 days made, 1 decided; equal
+  made 2026-11-22 0 1 11
+  made 2026-11-23 0 0 13
+  made 2026-11-24 0 0 7
+  made 2026-11-25 0 0 5
+  made 2026-11-26 0 0 9
+  made 2026-11-27 0 0 7
+  made 2026-11-28 0 0 8
+  made 2026-11-29 0 0 10
+  made 2026-11-30 0 0 17
+  decided 2026-11-27: 0 of 1 that day, 0 of 1 so far
+Grounded guesses: 51 rows, 0 void; 8 days made, 0 decided; equal
+  made 2026-11-23 0 0 9
+  made 2026-11-24 0 0 11
+  made 2026-11-25 0 0 9
+  made 2026-11-26 0 0 8
+  made 2026-11-27 0 0 2
+  made 2026-11-28 0 0 5
+  made 2026-11-29 0 0 3
+  made 2026-11-30 0 0 4
+Stated forecasts: 3 rows, 0 void; 1 days made, 0 decided; equal
+  made 2026-11-21 0 0 3
+Food basket: 0 rows, 0 void; 0 days made, 0 decided; equal
+Live calls: 7 rows, 1 void; 3 days made, 3 decided; equal
+  made 2026-10-14 1 1 0
+  made 2026-10-15 0 1 0
+  made 2026-11-10 2 1 0
+  decided 2026-10-14: 1 of 2 that day, 1 of 2 so far
+  decided 2026-10-15: 0 of 1 that day, 1 of 3 so far
+  decided 2026-11-10: 2 of 3 that day, 3 of 6 so far
+live calls, one by one against the scoreboard:
+  2026-10-14  up wrong
+  2026-10-14  up right
+  2026-10-15  up wrong
+  2026-11-10  up right
+  2026-11-10  down wrong
+  2026-11-10  down void
+  2026-11-10  up right
+all equal
+
+Colours: node validate_palette.js (the chart rules' validator), adjacent pairs:
+  [PASS] CVD separation         worst adjacent #f47230↔#257de0 ΔE 26.6 (protan) · tritan 31.8
+  → ALL CHECKS PASS  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  [PASS] CVD separation         worst adjacent #e76624↔#338ced ΔE 27.5 (protan) · tritan 32.9
+  → ALL CHECKS PASS  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  [FAIL] CVD separation         worst adjacent #f47230↔#008a17 ΔE 3.6 (protan) · tritan 32.9
+  → FAILED — fix the marked checks  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+
+=== render_stats.py
+import json, sys
+from pathlib import Path
+import fortuneteller.__main__ as cli
+root, out = Path(sys.argv[1]), Path(sys.argv[2])
+pre = root / "docs/predicts"
+ledger = [cli._ledger_row(r) for r in cli._read_rows(pre / "our-guesses.csv")]
+guesses = [g for g in ledger if g["guesser"] == "news"]
+rows = cli._read_rows(pre / "forecasts.csv")
+kept = cli._read_rows(pre / "basket.csv") if (pre / "basket.csv").exists() else []
+calls = json.loads((root / "docs/scoreboard/data.json").read_text())["calls"]
+g = {"right": cli.CAME_TRUE, "wrong": cli.DID_NOT, "void": "void"}
+live = [{"stated": c["day"], "last": c["day"], "grade": g.get(c.get("grade") or "", "")} for c in calls if c.get("direction")]
+kinds = [("News guesses", guesses), ("Grounded guesses", [x for x in ledger if x["guesser"] == "grounded"]),
+         ("Stated forecasts", rows), ("Food basket", kept), ("Live calls", live)]
+cli.write_stats(out / "index.html", guesses, cli.promoted_tags(guesses), ledger, kinds)
+=== recount.py
+"""Step 66 step 1's recount: each kind's bars and points on the rendered page against the files'
+rows, counted here by hand from the CSVs, not by day_by_day."""
+import csv, json, re, sys
+from collections import Counter
+from pathlib import Path
+root, page = Path(sys.argv[1]), Path(sys.argv[2]).read_text()
+pre = root / "docs/predicts"
+def rows(p): return list(csv.DictReader(open(p))) if p.exists() else []
+led = rows(pre / "our-guesses.csv")
+sb = json.loads((root / "docs/scoreboard/data.json").read_text())["calls"]
+g = {"right": "came true", "wrong": "did not", "void": "void"}
+live = [{"stated": c["day"], "last": c["day"], "grade": g.get(c.get("grade") or "", "")} for c in sb if c.get("direction")]
+kinds = {"News guesses": [r for r in led if r["guesser"] == "news"],
+         "Grounded guesses": [r for r in led if r["guesser"] == "grounded"],
+         "Stated forecasts": rows(pre / "forecasts.csv"), "Food basket": rows(pre / "basket.csv"),
+         "Live calls": live}
+ok = True
+for name, rs in kinds.items():
+    sec = page.split(f"data-kind='{name}'><h3>")[1].split("</section>")[0]
+    kept = [r for r in rs if r.get("grade") != "void"]
+    want = Counter((r["stated"], r.get("grade") or "") for r in kept)
+    days = sorted({r["stated"] for r in kept})
+    bars = [(d, want[(d, "came true")], want[(d, "did not")], want[(d, "")]) for d in days]
+    got = [(d, int(a), int(b), int(c)) for d, a, b, c in re.findall(
+        r"<tr><td>(\d{4}-\d\d-\d\d)</td><td>(\d+)</td><td>(\d+)</td><td>(\d+)</td></tr>", sec)]
+    dec = sorted({r["last"] for r in kept if r.get("grade") in ("came true", "did not")})
+    pts, rt, nt = [], 0, 0
+    for d in dec:
+        rd = sum(1 for r in kept if r["last"] == d and r["grade"] == "came true")
+        nd = sum(1 for r in kept if r["last"] == d and r["grade"] in ("came true", "did not"))
+        rt, nt = rt + rd, nt + nd
+        pts.append((d, rd, nd, rt, nt))
+    gotp = [(d, *map(int, x)) for d, *x in re.findall(
+        r"<tr><td>(\d{4}-\d\d-\d\d)</td><td>(\d+) of (\d+)</td><td>(\d+) of (\d+)</td></tr>", sec)]
+    void = len(rs) - len(kept)
+    same = bars == got and pts == gotp and (("None yet." in sec) == (not rs))
+    ok &= same
+    print(f"{name}: {len(rs)} rows, {void} void; {len(days)} days made, {len(dec)} decided; "
+          f"{'equal' if same else 'DIFFERENT'}")
+    for b in bars: print("  made", *b)
+    for p in pts: print(f"  decided {p[0]}: {p[1]} of {p[2]} that day, {p[3]} of {p[4]} so far")
+print("live calls, one by one against the scoreboard:")
+for c in sb:
+    if c.get("direction"): print(" ", c["day"], c.get("symbol") or c.get("trigger") or "", c.get("direction"), c.get("grade"))
+print("all equal" if ok else "NOT ALL EQUAL")
