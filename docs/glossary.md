@@ -391,6 +391,9 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **The food basket** — *added 2026-11-30* ([step 65](steps/food-basket.md)): the 52 foods and
   drinks of BLS's average prices and CPI's three food indexes, each tested and forecast on its
   own over the year.
+- **Day made / day decided** — *added 2026-11-30* ([day by day](steps/day-by-day.md)): a
+  prediction's day made is the day it was stated (a live call's release day); its day decided is
+  the last day of its span, whose close settles whether it came true.
 - **Span** — *added 2026-11-04* ([Legend](legend.md#the-target)): how long after an event its
   move is measured: a day, a week (5 closes), a month (21), a quarter (63) or a year (252).
 - **Average price (BLS)** — *added 2026-11-30* ([food basket](steps/food-basket.md)): the US

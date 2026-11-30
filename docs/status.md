@@ -65,6 +65,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 66: day by day** ([the spec](steps/day-by-day.md)): the stats page's charts of each
+  kind of prediction, by the day made and the day decided. Asked for 2026-11-30 by the owner.
+  Next: the goldfish review, then step 1.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
   holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1

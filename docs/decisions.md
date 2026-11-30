@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-11-30: Day by day, charts of the predictions, by the owner
+
+- **What:** step 66 adds two charts per kind of prediction to the stats page: by the day made,
+  how many came true, did not and are still waiting; and by the day decided, the share that came
+  true that day and so far. Each kind has its own charts, never added to another's.
+- **Why:** asked for by the owner. Kinds stay apart because guesses are scored apart from tested
+  forecasts (CLAUDE.md, amended 2026-11-22).
+- **Retires:** nothing.
+- **Where:** [step 66](steps/day-by-day.md).
+
 ## 2026-11-30: The food basket, item by item, by the owner
 
 - **What:** step 65 adds US food prices to the predictions, each item separately. These are the
