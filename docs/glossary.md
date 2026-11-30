@@ -388,8 +388,14 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Ordinary day** — step 3's baseline: a trading day that is no stored event's reaction day (no
   CPI, jobs report or Fed decision), since rung 1's sub-step 6; and, since
   [own years](steps/own-years-baseline.md), none before the flow's first reaction day on that market.
+- **The food basket** — *added 2026-11-30* ([step 65](steps/food-basket.md)): the 52 foods and
+  drinks of BLS's average prices and CPI's three food indexes, each tested and forecast on its
+  own over the year.
 - **Span** — *added 2026-11-04* ([Legend](legend.md#the-target)): how long after an event its
   move is measured: a day, a week (5 closes), a month (21), a quarter (63) or a year (252).
+- **Average price (BLS)** — *added 2026-11-30* ([food basket](steps/food-basket.md)): the US
+  city average price of one item in shops, such as a dozen eggs or a pound of white bread, that
+  the Bureau of Labor Statistics publishes monthly with CPI; FRED's series `APU0000…`.
 - **Base rate** — *added 2026-11-04*: how often a market went one way over every span of a length
   in a kind's own years, events or not. Unlike an *ordinary day*, a span is never "alone": other
   events fall inside a month or a year by design. Unlike the *drift probability*, it counts every
