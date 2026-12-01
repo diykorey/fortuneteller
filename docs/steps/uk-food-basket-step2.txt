@@ -1,0 +1,85 @@
+Step 67, step 2's record, 2026-12-01, on branch uk-food-page.
+
+1. The UK lines as the page shows them: rendered with the day's FRED and ONS data by the script below,
+   run as: uv run python -I render_basket2.py docs/predicts/index.html <out dir>, with FRED_API_KEY set.
+   True = a forecast, shown first; False = folded under 'The other 34, with no forecast and why'.
+
+   False  Bananas, a kilo: £1.02 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 37 of 53 past years.
+   False  Oranges, each: £0.42 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 19 of 29 past years.
+   False  Dessert pears, a kilo: £2.39 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 32 of 53 past years.
+   False  Dessert apples, a kilo: £2.14 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 34 of 52 past years.
+   False  Grapes, a kilo: £4.39 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 23 of 37 past years.
+   False  Grapefruit, each: £0.56 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 16 of 23 past years.
+   False  Avocado, each: £0.91 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 17 of 30 past years.
+   False  Iceberg lettuce, each: £0.97 in October 2026, carried forward from January 2025 by ONS's index for fresh or chilled vegetables other than potatoes. No forecast: only 26 past years could be tested, and 30 are needed. Its price rose in 17 of 34 past years.
+   False  Cucumber, each: £0.95 in October 2026, carried forward from January 2025 by ONS's index for fresh or chilled vegetables other than potatoes. No forecast: only 22 past years could be tested, and 30 are needed. Its price rose in 19 of 37 past years.
+   False  Mushrooms, a kilo: £3.50 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 34 of 47 past years.
+   False  Onions, a kilo: £1.06 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 33 of 52 past years.
+   False  Carrots, a kilo: £0.84 in October 2026, carried forward from January 2025 by ONS's index for fresh or chilled vegetables other than potatoes. No forecast: tested on 45 past years, the guess was right 29 times and wrong 16 times: not often enough to say. Its price rose in 33 of 50 past years.
+   False  Cauliflower, each: £1.25 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 31 of 52 past years.
+   False  Cabbage hearts, a kilo: £0.84 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 32 of 51 past years.
+   False  Tomatoes, a kilo: £3.01 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 33 of 52 past years.
+   False  Broccoli, a kilo: £2.47 in October 2026, carried forward from January 2025 by ONS's index for fresh or chilled vegetables other than potatoes. No forecast: only 14 past years could be tested, and 30 are needed. Its price rose in 13 of 19 past years.
+   False  New potatoes, a kilo: £1.52 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 28 of 50 past years.
+   False  Granulated sugar, a kilo: £1.12 in October 2026, carried forward from January 2025 by ONS's index for sugar. No forecast: tested on 46 past years, the guess was right 31 times and wrong 15 times: not often enough to say. Its price rose in 34 of 51 past years.
+   False  Instant coffee, 100 grams: £3.85 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 30 of 49 past years.
+   False  Tea bags, 250 grams: £2.81 in October 2026, carried forward from January 2025 by ONS's index for tea. No forecast: tested on 31 past years, the guess was right 21 times and wrong 10 times: not often enough to say. Its price rose in 25 of 37 past years.
+   False  Milk, a pint: £0.65 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 31 of 43 past years.
+   True   Cheddar cheese, a kilo: £8.38 in October 2026, carried forward from January 2025 by ONS's index for cheese and curd. Likely to cost more in October 2027 than in October 2026. Tested on 49 past years, the guess was right 36 times and wrong 13 times. Its price rose in 41 of 54 past years. The usual way: prices in general rise, so this says little of its own.
+   False  Self-raising flour, 1.5 kilos: £0.83 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 32 of 50 past years.
+   False  White loaf, unwrapped, 800 grams: £1.68 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 42 of 52 past years.
+   False  White loaf, sliced, 800 grams: £1.40 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 37 of 49 past years.
+   False  Wholemeal loaf, sliced, 800 grams: £1.39 in October 2026, carried forward from January 2025 by ONS's index for bread. No forecast: only 18 past years could be tested, and 30 are needed. Its price rose in 14 of 23 past years.
+   False  White fish fillets, a kilo: £20.59 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 44 of 53 past years.
+   False  Salmon fillets, a kilo: £22.14 in October 2026, carried forward from January 2025 by ONS's index for fresh or chilled fish. No forecast: only 19 past years could be tested, and 30 are needed. Its price rose in 15 of 26 past years.
+   False  Roasting chicken, a kilo: £3.92 in October 2026, carried forward from January 2025 by ONS's index for poultry. No forecast: tested on 47 past years, the guess was right 30 times and wrong 17 times: not often enough to say. Its price rose in 35 of 52 past years.
+   False  Pork sausages, a kilo: £6.63 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 43 of 54 past years.
+   False  Ham, 113 grams: £2.60 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 38 of 51 past years.
+   True   Gammon bacon, a kilo: £8.96 in October 2026, carried forward from January 2025 by ONS's index for dried, salted or smoked meat. Likely to cost more in October 2027 than in October 2026. Tested on 50 past years, the guess was right 35 times and wrong 15 times. Its price rose in 40 of 55 past years. The usual way: prices in general rise, so this says little of its own.
+   False  Back bacon, a kilo: £8.27 in October 2026, carried forward from January 2025 by ONS's index for dried, salted or smoked meat. No forecast: only 24 past years could be tested, and 30 are needed. Its price rose in 18 of 29 past years.
+   True   Rump steak, a kilo: £23.23 in October 2026, carried forward from January 2025 by ONS's index for beef and veal. Likely to cost more in October 2027 than in October 2026. Tested on 49 past years, the guess was right 35 times and wrong 14 times. Its price rose in 40 of 54 past years. The usual way: prices in general rise, so this says little of its own.
+   False  Beef mince, a kilo: £10.37 in October 2026, carried forward from January 2025 by ONS's index for beef and veal. No forecast: tested on 34 past years, the guess was right 24 times and wrong 10 times: not often enough to say. Its price rose in 29 of 39 past years.
+   False  Lamb loin chops, a kilo: £19.88 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 5 of 9 past years.
+   False  Margarine or low-fat spread, 400 to 500 grams: £2.21 in January 2025. No forecast: ONS stopped publishing its price after January 2025, and its index does not follow it closely enough to carry it on. Its price rose in 16 of 29 past years.
+   True   Food prices overall (RPI): up 1.2% over the 12 months to October 2026. Likely to be higher in October 2027 than in October 2026. Tested on 74 past years, the guess was right 65 times and wrong 9 times. It rose in 70 of 79 past years. The usual way: prices in general rise, so this says little of its own.
+
+   Lines with a forecast: 4 of 38.
+
+   The script:
+   | import json, re, sys
+   | from datetime import date
+   | from importlib.resources import files
+   | from pathlib import Path
+   | import fortuneteller.__main__ as cli
+   | from fortuneteller import study
+   | pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+   | t = pub.read_text()
+   | data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
+   | uk, meta = cli.uk_food()
+   | food = {**cli.food_prices(cli._fred_key("render")), **uk}
+   | runs = []
+   | for name, months in food.items():
+   |     r = study.long_run_months(months, 12)
+   |     runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+   |                  "right": r.right, "called": r.called, "first": r.first.isoformat(),
+   |                  "latest": months[-1].day.isoformat(), "price": months[-1].price})
+   | kept = cli._read_rows(pub.parent / "basket.csv")
+   | lines = cli.basket(runs, kept, date(2026, 12, 1), meta)
+   | data["basket"] = [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+   | page = files("fortuneteller").joinpath("predicts.html").read_text()
+   | (out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
+   | (out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+   | (out / "lines.json").write_text(json.dumps([(l["text"], "row" in l) for l in lines if l["market"].startswith("UK: ")], indent=1))
+
+2. Widths, measured in Chrome on the rendered page, the UK part's details opened; 'cut' counts UK text
+   boxes whose content is wider than the box:
+   390 px frame:  light scroll 375 / frame 375, cut 0; dark scroll 375 / frame 375, cut 0
+   1280 px frame: light scroll 1265 / frame 1265, cut 0; dark scroll 1265 / frame 1265, cut 0
+
+3. Readers, each a fresh subagent with no financial training, given only the words quoted:
+   First, the earlier opening (no index explained), milk, the sliced white loaf, salmon and cheddar:
+   all four right; 'index' and 'carried forward' confused it. The opening was reworded.
+   Second, the approved opening, milk, the sliced white loaf and pork sausages (a failed join):
+   all three right (no forecast; ONS stopped and its index does not follow closely enough);
+   it said an index rises and falls with a food's price without giving it, and that an October
+   2026 price is an estimate nobody recorded.

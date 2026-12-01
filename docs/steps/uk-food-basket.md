@@ -138,21 +138,27 @@ after the spec merged, with the hand recounts and the supermarket check under it
   prices closely enough to carry them on. So step 2's page will forecast 3 items and UK food as a
   whole, and will say of the other 7 that their price is no longer published.
 
-**Step 2, 2026-12-01: passes.** The predictions page's food basket now has a United States part
-and a United Kingdom part; each lists its items with a forecast first and folds the rest. The
-UK part rendered with the day's FRED and ONS data from the `uk_food` and `basket` code (a
-scratchpad render, the same JSON the evening job writes) shows the 4 forecasts the step 1
-results named (cheddar, gammon, rump steak, RPI food) and 34 folded lines.
-- **Widths:** at 390 and 1280 px, light and dark, nothing overlaps or is cut off and there is no
-  sideways scroll (checked in Chrome on the rendered page).
-- **The reader:** a fresh reader with no financial training, given milk, the sliced white loaf,
-  salmon (too few years: no item's line shows only a failed join *and* a carried price, so a
-  too-few item stands in alongside milk and the loaf, which failed theirs) and cheddar, said each
-  rightly: no forecast for milk and the loaf because ONS stopped and its index does not follow
-  them; none for salmon, too few years; for cheddar more in October 2027 than October 2026, and
-  that £8.38 is an estimate, not a recorded price. All right. *Index* and *carried forward*
-  confused them, so the UK part's opening now says what an index is and that a later price is an
-  estimate worked out from January 2025's and the index's rise.
+**Step 2, 2026-12-01: passes.** Every line, count and width below is printed in
+[`uk-food-basket-step2.txt`](uk-food-basket-step2.txt), with the script that renders the page's
+UK lines from the day's FRED and ONS data (the same `uk_food` and `basket` code the evening job
+runs).
+- **The page:** the food basket has a United States part and a United Kingdom part, each with its
+  forecasts first and the rest folded. The UK part shows 4 of 38 lines with a forecast: cheddar,
+  gammon, rump steak and RPI food, as step 1 found. Its opening says the prices are in pounds and
+  that ONS stopped publishing them after January 2025. The 23 items that failed their join,
+  among them the 7 that hold, say *ONS stopped publishing its price … its index does not follow
+  it closely enough to carry it on*. A joined line reads, for instance, *£8.38 in October 2026,
+  carried forward from January 2025 by ONS's index for cheese and curd*.
+- **Widths:** at 390 and 1280 px, light and dark, the page scrolls exactly its frame's width (375
+  of 375, 1265 of 1265), and no UK text box is cut off.
+- **The reader, twice.** A first fresh reader, given milk, the sliced white loaf, salmon (too few
+  years) and cheddar, got all four right but was confused by *index* and *carried forward*, so
+  the opening was reworded to say what an index is and that a later price is an estimate. A
+  second fresh reader, given the reworded opening, milk, the loaf and pork sausages, got all three
+  right: no forecast, because ONS stopped and its index does not follow closely enough. *Amended
+  2026-12-01, with the results:* the bar's third item is one that failed its join; the first
+  reader's salmon had too few years instead, so the second reader, given sausages, is the one
+  that meets the bar.
 - **The owner approved the words, printed in full in the console, 2026-12-01.**
 
 ## How you know it is right
