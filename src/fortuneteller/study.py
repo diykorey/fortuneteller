@@ -3335,6 +3335,73 @@ UK_FOOD_SERIES = (
 )
 UK_FOOD_CHANGE = ("CCYY", "UK: Food prices overall (RPI)")
 UK = "UK: "
+
+# Step 68 (docs/steps/canada-food-basket.md): each food's CPI index (its StatCan vector), and a
+# product whose current price is shown beside it as an example ("" where none fits); the list is
+# docs/steps/canada-food-items.csv.
+CANADA_FOOD = (
+    ("Fresh or frozen beef", "v41690978", "Ground beef, per kilogram", "v1353834274"),
+    ("Fresh or frozen pork", "v41690979", "Pork loin cuts, per kilogram", "v1353834275"),
+    ("Fresh or frozen chicken", "v41690982", "Whole chicken, per kilogram", "v1353834277"),
+    ("Ham and bacon", "v41690985", "Bacon, 500 grams", "v1353834280"),
+    (
+        "Fresh or frozen fish (including portions and fish sticks)",
+        "v41690989",
+        "Salmon, per kilogram",
+        "v1458869929",
+    ),
+    ("Canned and other preserved fish", "v41690990", "Canned tuna, 170 grams", "v1353834282"),
+    ("Seafood and other marine products", "v41690991", "Shrimp, 300 grams", "v1458869931"),
+    ("Fresh milk", "v41690994", "Milk, 2 litres", "v1353834284"),
+    ("Butter", "v41690995", "Butter, 454 grams", "v1353834287"),
+    ("Cheese", "v41690996", "Block cheese, 500 grams", "v1353834288"),
+    ("Ice cream and related products", "v41690997", "", ""),
+    ("Eggs", "v41690999", "Eggs, 1 dozen", "v1353834290"),
+    ("Bread, rolls and buns", "v41691002", "White bread, 675 grams", "v1353834326"),
+    ("Cookies and crackers", "v41691003", "Cookies and sweet biscuits, 300 grams", "v1458869911"),
+    ("Rice and rice-based mixes", "v41691006", "White rice, 2 kilograms", "v1458869937"),
+    (
+        "Breakfast cereal and other cereal products (excluding baby food)",
+        "v41691007",
+        "Cereal, 400 grams",
+        "v1353834328",
+    ),
+    ("Pasta products", "v41691008", "Dry or fresh pasta, 500 grams", "v1353834327"),
+    ("Flour and flour-based mixes", "v41691009", "Wheat flour, 2.5 kilograms", "v1353834329"),
+    ("Apples", "v41691012", "Apples, per kilogram", "v1353834291"),
+    ("Oranges", "v41691013", "Oranges, per kilogram", "v1353834292"),
+    ("Bananas", "v41691014", "Bananas, per kilogram", "v1353834294"),
+    ("Fruit juices", "v41691017", "Orange juice, 2 litres", "v1353834332"),
+    ("Nuts and seeds", "v41691019", "Peanuts, 450 grams", "v1458869926"),
+    ("Potatoes", "v41691022", "Potatoes, 4.54 kilograms", "v1353834300"),
+    ("Tomatoes", "v41691023", "Tomatoes, per kilogram", "v1353834301"),
+    ("Lettuce", "v41691024", "Iceberg lettuce, unit", "v1353834318"),
+    (
+        "Frozen and dried vegetables",
+        "v41691027",
+        "Frozen mixed vegetables, 750 grams",
+        "v1353834324",
+    ),
+    (
+        "Canned vegetables and other vegetable preparations",
+        "v41691028",
+        "Canned tomatoes, 796 millilitres",
+        "v1353834341",
+    ),
+    ("Sugar and syrup", "v41691031", "White sugar, 2 kilograms", "v1353834330"),
+    ("Confectionery", "v41691032", "", ""),
+    ("Margarine", "v41691034", "Margarine, 907 grams", "v1458869921"),
+    ("Other edible fats and oils", "v41691035", "Canola oil, 3 litres", "v1458869910"),
+    ("Coffee", "v41691037", "Roasted or ground coffee, 340 grams", "v1353834333"),
+    ("Tea", "v41691038", "Tea (20 bags)", "v1353834334"),
+    ("Condiments, spices and vinegars", "v41691039", "Ketchup, 1 litre", "v1353834335"),
+    ("Soup", "v41691041", "Canned soup, 284 millilitres", "v1353834342"),
+    ("Baby foods", "v41691042", "Baby food, 128 millilitres", "v1353834337"),
+    ("Frozen food preparations", "v41691043", "Frozen pizza, 390 grams", "v1458869915"),
+    ("Non-alcoholic beverages", "v41691045", "", ""),
+)
+CANADA_FOOD_BASKET = ("v41690975", "Canada: Food bought in shops (CPI)")
+CANADA = "Canada: "
 JOIN_FROM, JOIN_TO = 2015, 2025
 JOIN_AGREE, JOIN_RATIO = 8, (0.75, 4 / 3)
 
