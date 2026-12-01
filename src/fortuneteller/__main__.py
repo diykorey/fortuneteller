@@ -1101,6 +1101,50 @@ def food_prices(fred_key: str) -> dict[str, list[sources.DailyClosingPrice]]:
     return food
 
 
+def uk_food(
+    fetch: Callable[[str], bytes] = sources.fetch_ons_series,
+) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
+    """Step 67 (docs/steps/uk-food-basket.md): each UK item by month, named with ``study.UK``,
+    joined forward by its index where its join check passes and its own prices alone where not,
+    and RPI food as levels; with what each line needs to say so. A series ONS does not answer is
+    named on stderr and left out."""
+    got: dict[str, list[sources.DailyClosingPrice]] = {}
+
+    def series(cdid: str) -> list[sources.DailyClosingPrice]:
+        if cdid not in got:
+            got[cdid] = sources.parse_ons_months(fetch(cdid))
+        return got[cdid]
+
+    food: dict[str, list[sources.DailyClosingPrice]] = {}
+    meta: dict[str, dict[str, object]] = {}
+    for item, cdid, first, index_id, index_title in study.UK_FOOD_SERIES:
+        name = study.UK + item
+        try:
+            own = [c for c in series(cdid) if c.day >= date.fromisoformat(first + "-01")]
+            index = series(index_id)
+        except sources.OnsError as exc:
+            print(f"food basket: {name}: {exc}", file=sys.stderr)
+            continue
+        same, years, ratio, passed = study.join_check(own, index)
+        food[name] = study.join_forward(own, index) if passed else own
+        meta[name] = {
+            "currency": "£",
+            "joined_by": index_title,
+            "join": f"{same} of {years}, ratio {ratio:.2f}" if ratio else f"{same} of {years}",
+            "joined": passed,
+            "own_last": own[-1].day.isoformat(),
+        }
+    cdid, name = study.UK_FOOD_CHANGE
+    try:
+        changes = series(cdid)
+    except sources.OnsError as exc:
+        print(f"food basket: {name}: {exc}", file=sys.stderr)
+    else:
+        food[name] = study.levels_from_changes(changes)
+        meta[name] = {"change": changes[-1].price}
+    return food, meta
+
+
 def long_runs(
     con: duckdb.DuckDBPyConnection,
     home: Sequence[sources.DailyClosingPrice] = (),
@@ -1145,7 +1189,12 @@ def long_runs(
 def _forecasts(_args: argparse.Namespace) -> int:
     con = db.get_connection()
     key = _fred_key("forecasts")
-    rows = long_runs(con, home_prices(key), food_prices(key))
+    uk, meta = uk_food()
+    for name, m in meta.items():
+        if "join" in m:
+            verdict = "joined" if m["joined"] else "own prices only"
+            print(f"{name:<48} join {m['join']:<20} {verdict}")
+    rows = long_runs(con, home_prices(key), {**food_prices(key), **uk})
     for r in rows:
         print(
             f"{r['market']:<14} {r['span']:<9} from {r['first']}  spans {r['spans']:>5}"
@@ -2765,7 +2814,10 @@ def stated(
 
 
 def basket(
-    runs: Sequence[Mapping[str, object]], kept: Sequence[Mapping[str, str]], today: date
+    runs: Sequence[Mapping[str, object]],
+    kept: Sequence[Mapping[str, str]],
+    today: date,
+    meta: Mapping[str, Mapping[str, object]] | None = None,
 ) -> list[dict[str, object]]:
     """Step 65 (docs/steps/food-basket.md): a line per food basket item in ``runs``, its latest
     month and its record; an item that holds carries, under ``row``, the forecast ``basket.csv``
@@ -2778,8 +2830,9 @@ def basket(
         }
         line["latest"] = latest.isoformat()
         line["price"] = r.get("price")
+        line.update((meta or {}).get(str(r["market"]), {}))
         held = [k for k in kept if k["market"] == r["market"] and k["last"] >= today.isoformat()]
-        if r["verdict"] == "holds" and r["now"] is not None:
+        if r["verdict"] == "holds" and r["now"] is not None and line.get("joined", True):
             first, last = _months_after(latest, 1), _months_after(latest, 12)
             direction = str(r["now"])
             if held:
@@ -2805,26 +2858,45 @@ def basket(
 def basket_words(line: Mapping[str, object]) -> str:
     """Step 65's line for one food basket item in plain words: its latest price, and its forecast
     over the year with its record, or why it has none."""
-    name, latest = str(line["market"]), str(line["latest"])
-    price = line.get("price")
-    if price is None:
+    name, latest = str(line["market"]).removeprefix(study.UK), str(line["latest"])
+    price, change = line.get("price"), line.get("change")
+    index = name.endswith(("(CPI)", "(RPI)"))
+    if change is not None:
+        pct = float(str(change))
+        way = "up" if pct > 0 else "down" if pct < 0 else "unchanged"
+        size = f" {abs(pct):.1f}%" if pct else ""
+        now = f"{name}: {way}{size} over the 12 months to {_plain_month(latest)}."
+    elif price is None:
         now = f"{name}."
-    elif str(name).endswith("(CPI)"):
+    elif index:
         now = f"{name}: index {float(str(price)):.1f} in {_plain_month(latest)}."
+    elif line.get("currency") == "£":
+        now = f"{name}: £{float(str(price)) / 100:.2f} in {_plain_month(latest)}"
+        own_last = str(line.get("own_last") or latest)
+        if line.get("joined") and own_last < latest:
+            now += (
+                f", carried forward from {_plain_month(own_last)} by ONS's index for"
+                f" {str(line['joined_by']).lower()}"
+            )
+        now += "."
     else:
         now = f"{name}: ${float(str(price)):.2f} in {_plain_month(latest)}."
     up, down = int(str(line["up"])), int(str(line["down"]))
     right, called = int(str(line["right"])), int(str(line["called"]))
-    rose = (
-        f"{'It' if name.endswith('(CPI)') else 'Its price'} rose in {up} of {up + down} past years."
-    )
+    rose = f"{'It' if index else 'Its price'} rose in {up} of {up + down} past years."
+    if line.get("joined") is False:
+        return (
+            f"{now} No forecast: ONS stopped publishing its price after"
+            f" {_plain_month(latest)}, and its index does not follow it closely enough to carry"
+            f" it on. {rose}"
+        )
     row = line.get("row")
     if isinstance(row, dict):
         last = date.fromisoformat(str(row["last"]))
         more = "more" if row["direction"] == "up" else "less"
-        if name.endswith("(CPI)"):
+        if index:
             more = "higher" if row["direction"] == "up" else "lower"
-        verb = "be" if name.endswith("(CPI)") else "cost"
+        verb = "be" if index else "cost"
         said = (
             f"Likely to {verb} {more} in {_plain_month(last.isoformat())} than in"
             f" {_plain_month(_months_after(last, -12).isoformat())}."
@@ -4080,13 +4152,14 @@ def stated_forecasts(
     except sources.FredError as exc:
         print(f"scoreboard: home prices: {exc}", file=sys.stderr)
         home = []
-    food = food_prices(_fred_key("scoreboard"))
+    uk, meta = uk_food()
+    food = {**food_prices(_fred_key("scoreboard")), **uk}
     every = long_runs(con, home, food)
     runs = [r for r in every if r["market"] not in food]
     rows = _read_rows(kept_path)
     basket_path = kept_path.parent / "basket.csv"
     kept = grade_forecasts(_read_rows(basket_path), lambda m: food.get(m, []))
-    lines = basket([r for r in every if r["market"] in food], kept, today)
+    lines = basket([r for r in every if r["market"] in food], kept, today, meta)
     kept = keep_forecasts(kept, [line for line in lines if "row" in line], today)
     if kept:
         _write_rows(basket_path, FORECAST_FIELDS, kept)
