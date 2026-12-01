@@ -74,7 +74,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 - **Step 67: the UK's food basket** ([the spec](steps/uk-food-basket.md)): ONS's average prices of
   37 foods, each joined forward from January 2025 by its own index, and RPI food as the basket.
-  Asked for 2026-12-01 by the owner. Next: the goldfish review, then step 1.
+  Asked for 2026-12-01 by the owner. Spec merged (#518). Step 1 done: 10 of 29 older items hold
+  *up*, but 23 of 37 fail their join, so 3 items (cheddar, gammon, rump steak) and RPI food get a
+  forecast. Next: step 2, the page's UK part.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
   holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1

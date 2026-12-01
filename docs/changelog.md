@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-01 | Step 67, step 1: the UK's food basket tested. 10 of 29 older items hold *up* (against 0 to 5 expected), 23 of 37 fail their join to an ONS index (against 3 to 9), so cheddar, gammon and rump steak are forecast, and RPI food holds *up* | [#519](https://github.com/diykorey/fortuneteller/pull/519) |
 | 2026-12-01 | Step 67's spec, the UK's food basket, by the owner: ONS's average prices of 37 foods, joined forward from January 2025 by their own CPI index where the two agree, and RPI food as the basket; products first for every country, one per pull request | [#518](https://github.com/diykorey/fortuneteller/pull/518) |
 | 2026-12-01 | Step 65, step 2: the predictions page's *The food basket*, 55 lines with each item's latest price and its forecast a year ahead or why none; 4 forecasts (potato chips and CPI's three food indexes, *up*); read right by a no-finance reader; approved by the owner | [#517](https://github.com/diykorey/fortuneteller/pull/517) |
 | 2026-12-01 | Step 66 done: the published stats page's *Day by day* passes at 390 and 1280 px, light and dark, for all five kinds; step 21: the first evening after the stores were made equal, the runner's `score.txt` and `trigger-log.csv` equal the laptop's byte for byte | [#516](https://github.com/diykorey/fortuneteller/pull/516) |
