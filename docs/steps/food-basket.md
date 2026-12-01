@@ -54,7 +54,13 @@ coming 12 months with its record, or why there is none.
   It is never written up as a finding: a food price that holds *up* mostly restates that prices
   in general rise. Only an item that does not hold, or holds *down*, says something of its own.
 - **The page:** the section lists all 55 lines. An item with no forecast says why in plain words:
-  "*only 8 years of prices*" (too few) or "*up and down too evenly to say*" (doesn't hold). The
+  "*only 8 years of prices*" (too few) or "*up and down too evenly to say*" (doesn't hold).
+  *Amended 2026-12-01, after the step 2 reader and before the owner's approval:* the words are
+  the counts instead: "*only 26 past years could be tested, and 30 are needed*" or "*tested on
+  37 past years, the guess was right 22 times and wrong 15 times: not often enough to say*". An
+  item can be too few with 46 years of prices, since five start the count and a tie gives no
+  guess. A doesn't-hold item can lean one way, as bread does (28 right of 41), so "too evenly"
+  would be untrue. The
   front page's cards are unchanged ([one card per area](front-by-area.md)); the basket's
   forecasts are not among them.
 - **USDA, part 2, only if it can be read.** The USDA's food plans (the cost of a set basket, the
@@ -103,8 +109,9 @@ out for a missing month. So eggs, with 46 spans, made 35.
   - Food at home: rose in 67, fell in 11, right 60 of 69, p 1.1e-10.
   - Food away from home: rose in all 73 of its spans from 1953, right 68 of 68, p 3.4e-21.
 - **Doesn't hold (24 items).** The 25 items with 30 or more forecasts rose in 48% to 74% of
-  their years. Holding needs about 73% of forecasts right (30 of 41), and only potato chips got
-  there. Eggs rose in 23 years and fell in 23 (right 14 of 35). White bread came nearest at 28
+  their years. At 41 forecasts, holding needs 29 right, about 71% (p 0.0058; 28 of 41 gives
+  0.014), and only potato chips got there. *Corrected 2026-12-01, by the results review: this
+  line said 30 of 41, about 73%; the rule and the verdicts were always as now.* Eggs rose in 23 years and fell in 23 (right 14 of 35). White bread came nearest at 28
   of 41 (p 0.014). Each of the 24 is in the evidence.
 - **Too few (27 items):**
   - The 20 items starting in 1995 or later, as expected. That includes whole milk (26 forecasts),
@@ -125,8 +132,9 @@ out for a missing month. So eggs, with 46 spans, made 35.
     indexes hold *up*, and that no item holds *down*.
 - **What it means in plain words:** food as a whole rose in price in 91 of the 111 years it moved
   since 1913, and eating out in every one of 73 years since 1953. A single item in the shop often
-  did not. Only one item, potato chips, has a past steady enough to forecast; the other 51 get no
-  forecast.
+  did not. Among the items with 35 or more years of prices, only potato chips has a past steady
+  enough to forecast. Some newer items rose steadily too, beer in 27 of 30 years, but have too few
+  years to test. The other 51 get no forecast.
 
 **The checks.**
 - Step 1's two tests pass: a span missing its end month is left out and the grid stays, and an
@@ -137,7 +145,33 @@ out for a missing month. So eggs, with 46 spans, made 35.
     of 37, p 0.16;
   - potato chips: right 29 of 41, p 0.0058.
 - Each plain name was written from its FRED title, all 55 ([the list](food-basket-items.csv)).
-- The latest price on the page waits for step 2.
+- The latest price on the page waits for step 2: done below.
+
+**Step 2, 2026-12-01: the page's section, approved by the owner.** Every number below is in
+[`food-basket-step2.txt`](food-basket-step2.txt), with the commands that print it and the
+rendering script.
+- **Words:** each of the 55 lines is written by `basket_words`. Its test, in
+  `tests/test_stated_forecasts.py`, covers a forecast line, a too-few line, a doesn't-hold line
+  and a CPI line; `uv run pytest tests/test_stated_forecasts.py` passed, 15 tests. The 4 forecasts
+  are shown first (potato chips and CPI's three) and the other 51 in a fold.
+- **Prices:** the page was rendered from FRED's values on 2026-12-01. Eggs ($2.32), whole milk
+  ($4.10) and ground chuck ($6.73) each equal FRED's last observation, October 2026, fetched by
+  hand from FRED's API.
+- **Readers:** the first fresh reader with no financial training was given the lines for eggs,
+  whole milk and ground chuck. It said for each that no forecast is made and why: eggs and chuck
+  guessed right too seldom, milk had too few years tested. All three were right. The reader found
+  "the way most earlier years went", "one at a time" and "CPI" unclear, and saw no cutoff. So the
+  intro now states the test and its cutoff (30 years, 60 in 100, far better than a coin) and what
+  CPI is, and the lines say "the guess was right". A second fresh reader, given the final words
+  and potato chips' line too, was right on all four. Chips: a forecast, "cost more in October 2027
+  than in October 2026", over the 12 months. Eggs, milk and chuck: no forecast, each for its
+  reason. It still found the coin wording vague and "the usual way" an odd label. Both are left
+  as the owner approved them.
+- **Width:** at 390 px and 1280 px, light and dark, with the fold open, the page's scroll width
+  equals its width (375 and 1265 inside the frames). No element of the section runs past the
+  edge, no two of its lines, headings or paragraphs overlap, and none is clipped.
+- **Owner:** approved the words, printed in full in the console, on 2026-12-01. The second reader
+  read the same words.
 
 ## How you know it is right
 
