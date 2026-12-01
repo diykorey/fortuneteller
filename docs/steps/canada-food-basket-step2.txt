@@ -1,7 +1,9 @@
 Step 68, step 2: the page's Canada part. Evidence, 2026-12-01 to 2026-12-02.
 
 == Part 1: the Canada lines as the page builds them ==
-Built by the scratchpad script render_basket3.py (text below), which runs the code's own
+Built by the scratchpad script render_basket3.py (text below), run as
+  uv run python render_basket3.py <published predictions index.html> <out dir>
+which runs the code's own
 canada_food(), long_run_months() and basket() on 2026-12-01 and writes the page with them.
 true = a forecast line, shown first; false = under 'the rest'.
 
@@ -55,6 +57,13 @@ Canada part whose scrollWidth exceeds their clientWidth:
   390 px,  light: 375 / 375, cut 0     390 px,  dark: 375 / 375, cut 0
   1280 px, light: 1265 / 1265, cut 0   1280 px, dark: 1265 / 1265, cut 0
 Lines per part (forecast + rest): us 4 + 51, uk 4 + 34, canada 23 + 17.
+The measure, in substance, run in each frame's page through Chrome's script tool:
+  const d = document.documentElement;
+  [d.scrollWidth, d.clientWidth,
+   [...document.querySelectorAll('[data-country="canada"] *')]
+     .filter(e => e.scrollWidth > e.clientWidth + 1).length]
+Dark: the page's rules under its dark media query were copied into a style tag in the frame, so
+dark was forced, not taken from the system setting.
 
 == Part 3: the reader ==
 A fresh reader with no financial training, given the Canada intro and the lines for fresh
