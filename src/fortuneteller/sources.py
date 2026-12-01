@@ -120,6 +120,51 @@ def parse_ons_months(payload: bytes) -> list[DailyClosingPrice]:
     return sorted(out, key=lambda c: c.day)
 
 
+# StatCan (step 68, docs/steps/canada-food-basket.md)
+
+
+STATCAN_URL = "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods"
+
+
+class StatCanError(RuntimeError):
+    """StatCan gave no usable series."""
+
+
+def fetch_statcan_vectors(wanted: Iterable[tuple[str, int]], timeout: float = 60.0) -> bytes:
+    """StatCan's latest months of many series in one reply; each is a vector such as v41690994,
+    with how many of its latest months to send."""
+    body = json.dumps([{"vectorId": int(v.lstrip("v")), "latestN": n} for v, n in wanted])
+    request = urllib.request.Request(
+        STATCAN_URL,
+        data=body.encode(),
+        headers={"User-Agent": "fortuneteller", "Content-Type": "application/json"},
+    )
+    try:
+        return _ask(request, timeout, "StatCan")
+    except NETWORK_FAILURE as exc:
+        raise StatCanError(f"StatCan: {type(exc).__name__}") from None
+
+
+def parse_statcan_vectors(payload: bytes) -> dict[str, list[DailyClosingPrice]]:
+    """Each series StatCan answered, by its vector, its months oldest first; a month with no
+    value is left out, and a series StatCan did not answer is missing."""
+    try:
+        answers = json.loads(payload)
+        out: dict[str, list[DailyClosingPrice]] = {}
+        for a in answers:
+            if a.get("status") != "SUCCESS":
+                continue
+            months = [
+                DailyClosingPrice(date.fromisoformat(p["refPer"]), float(p["value"]))
+                for p in a["object"]["vectorDataPoint"]
+                if p.get("value") is not None
+            ]
+            out[f"v{a['object']['vectorId']}"] = sorted(months, key=lambda c: c.day)
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise StatCanError(f"StatCan: unreadable reply ({type(exc).__name__})") from None
+    return out
+
+
 # FRED
 
 
