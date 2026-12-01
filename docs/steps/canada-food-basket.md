@@ -125,7 +125,7 @@ are under it. The tests, `uv run pytest tests/test_canada_food_basket.py`, pass 
 - **What it means in plain words:** in Canada, the prices of most kinds of food, taken together
   across shops, rose in most years since they were first measured, steadily enough that 22 of 39
   hold. Some foods that swing with harvests and world prices don't hold, as expected: potatoes,
-  tomatoes, coffee and sugar. Neither do chicken, rice, pasta and fruit juice, which I did not
+  tomatoes, coffee and sugar. Neither do chicken, rice, pasta and fruit juice, which the spec did not
   expect. Step 2 puts the 23 forecasts on the page, each with a shop price as an example.
 
 ## How you know it is right
