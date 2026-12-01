@@ -122,3 +122,18 @@ White sliced loaf, Januaries 1971-2025 own prices: up 37 down 12 right 32 of 44
    Milk, a pint: page £0.65 (January 2025), Tesco British Whole Milk 568ml £0.85.
    White loaf, sliced, 800 g: page £1.40 (January 2025), Tesco Medium Sliced White 800g £0.74 (January 2026).
    Cheddar, a kilo: page £8.38 (joined, October 2026), Asda Just Essentials mature white cheddar 825g £4.20, £5.09 a kilo; no Tesco price was found.
+
+4. RPI food and flour by hand from mm23.csv, against the code's levels read from ONS's time series page:
+RPI food (CCYY), five spans by hand, each span's direction the sign of the June change:
+  1947-06 to 1948-06: +13.5% -> up
+  1974-06 to 1975-06: +28.3% -> up
+  1999-06 to 2000-06: -0.6% -> down
+  2015-06 to 2016-06: -2.7% -> down
+  2024-06 to 2025-06: +5.2% -> up
+  CCYY October 2026 in mm23.csv: 1.2
+Flour's size ratio, nearest the ratio bar: (83.0/114.0) / (106.5/107.0) = 0.73
+  code: 1947-06 to 1948-06: up
+  code: 1974-06 to 1975-06: up
+  code: 1999-06 to 2000-06: down
+  code: 2015-06 to 2016-06: down
+  code: 2024-06 to 2025-06: up
