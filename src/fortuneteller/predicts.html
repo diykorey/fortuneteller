@@ -113,6 +113,7 @@ details.more summary { color: var(--accent); font-weight: 700; cursor: pointer; 
 .links a { min-height: 40px; display: inline-flex; align-items: center; }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 20px; display: block; }
 section.basket h2 { margin: 32px 0 6px; font-size: 22px; }
+section.basket h3 { margin: 22px 0 4px; font-size: 19px; }
 section.basket ul { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
 section.basket li { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 16px; color: var(--text); overflow-wrap: anywhere; }
 section.basket li b { color: var(--ink); }
@@ -142,16 +143,34 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
   <ol id="predictions"></ol>
   <section id="basket" class="basket" hidden>
     <h2>The food basket</h2>
-    <p class="hint">US average prices of everyday foods, from the government's monthly price
-    survey, and three indexes from the Consumer Price Index (CPI) that follow food prices as a
-    whole. Will each cost more a year from now?</p>
+    <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
+    Will each cost more a year from now?</p>
     <p class="hint">The test, for each item: in each past year, guess that it goes the way most
     of the years before it went, then check. A forecast is made only where that guess was right
     in at least 30 years, at least 60 times in 100, and far more often than tossing a coin would
     be. An item's first five years only start the count, so fewer years are tested than have
     prices.</p>
-    <ul id="basket-held"></ul>
-    <details class="more"><summary id="basket-count">Every food</summary><ul id="basket-all"></ul></details>
+    <div class="country" data-country="us" hidden>
+      <h3>United States</h3>
+      <p class="hint">US average prices, from the government's monthly price survey, and three
+      indexes from the Consumer Price Index (CPI) that follow food prices as a whole.</p>
+      <ul class="held"></ul>
+      <details class="more"><summary></summary><ul class="rest"></ul></details>
+    </div>
+    <div class="country" data-country="uk" hidden>
+      <h3>United Kingdom</h3>
+      <p class="hint">UK average shop prices, in pounds, from the Office for National Statistics
+      (ONS), the UK government's statistics office, and UK food prices as a whole from its Retail
+      Prices Index (RPI), its oldest measure of how prices change.</p>
+      <p class="hint">ONS stopped publishing item prices after January 2025. It still publishes an
+      index for each kind of food, a number that rises and falls with that food's price without
+      giving the price itself. Where the index went the same way as the item's own price in at
+      least 8 of the 10 years from 2015, and rose by about as much, a later price is worked out
+      from the January 2025 price and the index's rise since: an estimate, not a price anyone
+      recorded. Where not, the item gets no forecast.</p>
+      <ul class="held"></ul>
+      <details class="more"><summary></summary><ul class="rest"></ul></details>
+    </div>
   </section>
   <footer>
     <span id="written"></span>
@@ -327,12 +346,17 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       if (at > 0) li.appendChild(document.createTextNode(b.text.slice(at)));
       return li;
     };
-    const held = basket.filter((b) => b.verdict === 'holds');
-    held.forEach((b) => document.getElementById('basket-held').appendChild(item(b)));
-    basket.filter((b) => b.verdict !== 'holds')
-      .forEach((b) => document.getElementById('basket-all').appendChild(item(b)));
-    document.getElementById('basket-count').textContent =
-      'The other ' + (basket.length - held.length) + ', with no forecast and why';
+    document.querySelectorAll('#basket .country').forEach((part) => {
+      const uk = part.dataset.country === 'uk';
+      const mine = basket.filter((b) => b.market.startsWith('UK: ') === uk);
+      if (!mine.length) return;
+      const told = mine.filter((b) => b.forecast);
+      told.forEach((b) => part.querySelector('.held').appendChild(item(b)));
+      mine.filter((b) => !b.forecast).forEach((b) => part.querySelector('.rest').appendChild(item(b)));
+      part.querySelector('summary').textContent =
+        'The other ' + (mine.length - told.length) + ', with no forecast and why';
+      part.hidden = false;
+    });
     document.getElementById('basket').hidden = false;
   }
   const chip = (name, t) => name + ': ' + t.open + ' open · ' + t.came_true + ' right · ' + t.did_not + ' wrong';

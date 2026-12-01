@@ -138,6 +138,29 @@ after the spec merged, with the hand recounts and the supermarket check under it
   prices closely enough to carry them on. So step 2's page will forecast 3 items and UK food as a
   whole, and will say of the other 7 that their price is no longer published.
 
+**Step 2, 2026-12-01: passes.** Every line, count and width below is printed in
+[`uk-food-basket-step2.txt`](uk-food-basket-step2.txt), with the script that renders the page's
+UK lines from the day's FRED and ONS data (the same `uk_food` and `basket` code the evening job
+runs).
+- **The page:** the food basket has a United States part and a United Kingdom part, each with its
+  forecasts first and the rest folded. The UK part shows 4 of 38 lines with a forecast: cheddar,
+  gammon, rump steak and RPI food, as step 1 found. Its opening says the prices are in pounds and
+  that ONS stopped publishing them after January 2025. The 23 items that failed their join,
+  among them the 7 that hold, say *ONS stopped publishing its price … its index does not follow
+  it closely enough to carry it on*. A joined line reads, for instance, *£8.38 in October 2026,
+  carried forward from January 2025 by ONS's index for cheese and curd*.
+- **Widths:** at 390 and 1280 px, light and dark, the page scrolls exactly its frame's width (375
+  of 375, 1265 of 1265), and no UK text box is cut off.
+- **The reader, twice.** A first fresh reader, given milk, the sliced white loaf, salmon (too few
+  years) and cheddar, got all four right but was confused by *index* and *carried forward*, so
+  the opening was reworded to say what an index is and that a later price is an estimate. A
+  second fresh reader, given the reworded opening, milk, the loaf and pork sausages, got all three
+  right: no forecast, because ONS stopped and its index does not follow closely enough. *Amended
+  2026-12-01, with the results:* the bar's third item is one that failed its join; the first
+  reader's salmon had too few years instead, so the second reader, given sausages, is the one
+  that meets the bar.
+- **The owner approved the words, printed in full in the console, 2026-12-01.**
+
 ## How you know it is right
 
 - Three joined prices are recomputed by hand from `mm23.csv`: January 2025's price times the index
