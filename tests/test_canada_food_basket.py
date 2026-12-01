@@ -97,7 +97,7 @@ def test_a_canada_line_shows_its_example_price_and_the_index_s_forecast() -> Non
 
     # then the product's price, then the forecast over the index's months
     assert str(line["text"]).startswith(
-        "Fresh milk: milk, 2 litres, $5.50 in September 2026. Likely to cost more in October"
+        "Fresh milk: for example milk, 2 litres, $5.50 in September 2026. Likely to cost more in October"
         " 2027 than in October 2026."
     )
     assert "row" in line
