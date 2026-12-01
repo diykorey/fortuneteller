@@ -81,7 +81,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 68: Canada's food basket** ([the spec](steps/canada-food-basket.md)): 39 of StatCan's
   CPI food indexes, each tested over the year, with a shop price beside each as an example, and
   food bought in shops as the basket. Asked for 2026-12-01 by the owner, the second of five
-  countries. Next: the goldfish review, then step 1; then the euro area, Germany, Switzerland and
+  countries. Spec merged (#521). Step 1 done: 22 of 39 foods hold *up*, and food bought in shops
+  does too. Next: step 2, the page's Canada part; then the euro area, Germany, Switzerland and
   China, one spec each.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
