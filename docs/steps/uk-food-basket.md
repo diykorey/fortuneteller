@@ -84,7 +84,47 @@ years), says for each whether a forecast is made, over what months, and if not w
 
 ## Results
 
-None yet.
+**Step 1, 2026-12-01: 10 of 29 older items hold *up*, against 0 to 5 expected, but 23 of 37
+fail their join, against 3 to 9.** Hence 3 items get a forecast: cheddar, gammon bacon and rump
+steak. RPI food holds *up* and gets one too. Every number below is printed in
+[`uk-food-basket-step1.txt`](uk-food-basket-step1.txt) by `uv run fortuneteller forecasts`, run
+after the spec merged, with the hand recounts and the supermarket check under it. The tests,
+`uv run pytest tests/test_uk_food_basket.py`, pass (7).
+
+- **The join: 14 pass, 23 fail.** *Wrong* against 28 to 34. The fruits fail as expected, all 7 of
+  them (4 to 7 of 10 years agree). But so do 5 of the 9 vegetables, and milk, both white loaves,
+  flour, white fish, sausages, ham, coffee, new potatoes, lamb and margarine. Milk shows why. ONS
+  prices a pint in whole pence, so a year at 44p and 44p counts as not the same: milk agrees 6 of
+  10 with a size ratio of 1.03. Flour agrees 9 of 10 but rose a quarter less than its index
+  (0.73). The 14 that pass are lettuce, cucumber, carrots, broccoli, sugar, tea, cheddar, the
+  wholemeal loaf, salmon, chicken, gammon, back bacon, rump steak and beef mince.
+- **Holds, 10 of the 29 items starting by 1991, all *up*.** *Wrong* against 0 to 5. They are
+  mushrooms (right 29 of 42), milk (27 of 38), cheddar (36 of 49), the unwrapped white loaf (37 of
+  47), the sliced one (32 of 44), white fish (40 of 48), sausages (38 of 49), ham (33 of 46),
+  gammon (35 of 50) and rump steak (35 of 49). In the US, 1 of 32 did. Only cheddar, gammon and
+  rump steak also passed their join; the other 7 show *its price is no longer published*.
+- **Too few: the 8 items from 1995, as expected, and 3 older ones.** Oranges (from 1988-02, 24
+  forecasts), iceberg lettuce (26) and cucumber (22) have too few, because their up and down years
+  tie often. New potatoes, expected too few, has 45 forecasts and *doesn't hold*: *wrong*. Its
+  missing months are not Januaries.
+- **Doesn't hold: 16.** Bananas came nearest (32 of 48, p 0.015).
+- **RPI food holds *up*: right 65 of 74, rising in 70 of 79 years since 1947-06.** *Right.*
+- **No item holds *down*.** *Right.* By chance about 0.4 would hold; 11 do.
+- **Hand checks, all equal to the command:**
+  - Milk's join: 6 of 10, ratio 1.03. Lamb's: 6 of 9, ratio 0.86. Broccoli's, the item at the
+    bar: 8 of 10, ratio 0.99.
+  - The sliced white loaf's verdict, from its Januaries: right 32 of 44.
+  - Three joined prices: cheddar £8.38, rump steak £23.23 and gammon £8.96 for October 2026.
+- **The 37 pairs were read against their index titles:** each index covers its food.
+- **Against a supermarket, half to double, all three pass.**
+  - Milk: £0.65 on the page (January 2025), £0.85 at Tesco.
+  - The sliced white loaf: £1.40 on the page, £0.74 for Tesco's own.
+  - Cheddar: £8.38 a kilo on the page, about £5.09 for Asda's own; no Tesco price was found.
+- **What it means in plain words:** UK shop prices of meat, cheese, bread and milk have risen in
+  most years since 1971, more steadily than US prices of the same foods. But ONS stopped
+  publishing them in January 2025, and for most of them its indexes do not follow the old prices
+  closely enough to carry them on. So the page forecasts 3 items and UK food as a whole, and says
+  of the other 7 that their price is no longer published.
 
 ## How you know it is right
 
@@ -109,7 +149,9 @@ items.
 
 ## Technical details
 
-- **Files:** [uk-food-items.csv](uk-food-items.csv), committed, read by the code.
+- **Files:** [uk-food-items.csv](uk-food-items.csv), committed. *Amended 2026-12-01, while
+  building step 1, before `forecasts` was first run:* the code keeps the same list as
+  `study.UK_FOOD_SERIES`, as the US list is kept, rather than reading the file at run time.
   `docs/predicts/basket.csv` keeps the UK's forecasts with the US's, each market named with its
   country.
 - **Code:** `sources.py` reads one ONS series; `study.py` gets the UK list and the join, beside
