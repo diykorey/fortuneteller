@@ -111,5 +111,8 @@ financial training were each shown a 390 px screenshot of *Live calls* and the s
   taken, and a line saying why live calls show the same days in both charts was added. Its wish
   for a note on tiny numbers was not taken, because the table shows the counts.
 - **Owner:** approved the words, printed in full in the console, on 2026-11-30.
-- **Still to check:** the 390 px and 1280 px widths, light and dark, on the published page after
-  the evening job.
+- **Published page, 2026-12-01: met.** The evening job published it at 01:38 EET (#514). A copy
+  of https://diykorey.github.io/fortuneteller/predicts/stats/ was framed at 390 px and 1280 px.
+  Light and dark were checked, with each of the five kinds switched on in turn. In every case the
+  page's scroll width equals its width (375 and 1265 inside the frames) and no element of the
+  section runs past the edge. Step 66 is done.

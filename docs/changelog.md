@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-01 | Step 66 done: the published stats page's *Day by day* passes at 390 and 1280 px, light and dark, for all five kinds | [#516](https://github.com/diykorey/fortuneteller/pull/516) |
 | 2026-11-30 | Step 66, step 2: the day-by-day words, after two no-finance readers read a bar and a dot right; each kind says what it is, void is "could not be judged fairly", the second chart is by the day the outcome was known; approved by the owner | [#513](https://github.com/diykorey/fortuneteller/pull/513) |
 | 2026-11-30 | Step 66, step 1: the stats page's *Day by day*, two inline SVG charts per kind (by the day made: came true, did not, still waiting; by the day decided: that day's share and so far), a switch between the five kinds, the numbers in a table; the counts equal the files for every kind | [#512](https://github.com/diykorey/fortuneteller/pull/512) |
 | 2026-11-30 | Step 66's spec, day by day, by the owner: the stats page's two charts per kind of prediction, by the day made and the day decided, kinds never mixed; goldfish review 9 findings, 8 fixed | [#511](https://github.com/diykorey/fortuneteller/pull/511) |
