@@ -1,0 +1,99 @@
+Step 65, step 2's record, 2026-12-01, on branch food-basket-page.
+
+1. The page, rendered as the evening writes it, from FRED's values that day:
+   uv run python -I render_basket.py docs/predicts/index.html view   (script at the end)
+   It writes view/index.html and view/lines.json, the 55 lines below.
+
+   Eggs, a dozen: $2.32 in October 2026. No forecast: tested on 35 past years, the guess was right 14 times and wrong 21 times: not often enough to say. Its price rose in 23 of 46 past years.
+   Ground coffee, a pound: $9.25 in October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its price rose in 22 of 41 past years.
+   White bread, a pound: $1.86 in October 2026. No forecast: tested on 41 past years, the guess was right 28 times and wrong 13 times: not often enough to say. Its price rose in 33 of 46 past years.
+   Whole chicken, a pound: $2.03 in October 2026. No forecast: tested on 34 past years, the guess was right 16 times and wrong 18 times: not often enough to say. Its price rose in 25 of 45 past years.
+   White flour, a pound: $0.54 in October 2026. No forecast: tested on 33 past years, the guess was right 14 times and wrong 19 times: not often enough to say. Its price rose in 24 of 45 past years.
+   Tomatoes, a pound: $2.08 in October 2026. No forecast: tested on 35 past years, the guess was right 16 times and wrong 19 times: not often enough to say. Its price rose in 23 of 44 past years.
+   Bananas, a pound: $0.66 in October 2026. No forecast: tested on 39 past years, the guess was right 24 times and wrong 15 times: not often enough to say. Its price rose in 28 of 44 past years.
+   White sugar, a pound: $1.00 in October 2026. No forecast: tested on 37 past years, the guess was right 23 times and wrong 14 times: not often enough to say. Its price rose in 28 of 44 past years.
+   White rice, a pound: $1.10 in October 2026. No forecast: tested on 30 past years, the guess was right 12 times and wrong 18 times: not often enough to say. Its price rose in 24 of 43 past years.
+   Sliced bacon, a pound: $6.69 in October 2026. No forecast: tested on 41 past years, the guess was right 23 times and wrong 18 times: not often enough to say. Its price rose in 27 of 46 past years.
+   Potato chips, 16 ounces: $6.64 in October 2026. Likely to cost more in October 2027 than in October 2026. Tested on 41 past years, the guess was right 29 times and wrong 12 times. Its price rose in 34 of 46 past years. The usual way: prices in general rise, so this says little of its own.
+   Ice cream, a half gallon: $6.03 in October 2026. No forecast: tested on 39 past years, the guess was right 24 times and wrong 15 times: not often enough to say. Its price rose in 29 of 44 past years.
+   Chocolate chip cookies, a pound: $5.25 in October 2026. No forecast: tested on 41 past years, the guess was right 25 times and wrong 16 times: not often enough to say. Its price rose in 30 of 46 past years.
+   Ground chuck, a pound: $6.73 in October 2026. No forecast: tested on 37 past years, the guess was right 22 times and wrong 15 times: not often enough to say. Its price rose in 30 of 46 past years.
+   Lemons, a pound: $2.14 in October 2026. No forecast: tested on 39 past years, the guess was right 25 times and wrong 14 times: not often enough to say. Its price rose in 28 of 44 past years.
+   Navel oranges, a pound: $1.72 in September 2026. No forecast: tested on 35 past years, the guess was right 18 times and wrong 17 times: not often enough to say. Its price rose in 25 of 44 past years.
+   Chicken legs, a pound: $1.75 in October 2026. No forecast: tested on 32 past years, the guess was right 13 times and wrong 19 times: not often enough to say. Its price rose in 21 of 44 past years.
+   Iceberg lettuce, a pound: $1.96 in October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its price rose in 23 of 40 past years.
+   Round steak, a pound: $10.11 in October 2026. No forecast: tested on 41 past years, the guess was right 24 times and wrong 17 times: not often enough to say. Its price rose in 29 of 46 past years.
+   Grapefruit, a pound: $1.62 in September 2026. No forecast: tested on 34 past years, the guess was right 17 times and wrong 17 times: not often enough to say. Its price rose in 23 of 42 past years.
+   Round roast, a pound: $8.37 in October 2026. No forecast: tested on 36 past years, the guess was right 21 times and wrong 15 times: not often enough to say. Its price rose in 29 of 46 past years.
+   Strawberries, 12 ounces: $2.81 in October 2026. No forecast: tested on 37 past years, the guess was right 22 times and wrong 15 times: not often enough to say. Its price rose in 27 of 44 past years.
+   Ground beef, a pound: $6.75 in October 2026. No forecast: tested on 34 past years, the guess was right 22 times and wrong 12 times: not often enough to say. Its price rose in 28 of 42 past years.
+   Cheddar cheese, a pound: $6.13 in October 2026. No forecast: tested on 32 past years, the guess was right 18 times and wrong 14 times: not often enough to say. Its price rose in 24 of 40 past years.
+   Spaghetti and macaroni, a pound: $1.38 in October 2026. No forecast: tested on 36 past years, the guess was right 24 times and wrong 12 times: not often enough to say. Its price rose in 28 of 41 past years.
+   American cheese, a pound: $4.71 in October 2026. No forecast: tested on 33 past years, the guess was right 16 times and wrong 17 times: not often enough to say. Its price rose in 22 of 40 past years.
+   White potatoes, a pound: $0.99 in October 2026. No forecast: tested on 32 past years, the guess was right 20 times and wrong 12 times: not often enough to say. Its price rose in 24 of 38 past years.
+   Sirloin steak, a pound: $13.85 in October 2026. No forecast: only 27 past years could be tested, and 30 are needed. Its price rose in 23 of 37 past years.
+   Chuck roast, a pound: $9.08 in October 2026. No forecast: only 29 past years could be tested, and 30 are needed. Its price rose in 24 of 36 past years.
+   Lean ground beef, a pound: $8.40 in October 2026. No forecast: only 28 past years could be tested, and 30 are needed. Its price rose in 24 of 34 past years.
+   Beef for stew, a pound: $8.67 in October 2026. No forecast: only 26 past years could be tested, and 30 are needed. Its price rose in 23 of 33 past years.
+   Boneless ham, a pound: $5.26 in October 2026. No forecast: only 28 past years could be tested, and 30 are needed. Its price rose in 23 of 35 past years.
+   Whole milk, a gallon: $4.10 in October 2026. No forecast: only 26 past years could be tested, and 30 are needed. Its price rose in 20 of 31 past years.
+   Dried beans, a pound: $1.68 in October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its price rose in 21 of 31 past years.
+   Table wine, a liter: $14.05 in October 2026. No forecast: only 26 past years could be tested, and 30 are needed. Its price rose in 23 of 31 past years.
+   Canned corn, a pound: $1.32 in September 2026. No forecast: no past year could be tested yet, and 30 are needed. Its price rose in 3 of 5 past years.
+   Beer, 16 ounces: $1.90 in October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its price rose in 27 of 30 past years.
+   Boneless pork chops, a pound: $4.52 in October 2026. No forecast: only 21 past years could be tested, and 30 are needed. Its price rose in 18 of 31 past years.
+   Beef steaks, all kinds, a pound: $12.85 in October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its price rose in 21 of 28 past years.
+   Other pork, a pound: $3.65 in October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its price rose in 18 of 28 past years.
+   Pork chops, all kinds, a pound: $4.18 in October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its price rose in 17 of 28 past years.
+   Ground beef, all kinds, a pound: $7.07 in October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its price rose in 24 of 28 past years.
+   Beef roasts, all kinds, a pound: $9.02 in October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its price rose in 18 of 28 past years.
+   Ham, all kinds, a pound: $4.30 in October 2026. No forecast: only 19 past years could be tested, and 30 are needed. Its price rose in 19 of 28 past years.
+   Other beef, a pound: $8.13 in October 2026. No forecast: only 21 past years could be tested, and 30 are needed. Its price rose in 20 of 28 past years.
+   Boneless chicken breast, a pound: $4.10 in October 2026. No forecast: only 15 past years could be tested, and 30 are needed. Its price rose in 8 of 20 past years.
+   Romaine lettuce, a pound: $3.49 in October 2026. No forecast: only 13 past years could be tested, and 30 are needed. Its price rose in 11 of 18 past years.
+   Butter, a pound: $3.98 in October 2026. No forecast: only 2 past years could be tested, and 30 are needed. Its price rose in 4 of 8 past years.
+   Soft drinks in cans, 12 ounces: $0.60 in October 2026. No forecast: only 3 past years could be tested, and 30 are needed. Its price rose in 7 of 8 past years.
+   Soft drinks, 2 liters: $2.27 in October 2026. No forecast: only 3 past years could be tested, and 30 are needed. Its price rose in 5 of 8 past years.
+   Yogurt, 8 ounces: $1.66 in October 2026. No forecast: only 3 past years could be tested, and 30 are needed. Its price rose in 5 of 8 past years.
+   Low-fat milk, a gallon: $3.59 in October 2026. No forecast: only 3 past years could be tested, and 30 are needed. Its price rose in 6 of 8 past years.
+   Food prices overall (CPI): index 352.4 in October 2026. Likely to be higher in October 2027 than in October 2026. Tested on 106 past years, the guess was right 86 times and wrong 20 times. It rose in 91 of 111 past years. The usual way: prices in general rise, so this says little of its own.
+   Food at home (CPI): index 322.9 in October 2026. Likely to be higher in October 2027 than in October 2026. Tested on 69 past years, the guess was right 60 times and wrong 9 times. It rose in 67 of 78 past years. The usual way: prices in general rise, so this says little of its own.
+   Food away from home (CPI): index 400.9 in October 2026. Likely to be higher in October 2027 than in October 2026. Tested on 68 past years, the guess was right 68 times and wrong 0 times. It rose in 73 of 73 past years. The usual way: prices in general rise, so this says little of its own.
+
+2. Three prices by hand, FRED's API, the last observation of each series:
+   curl 'https://api.stlouisfed.org/fred/series/observations?series_id=ID&sort_order=desc&limit=1&file_type=json&api_key=…'
+   APU0000708111 2026-10-01 2.32
+   APU0000709112 2026-10-01 4.101
+   APU0000703111 2026-10-01 6.733
+
+3. Width, light and dark: view/index.html framed at 390 px and 1280 px, the fold open, dark
+   forced by the page's own dark rules; the section's li, h2, p and summary boxes tested pairwise.
+   390 px  light: scroll 375 = width 375, 0 past the edge, 0 overlapping, 0 clipped, 4 shown, 51 folded
+   390 px  dark:  scroll 375 = width 375, 0 past the edge, 0 overlapping, 0 clipped, 4 shown, 51 folded
+   1280 px light: scroll 1265 = width 1265, 0 past the edge, 0 overlapping, 0 clipped, 4 shown, 51 folded
+   1280 px dark:  scroll 1265 = width 1265, 0 past the edge, 0 overlapping, 0 clipped, 4 shown, 51 folded
+
+=== render_basket.py
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
+food = cli.food_prices(cli._fred_key("render"))
+runs = []
+for name, months in food.items():
+    r = study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+kept = cli._read_rows(pub.parent / "basket.csv")
+lines = cli.basket(runs, kept, date(2026, 12, 1))
+data["basket"] = [{k: v for k, v in l.items() if k != "row"} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+(out / "lines.json").write_text(json.dumps([l["text"] for l in lines], indent=1))
