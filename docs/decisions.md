@@ -23,6 +23,11 @@ owner* marks a choice the owner made over another on the table.
   never with a weaker test.
 - **Retires:** nothing.
 - **Where:** [step 67](steps/uk-food-basket.md), the UK, and one spec per later country.
+- *Amended 2026-12-01, by the owner:* "all of them one by one". The order: Canada
+  ([step 68](steps/canada-food-basket.md)), then the euro area, Germany, Switzerland and China,
+  each as its data allows. Where a country's item prices are too short but its CPI has an index
+  per food, as in Canada, each food is tested on its index, with a product's current price shown
+  beside it as an example.
 
 ## 2026-11-30: Day by day, charts of the predictions, by the owner
 

@@ -395,6 +395,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   Office for National Statistics, the UK's statistics office; `mm23`, its monthly consumer price
   dataset, each series named by a four-letter ID (CDID) such as CZNT; the Retail Prices Index, the
   UK's older measure of shop prices, kept beside CPI.
+- **StatCan, vector** — *added 2026-12-01* ([Canada's food basket](steps/canada-food-basket.md)):
+  Statistics Canada, Canada's statistics office; a *vector* is its number for one series, such as
+  v41690994 for the CPI's fresh milk index.
 - **Joined price** — *added 2026-12-01* ([the UK's food basket](steps/uk-food-basket.md)): an
   item's price carried forward after its last published month by its own price index: the last
   price times the index's rise since. Used only where the item's own price and its index went the
