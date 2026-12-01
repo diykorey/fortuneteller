@@ -345,3 +345,39 @@ def test_a_food_item_that_holds_is_kept_once_for_its_twelve_months() -> None:
         "up",
     )
     assert "row" not in quiet[0] and quiet[0]["verdict"] == "too few"
+
+
+def test_a_basket_line_says_its_price_and_its_forecast_or_why_none() -> None:
+    # given chips holding up, coffee with too few years tested, and bread that does not hold
+    run = {
+        "market": "Potato chips, 16 ounces",
+        "verdict": "holds",
+        "now": "up",
+        "up": 30,
+        "down": 14,
+        "right": 29,
+        "called": 41,
+        "first": "1980-01-01",
+        "latest": "2026-10-01",
+        "price": 6.284,
+    }
+    coffee = run | {"market": "Ground coffee, a pound", "verdict": "too few", "called": 25}
+    bread = run | {"market": "White bread, a pound", "verdict": "doesn't hold", "right": 28}
+    index = run | {"market": "Food at home (CPI)", "price": 312.345}
+
+    # when their lines are written on 2026-12-01
+    chips, few, no, cpi = cli.basket([run, coffee, bread, index], [], date(2026, 12, 1))
+
+    # then each says its latest price, and a forecast over the 12 months or why there is none
+    assert chips["text"] == (
+        "Potato chips, 16 ounces: $6.28 in October 2026. Likely to cost more in October 2027"
+        " than in October 2026. Tested on 41 past years, the guess was right 29 times and wrong"
+        " 12 times. Its price rose in 30 of 44 past years. The usual way: prices in"
+        " general rise, so this says little of its own."
+    )
+    assert few["text"].startswith("Ground coffee, a pound: $6.28 in October 2026. No forecast:")
+    assert "only 25 past years could be tested" in few["text"]
+    assert "tested on 41 past years, the guess was right 28 times and wrong 13 times" in no["text"]
+    assert cpi["text"].startswith(
+        "Food at home (CPI): index 312.3 in October 2026. Likely to be higher in October 2027"
+    )

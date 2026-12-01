@@ -1121,6 +1121,7 @@ def long_runs(
     runs += [(name, "year", study.long_run_months(months, 12)) for name, months in food.items()]
     latest = {HOME: home[-1].day.isoformat() if home else None}
     latest.update({name: months[-1].day.isoformat() for name, months in food.items()})
+    price = {name: months[-1].price for name, months in food.items()}
     return [
         {
             "market": m,
@@ -1135,6 +1136,7 @@ def long_runs(
             "verdict": r.verdict,
             "now": r.now,
             "latest": latest.get(m),
+            "price": price.get(m),
         }
         for m, s, r in runs
     ]
@@ -2775,6 +2777,7 @@ def basket(
             k: r[k] for k in ("market", "verdict", "now", "up", "down", "right", "called", "first")
         }
         line["latest"] = latest.isoformat()
+        line["price"] = r.get("price")
         held = [k for k in kept if k["market"] == r["market"] and k["last"] >= today.isoformat()]
         if r["verdict"] == "holds" and r["now"] is not None:
             first, last = _months_after(latest, 1), _months_after(latest, 12)
@@ -2794,8 +2797,60 @@ def basket(
                 "last": last.isoformat(),
                 "event": "",
             }
+        line["text"] = basket_words(line)
         lines.append(line)
     return lines
+
+
+def basket_words(line: Mapping[str, object]) -> str:
+    """Step 65's line for one food basket item in plain words: its latest price, and its forecast
+    over the year with its record, or why it has none."""
+    name, latest = str(line["market"]), str(line["latest"])
+    price = line.get("price")
+    if price is None:
+        now = f"{name}."
+    elif str(name).endswith("(CPI)"):
+        now = f"{name}: index {float(str(price)):.1f} in {_plain_month(latest)}."
+    else:
+        now = f"{name}: ${float(str(price)):.2f} in {_plain_month(latest)}."
+    up, down = int(str(line["up"])), int(str(line["down"]))
+    right, called = int(str(line["right"])), int(str(line["called"]))
+    rose = (
+        f"{'It' if name.endswith('(CPI)') else 'Its price'} rose in {up} of {up + down} past years."
+    )
+    row = line.get("row")
+    if isinstance(row, dict):
+        last = date.fromisoformat(str(row["last"]))
+        more = "more" if row["direction"] == "up" else "less"
+        if name.endswith("(CPI)"):
+            more = "higher" if row["direction"] == "up" else "lower"
+        verb = "be" if name.endswith("(CPI)") else "cost"
+        said = (
+            f"Likely to {verb} {more} in {_plain_month(last.isoformat())} than in"
+            f" {_plain_month(_months_after(last, -12).isoformat())}."
+        )
+        record = (
+            f"Tested on {called} past years, the guess was right {right} times and wrong"
+            f" {called - right} times."
+        )
+        usual = (
+            " The usual way: prices in general rise, so this says little of its own."
+            if row["direction"] == "up"
+            else ""
+        )
+        return f"{now} {said} {record} {rose}{usual}"
+    if line["verdict"] == "too few":
+        why = (
+            f"only {called} past years could be tested, and 30 are needed."
+            if called
+            else "no past year could be tested yet, and 30 are needed."
+        )
+    else:
+        why = (
+            f"tested on {called} past years, the guess was right {right} times and wrong"
+            f" {called - right} times: not often enough to say."
+        )
+    return f"{now} No forecast: {why} {rose}"
 
 
 def keep_forecasts(

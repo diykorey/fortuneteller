@@ -112,6 +112,10 @@ details.more summary { color: var(--accent); font-weight: 700; cursor: pointer; 
 .links a, footer a { color: var(--accent); font-weight: 700; }
 .links a { min-height: 40px; display: inline-flex; align-items: center; }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 20px; display: block; }
+section.basket h2 { margin: 32px 0 6px; font-size: 22px; }
+section.basket ul { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+section.basket li { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 16px; color: var(--text); overflow-wrap: anywhere; }
+section.basket li b { color: var(--ink); }
 footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; gap: 8px; }
 @media (max-width: 420px) {
   .badge { font-size: 16px; padding: 3px 10px; }
@@ -136,6 +140,19 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
   </details>
   <ul id="tally" class="tally"></ul>
   <ol id="predictions"></ol>
+  <section id="basket" class="basket" hidden>
+    <h2>The food basket</h2>
+    <p class="hint">US average prices of everyday foods, from the government's monthly price
+    survey, and three indexes from the Consumer Price Index (CPI) that follow food prices as a
+    whole. Will each cost more a year from now?</p>
+    <p class="hint">The test, for each item: in each past year, guess that it goes the way most
+    of the years before it went, then check. A forecast is made only where that guess was right
+    in at least 30 years, at least 60 times in 100, and far more often than tossing a coin would
+    be. An item's first five years only start the count, so fewer years are tested than have
+    prices.</p>
+    <ul id="basket-held"></ul>
+    <details class="more"><summary id="basket-count">Every food</summary><ul id="basket-all"></ul></details>
+  </section>
   <footer>
     <span id="written"></span>
     <span><a href="stats/">Every guess and how it turned out</a> · <a href="../scoreboard/">Every number behind the tested forecasts</a></span>
@@ -301,6 +318,23 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
     .then((text) => draw(parseCsv(text).map(asCard)), () => draw([]));
   document.getElementById('written').textContent = 'Updated ' + at(data.written).toLocaleDateString('en-US',
     { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + '. New guesses each weekday evening.';
+  const basket = data.basket || [];
+  if (basket.length) {
+    const item = (b) => {
+      const li = el('li');
+      const at = b.text.indexOf(':');
+      li.appendChild(el('b', at > 0 ? b.text.slice(0, at) : b.text));
+      if (at > 0) li.appendChild(document.createTextNode(b.text.slice(at)));
+      return li;
+    };
+    const held = basket.filter((b) => b.verdict === 'holds');
+    held.forEach((b) => document.getElementById('basket-held').appendChild(item(b)));
+    basket.filter((b) => b.verdict !== 'holds')
+      .forEach((b) => document.getElementById('basket-all').appendChild(item(b)));
+    document.getElementById('basket-count').textContent =
+      'The other ' + (basket.length - held.length) + ', with no forecast and why';
+    document.getElementById('basket').hidden = false;
+  }
   const chip = (name, t) => name + ': ' + t.open + ' open · ' + t.came_true + ' right · ' + t.did_not + ' wrong';
   const tally = document.getElementById('tally');
   if (data.tally && data.kept_since) tally.appendChild(el('li', chip('📊 The usual way, all kept', data.tally)));
