@@ -12,6 +12,12 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 67: the UK's food basket** ([the spec](steps/uk-food-basket.md)), done 2026-12-01. ONS's
+prices of 37 foods tested over the year, each carried past January 2025 by its own index where
+the two agree. 10 of 29 older items hold *up*, but 23 of 37 fail their join, so cheddar, gammon,
+rump steak and RPI food are forecast; the page now has a US part and a UK part. Next country: its
+own spec, one per PR.
+
 **Step 66: day by day** ([the spec](steps/day-by-day.md)), done 2026-12-01. The stats page
 opens with two charts per kind of prediction: bars by the day made (came true, did not, still
 waiting) and the share right by the day the outcome was known. A switch moves between the five
@@ -72,11 +78,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 67: the UK's food basket** ([the spec](steps/uk-food-basket.md)): ONS's average prices of
-  37 foods, each joined forward from January 2025 by its own index, and RPI food as the basket.
-  Asked for 2026-12-01 by the owner. Spec merged (#518). Step 1 done: 10 of 29 older items hold
-  *up*, but 23 of 37 fail their join, so 3 items (cheddar, gammon, rump steak) and RPI food get a
-  forecast. Next: step 2, the page's UK part.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
   holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1

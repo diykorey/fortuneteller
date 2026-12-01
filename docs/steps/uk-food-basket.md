@@ -138,6 +138,23 @@ after the spec merged, with the hand recounts and the supermarket check under it
   prices closely enough to carry them on. So step 2's page will forecast 3 items and UK food as a
   whole, and will say of the other 7 that their price is no longer published.
 
+**Step 2, 2026-12-01: passes.** The predictions page's food basket now has a United States part
+and a United Kingdom part; each lists its items with a forecast first and folds the rest. The
+UK part rendered with the day's FRED and ONS data from the `uk_food` and `basket` code (a
+scratchpad render, the same JSON the evening job writes) shows the 4 forecasts the step 1
+results named (cheddar, gammon, rump steak, RPI food) and 34 folded lines.
+- **Widths:** at 390 and 1280 px, light and dark, nothing overlaps or is cut off and there is no
+  sideways scroll (checked in Chrome on the rendered page).
+- **The reader:** a fresh reader with no financial training, given milk, the sliced white loaf,
+  salmon (too few years: no item's line shows only a failed join *and* a carried price, so a
+  too-few item stands in alongside milk and the loaf, which failed theirs) and cheddar, said each
+  rightly: no forecast for milk and the loaf because ONS stopped and its index does not follow
+  them; none for salmon, too few years; for cheddar more in October 2027 than October 2026, and
+  that £8.38 is an estimate, not a recorded price. All right. *Index* and *carried forward*
+  confused them, so the UK part's opening now says what an index is and that a later price is an
+  estimate worked out from January 2025's and the index's rise.
+- **The owner approved the words, printed in full in the console, 2026-12-01.**
+
 ## How you know it is right
 
 - Three joined prices are recomputed by hand from `mm23.csv`: January 2025's price times the index
