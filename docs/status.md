@@ -12,6 +12,13 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 66: day by day** ([the spec](steps/day-by-day.md)), done 2026-12-01. The stats page
+opens with two charts per kind of prediction: bars by the day made (came true, did not, still
+waiting) and the share right by the day the outcome was known. A switch moves between the five
+kinds, and they are never added together. Every day's counts equal the files; two no-finance
+readers read a bar and a dot right; the published page passes at 390 and 1280 px, light and
+dark.
+
 Step 64: the US releases with forecasts ([results](steps/us-releases.md#results)). Producer
 prices, housing starts, durable goods, job openings and Michigan sentiment, each against
 TradingView's forecast on its days alone: none gives a lean that holds walk-forward, and each
@@ -65,10 +72,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 66: day by day** ([the spec](steps/day-by-day.md)): the stats page's charts of each
-  kind of prediction, by the day made and the day decided. Asked for 2026-11-30 by the owner.
-  Spec merged (#511), step 1 built (#512). Step 2: two readers read the charts right, the owner
-  approved the words. Next: the published page checked at 390 and 1280 px, light and dark.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
   holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1
