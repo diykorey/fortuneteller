@@ -76,7 +76,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
   holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1
   done: 1 of the 32 items with enough years holds (potato chips, *up*), against 15 to 25
-  expected; the three CPI food indexes hold *up*. Next: step 2, the page's section.
+  expected; the three CPI food indexes hold *up*. Step 2 done: the page's section, read right by
+  a no-finance reader and approved by the owner. Next: step 3, USDA's food plans looked for.
 - **Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md)): each weekday's
   big moves in our markets checked against our calls and guesses and explained from the news; the
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
