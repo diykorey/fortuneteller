@@ -3232,6 +3232,169 @@ FOOD_SERIES = (
     ("CUUR0000SEFV", "Food away from home (CPI)"),
 )
 
+# Step 67, the UK's food basket (docs/steps/uk-food-basket.md): ONS's average prices, in pence, to
+# 2025-01, each with the CPI index that carries it forward, and RPI food's 12-month change.
+UK_FOOD_SERIES = (
+    ("Bananas, a kilo", "CZMV", "1971-01", "L79G", "Fresh or chilled fruit"),
+    ("Oranges, each", "CZMW", "1988-02", "L79G", "Fresh or chilled fruit"),
+    ("Dessert pears, a kilo", "CZMX", "1971-01", "L79G", "Fresh or chilled fruit"),
+    ("Dessert apples, a kilo", "CZMY", "1971-01", "L79G", "Fresh or chilled fruit"),
+    ("Grapes, a kilo", "CZMU", "1988-01", "L79G", "Fresh or chilled fruit"),
+    ("Grapefruit, each", "DOHN", "1995-01", "L79G", "Fresh or chilled fruit"),
+    ("Avocado, each", "DOHT", "1995-01", "L79G", "Fresh or chilled fruit"),
+    (
+        "Iceberg lettuce, each",
+        "CZNA",
+        "1990-02",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Cucumber, each",
+        "CZNB",
+        "1988-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Mushrooms, a kilo",
+        "CZNC",
+        "1971-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Onions, a kilo",
+        "CZND",
+        "1971-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Carrots, a kilo",
+        "CZNE",
+        "1971-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Cauliflower, each",
+        "CZNG",
+        "1971-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Cabbage hearts, a kilo",
+        "CZNH",
+        "1971-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Tomatoes, a kilo",
+        "CZNJ",
+        "1971-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    (
+        "Broccoli, a kilo",
+        "GK8E",
+        "2007-01",
+        "L79M",
+        "Fresh or chilled vegetables other than potatoes",
+    ),
+    ("New potatoes, a kilo", "CZNK", "1971-05", "L79Q", "Potatoes"),
+    ("Granulated sugar, a kilo", "CZNN", "1971-01", "L79U", "Sugar"),
+    ("Instant coffee, 100 grams", "CZNP", "1971-01", "L7A6", "Coffee"),
+    ("Tea bags, 250 grams", "CZNQ", "1986-02", "L7A8", "Tea"),
+    ("Milk, a pint", "CZNT", "1971-01", "L793", "Whole milk"),
+    ("Cheddar cheese, a kilo", "CZNW", "1971-01", "L797", "Cheese and curd"),
+    ("Self-raising flour, 1.5 kilos", "CZOC", "1971-01", "L78I", "Flours and other cereals"),
+    ("White loaf, unwrapped, 800 grams", "CZOG", "1971-01", "L78J", "Bread"),
+    ("White loaf, sliced, 800 grams", "CZOH", "1971-01", "L78J", "Bread"),
+    ("Wholemeal loaf, sliced, 800 grams", "VKYU", "2003-02", "L78J", "Bread"),
+    ("White fish fillets, a kilo", "CZOL", "1971-01", "L78Y", "Fresh or chilled fish"),
+    ("Salmon fillets, a kilo", "ZPTX", "2000-01", "L78Y", "Fresh or chilled fish"),
+    ("Roasting chicken, a kilo", "CZOM", "1971-01", "L78U", "Poultry"),
+    ("Pork sausages, a kilo", "CZOQ", "1971-01", "L78X", "Other meat preparations"),
+    ("Ham, 113 grams", "CZOR", "1971-01", "L78W", "Dried, salted or smoked meat"),
+    ("Gammon bacon, a kilo", "CZOU", "1971-01", "L78W", "Dried, salted or smoked meat"),
+    ("Back bacon, a kilo", "DOIF", "1996-01", "L78W", "Dried, salted or smoked meat"),
+    ("Rump steak, a kilo", "CZPF", "1971-01", "L78Q", "Beef and veal"),
+    ("Beef mince, a kilo", "CZPI", "1986-01", "L78Q", "Beef and veal"),
+    ("Lamb loin chops, a kilo", "N3HS", "2015-02", "L78S", "Lamb and goat"),
+    (
+        "Margarine or low-fat spread, 400 to 500 grams",
+        "DOIB",
+        "1996-01",
+        "L79D",
+        "Margarine and other vegetable fats",
+    ),
+)
+UK_FOOD_CHANGE = ("CCYY", "UK food prices overall (RPI)")
+UK = "UK: "
+JOIN_FROM, JOIN_TO = 2015, 2025
+JOIN_AGREE, JOIN_RATIO = 8, (0.75, 4 / 3)
+
+
+def join_check(
+    own: Sequence[DailyClosingPrice], index: Sequence[DailyClosingPrice]
+) -> tuple[int, int, float | None, bool]:
+    """Step 67's check of an item against its index: the January-to-January years from 2015 to
+    2025 that both have, how many went the same way (a change of 0 on either side does not), the
+    ratio of the item's rise to the index's over those years, and whether the join passes."""
+    a = {c.day.year: c.price for c in own if c.day.month == 1}
+    b = {c.day.year: c.price for c in index if c.day.month == 1}
+    years = [y for y in range(JOIN_FROM, JOIN_TO) if {y, y + 1} <= a.keys() & b.keys()]
+    same = sum(1 for y in years if (a[y + 1] - a[y]) * (b[y + 1] - b[y]) > 0)
+    ratio = None
+    if years:
+        y0, y1 = years[0], years[-1] + 1
+        ratio = (a[y1] / a[y0]) / (b[y1] / b[y0])
+    passed = same >= JOIN_AGREE and ratio is not None and JOIN_RATIO[0] <= ratio <= JOIN_RATIO[1]
+    return same, len(years), ratio, passed
+
+
+def join_forward(
+    own: Sequence[DailyClosingPrice], index: Sequence[DailyClosingPrice]
+) -> list[DailyClosingPrice]:
+    """``own`` prices, then each month after the last of them priced by ``index``'s rise since
+    that month: the joined price."""
+    last = own[-1]
+    base = {c.day: c.price for c in index}.get(last.day)
+    if base is None:
+        return list(own)
+    return list(own) + [
+        DailyClosingPrice(c.day, last.price * c.price / base) for c in index if c.day > last.day
+    ]
+
+
+def levels_from_changes(
+    changes: Sequence[DailyClosingPrice], months: int = 12
+) -> list[DailyClosingPrice]:
+    """A level per month from ``months``-long changes in percent: each month is its value
+    ``months`` earlier times its change, from 100 in the first ``months`` before the first change.
+    So a month and the one ``months`` later always differ by that change's sign, which is all the
+    test and the grading read. After a month with no change, the chain of its calendar month
+    starts again at 100."""
+    by = {(c.day.year, c.day.month): c.price for c in changes}
+    first = changes[0].day.year * 12 + changes[0].day.month - 1
+    last = changes[-1].day.year * 12 + changes[-1].day.month - 1
+    level: dict[int, float | None] = dict.fromkeys(range(first - months, first), 100.0)
+    for m in range(first, last + 1):
+        change, before = by.get((m // 12, m % 12 + 1)), level.get(m - months)
+        if change is None:
+            level[m] = None
+        else:
+            level[m] = (100.0 if before is None else before) * (1 + change / 100)
+    return [
+        DailyClosingPrice(date(m // 12, m % 12 + 1, 1), v)
+        for m, v in sorted(level.items())
+        if v is not None
+    ]
+
 
 def long_run_months(closes: Sequence[DailyClosingPrice], months: int) -> LongRun:
     """``long_run`` over calendar months, for monthly series with gaps: the spans are cut forward
