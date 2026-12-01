@@ -11,6 +11,19 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-01: The food basket for each country, products first, by the owner
+
+- **What:** every supported country gets a food basket. Each product is tracked on its own where
+  the country publishes its price or its own index. A product is forecast where its history
+  passes the US basket's test. Where none can be, the country's food price index as a whole (its
+  basket) is forecast instead. One country per spec and pull request, the UK first.
+- **Why:** asked for by the owner, who chose this over a single basket line per country, a lower
+  bar for short histories, or waiting. Only the US publishes item prices over decades. Elsewhere,
+  item histories are short or stopped, so an item without 35 years is shown with no forecast,
+  never with a weaker test.
+- **Retires:** nothing.
+- **Where:** [step 67](steps/uk-food-basket.md), the UK, and one spec per later country.
+
 ## 2026-11-30: Day by day, charts of the predictions, by the owner
 
 - **What:** step 66 adds two charts per kind of prediction to the stats page: by the day made,

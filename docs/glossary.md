@@ -391,6 +391,14 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **The food basket** — *added 2026-11-30* ([step 65](steps/food-basket.md)): the 52 foods and
   drinks of BLS's average prices and CPI's three food indexes, each tested and forecast on its
   own over the year.
+- **ONS, mm23, RPI** — *added 2026-12-01* ([the UK's food basket](steps/uk-food-basket.md)): the
+  Office for National Statistics, the UK's statistics office; `mm23`, its monthly consumer price
+  dataset, each series named by a four-letter ID (CDID) such as CZNT; the Retail Prices Index, the
+  UK's older measure of shop prices, kept beside CPI.
+- **Joined price** — *added 2026-12-01* ([the UK's food basket](steps/uk-food-basket.md)): an
+  item's price carried forward after its last published month by its own price index: the last
+  price times the index's rise since. Used only where the item's own price and its index went the
+  same way in at least 8 of 10 years.
 - **Day made / day decided** — *added 2026-11-30* ([day by day](steps/day-by-day.md)): a
   prediction's day made is the day it was stated (a live call's release day); its day decided is
   the last day of its span, whose close settles whether it came true.
