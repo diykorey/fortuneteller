@@ -239,6 +239,11 @@ laptop's. The cause was a cache refreshed on one side alone: #465's re-asked Nas
 the laptop only, and the runner still held the 324 vendor errors. The shadow is run again from
 claims on 2026-12-03 and the jobs report on 2026-12-04, the bars and the date unchanged.
 
+*The first evening after, 2026-11-30, not a counting day:* the runner's run 46537167432
+(23:30 to 23:50 UTC) and the laptop's (01:00 to 01:38 EET) wrote `score.txt` and
+`trigger-log.csv` equal byte for byte (`cmp` of the run's artifact `score-46537167432` against
+the job tree's `data/`).
+
 ## How you know it is right
 
 *The store's three checks amended 2026-11-14 with the store's carrying above.*
