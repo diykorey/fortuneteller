@@ -3333,7 +3333,7 @@ UK_FOOD_SERIES = (
         "Margarine and other vegetable fats",
     ),
 )
-UK_FOOD_CHANGE = ("CCYY", "UK food prices overall (RPI)")
+UK_FOOD_CHANGE = ("CCYY", "UK: Food prices overall (RPI)")
 UK = "UK: "
 JOIN_FROM, JOIN_TO = 2015, 2025
 JOIN_AGREE, JOIN_RATIO = 8, (0.75, 4 / 3)
