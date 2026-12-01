@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 68: Canada's food basket** ([the spec](steps/canada-food-basket.md)), done 2026-12-02.
+Each of 39 kinds of food tested on its own StatCan price index, since item prices start only in
+2017. 22 hold *up*, and food bought in shops does too; the page's new Canada part forecasts those
+23, each with a shop price as an example or the last year's change. Next country: the euro area.
+
 **Step 67: the UK's food basket** ([the spec](steps/uk-food-basket.md)), done 2026-12-01. ONS's
 prices of 37 foods tested over the year, each carried past January 2025 by its own index where
 the two agree. 10 of 29 older items hold *up*, but 23 of 37 fail their join, so cheddar, gammon,
@@ -78,12 +83,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 68: Canada's food basket** ([the spec](steps/canada-food-basket.md)): 39 of StatCan's
-  CPI food indexes, each tested over the year, with a shop price beside each as an example, and
-  food bought in shops as the basket. Asked for 2026-12-01 by the owner, the second of five
-  countries. Spec merged (#521). Step 1 done: 22 of 39 foods hold *up*, and food bought in shops
-  does too. Next: step 2, the page's Canada part; then the euro area, Germany, Switzerland and
-  China, one spec each.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
   holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1
@@ -196,7 +195,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
+The euro area's food basket, its spec; then Germany, Switzerland and China, one spec
+each. The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 

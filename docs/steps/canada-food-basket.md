@@ -53,6 +53,11 @@ is.
   product's price shown as an example. A line reads, for instance, "*Fresh milk: milk, 2 litres,
   $5.50 in September 2026. Likely to cost more in October 2027 than in October 2026 …*". The
   forecast's months are the index's.
+  *Amended 2026-12-01, while building step 2, before the reader test and the owner's approval:*
+  the product follows "for example" ("*Fresh milk: for example milk, 2 litres, $5.50 …*"), so the
+  line does not read as that product's forecast. Three foods carry a shorter name than StatCan's:
+  *Fresh or frozen fish* and *Breakfast cereal and other cereal products* drop their brackets, and
+  *Other edible fats and oils* reads *Cooking oil and other fats*. The vectors are unchanged.
 
 ## The rule, fixed before anything is measured
 
@@ -135,6 +140,25 @@ and the shop check, by hand on 2026-12-01 (part 3). The tests, `uv run pytest te
   beef and margarine, expected to swing, hold. Step 2 puts the 23 forecasts on the page: 19 with
   a product's shop price as an example, and 4 (ice cream, confectionery, non-alcoholic beverages
   and food bought in shops) with the index's change over the last 12 months.
+
+**Step 2, 2026-12-02: the page's Canada part passes all three checks.** Everything below is in
+[`canada-food-basket-step2.txt`](canada-food-basket-step2.txt): the 40 lines as the page builds
+them, by the script `render_basket3.py` whose text is there too (part 1); the widths (part 2); the
+reader's answers (part 3); and the approval (part 4). The tests, `uv run pytest
+tests/test_canada_food_basket.py`, pass (3).
+
+- **Widths, measured in Chrome:** the page scrolls exactly its frame's width, 375 of 375 px at 390
+  and 1265 of 1265 at 1280, light and dark, and no text box is cut off (0 in each). The Canada
+  part shows 23 lines with a forecast first and 17 under the rest, as step 1's verdicts give.
+- **The reader, all four right:** fresh milk and bread forecast to cost more in October 2027 than
+  in October 2026, each about the kind of food and not the one product shown; food bought in shops
+  likewise, as an index; potatoes no forecast, the guess right 30 times and wrong 33. The reader
+  did not know *CPI* on the basket's line, which the Canada part does not explain; the other words
+  they asked about are explained in the page's general part, which they were not given.
+- **The owner approved the words**, printed in full in the console, on 2026-12-02.
+- **What it means in plain words:** the predictions page now forecasts 22 Canadian foods and food bought
+  in shops as a whole, each with a shop price as an example or the last year's change, and says
+  for the other 17 why there is no forecast.
 
 ## How you know it is right
 
