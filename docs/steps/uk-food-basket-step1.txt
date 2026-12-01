@@ -1,0 +1,124 @@
+Step 67, step 1's record, 2026-12-01, on branch uk-food-build after the spec merged (#518).
+
+1. uv run fortuneteller forecasts (ONS's time series pages and FRED that morning); the UK lines:
+
+UK: Bananas, a kilo                              join 6 of 10, ratio 0.88  own prices only
+UK: Oranges, each                                join 6 of 10, ratio 0.94  own prices only
+UK: Dessert pears, a kilo                        join 5 of 10, ratio 0.89  own prices only
+UK: Dessert apples, a kilo                       join 6 of 10, ratio 0.80  own prices only
+UK: Grapes, a kilo                               join 7 of 10, ratio 0.75  own prices only
+UK: Grapefruit, each                             join 4 of 10, ratio 0.88  own prices only
+UK: Avocado, each                                join 5 of 10, ratio 0.72  own prices only
+UK: Iceberg lettuce, each                        join 9 of 10, ratio 0.99  joined
+UK: Cucumber, each                               join 9 of 10, ratio 1.19  joined
+UK: Mushrooms, a kilo                            join 7 of 10, ratio 0.87  own prices only
+UK: Onions, a kilo                               join 6 of 10, ratio 0.99  own prices only
+UK: Carrots, a kilo                              join 10 of 10, ratio 0.76 joined
+UK: Cauliflower, each                            join 5 of 10, ratio 0.85  own prices only
+UK: Cabbage hearts, a kilo                       join 6 of 10, ratio 0.90  own prices only
+UK: Tomatoes, a kilo                             join 6 of 10, ratio 1.12  own prices only
+UK: Broccoli, a kilo                             join 8 of 10, ratio 0.99  joined
+UK: New potatoes, a kilo                         join 6 of 10, ratio 0.77  own prices only
+UK: Granulated sugar, a kilo                     join 9 of 10, ratio 0.89  joined
+UK: Instant coffee, 100 grams                    join 7 of 10, ratio 1.02  own prices only
+UK: Tea bags, 250 grams                          join 9 of 10, ratio 1.02  joined
+UK: Milk, a pint                                 join 6 of 10, ratio 1.03  own prices only
+UK: Cheddar cheese, a kilo                       join 8 of 10, ratio 0.83  joined
+UK: Self-raising flour, 1.5 kilos                join 9 of 10, ratio 0.73  own prices only
+UK: White loaf, unwrapped, 800 grams             join 7 of 10, ratio 0.97  own prices only
+UK: White loaf, sliced, 800 grams                join 6 of 10, ratio 0.97  own prices only
+UK: Wholemeal loaf, sliced, 800 grams            join 8 of 10, ratio 0.90  joined
+UK: White fish fillets, a kilo                   join 7 of 10, ratio 1.11  own prices only
+UK: Salmon fillets, a kilo                       join 8 of 10, ratio 0.90  joined
+UK: Roasting chicken, a kilo                     join 8 of 10, ratio 1.06  joined
+UK: Pork sausages, a kilo                        join 7 of 10, ratio 1.00  own prices only
+UK: Ham, 113 grams                               join 6 of 10, ratio 1.25  own prices only
+UK: Gammon bacon, a kilo                         join 8 of 10, ratio 1.03  joined
+UK: Back bacon, a kilo                           join 9 of 10, ratio 0.79  joined
+UK: Rump steak, a kilo                           join 9 of 10, ratio 0.93  joined
+UK: Beef mince, a kilo                           join 10 of 10, ratio 0.85 joined
+UK: Lamb loin chops, a kilo                      join 6 of 9, ratio 0.86   own prices only
+UK: Margarine or low-fat spread, 400 to 500 grams join 7 of 10, ratio 0.94  own prices only
+UK: Bananas, a kilo year      from 1971-01-01  spans    54  up    37  down    16  right    32 of    48  p 0.015  doesn't hold now up
+UK: Oranges, each year      from 1988-02-01  spans    36  up    19  down    10  right    15 of    24  p 0.15  too few      now up
+UK: Dessert pears, a kilo year      from 1971-01-01  spans    54  up    32  down    21  right    28 of    48  p 0.16  doesn't hold now up
+UK: Dessert apples, a kilo year      from 1971-01-01  spans    54  up    34  down    18  right    30 of    47  p 0.039  doesn't hold now up
+UK: Grapes, a kilo year      from 1988-01-01  spans    37  up    23  down    14  right    19 of    32  p 0.19  doesn't hold now up
+UK: Grapefruit, each year      from 1995-01-01  spans    30  up    16  down     7  right    12 of    18  p 0.12  too few      now up
+UK: Avocado, each year      from 1995-01-01  spans    30  up    17  down    13  right    10 of    21  p 0.67  too few      now up
+UK: Iceberg lettuce, each year      from 1990-02-01  spans    36  up    17  down    17  right    11 of    26  p 0.84  too few      now None
+UK: Cucumber, each year      from 1988-01-01  spans    38  up    19  down    18  right     6 of    22  p 0.99  too few      now up
+UK: Mushrooms, a kilo year      from 1971-01-01  spans    54  up    34  down    13  right    29 of    42  p 0.0098  holds        now up
+UK: Onions, a kilo year      from 1971-01-01  spans    54  up    33  down    19  right    28 of    47  p 0.12  doesn't hold now up
+UK: Carrots, a kilo year      from 1971-01-01  spans    55  up    33  down    17  right    29 of    45  p 0.036  doesn't hold now up
+UK: Cauliflower, each year      from 1971-01-01  spans    54  up    31  down    21  right    27 of    47  p 0.19  doesn't hold now up
+UK: Cabbage hearts, a kilo year      from 1971-01-01  spans    54  up    32  down    19  right    27 of    46  p 0.15  doesn't hold now up
+UK: Tomatoes, a kilo year      from 1971-01-01  spans    54  up    33  down    19  right    29 of    47  p 0.072  doesn't hold now up
+UK: Broccoli, a kilo year      from 2007-01-01  spans    19  up    13  down     6  right     9 of    14  p 0.21  too few      now up
+UK: New potatoes, a kilo year      from 1971-05-01  spans    53  up    28  down    22  right    24 of    45  p 0.38  doesn't hold now up
+UK: Granulated sugar, a kilo year      from 1971-01-01  spans    55  up    34  down    17  right    31 of    46  p 0.013  doesn't hold now up
+UK: Instant coffee, 100 grams year      from 1971-01-01  spans    54  up    30  down    19  right    25 of    44  p 0.23  doesn't hold now up
+UK: Tea bags, 250 grams year      from 1986-02-01  spans    40  up    25  down    12  right    21 of    31  p 0.035  doesn't hold now up
+UK: Milk, a pint year      from 1971-01-01  spans    54  up    31  down    12  right    27 of    38  p 0.0069  holds        now up
+UK: Cheddar cheese, a kilo year      from 1971-01-01  spans    55  up    41  down    13  right    36 of    49  p 0.0007  holds        now up
+UK: Self-raising flour, 1.5 kilos year      from 1971-01-01  spans    54  up    32  down    18  right    27 of    45  p 0.12  doesn't hold now up
+UK: White loaf, unwrapped, 800 grams year      from 1971-01-01  spans    54  up    42  down    10  right    37 of    47  p 4.9e-05  holds        now up
+UK: White loaf, sliced, 800 grams year      from 1971-01-01  spans    54  up    37  down    12  right    32 of    44  p 0.0018  holds        now up
+UK: Wholemeal loaf, sliced, 800 grams year      from 2003-02-01  spans    23  up    14  down     9  right     9 of    18  p 0.59  too few      now up
+UK: White fish fillets, a kilo year      from 1971-01-01  spans    54  up    44  down     9  right    40 of    48  p 1.7e-06  holds        now up
+UK: Salmon fillets, a kilo year      from 2000-01-01  spans    26  up    15  down    11  right    10 of    19  p 0.5  too few      now up
+UK: Roasting chicken, a kilo year      from 1971-01-01  spans    55  up    35  down    17  right    30 of    47  p 0.039  doesn't hold now up
+UK: Pork sausages, a kilo year      from 1971-01-01  spans    54  up    43  down    11  right    38 of    49  p 7.1e-05  holds        now up
+UK: Ham, 113 grams year      from 1971-01-01  spans    54  up    38  down    13  right    33 of    46  p 0.0023  holds        now up
+UK: Gammon bacon, a kilo year      from 1971-01-01  spans    55  up    40  down    15  right    35 of    50  p 0.0033  holds        now up
+UK: Back bacon, a kilo year      from 1996-01-01  spans    30  up    18  down    11  right    15 of    24  p 0.15  too few      now up
+UK: Rump steak, a kilo year      from 1971-01-01  spans    55  up    40  down    14  right    35 of    49  p 0.0019  holds        now up
+UK: Beef mince, a kilo year      from 1986-01-01  spans    40  up    29  down    10  right    24 of    34  p 0.012  doesn't hold now up
+UK: Lamb loin chops, a kilo year      from 2015-02-01  spans     9  up     5  down     4  right     1 of     3  p 0.88  too few      now up
+UK: Margarine or low-fat spread, 400 to 500 grams year      from 1996-01-01  spans    29  up    16  down    13  right    12 of    23  p 0.5  too few      now up
+UK food prices overall (RPI) year      from 1947-06-01  spans    79  up    70  down     9  right    65 of    74  p 6.8e-12  holds        now up
+122 pairs, 20 hold; by chance at p 0.01: 1.2
+
+2. By hand from mm23.csv (ONS's consumer price indices dataset, downloaded 2026-12-01), a different file from the time series pages the code reads:
+
+Milk, a pint (CZNT on L793): 6 of 10, ratio 1.03
+  2015->2016: own 44.0->42.0, index 101.5->100.1: same
+  2016->2017: own 42.0->43.0, index 100.1->102.4: same
+  2017->2018: own 43.0->45.0, index 102.4->110.0: same
+  2018->2019: own 45.0->44.0, index 110.0->112.2: not
+  2019->2020: own 44.0->44.0, index 112.2->110.7: not
+  2020->2021: own 44.0->43.0, index 110.7->111.1: not
+  2021->2022: own 43.0->46.0, index 111.1->118.2: same
+  2022->2023: own 46.0->69.0, index 118.2->162.1: same
+  2023->2024: own 69.0->66.0, index 162.1->145.9: same
+  2024->2025: own 66.0->65.0, index 145.9->145.9: not
+Lamb loin chops (N3HS on L78S): 6 of 9, ratio 0.86
+  2016->2017: own 1383.0->1330.0, index 98.7->95.4: same
+  2017->2018: own 1330.0->1339.0, index 95.4->106.2: same
+  2018->2019: own 1339.0->1311.0, index 106.2->112.8: not
+  2019->2020: own 1311.0->1361.0, index 112.8->109.7: not
+  2020->2021: own 1361.0->1333.0, index 109.7->110.3: not
+  2021->2022: own 1333.0->1471.0, index 110.3->123.9: same
+  2022->2023: own 1471.0->1623.0, index 123.9->136.6: same
+  2023->2024: own 1623.0->1685.0, index 136.6->142.4: same
+  2024->2025: own 1685.0->1988.0, index 142.4->165.3: same
+Broccoli (GK8E on L79M), nearest the bar at 8 of 10: 8 of 10, ratio 0.99
+  2015->2016: own 178.0->158.0, index 100.2->97.8: same
+  2016->2017: own 158.0->136.0, index 97.8->96.2: same
+  2017->2018: own 136.0->162.0, index 96.2->100.0: same
+  2018->2019: own 162.0->183.0, index 100.0->105.2: same
+  2019->2020: own 183.0->184.0, index 105.2->103.7: not
+  2020->2021: own 184.0->165.0, index 103.7->100.6: same
+  2021->2022: own 165.0->170.0, index 100.6->103.5: same
+  2022->2023: own 170.0->211.0, index 103.5->117.2: same
+  2023->2024: own 211.0->244.0, index 117.2->128.3: same
+  2024->2025: own 244.0->233.0, index 128.3->132.9: not
+Cheddar: 863.0p x 131.4/135.3 = 838.1p, £8.38
+Rump steak: 1889.0p x 153.7/125.0 = 2322.7p, £23.23
+Gammon bacon: 915.0p x 120.4/123.0 = 895.7p, £8.96
+White sliced loaf, Januaries 1971-2025 own prices: up 37 down 12 right 32 of 44
+
+3. Against a supermarket, by hand, 2026-12-01 (web search; half to double passes):
+   Milk, a pint: page £0.65 (January 2025), Tesco British Whole Milk 568ml £0.85.
+   White loaf, sliced, 800 g: page £1.40 (January 2025), Tesco Medium Sliced White 800g £0.74 (January 2026).
+   Cheddar, a kilo: page £8.38 (joined, October 2026), Asda Just Essentials mature white cheddar 825g £4.20, £5.09 a kilo; no Tesco price was found.
