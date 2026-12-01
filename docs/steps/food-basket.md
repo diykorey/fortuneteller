@@ -54,7 +54,13 @@ coming 12 months with its record, or why there is none.
   It is never written up as a finding: a food price that holds *up* mostly restates that prices
   in general rise. Only an item that does not hold, or holds *down*, says something of its own.
 - **The page:** the section lists all 55 lines. An item with no forecast says why in plain words:
-  "*only 8 years of prices*" (too few) or "*up and down too evenly to say*" (doesn't hold). The
+  "*only 8 years of prices*" (too few) or "*up and down too evenly to say*" (doesn't hold).
+  *Amended 2026-12-01, after the step 2 reader and before the owner's approval:* the words are
+  the counts instead: "*only 26 past years could be tested, and 30 are needed*" or "*tested on
+  37 past years, the guess was right 22 times and wrong 15 times: not often enough to say*". An
+  item can be too few with 46 years of prices, since five start the count and a tie gives no
+  guess. A doesn't-hold item can lean one way, as bread does (28 right of 41), so "too evenly"
+  would be untrue. The
   front page's cards are unchanged ([one card per area](front-by-area.md)); the basket's
   forecasts are not among them.
 - **USDA, part 2, only if it can be read.** The USDA's food plans (the cost of a set basket, the
@@ -137,7 +143,25 @@ out for a missing month. So eggs, with 46 spans, made 35.
     of 37, p 0.16;
   - potato chips: right 29 of 41, p 0.0058.
 - Each plain name was written from its FRED title, all 55 ([the list](food-basket-items.csv)).
-- The latest price on the page waits for step 2.
+- The latest price on the page waits for step 2: done below.
+
+**Step 2, 2026-12-01: the page's section, approved by the owner.**
+- **Words:** each of the 55 lines is written by `basket_words` and tested in
+  `tests/test_stated_forecasts.py`, with a forecast line, a too-few line, a doesn't-hold line and
+  a CPI line. The 4 forecasts are shown first and the other 51 in a fold.
+- **Prices:** the page rendered from FRED's values on 2026-12-01. Eggs ($2.32), whole milk ($4.10)
+  and ground chuck ($6.73) each equal FRED's last observation, October 2026, fetched by hand from
+  FRED's API.
+- **Reader:** a fresh reader with no financial training was given the lines for eggs, whole milk
+  and ground chuck, and said for each that no forecast is made and why: eggs and chuck guessed
+  right too seldom, milk had too few years tested. All three were right. The reader found "the way
+  most earlier years went", "one at a time" and "CPI" unclear and saw no cutoff. The intro now
+  says the test and its cutoff (30 years, 60 in 100, and far better than a coin) and what CPI is.
+  The lines say "the guess was right".
+- **Width:** at 390 px and 1280 px, light and dark, with the fold open, the page's scroll width
+  equals its width (375 and 1265 inside the frames) and no element of the section runs past the
+  edge.
+- **Owner:** approved the words, printed in full in the console, on 2026-12-01.
 
 ## How you know it is right
 
