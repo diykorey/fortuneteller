@@ -1,0 +1,159 @@
+Step 68, step 1's record, 2026-12-01, on branch canada-food-build after the spec merged (#521).
+
+1. uv run fortuneteller forecasts (StatCan's web service, FRED and ONS that evening); the Canada lines:
+
+Canada: Fresh or frozen beef year      from 1971-01-01  spans    55  up    42  down    12  right    39 of    49  p 1.9e-05  holds        now up
+Canada: Fresh or frozen pork year      from 1978-09-01  spans    48  up    32  down    16  right    29 of    43  p 0.016  doesn't hold now up
+Canada: Fresh or frozen chicken year      from 1949-01-01  spans    77  up    48  down    28  right    38 of    64  p 0.084  doesn't hold now up
+Canada: Ham and bacon year      from 1985-01-01  spans    41  up    27  down    14  right    24 of    36  p 0.033  doesn't hold now up
+Canada: Fresh or frozen fish (including portions and fish sticks) year      from 1985-01-01  spans    41  up    32  down     9  right    28 of    36  p 0.0006  holds        now up
+Canada: Canned and other preserved fish year      from 1978-09-01  spans    48  up    34  down    14  right    29 of    43  p 0.016  doesn't hold now up
+Canada: Seafood and other marine products year      from 1978-09-01  spans    48  up    38  down    10  right    33 of    43  p 0.0003  holds        now up
+Canada: Fresh milk year      from 1949-01-01  spans    77  up    65  down     7  right    60 of    67  p 6.6e-12  holds        now up
+Canada: Butter year      from 1949-01-01  spans    77  up    55  down    16  right    50 of    65  p 7.9e-06  holds        now up
+Canada: Cheese year      from 1985-01-01  spans    41  up    36  down     5  right    31 of    36  p 6.5e-06  holds        now up
+Canada: Ice cream and related products year      from 1967-01-01  spans    59  up    47  down    12  right    44 of    54  p 1.7e-06  holds        now up
+Canada: Eggs   year      from 1961-01-01  spans    65  up    48  down    16  right    45 of    59  p 3.3e-05  holds        now up
+Canada: Bread, rolls and buns year      from 1985-01-01  spans    41  up    33  down     8  right    28 of    36  p 0.0006  holds        now up
+Canada: Cookies and crackers year      from 1985-01-01  spans    41  up    33  down     7  right    28 of    35  p 0.00025  holds        now up
+Canada: Rice and rice-based mixes year      from 1978-09-01  spans    48  up    32  down    16  right    28 of    43  p 0.033  doesn't hold now up
+Canada: Breakfast cereal and other cereal products (excluding baby food) year      from 1949-01-01  spans    77  up    61  down    10  right    56 of    66  p 3.5e-09  holds        now up
+Canada: Pasta products year      from 1978-09-01  spans    48  up    32  down    16  right    27 of    43  p 0.063  doesn't hold now up
+Canada: Flour and flour-based mixes year      from 1949-01-01  spans    77  up    53  down    22  right    49 of    70  p 0.00055  holds        now up
+Canada: Apples year      from 1949-01-01  spans    77  up    51  down    24  right    47 of    69  p 0.0018  holds        now up
+Canada: Oranges year      from 1949-01-01  spans    77  up    48  down    29  right    42 of    69  p 0.046  doesn't hold now up
+Canada: Bananas year      from 1949-01-01  spans    77  up    45  down    31  right    37 of    66  p 0.19  doesn't hold now up
+Canada: Fruit juices year      from 1985-01-01  spans    41  up    29  down    12  right    22 of    32  p 0.025  doesn't hold now up
+Canada: Nuts and seeds year      from 1985-01-01  spans    41  up    32  down     9  right    28 of    36  p 0.0006  holds        now up
+Canada: Potatoes year      from 1949-01-01  spans    77  up    41  down    35  right    30 of    63  p 0.69  doesn't hold now up
+Canada: Tomatoes year      from 1949-01-01  spans    77  up    49  down    26  right    45 of    70  p 0.011  doesn't hold now up
+Canada: Lettuce year      from 1949-01-01  spans    77  up    45  down    32  right    39 of    69  p 0.17  doesn't hold now up
+Canada: Frozen and dried vegetables year      from 1985-01-01  spans    41  up    29  down    12  right    25 of    36  p 0.014  doesn't hold now up
+Canada: Canned vegetables and other vegetable preparations year      from 1978-09-01  spans    48  up    40  down     8  right    35 of    43  p 2.1e-05  holds        now up
+Canada: Sugar and syrup year      from 1985-01-01  spans    41  up    26  down    15  right    22 of    36  p 0.12  doesn't hold now up
+Canada: Confectionery year      from 1985-01-01  spans    41  up    30  down     9  right    25 of    34  p 0.0045  holds        now up
+Canada: Margarine year      from 1961-01-01  spans    65  up    49  down    16  right    45 of    60  p 6.7e-05  holds        now up
+Canada: Other edible fats and oils year      from 1973-04-01  spans    53  up    32  down    21  right    28 of    48  p 0.16  doesn't hold now up
+Canada: Coffee year      from 1978-09-01  spans    48  up    26  down    21  right    16 of    35  p 0.75  doesn't hold now up
+Canada: Tea    year      from 1961-01-01  spans    65  up    50  down    15  right    47 of    60  p 6.1e-06  holds        now up
+Canada: Condiments, spices and vinegars year      from 1978-09-01  spans    48  up    41  down     7  right    36 of    43  p 4.5e-06  holds        now up
+Canada: Soup   year      from 1978-09-01  spans    48  up    37  down    11  right    32 of    43  p 0.00096  holds        now up
+Canada: Baby foods year      from 1978-09-01  spans    48  up    42  down     6  right    37 of    43  p 8.2e-07  holds        now up
+Canada: Frozen food preparations year      from 1978-09-01  spans    48  up    34  down    14  right    29 of    43  p 0.016  doesn't hold now up
+Canada: Non-alcoholic beverages year      from 1961-01-01  spans    65  up    46  down    19  right    42 of    59  p 0.00077  holds        now up
+Canada: Food bought in shops (CPI) year      from 1961-01-01  spans    65  up    60  down     5  right    55 of    60  p 5.2e-12  holds        now up
+162 pairs, 43 hold; by chance at p 0.01: 1.6
+
+2. The recount: python3 -I ca_recount.py 18100004.csv 18100245.csv docs/steps/canada-food-items.csv <the lines above>,
+   reading StatCan's full table downloads (www150.statcan.gc.ca/n1/tbl/csv/18100004-eng.zip and 18100245-eng.zip,
+   2026-12-01), different files from the web service the code reads; then the code's example prices against it:
+
+vectors equal to the table's by name: 40 of 40
+verdicts equal to the command's: 40 of 40
+  Fresh milk: spans, up, down, right, forecasts, verdict = (77, 65, 7, 60, 67, 'holds')
+  Tomatoes: spans, up, down, right, forecasts, verdict = (77, 49, 26, 45, 70, "doesn't hold")
+  Bread, rolls and buns, January index: 1990 77.7, 2008 145.8, 2022 188.5
+Example prices, latest month in the table download:
+  Ground beef, per kilogram: $16.92 in 2026-09
+  Pork loin cuts, per kilogram: $8.71 in 2026-09
+  Whole chicken, per kilogram: $7.34 in 2026-09
+  Bacon, 500 grams: $6.71 in 2026-09
+  Salmon, per kilogram: $28.22 in 2026-09
+  Canned tuna, 170 grams: $1.69 in 2026-09
+  Shrimp, 300 grams: $7.39 in 2026-09
+  Milk, 2 litres: $5.50 in 2026-09
+  Butter, 454 grams: $5.58 in 2026-09
+  Block cheese, 500 grams: $6.98 in 2026-09
+  Eggs, 1 dozen: $4.83 in 2026-09
+  White bread, 675 grams: $3.58 in 2026-09
+  Cookies and sweet biscuits, 300 grams: $3.51 in 2026-09
+  White rice, 2 kilograms: $9.35 in 2026-09
+  Cereal, 400 grams: $4.13 in 2026-09
+  Dry or fresh pasta, 500 grams: $3.40 in 2026-09
+  Wheat flour, 2.5 kilograms: $5.12 in 2026-09
+  Apples, per kilogram: $4.79 in 2026-09
+  Oranges, per kilogram: $4.53 in 2026-09
+  Bananas, per kilogram: $1.88 in 2026-09
+  Orange juice, 2 litres: $6.08 in 2026-09
+  Peanuts, 450 grams: $4.33 in 2026-09
+  Potatoes, 4.54 kilograms: $4.05 in 2026-09
+  Tomatoes, per kilogram: $4.71 in 2026-09
+  Iceberg lettuce, unit: $2.74 in 2026-09
+  Frozen mixed vegetables, 750 grams: $4.22 in 2026-09
+  Canned tomatoes, 796 millilitres: $2.07 in 2026-09
+  White sugar, 2 kilograms: $2.62 in 2026-09
+  Margarine, 907 grams: $5.88 in 2026-09
+  Canola oil, 3 litres: $11.16 in 2026-09
+  Roasted or ground coffee, 340 grams: $9.27 in 2026-09
+  Tea (20 bags): $4.46 in 2026-09
+  Ketchup, 1 litre: $4.80 in 2026-09
+  Canned soup, 284 millilitres: $1.31 in 2026-09
+  Baby food, 128 millilitres: $1.50 in 2026-09
+  Frozen pizza, 390 grams: $4.68 in 2026-09
+example prices equal to the table download: 36 of 36
+{'Canada: Ice cream and related products': {'change': 1.2}, 'Canada: Confectionery': {'change': 0.4}, 'Canada: Non-alcoholic beverages': {'change': 4.4}, 'Canada: Food bought in shops (CPI)': {'change': 2.0}}
+
+   The script:
+   | """Step 68's recount: every Canadian verdict from StatCan's full table download, and every example
+   | price from table 18-10-0245's, against the command's printed lines."""
+   | import csv, re, sys
+   | from math import comb
+   | 
+   | cpi_csv, price_csv, items_csv, printed = sys.argv[1:5]
+   | items = list(csv.DictReader(open(items_csv)))
+   | by_vec, by_name = {}, {}
+   | for r in csv.DictReader(open(cpi_csv, encoding="utf-8-sig")):
+   |     if r["GEO"] == "Canada" and r["UOM"] == "2002=100":
+   |         by_name.setdefault(r["Products and product groups"], r["VECTOR"])
+   |         if r["VALUE"]:
+   |             by_vec.setdefault(r["VECTOR"], {})[r["REF_DATE"]] = float(r["VALUE"])
+   | prices = {}
+   | for r in csv.DictReader(open(price_csv, encoding="utf-8-sig")):
+   |     if r["GEO"] == "Canada" and r["VALUE"]:
+   |         prices.setdefault(r["VECTOR"], {})[r["REF_DATE"]] = float(r["VALUE"])
+   | 
+   | def verdict(series):
+   |     months = sorted(series)
+   |     y, m = map(int, months[0].split("-")); ly, lm = map(int, months[-1].split("-"))
+   |     start, last = y * 12 + m - 1, ly * 12 + lm - 1
+   |     key = lambda k: f"{k // 12}-{k % 12 + 1:02d}"
+   |     up = down = right = called = spans = 0
+   |     for end in range(start + 12, last + 1, 12):
+   |         spans += 1
+   |         a, b = series.get(key(end - 12)), series.get(key(end))
+   |         if a is None or b is None or a == b:
+   |             continue
+   |         went = "up" if b > a else "down"
+   |         if up + down >= 5 and up != down:
+   |             called += 1; right += went == ("up" if up > down else "down")
+   |         up += went == "up"; down += went == "down"
+   |     p = sum(comb(called, i) for i in range(right, called + 1)) / 2 ** called if called else 1.0
+   |     v = "too few" if called < 30 else "holds" if right >= 0.6 * called and p < 0.01 else "doesn't hold"
+   |     return spans, up, down, right, called, v
+   | 
+   | lines = {}
+   | for l in open(printed):
+   |     m = re.match(r"Canada: (.*?) +year +from \S+ +spans +(\d+) +up +(\d+) +down +(\d+) +right +(\d+) of +(\d+) +p \S+ +(holds|doesn't hold|too few)", l)
+   |     if m: lines[m.group(1)] = (int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5)), int(m.group(6)), m.group(7))
+   | same = vec_ok = 0
+   | for it in items:
+   |     name = it["food"]; shown = "Food bought in shops (CPI)" if name == "Food purchased from stores" else name
+   |     vec_ok += by_name.get(name) == it["index_vector"]
+   |     mine = verdict(by_vec[it["index_vector"]])
+   |     ok = lines.get(shown) == mine; same += ok
+   |     if not ok: print("DIFFERS", shown, mine, lines.get(shown))
+   | print(f"vectors equal to the table's by name: {vec_ok} of {len(items)}")
+   | print(f"verdicts equal to the command's: {same} of {len(items)}")
+   | for name in ("Fresh milk", "Tomatoes"):
+   |     print(f"  {name}: spans, up, down, right, forecasts, verdict = {verdict(by_vec[[i for i in items if i['food'] == name][0]['index_vector']])}")
+   | b = by_vec[[i for i in items if i["food"] == "Bread, rolls and buns"][0]["index_vector"]]
+   | print("  Bread, rolls and buns, January index: " + ", ".join(f"{y} {b[f'{y}-01']}" for y in (1990, 2008, 2022)))
+   | print("Example prices, latest month in the table download:")
+   | for it in items:
+   |     if it["price_vector"]:
+   |         last = max(prices[it["price_vector"]]); print(f"  {it['example_product']}: ${prices[it['price_vector']][last]:.2f} in {last}")
+
+3. Against a shop, walmart.ca by web search, 2026-12-01 (half to double passes):
+   Milk, 2 litres: page $5.50 (September 2026), Sealtest partly skimmed 2% 2 L $5.48.
+   White bread, 675 grams: page $3.58, Great Value white bread 675 g $2.48.
+   Eggs, 1 dozen: page $4.83, Great Value large eggs 12 $3.93.
