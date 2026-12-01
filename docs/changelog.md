@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-02 | Step 68, step 2: the predictions page's Canada part. 22 foods and food bought in shops forecast, each with a shop price as an example or the last year's change, and the other 17 with why not; widths, a no-finance reader and the owner's approval pass | [#524](https://github.com/diykorey/fortuneteller/pull/524) |
 | 2026-12-01 | Step 68, step 1: Canada's food basket tested. 22 of 39 foods hold *up* on their StatCan CPI index (expected 20 to 32), and food bought in shops holds *up*; every verdict and example price recounted from StatCan's full downloads | [#522](https://github.com/diykorey/fortuneteller/pull/522) |
 | 2026-12-01 | Step 68's spec: Canada's food basket, each food tested on its own CPI index from StatCan, with a shop price beside it; the second of five countries | [#521](https://github.com/diykorey/fortuneteller/pull/521) |
 | 2026-12-01 | Step 67, step 2: the predictions page's food basket split into a US part and a UK part; the UK part forecasts cheddar, gammon, rump steak and UK food prices overall, and says why the other 34 have no forecast | [#520](https://github.com/diykorey/fortuneteller/pull/520) |
