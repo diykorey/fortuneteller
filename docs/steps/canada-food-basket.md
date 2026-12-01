@@ -89,7 +89,44 @@ is.
 
 ## Results
 
-None yet.
+**Step 1, 2026-12-01: 22 of 39 foods hold *up*, within 20 to 32.** Food bought in shops holds
+*up* too, so 23 lines get a forecast. Every number below is printed in
+[`canada-food-basket-step1.txt`](canada-food-basket-step1.txt) by `uv run fortuneteller
+forecasts`, run after the spec merged. The recount, the script that makes it and the shop check
+are under it. The tests, `uv run pytest tests/test_canada_food_basket.py`, pass (3).
+
+- **None is *too few*.** *Right.* The fewest forecasts are fruit juices' 32.
+- **Holds, 22 of 39, all *up*.** *Right*, against 20 to 32. They are beef, fresh or frozen fish,
+  seafood, fresh milk (right 60 of 67), butter, cheese, ice cream, eggs, bread, rolls and buns
+  (28 of 36), cookies and crackers, breakfast cereal, flour, apples, nuts and seeds, canned
+  vegetables, confectionery, margarine, tea, condiments, soup, baby foods and non-alcoholic
+  beverages.
+- **Of the 17 that don't hold, 9 are on the list of 12.** *Wrong*, against at least two in three
+  (12 of 17). The 9 are pork, oranges, bananas, potatoes, tomatoes, lettuce, sugar and syrup,
+  cooking oil and coffee. Apples, beef and margarine, also on the list, hold. The other 8 are
+  chicken, ham and bacon, canned fish, rice, pasta, fruit juices, frozen and dried vegetables, and
+  frozen food preparations. Tomatoes came nearest the bar (45 of 70, p 0.011).
+- **Food bought in shops holds *up*: right 55 of 60, rising in 60 of 65 years since 1961.**
+  *Right.*
+- **No food holds *down*.** *Right.* Of Canada's 40 series, about 0.4 would hold by chance, and
+  23 do. The command's last line counts every pair it prints, US, UK and Canada: 162 pairs, 43
+  hold, 1.6 by chance.
+- **The recount, all equal to the command:**
+  - All 40 series' vectors equal the full table's for their names.
+  - All 40 verdicts, with their spans, ups, downs, right and forecasts, equal the command's.
+  - By hand: fresh milk, 77 spans, right 60 of 67, *holds*; tomatoes, 45 of 70, *doesn't hold*.
+    Bread's January index: 77.7 in 1990, 145.8 in 2008, 188.5 in 2022, as in the table.
+  - All 36 example prices equal table 18-10-0245's download for September 2026.
+- **The 36 pairs were read against their indexes' names:** each product is a kind of that food.
+- **Against a shop, walmart.ca, half to double, all three pass.**
+  - Milk, 2 litres: $5.50 on the page, $5.48 at Walmart.
+  - White bread, 675 grams: $3.58 on the page, $2.48 for Walmart's own (0.69).
+  - Eggs, a dozen: $4.83 on the page, $3.93 for Walmart's own.
+- **What it means in plain words:** in Canada, the prices of most kinds of food, taken together
+  across shops, rose in most years since they were first measured, steadily enough that 22 of 39
+  hold. Some foods that swing with harvests and world prices don't hold, as expected: potatoes,
+  tomatoes, coffee and sugar. Neither do chicken, rice, pasta and fruit juice, which I did not
+  expect. Step 2 puts the 23 forecasts on the page, each with a shop price as an example.
 
 ## How you know it is right
 
