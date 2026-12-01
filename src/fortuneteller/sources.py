@@ -81,6 +81,45 @@ def _ask(request: urllib.request.Request | str, timeout: float, source: str) -> 
     raise AssertionError("unreachable: the last ask returns or raises")
 
 
+# ONS (step 67, docs/steps/uk-food-basket.md)
+
+
+ONS_SERIES_URL = "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/{}/mm23/data"
+ONS_MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+
+
+class OnsError(RuntimeError):
+    """ONS gave no usable series."""
+
+
+def fetch_ons_series(cdid: str, timeout: float = 30.0) -> bytes:
+    """One series of ONS's consumer price dataset ``mm23``, as its time series page's JSON."""
+    request = urllib.request.Request(
+        ONS_SERIES_URL.format(cdid.lower()), headers={"User-Agent": "fortuneteller"}
+    )
+    try:
+        return _ask(request, timeout, "ONS")
+    except NETWORK_FAILURE as exc:
+        raise OnsError(f"ONS {cdid}: {type(exc).__name__}") from None
+
+
+def parse_ons_months(payload: bytes) -> list[DailyClosingPrice]:
+    """The monthly values of an ONS series, the first of each month, oldest first; a month with no
+    value is left out."""
+    try:
+        months = json.loads(payload)["months"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise OnsError(f"ONS: unreadable series ({type(exc).__name__})") from None
+    out = []
+    for m in months:
+        year, name = str(m["date"]).split()
+        if str(m.get("value") or "").strip():
+            out.append(
+                DailyClosingPrice(date(int(year), ONS_MONTHS.index(name) + 1, 1), float(m["value"]))
+            )
+    return sorted(out, key=lambda c: c.day)
+
+
 # FRED
 
 
