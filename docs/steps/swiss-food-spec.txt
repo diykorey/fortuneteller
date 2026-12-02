@@ -1,0 +1,40 @@
+Step 73's spec, evidence, 2026-12-02.
+
+Downloads:
+  curl -s "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=CH&unit=I25&sinceTimePeriod=1996-01"
+  curl -s "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/CHE.M.N.CPI.IX.CP01.N._Z?startPeriod=1900&format=csvfilewithlabels"
+
+== python3 -I ch_check.py eu.json oecd.csv
+Eurostat CP01 2004-12 to 2026-10 | OECD CP01 1955-01 to 2025-12
+Januaries 2005 to 2025, the same way: 20 of 20
+  2015-01: OECD 100.51, Eurostat 94.22, ratio 1.0667
+  2020-01: OECD 100.91, Eurostat 94.80, ratio 1.0645
+  2025-01: OECD 106.00, Eurostat 99.35, ratio 1.0669
+  CP0111 2004-12 to 2026-10 263 months
+  CP0112 2004-12 to 2026-10 263 months
+  CP0113 2004-12 to 2026-10 263 months
+  CP0114 2004-12 to 2026-10 263 months
+  CP0115 2004-12 to 2026-10 263 months
+  CP0116 2004-12 to 2026-10 263 months
+  CP0117 2004-12 to 2026-10 263 months
+  CP0118 2004-12 to 2026-10 263 months
+  CP0119 2004-12 to 2026-10 263 months
+
+== ch_check.py
+"""Step 73's spec check: python3 -I ch_check.py <Eurostat reply, geo=CH> <OECD CSV, CHE CP01>"""
+import csv, json, sys
+j = json.load(open(sys.argv[1])); lab = j["dimension"]["coicop18"]["category"]
+tix = j["dimension"]["time"]["category"]["index"]; nt = j["size"][j["id"].index("time")]
+def series(code):
+    i = lab["index"][code]
+    return {t: j["value"][str(i * nt + k)] for t, k in tix.items() if str(i * nt + k) in j["value"]}
+eu = series("CP01")
+oecd = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(open(sys.argv[2])) if r["OBS_VALUE"]}
+print("Eurostat CP01", min(eu), "to", max(eu), "| OECD CP01", min(oecd), "to", max(oecd))
+yrs = [y for y in range(2005, 2025)]
+same = sum((oecd[f"{y+1}-01"] - oecd[f"{y}-01"]) * (eu[f"{y+1}-01"] - eu[f"{y}-01"]) > 0 for y in yrs)
+print("Januaries 2005 to 2025, the same way:", same, "of", len(yrs))
+for y in (2015, 2020, 2025):
+    print(f"  {y}-01: OECD {oecd[f'{y}-01']:.2f}, Eurostat {eu[f'{y}-01']:.2f}, ratio {oecd[f'{y}-01'] / eu[f'{y}-01']:.4f}")
+for code in sorted(c for c in lab["index"] if c.startswith("CP011") and len(c) == 6):
+    s = series(code); print(" ", code, min(s), "to", max(s), len(s), "months")

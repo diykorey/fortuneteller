@@ -92,6 +92,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 73: Switzerland's food basket** ([the spec](steps/swiss-food-basket.md)): Swiss food and
+  drinks as a whole, the OECD's from 1955 joined to Eurostat's, and nine kinds of food without a
+  forecast; held to the country checklist. Next: step 1, the lines; then China.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1
@@ -214,7 +217,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Switzerland's food basket, its spec; then China. The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
+The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
