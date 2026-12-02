@@ -28,6 +28,9 @@ owner* marks a choice the owner made over another on the table.
   each as its data allows. Where a country's item prices are too short but its CPI has an index
   per food, as in Canada, each food is tested on its index, with a product's current price shown
   beside it as an example.
+- *Amended 2026-12-02, by the owner:* the euro area is skipped. Its food indexes start in 1996,
+  about 25 forecasts, under the test's 30, so every line would have none. Germany, its largest
+  country, comes next ([step 69](steps/germany-food-basket.md)), then Switzerland and China.
 
 ## 2026-11-30: Day by day, charts of the predictions, by the owner
 
