@@ -44,7 +44,7 @@ def test_statcan_months_are_read_oldest_first_and_an_empty_month_left_out() -> N
     assert set(got) == {"v1", "v2"}
 
 
-def test_canada_food_asks_once_and_names_each_food_with_its_example_or_its_change() -> None:
+def test_canada_food_asks_twice_and_names_each_food_with_its_example_or_its_change() -> None:
     # given StatCan's months for milk's index and price, and an index with no product
     milk, _, milk_product, milk_price = next(f for f in study.CANADA_FOOD if f[0] == "Fresh milk")
     _, milk_index, _, _ = next(f for f in study.CANADA_FOOD if f[0] == "Fresh milk")
@@ -59,8 +59,8 @@ def test_canada_food_asks_once_and_names_each_food_with_its_example_or_its_chang
     # when Canada's foods are read
     food, meta = cli.canada_food(fetch)
 
-    # then one request; milk shows its product's price, the other its 12-month change
-    assert len(asked) == 1
+    # then two requests, indexes then prices; milk shows its product's price, the other its change
+    assert len(asked) == 2
     assert set(food) == {study.CANADA + milk, study.CANADA + ice}
     assert meta[study.CANADA + milk] == {
         "example": milk_product,
@@ -101,3 +101,21 @@ def test_a_canada_line_shows_its_example_price_and_the_index_s_forecast() -> Non
         " 2027 than in October 2026."
     )
     assert "row" in line
+
+
+def test_canada_food_shows_the_change_when_the_prices_are_not_sent() -> None:
+    # given StatCan sending milk's index but refusing the prices, as while it updates their table
+    milk, milk_index, _, _ = next(f for f in study.CANADA_FOOD if f[0] == "Fresh milk")
+    months = [(f"{2025 + (m >= 12)}-{m % 12 + 1:02d}-01", 100.0 + m) for m in range(22)]
+
+    def fetch(wanted: list[tuple[str, int]]) -> bytes:
+        if wanted[0][1] == 3:
+            raise sources.StatCanError("StatCan: HTTPError")
+        return _reply({milk_index: months})
+
+    # when Canada's foods are read
+    food, meta = cli.canada_food(fetch)
+
+    # then milk is kept, with its index's 12-month change in place of a price
+    assert set(food) == {study.CANADA + milk}
+    assert meta[study.CANADA + milk] == {"change": round((121 / 109 - 1) * 100, 1)}

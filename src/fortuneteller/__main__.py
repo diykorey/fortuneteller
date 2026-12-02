@@ -1150,16 +1150,22 @@ def canada_food(
 ) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
     """Step 68 (docs/steps/canada-food-basket.md): each Canadian food's CPI index by month, named
     with ``study.CANADA``, and food bought in shops; with the example product's latest price, or
-    where a food has none, the index's latest 12-month change. If StatCan does not answer, it is
-    named on stderr and Canada is left out."""
+    where a food has none, the index's latest 12-month change. The indexes and the prices are
+    asked apart. If StatCan does not send the indexes, it is named on stderr and Canada is left
+    out; if it does not send the prices, as while it updates their table, each line shows its
+    index's change instead."""
     vector, basket_name = study.CANADA_FOOD_BASKET
     indexes = [(v, 1000) for _, v, _, _ in study.CANADA_FOOD] + [(vector, 1000)]
     prices = [(v, 3) for _, _, _, v in study.CANADA_FOOD if v]
     try:
-        got = sources.parse_statcan_vectors(fetch(indexes + prices))
+        got = sources.parse_statcan_vectors(fetch(indexes))
     except sources.StatCanError as exc:
         print(f"food basket: Canada: {exc}", file=sys.stderr)
         return {}, {}
+    try:
+        got |= sources.parse_statcan_vectors(fetch(prices))
+    except sources.StatCanError as exc:
+        print(f"food basket: Canada's shop prices: {exc}", file=sys.stderr)
     food: dict[str, list[sources.DailyClosingPrice]] = {}
     meta: dict[str, dict[str, object]] = {}
     for name, index, product, price in (
