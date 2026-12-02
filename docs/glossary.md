@@ -93,6 +93,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   on that market and counts it in its `out/hole` column ([what follows](steps/what-follows.md)).
   An event before a market's first close, or after its last, is in neither column: none of
   Alcoa's 16 reports before Howmet's closes start (2016-11-01) is counted (the owner, 2026-11-20).
+- **COICOP** — *added 2026-12-02* ([step 72](steps/germany-foods.md)): the UN's classification of
+  what households buy, used by every European price index; Eurostat moved to its 2018 version in
+  2026 (codes such as `CP0111`, cereals).
 - **HICP** (Harmonised Index of Consumer Prices) — the euro area's inflation measure, the
   counterpart of US CPI, published by **Eurostat**.
 - **Index effect** — a company's shares rising against the index when it is announced to join
