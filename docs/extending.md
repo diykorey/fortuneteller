@@ -92,7 +92,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI |
 | 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | ✗ a |
 | 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b |
-| 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ○ c | ✓ RPI | ✓ | ✓ |
+| 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ |
 | 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 |
 | 6 | **A failed join explained:** no forecast, and the line says why | — | ✓ | — | ✓ |
 | 7 | **One outage, one gap:** a source that fails leaves out only what it feeds, named on stderr | ✓ per product | ✓ per product | ✓ prices apart from indexes; ✗ d | ✓ one line |
@@ -113,9 +113,10 @@ reason says why not. Asked for by the owner on 2026-12-02.
   forecasts around 2031, or sooner if the owner registers with Destatis (free, but an account).
 - **b. Germany, a shop price.** Germany publishes no average shop prices of single products. Not
   possible from a public source.
-- **c. US, the year's change.** The three CPI lines read "index 322.9 in October 2026". Possible:
-  the same 12-month change Canada and Germany show, from the months already loaded; it changes
-  public words, so it needs the owner's approval.
+- **c. US, the year's change,** done 2026-12-02 (#535), approved by the owner. The three CPI
+  lines gave an index ("index 322.9 in October 2026"); they now give the change on the same month
+  a year before, matched by date. October 2025 has no US figure, so until November 2026's lands
+  they give September's and say why. Matching by date now guards Canada and Germany too.
 - **d. Canada, indexes in one request.** If StatCan refuses the indexes, Canada is left out.
   Asking each index apart would not help: all 39 come from one table, 18-10-0004, and StatCan
   refuses a whole table at a time, as it did the prices' table on 2026-12-02.
