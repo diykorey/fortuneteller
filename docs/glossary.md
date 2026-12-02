@@ -398,6 +398,10 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **StatCan, vector** — *added 2026-12-01* ([Canada's food basket](steps/canada-food-basket.md)):
   Statistics Canada, Canada's statistics office; a *vector* is its number for one series, such as
   v41690994 for the CPI's fresh milk index.
+- **OECD, MEI, Bundesbank** — *added 2026-12-02* ([Germany's food basket](steps/germany-food-basket.md)):
+  the Organisation for Economic Co-operation and Development, whose Main Economic Indicators (MEI)
+  gave each member's price indexes on one footing, some on FRED to 2018; the Bundesbank, Germany's
+  central bank, which publishes German statistics free through its own web service.
 - **Joined price** — *added 2026-12-01* ([the UK's food basket](steps/uk-food-basket.md)): an
   item's price carried forward after its last published month by its own price index: the last
   price times the index's rise since. Used only where the item's own price and its index went the
