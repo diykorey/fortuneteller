@@ -1,4 +1,4 @@
-# Adding an event type or an expectation source
+# Adding an event type, an expectation source or a country
 
 > How to plug something new in without touching what works. The design and why it is shaped this
 > way: [event flows](steps/event-flows.md). Proved by `tests/test_event_flows.py`, which plugs in a
@@ -76,6 +76,49 @@ failure; that event simply has no row from this source.
 
 To give the new source the verdict for an event, put its combination first in that flow's
 `surprise_rule`; anywhere else in the rule, it is shown as context.
+
+## A new country's food basket: the checklist
+
+Every country's food basket on the predictions page is held to the features below. A new
+country's spec copies the list and says, for each feature, *done*, *not needed* or *not possible*
+with the reason. When a step adds a feature to any country, it adds a row here and a mark for
+every country in the same change; a country without it gets *not yet* until a step gives it or a
+reason says why not. Asked for by the owner on 2026-12-02.
+
+✓ done · — not needed · ✗ not possible (reason below) · ○ possible, not yet
+
+| # | Feature | US | UK | Canada | Germany |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI |
+| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | ✗ a |
+| 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b |
+| 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ○ c | ✓ RPI | ✓ | ✓ |
+| 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 |
+| 6 | **A failed join explained:** no forecast, and the line says why | — | ✓ | — | ✓ |
+| 7 | **One outage, one gap:** a source that fails leaves out only what it feeds, named on stderr | ✓ per product | ✓ per product | ✓ prices apart from indexes; ✗ d | ✓ one line |
+| 8 | **The currency named:** in the intro or beside the price | ✓ $ | ✓ £ | ✓ Canadian dollars | — no prices |
+| 9 | **An intro in plain words:** the source named, what an index or CPI is | ✓ | ✓ | ✓ | ✓ |
+| 10 | **The rest folded:** lines without a forecast folded below, each with why; hidden when empty | ✓ | ✓ | ✓ | — one line |
+| 11 | **Kept and graded:** each forecast kept in `basket.csv` and graded at its end | ✓ | ✓ | ✓ | ✓ |
+| 12 | **Page checks:** 390 and 1280 px, light and dark, nothing cut off | ✓ | ✓ | ✓ | ✓ |
+| 13 | **A no-finance reader** understands the intro and lines | ✓ | ✓ | ✓ | ✓ |
+| 14 | **The owner approved the words,** printed in full | ✓ | ✓ | ✓ | ✓ |
+| 15 | **Tests:** the parsing, the join or the outage, with fake replies | ✓ `test_stated_forecasts.py` | ✓ | ✓ | ✓ |
+
+**Why not, and whether it could be:**
+
+- **a. Germany, each food.** No free source has each kind of food long enough: Eurostat's index
+  per kind (HICP) starts in 1996, about 25 forecasts where 30 are needed; Destatis's starts in
+  1991 and its database now needs a registered account. Possible later: Eurostat's reaches 30
+  forecasts around 2031, or sooner if the owner registers with Destatis (free, but an account).
+- **b. Germany, a shop price.** Germany publishes no average shop prices of single products. Not
+  possible from a public source.
+- **c. US, the year's change.** The three CPI lines read "index 322.9 in October 2026". Possible:
+  the same 12-month change Canada and Germany show, from the months already loaded; it changes
+  public words, so it needs the owner's approval.
+- **d. Canada, indexes in one request.** If StatCan refuses the indexes, Canada is left out.
+  Asking each index apart would not help: all 39 come from one table, 18-10-0004, and StatCan
+  refuses a whole table at a time, as it did the prices' table on 2026-12-02.
 
 ## Checking the change
 
