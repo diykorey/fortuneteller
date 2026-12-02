@@ -165,6 +165,53 @@ def parse_statcan_vectors(payload: bytes) -> dict[str, list[DailyClosingPrice]]:
     return out
 
 
+# The OECD (step 69, docs/steps/germany-food-basket.md)
+
+
+OECD_PRICES_URL = (
+    "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/"
+)
+
+
+class OecdError(RuntimeError):
+    """The OECD gave no usable series."""
+
+
+def fetch_oecd_prices(key: str, timeout: float = 90.0) -> bytes:
+    """One series of the OECD's prices dataset as its CSV reply; ``key`` is its key, such as
+    DEU.M.N.CPI.IX.CP01.N._Z for Germany's food and non-alcoholic beverages."""
+    request = urllib.request.Request(
+        f"{OECD_PRICES_URL}{key}?startPeriod=1950&format=csv",
+        headers={"User-Agent": "fortuneteller"},
+    )
+    try:
+        return _ask(request, timeout, "OECD")
+    except NETWORK_FAILURE as exc:
+        raise OecdError(f"OECD: {type(exc).__name__}") from None
+
+
+def parse_oecd_months(payload: bytes) -> list[DailyClosingPrice]:
+    """The months of an OECD CSV reply, oldest first; a month with no value is left out."""
+    rows = payload.decode("utf-8-sig").splitlines()
+    try:
+        head = rows[0].split(",")
+        when, value = head.index("TIME_PERIOD"), head.index("OBS_VALUE")
+    except (IndexError, ValueError):
+        raise OecdError("OECD: unreadable reply") from None
+    out = []
+    for row in rows[1:]:
+        cells = row.split(",")
+        try:
+            out.append(
+                DailyClosingPrice(date.fromisoformat(cells[when] + "-01"), float(cells[value]))
+            )
+        except (IndexError, ValueError):
+            continue
+    if not out:
+        raise OecdError("OECD: no months in the reply")
+    return sorted(out, key=lambda c: c.day)
+
+
 # The Bundesbank (step 69, docs/steps/germany-food-basket.md)
 
 

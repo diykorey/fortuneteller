@@ -3402,7 +3402,12 @@ CANADA_FOOD = (
 )
 CANADA_FOOD_BASKET = ("v41690975", "Canada: Food bought in shops (CPI)")
 CANADA = "Canada: "
-GERMANY_FOOD = ("DEUCPIFODMINMEI", "BBDP1/M.DE.N.VPI.C.C2C011.I20.A", "Germany: Food (CPI)")
+GERMANY_FOOD = (
+    "DEU.M.N.CPI.IX.CP01.N._Z",
+    "BBDP1/M.DE.N.VPI.C.C2C011.I20.A",
+    "Germany: Food (CPI)",
+)
+GERMANY_OECD_LAST = date(2018, 5, 1)
 GERMANY = "Germany: "
 GERMANY_JOIN = (2008, 2018)
 JOIN_FROM, JOIN_TO = 2015, 2025

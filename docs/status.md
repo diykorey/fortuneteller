@@ -86,7 +86,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 69: Germany's food basket** ([the spec](steps/germany-food-basket.md)): German food as a
   whole, the OECD's index from 1956 joined to the Bundesbank's, tested over the year; no free
   source has each kind of food long enough. The euro area is skipped, by the owner, as too short.
-  Step 1 done: German food holds *up*, right 51 of 60, and the join passes 10 of 10. Next: step
+  Step 1 done: German food holds *up*, right 56 of 66, and the join passes 10 of 10. Next: step
   2, the page's Germany part; then Switzerland and China, one spec each.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
