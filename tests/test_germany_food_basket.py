@@ -51,17 +51,33 @@ def test_bundesbank_reply_with_no_months_is_an_error() -> None:
         sources.parse_bundesbank_months(payload)
 
 
-def test_germany_food_joins_the_oecd_index_forward_on_2008_to_2018(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    # given an OECD index to 2018-05 and a Bundesbank index from 1995 rising at the same pace
-    oecd = [m for m in _months(1956, 2018, 20.0, 0.002) if m.day <= date(2018, 5, 1)]
+def test_oecd_months_are_read_oldest_first_by_their_columns() -> None:
+    # given an OECD reply with months out of order and one with no value
+    payload = (
+        "DATAFLOW,REF_AREA,TIME_PERIOD,OBS_VALUE,BASE_PER\n"
+        "X,DEU,2020-01,109.2,2015\nX,DEU,1955-01,28.1,2015\nX,DEU,1955-02,,2015\n"
+    ).encode()
+
+    # when it is read
+    got = sources.parse_oecd_months(payload)
+
+    # then two months, oldest first
+    assert [(m.day, m.price) for m in got] == [(date(1955, 1, 1), 28.1), (date(2020, 1, 1), 109.2)]
+
+
+def test_germany_food_joins_the_oecd_index_forward_from_2018_05_on_2008_to_2018() -> None:
+    # given an OECD index to 2026 and a Bundesbank index from 1995 rising at the same pace
+    oecd = _months(1956, 2026, 20.0, 0.002)
     bundesbank = _months(1995, 2026, 60.0, 0.002)
+    oecd_reply = "TIME_PERIOD,OBS_VALUE\n" + "".join(
+        f"{m.day.isoformat()[:7]},{m.price}\n" for m in oecd
+    )
     rows = "".join(f"{m.day.isoformat()[:7]},{m.price},\n" for m in bundesbank)
-    monkeypatch.setattr(cli, "home_prices", lambda key, series: oecd)
 
     # when Germany's food is built
-    food, meta = cli.germany_food("key", lambda key: (HEAD + rows).encode())
+    food, meta = cli.germany_food(
+        lambda key: oecd_reply.encode(), lambda key: (HEAD + rows).encode()
+    )
 
     # then the join passes on 10 of 10 years and the OECD index runs on to 2026-12
     months = food[study.GERMANY_FOOD[2]]
@@ -69,5 +85,6 @@ def test_germany_food_joins_the_oecd_index_forward_on_2008_to_2018(
     assert line["joined"] is True
     assert line["join"] == "10 of 10, ratio 1.00"
     assert months[-1].day == date(2026, 12, 1)
-    assert months[-1].price == pytest.approx(oecd[-1].price * 1.002 ** (12 * 8 + 7), rel=1e-3)
+    may = next(m for m in oecd if m.day == date(2018, 5, 1))
+    assert months[-1].price == pytest.approx(may.price * 1.002 ** (12 * 8 + 7), rel=1e-3)
     assert line["change"] == pytest.approx(2.4, abs=0.1)

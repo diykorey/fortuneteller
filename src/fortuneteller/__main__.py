@@ -1192,18 +1192,22 @@ def canada_food(
 
 
 def germany_food(
-    fred_key: str,
+    fetch_oecd: Callable[[str], bytes] = sources.fetch_oecd_prices,
     fetch: Callable[[str], bytes] = sources.fetch_bundesbank_series,
 ) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
     """Step 69 (docs/steps/germany-food-basket.md): German food as a whole by month, the OECD's
     index joined forward by the Bundesbank's where the join check passes and the OECD's alone
     where not; with the join and the latest 12-month change. A source that does not answer is
     named on stderr and Germany is left out."""
-    oecd_id, bundesbank_key, name = study.GERMANY_FOOD
+    oecd_key, bundesbank_key, name = study.GERMANY_FOOD
     try:
-        oecd = home_prices(fred_key, oecd_id)
+        oecd = [
+            c
+            for c in sources.parse_oecd_months(fetch_oecd(oecd_key))
+            if c.day <= study.GERMANY_OECD_LAST
+        ]
         bundesbank = sources.parse_bundesbank_months(fetch(bundesbank_key))
-    except (sources.FredError, sources.BundesbankError) as exc:
+    except (sources.OecdError, sources.BundesbankError) as exc:
         print(f"food basket: {name}: {exc}", file=sys.stderr)
         return {}, {}
     if not oecd:
@@ -1265,7 +1269,7 @@ def _forecasts(_args: argparse.Namespace) -> int:
     key = _fred_key("forecasts")
     uk, meta = uk_food()
     canada, _ = canada_food()
-    germany, germany_meta = germany_food(key)
+    germany, germany_meta = germany_food()
     meta |= germany_meta
     for name, m in meta.items():
         if "join" in m:
@@ -4248,7 +4252,7 @@ def stated_forecasts(
         home = []
     uk, meta = uk_food()
     canada, canada_meta = canada_food()
-    germany, germany_meta = germany_food(_fred_key("scoreboard"))
+    germany, germany_meta = germany_food()
     meta |= canada_meta | germany_meta
     food = {**food_prices(_fred_key("scoreboard")), **uk, **canada, **germany}
     every = long_runs(con, home, food)
