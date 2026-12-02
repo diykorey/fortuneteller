@@ -1,0 +1,120 @@
+Step 68, step 2: the page's Canada part. Evidence, 2026-12-01 to 2026-12-02.
+
+== Part 1: the Canada lines as the page builds them ==
+Built by the scratchpad script render_basket3.py (text below), run as
+  uv run python render_basket3.py <published predictions index.html> <out dir>
+which runs the code's own
+canada_food(), long_run_months() and basket() on 2026-12-01 and writes the page with them.
+true = a forecast line, shown first; false = under 'the rest'.
+
+WITH FORECAST 23
+- Fresh or frozen beef: for example ground beef, per kilogram, $16.92 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 49 past years, the guess was right 39 times and wrong 10 times. Its prices rose in 42 of 54 past years. The usual way: prices in general rise, so this says little of its own.
+- Fresh or frozen fish: for example salmon, per kilogram, $28.22 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 36 past years, the guess was right 28 times and wrong 8 times. Its prices rose in 32 of 41 past years. The usual way: prices in general rise, so this says little of its own.
+- Seafood and other marine products: for example shrimp, 300 grams, $7.39 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 43 past years, the guess was right 33 times and wrong 10 times. Its prices rose in 38 of 48 past years. The usual way: prices in general rise, so this says little of its own.
+- Fresh milk: for example milk, 2 litres, $5.50 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 67 past years, the guess was right 60 times and wrong 7 times. Its prices rose in 65 of 72 past years. The usual way: prices in general rise, so this says little of its own.
+- Butter: for example butter, 454 grams, $5.58 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 65 past years, the guess was right 50 times and wrong 15 times. Its prices rose in 55 of 71 past years. The usual way: prices in general rise, so this says little of its own.
+- Cheese: for example block cheese, 500 grams, $6.98 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 36 past years, the guess was right 31 times and wrong 5 times. Its prices rose in 36 of 41 past years. The usual way: prices in general rise, so this says little of its own.
+- Ice cream and related products: up 1.2% over the 12 months to October 2026. Likely to cost more in October 2027 than in October 2026. Tested on 54 past years, the guess was right 44 times and wrong 10 times. Its prices rose in 47 of 59 past years. The usual way: prices in general rise, so this says little of its own.
+- Eggs: for example eggs, 1 dozen, $4.83 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 59 past years, the guess was right 45 times and wrong 14 times. Its prices rose in 48 of 64 past years. The usual way: prices in general rise, so this says little of its own.
+- Bread, rolls and buns: for example white bread, 675 grams, $3.58 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 36 past years, the guess was right 28 times and wrong 8 times. Its prices rose in 33 of 41 past years. The usual way: prices in general rise, so this says little of its own.
+- Cookies and crackers: for example cookies and sweet biscuits, 300 grams, $3.51 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 35 past years, the guess was right 28 times and wrong 7 times. Its prices rose in 33 of 40 past years. The usual way: prices in general rise, so this says little of its own.
+- Breakfast cereal and other cereal products: for example cereal, 400 grams, $4.13 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 66 past years, the guess was right 56 times and wrong 10 times. Its prices rose in 61 of 71 past years. The usual way: prices in general rise, so this says little of its own.
+- Flour and flour-based mixes: for example wheat flour, 2.5 kilograms, $5.12 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 70 past years, the guess was right 49 times and wrong 21 times. Its prices rose in 53 of 75 past years. The usual way: prices in general rise, so this says little of its own.
+- Apples: for example apples, per kilogram, $4.79 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 69 past years, the guess was right 47 times and wrong 22 times. Its prices rose in 51 of 75 past years. The usual way: prices in general rise, so this says little of its own.
+- Nuts and seeds: for example peanuts, 450 grams, $4.33 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 36 past years, the guess was right 28 times and wrong 8 times. Its prices rose in 32 of 41 past years. The usual way: prices in general rise, so this says little of its own.
+- Canned vegetables and other vegetable preparations: for example canned tomatoes, 796 millilitres, $2.07 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 43 past years, the guess was right 35 times and wrong 8 times. Its prices rose in 40 of 48 past years. The usual way: prices in general rise, so this says little of its own.
+- Confectionery: up 0.4% over the 12 months to October 2026. Likely to cost more in October 2027 than in October 2026. Tested on 34 past years, the guess was right 25 times and wrong 9 times. Its prices rose in 30 of 39 past years. The usual way: prices in general rise, so this says little of its own.
+- Margarine: for example margarine, 907 grams, $5.88 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 60 past years, the guess was right 45 times and wrong 15 times. Its prices rose in 49 of 65 past years. The usual way: prices in general rise, so this says little of its own.
+- Tea: for example tea (20 bags), $4.46 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 60 past years, the guess was right 47 times and wrong 13 times. Its prices rose in 50 of 65 past years. The usual way: prices in general rise, so this says little of its own.
+- Condiments, spices and vinegars: for example ketchup, 1 litre, $4.80 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 43 past years, the guess was right 36 times and wrong 7 times. Its prices rose in 41 of 48 past years. The usual way: prices in general rise, so this says little of its own.
+- Soup: for example canned soup, 284 millilitres, $1.31 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 43 past years, the guess was right 32 times and wrong 11 times. Its prices rose in 37 of 48 past years. The usual way: prices in general rise, so this says little of its own.
+- Baby foods: for example baby food, 128 millilitres, $1.50 in September 2026. Likely to cost more in October 2027 than in October 2026. Tested on 43 past years, the guess was right 37 times and wrong 6 times. Its prices rose in 42 of 48 past years. The usual way: prices in general rise, so this says little of its own.
+- Non-alcoholic beverages: up 4.4% over the 12 months to October 2026. Likely to cost more in October 2027 than in October 2026. Tested on 59 past years, the guess was right 42 times and wrong 17 times. Its prices rose in 46 of 65 past years. The usual way: prices in general rise, so this says little of its own.
+- Food bought in shops (CPI): up 2.0% over the 12 months to October 2026. Likely to be higher in October 2027 than in October 2026. Tested on 60 past years, the guess was right 55 times and wrong 5 times. It rose in 60 of 65 past years. The usual way: prices in general rise, so this says little of its own.
+NO FORECAST 17
+- Fresh or frozen pork: for example pork loin cuts, per kilogram, $8.71 in September 2026. No forecast: tested on 43 past years, the guess was right 29 times and wrong 14 times: not often enough to say. Its prices rose in 32 of 48 past years.
+- Fresh or frozen chicken: for example whole chicken, per kilogram, $7.34 in September 2026. No forecast: tested on 64 past years, the guess was right 38 times and wrong 26 times: not often enough to say. Its prices rose in 48 of 76 past years.
+- Ham and bacon: for example bacon, 500 grams, $6.71 in September 2026. No forecast: tested on 36 past years, the guess was right 24 times and wrong 12 times: not often enough to say. Its prices rose in 27 of 41 past years.
+- Canned and other preserved fish: for example canned tuna, 170 grams, $1.69 in September 2026. No forecast: tested on 43 past years, the guess was right 29 times and wrong 14 times: not often enough to say. Its prices rose in 34 of 48 past years.
+- Rice and rice-based mixes: for example white rice, 2 kilograms, $9.35 in September 2026. No forecast: tested on 43 past years, the guess was right 28 times and wrong 15 times: not often enough to say. Its prices rose in 32 of 48 past years.
+- Pasta products: for example dry or fresh pasta, 500 grams, $3.40 in September 2026. No forecast: tested on 43 past years, the guess was right 27 times and wrong 16 times: not often enough to say. Its prices rose in 32 of 48 past years.
+- Oranges: for example oranges, per kilogram, $4.53 in September 2026. No forecast: tested on 69 past years, the guess was right 42 times and wrong 27 times: not often enough to say. Its prices rose in 48 of 77 past years.
+- Bananas: for example bananas, per kilogram, $1.88 in September 2026. No forecast: tested on 66 past years, the guess was right 37 times and wrong 29 times: not often enough to say. Its prices rose in 45 of 76 past years.
+- Fruit juices: for example orange juice, 2 litres, $6.08 in September 2026. No forecast: tested on 32 past years, the guess was right 22 times and wrong 10 times: not often enough to say. Its prices rose in 29 of 41 past years.
+- Potatoes: for example potatoes, 4.54 kilograms, $4.05 in September 2026. No forecast: tested on 63 past years, the guess was right 30 times and wrong 33 times: not often enough to say. Its prices rose in 41 of 76 past years.
+- Tomatoes: for example tomatoes, per kilogram, $4.71 in September 2026. No forecast: tested on 70 past years, the guess was right 45 times and wrong 25 times: not often enough to say. Its prices rose in 49 of 75 past years.
+- Lettuce: for example iceberg lettuce, unit, $2.74 in September 2026. No forecast: tested on 69 past years, the guess was right 39 times and wrong 30 times: not often enough to say. Its prices rose in 45 of 77 past years.
+- Frozen and dried vegetables: for example frozen mixed vegetables, 750 grams, $4.22 in September 2026. No forecast: tested on 36 past years, the guess was right 25 times and wrong 11 times: not often enough to say. Its prices rose in 29 of 41 past years.
+- Sugar and syrup: for example white sugar, 2 kilograms, $2.62 in September 2026. No forecast: tested on 36 past years, the guess was right 22 times and wrong 14 times: not often enough to say. Its prices rose in 26 of 41 past years.
+- Cooking oil and other fats: for example canola oil, 3 litres, $11.16 in September 2026. No forecast: tested on 48 past years, the guess was right 28 times and wrong 20 times: not often enough to say. Its prices rose in 32 of 53 past years.
+- Coffee: for example roasted or ground coffee, 340 grams, $9.27 in September 2026. No forecast: tested on 35 past years, the guess was right 16 times and wrong 19 times: not often enough to say. Its prices rose in 26 of 47 past years.
+- Frozen food preparations: for example frozen pizza, 390 grams, $4.68 in September 2026. No forecast: tested on 43 past years, the guess was right 29 times and wrong 14 times: not often enough to say. Its prices rose in 34 of 48 past years.
+
+== Part 2: widths, measured in Chrome ==
+The page above served on localhost, in iframes 390 and 1280 px wide, light and dark (dark by
+injecting the page's own dark rules). scrollWidth against clientWidth, and text boxes in the
+Canada part whose scrollWidth exceeds their clientWidth:
+  390 px,  light: 375 / 375, cut 0     390 px,  dark: 375 / 375, cut 0
+  1280 px, light: 1265 / 1265, cut 0   1280 px, dark: 1265 / 1265, cut 0
+Lines per part (forecast + rest): us 4 + 51, uk 4 + 34, canada 23 + 17.
+The measure, in substance, run in each frame's page through Chrome's script tool:
+  const d = document.documentElement;
+  [d.scrollWidth, d.clientWidth,
+   [...document.querySelectorAll('[data-country="canada"] *')]
+     .filter(e => e.scrollWidth > e.clientWidth + 1).length]
+Dark: the page's rules under its dark media query were copied into a style tag in the frame, so
+dark was forced, not taken from the system setting.
+
+== Part 3: the reader ==
+A fresh reader with no financial training, given the Canada intro and the lines for fresh
+milk (A), bread (B), food bought in shops (C) and potatoes (D), asked for each: is a forecast
+made, over which months, about the one product or wider, and if not why. Their answers:
+
+A. Yes, a forecast is made. It says fresh milk will likely cost more in October 2027 than in
+   October 2026, and it is about the kind of food (fresh milk across Canada's shops, via the price
+   index). The 2-litre, $5.50 milk is only an example.
+B. Yes, a forecast is made. It says bread, rolls and buns will likely cost more in October 2027
+   than in October 2026. It covers the whole kind of food, not the one 675-gram white loaf shown
+   as an example.
+C. Yes, a forecast is made. It says food bought in shops overall will likely be higher in October
+   2027 than in October 2026. It is about the whole food price index, not any single product.
+D. No forecast is made. In testing, the guess was right only 30 times and wrong 33 times, which
+   is no better than a coin flip, so the page says it is "not often enough to say".
+Not understood: "CPI" in line C is never explained; "The usual way: prices in general rise, so
+this says little of its own"; why the test counts differ from the "rose in X of Y" counts; what
+counts as "often enough"; which line gives the index's 12-month change (guessed C, right).
+
+All four right. The last four of the five unclear points are explained in the page's general
+part above the basket, which the reader was not given; CPI is not explained in the Canada part.
+
+== Part 4: the owner's approval ==
+The Canada intro and every line were printed in full in the console on 2026-12-01; the owner
+answered "1" (yes, publish as written) on 2026-12-02.
+
+== render_basket3.py ==
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
+uk, meta = cli.uk_food()
+ca, ca_meta = cli.canada_food()
+meta |= ca_meta
+food = {**cli.food_prices(cli._fred_key("render")), **uk, **ca}
+runs = []
+for name, months in food.items():
+    r = study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+kept = cli._read_rows(pub.parent / "basket.csv")
+lines = cli.basket(runs, kept, date(2026, 12, 1), meta)
+data["basket"] = [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+(out / "lines.json").write_text(json.dumps([(l["text"], "row" in l) for l in lines if l["market"].startswith("Canada: ")], indent=1))

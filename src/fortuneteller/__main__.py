@@ -2906,7 +2906,8 @@ def basket_words(line: Mapping[str, object]) -> str:
     if line.get("example"):
         product = str(line["example"])
         now = (
-            f"{name}: {product[0].lower() + product[1:]}, ${float(str(line['example_price'])):.2f}"
+            f"{name}: for example {product[0].lower() + product[1:]},"
+            f" ${float(str(line['example_price'])):.2f}"
             f" in {_plain_month(str(line['example_month']))}."
         )
     elif change is not None:
@@ -2931,7 +2932,9 @@ def basket_words(line: Mapping[str, object]) -> str:
         now = f"{name}: ${float(str(price)):.2f} in {_plain_month(latest)}."
     up, down = int(str(line["up"])), int(str(line["down"]))
     right, called = int(str(line["right"])), int(str(line["called"]))
-    rose = f"{'It' if index else 'Its price'} rose in {up} of {up + down} past years."
+    kind = str(line["market"]).startswith(study.CANADA)
+    its = "It" if index else "Its prices" if kind else "Its price"
+    rose = f"{its} rose in {up} of {up + down} past years."
     if line.get("joined") is False:
         return (
             f"{now} No forecast: ONS stopped publishing its price after"
@@ -4256,11 +4259,9 @@ def stated_forecasts(
         "stated": [{k: v for k, v in t.items() if k != "row"} for t in told],
         "tally": forecast_tally(rows),
         "kept_since": rows[0]["stated"] if rows else None,
-        # Step 68's Canada lines wait for its step 2, the page's Canada part and the owner's words.
         "basket": [
             {k: v for k, v in line.items() if k != "row"} | {"forecast": "row" in line}
             for line in lines
-            if not str(line["market"]).startswith(study.CANADA)
         ],
         "basket_tally": forecast_tally(kept),
     }
