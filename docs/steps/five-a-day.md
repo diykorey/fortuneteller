@@ -24,7 +24,7 @@ them.
   On 2026-11-25 the six cards held stocks, currencies, energy, interest rates, food and gold,
   some to 2026-12-31 or 2027-03-31, and the two tested forecasts held stocks and homes. Of the
   111 news guesses in `docs/predicts/our-guesses.csv` on 2026-12-02, 6 were ever shown, the last
-  made 2026-11-25; 42 of the 111 span a quarter and 41 a year (counted by the script in Results).
+  made 2026-11-25; 42 of the 111 span a quarter and 41 a year (counted by `counts.py`, in the step 1 evidence).
 - **The pool:** the news guesser's guesses, as the proposal takes them now (the grounded
   guesser's stay off; a hand-made row, filed under the news guesser, may join), that are
   *open* (not graded, last day not passed on New York's day), not yet on the page, and stated on
@@ -48,15 +48,19 @@ them.
 ## The rule, fixed before anything is shown
 
 This step measures nothing; it changes which guesses the page shows. Written 2026-12-02.
+*Amended 2026-12-02, before the build, with the spec's goldfish review (15:30) and its first
+reading of the code (15:37):* the expected outcome said "five rows, in at least four areas" and
+now names the areas by the pool; step 1's page bars got their measures and the first real draft
+became step 2; the pool takes hand-made rows as the proposal does now, where it first said none.
 
-- **The proposal:** on a day whose newest guesses span at least five areas, the five new rows are
-  in five areas; with fewer, five rows still, from as many areas as there are; with fewer than
-  five open unshown guesses, all of them. Rows already on the page are never proposed twice.
+- **The proposal:** on a day whose pool spans at least five areas, the five new rows are in five
+  areas; with fewer, five rows still, from as many areas as there are; with fewer than five in
+  the pool, all of them. Rows already on the page are never proposed twice.
 - **Expected outcome, written first:** the first real draft (the 14:00 New York draft on the
   first day after this merges) proposes five new rows, in five areas if its pool spans five or
   more, else in every area it spans. Its pool spans at least four areas. The basis: the news
   guesses of each day from 2026-11-27 to 2026-12-01 (7 to 23 a day) spanned 4 to 6 areas
-  (counted by the same script). If the pool spans fewer than four, Results says so and the rule
+  (the same script). If the pool spans fewer than four, Results says so and the rule
   still decides.
 
 ## What this step does not do
@@ -82,15 +86,16 @@ blocks no area.
 
 - **On the real files** (part 2), `draft_front` for 2026-12-02 keeps the 6 cards on the page and
   adds 5 of 2026-12-01's 23 news guesses, in five areas: stocks, energy, currencies, interest
-  rates and inflation, gold. That day's pool spans six areas (part 1); crypto, the sixth, ranked
-  below them. This is a preview on 2026-12-01's guesses, not the expected outcome's first real
+  rates and inflation, gold. That day's pool spans six areas (part 1); bitcoin, crypto's best,
+  ranked below gold, both low confidence to 2027-03-31, gold first in the ledger (part 2). This is a preview on 2026-12-01's guesses, not the expected outcome's first real
   draft, which step 2 reads.
-- **The page, measured in Chrome** (part 3): 375 of 375 px at 390 and 1265 of 1265 at 1280, light
-  and dark; 7 full cards (the 2 tested forecasts and the day's 5), "*Earlier guesses, still open
-  (6)*" folded below, and no element in either list cut off (0 in each).
-- **What it means in plain words:** from the next draft, the page gets the day's five best
-  guesses, in five kinds of market where it can; the older ones still open fold below, a tap
-  away.
+- **The page, measured in Chrome** (part 3, `measure.js`), rendered with that proposal, not yet
+  published; dark forced by the page's own dark rules: 375 of 375 px at 390 and 1265 of 1265 at
+  1280, light and dark; 7 full cards (the 2 tested forecasts and the day's 5), "*Earlier guesses,
+  still open (6)*" folded below, each of the 13 cards once, and no element cut off (0 in each).
+- **What it means in plain words:** once this is merged, each draft puts the day's five
+  highest-ranked guesses on the page, in five kinds of market where it can; the older ones still
+  open fold below, a tap away. Step 2 reads the first real draft.
 
 ## How you know it is right
 
