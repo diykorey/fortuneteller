@@ -65,27 +65,9 @@ def test_a_weekend_evening_is_no_evening_of_the_guessers_comparison() -> None:
     assert tally == {"higher": 1, "lower": 0}
 
 
-def _page(tmp_path: Path, stated: list[dict[str, object]]) -> Path:
-    data = {"written": "2026-11-24", "stated": stated, "tally": None}
-    page = tmp_path / "index.html"
-    template = (Path(cli.__file__).parent / "predicts.html").read_text()
-    page.write_text(template.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
-    return page
-
-
-def test_the_draft_reads_the_stated_forecasts_from_the_published_page(tmp_path: Path) -> None:
-    # given a published page stating the S&P 500 and home prices, and no page at all
-    page = _page(tmp_path, [{"market": "SPY / ES"}, {"market": cli.HOME}])
-
-    # when their markets are read
-    # then both are found in order, and none without a page
-    assert cli.published_stated(page) == ["SPY / ES", cli.HOME]
-    assert cli.published_stated(tmp_path / "missing.html") == []
-
-
 def test_the_draft_proposes_what_the_evening_proposed_on_the_same_files(tmp_path: Path) -> None:
-    # given a ledger with a shown Brent guess and open ones on gold, the yen and the S&P 500, the
-    # front page holding Brent, and a published page stating the S&P 500
+    # given a ledger with a shown Brent guess and open ones on gold, the yen and the S&P 500, and
+    # the front page holding Brent
     folder = tmp_path / "predicts"
     folder.mkdir()
     ledger = [
@@ -98,16 +80,15 @@ def test_the_draft_proposes_what_the_evening_proposed_on_the_same_files(tmp_path
     cli._write_rows(folder / "our-guesses.csv", cli.GUESS_FIELDS, rows)
     front = cli.front_rows(rows[:1], [])
     cli._write_rows(folder / "front.csv", cli.FRONT_FIELDS, front)
-    _page(folder, [{"market": "SPY / ES"}])
-    evening = cli.front_proposal(["SPY / ES"], front, rows, rows, set(), TODAY)
+    evening = cli.front_proposal(front, rows, rows, set(), TODAY)
 
     # when the draft runs
-    proposal = cli.draft_front(folder, cli.published_stated(folder / "index.html"), TODAY)
+    proposal = cli.draft_front(folder, TODAY)
 
-    # then it is the evening's proposal, written to front-next.csv: Brent stays, gold and the yen
-    # join, the S&P 500 waits beside its stated forecast
+    # then it is the evening's proposal, written to front-next.csv: Brent stays, and gold, the yen
+    # and the S&P 500 join, no longer kept off by the stated forecast's area (step 70)
     assert proposal == evening
-    assert [r["market"] for r in proposal] == ["BRN", "GC / XAU", "USDJPY"]
+    assert [r["market"] for r in proposal] == ["BRN", "GC / XAU", "USDJPY", "SPY / ES"]
     assert cli._read_rows(folder / "front-next.csv") == proposal
 
 

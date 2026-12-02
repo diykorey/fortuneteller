@@ -1,0 +1,41 @@
+Step 70, step 1: the proposal and the page. Evidence, 2026-12-02.
+
+== Part 1: the counts in The way to reach it and the expected outcome's basis ==
+Counted with python3 on docs/predicts/our-guesses.csv as of 2026-12-02:
+news guesses 111 ever shown 6 last shown made 2026-11-25
+by span {'week': 2, 'month': 26, 'quarter': 42, 'year': 41}
+areas per day (fortuneteller's AREAS):
+  2026-11-27 7 guesses, 5 areas: {'crypto': 1, 'currencies': 1, 'energy': 1, 'gold': 1, 'stocks': 3}
+  2026-11-28 8 guesses, 5 areas: {'crypto': 2, 'currencies': 2, 'energy': 1, 'interest rates and inflation': 1, 'stocks': 2}
+  2026-11-29 10 guesses, 4 areas: {'currencies': 4, 'energy': 1, 'food': 2, 'stocks': 3}
+  2026-11-30 17 guesses, 6 areas: {'crypto': 2, 'currencies': 3, 'energy': 2, 'gold': 1, 'interest rates and inflation': 2, 'stocks': 7}
+  2026-12-01 23 guesses, 6 areas: {'crypto': 2, 'currencies': 4, 'energy': 2, 'gold': 1, 'interest rates and inflation': 4, 'stocks': 10}
+
+== Part 2: the proposal on the real files, as fortuneteller draft makes it ==
+cli.draft_front on copies of docs/predicts/our-guesses.csv and front.csv, today 2026-12-02
+(stated, market, area, last day, withdrawn):
+  2026-11-22 USDJPY | currencies | 2026-12-31 | -
+  2026-11-22 BTC | crypto | 2026-12-04 | -
+  2026-11-22 BRN | energy | 2026-12-31 | -
+  2026-11-23 UST5Y / ZF | interest rates and inflation | 2026-12-11 | -
+  2026-11-23 KC | food | 2027-03-31 | -
+  2026-11-25 GC / XAU | gold | 2026-12-04 | -
+  2026-12-01 SX5E | stocks | 2027-01-15 | -
+  2026-12-01 UNG | energy | 2027-02-26 | -
+  2026-12-01 EURUSD | currencies | 2027-03-31 | -
+  2026-12-01 UST5Y / ZF | interest rates and inflation | 2027-03-31 | -
+  2026-12-01 GC / XAU | gold | 2027-03-31 | -
+
+== Part 3: the page, measured in Chrome on 2026-12-02 ==
+The page rendered with the proposal above as front.csv, in iframes 390 and 1280 px, light and
+dark (dark forced by applying the page's own dark rules), every fold opened. Per frame: the
+page's scrollWidth and clientWidth; full cards; earlier lines; elements in the guesses' lists
+with scrollWidth above clientWidth + 1:
+  390 light: 375 / 375, cards 7 (2 tested + 5 guesses), earlier 6, cut 0
+  390 dark:  375 / 375, cards 7, earlier 6, cut 0
+  1280 light: 1265 / 1265, cards 7, earlier 6, cut 0
+  1280 dark:  1265 / 1265, cards 7, earlier 6, cut 0
+  The fold reads "Earlier guesses, still open (6)".
+
+== Part 4: tests ==
+uv run pytest tests/test_our_guesses.py tests/test_publishing_schedule.py: 85 passed.

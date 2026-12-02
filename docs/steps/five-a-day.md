@@ -71,6 +71,27 @@ This step measures nothing; it changes which guesses the page shows. Written 202
 | 1 | The proposal and the page | Tests: a pool in seven areas gives five rows in five areas, the higher-ranked in each; a pool of six guesses in two areas gives five rows; a pool of three gives three; an older day's guess is never picked; a row on the page is not proposed again; a staying card does not block its area. The page, rendered at 390 and 1280 px light and dark: the newest day's guesses as full cards and the rest in the folded list, each open card once; `scrollWidth` equals `clientWidth` for the page, and no element in the guesses' list has `scrollWidth` above its `clientWidth` + 1. |
 | 2 | The first real draft | Its rows, with area, confidence, last day, guesser and day stated, printed in Results against the expected outcome. |
 
+## Results
+
+**Step 1, 2026-12-02: the proposal and the page pass.** Everything is in
+[`five-a-day-step1.txt`](five-a-day-step1.txt). The tests, `uv run pytest tests/test_our_guesses.py
+tests/test_publishing_schedule.py`, pass (85), with new ones for each case in step 1's row: seven
+areas give five rows in five areas, the better in each; six guesses in two areas give five; three
+give three; an older day's guess is not picked; a shown one is not proposed again; a staying card
+blocks no area.
+
+- **On the real files** (part 2), `draft_front` for 2026-12-02 keeps the 6 cards on the page and
+  adds 5 of 2026-12-01's 23 news guesses, in five areas: stocks, energy, currencies, interest
+  rates and inflation, gold. That day's pool spans six areas (part 1); crypto, the sixth, ranked
+  below them. This is a preview on 2026-12-01's guesses, not the expected outcome's first real
+  draft, which step 2 reads.
+- **The page, measured in Chrome** (part 3): 375 of 375 px at 390 and 1265 of 1265 at 1280, light
+  and dark; 7 full cards (the 2 tested forecasts and the day's 5), "*Earlier guesses, still open
+  (6)*" folded below, and no element in either list cut off (0 in each).
+- **What it means in plain words:** from the next draft, the page gets the day's five best
+  guesses, in five kinds of market where it can; the older ones still open fold below, a tap
+  away.
+
 ## How you know it is right
 
 - **The proposal, by hand:** the first real draft's new rows are listed with their market, area,

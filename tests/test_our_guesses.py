@@ -422,26 +422,6 @@ def test_the_repositorys_front_page_rewords_only_what_it_may() -> None:
     assert bad == []
 
 
-def test_the_front_page_takes_one_guess_per_area_and_none_where_a_tested_one_is() -> None:
-    # given open guesses on two stock markets, two currencies and oil, all high
-    rows = [
-        {"market": m, "tag": "other", "confidence": "high", "last": last, "grade": ""}
-        for m, last in (
-            ("VIX", "2026-11-25"),
-            ("USDJPY", "2026-11-26"),
-            ("DXY", "2026-11-27"),
-            ("NKY", "2026-11-30"),
-            ("BRN", "2026-12-01"),
-        )
-    ]
-
-    # when picked beside a tested forecast on stocks
-    shown = cli.front_guesses(rows, set(), FRIDAY, {"stocks"})
-
-    # then one currency and oil, soonest first, and no stock market
-    assert [r["market"] for r in shown] == ["USDJPY", "BRN"]
-
-
 def test_every_market_the_guesser_may_name_has_an_area() -> None:
     # given the markets of the guesses and of the tested forecasts
     markets = set(cli.study.MVP_PRICE_SERIES) | {cli.HOME}
@@ -784,7 +764,7 @@ def test_a_shown_guess_stays_with_the_owner_s_words_though_not_picked_again() ->
     approved = [_front(shown)]
 
     # when tonight's proposal is made
-    proposal = cli.front_proposal([], approved, [newer, shown], [shown, newer], set(), TODAY)
+    proposal = cli.front_proposal(approved, [newer, shown], [shown, newer], set(), TODAY)
 
     # then Brent stays first, as the owner left it, and the newer guess fills the room
     assert [(r["market"], r["statement"]) for r in proposal] == [
@@ -802,7 +782,7 @@ def test_the_staying_cards_keep_the_page_s_order_so_an_unchanged_day_proposes_th
     approved = [_front(r) for r in (shown[2], shown[0], shown[1])]
 
     # when tonight's proposal is made with no new guess
-    proposal = cli.front_proposal([], approved, [], shown, set(), TODAY)
+    proposal = cli.front_proposal(approved, [], shown, set(), TODAY)
 
     # then it is the page as it stands, row for row
     assert proposal == [{f: r.get(f, "") for f in cli.FRONT_FIELDS} for r in approved]
@@ -813,7 +793,7 @@ def test_a_shown_guess_the_owner_deleted_comes_back_withdrawn() -> None:
     shown = _row(grade="", shown="2026-11-22", statement="Ledger words.")
 
     # when tonight's proposal is made
-    [row] = cli.front_proposal([], [], [], [shown], set(), TODAY)
+    [row] = cli.front_proposal([], [], [shown], set(), TODAY)
 
     # then it is back, with the ledger's words, withdrawn tonight
     assert (row["market"], row["statement"], row["withdrawn"]) == (
@@ -823,23 +803,73 @@ def test_a_shown_guess_the_owner_deleted_comes_back_withdrawn() -> None:
     )
 
 
-def test_past_five_cards_a_new_guess_joins_in_each_empty_area_and_none_in_a_held_one() -> None:
-    # given two tested forecasts on stocks and homes, three shown open guesses on oil, the dollar
-    # and bitcoin, and new guesses on wheat, gold, the yen and the Nasdaq
-    markets = ["BRN", "DXY", "BTC"]
-    shown = [_row(m, grade="", shown="2026-11-22") for m in markets]
-    new = [_row(m, grade="", confidence="high") for m in ("WEAT", "GC / XAU", "USDJPY", "COMP")]
+def test_the_day_s_five_take_five_areas_the_best_in_each_and_no_card_blocks_an_area() -> None:
+    # given shown open guesses on oil and the dollar, and today's guesses in seven areas, two of
+    # them on stocks, the Nasdaq the better
+    shown = [_row(m, grade="", shown="2026-11-22") for m in ("BRN", "DXY")]
+    today = [
+        _row(m, stated="2026-11-24", grade="", confidence=c, last=last)
+        for m, c, last in (
+            ("SPY / ES", "low", "2026-12-01"),
+            ("COMP", "high", "2026-12-04"),
+            ("USDJPY", "medium", "2026-12-02"),
+            ("UGA", "medium", "2026-12-03"),
+            ("GC / XAU", "low", "2026-12-05"),
+            ("WEAT", "low", "2026-12-06"),
+            ("BTC", "low", "2026-12-07"),
+            ("UST10Y / ZN", "low", "2026-12-08"),
+        )
+    ]
 
     # when tonight's proposal is made
+    proposal = cli.front_proposal([_front(r) for r in shown], today, [*shown, *today], set(), TODAY)
+
+    # then the two stay and five areas join, the Nasdaq for stocks; currencies and energy join
+    # though the dollar and oil are on the page
+    assert [r["market"] for r in proposal] == [
+        "BRN",
+        "DXY",
+        "COMP",
+        "USDJPY",
+        "UGA",
+        "GC / XAU",
+        "WEAT",
+    ]
+
+
+def test_a_day_in_two_areas_still_gives_five_and_a_small_day_gives_all() -> None:
+    # given six of today's guesses on stocks and currencies, and another day with three
+    six = [
+        _row(m, stated="2026-11-24", grade="", last=f"2026-12-0{i + 1}")
+        for i, m in enumerate(("SPY / ES", "COMP", "VIX", "DXY", "USDJPY", "EURUSD"))
+    ]
+    three = [_row(m, stated="2026-11-24", grade="") for m in ("BRN", "KC", "ETH")]
+
+    # when each day's proposal is made
+    big = cli.front_proposal([], six, six, set(), TODAY)
+    small = cli.front_proposal([], three, three, set(), TODAY)
+
+    # then the best stock and currency first, then the soonest of the rest, five in all; and three
+    assert [r["market"] for r in big] == ["SPY / ES", "DXY", "COMP", "VIX", "USDJPY"]
+    assert [r["market"] for r in small] == ["BRN", "KC", "ETH"]
+
+
+def test_only_the_newest_day_s_unshown_guesses_are_picked() -> None:
+    # given an open guess of an older day, one of today already shown, and one of today
+    older = _row("KC", stated="2026-11-23", grade="", confidence="high")
+    seen = _row("BRN", stated="2026-11-24", grade="", shown="2026-11-24")
+    new = _row("ETH", stated="2026-11-24", grade="")
+
+    # when tonight's proposal is made with the shown one on the page
     proposal = cli.front_proposal(
-        ["SPY / ES", cli.HOME], [_front(r) for r in shown], new, [*shown, *new], set(), TODAY
+        [_front(seen)], [older, seen, new], [older, seen, new], set(), TODAY
     )
 
-    # then the three stay and wheat and gold join; the yen and the Nasdaq wait, their areas held
-    assert [r["market"] for r in proposal] == [*markets, "WEAT", "GC / XAU"]
+    # then the shown one stays once, today's new one joins, the older day's is not picked
+    assert [r["market"] for r in proposal] == ["BRN", "ETH"]
 
 
-def test_a_staying_card_past_its_last_day_frees_its_area_and_a_withdrawn_one_does_not() -> None:
+def test_a_staying_card_past_its_last_day_stays_until_graded_and_a_withdrawn_one_too() -> None:
     # given a shown oil guess past its last day, a shown bitcoin guess the owner deleted, both not
     # yet graded, and new guesses on gasoline and ether
     ended = _row("BRN", last="2026-11-24", grade="", shown="2026-11-20")
@@ -847,13 +877,14 @@ def test_a_staying_card_past_its_last_day_frees_its_area_and_a_withdrawn_one_doe
     new = [_row(m, last="2026-12-11", grade="", confidence="high") for m in ("UGA", "ETH")]
 
     # when tonight's proposal is made
-    proposal = cli.front_proposal([], [_front(ended)], new, [ended, taken_back, *new], set(), TODAY)
+    proposal = cli.front_proposal([_front(ended)], new, [ended, taken_back, *new], set(), TODAY)
 
-    # then both stay until graded, the deleted one withdrawn, and only energy takes a new one
+    # then both stay until graded, the deleted one withdrawn, and both new ones join
     assert [(r["market"], r["withdrawn"]) for r in proposal] == [
         ("BRN", ""),
         ("BTC", "2026-11-25"),
         ("UGA", ""),
+        ("ETH", ""),
     ]
 
 
@@ -863,7 +894,7 @@ def test_a_graded_guess_leaves_the_front_page() -> None:
 
     # when tonight's proposal is made
     # then it is gone
-    assert cli.front_proposal([], [_front(done)], [], [done], set(), TODAY) == []
+    assert cli.front_proposal([_front(done)], [], [done], set(), TODAY) == []
 
 
 def test_the_front_tally_counts_every_guess_once_shown_withdrawn_ones_too() -> None:
