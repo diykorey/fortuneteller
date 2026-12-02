@@ -71,9 +71,29 @@ Written 2026-12-02. This step measures nothing at first; the comparison waits fo
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The headlines in the prompt | Tests: a saved real feed gives one line per item within the 24 hours, each with feed, time, title, summary and link, as many lines as such items, newest first; a failed feed left out and named; none at all gives "(no headlines today)"; a guess made from then on carries `news-2`. The prompt built from the feeds fetched that minute, printed in the evidence, and its line count against the items in the window counted apart. |
+| 1 | The headlines in the prompt | Tests: a feed shaped as Bloomberg's (*amended 2026-12-02, before building:* not a saved real one, which would republish Bloomberg's text) gives one line per item within the 24 hours, each with feed, time, title, summary and link, as many lines as such items, newest first; a failed feed left out and named; none at all gives "(no headlines today)"; a guess made from then on carries `news-2`. The prompt built from the feeds fetched that minute, printed in the evidence, and its line count against the items in the window counted apart. |
 | 2 | The first week | The first five evenings' `news-2` guesses counted against the expected outcome, each Bloomberg-based one listed beside its item, and each Bloomberg link with its search. |
 | 3 | The comparison | When both versions have 30 graded guesses: the shares, the counts and Fisher's p, against the expected outcome. |
+
+## Results
+
+**Step 1, 2026-12-02: the headlines are in the prompt, one line per item of the 24 hours.**
+Everything below is in [`bloomberg-headlines-step1.txt`](bloomberg-headlines-step1.txt), with
+its scripts; Bloomberg's text itself stays on this machine.
+
+- **The prompt, counted:** for 2026-12-02 17:17:27 GMT the code gave 41 lines, and `bb_window.py`,
+  apart from the code, counts 41 items within the 24 hours in the three saved replies (Markets 19
+  of 20, Economics 19 of 20, Businessweek 3 of 4). Five lines picked at random (`bb_spot.py`)
+  match their items' time and title.
+- **A fault found by the count:** the first build gave 47 lines, as summaries holding line breaks
+  split over lines. The parser now folds each text onto one line, and a test holds one.
+- **Tests:** a feed shaped as Bloomberg's gives one line per item of the 24 hours, newest first,
+  with feed, time, title, summary and link; a failed feed is left out and named; none at all
+  gives "(no headlines today)"; a guess kept under the evening's version carries `news-2`. In
+  every other test the feeds are refused, as the calendars are.
+- **What it means in plain words:** from the first evening after this merges, the news guesser
+  reads Bloomberg's headlines of the day before it searches. Step 2 counts how many of its
+  guesses rest on them.
 
 ## How you know it is right
 
