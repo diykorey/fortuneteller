@@ -23,14 +23,18 @@ them.
   area that no tested forecast and no staying card holds, and a card stays until its last day.
   On 2026-11-25 the six cards held stocks, currencies, energy, interest rates, food and gold,
   some to 2026-12-31 or 2027-03-31, and the two tested forecasts held stocks and homes. Of the
-  110 news guesses made since, none was proposed. 42 of the 111 news guesses so far span a
-  quarter and 41 a year.
-- **The day's five.** From the news guesser's guesses that are open, not yet on the page, and
-  stated on the newest day the ledger holds up to today, five are picked. The order is the one
-  the proposal uses now: a tag whose record holds first, then higher confidence, then the soonest
-  end. First the best in each area, until five areas have one; if fewer than five areas have a
-  guess that day, the best of the rest fill the five. Old cards and tested forecasts no longer
-  block an area. A day with fewer than five such guesses shows them all.
+  111 news guesses in `docs/predicts/our-guesses.csv` on 2026-12-02, 6 were ever shown, the last
+  made 2026-11-25; 42 of the 111 span a quarter and 41 a year (counted by the script in Results).
+- **The pool:** the news guesser's guesses (not the grounded guesser's, not hand-made) that are
+  *open* (not graded, last day not passed on New York's day), not yet on the page, and stated on
+  the newest day any such guess was stated, up to today. Only that day: older days' guesses are
+  never drawn on, so a day with fewer than five in its pool shows them all.
+- **The order,** as `front_guesses` ranks now: a *promoted* tag first (a tag whose record of
+  the news guesser's guesses holds, [the guess ledger](guess-ledger.md)), then confidence high,
+  medium, low, none; then the soonest last day; then the ledger's order.
+- **The day's five:** going down that order, the first guess of each area not yet picked, until
+  five areas have one; if the pool spans fewer than five areas, the next guesses in order, of any
+  area, fill the five. Staying cards and tested forecasts no longer block an area.
 - **Up to 50 made a day,** as the [guess ledger](guess-ledger.md) already allows. That rule
   does not change.
 - **On the page:** the tested forecasts first, then the newest day's guesses as full cards, then
@@ -47,9 +51,12 @@ This step measures nothing; it changes which guesses the page shows. Written 202
 - **The proposal:** on a day whose newest guesses span at least five areas, the five new rows are
   in five areas; with fewer, five rows still, from as many areas as there are; with fewer than
   five open unshown guesses, all of them. Rows already on the page are never proposed twice.
-- **Expected outcome, written first:** the first draft after this merges proposes five new rows,
-  in at least four areas. The basis: the news guesses of each of the last five days, 2026-11-27 to
-  2026-12-01 (7 to 23 a day), spanned 4 to 6 areas. It is checked on the first real draft.
+- **Expected outcome, written first:** the first real draft (the 14:00 New York draft on the
+  first day after this merges) proposes five new rows, in five areas if its pool spans five or
+  more, else in every area it spans. Its pool spans at least four areas. The basis: the news
+  guesses of each day from 2026-11-27 to 2026-12-01 (7 to 23 a day) spanned 4 to 6 areas
+  (counted by the same script). If the pool spans fewer than four, Results says so and the rule
+  still decides.
 
 ## What this step does not do
 
@@ -60,20 +67,23 @@ This step measures nothing; it changes which guesses the page shows. Written 202
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The proposal and the page | Tests: a day with guesses in seven areas gives five rows in five areas; a day with guesses in two areas gives five rows; a day with three open guesses gives three; a row on the page is not proposed again; an old card does not block its area. The page, rendered at 390 and 1280 px light and dark, shows the day's cards and the folded list, scrolls exactly its frame's width, and cuts off no text box, measured. The first real draft after the merge meets the expected outcome, its rows printed in Results. |
+| 1 | The proposal and the page | Tests: a pool in seven areas gives five rows in five areas, the higher-ranked in each; a pool of six guesses in two areas gives five rows; a pool of three gives three; an older day's guess is never picked; a row on the page is not proposed again; a staying card does not block its area. The page, rendered at 390 and 1280 px light and dark: the newest day's guesses as full cards and the rest in the folded list, each open card once; `scrollWidth` equals `clientWidth` for the page, and no element in the guesses' list has `scrollWidth` above its `clientWidth` + 1. |
+| 2 | The first real draft | Its rows, with area, confidence, last day, guesser and day stated, printed in Results against the expected outcome. |
 
 ## How you know it is right
 
-- **The proposal, by hand:** the first real draft's five rows are listed with their areas,
-  confidence and end dates, and each is checked against the day's guesses in
-  `our-guesses.csv`: no open guess of that day ranks above a picked one in its area, and the
-  areas are distinct where the day allows.
-- **The page:** the published page, read after the first merge, shows five new cards and the
-  folded list with the earlier open guesses' count equal to the open rows of `front.csv` less
-  five.
+- **The proposal, by hand:** the first real draft's new rows are listed with their market, area,
+  confidence, last day, guesser and day stated, and checked against `our-guesses.csv`: each is
+  the news guesser's, from the pool's day; no guess of that pool ranks above a picked one in its
+  area; the areas are distinct where the pool allows. Each market's area is read against the
+  glossary's list of areas by eye, not only through `AREAS`.
+- **The page:** the published page, read after the first draft merges: the full cards are the
+  newest day's guesses on `front.csv`, the folded list holds every other open row of `front.csv`
+  (a withdrawn one included, as it is still shown), and no card is in both.
 
 ## Technical details
 
 - **Code:** `__main__.py`: `front_proposal` picks the day's five (`front_guesses` keeps its
   order; the area rule becomes a first pass, not a limit). `predicts.html`: the newest day's
-  guesses as cards, the rest folded.
+  guesses as cards, the rest folded. The glossary's *area*, *front page*, *front pull request*
+  and *staying card* change with it.

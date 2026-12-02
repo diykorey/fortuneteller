@@ -280,15 +280,18 @@ Terms are grouped by what they are about, alphabetical within each group.
   at each expiry (the *roll*). Yahoo's `GC=F`, `BZ=F` and `KC=F` are such series; their price can jump on a roll day
   for reasons unrelated to any event.
 - **Area** — *added 2026-11-22* ([predicts](steps/predicts.md)): one of eight groups of the
-  markets for the front page, which shows one card per area, tested forecasts and guesses alike
-  (the only limit since 2026-11-25, [step 61](steps/front-by-area.md)): stocks, interest rates and
-  inflation, currencies, energy, gold, food, crypto, homes (`AREAS` in the code).
+  markets: stocks, interest rates and
+  inflation, currencies, energy, gold, food, crypto, homes (`AREAS` in the code). Each day's five
+  new guesses on the front page are in five areas where the day allows (since 2026-12-02,
+  [step 70](steps/five-a-day.md)); from 2026-11-25 to then, one card per area.
 - **Front page** — the predictions page, `docs/predicts/index.html`: the tested forecasts, then
-  our guesses, one card per area (five cards at most until 2026-11-25, [step 61](steps/front-by-area.md)).
+  the newest day's guesses as cards, and the earlier open ones folded below (since 2026-12-02,
+  [step 70](steps/five-a-day.md); one card per area from 2026-11-25, five cards at most before).
 - **Front pull request** — *added 2026-11-22* ([step 51](steps/front-staging.md)): the pull
   request `front-DAY` the evening score opens with that evening's proposal of the front page's
-  guesses in `docs/predicts/front.csv`, one in each area no card holds (since 2026-11-25); the owner rewords or removes them and merges it, and the
-  job never does.
+  guesses in `docs/predicts/front.csv`, five new guesses of the day (since 2026-12-02, [step
+  70](steps/five-a-day.md)); the owner rewords or removes them and merges it, and the job never
+  does.
 - **Hand-made guess** — *added 2026-11-24* ([step 56](steps/honest-page.md)): a ledger row
   whose `prompt` is `by-hand`, written outside the evening job and approved by the owner; on the
   stats page and the front page as any guess, in neither guesser's record, lessons or comparison.
@@ -503,8 +506,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   of the evening the job first found a guess on the published front page; a shown guess stays
   there until it is graded, and the page's tally *Shown on this page* counts every one.
 - **Staying card** — *added 2026-11-25* ([step 61](steps/front-by-area.md)): a guess already shown
-  on the front page and not yet graded; it keeps its place, and its area, until graded, except
-  once past its last day, when it is shown no more and frees its area.
+  on the front page and not yet graded; it keeps its place until graded, shown until its last
+  day. From 2026-12-02 it no longer holds its area.
 - **The usual way** — *added 2026-11-24* ([step 56](steps/honest-page.md)): the page's label for a
   long-run forecast: the direction a market most often took over a stretch of time, its normal
   drift, not a forecast from news.
