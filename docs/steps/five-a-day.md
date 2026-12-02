@@ -1,0 +1,90 @@
+# Five new guesses a day
+
+> Step 70 of the [Roadmap](../roadmap.md). The owner's choice of 2026-12-02, after seeing no new
+> guess on the public page since 2026-11-25
+> ([why](../decisions.md#2026-12-02-five-new-guesses-a-day-on-the-page-by-the-owner)). Terms are in
+> the [Glossary](../glossary.md): *front page*, *our guess*, *area*, *staying card*, *front pull
+> request*, *news guesser*.
+
+## The goal
+
+**In plain words:** every day the public page shows five new guesses from that day's news, in
+five different kinds of market where the day's guesses allow it, so a reader coming back finds
+something new each day.
+
+At the end: each day's proposal (`docs/predicts/front-next.csv`, from `fortuneteller draft`)
+holds the staying cards and five new guesses of the day. The page shows the day's five as full
+cards under the tested forecasts, and the earlier guesses still open in a list folded shut below
+them.
+
+## The way to reach it
+
+- **Why none got in.** Since [step 61](front-by-area.md) the proposal adds a guess only in an
+  area that no tested forecast and no staying card holds, and a card stays until its last day.
+  On 2026-11-25 the six cards held stocks, currencies, energy, interest rates, food and gold,
+  some to 2026-12-31 or 2027-03-31, and the two tested forecasts held stocks and homes. Of the
+  111 news guesses in `docs/predicts/our-guesses.csv` on 2026-12-02, 6 were ever shown, the last
+  made 2026-11-25; 42 of the 111 span a quarter and 41 a year (counted by the script in Results).
+- **The pool:** the news guesser's guesses, as the proposal takes them now (the grounded
+  guesser's stay off; a hand-made row, filed under the news guesser, may join), that are
+  *open* (not graded, last day not passed on New York's day), not yet on the page, and stated on
+  the newest day any such guess was stated, up to today. Only that day: older days' guesses are
+  never drawn on, so a day with fewer than five in its pool shows them all.
+- **The order,** as `front_guesses` ranks now: a *promoted* tag first (a tag whose record of
+  the news guesser's guesses holds, [the guess ledger](guess-ledger.md)), then confidence high,
+  medium, low, none; then the soonest last day; then the ledger's order.
+- **The day's five:** going down that order, the first guess of each area not yet picked, until
+  five areas have one; if the pool spans fewer than five areas, the next guesses in order, of any
+  area, fill the five. Staying cards and tested forecasts no longer block an area.
+- **Up to 50 made a day,** as the [guess ledger](guess-ledger.md) already allows. That rule
+  does not change.
+- **On the page:** the tested forecasts first, then the newest day's guesses as full cards, then
+  "*Earlier guesses, still open (N)*", folded shut, each line its market, way, end date and the
+  day made, opening to the card. A guess stays on the page until its last day, as now, and every
+  one shown is scored.
+- **What stays:** the 14:00 New York draft, the owner's time to reword or remove, the 18:00
+  merge as it stands ([step 58](publishing-schedule.md)); withdrawn cards; the tallies.
+
+## The rule, fixed before anything is shown
+
+This step measures nothing; it changes which guesses the page shows. Written 2026-12-02.
+
+- **The proposal:** on a day whose newest guesses span at least five areas, the five new rows are
+  in five areas; with fewer, five rows still, from as many areas as there are; with fewer than
+  five open unshown guesses, all of them. Rows already on the page are never proposed twice.
+- **Expected outcome, written first:** the first real draft (the 14:00 New York draft on the
+  first day after this merges) proposes five new rows, in five areas if its pool spans five or
+  more, else in every area it spans. Its pool spans at least four areas. The basis: the news
+  guesses of each day from 2026-11-27 to 2026-12-01 (7 to 23 a day) spanned 4 to 6 areas
+  (counted by the same script). If the pool spans fewer than four, Results says so and the rule
+  still decides.
+
+## What this step does not do
+
+- It does not change how guesses are made, graded or tallied, or the tested forecasts.
+- It does not change which guessers' rows may reach the page: the grounded guesser's stay off.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The proposal and the page | Tests: a pool in seven areas gives five rows in five areas, the higher-ranked in each; a pool of six guesses in two areas gives five rows; a pool of three gives three; an older day's guess is never picked; a row on the page is not proposed again; a staying card does not block its area. The page, rendered at 390 and 1280 px light and dark: the newest day's guesses as full cards and the rest in the folded list, each open card once; `scrollWidth` equals `clientWidth` for the page, and no element in the guesses' list has `scrollWidth` above its `clientWidth` + 1. |
+| 2 | The first real draft | Its rows, with area, confidence, last day, guesser and day stated, printed in Results against the expected outcome. |
+
+## How you know it is right
+
+- **The proposal, by hand:** the first real draft's new rows are listed with their market, area,
+  confidence, last day, guesser and day stated, and checked against `our-guesses.csv`: each is
+  the news guesser's, from the pool's day; no guess of that pool ranks above a picked one in its
+  area; the areas are distinct where the pool allows. Each market's area is read against the
+  glossary's list of areas by eye, not only through `AREAS`.
+- **The page:** the published page, read after the first draft merges: the full cards are the
+  newest day's guesses on `front.csv`, the folded list holds every other open row of `front.csv`
+  (a withdrawn one included, as it is still shown), and no card is in both.
+
+## Technical details
+
+- **Code:** `__main__.py`: `front_proposal` picks the day's five (`front_guesses` keeps its
+  order; the area rule becomes a first pass, not a limit). `predicts.html`: the newest day's
+  guesses as cards, the rest folded. The glossary's *area*, *front page*, *front pull request*
+  and *staying card* change with it.
