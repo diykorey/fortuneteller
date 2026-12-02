@@ -1,0 +1,39 @@
+Step 71's spec, evidence, 2026-12-02.
+
+== The ledger: python3 -I bb_counts.py docs/predicts/our-guesses.csv
+news-1 guesses 110 graded 1
+most cited: [('www.fxstreet.com', 10), ('www.cnbc.com', 6), ('investinglive.com', 5), ('www.investing.com', 4), ('finance.yahoo.com', 4), ('journalarta.com', 3), ('unbiasedheadlines.com', 3), ('www.aa.com.tr', 3)]
+
+== The feeds: curl -s -L -A 'Mozilla/5.0 (rss reader)' https://feeds.bloomberg.com/<name>/news.rss, items counted
+markets 20 items
+economics 20 items
+businessweek 3 items
+robots.txt, User-agent: *, the only feed rule: Disallow: /feed/podcast/
+
+== bb_counts.py
+"""Step 71's starting counts: python3 -I bb_counts.py docs/predicts/our-guesses.csv"""
+import collections, csv, sys
+r = [x for x in csv.DictReader(open(sys.argv[1])) if x["guesser"] == "news" and x["prompt"] == "news-1"]
+print("news-1 guesses", len(r), "graded", sum(1 for x in r if x["grade"]))
+hosts = collections.Counter(x["source"].split("/")[2] for x in r if x.get("source", "").startswith("http"))
+print("most cited:", hosts.most_common(8))
+
+== The gap Fisher's test needs at 30 each: python3 -I fisher30.py 15 23 15 24
+15 of 30 against 23 of 30: p 0.060
+15 of 30 against 24 of 30: p 0.029
+
+== fisher30.py
+"""Fisher's exact test, two-sided, for k of 30 against m of 30 came true:
+python3 -I fisher30.py 15 23 15 24"""
+import sys
+from math import comb
+
+def fisher(a, b, n=30):
+    total = a + b
+    p = lambda k: comb(n, k) * comb(n, total - k) / comb(2 * n, total)
+    seen = p(a)
+    return sum(p(k) for k in range(max(0, total - n), min(n, total) + 1) if p(k) <= seen * (1 + 1e-9))
+
+pairs = list(map(int, sys.argv[1:]))
+for a, b in zip(pairs[::2], pairs[1::2]):
+    print(f"{a} of 30 against {b} of 30: p {fisher(a, b):.3f}")
