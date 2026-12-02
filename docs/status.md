@@ -83,6 +83,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 70: five new guesses a day** ([the spec](steps/five-a-day.md)): each day the public
+  page gets five new guesses of the day, in five areas where it can, and the earlier open ones
+  fold below. Asked for 2026-12-02 by the owner: no new guess had reached the page since
+  2026-11-25. Next: the build, before the day's 14:00 New York draft if it can.
 - **Step 69: Germany's food basket** ([the spec](steps/germany-food-basket.md)): German food as a
   whole, the OECD's index from 1956 joined to the Bundesbank's, tested over the year; no free
   source has each kind of food long enough. The euro area is skipped, by the owner, as too short.

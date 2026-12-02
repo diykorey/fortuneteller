@@ -112,6 +112,17 @@ owner* marks a choice the owner made over another on the table.
 - **Retires:** nothing; Polymarket (step 60) stays after the 2027-01-31 gate.
 - **Where:** [Big moves, explained](steps/big-moves-explained.md); [Roadmap](roadmap.md), step 62.
 
+## 2026-12-02: Five new guesses a day on the page, by the owner
+
+- **What:** each day the public page gets five new guesses from that day's news, in five
+  different areas where the day's guesses allow it, the best of the rest otherwise; up to 50 are
+  made a day, as before. Earlier guesses still open stay on the page, folded below the day's.
+- **Why:** asked for by the owner, who saw only old guesses on the page: none new since
+  2026-11-25, as staying cards held their areas for weeks. "We should be attractive for reader but
+  also provide meaningful predictions."
+- **Retires:** step 61's rule that a card holds its area until its last day.
+- **Where:** [step 70](steps/five-a-day.md).
+
 ## 2026-11-25: One front-page card per area, after step 57, by the owner
 
 - **What:** the predictions page holds at most one card per area, long-run forecasts and guesses
