@@ -1,19 +1,19 @@
-Step 70, step 1: the proposal and the page. Evidence, 2026-12-02.
+Step 70, step 1: the proposal and the page. Evidence, 2026-12-02. The three scripts are at the end.
 
-== Part 1: the counts in The way to reach it and the expected outcome's basis ==
-Counted with python3 on docs/predicts/our-guesses.csv as of 2026-12-02:
+== Part 1: the counts, uv run python -I counts.py docs/predicts/our-guesses.csv ==
 news guesses 111 ever shown 6 last shown made 2026-11-25
 by span {'week': 2, 'month': 26, 'quarter': 42, 'year': 41}
-areas per day (fortuneteller's AREAS):
   2026-11-27 7 guesses, 5 areas: {'crypto': 1, 'currencies': 1, 'energy': 1, 'gold': 1, 'stocks': 3}
   2026-11-28 8 guesses, 5 areas: {'crypto': 2, 'currencies': 2, 'energy': 1, 'interest rates and inflation': 1, 'stocks': 2}
   2026-11-29 10 guesses, 4 areas: {'currencies': 4, 'energy': 1, 'food': 2, 'stocks': 3}
   2026-11-30 17 guesses, 6 areas: {'crypto': 2, 'currencies': 3, 'energy': 2, 'gold': 1, 'interest rates and inflation': 2, 'stocks': 7}
   2026-12-01 23 guesses, 6 areas: {'crypto': 2, 'currencies': 4, 'energy': 2, 'gold': 1, 'interest rates and inflation': 4, 'stocks': 10}
 
-== Part 2: the proposal on the real files, as fortuneteller draft makes it ==
-cli.draft_front on copies of docs/predicts/our-guesses.csv and front.csv, today 2026-12-02
-(stated, market, area, last day, withdrawn):
+== Part 2: the preview, uv run python -I preview.py docs/predicts ==
+cli.draft_front, the function fortuneteller draft runs, on copies of the ledger and front.csv
+for 2026-12-02 (stated, market, area, last day, withdrawn); then the pool ranked. No tag is
+promoted (promoted_tags on the news guesses is empty), so the rank is confidence, then last day,
+then the ledger's order.
   2026-11-22 USDJPY | currencies | 2026-12-31 | -
   2026-11-22 BTC | crypto | 2026-12-04 | -
   2026-11-22 BRN | energy | 2026-12-31 | -
@@ -25,17 +25,114 @@ cli.draft_front on copies of docs/predicts/our-guesses.csv and front.csv, today 
   2026-12-01 EURUSD | currencies | 2027-03-31 | -
   2026-12-01 UST5Y / ZF | interest rates and inflation | 2027-03-31 | -
   2026-12-01 GC / XAU | gold | 2027-03-31 | -
+the pool of 2026-12-01 in rank order (no promoted tag; confidence, last day):
+    SX5E | stocks | medium | 2027-01-15
+    SXXP | stocks | medium | 2027-02-12
+    VIX | stocks | medium | 2027-02-26
+    UNG | energy | medium | 2027-02-26
+    DAX | stocks | medium | 2027-03-31
+    EURUSD | currencies | medium | 2027-03-31
+    COMP | stocks | medium | 2027-04-30
+    UKX | stocks | medium | 2027-06-30
+    USDJPY | currencies | medium | 2027-06-30
+    TSX | stocks | medium | 2027-06-30
+    USDCNY | currencies | medium | 2027-06-30
+    SPY / ES | stocks | medium | 2027-09-30
+    UST5Y / ZF | interest rates and inflation | low | 2027-03-31
+    GC / XAU | gold | low | 2027-03-31
+    GBPUSD | currencies | low | 2027-03-31
+    BTC | crypto | low | 2027-03-31
+    ETH | crypto | low | 2027-03-31
+    T5YIE | interest rates and inflation | low | 2027-03-31
+    UST10Y / ZN | interest rates and inflation | low | 2027-06-30
+    UST2Y / ZT | interest rates and inflation | low | 2027-06-30
+    BRN | energy | low | 2027-06-30
+    ITB | stocks | low | 2027-06-30
+    SHCOMP | stocks | low | 2027-06-30
 
-== Part 3: the page, measured in Chrome on 2026-12-02 ==
-The page rendered with the proposal above as front.csv, in iframes 390 and 1280 px, light and
-dark (dark forced by applying the page's own dark rules), every fold opened. Per frame: the
-page's scrollWidth and clientWidth; full cards; earlier lines; elements in the guesses' lists
-with scrollWidth above clientWidth + 1:
-  390 light: 375 / 375, cards 7 (2 tested + 5 guesses), earlier 6, cut 0
-  390 dark:  375 / 375, cards 7, earlier 6, cut 0
+== Part 3: the page, measure.js in Chrome on 2026-12-02 ==
+The page rendered from the published page's data with part 2's proposal as front.csv (not the
+published page), served on localhost. Dark is forced by copying the page's dark rules, not the
+system setting. Per frame: scrollWidth / clientWidth, full cards, earlier lines, cards in both
+lists by market name, elements cut off:
+  390 light:  375 / 375, cards 7, earlier 6, cut 0
+  390 dark:   375 / 375, cards 7, earlier 6, cut 0
   1280 light: 1265 / 1265, cards 7, earlier 6, cut 0
   1280 dark:  1265 / 1265, cards 7, earlier 6, cut 0
-  The fold reads "Earlier guesses, still open (6)".
+By market name 2 are in both lists: gold and the US 5-year rate each have an older guess and a
+new one. By market and day made (a second run at 390 px), none is in both: 13 distinct cards,
+the 2 tested forecasts and the 11 rows of front.csv. The fold reads "Earlier guesses, still open (6)".
 
 == Part 4: tests ==
 uv run pytest tests/test_our_guesses.py tests/test_publishing_schedule.py: 85 passed.
+
+== counts.py ==
+"""Step 70's counts: uv run python -I counts.py docs/predicts/our-guesses.csv"""
+import collections, csv, sys
+import fortuneteller.__main__ as cli
+r = [x for x in csv.DictReader(open(sys.argv[1])) if x["guesser"] == "news"]
+print("news guesses", len(r), "ever shown", sum(1 for x in r if x["shown"]),
+      "last shown made", max(x["stated"] for x in r if x["shown"]))
+print("by span", dict(collections.Counter(x["horizon"] for x in r)))
+for d in sorted({x["stated"] for x in r})[-5:]:
+    day = [x for x in r if x["stated"] == d]
+    a = collections.Counter(cli.AREAS.get(x["market"], x["market"]) for x in day)
+    print(" ", d, len(day), "guesses,", len(a), "areas:", dict(sorted(a.items())))
+
+== preview.py ==
+"""Step 70's preview: cli.draft_front (what `fortuneteller draft` runs) on copies of the ledger
+and front.csv for 2026-12-02, then the pool ranked as front_guesses ranks it.
+uv run python -I preview.py docs/predicts"""
+import shutil, sys, tempfile
+from datetime import date
+from pathlib import Path
+import fortuneteller.__main__ as cli
+t = Path(tempfile.mkdtemp())
+for n in ("our-guesses.csv", "front.csv"):
+    shutil.copy(Path(sys.argv[1]) / n, t / n)
+before = cli._read_rows(t / "our-guesses.csv")
+for r in cli.draft_front(t, date(2026, 12, 2)):
+    print(" ", r["stated"], r["market"], "|", cli.AREAS.get(r["market"], r["market"]), "|", r["last"], "|", r["withdrawn"] or "-")
+pool = [g for g in before if g["guesser"] == "news" and not g["grade"] and not g["shown"]
+        and g["stated"] == "2026-12-01" and g["last"] >= "2026-12-02"]
+rank = {"high": 0, "medium": 1, "low": 2}
+pool.sort(key=lambda g: (rank.get(g["confidence"], 3), g["last"]))
+print("the pool of 2026-12-01 in rank order (no promoted tag; confidence, last day):")
+for g in pool:
+    print("   ", g["market"], "|", cli.AREAS.get(g["market"], g["market"]), "|", g["confidence"], "|", g["last"])
+
+== measure.js ==
+// Step 70's page check, run in Chrome on http://127.0.0.1:8771/w390.html (the scratch folder
+// served by python3 -m http.server): each frame of 390 and 1280 px, light, then dark forced by
+// copying the page's dark media rules into a style tag; every fold opened.
+const measure = async (w) => {
+  const out = [];
+  for (const dark of [false, true]) {
+    const f = document.createElement('iframe');
+    f.style.cssText = `width:${w}px;height:2400px;border:0`;
+    f.src = 'predicts/index.html?' + Math.random();
+    document.body.appendChild(f);
+    await new Promise(r => f.onload = r);
+    await new Promise(r => setTimeout(r, 800));
+    const d = f.contentDocument;
+    if (dark) {
+      let css = '';
+      for (const sh of d.styleSheets) for (const r of sh.cssRules) if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+      const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    }
+    d.querySelectorAll('details.earlier, #earlier details').forEach(x => x.open = true);
+    await new Promise(r => setTimeout(r, 200));
+    const e = d.documentElement;
+    const scope = [...d.querySelectorAll('#predictions *, details.earlier *')];
+    const cut = scope.filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1);
+    const names = (sel) => [...d.querySelectorAll(sel)].map(x => x.textContent);
+    const top = names('#predictions > li.card .market'), low = names('#earlier > li .card .market');
+    out.push({w, dark, scroll: e.scrollWidth, client: e.clientWidth, cards: top.length, earlier: low.length,
+      both: top.filter(n => low.includes(n)).length, cut: cut.length});
+    f.remove();
+  }
+  return out;
+};
+document.body.innerHTML = '';
+JSON.stringify([...(await measure(390)), ...(await measure(1280))]);
+
