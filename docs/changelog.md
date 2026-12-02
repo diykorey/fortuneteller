@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-02 | Step 70, step 1: each day's proposal takes the day's five highest-ranked guesses, in five areas where it can, and the page folds the earlier open ones below; staying cards and tested forecasts no longer keep new guesses off | [#532](https://github.com/diykorey/fortuneteller/pull/532) |
 | 2026-12-02 | Step 70's spec: five new guesses a day on the public page, in five areas where the day allows; the area rule no longer keeps new guesses off | [#531](https://github.com/diykorey/fortuneteller/pull/531) |
 | 2026-12-02 | Step 69, step 1: German food joined from the OECD to the Bundesbank and tested. It holds *up*, right 56 of 66 (expected at least 75%), and the join passes 10 of 10; the OECD series read from the OECD itself, since FRED's older copy failed its check | [#530](https://github.com/diykorey/fortuneteller/pull/530) |
 | 2026-12-02 | Step 68: Canada's indexes and shop prices asked apart, so a day StatCan holds back the prices' table (as on 2026-12-02) shows each line's 12-month change instead of losing Canada | [#529](https://github.com/diykorey/fortuneteller/pull/529) |
