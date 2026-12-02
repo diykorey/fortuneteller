@@ -75,9 +75,36 @@ the gap the test needs became about 30 points, computed in the spec's evidence.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The headlines in the prompt | Tests: a saved real feed gives one line per item within the 24 hours, each with feed, time, title, summary and link, as many lines as such items, newest first; a failed feed left out and named; none at all gives "(no headlines today)"; a guess made from then on carries `news-2`. The prompt built from the feeds fetched that minute, printed in the evidence, and its line count against the items in the window counted apart. |
+| 1 | The headlines in the prompt | Tests: a feed shaped as Bloomberg's (*amended 2026-12-02, with the build:* not a saved real one, which would republish Bloomberg's text) gives one line per item within the 24 hours, each with feed, time, title, summary and link, as many lines as such items, newest first; a failed feed left out and named; none at all gives "(no headlines today)"; a guess made from then on carries `news-2`. The prompt built from the feeds fetched that minute, counted in the evidence against the items in the window counted apart, and five of its lines checked against their items (*amended 2026-12-02, at results:* not printed, as that would republish Bloomberg's text). |
 | 2 | The first week | The first five evenings' `news-2` guesses counted against the expected outcome, each Bloomberg-based one listed beside its item, and each Bloomberg link with its search. |
 | 3 | The comparison | When both versions have 30 graded guesses: the shares, the counts and Fisher's p, against the expected outcome. |
+
+## Results
+
+**Step 1, 2026-12-02: done; the headlines are in the prompt, one line per item of the 24 hours.**
+Everything below is in [`bloomberg-headlines-step1.txt`](bloomberg-headlines-step1.txt), with
+its scripts. Bloomberg's text itself, the saved replies and the prompt lines, stays on this
+machine, so the counts below can be rerun only here.
+
+- **The prompt, counted, met:** `cli.bloomberg_headlines` for 2026-12-02 17:17:27 GMT gave 41
+  lines (evidence part 1); `python3 -I bb_window.py <saved replies> 2026-12-02T17:17:27+00:00`,
+  apart from the code, counts 41 items within the 24 hours (Markets 19 of 20, Economics 19 of
+  20, Businessweek 3 of 4). `bb_spot.py` checks five lines at random against their items: time
+  and title match in all five; summary and link were not compared.
+- **Not printed, amended:** the prompt itself is not in the evidence, as printing it would
+  republish Bloomberg's text; the count and the five lines stand in for it.
+- **A fault found by the count:** the first build of the same minute gave 47 lines, as summaries
+  holding line breaks split over lines (seen in that build's output, not kept). The parser now
+  folds each text onto one line, and a test holds such a summary.
+- **Tests, met:** a feed shaped as Bloomberg's gives one line per item of the 24 hours, newest
+  first, with feed, time, title, summary and link; a failed feed is left out and named; none at
+  all gives "(no headlines today)"; a guess kept under the evening's version carries `news-2`.
+  In every other test the feeds are refused, as the calendars are. `uv run pytest` on the three
+  guess test files after the fix: 88 passed; the whole suite after the fix: in the evidence, part 4.
+- **Graded so far:** `news-2` has none; `news-1` has 1 of 110 (the spec's evidence).
+- **What it means in plain words:** the code is built and tested, and one prompt was built from
+  the real feeds. The evening job runs it from the first evening after this merges; step 2
+  reads those first five evenings.
 
 ## How you know it is right
 

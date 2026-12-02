@@ -18,9 +18,11 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from time import sleep
 from typing import Any
@@ -1305,3 +1307,52 @@ def fetch_umami_visitors(share: str, start: datetime, end: datetime, timeout: fl
         return int(visitors["value"] if isinstance(visitors, dict) else visitors)
     except MALFORMED_REPLY as exc:
         raise UmamiError(f"Umami's reply cannot be read: {exc!r}") from None
+
+
+# Step 71 (docs/steps/bloomberg-headlines.md): Bloomberg's free RSS feeds, read for their items
+# only; the articles they link are paywalled and never fetched.
+BLOOMBERG_FEEDS = ("markets", "economics", "businessweek")
+BLOOMBERG_URL = "https://feeds.bloomberg.com/{}/news.rss"
+
+
+class BloombergError(RuntimeError):
+    """A Bloomberg feed that did not answer, or answered with no readable items."""
+
+
+@dataclass(frozen=True)
+class FeedItem:
+    when: datetime
+    title: str
+    summary: str
+    link: str
+
+
+def fetch_bloomberg_feed(name: str, timeout: float = 30.0) -> bytes:
+    """One of ``BLOOMBERG_FEEDS`` as its RSS reply."""
+    request = urllib.request.Request(
+        BLOOMBERG_URL.format(name), headers={"User-Agent": "Mozilla/5.0 (rss reader)"}
+    )
+    try:
+        return _ask(request, timeout, "Bloomberg")
+    except NETWORK_FAILURE as exc:
+        raise BloombergError(f"Bloomberg {name}: {type(exc).__name__}") from None
+
+
+def parse_rss_items(payload: bytes) -> list[FeedItem]:
+    """The items of an RSS reply, each with its time (aware), title, summary and link, each text
+    on one line; an item with no title or no readable time is left out."""
+    try:
+        root = ET.fromstring(payload)
+    except ET.ParseError as exc:
+        raise BloombergError(f"not RSS: {exc}") from None
+    out = []
+    for item in root.iter("item"):
+        title = " ".join((item.findtext("title") or "").split())
+        try:
+            when = parsedate_to_datetime(item.findtext("pubDate") or "")
+        except (TypeError, ValueError):
+            continue
+        if title and when.tzinfo:
+            summary = " ".join((item.findtext("description") or "").split())
+            out.append(FeedItem(when, title, summary, (item.findtext("link") or "").strip()))
+    return out
