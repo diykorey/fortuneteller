@@ -1,0 +1,119 @@
+Step 69, step 2: the page's Germany part. Evidence, 2026-12-02.
+
+== Part 1: the Germany line as the page builds it ==
+uv run python -I render_basket4.py <published predictions index.html> <out dir> (text at the
+end), which runs the code's own germany_food(), long_run_months() and basket() for 2026-12-02
+and writes the page with them. true = a forecast line.
+[
+ [
+  "Food (CPI): up 0.4% over the 12 months to October 2026. Likely to be higher in October 2027 than in October 2026. Tested on 66 past years, the guess was right 56 times and wrong 10 times. It rose in 60 of 71 past years. The usual way: prices in general rise, so this says little of its own.",
+  true
+ ]
+]
+== Part 2: widths, measure-de.js in Chrome (text at the end) ==
+The page above served on localhost, in iframes 390 and 1280 px, light, then dark forced by
+copying the page's dark media rules into the frame (not the system setting). Per frame: the
+page's scrollWidth / clientWidth; elements in the Germany part with scrollWidth above
+clientWidth + 1; lines per part (forecast + rest):
+  390 light:  375 / 375, cut 0     390 dark:  375 / 375, cut 0
+  1280 light: 1265 / 1265, cut 0   1280 dark: 1265 / 1265, cut 0
+  us 4 + 51, uk 4 + 34, canada 23 + 17, germany 1 + 0 (its empty fold hidden)
+Each frame's page is 15 px narrower than the frame: its scroll bar. The intro measured read "went
+the same way", since "rose or fell together".
+
+== Part 3: the reader ==
+A fresh reader with no financial training, given the Germany intro (with 'went the same way',
+since changed to 'rose or fell together' for them) and its line. Their answers:
+1. Yes, a forecast is made: food prices will probably be higher in October 2027 than in October 2026.
+2. It covers the 12 months from October 2026 to October 2027.
+3. It is about something wider than one product. It covers food in German shops as a whole,
+   measured by the Consumer Price Index.
+4. Over the 12 months to October 2026, German food prices rose 0.4%.
+Not understood: how years are tested, and 66 against 71 (both explained in the page's general
+part above the basket, which the reader was not given); "the usual way" (explained there too);
+how CPI is worked out; "the same way" (now "rose or fell together"); what a central bank does.
+
+All four right.
+
+A second, fresh reader, given the final words ("rose or fell together") and the same line:
+1) Yes, a forecast is made: food prices will probably be higher in October 2027 than in October
+   2026, a plain guess of "up", with no figure for how much.
+2) It compares October 2026 and October 2027, one year apart.
+3) Food in German shops as a whole, not one product; before May 2018 the series included soft
+   drinks, coffee and tea.
+4) Over the 12 months to October 2026, German food prices rose 0.4%.
+Not understood: how years are tested, and 66 against 71; "the usual way"; why the two series
+agreeing matters (guessed: it justifies joining them). All four right.
+
+== Part 4: the owner's approval ==
+The words approved, as on the page:
+  Germany. Germany is the largest economy of the euro area, the countries that pay in euros. It
+  publishes no shop prices of single products, and its price index for each kind of food starts
+  too late to test, so there is one line: food in German shops as a whole, from its Consumer
+  Price Index (CPI), a number that rises and falls with what food costs. Until May 2018 the
+  figures are the OECD's, a group of governments that gathers their statistics, and they count
+  soft drinks, coffee and tea with food; since then they are the Bundesbank's, Germany's central
+  bank, for food alone. The two rose or fell together in each of the 10 years from 2008 to 2018.
+The Germany intro, as changed, and its line were printed in full in the console on
+2026-12-02; the owner answered "1" (yes, publish as written).
+
+== render_basket4.py ==
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
+uk, meta = cli.uk_food()
+ca, ca_meta = cli.canada_food()
+de, de_meta = cli.germany_food()
+meta |= de_meta
+meta |= ca_meta
+food = {**cli.food_prices(cli._fred_key("render")), **uk, **ca, **de}
+runs = []
+for name, months in food.items():
+    r = study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+kept = cli._read_rows(pub.parent / "basket.csv")
+lines = cli.basket(runs, kept, date(2026, 12, 2), meta)
+data["basket"] = [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+(out / "lines.json").write_text(json.dumps([(l["text"], "row" in l) for l in lines if l["market"].startswith("Germany: ")], indent=1))
+
+== measure-de.js ==
+// Run in Chrome on http://127.0.0.1:8772/w.html, the render's folder served by
+// python3 -m http.server: each frame of 390 and 1280 px, light, then dark forced by copying the
+// page's dark media rules into a style tag.
+const measure = async (w) => {
+  const out = [];
+  for (const dark of [false, true]) {
+    const f = document.createElement('iframe');
+    f.style.cssText = `width:${w}px;height:2400px;border:0`;
+    f.src = 'predicts/index.html?' + Math.random();
+    document.body.appendChild(f);
+    await new Promise(r => f.onload = r);
+    await new Promise(r => setTimeout(r, 800));
+    const d = f.contentDocument;
+    if (dark) {
+      let css = '';
+      for (const sh of d.styleSheets) for (const r of sh.cssRules) if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+      const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    }
+    const part = d.querySelector('[data-country="germany"]');
+    const e = d.documentElement;
+    const cut = [...part.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1);
+    const parts = [...d.querySelectorAll('#basket .country')].map(p => p.dataset.country + ' ' + p.querySelectorAll('.held li').length + '+' + p.querySelectorAll('.rest li').length + (p.hidden ? ' hidden' : ''));
+    out.push({w, dark, scroll: e.scrollWidth, client: e.clientWidth, germanyShown: !part.hidden, foldHidden: part.querySelector('details.more').hidden, cut: cut.length, parts});
+    f.remove();
+  }
+  return out;
+};
+document.body.innerHTML = '';
+JSON.stringify([...(await measure(390)), ...(await measure(1280))]);
