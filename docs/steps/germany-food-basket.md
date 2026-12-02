@@ -94,7 +94,7 @@ least 30 years, and far more often than a coin would be (p below 0.01). Everythi
 [`germany-food-basket-step1.txt`](germany-food-basket-step1.txt): the lines printed by `uv run
 fortuneteller forecasts` (part 1), and the recount printed by its script, `de_recount.py`, whose
 text is there too (part 2). The tests, `uv run pytest tests/test_germany_food_basket.py`, pass
-(3).
+(3). The command's last line counts every pair it prints: 163 pairs, 44 hold, 1.6 by chance.
 
 - **The join: 10 of 10 years the same way, ratio 1.00.** *Right*, against at least 9 and 0.9 to
   1.1.
@@ -107,7 +107,7 @@ text is there too (part 2). The tests, `uv run pytest tests/test_germany_food_ba
   - *The OECD series, from the OECD itself:* **fails as written.** 680 of FRED's 710 months equal
     the OECD's own download within 0.1 points, rescaled to FRED's 2010 = 100. The other 30, all
     2015-06 to 2018-05, differ by up to 0.47: FRED's copy is from before Germany's index was
-    revised over those years. Re-run on the OECD's revised months, the join is 10 of 10, ratio
+    revised over those years. Re-run on the OECD's revised months (part 2b), the join is 10 of 10, ratio
     1.00, and the verdict *holds up*, right 51 of 61. The Januaries 1995 to 2018 go the same way in
     FRED and the Bundesbank in 23 of 23, against at least 20.
   - *What the series covers:* the OECD's download names it *food and non-alcoholic beverages*;
