@@ -53,6 +53,12 @@ is.
   product's price shown as an example. A line reads, for instance, "*Fresh milk: milk, 2 litres,
   $5.50 in September 2026. Likely to cost more in October 2027 than in October 2026 …*". The
   forecast's months are the index's.
+  *Amended 2026-12-02, written with step 2's results; the change itself was built on 2026-12-01
+  (commit edfe897), before the reader test and the owner's approval, both given these words:*
+  the product follows "for example" ("*Fresh milk: for example milk, 2 litres, $5.50 …*"), so the
+  line does not read as that product's forecast. Three foods carry a shorter name than StatCan's:
+  *Fresh or frozen fish* and *Breakfast cereal and other cereal products* drop their brackets, and
+  *Other edible fats and oils* reads *Cooking oil and other fats*. The vectors are unchanged.
 
 ## The rule, fixed before anything is measured
 
@@ -91,8 +97,8 @@ is.
 
 **Step 1, 2026-12-01: 22 of 39 foods hold *up*, within 20 to 32.** Food bought in shops holds
 *up* too, so 23 lines get a forecast. *Holds* means the yearly guess (each year, the way most
-earlier years went) was right at least 60 times in 100 over at least 30 years, far more often than
-a coin. Everything below is in [`canada-food-basket-step1.txt`](canada-food-basket-step1.txt):
+earlier years went) was right at least 60 times in 100 over at least 30 years, and far more often
+than a coin would be (p below 0.01). Everything below is in [`canada-food-basket-step1.txt`](canada-food-basket-step1.txt):
 the verdicts and counts as printed by `uv run fortuneteller forecasts`, run after the spec merged
 (part 1); the recount as printed by its script, `ca_recount.py`, whose text is there too (part 2);
 and the shop check, by hand on 2026-12-01 (part 3). The tests, `uv run pytest tests/test_canada_food_basket.py`, pass (3).
@@ -135,6 +141,30 @@ and the shop check, by hand on 2026-12-01 (part 3). The tests, `uv run pytest te
   beef and margarine, expected to swing, hold. Step 2 puts the 23 forecasts on the page: 19 with
   a product's shop price as an example, and 4 (ice cream, confectionery, non-alcoholic beverages
   and food bought in shops) with the index's change over the last 12 months.
+
+**Step 2, 2026-12-02: the page's Canada part passes all three checks, with one word, *CPI*, left
+unexplained.** Everything below is in
+[`canada-food-basket-step2.txt`](canada-food-basket-step2.txt): the 40 lines as the page builds
+them on 2026-12-01, by the script `render_basket3.py`, run as `uv run python render_basket3.py
+<published predictions page> <out dir>`, whose text is there too (part 1); the widths (part 2); the
+reader's answers (part 3); and the approval (part 4). The tests, `uv run pytest
+tests/test_canada_food_basket.py`, pass (3).
+
+- **Widths, measured in Chrome:** the page scrolls exactly its frame's width, 375 of 375 px at 390
+  and 1265 of 1265 at 1280, light and dark (dark forced by applying the page's own dark rules),
+  and no text box is cut off (0 in each), by the script in part 2. The Canada
+  part shows 23 lines with a forecast first and 17 under the rest, as step 1's verdicts give.
+- **The reader, all four right:** fresh milk and bread forecast to cost more in October 2027 than
+  in October 2026, each about the kind of food and not the one product shown; food bought in shops
+  likewise, as an index; potatoes no forecast, the guess right 30 times and wrong 33. The reader
+  did not know *CPI* on the basket's line, which the Canada part does not explain; the other words
+  they asked about are explained in the page's general part, which they were not given; as the
+  bar asks, they were given the Canada part's intro and the four lines only.
+- **The owner approved the words**, printed in full in the console, on 2026-12-02.
+- **What it means in plain words:** the predictions page now forecasts 22 Canadian foods and food bought
+  in shops as a whole, each with a shop price as an example or the last year's change, and says
+  for the other 17 why there is no forecast. A reader new to it understood each line, but not
+  the letters *CPI* on the basket's line.
 
 ## How you know it is right
 

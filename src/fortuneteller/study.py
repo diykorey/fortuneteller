@@ -3338,14 +3338,14 @@ UK = "UK: "
 
 # Step 68 (docs/steps/canada-food-basket.md): each food's CPI index (its StatCan vector), and a
 # product whose current price is shown beside it as an example ("" where none fits); the list is
-# docs/steps/canada-food-items.csv.
+# docs/steps/canada-food-items.csv, three names shortened for the page.
 CANADA_FOOD = (
     ("Fresh or frozen beef", "v41690978", "Ground beef, per kilogram", "v1353834274"),
     ("Fresh or frozen pork", "v41690979", "Pork loin cuts, per kilogram", "v1353834275"),
     ("Fresh or frozen chicken", "v41690982", "Whole chicken, per kilogram", "v1353834277"),
     ("Ham and bacon", "v41690985", "Bacon, 500 grams", "v1353834280"),
     (
-        "Fresh or frozen fish (including portions and fish sticks)",
+        "Fresh or frozen fish",
         "v41690989",
         "Salmon, per kilogram",
         "v1458869929",
@@ -3361,7 +3361,7 @@ CANADA_FOOD = (
     ("Cookies and crackers", "v41691003", "Cookies and sweet biscuits, 300 grams", "v1458869911"),
     ("Rice and rice-based mixes", "v41691006", "White rice, 2 kilograms", "v1458869937"),
     (
-        "Breakfast cereal and other cereal products (excluding baby food)",
+        "Breakfast cereal and other cereal products",
         "v41691007",
         "Cereal, 400 grams",
         "v1353834328",
@@ -3391,7 +3391,7 @@ CANADA_FOOD = (
     ("Sugar and syrup", "v41691031", "White sugar, 2 kilograms", "v1353834330"),
     ("Confectionery", "v41691032", "", ""),
     ("Margarine", "v41691034", "Margarine, 907 grams", "v1458869921"),
-    ("Other edible fats and oils", "v41691035", "Canola oil, 3 litres", "v1458869910"),
+    ("Cooking oil and other fats", "v41691035", "Canola oil, 3 litres", "v1458869910"),
     ("Coffee", "v41691037", "Roasted or ground coffee, 340 grams", "v1353834333"),
     ("Tea", "v41691038", "Tea (20 bags)", "v1353834334"),
     ("Condiments, spices and vinegars", "v41691039", "Ketchup, 1 litre", "v1353834335"),

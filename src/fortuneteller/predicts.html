@@ -171,6 +171,18 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       <ul class="held"></ul>
       <details class="more"><summary></summary><ul class="rest"></ul></details>
     </div>
+    <div class="country" data-country="canada" hidden>
+      <h3>Canada</h3>
+      <p class="hint">Prices in Canadian dollars, from Statistics Canada, the Canadian government's
+      statistics office. Its shop prices of single products only start in 2017, too few years to
+      test. So each forecast is for a kind of food, such as fresh milk or bread, and is tested on
+      Statistics Canada's price index for that food: a number that rises and falls with what that
+      kind of food costs across Canada's shops, kept since 1985 or earlier. A product's latest
+      average price is shown beside it as an example; the forecast is not about that one product.
+      Where no product fits, the line gives the index's change over the last 12 months.</p>
+      <ul class="held"></ul>
+      <details class="more"><summary></summary><ul class="rest"></ul></details>
+    </div>
   </section>
   <footer>
     <span id="written"></span>
@@ -347,8 +359,9 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       return li;
     };
     document.querySelectorAll('#basket .country').forEach((part) => {
-      const uk = part.dataset.country === 'uk';
-      const mine = basket.filter((b) => b.market.startsWith('UK: ') === uk);
+      const prefix = { uk: 'UK: ', canada: 'Canada: ' };
+      const country = (b) => Object.keys(prefix).find((c) => b.market.startsWith(prefix[c])) || 'us';
+      const mine = basket.filter((b) => country(b) === part.dataset.country);
       if (!mine.length) return;
       const told = mine.filter((b) => b.forecast);
       told.forEach((b) => part.querySelector('.held').appendChild(item(b)));
