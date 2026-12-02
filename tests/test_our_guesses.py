@@ -542,6 +542,7 @@ def test_the_grounded_prompt_holds_the_record_and_the_news_prompt_does_not() -> 
         most=str(cli.GUESS_MAX),
         open=f"BRN week down to 2026-11-27: {kept[0]['statement']}",
         lessons="be careful",
+        headlines="(no headlines today)",
     )
     assert news == before
 
@@ -592,7 +593,7 @@ def test_the_evening_asks_both_and_a_failed_grounded_call_keeps_the_news_guesses
     # then both were asked, and the news guess is kept as the news guesser's
     rows = cli._read_rows(tmp_path / "predicts" / "our-guesses.csv")
     assert code == 0 and asked == ["news", "grounded"]
-    assert [(r["market"], r["guesser"], r["prompt"]) for r in rows] == [("BRN", "news", "news-1")]
+    assert [(r["market"], r["guesser"], r["prompt"]) for r in rows] == [("BRN", "news", "news-2")]
 
 
 def test_a_stored_row_without_a_guesser_is_the_news_guessers() -> None:
