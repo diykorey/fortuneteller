@@ -1218,11 +1218,35 @@ def canada_food(
 def germany_food(
     fetch_oecd: Callable[[str], bytes] = sources.fetch_oecd_prices,
     fetch: Callable[[str], bytes] = sources.fetch_bundesbank_series,
+    fetch_eurostat: Callable[[str], bytes] | None = None,
+) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
+    """Germany's food as a whole (step 69) and its kinds of food (step 72), each part left out
+    alone when its source does not answer."""
+    food, meta = germany_whole(fetch_oecd, fetch)
+    try:
+        kinds = sources.parse_eurostat_months(
+            (fetch_eurostat or sources.fetch_eurostat_hicp)("DE"),
+            [code for code, _ in study.GERMANY_KINDS],
+        )
+    except sources.EurostatError as exc:
+        print(f"food basket: Germany's kinds of food: {exc}", file=sys.stderr)
+        return food, meta
+    for code, name in study.GERMANY_KINDS:
+        if code not in kinds:
+            print(f"food basket: {study.GERMANY + name}: Eurostat sent no months", file=sys.stderr)
+            continue
+        food[study.GERMANY + name] = kinds[code]
+        meta[study.GERMANY + name] = year_change(kinds[code])
+    return food, meta
+
+
+def germany_whole(
+    fetch_oecd: Callable[[str], bytes], fetch: Callable[[str], bytes]
 ) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
     """Step 69 (docs/steps/germany-food-basket.md): German food as a whole by month, the OECD's
     index joined forward by the Bundesbank's where the join check passes and the OECD's alone
     where not; with the join and the latest 12-month change. A source that does not answer is
-    named on stderr and Germany is left out."""
+    named on stderr and the line is left out."""
     oecd_key, bundesbank_key, name = study.GERMANY_FOOD
     try:
         oecd = [
@@ -3005,7 +3029,7 @@ def basket_words(line: Mapping[str, object]) -> str:
         now = f"{name}: ${float(str(price)):.2f} in {_plain_month(latest)}."
     up, down = int(str(line["up"])), int(str(line["down"]))
     right, called = int(str(line["right"])), int(str(line["called"]))
-    kind = str(line["market"]).startswith(study.CANADA)
+    kind = str(line["market"]).startswith((study.CANADA, study.GERMANY))
     its = "It" if index else "Its prices" if kind else "Its price"
     rose = f"{its} rose in {up} of {up + down} past years."
     if line.get("joined") is False and str(line["market"]).startswith(study.GERMANY):
