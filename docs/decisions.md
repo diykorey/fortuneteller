@@ -11,6 +11,15 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-02: Bloomberg's headlines for the evening's guesses, by the owner
+
+**What:** each evening the news guesser is given the day's items of Bloomberg's free RSS feeds
+(Markets, Economics, Businessweek) before it searches; its guesses become prompt version
+`news-2`. Chosen daily over a weekly Businessweek run. **Why:** Bloomberg is one of the leading
+sources of business news; the guesser's own searches leaned on smaller sites. Its articles are
+paywalled, so only the feeds are read, and a guess links a free report of the same news where one
+exists. **Retires:** nothing; `news-1`'s record stays. **Where:** [step 71](steps/bloomberg-headlines.md).
+
 ## 2026-12-02: One feature checklist for every country's food basket, by the owner
 
 **What:** each country's food basket is held to one list of features, in
