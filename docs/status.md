@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 72: Germany's kinds of food** ([the spec](steps/germany-foods.md)), done 2026-12-02. Nine
+kinds of food from Eurostat on Germany's part, each with the year's change and no forecast
+before 2031 (25 tested years at most, 30 needed).
+
 **Step 69: Germany's food basket** ([the spec](steps/germany-food-basket.md)), done 2026-12-02.
 German food as a whole, the OECD's index from 1955 joined to the Bundesbank's from 2018, holds
 *up*, right 56 of 66; no free source has each kind of food long enough. The page's Germany part
@@ -88,10 +92,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 72: Germany's kinds of food** ([the spec](steps/germany-foods.md)): nine kinds of food
-  from Eurostat, each with the year's change and no forecast yet, under Germany's food as a
-  whole. From the owner's ask of 2026-12-02 to cover the checklist's gaps. Next: step 1, the
-  nine lines.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1
