@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-02 | Step 72: Germany's nine kinds of food from Eurostat on the page, each with the year's change and no forecast yet; recount, widths, a no-finance reader and the owner's approval pass | [#540](https://github.com/diykorey/fortuneteller/pull/540) |
 | 2026-12-02 | Step 72's spec: Germany's nine kinds of food from Eurostat's HICP, from 1996, shown with the year's change and no forecast yet | [#539](https://github.com/diykorey/fortuneteller/pull/539) |
 | 2026-12-02 | Step 71, step 1: Bloomberg's headlines of the last 24 hours in the news guesser's prompt (41 that day, counted apart from the code); its guesses kept as `news-2` | [#537](https://github.com/diykorey/fortuneteller/pull/537) |
 | 2026-12-02 | Step 71's spec: Bloomberg's free headlines (Markets, Economics, Businessweek) for the evening's news guesser, its guesses kept as `news-2` | [#536](https://github.com/diykorey/fortuneteller/pull/536) |

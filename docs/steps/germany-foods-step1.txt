@@ -1,0 +1,136 @@
+Step 72: Germany's kinds of food. Evidence, 2026-12-02.
+
+== Part 1: the recount, apart from the code: python3 -I de_kinds.py de.json
+(de.json: curl -s "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=DE&unit=I25&sinceTimePeriod=1996-01", 2026-12-02)
+CP0111 | Cereals and cereal products (ND) | 370 months | Oct 2026 on Oct 2025: +1.0% | spans 30, called 25, rose 27
+CP0112 | Live animals, and meat and other parts of slaughtered land animals (ND) | 370 months | Oct 2026 on Oct 2025: -0.2% | spans 30, called 23, rose 22
+CP0113 | Fish and other seafood (ND) | 370 months | Oct 2026 on Oct 2025: +4.2% | spans 30, called 25, rose 29
+CP0114 | Milk, other dairy products and eggs (ND) | 370 months | Oct 2026 on Oct 2025: -2.2% | spans 30, called 20, rose 16
+CP0115 | Oils and fats (ND) | 370 months | Oct 2026 on Oct 2025: -9.3% | spans 30, called 20, rose 16
+CP0116 | Fruits and nuts (ND) | 370 months | Oct 2026 on Oct 2025: -2.0% | spans 29, called 24, rose 22
+CP0117 | Vegetables, tubers, plantains, cooking bananas and pulses (ND) | 370 months | Oct 2026 on Oct 2025: +8.8% | spans 30, called 25, rose 19
+CP0118 | Sugar, confectionery and desserts (ND) | 370 months | Oct 2026 on Oct 2025: +0.3% | spans 30, called 25, rose 28
+CP0119 | Ready-made food and other food products (ND) | 370 months | Oct 2026 on Oct 2025: +1.1% | spans 30, called 25, rose 26
+
+== Part 2: the code on the same reply: germany_food with that reply, long_run_months and basket_words
+CP0111 | too few 25 | Bread and cereals: up 1.0% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 27 of 30 past years.
+CP0112 | too few 23 | Meat: down 0.2% over the 12 months to October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its prices rose in 22 of 30 past years.
+CP0113 | too few 25 | Fish and seafood: up 4.2% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 29 of 30 past years.
+CP0114 | too few 20 | Milk, cheese and eggs: down 2.2% over the 12 months to October 2026. No forecast: only 20 past years could be tested, and 30 are needed. Its prices rose in 16 of 30 past years.
+CP0115 | too few 20 | Oils and fats: down 9.3% over the 12 months to October 2026. No forecast: only 20 past years could be tested, and 30 are needed. Its prices rose in 16 of 30 past years.
+CP0116 | too few 24 | Fruit and nuts: down 2.0% over the 12 months to October 2026. No forecast: only 24 past years could be tested, and 30 are needed. Its prices rose in 22 of 29 past years.
+CP0117 | too few 25 | Vegetables, potatoes, beans and lentils: up 8.8% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 19 of 30 past years.
+CP0118 | too few 25 | Sugar, sweets and desserts: up 0.3% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 28 of 30 past years.
+CP0119 | too few 25 | Ready meals and other foods: up 1.1% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 26 of 30 past years.
+
+== Part 3: by hand, Eurostat's SDMX interface (a second way in), October 2025 and 2026
+curl -s "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_minr/M.I25.<code>.DE?startPeriod=2025-10&endPeriod=2026-10&format=SDMX-CSV"
+  CP0117: 95.49 -> 103.91, +8.8%    CP0119: 100.07 -> 101.14, +1.1%
+
+== Part 4: the page, measured in Chrome (render_all.py on the published page's data, served on
+localhost; dark forced by the page's own dark rules; the Germany part's details opened)
+  390 light/dark: 375/375, forecast 1, fold 9 "The other 9, with no forecast and why", cut 0
+  1280 light/dark: 1265/1265, the same, cut 0
+
+== Part 5: the reader
+A fresh reader with no financial training, given the intro and the vegetables (then named
+'Vegetables, potatoes and pulses') and ready meals lines: (1) no forecast for vegetables; (2)
+only 25 years could be tested where 30 are needed, the figures starting in 1996; (3) up 8.8%
+over the 12 months to October 2026; (4) from Eurostat. All four right. Not understood: 25
+against 30 (the page's general part explains it), why the 2008-2018 agreement matters, and
+'pulses', since 'beans and lentils'.
+
+== Part 6: the owner's approval
+The intro and the nine lines printed in full in the console on 2026-12-02; the owner answered
+"1" (yes, publish as written).
+
+== Part 7: tests: uv run pytest tests/test_germany_foods.py tests/test_germany_food_basket.py
+8 passed in 0.05s
+
+== de_kinds.py
+"""Step 72's recount, apart from the code: python3 -I de_kinds.py <saved Eurostat reply>
+Each 2018 COICOP food group CP0111..CP0119: Eurostat's own label, months, the change of October
+2026 on October 2025, and the yearly test (12-month spans from the first month, gaps and zero
+changes left out, the first 5 only start the count, a tie calls nothing)."""
+import json, sys
+j = json.load(open(sys.argv[1]))
+lab = j["dimension"]["coicop18"]["category"]
+tix = j["dimension"]["time"]["category"]["index"]
+nt = j["size"][j["id"].index("time")]
+for code in sorted(c for c in lab["index"] if c.startswith("CP011") and len(c) == 6):
+    s = {t: j["value"][str(lab["index"][code] * nt + i)] for t, i in tix.items() if str(lab["index"][code] * nt + i) in j["value"]}
+    ch = (s["2026-10"] / s["2025-10"] - 1) * 100
+    first = min(s); y, m = int(first[:4]), first[5:]
+    moves = []
+    while f"{y + 1}-{m}" <= max(s):
+        a, b = s.get(f"{y}-{m}"), s.get(f"{y + 1}-{m}")
+        if a is not None and b is not None and b != a:
+            moves.append(b > a)
+        y += 1
+    called = 0
+    for i, up in enumerate(moves):
+        u = sum(moves[:i])
+        if i >= 5 and u != i - u:
+            called += 1
+    print(f"{code} | {lab['label'][code]} | {len(s)} months | Oct 2026 on Oct 2025: {ch:+.1f}% | spans {len(moves)}, called {called}, rose {sum(moves)}")
+
+== render_all.py
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
+uk, meta = cli.uk_food()
+ca, ca_meta = cli.canada_food()
+de, de_meta = cli.germany_food()
+meta |= de_meta
+meta |= ca_meta
+us = cli.food_prices(cli._fred_key("render"))
+meta |= cli.us_food_changes(us)
+food = {**us, **uk, **ca, **de}
+runs = []
+for name, months in food.items():
+    r = study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+kept = cli._read_rows(pub.parent / "basket.csv")
+lines = cli.basket(runs, kept, date(2026, 12, 2), meta)
+data["basket"] = [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+(out / "lines.json").write_text(json.dumps([(l["market"], l["text"], "row" in l) for l in lines], indent=1))
+
+== measure-kinds.js, run in Chrome on http://127.0.0.1:8774/w.html (the render's folder served)
+const measure = async (w) => {
+  const out = [];
+  for (const dark of [false, true]) {
+    const f = document.createElement('iframe');
+    f.style.cssText = `width:${w}px;height:2400px;border:0`;
+    f.src = 'predicts/index.html?' + Math.random();
+    document.body.appendChild(f);
+    await new Promise(r => f.onload = r);
+    await new Promise(r => setTimeout(r, 800));
+    const d = f.contentDocument;
+    if (dark) {
+      let css = '';
+      for (const sh of d.styleSheets) for (const r of sh.cssRules) if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+      const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    }
+    const part = d.querySelector('[data-country="germany"]');
+    part.querySelectorAll('details').forEach(x => x.open = true);
+    await new Promise(r => setTimeout(r, 200));
+    const e = d.documentElement;
+    const cut = [...part.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1).length;
+    out.push({w, dark, page: `${e.scrollWidth}/${e.clientWidth}`, held: part.querySelectorAll('.held li').length, rest: part.querySelectorAll('.rest li').length, summary: part.querySelector('summary').textContent, cut});
+    f.remove();
+  }
+  return out;
+};
+document.body.innerHTML = '';
+JSON.stringify([...(await measure(390)), ...(await measure(1280))]);

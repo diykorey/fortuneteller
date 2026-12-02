@@ -68,6 +68,31 @@ Written 2026-12-02. Nothing is forecast here, so the only outcome is what the pa
 | 1 | The nine lines | Tests: a reply in Eurostat's JSON shape read into nine series; a failed call leaves them out and named; a line reads "*name*: up *x*% over the 12 months to *month*. No forecast: only *n* past years could be tested, and 30 are needed. …", as other too-few lines do. The real reply's nine lines, their verdicts and changes printed against the recount, each within 0.1 point, each page name beside Eurostat's label. |
 | 2 | The page | At 390 and 1280 px, light and dark, the page's `scrollWidth` equals its `clientWidth` and no element in the Germany part has `scrollWidth` above its `clientWidth` + 1; a fresh no-finance reader, given the intro and the vegetables and ready meals lines, says rightly that there is no forecast, why, and the year's change; the owner approves the words, printed in full. The checklist: row 2 for Germany becomes "partly: 9 kinds, no forecast until 2031", row 10 "✓". |
 
+## Results
+
+**Steps 1 and 2, 2026-12-02: done; the nine kinds are on Germany's part, as expected.**
+Everything below is in [`germany-foods-step1.txt`](germany-foods-step1.txt), with its scripts.
+
+- **The expected outcome, met:** nine lines, each *too few*, none with a forecast. Called: 25 for
+  bread and cereals, fish, vegetables, sugar and ready meals; 24 for fruit (29 spans, one
+  unchanged); 23 for meat; 20 for milk and for oils (ties). Each 370 months, none missing.
+- **The recount, met:** `de_kinds.py`, apart from the code, gives the same year's change to 0.1
+  point for all nine (October 2026 on October 2025: from oils' −9.3% to vegetables' +8.8%), the
+  same called and the same years risen; each page name stands beside Eurostat's own label, and
+  each label matches its name (part 1 against part 2).
+- **By hand, met:** Eurostat's SDMX interface, a second way in, gives vegetables 95.49 and 103.91
+  (+8.8%) and ready meals 100.07 and 101.14 (+1.1%), as the lines say. *Amended 2026-12-02, at
+  results:* the SDMX interface stands in for the data browser page, which needs a browser.
+- **The page, met:** 375 of 375 px at 390 and 1265 of 1265 at 1280, light and dark, nothing in
+  the Germany part cut off (`measure-kinds.js`); one forecast and the fold "The other 9, with no
+  forecast and why".
+- **The reader, met:** no forecast for vegetables, why, up 8.8%, from Eurostat: all four right.
+  "Pulses", unknown to them, became "beans and lentils".
+- **The owner approved the words,** printed in full, on 2026-12-02.
+- **What it means in plain words:** Germany's part now shows nine kinds of food with last
+  year's change, such as vegetables up 8.8% and oils down 9.3%; none can be forecast before
+  2031.
+
 ## How you know it is right
 
 - **The recount:** `de_kinds.py` reads the saved reply without the code's parser and gives each
