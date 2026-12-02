@@ -381,3 +381,76 @@ def test_a_basket_line_says_its_price_and_its_forecast_or_why_none() -> None:
     assert cpi["text"].startswith(
         "Food at home (CPI): index 312.3 in October 2026. Likely to be higher in October 2027"
     )
+
+
+def test_a_us_cpi_line_says_the_years_change_not_its_index() -> None:
+    # given food at home's index over 13 months, up 2.7% on the year, and a product's price
+    months = [DailyClosingPrice(date(2025, m, 1), 300.0) for m in range(10, 13)]
+    months += [DailyClosingPrice(date(2026, m, 1), 300.0) for m in range(1, 10)]
+    months += [DailyClosingPrice(date(2026, 10, 1), 308.1)]
+    food = {"Food at home (CPI)": months, "Eggs, a dozen": months}
+    run = {
+        "market": "Food at home (CPI)",
+        "verdict": "holds",
+        "now": "up",
+        "up": 60,
+        "down": 9,
+        "right": 58,
+        "called": 64,
+        "first": "1952-01-01",
+        "latest": "2026-10-01",
+        "price": 308.1,
+    }
+
+    # when the US lines' changes are worked out and its line written
+    meta = cli.us_food_changes(food)
+    (line,) = cli.basket([run], [], date(2026, 12, 2), meta)
+
+    # then only the CPI line has a change, and its line gives it in place of the index
+    assert meta == {"Food at home (CPI)": {"change": 2.7}}
+    assert line["text"].startswith(
+        "Food at home (CPI): up 2.7% over the 12 months to October 2026. Likely to be higher"
+    )
+
+
+def test_a_years_change_skips_a_month_missing_a_year_before() -> None:
+    # given months from 2025-09 to 2026-10 with 2025-10 missing
+    months = [DailyClosingPrice(date(2025, 9, 1), 100.0)]
+    months += [DailyClosingPrice(date(2025, m, 1), 101.0) for m in (11, 12)]
+    months += [DailyClosingPrice(date(2026, m, 1), 102.0) for m in range(1, 9)]
+    months += [
+        DailyClosingPrice(date(2026, 9, 1), 103.0),
+        DailyClosingPrice(date(2026, 10, 1), 104.0),
+    ]
+
+    # when the year's change is worked out
+    got = cli.year_change(months)
+
+    # then it is September's on September, named, not October's on September
+    assert got == {"change": 3.0, "change_month": "2026-09-01"}
+
+
+def test_a_line_whose_change_is_older_says_why() -> None:
+    # given a CPI line in October 2026 whose change is September's
+    line = {
+        "market": "Food at home (CPI)",
+        "latest": "2026-10-01",
+        "price": 322.9,
+        "change": 1.8,
+        "change_month": "2026-09-01",
+        "up": 67,
+        "down": 11,
+        "right": 60,
+        "called": 69,
+        "verdict": "too few",
+    }
+
+    # when its words are written
+    text = cli.basket_words(line)
+
+    # then it names the month of its change and the missing month
+    assert text.startswith(
+        "Food at home (CPI): up 1.8% over the 12 months to September 2026. October 2026's figure"
+        " is out, but there is none for October 2025, so its change over the year cannot be"
+        " worked out."
+    )
