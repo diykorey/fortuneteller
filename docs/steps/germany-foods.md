@@ -6,9 +6,8 @@
 
 ## The goal
 
-**In plain words:** the Germany part of the predictions page shows nine kinds of food (bread and
-cereals, meat, fish, milk and eggs, oils and fats, fruit, vegetables, sugar and sweets, ready
-meals), each with how much its prices changed over the last year and why it has no forecast yet.
+**In plain words:** the Germany part of the predictions page shows nine kinds of food, each with
+how much its prices changed over the last year and why it has no forecast yet.
 
 At the end: nine lines under Germany's food as a whole, each from Eurostat's HICP for Germany,
 folded with "why" as other countries' lines without a forecast are.
@@ -20,13 +19,23 @@ folded with "why" as other countries' lines without a forecast are.
   free API answered with all nine from 1996-01 to 2026-10, 370 months each, none missing
   ([evidence](germany-foods-spec.txt)). Step 69 named Eurostat's older dataset (from 1996, about
   25 forecasts); this one starts the same month.
-- **Too few years to forecast, and why it is still worth showing.** On the yearly grid from
-  1996-01 there are 30 spans to 2026-01; the first 5 only start the count, so at most 25 are
-  called, where 30 are needed. Each line says so, as the US and UK lines with short series do.
-  The first forecast can come around 2031. The line still gives what a reader can use now: the
-  year's change, matched by date (as [#535](https://github.com/diykorey/fortuneteller/pull/535)
-  does).
-- **The page.** The nine lines go in Germany's fold, "The other 9, with no forecast and why". The
+- **The nine and their page names,** each Eurostat's label made plain, kept as wide as the label:
+  `CP0111` Bread and cereals; `CP0112` Meat; `CP0113` Fish and seafood; `CP0114` Milk, cheese
+  and eggs; `CP0115` Oils and fats; `CP0116` Fruit and nuts; `CP0117` Vegetables, potatoes and
+  pulses; `CP0118` Sugar, sweets and desserts; `CP0119` Ready meals and other foods.
+- **Too few years to forecast, and why it is still worth showing.** The test is
+  [step 65's](food-basket.md) over the year: 12-month spans on a fixed grid from the first month
+  (the *yearly grid*), the first 5 only start the count, and a forecast needs at least 30 called
+  (*too few* below that: the verdict word of `study.long_run_months`, not the glossary's event
+  sense). From 1996-01 there are 30 spans to 2026-01, so 25 are called, fewer by one for each
+  tie (a tie calls nothing). One span is added each January: 30 called needs the span to
+  2031-01, read in early 2031. Each line says why, as the US and UK lines with short series do.
+- **The year's change:** the latest month's index over the same month a year before, minus one,
+  in percent to 0.1, matched by date; where that month a year before is missing, the latest
+  month that has one, named, as `year_change` does since
+  [#535](https://github.com/diykorey/fortuneteller/pull/535) (the US lines).
+- **The page.** The nine lines go in Germany's fold, the folded list each country part keeps
+  under its forecasts, headed "The other 9, with no forecast and why". The
   intro's sentence "its price index for each kind of food starts too late to test, so there is
   one line" changes to say the kinds are shown without a forecast; the new words are printed in
   full for the owner before publishing.
@@ -36,11 +45,15 @@ folded with "why" as other countries' lines without a forecast are.
 
 Written 2026-12-02. Nothing is forecast here, so the only outcome is what the page says.
 
-- **Expected outcome:** nine lines, each *too few* with at most 25 called, none with a forecast;
-  each line's year's change equals the one the recount (`de_kinds.py`, apart from the code)
-  works out from the same reply, to 0.1 point.
-- If any of the nine has a gap or fewer months than expected, Results names it and the line
-  shows what the code gives.
+- **Expected outcome:** nine lines, each *too few* with 25 called less its ties, none with a
+  forecast; each line's year's change equals the one the recount works out from the same reply,
+  to 0.1 point, for October 2026 on October 2025.
+- **The recount,** `de_kinds.py`, written for this step and shown in the evidence: it reads the
+  saved reply with its own code, prints for each code Eurostat's own label, its months, its
+  year's change and its spans, without the code's table of page names. So a page name set
+  against the wrong code shows as a label that does not match.
+- If any of the nine has fewer than 370 months or a gap, Results names it and the line shows
+  what the code gives.
 
 ## What this step does not do
 
@@ -51,15 +64,15 @@ Written 2026-12-02. Nothing is forecast here, so the only outcome is what the pa
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The nine lines | Tests: a reply in Eurostat's JSON shape read into nine series; a failed call leaves them out and named; each line's words. The real reply's nine lines, their verdicts and changes printed against the recount. |
-| 2 | The page | 390 and 1280 px, light and dark, nothing cut off; a no-finance reader given the intro and two lines; the owner's approval of the words, printed in full. The checklist's row 2 updated. |
+| 1 | The nine lines | Tests: a reply in Eurostat's JSON shape read into nine series; a failed call leaves them out and named; a line reads "*name*: up *x*% over the 12 months to *month*. No forecast: only *n* past years could be tested, and 30 are needed. …", as other too-few lines do. The real reply's nine lines, their verdicts and changes printed against the recount, each within 0.1 point, each page name beside Eurostat's label. |
+| 2 | The page | At 390 and 1280 px, light and dark, the page's `scrollWidth` equals its `clientWidth` and no element in the Germany part has `scrollWidth` above its `clientWidth` + 1; a fresh no-finance reader, given the intro and the vegetables and ready meals lines, says rightly that there is no forecast, why, and the year's change; the owner approves the words, printed in full. The checklist: row 2 for Germany becomes "partly: 9 kinds, no forecast until 2031", row 10 "✓". |
 
 ## How you know it is right
 
 - **The recount:** `de_kinds.py` reads the saved reply without the code's parser and gives each
   kind's months, its year's change and its span count; they equal the code's.
-- **By hand:** one kind's October 2026 and October 2025 values read off Eurostat's own data
-  browser page, and the change worked out from them.
+- **By hand:** two kinds' (vegetables and ready meals) October 2026 and October 2025 values read
+  off Eurostat's own data browser page, and the change worked out from them.
 
 ## Technical details
 
