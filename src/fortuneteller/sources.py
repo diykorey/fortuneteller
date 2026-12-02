@@ -165,6 +165,94 @@ def parse_statcan_vectors(payload: bytes) -> dict[str, list[DailyClosingPrice]]:
     return out
 
 
+# The OECD (step 69, docs/steps/germany-food-basket.md)
+
+
+OECD_PRICES_URL = (
+    "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/"
+)
+
+
+class OecdError(RuntimeError):
+    """The OECD gave no usable series."""
+
+
+def fetch_oecd_prices(key: str, timeout: float = 90.0) -> bytes:
+    """One series of the OECD's prices dataset as its CSV reply; ``key`` is its key, such as
+    DEU.M.N.CPI.IX.CP01.N._Z for Germany's food and non-alcoholic beverages."""
+    request = urllib.request.Request(
+        f"{OECD_PRICES_URL}{key}?startPeriod=1950&format=csv",
+        headers={"User-Agent": "fortuneteller"},
+    )
+    try:
+        return _ask(request, timeout, "OECD")
+    except NETWORK_FAILURE as exc:
+        raise OecdError(f"OECD: {type(exc).__name__}") from None
+
+
+def parse_oecd_months(payload: bytes) -> list[DailyClosingPrice]:
+    """The months of an OECD CSV reply, oldest first; a month with no value is left out."""
+    rows = payload.decode("utf-8-sig").splitlines()
+    try:
+        head = rows[0].split(",")
+        when, value = head.index("TIME_PERIOD"), head.index("OBS_VALUE")
+    except (IndexError, ValueError):
+        raise OecdError("OECD: unreadable reply") from None
+    out = []
+    for row in rows[1:]:
+        cells = row.split(",")
+        try:
+            out.append(
+                DailyClosingPrice(date.fromisoformat(cells[when] + "-01"), float(cells[value]))
+            )
+        except (IndexError, ValueError):
+            continue
+    if not out:
+        raise OecdError("OECD: no months in the reply")
+    return sorted(out, key=lambda c: c.day)
+
+
+# The Bundesbank (step 69, docs/steps/germany-food-basket.md)
+
+
+BUNDESBANK_URL = "https://api.statistiken.bundesbank.de/rest/data/"
+
+
+class BundesbankError(RuntimeError):
+    """The Bundesbank gave no usable series."""
+
+
+def fetch_bundesbank_series(key: str, timeout: float = 60.0) -> bytes:
+    """One Bundesbank series as its CSV reply; ``key`` is its flow and key, such as
+    BBDP1/M.DE.N.VPI.C.C2C011.I20.A."""
+    request = urllib.request.Request(
+        f"{BUNDESBANK_URL}{key}?format=csv&lang=en", headers={"User-Agent": "fortuneteller"}
+    )
+    try:
+        return _ask(request, timeout, "Bundesbank")
+    except NETWORK_FAILURE as exc:
+        raise BundesbankError(f"Bundesbank: {type(exc).__name__}") from None
+
+
+def parse_bundesbank_months(payload: bytes) -> list[DailyClosingPrice]:
+    """The months of a Bundesbank CSV reply, oldest first; a month with no value, or one marked
+    *Estimated value* (its early figure), is left out."""
+    out = []
+    for row in payload.decode("utf-8-sig").splitlines():
+        cells = row.split(",")
+        if len(cells) < 2 or not re.fullmatch(r"\d{4}-\d{2}", cells[0]):
+            continue
+        if not cells[1].strip() or (len(cells) > 2 and cells[2].strip()):
+            continue
+        try:
+            out.append(DailyClosingPrice(date.fromisoformat(cells[0] + "-01"), float(cells[1])))
+        except ValueError:
+            continue
+    if not out:
+        raise BundesbankError("Bundesbank: no months in the reply")
+    return sorted(out, key=lambda c: c.day)
+
+
 # FRED
 
 

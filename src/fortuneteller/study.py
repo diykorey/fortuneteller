@@ -3402,19 +3402,29 @@ CANADA_FOOD = (
 )
 CANADA_FOOD_BASKET = ("v41690975", "Canada: Food bought in shops (CPI)")
 CANADA = "Canada: "
+GERMANY_FOOD = (
+    "DEU.M.N.CPI.IX.CP01.N._Z",
+    "BBDP1/M.DE.N.VPI.C.C2C011.I20.A",
+    "Germany: Food (CPI)",
+)
+GERMANY_OECD_LAST = date(2018, 5, 1)
+GERMANY = "Germany: "
+GERMANY_JOIN = (2008, 2018)
 JOIN_FROM, JOIN_TO = 2015, 2025
 JOIN_AGREE, JOIN_RATIO = 8, (0.75, 4 / 3)
 
 
 def join_check(
-    own: Sequence[DailyClosingPrice], index: Sequence[DailyClosingPrice]
+    own: Sequence[DailyClosingPrice],
+    index: Sequence[DailyClosingPrice],
+    span: tuple[int, int] = (JOIN_FROM, JOIN_TO),
 ) -> tuple[int, int, float | None, bool]:
-    """Step 67's check of an item against its index: the January-to-January years from 2015 to
-    2025 that both have, how many went the same way (a change of 0 on either side does not), the
+    """Step 67's check of an item against its index: the January-to-January years in ``span``
+    (2015 to 2025 unless given; step 69's Germany uses 2008 to 2018) that both have, how many went the same way (a change of 0 on either side does not), the
     ratio of the item's rise to the index's over those years, and whether the join passes."""
     a = {c.day.year: c.price for c in own if c.day.month == 1}
     b = {c.day.year: c.price for c in index if c.day.month == 1}
-    years = [y for y in range(JOIN_FROM, JOIN_TO) if {y, y + 1} <= a.keys() & b.keys()]
+    years = [y for y in range(*span) if {y, y + 1} <= a.keys() & b.keys()]
     same = sum(1 for y in years if (a[y + 1] - a[y]) * (b[y + 1] - b[y]) > 0)
     ratio = None
     if years:
