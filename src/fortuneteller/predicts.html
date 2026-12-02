@@ -188,6 +188,19 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       <ul class="held"></ul>
       <details class="more"><summary></summary><ul class="rest"></ul></details>
     </div>
+    <div class="country" data-country="germany" hidden>
+      <h3>Germany</h3>
+      <p class="hint">Germany is the largest economy of the euro area, the countries that pay in
+      euros. It publishes no shop prices of single products, and its price index for each kind of
+      food starts too late to test, so there is one line: food in German shops as a whole, from
+      its Consumer Price Index (CPI), a number that rises and falls with what food costs. Until
+      May 2018 the figures are the OECD's, a group of governments that gathers their statistics,
+      and they count soft drinks, coffee and tea with food; since then they are the Bundesbank's,
+      Germany's central bank, for food alone. The two went the same way in each of the 10 years
+      from 2008 to 2018.</p>
+      <ul class="held"></ul>
+      <details class="more"><summary></summary><ul class="rest"></ul></details>
+    </div>
   </section>
   <footer>
     <span id="written"></span>
@@ -384,7 +397,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       return li;
     };
     document.querySelectorAll('#basket .country').forEach((part) => {
-      const prefix = { uk: 'UK: ', canada: 'Canada: ' };
+      const prefix = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ' };
       const country = (b) => Object.keys(prefix).find((c) => b.market.startsWith(prefix[c])) || 'us';
       const mine = basket.filter((b) => country(b) === part.dataset.country);
       if (!mine.length) return;
@@ -393,6 +406,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       mine.filter((b) => !b.forecast).forEach((b) => part.querySelector('.rest').appendChild(item(b)));
       part.querySelector('summary').textContent =
         'The other ' + (mine.length - told.length) + ', with no forecast and why';
+      part.querySelector('details.more').hidden = mine.length === told.length;
       part.hidden = false;
     });
     document.getElementById('basket').hidden = false;

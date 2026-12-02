@@ -4312,11 +4312,9 @@ def stated_forecasts(
         "stated": [{k: v for k, v in t.items() if k != "row"} for t in told],
         "tally": forecast_tally(rows),
         "kept_since": rows[0]["stated"] if rows else None,
-        # Step 69's Germany line waits for its step 2, the page's Germany part and the owner's words.
         "basket": [
             {k: v for k, v in line.items() if k != "row"} | {"forecast": "row" in line}
             for line in lines
-            if not str(line["market"]).startswith(study.GERMANY)
         ],
         "basket_tally": forecast_tally(kept),
     }
