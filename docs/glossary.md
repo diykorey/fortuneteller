@@ -709,6 +709,11 @@ Terms are grouped by what they are about, alphabetical within each group.
 
 ## Data sources
 
+- **RSS feed** — a web address that lists a site's latest items in a fixed format (XML), for
+  programs to read; no account needed.
+- **Bloomberg's RSS feeds** — *added 2026-12-02* ([step 71](steps/bloomberg-headlines.md)):
+  Bloomberg's free lists of its latest stories (Markets, Economics, Businessweek), each a headline,
+  a short summary, a link and a time. The articles behind the links are paywalled.
 - **BLS** (Bureau of Labor Statistics) — the US agency that publishes CPI and Non-Farm Payrolls.
 - **CPIAUCSL** — the **FRED series ID** for seasonally adjusted headline US CPI. The MVP's source
   for actuals.
