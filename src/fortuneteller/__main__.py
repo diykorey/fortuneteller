@@ -1086,6 +1086,32 @@ def home_prices(fred_key: str, series: str = study.HOME_SERIES) -> list[sources.
     return [sources.DailyClosingPrice(d, v) for d, v in sources.parse_series(payload)]
 
 
+def year_change(months: Sequence[sources.DailyClosingPrice]) -> dict[str, object]:
+    """The change on the same month a year before, in percent, as a food basket line's ``change``,
+    for the latest month that has one, named in ``change_month`` when it is not the latest month
+    (as where a month is missing); nothing where no month has one."""
+    price = {m.day: m.price for m in months}
+    for m in reversed(months):
+        before = price.get(m.day.replace(year=m.day.year - 1))
+        if before:
+            got: dict[str, object] = {"change": round((m.price / before - 1) * 100, 1)}
+            if m.day != months[-1].day:
+                got["change_month"] = m.day.isoformat()
+            return got
+    return {}
+
+
+def us_food_changes(
+    food: Mapping[str, Sequence[sources.DailyClosingPrice]],
+) -> dict[str, dict[str, object]]:
+    """The US CPI lines' 12-month change, so they say how much food rose rather than an index."""
+    return {
+        name: year_change(food[name])
+        for _, name in study.FOOD_SERIES
+        if name.endswith("(CPI)") and name in food and year_change(food[name])
+    }
+
+
 def food_prices(fred_key: str) -> dict[str, list[sources.DailyClosingPrice]]:
     """Step 65 (docs/steps/food-basket.md): each item of the food basket by month, keyed by its
     plain name; an item FRED does not answer is named on stderr and left out."""
@@ -1184,10 +1210,8 @@ def canada_food(
                 "example_price": shown[-1].price,
                 "example_month": shown[-1].day.isoformat(),
             }
-        elif len(months) > 12:
-            meta[study.CANADA + name] = {
-                "change": round((months[-1].price / months[-13].price - 1) * 100, 1)
-            }
+        elif year_change(months):
+            meta[study.CANADA + name] = year_change(months)
     return food, meta
 
 
@@ -1218,8 +1242,7 @@ def germany_food(
         "join": f"{same} of {years}, ratio {ratio:.2f}" if ratio else f"{same} of {years}",
         "joined": passed,
     }
-    if len(months) > 12:
-        meta["change"] = round((months[-1].price / months[-13].price - 1) * 100, 1)
+    meta |= year_change(months)
     return {name: months}, {name: meta}
 
 
@@ -2956,7 +2979,15 @@ def basket_words(line: Mapping[str, object]) -> str:
         pct = float(str(change))
         way = "up" if pct > 0 else "down" if pct < 0 else "unchanged"
         size = f" {abs(pct):.1f}%" if pct else ""
-        now = f"{name}: {way}{size} over the 12 months to {_plain_month(latest)}."
+        to = _plain_month(str(line.get("change_month") or latest))
+        now = f"{name}: {way}{size} over the 12 months to {to}."
+        if line.get("change_month"):
+            gap = date.fromisoformat(latest)
+            now += (
+                f" {_plain_month(latest)}'s figure is out, but there is none for"
+                f" {_plain_month(gap.replace(year=gap.year - 1).isoformat())}, so its change over"
+                " the year cannot be worked out."
+            )
     elif price is None:
         now = f"{name}."
     elif index:
@@ -4304,8 +4335,9 @@ def stated_forecasts(
     uk, meta = uk_food()
     canada, canada_meta = canada_food()
     germany, germany_meta = germany_food()
-    meta |= canada_meta | germany_meta
-    food = {**food_prices(_fred_key("scoreboard")), **uk, **canada, **germany}
+    us = food_prices(_fred_key("scoreboard"))
+    meta |= canada_meta | germany_meta | us_food_changes(us)
+    food = {**us, **uk, **canada, **germany}
     every = long_runs(con, home, food)
     runs = [r for r in every if r["market"] not in food]
     rows = _read_rows(kept_path)

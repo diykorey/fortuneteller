@@ -43,6 +43,10 @@ as prompt version `news-2`, so their record stays apart from `news-1`'s.
 ## The rule, fixed before anything is measured
 
 Written 2026-12-02. This step measures nothing at first; the comparison waits for grades.
+*Amended 2026-12-02, before anything was measured, with the spec's goldfish review:* "1 in 3"
+became a third rounded up, with *rests on* defined; the test was named (Fisher's exact) with its
+expected outcome; the 24 hours, the kept feeds and the first week's shortfall were written in;
+the gap the test needs became about 30 points, computed in the spec's evidence.
 
 - **Expected outcome, first week:** of the guesses kept with prompt `news-2` in its first five
   evenings (hand-made rows left out), at least a third, rounded up, rest on a Bloomberg item of
@@ -57,7 +61,7 @@ Written 2026-12-02. This step measures nothing at first; the comparison waits fo
 - **The comparison, later:** once `news-1` and `news-2` each have 30 graded guesses (*came true*
   or *did not*), their shares that came true are printed with their counts, and Fisher's exact
   test, two-sided, gives the p. Expected, written first: no difference called (p ≥ 0.05). At 30
-  each, only a gap of about 30 points (15 of 30 against 24) would reach p < 0.05, and the two versions differ in
+  each, only a gap of about 30 points (15 of 30 against 24, p 0.029; against 23, p 0.060) would reach p < 0.05, and the two versions differ in
   weeks and markets as well as headlines, so even a called difference is not put down to
   Bloomberg alone. Grading takes weeks to a year, as the guesses' spans do; until then Results
   says how many are graded.
