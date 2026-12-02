@@ -20,30 +20,47 @@ as prompt version `news-2`, so their record stays apart from `news-1`'s.
   items, each a headline and a one- or two-line summary, from that day and the day before.
   Bloomberg's `robots.txt` does not bar them. Its articles are paywalled; the step reads only the
   feeds, never an article page.
-- **Why.** The news guesser picks its own sources by web search. Of its 110 guesses to
-  2026-12-02, the links most cited were fxstreet.com (10), cnbc.com (7) and investinglive.com
-  (5), with sites such as journalarta.com and unbiasedheadlines.com (3 each). A fixed list from a
+- **Why.** The news guesser picks its own sources by web search. Of its 110 `news-1` guesses to
+  2026-12-02 (1 graded), the links most cited were fxstreet.com (10), cnbc.com (6) and
+  investinglive.com (5), with sites such as journalarta.com and unbiasedheadlines.com (3 each).
+  These counts and the feeds' are printed in [the spec's evidence](bloomberg-headlines-spec.txt),
+  with the script. A fixed list from a
   leading newsroom gives every evening the same well-chosen start.
-- **The prompt:** "Bloomberg's headlines of the last 24 hours" listed under today's date, the
-  newest first; then the rule that the guesser may search beyond them and that a guess's
+- **The prompt:** "Bloomberg's headlines of the last 24 hours": each feed item whose time
+  (`pubDate`, in GMT) is within the 24 hours before the job asks, as a line of feed, time, title,
+  summary and link, the newest first; then the rule that the guesser may search beyond them and that a guess's
   `source` is a free report of the same news where one exists, a Bloomberg link only where none
   does, as Bloomberg's pages are paywalled for readers.
+- **The feeds kept:** each evening's three replies are saved as they came, in
+  `data/bloomberg/YYYY-MM-DD-<feed>.rss` (New York's date), on this machine only: Bloomberg's
+  text is not republished.
 - **A feed that fails** is named on stderr and the evening goes on without it; with none, the
   prompt says "(no headlines today)" and the guesser searches as now.
 - **Kept apart:** `news-2` from the first evening with the headlines, in the ledger's `prompt`
-  column, which keeps each guess's version; step 3 counts each version's grades from it.
+  column, which keeps each guess's version; this spec's step 3 counts each version's grades from
+  it. `news-1` stops that evening, so the two cover different weeks and markets.
 
 ## The rule, fixed before anything is measured
 
 Written 2026-12-02. This step measures nothing at first; the comparison waits for grades.
 
-- **Expected outcome, first week:** of the news guesses stated in the first five evenings under
-  `news-2`, at least 1 in 3 rests on a story among that evening's Bloomberg items (its reasoning
-  or link names it), and no `source` is a bloomberg.com link where the same news was free
-  elsewhere (checked by hand on each Bloomberg link).
-- **The comparison, later:** once `news-1` and `news-2` each have 30 graded guesses, their shares
-  that came true are printed side by side with their counts; a difference is called only where a
-  two-sided test on the counts gives p < 0.05. Until then Results says how many are graded.
+- **Expected outcome, first week:** of the guesses kept with prompt `news-2` in its first five
+  evenings (hand-made rows left out), at least a third, rounded up, rest on a Bloomberg item of
+  that evening's saved feeds. *Rests on* means the guess's event is the item's: its `source`
+  links the item, or its reasoning names the item's event (the same company, country or figure,
+  and the same news). Each is listed beside its item, so a reader can check it; a guess that names
+  an item's event only in passing still counts, a limit of this check. And no `source` is a
+  bloomberg.com link where a search for the item's headline finds the same news free elsewhere,
+  each Bloomberg link searched by hand.
+- **If the first week falls short,** Results says so with the counts; the prompt is not changed
+  within this step, and rewording it is a step of its own.
+- **The comparison, later:** once `news-1` and `news-2` each have 30 graded guesses (*came true*
+  or *did not*), their shares that came true are printed with their counts, and Fisher's exact
+  test, two-sided, gives the p. Expected, written first: no difference called (p ≥ 0.05). At 30
+  each, only a gap of about 35 points would reach p < 0.05, and the two versions differ in
+  weeks and markets as well as headlines, so even a called difference is not put down to
+  Bloomberg alone. Grading takes weeks to a year, as the guesses' spans do; until then Results
+  says how many are graded.
 
 ## What this step does not do
 
@@ -54,14 +71,15 @@ Written 2026-12-02. This step measures nothing at first; the comparison waits fo
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The headlines in the prompt | Tests: three feeds parsed into lines, the last 24 hours only, newest first; a failed feed left out and named; none at all gives "(no headlines today)"; a guess made from then on carries `news-2`. The prompt of 2026-12-03, printed in the evidence. |
-| 2 | The first week | The first five evenings' news guesses counted against the expected outcome, each Bloomberg-based one named. |
-| 3 | The comparison | When both versions have 30 graded guesses: the rule above, printed. |
+| 1 | The headlines in the prompt | Tests: a saved real feed gives one line per item within the 24 hours, each with feed, time, title, summary and link, as many lines as such items, newest first; a failed feed left out and named; none at all gives "(no headlines today)"; a guess made from then on carries `news-2`. The prompt built from the feeds fetched that minute, printed in the evidence, and its line count against the items in the window counted apart. |
+| 2 | The first week | The first five evenings' `news-2` guesses counted against the expected outcome, each Bloomberg-based one listed beside its item, and each Bloomberg link with its search. |
+| 3 | The comparison | When both versions have 30 graded guesses: the shares, the counts and Fisher's p, against the expected outcome. |
 
 ## How you know it is right
 
-- **The prompt, by eye:** the printed prompt's headlines match the feeds fetched the same minute,
-  saved beside the evidence.
+- **The prompt, counted:** the items within the 24 hours, counted from the saved feeds by a
+  script apart from the code, equal the prompt's headline lines, and five picked at random match
+  by eye.
 - **The first week, by hand:** each guess counted as Bloomberg-based names a story that is in
   that evening's saved feeds.
 
