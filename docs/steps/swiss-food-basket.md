@@ -85,6 +85,46 @@ Written 2026-12-02.
 | 1 | The lines | Tests in `tests/test_swiss_food_basket.py`: the join on made-up series, the line forecast; Eurostat failing gives no forecast and names it; the OECD failing leaves the line out. The real verdict, the join and the nine lines printed against the recount, equal to 0.1 point and in every count. |
 | 2 | The page | As [step 72](germany-foods.md)'s step 2: the page's `scrollWidth` equals its `clientWidth` at 390 and 1280 px, light and dark, and no element of the Switzerland part has `scrollWidth` above `clientWidth` + 1; a fresh no-finance reader, given the intro and two lines, says rightly whether each is forecast, why, and its last change; the owner approves the words, printed in full. The checklist gains a Switzerland column, as the table above. |
 
+## Results
+
+**Steps 1 and 2, 2026-12-02: done. Food and drinks holds up, right 47 of 65 (72%), under the
+75% expected; the nine kinds are too few, as expected.** Everything below is in
+[`swiss-food-step1.txt`](swiss-food-step1.txt), with its scripts.
+
+- **Food and drinks as a whole, partly as expected:** joined, 1955-01 to 2026-10, 71 spans
+  (about 70, met), 65 called (at least 60, met), 47 right: 72.3%, p = 0.00021, so it *holds* by
+  step 65's test (at least 60% and p < 0.01) and is *now up*: likely higher in October 2027
+  than in October 2026. **The 75% expected is not met** (72.3%); the forecast stands, as the
+  test, not the expectation, decides it. From `ch_recount.py` and `ch_code.py`, equal.
+- **The nine kinds, met:** each *too few*, called 16 (bread and cereals, milk, fruit, ready
+  meals), 15 (meat, fish), 14 (oils), 11 (vegetables), 10 (sugar), each 16 at most less ties and
+  unchanged spans; 263 months each from 2004-12, none missing. Changes from oils' +0.4% and
+  vegetables' +5.2% to meat's −1.7%, equal in the recount and the code to 0.1 point; the recount
+  prints Eurostat's own label beside each code, and each matches its page name.
+- **The join, met:** 10 of 10 Januaries 2015 to 2025 the same way, rise ratio 1.004 (0.75 to
+  1.33); in the code "10 of 10, ratio 1.00", joined.
+- **The seam, by hand, met:** the OECD's December 2025 is 104.8207 and Eurostat's December 2025
+  and January 2026 98.26 and 99.08: 104.8207 × 99.08 / 98.26 = 105.695, as the joined series.
+- **Tests, met:** `uv run pytest tests/test_swiss_food_basket.py`, 4 passed: the join on
+  made-up series priced on from December 2025 with the nine kinds; Eurostat failing gives only
+  the whole line to 2025-12 with "the newer one could not be read today" and names it on stderr;
+  the OECD failing leaves the whole line out and the kinds in; a failed join gives no forecast
+  and says why.
+- **The page, met:** rendered by `render_all.py` with today's code on the published page's data,
+  served on localhost: 375 of 375 px at 390 and 1265 of 1265 at 1280, light and dark (dark
+  forced by the page's own dark rules), nothing in the Switzerland part cut off; one forecast and
+  the fold "The other 9, with no forecast and why".
+- **The reader, met:** all five answers right (the forecast, why to read little into it, no
+  forecast for vegetables and why, up 5.2%, where the figures come from). They were unsure which
+  "two" rose or fell together, so the intro now names the OECD's and Eurostat's figures and says
+  why it matters; the changed sentence was not read again. Their other doubts are in the words
+  every country's lines share.
+- **The owner approved the words,** printed in full, on 2026-12-02.
+- **What it means in plain words:** Switzerland now has a part on the page: food and drinks
+  likely to cost more in October 2027 than a year before, right in 47 of 65 past years, which
+  says little since prices usually rise; and nine kinds of food with last year's change, such
+  as vegetables up 5.2%, without a forecast before about 2040.
+
 ## How you know it is right
 
 - **The recount:** a script apart from the code joins the two downloads and gives the verdict,
