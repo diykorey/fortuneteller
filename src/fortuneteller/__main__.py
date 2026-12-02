@@ -3712,24 +3712,29 @@ def staying(
     return sorted(out, key=lambda r: place.get(_locked(r), len(place)))
 
 
+FRONT_NEW = 5
+
+
 def front_proposal(
-    told: Sequence[str],
     approved: Sequence[Mapping[str, str]],
     guesses: Sequence[Mapping[str, str]],
     ledger: Sequence[Mapping[str, str]],
     promoted: set[str],
     today: date,
 ) -> list[dict[str, str]]:
-    """Tonight's front page guesses: the cards that stay first, then one new pick from
-    ``guesses`` in each area neither the tested forecasts on ``told``'s markets nor a staying card
-    still shown holds (step 61, docs/steps/front-by-area.md); a staying card past its last day
-    frees its area."""
+    """Tonight's front page guesses: the cards that stay first, then the day's five new picks
+    from ``guesses`` (step 70, docs/steps/five-a-day.md): only the newest day's open guesses not
+    yet shown, in five areas where they allow."""
     stay = staying(approved, ledger, today)
-    held = [r["market"] for r in stay if r["last"] >= today.isoformat()]
-    taken = {AREAS.get(m, m) for m in [*told, *held]}
     on = {_locked(r) for r in stay}
-    fresh = [g for g in guesses if _locked(g) not in on]
-    return stay + front_rows(front_guesses(fresh, promoted, today, taken), approved)
+    fresh = [
+        g
+        for g in _open(guesses)
+        if _locked(g) not in on and not g.get("shown") and g["stated"] <= today.isoformat()
+    ]
+    newest = max((g["stated"] for g in fresh), default="")
+    day = [g for g in fresh if g["stated"] == newest]
+    return stay + front_rows(front_guesses(day, promoted, today), approved)
 
 
 def unlocked(
@@ -3741,13 +3746,11 @@ def unlocked(
 
 
 def front_guesses(
-    rows: Sequence[Mapping[str, str]],
-    promoted: set[str],
-    today: date,
-    taken: Iterable[str] = (),
+    rows: Sequence[Mapping[str, str]], promoted: set[str], today: date
 ) -> list[Mapping[str, str]]:
-    """The open guesses the front page shows: a promoted tag first, then high confidence, then
-    the soonest end date; one per area, none in an area of ``taken``."""
+    """The open guesses the front page takes, five at most: a promoted tag first, then high
+    confidence, then the soonest end date; the best of each area first, then the best of the
+    rest if fewer than five areas have one (step 70)."""
     rank = {"high": 0, "medium": 1, "low": 2}
     live = [r for r in _open(rows) if r["last"] >= today.isoformat()]
     live.sort(
@@ -3757,7 +3760,9 @@ def front_guesses(
             r["last"],
         )
     )
-    return one_per_area(live, lambda r: r["market"], taken)
+    picks = one_per_area(live, lambda r: r["market"], ())[:FRONT_NEW]
+    rest = [r for r in live if not any(r is p for p in picks)]
+    return picks + rest[: FRONT_NEW - len(picks)]
 
 
 # Step 58 (docs/steps/publishing-schedule.md): from its first weekend, guesses are made on Saturday
@@ -4323,30 +4328,17 @@ def promoted_tags(guesses: Sequence[Mapping[str, str]]) -> set[str]:
     return {str(t["tag"]) for t in guess_record(own, "tag") if t["verdict"] == "holds"}
 
 
-def published_stated(page: Path) -> list[str]:
-    """The markets of the stated forecasts the published predictions page carries in its data."""
-    if not page.exists():
-        return []
-    found = re.search(
-        r'<script id="data" type="application/json">(.*?)</script>', page.read_text(), re.S
-    )
-    if found is None:
-        return []
-    data = json.loads(found[1])
-    return [str(t["market"]) for t in data.get("stated") or []]
-
-
-def draft_front(folder: Path, told: Sequence[str], today: date) -> list[dict[str, str]]:
+def draft_front(folder: Path, today: date) -> list[dict[str, str]]:
     """Step 58 (docs/steps/publishing-schedule.md): the guesses found on the published front page
-    marked shown, and the day's proposal of the front page's guesses beside the stated forecasts on
-    ``told``'s markets, written to ``front-next.csv``."""
+    marked shown, and the day's proposal of the front page's guesses, written to
+    ``front-next.csv``."""
     approved = _read_rows(folder / "front.csv")
     ledger_path = folder / "our-guesses.csv"
     ledger = mark_shown([_ledger_row(r) for r in _read_rows(ledger_path)], approved, today)
     if ledger:
         _write_rows(ledger_path, GUESS_FIELDS, ledger)
     guesses = [g for g in ledger if g["guesser"] == "news"]
-    proposal = front_proposal(told, approved, guesses, ledger, promoted_tags(guesses), today)
+    proposal = front_proposal(approved, guesses, ledger, promoted_tags(guesses), today)
     _write_rows(folder / "front-next.csv", FRONT_FIELDS, proposal)
     return proposal
 
@@ -4354,7 +4346,7 @@ def draft_front(folder: Path, told: Sequence[str], today: date) -> list[dict[str
 def _draft(_args: argparse.Namespace) -> int:
     today = _now().astimezone(sources.NEW_YORK).date()
     folder = settings.scoreboard_dir.parent / "predicts"
-    proposal = draft_front(folder, published_stated(folder / "index.html"), today)
+    proposal = draft_front(folder, today)
     print(f"draft: {len(proposal)} guesses proposed for the front page")
     return 0
 
