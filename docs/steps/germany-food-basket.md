@@ -142,6 +142,22 @@ StatCan held back Canada's shop prices that day, does not touch Germany (#529).
   food is likely to cost more in October 2027 than in October 2026. As for the other countries,
   this mostly says that prices in general rise. Step 2 puts it on the page.
 
+**Step 2, 2026-12-02: the page's Germany part passes all three checks.** Everything below is in
+[`germany-food-basket-step2.txt`](germany-food-basket-step2.txt): the line as the page builds it,
+by `render_basket4.py`, whose text is there too (part 1); the widths (part 2); the reader (part 3);
+the approval (part 4).
+
+- **Widths, measured in Chrome:** 375 of 375 px at 390 and 1265 of 1265 at 1280, light and dark
+  (dark forced by the page's own dark rules), and nothing in the Germany part cut off (0 in
+  each). The part shows its one line, with a forecast.
+- **The reader, right:** a forecast is made, for October 2026 to October 2027, about food in
+  German shops as a whole, not one product; and food rose 0.4% over the last 12 months. The
+  reader was unsure of "the two went the same way", now "rose or fell together"; the other
+  words they asked about are explained in the page's general part, which they were not given.
+- **The owner approved the words**, printed in full in the console, on 2026-12-02.
+- **What it means in plain words:** the predictions page now has a Germany part: food in German
+  shops as a whole is likely to cost more in October 2027 than in October 2026.
+
 ## How you know it is right
 
 - **The OECD series, from the OECD itself:** the script reads the OECD's own download of German
