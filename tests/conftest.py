@@ -43,6 +43,11 @@ def no_calendars(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         raise sources.BloombergError(f"Bloomberg {name}: not asked in tests")
 
     monkeypatch.setattr(sources, "fetch_bloomberg_feed", no_bloomberg)
+
+    def no_eurostat(geo: str, timeout: float = 90.0) -> bytes:
+        raise sources.EurostatError("Eurostat: not asked in tests")
+
+    monkeypatch.setattr(sources, "fetch_eurostat_hicp", no_eurostat)
     # A source that fails is asked again (step 46) without waiting, each test with the whole budget.
     monkeypatch.setattr(sources, "sleep", lambda seconds: None)
     monkeypatch.setattr(sources, "_waited", 0)
