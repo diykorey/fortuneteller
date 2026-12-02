@@ -166,6 +166,10 @@ tests/test_canada_food_basket.py`, pass (3).
   for the other 17 why there is no forecast. A reader new to it understood each line, but not
   the letters *CPI* on the basket's line.
 
+*Amended 2026-12-02, after step 2 merged:* the Canada intro now says the index is "part of its
+Consumer Price Index (CPI)", so the letters on the basket's line are explained. The owner asked
+for it and approved the words, printed in full in the console.
+
 ## How you know it is right
 
 - **Every verdict, recomputed:** a script reads StatCan's full download of table 18-10-0004 (a
