@@ -57,7 +57,7 @@ Written 2026-12-02. This step measures nothing at first; the comparison waits fo
 - **The comparison, later:** once `news-1` and `news-2` each have 30 graded guesses (*came true*
   or *did not*), their shares that came true are printed with their counts, and Fisher's exact
   test, two-sided, gives the p. Expected, written first: no difference called (p ≥ 0.05). At 30
-  each, only a gap of about 35 points would reach p < 0.05, and the two versions differ in
+  each, only a gap of about 30 points (15 of 30 against 24) would reach p < 0.05, and the two versions differ in
   weeks and markets as well as headlines, so even a called difference is not put down to
   Bloomberg alone. Grading takes weeks to a year, as the guesses' spans do; until then Results
   says how many are graded.
