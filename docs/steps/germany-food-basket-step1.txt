@@ -1,0 +1,143 @@
+Step 69, step 1: Germany's food basket. Evidence, 2026-12-02.
+
+== Part 1: uv run fortuneteller forecasts, run on 2026-12-02, the OECD read from the OECD ==
+Germany's lines and the last line; stderr below them.
+Germany: Food (CPI)                              join 10 of 10, ratio 1.00 joined
+Germany: Food (CPI) year      from 1955-01-01  spans    71  up    60  down    11  right    56 of    66  p 3.5e-09  holds        now up
+163 pairs, 44 hold; by chance at p 0.01: 1.6
+stderr:
+food basket: Canada's shop prices: StatCan: HTTPError
+
+== Part 2: the recount, python3 -I de_recount.py <dir>, on four downloads made 2026-12-02 ==
+oecd.csv: sdmx.oecd.org, OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/DEU.M.N.CPI.IX.CP01.N._Z,
+  format=csv (the same series the code asks for). fred.json: FRED's DEUCPIFODMINMEI.
+bb-web.csv: bundesbank.de's StatisticDownload of BBDP1.M.DE.N.VPI.C.C2C011.I20.A (ends 2026-06).
+bb-api.csv: the same series from api.statistiken.bundesbank.de, as the code asks it.
+
+== 1. The OECD's own series, and FRED's older copy of it
+OECD months 1955-01 to 2026-10: 862, missing 0
+FRED months 1956-05 to 2018-05: 710, missing 35, from 1956-07 to 1959-12
+OECD rescaled to FRED's 2010 = 100: FRED's months off by more than 0.1 points: 30 of 710, from 2015-06 to 2018-05; largest 0.472
+OECD 12-month change, 2026-10: 0.2%
+Januaries 1995 to 2018, the OECD and the Bundesbank the same way: 23 of 23
+== 2. The join, the OECD's own to 2018-05 against the Bundesbank's website CSV
+2008 to 2018: 10 of 10 the same way, ratio 0.9955
+  2008->2009: OECD +0.981  Bundesbank +0.90
+  2009->2010: OECD -1.070  Bundesbank -1.00
+  2010->2011: OECD +2.050  Bundesbank +1.80
+  2011->2012: OECD +2.942  Bundesbank +2.30
+  2012->2013: OECD +3.744  Bundesbank +3.70
+  2013->2014: OECD +3.120  Bundesbank +3.20
+  2014->2015: OECD -0.981  Bundesbank -1.10
+  2015->2016: OECD +0.600  Bundesbank +0.60
+  2016->2017: OECD +3.200  Bundesbank +3.20
+  2017->2018: OECD +2.700  Bundesbank +2.50
+joined 2018-06: 105.9804 (from the website file: 105.9804)
+joined 2022-01: 117.2922 (from the website file: 117.2922)
+joined 2026-10: 150.1297 (from the website file: not in the website file)
+joined 12-month change, 2026-10: 0.4%
+== 3. The verdict, from the joined months, cut as the code cuts them
+from 1955-01: spans with a month missing: 0, unchanged: 0
+spans 71, up 60, down 11, right 56 of 66, p 3.5e-09, holds, now up
+By hand, the OECD's Januaries: {'1960-01': 30.37511, '1990-01': 68.48766, '2010-01': 88.52395}
+
+== Part 3: the first run, before the amendment, on FRED's copy of the OECD series ==
+Printed by uv run fortuneteller forecasts with GERMANY_FOOD naming DEUCPIFODMINMEI on FRED:
+Germany: Food (CPI)                              join 10 of 10, ratio 1.00 joined
+Germany: Food (CPI) year      from 1956-05-01  spans    70  up    55  down    10  right    51 of    60  p 1.5e-08  holds        now up
+
+== Part 4: Destatis ==
+Press release PE26_392_611 (destatis.de/EN/Press/2026/11), 'CORRECTION: Inflation rate at
++2.8% in October 2026': food prices 0.4% above October 2025; its table: food and
+non-alcoholic beverages 0.2%. Read by web search on 2026-12-02.
+
+== de_recount.py ==
+"""Step 69's recount, from downloads apart from the code: the OECD's own prices dataset for German
+food and non-alcoholic beverages (oecd.csv), FRED's older copy DEUCPIFODMINMEI (fred.json), the
+Bundesbank's website CSV (bb-web.csv) and its web service CSV (bb-api.csv).
+Run: python3 -I de_recount.py <dir holding the four files>."""
+
+import csv
+import json
+import sys
+from math import comb
+from pathlib import Path
+
+d = Path(sys.argv[1])
+fred = {
+    o["date"][:7]: float(o["value"])
+    for o in json.loads((d / "fred.json").read_text())["observations"]
+    if o["value"] != "."
+}
+oecd = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(open(d / "oecd.csv"))}
+
+
+def bundesbank(name):
+    out = {}
+    for row in (d / name).read_text(encoding="utf-8-sig").splitlines():
+        c = row.split(",")
+        if len(c) >= 2 and len(c[0]) == 7 and c[0][4] == "-" and c[1] and c[2:3] in ([], [""]):
+            out[c[0]] = float(c[1])
+    return out
+
+
+def month_range(a, b):
+    y, m = int(a[:4]), int(a[5:])
+    while f"{y}-{m:02d}" <= b:
+        yield f"{y}-{m:02d}"
+        y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+
+
+def change(s, m):
+    return (s[m] / s[f"{int(m[:4]) - 1}{m[4:]}"] - 1) * 100
+
+
+bb_web, bb_api = bundesbank("bb-web.csv"), bundesbank("bb-api.csv")
+print("== 1. The OECD's own series, and FRED's older copy of it")
+print(f"OECD months {min(oecd)} to {max(oecd)}: {len(oecd)}, missing {sum(m not in oecd for m in month_range(min(oecd), max(oecd)))}")
+gaps = [m for m in month_range(min(fred), max(fred)) if m not in fred]
+print(f"FRED months {min(fred)} to {max(fred)}: {len(fred)}, missing {len(gaps)}, from {gaps[0]} to {gaps[-1]}")
+scale = sum(fred[m] for m in fred if m.startswith("2010")) / sum(oecd[m] for m in fred if m.startswith("2010"))
+off = [m for m in sorted(fred) if abs(fred[m] - oecd[m] * scale) > 0.1]
+print(f"OECD rescaled to FRED's 2010 = 100: FRED's months off by more than 0.1 points: {len(off)} of {len(fred)}, from {off[0]} to {off[-1]}; largest {max(abs(fred[m] - oecd[m] * scale) for m in off):.3f}")
+print(f"OECD 12-month change, 2026-10: {change(oecd, '2026-10'):.1f}%")
+same = sum((oecd[f"{y + 1}-01"] - oecd[f"{y}-01"]) * (bb_web[f"{y + 1}-01"] - bb_web[f"{y}-01"]) > 0 for y in range(1995, 2018))
+print(f"Januaries 1995 to 2018, the OECD and the Bundesbank the same way: {same} of 23")
+
+print("== 2. The join, the OECD's own to 2018-05 against the Bundesbank's website CSV")
+years = list(range(2008, 2018))
+same = sum((oecd[f"{y + 1}-01"] - oecd[f"{y}-01"]) * (bb_web[f"{y + 1}-01"] - bb_web[f"{y}-01"]) > 0 for y in years)
+ratio = (oecd["2018-01"] / oecd["2008-01"]) / (bb_web["2018-01"] / bb_web["2008-01"])
+print(f"2008 to 2018: {same} of {len(years)} the same way, ratio {ratio:.4f}")
+for y in years:
+    print(f"  {y}->{y + 1}: OECD {oecd[f'{y + 1}-01'] - oecd[f'{y}-01']:+.3f}  Bundesbank {bb_web[f'{y + 1}-01'] - bb_web[f'{y}-01']:+.2f}")
+base = oecd["2018-05"]
+joined = {m: v for m, v in oecd.items() if m <= "2018-05"}
+joined |= {m: base * v / bb_api["2018-05"] for m, v in bb_api.items() if m > "2018-05"}
+for m in ("2018-06", "2022-01", max(joined)):
+    web = f"{base * bb_web[m] / bb_web['2018-05']:.4f}" if m in bb_web else "not in the website file"
+    print(f"joined {m}: {joined[m]:.4f} (from the website file: {web})")
+print(f"joined 12-month change, {max(joined)}: {change(joined, max(joined)):.1f}%")
+
+print("== 3. The verdict, from the joined months, cut as the code cuts them")
+months = sorted(joined)
+spans = []
+y, m = int(months[0][:4]), int(months[0][5:])
+while f"{y + 1}-{m:02d}" <= months[-1]:
+    a, b = f"{y}-{m:02d}", f"{y + 1}-{m:02d}"
+    spans.append(joined[b] - joined[a] if a in joined and b in joined else None)
+    y += 1
+print(f"from {months[0]}: spans with a month missing: {sum(s is None for s in spans)}, unchanged: {sum(s == 0 for s in spans)}")
+moves = [s for s in spans if s]
+right = called = 0
+for i, s in enumerate(moves):
+    u = sum(x > 0 for x in moves[:i])
+    if i < 5 or u == i - u:  # the first 5 start the count; a tie makes no forecast
+        continue
+    called += 1
+    right += (u > i - u) == (s > 0)
+p = sum(comb(called, k) for k in range(right, called + 1)) / 2**called
+verdict = "holds" if called >= 30 and right / called >= 0.6 and p < 0.01 else "doesn't hold"
+ups = sum(x > 0 for x in moves)
+print(f"spans {len(spans)}, up {ups}, down {len(moves) - ups}, right {right} of {called}, p {p:.2g}, {verdict}, now {'up' if ups > len(moves) - ups else 'down'}")
+print("By hand, the OECD's Januaries:", {m: oecd[m] for m in ("1960-01", "1990-01", "2010-01")})

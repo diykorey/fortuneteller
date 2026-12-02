@@ -1191,6 +1191,38 @@ def canada_food(
     return food, meta
 
 
+def germany_food(
+    fetch_oecd: Callable[[str], bytes] = sources.fetch_oecd_prices,
+    fetch: Callable[[str], bytes] = sources.fetch_bundesbank_series,
+) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
+    """Step 69 (docs/steps/germany-food-basket.md): German food as a whole by month, the OECD's
+    index joined forward by the Bundesbank's where the join check passes and the OECD's alone
+    where not; with the join and the latest 12-month change. A source that does not answer is
+    named on stderr and Germany is left out."""
+    oecd_key, bundesbank_key, name = study.GERMANY_FOOD
+    try:
+        oecd = [
+            c
+            for c in sources.parse_oecd_months(fetch_oecd(oecd_key))
+            if c.day <= study.GERMANY_OECD_LAST
+        ]
+        bundesbank = sources.parse_bundesbank_months(fetch(bundesbank_key))
+    except (sources.OecdError, sources.BundesbankError) as exc:
+        print(f"food basket: {name}: {exc}", file=sys.stderr)
+        return {}, {}
+    if not oecd:
+        return {}, {}
+    same, years, ratio, passed = study.join_check(oecd, bundesbank, study.GERMANY_JOIN)
+    months = study.join_forward(oecd, bundesbank) if passed else oecd
+    meta: dict[str, object] = {
+        "join": f"{same} of {years}, ratio {ratio:.2f}" if ratio else f"{same} of {years}",
+        "joined": passed,
+    }
+    if len(months) > 12:
+        meta["change"] = round((months[-1].price / months[-13].price - 1) * 100, 1)
+    return {name: months}, {name: meta}
+
+
 def long_runs(
     con: duckdb.DuckDBPyConnection,
     home: Sequence[sources.DailyClosingPrice] = (),
@@ -1237,11 +1269,13 @@ def _forecasts(_args: argparse.Namespace) -> int:
     key = _fred_key("forecasts")
     uk, meta = uk_food()
     canada, _ = canada_food()
+    germany, germany_meta = germany_food()
+    meta |= germany_meta
     for name, m in meta.items():
         if "join" in m:
             verdict = "joined" if m["joined"] else "own prices only"
             print(f"{name:<48} join {m['join']:<20} {verdict}")
-    rows = long_runs(con, home_prices(key), {**food_prices(key), **uk, **canada})
+    rows = long_runs(con, home_prices(key), {**food_prices(key), **uk, **canada, **germany})
     for r in rows:
         print(
             f"{r['market']:<14} {r['span']:<9} from {r['first']}  spans {r['spans']:>5}"
@@ -2905,7 +2939,9 @@ def basket(
 def basket_words(line: Mapping[str, object]) -> str:
     """Step 65's line for one food basket item in plain words: its latest price, and its forecast
     over the year with its record, or why it has none."""
-    name = str(line["market"]).removeprefix(study.UK).removeprefix(study.CANADA)
+    name = str(line["market"])
+    for country in (study.UK, study.CANADA, study.GERMANY):
+        name = name.removeprefix(country)
     latest = str(line["latest"])
     price, change = line.get("price"), line.get("change")
     index = name.endswith(("(CPI)", "(RPI)"))
@@ -2941,6 +2977,11 @@ def basket_words(line: Mapping[str, object]) -> str:
     kind = str(line["market"]).startswith(study.CANADA)
     its = "It" if index else "Its prices" if kind else "Its price"
     rose = f"{its} rose in {up} of {up + down} past years."
+    if line.get("joined") is False and str(line["market"]).startswith(study.GERMANY):
+        return (
+            f"{now} No forecast: the older series stopped in 2018, and the newer one does not"
+            f" follow it closely enough to carry it on. {rose}"
+        )
     if line.get("joined") is False:
         return (
             f"{now} No forecast: ONS stopped publishing its price after"
@@ -4216,8 +4257,9 @@ def stated_forecasts(
         home = []
     uk, meta = uk_food()
     canada, canada_meta = canada_food()
-    meta |= canada_meta
-    food = {**food_prices(_fred_key("scoreboard")), **uk, **canada}
+    germany, germany_meta = germany_food()
+    meta |= canada_meta | germany_meta
+    food = {**food_prices(_fred_key("scoreboard")), **uk, **canada, **germany}
     every = long_runs(con, home, food)
     runs = [r for r in every if r["market"] not in food]
     rows = _read_rows(kept_path)
@@ -4270,9 +4312,11 @@ def stated_forecasts(
         "stated": [{k: v for k, v in t.items() if k != "row"} for t in told],
         "tally": forecast_tally(rows),
         "kept_since": rows[0]["stated"] if rows else None,
+        # Step 69's Germany line waits for its step 2, the page's Germany part and the owner's words.
         "basket": [
             {k: v for k, v in line.items() if k != "row"} | {"forecast": "row" in line}
             for line in lines
+            if not str(line["market"]).startswith(study.GERMANY)
         ],
         "basket_tally": forecast_tally(kept),
     }
