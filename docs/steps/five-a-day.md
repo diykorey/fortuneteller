@@ -25,7 +25,8 @@ them.
   some to 2026-12-31 or 2027-03-31, and the two tested forecasts held stocks and homes. Of the
   111 news guesses in `docs/predicts/our-guesses.csv` on 2026-12-02, 6 were ever shown, the last
   made 2026-11-25; 42 of the 111 span a quarter and 41 a year (counted by the script in Results).
-- **The pool:** the news guesser's guesses (not the grounded guesser's, not hand-made) that are
+- **The pool:** the news guesser's guesses, as the proposal takes them now (the grounded
+  guesser's stay off; a hand-made row, filed under the news guesser, may join), that are
   *open* (not graded, last day not passed on New York's day), not yet on the page, and stated on
   the newest day any such guess was stated, up to today. Only that day: older days' guesses are
   never drawn on, so a day with fewer than five in its pool shows them all.
@@ -61,7 +62,7 @@ This step measures nothing; it changes which guesses the page shows. Written 202
 ## What this step does not do
 
 - It does not change how guesses are made, graded or tallied, or the tested forecasts.
-- It does not change the grounded guesser's or hand-made guesses, which stay off the page.
+- It does not change which guessers' rows may reach the page: the grounded guesser's stay off.
 
 ## The steps
 
