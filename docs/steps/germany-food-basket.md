@@ -41,7 +41,10 @@ page's *The food basket* has a Germany part, with one line.
   check below failed on FRED's copy: 30 of its months, all from 2015-06, differ from the OECD's
   own by up to 0.47 points, and it lacks 35 months before 1960. The OECD's own starts at 1955-01
   with none missing, so the spans are cut from 1955-01, not 1956-05. The first run's result is
-  kept in the evidence (part 3): right 51 of 60, *holds up*, the join 10 of 10.
+  kept in the evidence (part 3): right 51 of 60, *holds up*, the join 10 of 10. Where this spec
+  says 1956-05 elsewhere, the code now starts at 1955-01; the expected outcome stays as written.
+  The first check below then compares FRED's copy against the OECD's own, and fails as written
+  (the reason for this change).
   A month the Bundesbank marks *Estimated
   value* (its first, early figure for the latest month) is left out until it is final.
 - **West Germany before 1991.** Before German unity, a German index is most likely West
@@ -89,14 +92,15 @@ page's *The food basket* has a Germany part, with one line.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The join, the test and the forecast | `fortuneteller forecasts` prints the join check and a row for German food. Tests on a made-up Bundesbank reply: months read oldest first, an *Estimated value* month left out. The three checks in *How you know it is right* pass. |
+| 1 | The join, the test and the forecast | `fortuneteller forecasts` prints the join check and a row for German food. Tests on a made-up Bundesbank reply: months read oldest first, an *Estimated value* month left out. The checks in *How you know it is right* pass. |
 | 2 | The page's Germany part | 390 and 1280 px, light and dark: the page scrolls exactly its frame's width and no text box in the Germany part is cut off, measured. A fresh reader with no financial training, given the Germany intro and its line, says whether a forecast is made, over what months, and about what; right. The owner approves the words, printed in full in the console. |
 
 ## Results
 
 **Step 1, 2026-12-02: German food holds *up*, right 56 of 66, and the join passes 10 of 10.**
-Every expected outcome is *right*, and every check passes, after one change to the source made
-because a check failed (the amendment above). *Holds* means the yearly guess (each year, the way
+Every expected outcome is *right*. The first check fails as written, on FRED's copy, and that
+failure is why the code now reads the OECD itself (the amendment above); the others pass, but for
+the OECD's notes on West Germany, which were not found. *Holds* means the yearly guess (each year, the way
 most earlier years went) was right at least 60 times in 100 over at least 30 years, and far more
 often than a coin would be (p below 0.01). Everything below is in
 [`germany-food-basket-step1.txt`](germany-food-basket-step1.txt): the lines printed by `uv run
@@ -133,7 +137,9 @@ StatCan held back Canada's shop prices that day, does not touch Germany (#529).
     since the website file ends at 2026-06. The command does not print joined months; the test
     checks the joining.
   - *The verdict, recomputed:* spans 71, up 60, down 11, right 56 of 66, p 3.5e-09, *holds*, now
-    *up*: all equal the command's. The OECD's Januaries: 1960 30.38, 1990 68.49, 2010 88.52.
+    *up*: all equal the command's. The OECD's Januaries 1960, 1990 and 2010 (30.38, 68.49, 88.52)
+    are FRED's (34.07, 76.82, 99.30, part 3 of the first recount's run) divided by the same
+    1.12173 each: one series, on a different base year.
   - *Against another source:* the joined 12-month change to October 2026, 0.4% (printed by the
     script), equals the food change in Destatis's press release of November 2026 for October,
     0.4% (part 4).
@@ -142,21 +148,26 @@ StatCan held back Canada's shop prices that day, does not touch Germany (#529).
   food is likely to cost more in October 2027 than in October 2026. As for the other countries,
   this mostly says that prices in general rise. Step 2 puts it on the page.
 
-**Step 2, 2026-12-02: the page's Germany part passes all three checks.** Everything below is in
+**Step 2, 2026-12-02: the page's Germany part passes all three checks, on its final words.**
+Everything below is in
 [`germany-food-basket-step2.txt`](germany-food-basket-step2.txt): the line as the page builds it,
 by `render_basket4.py`, whose text is there too (part 1); the widths (part 2); the reader (part 3);
 the approval (part 4).
 
-- **Widths, measured in Chrome:** 375 of 375 px at 390 and 1265 of 1265 at 1280, light and dark
-  (dark forced by the page's own dark rules), and nothing in the Germany part cut off (0 in
-  each). The part shows its one line, with a forecast.
-- **The reader, right:** a forecast is made, for October 2026 to October 2027, about food in
-  German shops as a whole, not one product; and food rose 0.4% over the last 12 months. The
-  reader was unsure of "the two went the same way", now "rose or fell together"; the other
-  words they asked about are explained in the page's general part, which they were not given.
+- **Widths, measured in Chrome** by `measure-de.js` (its text in the evidence): the page's width
+  equals its frame's, 375 of 375 px at 390 and 1265 of 1265 at 1280 (each frame less its 15 px
+  scroll bar), light and dark (dark forced by the page's own dark rules), and nothing in the
+  Germany part cut off (0 in each). The part shows its one line, with a forecast. The intro then
+  read "went the same way" where it now reads "rose or fell together"; the words are the same
+  length within a line.
+- **The reader, right, twice:** a first reader, given "the two went the same way", and a second,
+  fresh, given the final words, each said: a forecast is made, for October 2026 to October 2027,
+  about food in German shops as a whole, not one product; and food rose 0.4% over the last 12
+  months. The first was unsure of "went the same way", which became "rose or fell together"; the
+  other words they asked about are explained in the page's general part, not given to them.
 - **The owner approved the words**, printed in full in the console, on 2026-12-02.
-- **What it means in plain words:** the predictions page now has a Germany part: food in German
-  shops as a whole is likely to cost more in October 2027 than in October 2026.
+- **What it means in plain words:** once merged, the evening's page has a Germany part: food in
+  German shops as a whole is likely to cost more in October 2027 than in October 2026.
 
 ## How you know it is right
 
