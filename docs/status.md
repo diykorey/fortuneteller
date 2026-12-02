@@ -88,6 +88,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
+  guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
+  Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Next:
+  step 1, the headlines in the prompt.
 - **Step 70: five new guesses a day** ([the spec](steps/five-a-day.md)): each day the public
   page gets five new guesses of the day, in five areas where it can, and the earlier open ones
   fold below. Asked for 2026-12-02 by the owner: no new guess had reached the page since
