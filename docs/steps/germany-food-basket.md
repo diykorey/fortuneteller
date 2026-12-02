@@ -41,7 +41,8 @@ page's *The food basket* has a Germany part, with one line.
   check below failed on FRED's copy: 30 of its months, all from 2015-06, differ from the OECD's
   own by up to 0.47 points, and it lacks 35 months before 1960. The OECD's own starts at 1955-01
   with none missing, so the spans are cut from 1955-01, not 1956-05. The first run's result is
-  kept in the evidence (part 3): right 51 of 60, *holds up*, the join 10 of 10. A month the Bundesbank marks *Estimated
+  kept in the evidence (part 3): right 51 of 60, *holds up*, the join 10 of 10.
+  A month the Bundesbank marks *Estimated
   value* (its first, early figure for the latest month) is left out until it is final.
 - **West Germany before 1991.** Before German unity, a German index is most likely West
   Germany's. Step 1 reads the OECD's own notes for this series; if they say so, the page's intro
