@@ -90,7 +90,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | # | Feature | US | UK | Canada | Germany |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI |
-| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | ✗ a |
+| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) |
 | 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b |
 | 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ |
 | 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 |
@@ -98,7 +98,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | 7 | **One outage, one gap:** a source that fails leaves out only what it feeds, named on stderr | ✓ per product | ✓ per product | ✓ prices apart from indexes; ✗ d | ✓ one line |
 | 8 | **The currency named:** in the intro or beside the price | ✓ $ | ✓ £ | ✓ Canadian dollars | — no prices |
 | 9 | **An intro in plain words:** the source named, what an index or CPI is | ✓ | ✓ | ✓ | ✓ |
-| 10 | **The rest folded:** lines without a forecast folded below, each with why; hidden when empty | ✓ | ✓ | ✓ | — one line |
+| 10 | **The rest folded:** lines without a forecast folded below, each with why; hidden when empty | ✓ | ✓ | ✓ | ✓ |
 | 11 | **Kept and graded:** each forecast kept in `basket.csv` and graded at its end | ✓ | ✓ | ✓ | ✓ |
 | 12 | **Page checks:** 390 and 1280 px, light and dark, nothing cut off | ✓ | ✓ | ✓ | ✓ |
 | 13 | **A no-finance reader** understands the intro and lines | ✓ | ✓ | ✓ | ✓ |
@@ -108,10 +108,11 @@ reason says why not. Asked for by the owner on 2026-12-02.
 
 **Why not, and whether it could be:**
 
-- **a. Germany, each food.** No free source has each kind of food long enough: Eurostat's index
-  per kind (HICP) starts in 1996, about 25 forecasts where 30 are needed; Destatis's starts in
-  1991 and its database now needs a registered account. Possible later: Eurostat's reaches 30
-  forecasts around 2031, or sooner if the owner registers with Destatis (free, but an account).
+- **a. Germany, each food,** partly done 2026-12-02 ([step 72](steps/germany-foods.md)):
+  Eurostat's nine kinds of food (HICP, 2018 classification) from 1996, shown with the year's
+  change; 25 tested years at most, where 30 are needed, so the first forecast comes in 2031 at the
+  earliest (milk and oils, 20 tested, about 2036). Single products: Destatis has an index per product from 1991, but its database needs a
+  registered account.
 - **b. Germany, a shop price.** Germany publishes no average shop prices of single products. Not
   possible from a public source.
 - **c. US, the year's change,** done 2026-12-02 (#535), approved by the owner. The three CPI
