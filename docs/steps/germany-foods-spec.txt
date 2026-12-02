@@ -1,0 +1,30 @@
+Step 72's spec, evidence, 2026-12-02.
+
+== python3 -I eu_check.py de-food.json
+CP0111 Cereals and cereal products (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0112 Live animals, and meat and other parts of slaughtered land animals (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0113 Fish and other seafood (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0114 Milk, other dairy products and eggs (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0115 Oils and fats (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0116 Fruits and nuts (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0117 Vegetables, tubers, plantains, cooking bananas and pulses (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0118 Sugar, confectionery and desserts (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+CP0119 Ready-made food and other food products (ND) | 1996-01 to 2026-10 | 370 months, missing 0
+
+== eu_check.py
+"""Step 72's spec check: python3 -I eu_check.py <saved reply of prc_hicp_minr, geo=DE, unit=I25, from 1996-01>
+Fetched with: curl -s "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=DE&unit=I25&sinceTimePeriod=1996-01" """
+import json, sys
+j = json.load(open(sys.argv[1]))
+lab = j["dimension"]["coicop18"]["category"]
+tix = j["dimension"]["time"]["category"]["index"]
+times = sorted(tix, key=tix.get)
+nt = j["size"][j["id"].index("time")]
+have = {}
+for k in j["value"]:
+    c, t = divmod(int(k), nt)
+    have.setdefault(c, []).append(t)
+for code in sorted(c for c in lab["index"] if c.startswith("CP011") and len(c) == 6):
+    ts = sorted(have.get(lab["index"][code], []))
+    gaps = (ts[-1] - ts[0] + 1 - len(ts)) if ts else None
+    print(code, lab["label"][code], "|", times[ts[0]], "to", times[ts[-1]], "|", len(ts), "months, missing", gaps)

@@ -88,6 +88,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 72: Germany's kinds of food** ([the spec](steps/germany-foods.md)): nine kinds of food
+  from Eurostat, each with the year's change and no forecast yet, under Germany's food as a
+  whole. From the owner's ask of 2026-12-02 to cover the checklist's gaps. Next: step 1, the
+  nine lines.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1
