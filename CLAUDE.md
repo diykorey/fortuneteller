@@ -58,7 +58,9 @@ The current set, each kept true or deleted:
   carries one line of them.
 - **`docs/changelog.md`** — every finished task, newest first, with its PR.
 - **`docs/schema.md`**, **`docs/precision.md`**, **`docs/extending.md`** — every column, every
-  known shortcut and its trigger, how to add a flow or an expectation source.
+  known shortcut and its trigger, how to add a flow or an expectation source, and the feature
+  checklist every food-basket country is held to (a new country's spec fills it; a new feature
+  adds a row for every country).
 - **`docs/glossary.md`** — every acronym and term. Add to it whenever you introduce one.
 - **`docs/decisions.md`** — the choices that set direction, newest first. Read it before reopening a
   question; a new choice of target, method, scope, order or way of working adds an entry in the
