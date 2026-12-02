@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 69: Germany's food basket** ([the spec](steps/germany-food-basket.md)), done 2026-12-02.
+German food as a whole, the OECD's index from 1955 joined to the Bundesbank's from 2018, holds
+*up*, right 56 of 66; no free source has each kind of food long enough. The page's Germany part
+shows it. The euro area was skipped, by the owner, as too short. Next country: Switzerland.
+
 **Step 68: Canada's food basket** ([the spec](steps/canada-food-basket.md)), done 2026-12-02.
 Each of 39 kinds of food tested on its own StatCan price index, since item prices start only in
 2017. 22 hold *up*, and food bought in shops does too; the page's new Canada part forecasts those
@@ -88,11 +93,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   fold below. Asked for 2026-12-02 by the owner: no new guess had reached the page since
   2026-11-25. Step 1 done: the proposal and the page. Next: step 2, the first real draft's five
   read against the expected outcome.
-- **Step 69: Germany's food basket** ([the spec](steps/germany-food-basket.md)): German food as a
-  whole, the OECD's index from 1956 joined to the Bundesbank's, tested over the year; no free
-  source has each kind of food long enough. The euro area is skipped, by the owner, as too short.
-  Step 1 done: German food holds *up*, right 56 of 66, and the join passes 10 of 10. Next: step
-  2, the page's Germany part; then Switzerland and China, one spec each.
 - **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
   52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
   holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1
@@ -205,7 +205,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 69, step 2: the page's Germany part. The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
+Switzerland's food basket, its spec; then China. The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
