@@ -21,8 +21,9 @@ folded with "why" as other countries' lines without a forecast are.
   25 forecasts); this one starts the same month.
 - **The nine and their page names,** each Eurostat's label made plain, kept as wide as the label:
   `CP0111` Bread and cereals; `CP0112` Meat; `CP0113` Fish and seafood; `CP0114` Milk, cheese
-  and eggs; `CP0115` Oils and fats; `CP0116` Fruit and nuts; `CP0117` Vegetables, potatoes and
-  pulses; `CP0118` Sugar, sweets and desserts; `CP0119` Ready meals and other foods.
+  and eggs; `CP0115` Oils and fats; `CP0116` Fruit and nuts; `CP0117` Vegetables, potatoes, beans
+  and lentils (*amended 2026-12-02, at the page check:* "pulses" at first, a word the reader did
+  not know); `CP0118` Sugar, sweets and desserts; `CP0119` Ready meals and other foods.
 - **Too few years to forecast, and why it is still worth showing.** The test is
   [step 65's](food-basket.md) over the year: 12-month spans on a fixed grid from the first month
   (the *yearly grid*), the first 5 only start the count, and a forecast needs at least 30 called

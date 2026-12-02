@@ -3410,6 +3410,19 @@ GERMANY_FOOD = (
 GERMANY_OECD_LAST = date(2018, 5, 1)
 GERMANY = "Germany: "
 GERMANY_JOIN = (2008, 2018)
+# Step 72 (docs/steps/germany-foods.md): each kind of food in Eurostat's HICP for Germany, its
+# 2018 COICOP code and its page name.
+GERMANY_KINDS = (
+    ("CP0111", "Bread and cereals"),
+    ("CP0112", "Meat"),
+    ("CP0113", "Fish and seafood"),
+    ("CP0114", "Milk, cheese and eggs"),
+    ("CP0115", "Oils and fats"),
+    ("CP0116", "Fruit and nuts"),
+    ("CP0117", "Vegetables, potatoes, beans and lentils"),
+    ("CP0118", "Sugar, sweets and desserts"),
+    ("CP0119", "Ready meals and other foods"),
+)
 JOIN_FROM, JOIN_TO = 2015, 2025
 JOIN_AGREE, JOIN_RATIO = 8, (0.75, 4 / 3)
 

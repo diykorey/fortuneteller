@@ -1356,3 +1356,57 @@ def parse_rss_items(payload: bytes) -> list[FeedItem]:
             summary = " ".join((item.findtext("description") or "").split())
             out.append(FeedItem(when, title, summary, (item.findtext("link") or "").strip()))
     return out
+
+
+# Step 72 (docs/steps/germany-foods.md): Eurostat's HICP by kind of food, 2018 classification.
+EUROSTAT_URL = (
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr"
+    "?format=JSON&geo={}&unit=I25&sinceTimePeriod=1996-01"
+)
+
+
+class EurostatError(RuntimeError):
+    """Eurostat did not answer, or answered with no readable months."""
+
+
+def fetch_eurostat_hicp(geo: str, timeout: float = 90.0) -> bytes:
+    """Every HICP index of one country, monthly from 1996, as Eurostat's JSON reply."""
+    request = urllib.request.Request(
+        EUROSTAT_URL.format(geo), headers={"User-Agent": "fortuneteller"}
+    )
+    try:
+        return _ask(request, timeout, "Eurostat")
+    except NETWORK_FAILURE as exc:
+        raise EurostatError(f"Eurostat: {type(exc).__name__}") from None
+
+
+def parse_eurostat_months(
+    payload: bytes, codes: Iterable[str]
+) -> dict[str, list[DailyClosingPrice]]:
+    """The months of each COICOP code in ``codes`` from a Eurostat JSON reply with one country
+    and one unit, oldest first; a code with no months is left out."""
+    try:
+        reply = json.loads(payload)
+        dims, size = reply["id"], reply["size"]
+        kinds = reply["dimension"]["coicop18"]["category"]["index"]
+        times = reply["dimension"]["time"]["category"]["index"]
+        values = reply["value"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise EurostatError(f"Eurostat: not its JSON ({type(exc).__name__})") from None
+    if any(n != 1 for d, n in zip(dims, size, strict=True) if d not in ("coicop18", "time")):
+        raise EurostatError("Eurostat: more than one country or unit")
+    month = {i: t for t, i in times.items()}
+    width = size[dims.index("time")]
+    out: dict[str, list[DailyClosingPrice]] = {}
+    for code in codes:
+        if code not in kinds:
+            continue
+        base = kinds[code] * width
+        months = [
+            DailyClosingPrice(date.fromisoformat(month[t] + "-01"), float(values[str(base + t)]))
+            for t in range(width)
+            if str(base + t) in values
+        ]
+        if months:
+            out[code] = months
+    return out
