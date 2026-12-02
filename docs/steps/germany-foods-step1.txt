@@ -12,23 +12,23 @@ CP0117 | Vegetables, tubers, plantains, cooking bananas and pulses (ND) | 370 mo
 CP0118 | Sugar, confectionery and desserts (ND) | 370 months | Oct 2026 on Oct 2025: +0.3% | spans 30, called 25, rose 28
 CP0119 | Ready-made food and other food products (ND) | 370 months | Oct 2026 on Oct 2025: +1.1% | spans 30, called 25, rose 26
 
-== Part 2: the code on the same reply: germany_food with that reply, long_run_months and basket_words
-CP0111 | too few 25 | Bread and cereals: up 1.0% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 27 of 30 past years.
-CP0112 | too few 23 | Meat: down 0.2% over the 12 months to October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its prices rose in 22 of 30 past years.
-CP0113 | too few 25 | Fish and seafood: up 4.2% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 29 of 30 past years.
-CP0114 | too few 20 | Milk, cheese and eggs: down 2.2% over the 12 months to October 2026. No forecast: only 20 past years could be tested, and 30 are needed. Its prices rose in 16 of 30 past years.
-CP0115 | too few 20 | Oils and fats: down 9.3% over the 12 months to October 2026. No forecast: only 20 past years could be tested, and 30 are needed. Its prices rose in 16 of 30 past years.
-CP0116 | too few 24 | Fruit and nuts: down 2.0% over the 12 months to October 2026. No forecast: only 24 past years could be tested, and 30 are needed. Its prices rose in 22 of 29 past years.
-CP0117 | too few 25 | Vegetables, potatoes, beans and lentils: up 8.8% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 19 of 30 past years.
-CP0118 | too few 25 | Sugar, sweets and desserts: up 0.3% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 28 of 30 past years.
-CP0119 | too few 25 | Ready meals and other foods: up 1.1% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 26 of 30 past years.
+== Part 2: the code on the same reply: uv run python -I de_code.py de.json (text at the end)
+CP0111 | too few 25 | spans 30 | Bread and cereals: up 1.0% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 27 of 30 past years.
+CP0112 | too few 23 | spans 30 | Meat: down 0.2% over the 12 months to October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its prices rose in 22 of 30 past years.
+CP0113 | too few 25 | spans 30 | Fish and seafood: up 4.2% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 29 of 30 past years.
+CP0114 | too few 20 | spans 30 | Milk, cheese and eggs: down 2.2% over the 12 months to October 2026. No forecast: only 20 past years could be tested, and 30 are needed. Its prices rose in 16 of 30 past years.
+CP0115 | too few 20 | spans 30 | Oils and fats: down 9.3% over the 12 months to October 2026. No forecast: only 20 past years could be tested, and 30 are needed. Its prices rose in 16 of 30 past years.
+CP0116 | too few 24 | spans 30 | Fruit and nuts: down 2.0% over the 12 months to October 2026. No forecast: only 24 past years could be tested, and 30 are needed. Its prices rose in 22 of 29 past years.
+CP0117 | too few 25 | spans 30 | Vegetables, potatoes, beans and lentils: up 8.8% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 19 of 30 past years.
+CP0118 | too few 25 | spans 30 | Sugar, sweets and desserts: up 0.3% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 28 of 30 past years.
+CP0119 | too few 25 | spans 30 | Ready meals and other foods: up 1.1% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 26 of 30 past years.
 
 == Part 3: by hand, Eurostat's SDMX interface (a second way in), October 2025 and 2026
 curl -s "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_minr/M.I25.<code>.DE?startPeriod=2025-10&endPeriod=2026-10&format=SDMX-CSV"
   CP0117: 95.49 -> 103.91, +8.8%    CP0119: 100.07 -> 101.14, +1.1%
 
-== Part 4: the page, measured in Chrome (render_all.py on the published page's data, served on
-localhost; dark forced by the page's own dark rules; the Germany part's details opened)
+== Part 4: the page, measured in Chrome (uv run python -I render_all.py docs/predicts/index.html <out>,
+the published page's data with today's code, served on localhost; dark forced by the page's own dark rules; the Germany part's details opened)
   390 light/dark: 375/375, forecast 1, fold 9 "The other 9, with no forecast and why", cut 0
   1280 light/dark: 1265/1265, the same, cut 0
 
@@ -134,3 +134,21 @@ const measure = async (w) => {
 };
 document.body.innerHTML = '';
 JSON.stringify([...(await measure(390)), ...(await measure(1280))]);
+
+== de_code.py
+"""Step 72's part 2: the code on a saved Eurostat reply, the whole-food sources left out.
+uv run python -I de_code.py <saved reply>"""
+import sys
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import sources, study
+payload = Path(sys.argv[1]).read_bytes()
+def skip(key: str) -> bytes:
+    raise sources.OecdError("left out for this check")
+food, meta = cli.germany_food(skip, skip, lambda geo: payload)
+for code, name in study.GERMANY_KINDS:
+    key = study.GERMANY + name
+    r = study.long_run_months(food[key], 12)
+    line = {"market": key, "latest": food[key][-1].day.isoformat(), "price": food[key][-1].price,
+            "verdict": r.verdict, "up": r.up, "down": r.down, "right": r.right, "called": r.called, **meta[key]}
+    print(code, "|", r.verdict, r.called, "| spans", r.spans, "|", cli.basket_words(line))
