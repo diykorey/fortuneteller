@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-02 | Step 71, step 1: Bloomberg's headlines of the last 24 hours in the news guesser's prompt (41 that day, counted apart from the code); its guesses kept as `news-2` | [#537](https://github.com/diykorey/fortuneteller/pull/537) |
 | 2026-12-02 | Step 71's spec: Bloomberg's free headlines (Markets, Economics, Businessweek) for the evening's news guesser, its guesses kept as `news-2` | [#536](https://github.com/diykorey/fortuneteller/pull/536) |
 | 2026-12-02 | The food-basket checklist: 15 features marked for the US, the UK, Canada and Germany, each gap with why; new countries fill it, new features add a row for all | [#534](https://github.com/diykorey/fortuneteller/pull/534) |
 | 2026-12-02 | Step 69, step 2: the predictions page's Germany part, food in German shops as a whole forecast *up*; widths, a no-finance reader and the owner's approval pass | [#533](https://github.com/diykorey/fortuneteller/pull/533) |

@@ -3260,9 +3260,49 @@ def _guess_fields(today: date, rows: Sequence[Mapping[str, str]], lessons: str) 
     }
 
 
-def news_prompt(today: date, rows: Sequence[Mapping[str, str]], lessons: str) -> str:
-    """The news guesser's prompt, shown its own open guesses and its lessons."""
-    return _prompt("guess_prompt.txt", **_guess_fields(today, _mine(rows, "news"), lessons))
+NEWS_PROMPT = "news-2"
+
+
+def news_prompt(
+    today: date,
+    rows: Sequence[Mapping[str, str]],
+    lessons: str,
+    headlines: str = "(no headlines today)",
+) -> str:
+    """The news guesser's prompt, shown Bloomberg's headlines (step 71), its own open guesses and
+    its lessons."""
+    fields = _guess_fields(today, _mine(rows, "news"), lessons)
+    return _prompt("guess_prompt.txt", **fields, headlines=headlines)
+
+
+def bloomberg_headlines(
+    now: datetime,
+    fetch: Callable[[str], bytes] | None = None,
+    keep: Path | None = None,
+) -> str:
+    """Step 71: each Bloomberg feed's items of the 24 hours before ``now`` (aware), a line each,
+    the newest first; each reply saved in ``keep`` as it came. A feed that fails is named on
+    stderr and left out; with none, "(no headlines today)"."""
+    found: list[tuple[str, sources.FeedItem]] = []
+    for name in sources.BLOOMBERG_FEEDS:
+        try:
+            payload = (fetch or sources.fetch_bloomberg_feed)(name)
+            items = sources.parse_rss_items(payload)
+        except sources.BloombergError as exc:
+            print(f"guess: Bloomberg {name}: {exc}", file=sys.stderr)
+            continue
+        if keep:
+            keep.mkdir(parents=True, exist_ok=True)
+            day = now.astimezone(sources.NEW_YORK).date().isoformat()
+            (keep / f"{day}-{name}.rss").write_bytes(payload)
+        found += [(name, i) for i in items if now - timedelta(hours=24) <= i.when <= now]
+    found.sort(key=lambda f: f[1].when, reverse=True)
+    lines = [
+        f"{i.when.astimezone(UTC):%Y-%m-%d %H:%M} GMT | {name.capitalize()} | {i.title}"
+        f" | {i.summary} | {i.link}"
+        for name, i in found
+    ]
+    return "\n".join(lines) or "(no headlines today)"
 
 
 def grounded_version() -> str:
@@ -3591,8 +3631,14 @@ def _guess(_args: argparse.Namespace) -> int:
         return 0
     rates = base_rate_table(today, closes)
     forecasts = open_forecasts(_read_rows(folder / "forecasts.csv"))
+    headlines = bloomberg_headlines(_now(), keep=settings.db_path.parent / "bloomberg")
     guessers = (
-        ("news", "news-1", folder / "lessons.md", lambda r, les: news_prompt(today, r, les)),
+        (
+            "news",
+            NEWS_PROMPT,
+            folder / "lessons.md",
+            lambda r, les: news_prompt(today, r, les, headlines),
+        ),
         (
             "grounded",
             grounded_version(),

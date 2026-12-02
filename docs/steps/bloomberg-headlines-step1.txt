@@ -1,0 +1,65 @@
+Step 71, step 1: the headlines in the prompt. Evidence, 2026-12-02.
+Bloomberg's text is not copied here: the replies and the prompt lines stay on this machine.
+
+== Part 1: the prompt's lines, by cli.bloomberg_headlines for 2026-12-02 17:17:27 GMT
+It fetched the three replies that minute and saved them; after the fix in part 2 it was run
+again on those saved replies, so both builds read the same items:
+  lines: 41
+
+== Part 2: the items within the 24 hours, counted apart from the code
+python3 -I bb_window.py <saved replies> 2026-12-02T17:17:27+00:00
+2026-12-02-businessweek.rss 4 items, 3 within the 24 hours
+2026-12-02-economics.rss 20 items, 19 within the 24 hours
+2026-12-02-markets.rss 20 items, 19 within the 24 hours
+total within 41
+The first build gave 47 lines: summaries holding line breaks split an item over lines. The
+parser now folds each text onto one line, and a test holds a summary over two lines.
+
+== Part 3: five lines at random against the saved replies, python3 -I bb_spot.py <folder>
+Markets | 2026-12-02 12:41 GMT from Wed, 02 Dec 2026 12:41:47 GMT | title the same: True
+Economics | 2026-12-02 05:00 GMT from Wed, 02 Dec 2026 05:00:23 GMT | title the same: True
+Markets | 2026-12-01 23:03 GMT from Tue, 01 Dec 2026 23:03:09 GMT | title the same: True
+Businessweek | 2026-12-02 17:12 GMT from Wed, 02 Dec 2026 17:12:40 GMT | title the same: True
+Economics | 2026-12-02 14:40 GMT from Wed, 02 Dec 2026 14:40:02 GMT | title the same: True
+
+== Part 4: tests
+uv run pytest tests/test_bloomberg_headlines.py tests/test_our_guesses.py tests/test_guesses.py
+  after the fix in part 2: 88 passed. The whole suite, uv run pytest, before that fix: 1046 passed.
+
+== bb_window.py
+"""Step 71's count apart from the code: items within the 24 hours before a time, per saved feed.
+python3 -I bb_window.py <folder of saved .rss> <ISO time, aware>"""
+import re, sys
+from datetime import datetime, timedelta
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+now = datetime.fromisoformat(sys.argv[2])
+total = 0
+for f in sorted(Path(sys.argv[1]).glob("*.rss")):
+    text = f.read_text()
+    items = re.findall(r"<item>(.*?)</item>", text, re.S)
+    n = 0
+    for it in items:
+        m = re.search(r"<pubDate>([^<]+)</pubDate>", it)
+        if m and now - timedelta(hours=24) <= parsedate_to_datetime(m.group(1)) <= now:
+            n += 1
+    print(f.name, len(items), "items,", n, "within the 24 hours")
+    total += n
+print("total within", total)
+
+== bb_spot.py
+"""Step 71's spot check: five prompt lines at random (seed 71) against the saved replies, by link.
+python3 -I bb_spot.py <folder holding prompt-headlines.txt and the saved .rss>"""
+import random, re, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+lines = (d / "prompt-headlines.txt").read_text().splitlines()[1:]
+random.seed(71)
+for line in random.sample(lines, 5):
+    when, feed, title, summary, link = [x.strip() for x in line.split(" | ")]
+    raw = (d / f"2026-12-02-{feed.lower()}.rss").read_text()
+    item = next(i for i in re.findall(r"<item>(.*?)</item>", raw, re.S) if link in i)
+    t = re.search(r"<title><!\[CDATA\[(.*?)\]\]>", item, re.S).group(1)
+    p = re.search(r"<pubDate>([^<]+)", item).group(1)
+    print(feed, "|", when, "from", p, "| title the same:", " ".join(t.split()) == title)
+
