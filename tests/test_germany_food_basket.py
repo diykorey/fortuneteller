@@ -88,3 +88,18 @@ def test_germany_food_joins_the_oecd_index_forward_from_2018_05_on_2008_to_2018(
     may = next(m for m in oecd if m.day == date(2018, 5, 1))
     assert months[-1].price == pytest.approx(may.price * 1.002 ** (12 * 8 + 7), rel=1e-3)
     assert line["change"] == pytest.approx(2.4, abs=0.1)
+
+
+def test_a_source_that_fails_leaves_germany_out_and_names_it(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # given the OECD answering and the Bundesbank failing
+    def fail(key: str) -> bytes:
+        raise sources.BundesbankError("Bundesbank: TimeoutError")
+
+    # when Germany's food is built
+    food, meta = cli.germany_food(lambda key: b"TIME_PERIOD,OBS_VALUE\n2018-01,100.0\n", fail)
+
+    # then Germany is left out, and the failure is named
+    assert (food, meta) == ({}, {})
+    assert "Bundesbank: TimeoutError" in capsys.readouterr().err

@@ -3,6 +3,8 @@
 import json
 from datetime import date
 
+import pytest
+
 import fortuneteller.__main__ as cli
 from fortuneteller import sources, study
 
@@ -172,3 +174,25 @@ def test_ons_months_are_read_oldest_first_and_an_empty_month_left_out() -> None:
         (date(1971, 1, 1), 12.0),
         (date(1971, 2, 1), 12.5),
     ]
+
+
+def test_a_series_ons_does_not_answer_leaves_out_only_its_items(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # given ONS answering every series but the bananas' price
+    page = json.dumps(
+        {"months": [{"date": f"{y} JAN", "value": str(100 + y - 2000)} for y in range(2000, 2026)]}
+    ).encode()
+
+    def fetch(cdid: str) -> bytes:
+        if cdid == "CZMV":
+            raise sources.OnsError("ONS CZMV: HTTPError")
+        return page
+
+    # when the UK's food is built
+    food, _ = cli.uk_food(fetch)
+
+    # then bananas alone are left out and named, and every other item and RPI food stay
+    assert "UK: Bananas, a kilo" not in food
+    assert len(food) == len(study.UK_FOOD_SERIES)
+    assert "food basket: UK: Bananas, a kilo: ONS CZMV: HTTPError" in capsys.readouterr().err

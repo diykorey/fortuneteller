@@ -103,7 +103,8 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | 12 | **Page checks:** 390 and 1280 px, light and dark, nothing cut off | ✓ | ✓ | ✓ | ✓ |
 | 13 | **A no-finance reader** understands the intro and lines | ✓ | ✓ | ✓ | ✓ |
 | 14 | **The owner approved the words,** printed in full | ✓ | ✓ | ✓ | ✓ |
-| 15 | **Tests:** the parsing, the join or the outage, with fake replies | ✓ `test_stated_forecasts.py` | ✓ | ✓ | ✓ |
+| 15 | **Tests:** the parsing and the join where there is one, with fake replies | ✓ `test_stated_forecasts.py` | ✓ | ✓ | ✓ |
+| 16 | **The outage, tested:** a test that a failed source leaves out only what it feeds, and names it (row 7) | ✓ one food | ✓ one product | ✓ the prices apart | ✓ Germany whole |
 
 **Why not, and whether it could be:**
 
