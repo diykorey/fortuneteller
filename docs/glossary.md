@@ -411,6 +411,10 @@ Terms are grouped by what they are about, alphabetical within each group.
   the Organisation for Economic Co-operation and Development, whose Main Economic Indicators (MEI)
   gave each member's price indexes on one footing, some on FRED to 2018; the Bundesbank, Germany's
   central bank, which publishes German statistics free through its own web service.
+- **Join check** — *added 2026-12-02* ([Switzerland's food basket](steps/swiss-food-basket.md)):
+  the test before one series is carried on by another: over ten Januaries, the two must go the
+  same way in at least 8 and their rises must be within 0.75 to 1.33 of each other
+  (`study.join_check`, from [the UK's food basket](steps/uk-food-basket.md)).
 - **Joined price** — *added 2026-12-01* ([the UK's food basket](steps/uk-food-basket.md)): an
   item's price carried forward after its last published month by its own price index: the last
   price times the index's rise since. Used only where the item's own price and its index went the
