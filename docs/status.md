@@ -14,7 +14,7 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 **Step 72: Germany's kinds of food** ([the spec](steps/germany-foods.md)), done 2026-12-02. Nine
 kinds of food from Eurostat on Germany's part, each with the year's change and no forecast
-before 2031 (25 tested years at most, 30 needed).
+before 2031 (25 tested years at most, 30 needed; milk and oils about 2036).
 
 **Step 69: Germany's food basket** ([the spec](steps/germany-food-basket.md)), done 2026-12-02.
 German food as a whole, the OECD's index from 1955 joined to the Bundesbank's from 2018, holds

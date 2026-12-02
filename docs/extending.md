@@ -90,7 +90,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | # | Feature | US | UK | Canada | Germany |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI |
-| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast until 2031 (a) |
+| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) |
 | 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b |
 | 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ |
 | 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 |
@@ -110,8 +110,8 @@ reason says why not. Asked for by the owner on 2026-12-02.
 
 - **a. Germany, each food,** partly done 2026-12-02 ([step 72](steps/germany-foods.md)):
   Eurostat's nine kinds of food (HICP, 2018 classification) from 1996, shown with the year's
-  change; 25 tested years at most, where 30 are needed, so the first forecast comes in early
-  2031. Single products: Destatis has an index per product from 1991, but its database needs a
+  change; 25 tested years at most, where 30 are needed, so the first forecast comes in 2031 at the
+  earliest (milk and oils, 20 tested, about 2036). Single products: Destatis has an index per product from 1991, but its database needs a
   registered account.
 - **b. Germany, a shop price.** Germany publishes no average shop prices of single products. Not
   possible from a public source.
