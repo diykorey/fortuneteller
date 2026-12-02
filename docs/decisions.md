@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-02: One feature checklist for every country's food basket, by the owner
+
+**What:** each country's food basket is held to one list of features, in
+[extending.md](extending.md#a-new-countrys-food-basket-the-checklist). A new country's spec marks
+each feature done, not needed or not possible, with the reason; a step that adds a feature to any
+country adds its row and marks every country in the same change. **Why:** four countries were
+built one spec at a time, and what one had the next could miss unnoticed: the US whole-food lines
+still show an index number where the other three say the year's change. **Retires:** nothing.
+**Where:** the table and its reasons, in `docs/extending.md`.
+
 ## 2026-12-01: The food basket for each country, products first, by the owner
 
 - **What:** every supported country gets a food basket. Each product is tracked on its own where
