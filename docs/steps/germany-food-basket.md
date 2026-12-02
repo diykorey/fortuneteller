@@ -35,7 +35,14 @@ page's *The food basket* has a Germany part, with one line.
   adjusted) from 1995-01 to now, free and with no key. After 2018-05, the OECD index is carried
   forward by the Bundesbank index's rise since 2018-05: the joined price, as defined for the UK.
   The Bundesbank republishes Destatis's index; Destatis computes it.
-  Every span that ends by 2018-05 is the OECD's own. A month the Bundesbank marks *Estimated
+  Every span that ends by 2018-05 is the OECD's own.
+  *Amended 2026-12-02, after step 1's first run:* the OECD's series is read from the OECD itself
+  (its prices dataset, key `DEU.M.N.CPI.IX.CP01.N._Z`, 2015 = 100), not from FRED. The first
+  check below failed on FRED's copy: 30 of its months, all from 2015-06, differ from the OECD's
+  own by up to 0.47 points, and it lacks 35 months before 1960. The OECD's own starts at 1955-01
+  with none missing, so the spans are cut from 1955-01, not 1956-05. The first run's result is
+  kept in the evidence (part 3): right 51 of 60, *holds up*, the join 10 of 10.
+  A month the Bundesbank marks *Estimated
   value* (its first, early figure for the latest month) is left out until it is final.
 - **West Germany before 1991.** Before German unity, a German index is most likely West
   Germany's. Step 1 reads the OECD's own notes for this series; if they say so, the page's intro
@@ -68,6 +75,8 @@ page's *The food basket* has a Germany part, with one line.
     the count, 65, and a few may be lost to a tie (no forecast) or a span with no change. It holds
     *up*, right at least 75% of the time: food in German shops rose in most years, as in the US,
     UK and Canada, where food as a whole was right 80% or more.
+    *Amended 2026-12-02, before measuring, with the goldfish review:* "right at least 45 times
+    in 60" became "at least 75%", the same bar at 60 forecasts.
   - It does not hold *down*.
 
 ## What this step does not do
@@ -82,6 +91,56 @@ page's *The food basket* has a Germany part, with one line.
 | --- | --- | --- |
 | 1 | The join, the test and the forecast | `fortuneteller forecasts` prints the join check and a row for German food. Tests on a made-up Bundesbank reply: months read oldest first, an *Estimated value* month left out. The three checks in *How you know it is right* pass. |
 | 2 | The page's Germany part | 390 and 1280 px, light and dark: the page scrolls exactly its frame's width and no text box in the Germany part is cut off, measured. A fresh reader with no financial training, given the Germany intro and its line, says whether a forecast is made, over what months, and about what; right. The owner approves the words, printed in full in the console. |
+
+## Results
+
+**Step 1, 2026-12-02: German food holds *up*, right 56 of 66, and the join passes 10 of 10.**
+Every expected outcome is *right*, and every check passes, after one change to the source made
+because a check failed (the amendment above). *Holds* means the yearly guess (each year, the way
+most earlier years went) was right at least 60 times in 100 over at least 30 years, and far more
+often than a coin would be (p below 0.01). Everything below is in
+[`germany-food-basket-step1.txt`](germany-food-basket-step1.txt): the lines printed by `uv run
+fortuneteller forecasts` (part 1); the recount printed by its script, `de_recount.py`, whose text
+is there too (part 2); the first run, on FRED's copy (part 3); and Destatis's press release (part
+4). The tests, `uv run pytest tests/test_germany_food_basket.py`, pass (4). The command's last
+line counts every pair it prints: 163 pairs, 44 hold, 1.6 by chance. Its one stderr line, that
+StatCan held back Canada's shop prices that day, does not touch Germany (#529).
+
+- **The join: 10 of 10 years the same way, ratio 1.00.** *Right*, against at least 9 and 0.9 to
+  1.1.
+- **Forecasts: 66.** *Right*, against at least 60. The 71 spans from 1955-01 have no month
+  missing and none unchanged; 60 rose, 11 fell.
+- **German food holds *up*: right 56 of 66 (85%), p 3.5e-09.** *Right*, against at least 75%.
+- **It does not hold *down*.** *Right.*
+- **The checks** (part 2, `de_recount.py`):
+  - *The OECD series, from the OECD itself:* the code now reads it, so this check compares FRED's
+    copy against it instead. 680 of FRED's 710 months equal the OECD's within 0.1 points, rescaled
+    to FRED's 2010 = 100. The other 30 run from 2015-06 to 2018-05, FRED's last three years,
+    off by up to 0.47. FRED's copy also lacks 35 months from 1956-07 to 1959-12, and the OECD's
+    has none missing. Why the last three years differ is not in either download; a revision of
+    those years by Destatis after FRED's copy was made is the likely cause, not shown. The
+    Januaries 1995 to 2018 go the same way in the OECD and the Bundesbank in 23 of 23, against at
+    least 20.
+  - *What the series covers:* the OECD's download names it *food and non-alcoholic beverages*.
+    Its 12-month change to October 2026, 0.2% (printed by the script), is the figure Destatis's
+    table gives for that group, while the Bundesbank's series, after 2018-05, is food alone. So
+    the joined line is food and drink to 2018-05 and food after; the join check found the two
+    going the same way in every year from 2008 to 2018. The OECD's notes on West Germany before
+    1991 are not in the download, so the page will not say it.
+  - *The join, recomputed from the Bundesbank's website CSV* (a different file from the reply the
+    code reads): 10 of 10, ratio 0.9955. Joined months, recomputed: 2018-06 105.9804 and 2022-01
+    117.2922, equal from both Bundesbank files; 2026-10 150.1297, from the web service alone,
+    since the website file ends at 2026-06. The command does not print joined months; the test
+    checks the joining.
+  - *The verdict, recomputed:* spans 71, up 60, down 11, right 56 of 66, p 3.5e-09, *holds*, now
+    *up*: all equal the command's. The OECD's Januaries: 1960 30.38, 1990 68.49, 2010 88.52.
+  - *Against another source:* the joined 12-month change to October 2026, 0.4% (printed by the
+    script), equals the food change in Destatis's press release of November 2026 for October,
+    0.4% (part 4).
+- **What it means in plain words:** food in German shops cost more than a year before in 60 of
+  the 71 years since 1955, and the yearly guess was right 56 times in 66. The guess now is *up*:
+  food is likely to cost more in October 2027 than in October 2026. As for the other countries,
+  this mostly says that prices in general rise. Step 2 puts it on the page.
 
 ## How you know it is right
 
@@ -104,7 +163,7 @@ page's *The food basket* has a Germany part, with one line.
 
 ## Technical details
 
-- **Code:** `sources.py` gains a reader for the Bundesbank's CSV reply. `study.py`'s join check
+- **Code:** `sources.py` gains readers for the Bundesbank's and the OECD's CSV replies. `study.py`'s join check
   takes the years it checks, so the UK's 2015 to 2025 and Germany's 2008 to 2018 use the same
   function. `__main__.py` adds German food to the yearly test and the basket lines, as it does the
   UK's RPI food.
