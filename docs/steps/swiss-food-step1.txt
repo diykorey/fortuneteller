@@ -1,0 +1,173 @@
+Step 73: Switzerland's food basket. Evidence, 2026-12-02.
+
+Downloads (saved as eu.json and oecd.csv):
+  curl -s "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=CH&unit=I25&sinceTimePeriod=1996-01"
+  curl -s "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/CHE.M.N.CPI.IX.CP01.N._Z?startPeriod=1950&format=csv"
+
+== Part 1: the recount, apart from the code: python3 -I ch_recount.py eu.json oecd.csv
+join: 10 of 10 the same way, rise ratio 1.004
+seam: {'2025-11': (106.194, 99.51, 106.194), '2025-12': (104.821, 98.26, 104.821), '2026-01': (0, 99.08, 105.695)}
+  by hand, 2026-01 = 104.8207 * 99.08 / 98.26 = 105.695
+Food and drinks, joined: 1955-01..2026-10, spans 71, up 51 down 20, called 65, right 47 (72.3%), p 0.00021, holds, now up
+  CP0111 Cereals and cereal products (ND) | 2004-12..2026-10 | change -1.1% | spans 21 up 7 down 14 called 16 | too few
+  CP0112 Live animals, and meat and other parts of slaughtered land animals (ND) | 2004-12..2026-10 | change -1.7% | spans 21 up 11 down 10 called 15 | too few
+  CP0113 Fish and other seafood (ND) | 2004-12..2026-10 | change +1.8% | spans 21 up 11 down 10 called 15 | too few
+  CP0114 Milk, other dairy products and eggs (ND) | 2004-12..2026-10 | change -0.1% | spans 21 up 10 down 11 called 16 | too few
+  CP0115 Oils and fats (ND) | 2004-12..2026-10 | change +0.4% | spans 21 up 13 down 8 called 14 | too few
+  CP0116 Fruits and nuts (ND) | 2004-12..2026-10 | change +2.1% | spans 21 up 13 down 8 called 16 | too few
+  CP0117 Vegetables, tubers, plantains, cooking bananas and pulses (ND) | 2004-12..2026-10 | change +5.2% | spans 21 up 9 down 12 called 11 | too few
+  CP0118 Sugar, confectionery and desserts (ND) | 2004-12..2026-10 | change -1.3% | spans 21 up 12 down 9 called 10 | too few
+  CP0119 Ready-made food and other food products (ND) | 2004-12..2026-10 | change -0.7% | spans 21 up 8 down 13 called 16 | too few
+
+== Part 2: the code on the same replies: uv run python -I ch_code.py eu.json oecd.csv
+(the whole line's words here lack the kept forecast row, which only the page's code passes; Part 4 has the page's words)
+Switzerland: Bread and cereals | 2004-12-01..2026-10-01 263 months | too few called 16 right 11 up 7 down 14
+    Bread and cereals: down 1.1% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 7 of 21 past years.
+Switzerland: Meat | 2004-12-01..2026-10-01 263 months | too few called 15 right 7 up 11 down 10
+    Meat: down 1.7% over the 12 months to October 2026. No forecast: only 15 past years could be tested, and 30 are needed. Its prices rose in 11 of 21 past years.
+Switzerland: Fish and seafood | 2004-12-01..2026-10-01 263 months | too few called 15 right 6 up 11 down 10
+    Fish and seafood: up 1.8% over the 12 months to October 2026. No forecast: only 15 past years could be tested, and 30 are needed. Its prices rose in 11 of 21 past years.
+Switzerland: Milk, cheese and eggs | 2004-12-01..2026-10-01 263 months | too few called 16 right 8 up 10 down 11
+    Milk, cheese and eggs: down 0.1% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 10 of 21 past years.
+Switzerland: Oils and fats | 2004-12-01..2026-10-01 263 months | too few called 14 right 8 up 13 down 8
+    Oils and fats: up 0.4% over the 12 months to October 2026. No forecast: only 14 past years could be tested, and 30 are needed. Its prices rose in 13 of 21 past years.
+Switzerland: Fruit and nuts | 2004-12-01..2026-10-01 263 months | too few called 16 right 9 up 13 down 8
+    Fruit and nuts: up 2.1% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 13 of 21 past years.
+Switzerland: Vegetables, potatoes, beans and lentils | 2004-12-01..2026-10-01 263 months | too few called 11 right 4 up 9 down 12
+    Vegetables, potatoes, beans and lentils: up 5.2% over the 12 months to October 2026. No forecast: only 11 past years could be tested, and 30 are needed. Its prices rose in 9 of 21 past years.
+Switzerland: Sugar, sweets and desserts | 2004-12-01..2026-10-01 263 months | too few called 10 right 3 up 12 down 9
+    Sugar, sweets and desserts: down 1.3% over the 12 months to October 2026. No forecast: only 10 past years could be tested, and 30 are needed. Its prices rose in 12 of 21 past years.
+Switzerland: Ready meals and other foods | 2004-12-01..2026-10-01 263 months | too few called 16 right 10 up 8 down 13
+    Ready meals and other foods: down 0.7% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 8 of 21 past years.
+Switzerland: Food and drinks (CPI) | 1955-01-01..2026-10-01 862 months | holds called 65 right 47 up 51 down 20 | join 10 of 10, ratio 1.00 joined=True
+    Food and drinks (CPI): up 0.2% over the 12 months to October 2026. No forecast: tested on 65 past years, the guess was right 47 times and wrong 18 times: not often enough to say. It rose in 51 of 71 past years.
+
+== Part 3: the page, measured in Chrome (uv run python -I render_all.py docs/predicts/index.html <out>, the
+published page's data with today's code, served on 127.0.0.1:8775; dark forced by the page's own dark rules;
+measure-swiss.js: as step 72's measure-kinds.js with data-country="switzerland")
+[{"w":390,"dark":false,"page":"375/375","held":1,"rest":9,"cut":0},{"w":390,"dark":true,"page":"375/375","held":1,"rest":9,"cut":0},
+ {"w":1280,"dark":false,"page":"1265/1265","held":1,"rest":9,"cut":0},{"w":1280,"dark":true,"page":"1265/1265","held":1,"rest":9,"cut":0}]
+summary: "The other 9, with no forecast and why"; Germany's fold unchanged at 9
+
+== Part 4: the page's Switzerland lines (render's lines.json)
+folded | Bread and cereals: down 1.1% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 7 of 21 past years.
+folded | Meat: down 1.7% over the 12 months to October 2026. No forecast: only 15 past years could be tested, and 30 are needed. Its prices rose in 11 of 21 past years.
+folded | Fish and seafood: up 1.8% over the 12 months to October 2026. No forecast: only 15 past years could be tested, and 30 are needed. Its prices rose in 11 of 21 past years.
+folded | Milk, cheese and eggs: down 0.1% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 10 of 21 past years.
+folded | Oils and fats: up 0.4% over the 12 months to October 2026. No forecast: only 14 past years could be tested, and 30 are needed. Its prices rose in 13 of 21 past years.
+folded | Fruit and nuts: up 2.1% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 13 of 21 past years.
+folded | Vegetables, potatoes, beans and lentils: up 5.2% over the 12 months to October 2026. No forecast: only 11 past years could be tested, and 30 are needed. Its prices rose in 9 of 21 past years.
+folded | Sugar, sweets and desserts: down 1.3% over the 12 months to October 2026. No forecast: only 10 past years could be tested, and 30 are needed. Its prices rose in 12 of 21 past years.
+folded | Ready meals and other foods: down 0.7% over the 12 months to October 2026. No forecast: only 16 past years could be tested, and 30 are needed. Its prices rose in 8 of 21 past years.
+FORECAST | Food and drinks (CPI): up 0.2% over the 12 months to October 2026. Likely to be higher in October 2027 than in October 2026. Tested on 65 past years, the guess was right 47 times and wrong 18 times. It rose in 51 of 71 past years. The usual way: prices in general rise, so this says little of its own.
+
+== Part 5: the no-finance reader (a fresh subagent, the intro, the forecast and the vegetables line)
+Answers: 1 a forecast, higher in October 2027 than October 2026; 2 wrong about a quarter of the time,
+and prices usually rise anyway; 3 no forecast for vegetables, 11 tested and 30 needed; 4 up 5.2%;
+5 Eurostat after December 2025, the OECD before. All five right.
+Unsure of: how a guess is tested on past years and why 65 against 71; 'the usual way' sentence;
+how a CPI is built; which 'two' rose or fell together (changed to name the OECD's and Eurostat's
+figures, and why it matters); why 11 of 21 years tested; which of the numbers matter.
+The changed sentence was not read again by a fresh reader.
+
+== Part 6: the owner's approval: the words printed in full in the console on 2026-12-02; answer "1" (publish as written).
+
+== Part 7: tests: uv run pytest tests/test_swiss_food_basket.py tests/test_germany_foods.py tests/test_germany_food_basket.py
+13 passed in 0.14s
+
+== ch_recount.py
+"""Step 73's recount, apart from the code: python3 -I ch_recount.py <eu.json> <oecd.csv>
+Joins the OECD's index at 2025-12 by Eurostat's rise, and runs the yearly test: 12-month spans
+from the first month, each span called by the majority of earlier spans' ways (none on a tie),
+the first 5 only start the count, an unchanged span left out."""
+import csv, json, sys
+from math import comb
+j = json.load(open(sys.argv[1])); lab = j["dimension"]["coicop18"]["category"]
+tix = j["dimension"]["time"]["category"]["index"]; nt = j["size"][j["id"].index("time")]
+def eu(code):
+    i = lab["index"][code]
+    return {t: j["value"][str(i * nt + k)] for t, k in sorted(tix.items()) if str(i * nt + k) in j["value"]}
+oecd = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(open(sys.argv[2])) if r["OBS_VALUE"]}
+oecd = {m: v for m, v in oecd.items() if m <= "2025-12"}
+e = eu("CP01")
+same = sum((oecd[f"{y+1}-01"] - oecd[f"{y}-01"]) * (e[f"{y+1}-01"] - e[f"{y}-01"]) > 0 for y in range(2015, 2025))
+ratio = (oecd["2025-01"] / oecd["2015-01"] - 1) / (e["2025-01"] / e["2015-01"] - 1)
+print(f"join: {same} of 10 the same way, rise ratio {ratio:.3f}")
+joined = dict(oecd)
+for m, v in e.items():
+    if m > "2025-12":
+        joined[m] = oecd["2025-12"] * v / e["2025-12"]
+print("seam:", {m: (round(oecd.get(m, 0), 3), round(e[m], 3), round(joined[m], 3)) for m in ("2025-11", "2025-12", "2026-01")})
+print(f"  by hand, 2026-01 = {oecd['2025-12']} * {e['2026-01']} / {e['2025-12']} = {oecd['2025-12'] * e['2026-01'] / e['2025-12']:.3f}")
+def test(series):
+    ms = sorted(series); first = ms[0]; y0, m0 = int(first[:4]), int(first[5:])
+    grid = []
+    k = 0
+    while True:
+        a = f"{y0 + k}-{m0:02d}"; b = f"{y0 + k + 1}-{m0:02d}"
+        if b not in series: break
+        grid.append(series[b] - series[a]); k += 1
+    up = down = right = called = 0
+    for i, mv in enumerate(grid):
+        if mv == 0: continue
+        if i >= 5 and up != down:
+            called += 1; right += (mv > 0) == (up > down)
+        up += mv > 0; down += mv < 0
+    p = sum(comb(called, x) for x in range(right, called + 1)) / 2 ** called if called else 1
+    v = "too few" if called < 30 else "holds" if right >= 0.6 * called and p < 0.01 else "doesn't hold"
+    return len(grid), up, down, called, right, p, v
+spans, up, down, called, right, p, v = test(joined)
+print(f"Food and drinks, joined: {min(joined)}..{max(joined)}, spans {spans}, up {up} down {down}, called {called}, right {right} ({right/called:.1%}), p {p:.2g}, {v}, now {'up' if up > down else 'down'}")
+for code in sorted(c for c in lab["index"] if len(c) == 6 and c.startswith("CP011")):
+    s = eu(code); last = max(s); prev = f"{int(last[:4]) - 1}{last[4:]}"
+    spans, up, down, called, right, p, v = test(s)
+    print(f"  {code} {lab['label'][code]} | {min(s)}..{last} | change {100 * (s[last] / s[prev] - 1):+.1f}% | spans {spans} up {up} down {down} called {called} | {v}")
+
+== ch_code.py
+"""Step 73's step 1: the code on saved replies. uv run python -I ch_code.py <eu.json> <oecd.csv>"""
+import sys
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+eu, oecd = Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]).read_bytes()
+food, meta = cli.swiss_food(lambda key: oecd, lambda geo: eu)
+for key, months in food.items():
+    r = study.long_run_months(months, 12)
+    line = {"market": key, "latest": months[-1].day.isoformat(), "price": months[-1].price,
+            "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down, "right": r.right, "called": r.called, **meta[key]}
+    extra = f" | join {meta[key]['join']} joined={meta[key]['joined']}" if "join" in meta[key] else ""
+    print(f"{key} | {months[0].day}..{months[-1].day} {len(months)} months | {r.verdict} called {r.called} right {r.right} up {r.up} down {r.down}{extra}")
+    print("   ", cli.basket_words(line))
+
+== render_all.py
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study  # step 73: Switzerland added
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
+uk, meta = cli.uk_food()
+ca, ca_meta = cli.canada_food()
+de, de_meta = cli.germany_food()
+ch, ch_meta = cli.swiss_food()
+meta |= de_meta | ch_meta
+meta |= ca_meta
+us = cli.food_prices(cli._fred_key("render"))
+meta |= cli.us_food_changes(us)
+food = {**us, **uk, **ca, **de, **ch}
+runs = []
+for name, months in food.items():
+    r = study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+kept = cli._read_rows(pub.parent / "basket.csv")
+lines = cli.basket(runs, kept, date(2026, 12, 2), meta)
+data["basket"] = [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+(out / "lines.json").write_text(json.dumps([(l["market"], l["text"], "row" in l) for l in lines], indent=1))

@@ -87,24 +87,24 @@ reason says why not. Asked for by the owner on 2026-12-02.
 
 ✓ done · — not needed · ✗ not possible (reason below) · ○ possible, not yet
 
-| # | Feature | US | UK | Canada | Germany |
-| --- | --- | --- | --- | --- | --- |
-| 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI |
-| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) |
-| 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b |
-| 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ |
-| 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 |
-| 6 | **A failed join explained:** no forecast, and the line says why | — | ✓ | — | ✓ |
-| 7 | **One outage, one gap:** a source that fails leaves out only what it feeds, named on stderr | ✓ per product | ✓ per product | ✓ prices apart from indexes; ✗ d | ✓ one line |
-| 8 | **The currency named:** in the intro or beside the price | ✓ $ | ✓ £ | ✓ Canadian dollars | — no prices |
-| 9 | **An intro in plain words:** the source named, what an index or CPI is | ✓ | ✓ | ✓ | ✓ |
-| 10 | **The rest folded:** lines without a forecast folded below, each with why; hidden when empty | ✓ | ✓ | ✓ | ✓ |
-| 11 | **Kept and graded:** each forecast kept in `basket.csv` and graded at its end | ✓ | ✓ | ✓ | ✓ |
-| 12 | **Page checks:** 390 and 1280 px, light and dark, nothing cut off | ✓ | ✓ | ✓ | ✓ |
-| 13 | **A no-finance reader** understands the intro and lines | ✓ | ✓ | ✓ | ✓ |
-| 14 | **The owner approved the words,** printed in full | ✓ | ✓ | ✓ | ✓ |
-| 15 | **Tests:** the parsing and the join where there is one, with fake replies | ✓ `test_stated_forecasts.py` | ✓ | ✓ | ✓ |
-| 16 | **The outage, tested:** a test that a failed source leaves out only what it feeds, and names it (row 7) | ✓ one food | ✓ one product | ✓ the prices apart | ✓ Germany whole |
+| # | Feature | US | UK | Canada | Germany | Switzerland |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI | ✓ CPI, food and drinks |
+| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) | partly: 9 kinds, no forecast before about 2040 (e) |
+| 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b | ✗ e |
+| 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ | ✓ |
+| 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 | ✓ OECD to 2025 |
+| 6 | **A failed join explained:** no forecast, and the line says why | — | ✓ | — | ✓ | ✓ |
+| 7 | **One outage, one gap:** a source that fails leaves out only what it feeds, named on stderr | ✓ per product | ✓ per product | ✓ prices apart from indexes; ✗ d | ✓ one line | ✓ kinds apart from the whole |
+| 8 | **The currency named:** in the intro or beside the price | ✓ $ | ✓ £ | ✓ Canadian dollars | — no prices | — no prices |
+| 9 | **An intro in plain words:** the source named, what an index or CPI is | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 10 | **The rest folded:** lines without a forecast folded below, each with why; hidden when empty | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 11 | **Kept and graded:** each forecast kept in `basket.csv` and graded at its end | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 12 | **Page checks:** 390 and 1280 px, light and dark, nothing cut off | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 13 | **A no-finance reader** understands the intro and lines | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 14 | **The owner approved the words,** printed in full | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 15 | **Tests:** the parsing and the join where there is one, with fake replies | ✓ `test_stated_forecasts.py` | ✓ | ✓ | ✓ | ✓ |
+| 16 | **The outage, tested:** a test that a failed source leaves out only what it feeds, and names it (row 7) | ✓ one food | ✓ one product | ✓ the prices apart | ✓ Germany whole | ✓ Eurostat, OECD |
 
 **Why not, and whether it could be:**
 
@@ -122,6 +122,10 @@ reason says why not. Asked for by the owner on 2026-12-02.
 - **d. Canada, indexes in one request.** If StatCan refuses the indexes, Canada is left out.
   Asking each index apart would not help: all 39 come from one table, 18-10-0004, and StatCan
   refuses a whole table at a time, as it did the prices' table on 2026-12-02.
+- **e. Switzerland, each food and shop prices** ([step 73](steps/swiss-food-basket.md)):
+  Eurostat's nine kinds of food from 2004-12, shown with the year's change; 16 tested years at
+  most, so no forecast before about 2040. The statistics office (BFS) publishes its detail only
+  as Excel files, and no free file of average shop prices was found on 2026-12-02.
 
 ## Checking the change
 
