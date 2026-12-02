@@ -454,3 +454,25 @@ def test_a_line_whose_change_is_older_says_why() -> None:
         " is out, but there is none for October 2025, so its change over the year cannot be"
         " worked out."
     )
+
+
+def test_a_us_food_fred_does_not_answer_is_left_out_alone(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # given FRED failing for eggs only
+    eggs = next(s for s, n in study.FOOD_SERIES if n == "Eggs, a dozen")
+
+    def series(key: str, code: str = study.HOME_SERIES) -> list[DailyClosingPrice]:
+        if code == eggs:
+            raise cli.sources.FredError("FRED: 500")
+        return [DailyClosingPrice(date(2026, 10, 1), 1.0)]
+
+    monkeypatch.setattr(cli, "home_prices", series)
+
+    # when the US foods are fetched
+    food = cli.food_prices("key")
+
+    # then every other food is there, eggs alone left out and named
+    assert "Eggs, a dozen" not in food
+    assert len(food) == len(study.FOOD_SERIES) - 1
+    assert "food basket: Eggs, a dozen: FRED: 500" in capsys.readouterr().err

@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-02 | The food-basket checklist's row 16: a failed source tested for every country; the US (one food left out), the UK (one product) and Germany (left out whole) get their tests; Canada had one | [#538](https://github.com/diykorey/fortuneteller/pull/538) |
 | 2026-12-02 | Step 71, step 1: Bloomberg's headlines of the last 24 hours in the news guesser's prompt (41 that day, counted apart from the code); its guesses kept as `news-2` | [#537](https://github.com/diykorey/fortuneteller/pull/537) |
 | 2026-12-02 | Step 71's spec: Bloomberg's free headlines (Markets, Economics, Businessweek) for the evening's news guesser, its guesses kept as `news-2` | [#536](https://github.com/diykorey/fortuneteller/pull/536) |
 | 2026-12-02 | The US food basket's three CPI lines say the year's change, not an index; each country's change matched by date, so a missing month (October 2025 in the US) is named, not skipped over | [#535](https://github.com/diykorey/fortuneteller/pull/535) |
