@@ -44,9 +44,12 @@ is.
   which may be a month before the index's, and is never tested. Ice cream, confectionery,
   non-alcoholic beverages and the basket have no product, so their line shows the index's latest
   12-month change in percent instead, as RPI food's does in the UK part.
-- **Source:** StatCan's web data service, one request for every series
+- **Source:** StatCan's web data service, one request for every series (two from 2026-12-02, below)
   (`https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods`, JSON), asking
-  for enough months to reach 1949. It is read once per run and kept for that run, as FRED's
+  for enough months to reach 1949. *Amended 2026-12-02, after step 2:* two requests, the indexes
+  and then the prices. On 2026-12-02 StatCan refused the prices' table ("not released yet", while
+  it updated it) and the one request lost all of Canada; now such a day shows each line's 12-month
+  change in place of its price. It is read once per run and kept for that run, as FRED's
   series are. StatCan is a new source: it is free and needs no key. The indexes use 2002 = 100.
 - **On the page:** the Canada part sits under the UK part, with its own short intro. The intro
   says the prices are in Canadian dollars, and that each forecast is for a kind of food, with a
