@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-02 | Step 68: Canada's indexes and shop prices asked apart, so a day StatCan holds back the prices' table (as on 2026-12-02) shows each line's 12-month change instead of losing Canada | [#529](https://github.com/diykorey/fortuneteller/pull/529) |
 | 2026-12-02 | Step 69's spec: Germany's food basket, German food as a whole from 1956, joined from the OECD to the Bundesbank; the euro area skipped as too short, by the owner | [#528](https://github.com/diykorey/fortuneteller/pull/528) |
 | 2026-12-02 | Step 68: the Canada part's intro explains CPI, which a no-finance reader did not know | [#527](https://github.com/diykorey/fortuneteller/pull/527) |
 | 2026-12-02 | Step 68, step 2: the predictions page's Canada part. 22 foods and food bought in shops forecast, each with a shop price as an example or the last year's change, and the other 17 with why not; widths, a no-finance reader and the owner's approval pass | [#526](https://github.com/diykorey/fortuneteller/pull/526) |
