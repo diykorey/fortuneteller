@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-04 | Step 77, step 1: second sources checked against Yahoo's closes, `second-sources`; FRED's three, Nasdaq's eleven and Kraken's two pass, Frankfurter's five fail on the moment and on way flips | [#562](https://github.com/diykorey/fortuneteller/pull/562) |
 | 2026-12-04 | Step 77's spec: second price sources (FRED, Nasdaq, Kraken, Frankfurter) checked against Yahoo's closes by way flips on release days, filling the days Yahoo fails; Stooq replaced by FRED and Nasdaq, the owner's choice; the order of steps 77 to 79 recorded | [#560](https://github.com/diykorey/fortuneteller/pull/560) |
 | 2026-12-03 | Step 75, step 2: the USDA's forecasts for 2027 on the page's US part, each of the 22 food groups beside its two records, all food first; step 75 done | [#559](https://github.com/diykorey/fortuneteller/pull/559) |
 | 2026-12-03 | Step 76, step 1: the oil expert built, a third evening guesser on Brent, US petrol and US energy companies, handed an oil brief (EIA's weekly stocks, closes, base rates, our oil tests, oil headlines) | [#558](https://github.com/diykorey/fortuneteller/pull/558) |
