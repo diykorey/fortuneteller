@@ -1,0 +1,16 @@
+name: Probe second sources (step 77, removed before merge)
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask each second source once
+        run: |
+          ask() { echo "== $1"; curl -s -m 60 -A 'Mozilla/5.0' -H 'Accept: application/json' -w '\nHTTP %{http_code}\n' "$2" | cut -c1-300 | head -3; }
+          ask "Nasdaq XLE" 'https://api.nasdaq.com/api/quote/XLE/historical?assetclass=etf&fromdate=2026-11-20&todate=2026-12-04&limit=3'
+          ask "Nasdaq COIN" 'https://api.nasdaq.com/api/quote/COIN/historical?assetclass=stocks&fromdate=2026-11-20&todate=2026-12-04&limit=3'
+          ask "Kraken XBTUSD" 'https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440&since=1796000000'
+          ask "Frankfurter EUR" 'https://api.frankfurter.dev/v1/2026-11-30..2026-12-03?from=USD&to=EUR'
+          ask "FRED (no key: a 400 asking for one is an answer)" 'https://api.stlouisfed.org/fred/series/observations?series_id=SP500&file_type=json'
