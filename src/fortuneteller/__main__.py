@@ -1251,6 +1251,31 @@ def eurostat_kinds(
     return food, meta
 
 
+def china_food(
+    fetch_oecd: Callable[[str], bytes] = sources.fetch_oecd_prices,
+) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
+    """Step 74 (docs/steps/china-food-basket.md): Chinese food by month, the OECD's index, with
+    the year's change China published for its latest month, or the index's own where that is
+    missing; the OECD failing leaves it out, named on stderr."""
+    key, name = study.CHINA_FOOD
+    try:
+        months = sources.parse_oecd_months(fetch_oecd(key))
+    except sources.OecdError as exc:
+        print(f"food basket: {name}: {exc}", file=sys.stderr)
+        return {}, {}
+    if not months:
+        return {}, {}
+    meta = year_change(months)
+    try:
+        published = sources.parse_oecd_months(fetch_oecd(study.CHINA_FOOD_YEAR))
+    except sources.OecdError as exc:
+        print(f"food basket: {name}, China's year-on-year: {exc}", file=sys.stderr)
+        published = []
+    if published and published[-1].day == months[-1].day:
+        meta = {"change": round(published[-1].price, 1)}
+    return {name: months}, {name: meta}
+
+
 def swiss_food(
     fetch_oecd: Callable[[str], bytes] = sources.fetch_oecd_prices,
     fetch_eurostat: Callable[[str], bytes] | None = None,
@@ -1373,13 +1398,14 @@ def _forecasts(_args: argparse.Namespace) -> int:
     canada, _ = canada_food()
     germany, germany_meta = germany_food()
     swiss, swiss_meta = swiss_food()
-    meta |= germany_meta | swiss_meta
+    china, china_meta = china_food()
+    meta |= germany_meta | swiss_meta | china_meta
     for name, m in meta.items():
         if "join" in m:
             verdict = "joined" if m["joined"] else "own prices only"
             print(f"{name:<48} join {m['join']:<20} {verdict}")
     rows = long_runs(
-        con, home_prices(key), {**food_prices(key), **uk, **canada, **germany, **swiss}
+        con, home_prices(key), {**food_prices(key), **uk, **canada, **germany, **swiss, **china}
     )
     for r in rows:
         print(
@@ -3045,7 +3071,7 @@ def basket_words(line: Mapping[str, object]) -> str:
     """Step 65's line for one food basket item in plain words: its latest price, and its forecast
     over the year with its record, or why it has none."""
     name = str(line["market"])
-    for country in (study.UK, study.CANADA, study.GERMANY, study.SWISS):
+    for country in (study.UK, study.CANADA, study.GERMANY, study.SWISS, study.CHINA):
         name = name.removeprefix(country)
     latest = str(line["latest"])
     price, change = line.get("price"), line.get("change")
@@ -3087,7 +3113,7 @@ def basket_words(line: Mapping[str, object]) -> str:
         now = f"{name}: ${float(str(price)):.2f} in {_plain_month(latest)}."
     up, down = int(str(line["up"])), int(str(line["down"]))
     right, called = int(str(line["right"])), int(str(line["called"]))
-    kind = str(line["market"]).startswith((study.CANADA, study.GERMANY, study.SWISS))
+    kind = str(line["market"]).startswith((study.CANADA, study.GERMANY, study.SWISS, study.CHINA))
     its = "It" if index else "Its prices" if kind else "Its price"
     rose = f"{its} rose in {up} of {up + down} past years."
     if line.get("joined") is False and str(line["market"]).startswith(study.GERMANY):
@@ -4426,9 +4452,10 @@ def stated_forecasts(
     canada, canada_meta = canada_food()
     germany, germany_meta = germany_food()
     swiss, swiss_meta = swiss_food()
+    china, china_meta = china_food()
     us = food_prices(_fred_key("scoreboard"))
-    meta |= canada_meta | germany_meta | swiss_meta | us_food_changes(us)
-    food = {**us, **uk, **canada, **germany, **swiss}
+    meta |= canada_meta | germany_meta | swiss_meta | china_meta | us_food_changes(us)
+    food = {**us, **uk, **canada, **germany, **swiss, **china}
     every = long_runs(con, home, food)
     runs = [r for r in every if r["market"] not in food]
     rows = _read_rows(kept_path)

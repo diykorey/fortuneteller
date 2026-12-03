@@ -26,6 +26,13 @@ At the end: a China part on the page, one line, built by the code the other coun
   count. A forecast needs at least 30 called (*too few* below that). There are 33 spans to
   2026-01, so 28 at most are called: no forecast. With no ties, 30 called comes with the span to 2028-01, read
   in early 2028. The line shows the year's change (`year_change`, as Germany's kinds).
+- **The change shown is China's own.** *Amended 2026-12-03, at step 1:* the index's change
+  (−2.64% for October 2026) missed the OECD's own year-on-year figure (−2.9%) by more than 0.1
+  point. Over 394 months the two agree to 0.1 point in 261; in 2020 and 2026 they differ by 0.5
+  on average, which fits China reweighting its basket every five years: its published change
+  follows the new weights, the chained index does not. The line shows the published figure
+  (`CHN.M.N.CPI.PA.CP01.N.GY`, the one news reports give), for the index's latest month; where
+  that month has none, the index's own change. The yearly test stays on the index.
 - **No kinds of food, no shop prices.** China's statistics bureau (NBS) publishes its detail on
   its data site, whose API answered 403 Forbidden on 2026-12-03 ([evidence](china-food-spec.txt));
   the OECD's dataset has no kinds of food for China (`CHN.M.N.CPI.IX.CP011.N._Z`: "NoRecordsFound"),
@@ -61,7 +68,8 @@ before this.
   and unchanged spans; under 20 would mean many more ties than any food index so far), and no
   forecast. Nothing is forecast, so the year's change has no expected value: it must equal,
   to 0.1 point, the recount's and the OECD's own year-on-year figure for the same month, the
-  latest the reply holds.
+  latest the reply holds. *Amended 2026-12-03, at step 1:* the two did not agree (above); the
+  line's change must now equal the published figure exactly, and the recount prints both.
 - **If it has 30 called or more** (it cannot, by the count), Results says why and the line
   shows what the code gives.
 

@@ -3410,6 +3410,13 @@ GERMANY_FOOD = (
 GERMANY_OECD_LAST = date(2018, 5, 1)
 GERMANY = "Germany: "
 GERMANY_JOIN = (2008, 2018)
+# Step 74 (docs/steps/china-food-basket.md): Chinese food and drinks, the OECD's index alone.
+CHINA_FOOD = ("CHN.M.N.CPI.IX.CP01.N._Z", "China: Food (CPI)")
+# China's own year-on-year figure for the same, as the OECD carries it: China reweights its basket
+# every five years, and its published change then differs from the chained index's.
+CHINA_FOOD_YEAR = "CHN.M.N.CPI.PA.CP01.N.GY"
+CHINA = "China: "
+
 # Step 73 (docs/steps/swiss-food-basket.md): Swiss food and drinks, the OECD's index joined forward
 # from its last month by Eurostat's HICP of the same scope, on the default join span.
 SWISS_FOOD = ("CHE.M.N.CPI.IX.CP01.N._Z", "CP01", "Switzerland: Food and drinks (CPI)")

@@ -219,6 +219,17 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       <ul class="held"></ul>
       <details class="more"><summary></summary><ul class="rest"></ul></details>
     </div>
+    <div class="country" data-country="china" hidden>
+      <h3>China</h3>
+      <p class="hint">China publishes its prices on a website that does not answer programs like
+      this one, so there are no shop prices and no kinds of food here. Food and drinks in Chinese
+      shops as a whole are followed by their Consumer Price Index (CPI), a number that rises and
+      falls with what they cost, from the OECD, a group of governments that gathers their
+      statistics. Its figures start in 1993, too few years to test yet, so the line shows how much
+      prices changed over the last year, without a forecast.</p>
+      <ul class="held"></ul>
+      <details class="more"><summary></summary><ul class="rest"></ul></details>
+    </div>
   </section>
   <footer>
     <span id="written"></span>
@@ -415,16 +426,18 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       return li;
     };
     document.querySelectorAll('#basket .country').forEach((part) => {
-      const prefix = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ' };
+      const prefix = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ', china: 'China: ' };
       const country = (b) => Object.keys(prefix).find((c) => b.market.startsWith(prefix[c])) || 'us';
       const mine = basket.filter((b) => country(b) === part.dataset.country);
       if (!mine.length) return;
       const told = mine.filter((b) => b.forecast);
-      told.forEach((b) => part.querySelector('.held').appendChild(item(b)));
-      mine.filter((b) => !b.forecast).forEach((b) => part.querySelector('.rest').appendChild(item(b)));
+      // A country with no forecast at all shows its lines as they are, with no fold.
+      const shown = told.length ? told : mine;
+      shown.forEach((b) => part.querySelector('.held').appendChild(item(b)));
+      if (told.length) mine.filter((b) => !b.forecast).forEach((b) => part.querySelector('.rest').appendChild(item(b)));
       part.querySelector('summary').textContent =
         'The other ' + (mine.length - told.length) + ', with no forecast and why';
-      part.querySelector('details.more').hidden = mine.length === told.length;
+      part.querySelector('details.more').hidden = !told.length || mine.length === told.length;
       part.hidden = false;
     });
     document.getElementById('basket').hidden = false;
