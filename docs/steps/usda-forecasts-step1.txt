@@ -1,6 +1,9 @@
 # Step 75, step 1: the record, 2026-12-03 20:53 EET
 # The three ERS files downloaded then (sizes: published 1,044,545 B, method 1,886,986 B, changes 33,353 B).
 
+## $ uv run pytest -q tests/test_usda_forecasts.py
+7 passed in 0.03s
+
 ## $ uv run fortuneteller usda-record
 published, years 2004 to 2023:
   All food: held 3 of 20; where they differ, ERS right 0 of 0
@@ -51,7 +54,7 @@ method, years 2003 to 2025:
   Sugar and sweets: held 17 of 23; where they differ, ERS right 0 of 1
   pooled: held 444 of 498; where they differ, ERS right 22 of 128
 
-## $ python3 -I usda_recount.py <published> <method> <changes>   (its own parsing; diff against the above, match and unreadable lines left aside: no difference)
+## $ python3 -I usda_recount.py <published> <method> <changes>   (its own parsing; diff against the above, match, unreadable and split lines left aside: no difference)
 published, years 2004 to 2023:
   match: 'All food' -> 'All food'
   match: 'Beef and veal' -> 'Beef and veal'
@@ -144,8 +147,13 @@ method, years 2003 to 2025:
   Processed fruits and vegetables: held 13 of 15; where they differ, ERS right 0 of 4
   Sugar and sweets: held 17 of 23; where they differ, ERS right 0 of 1
   pooled: held 444 of 498; where they differ, ERS right 22 of 128
+where ERS and the plain guess differ, by ERS's way and the year's (label, ERS, year): count
+  ('method', -1, -1): 22
+  ('method', -1, 1): 106
+  ('published', -1, -1): 1
+  ('published', -1, 1): 5
 
-## Rows the recount could not read, counted (the code leaves the same rows out):
+## Cells the recount could not read, counted by group, year made, year forecast and value (the code's parser skips the same cells: a value that is not a number):
       9   unreadable, left out: 'All food' made in 2025 for 2025, value ''
       9   unreadable, left out: 'All food' made in 2025 for 2026, value ''
       3   unreadable, left out: 'Beef and veal' made in 2010 for 2010, value 'to 3.5'
@@ -208,22 +216,22 @@ method, years 2003 to 2025:
       9   unreadable, left out: 'Sugar and sweets' made in 2025 for 2026, value ''
 
 ## By hand: $ python3 -I usda_hand.py <folder of the three files>
-range    All food          2007: made 2006-08 {'Lower': '2.5', 'Upper': '3.5'}  change 4
-range    All food          2010: made 2009-07 {'Lower': '3', 'Upper': '4'}  change 0.8
-range    Eggs              2007: made 2006-08 {'Lower': '3', 'Upper': '4'}  change 29.2
-range    Eggs              2010: made 2009-07 {'Lower': '0', 'Upper': '1'}  change 1.5
-range    Fresh vegetables  2007: made 2006-08 {'Lower': '3.5', 'Upper': '4.5'}  change 3.2
-range    Fresh vegetables  2010: made 2009-07 {'Lower': '3', 'Upper': '4'}  change 2
-range    Beef and veal     2007: made 2006-08 {'Lower': '0', 'Upper': '1'}  change 4.4
-range    Beef and veal     2010: made 2009-07 {'Lower': '1', 'Upper': '2'}  change 2.9
-interval All food          2020: made 2019-07 {'Lower': '-4.2', 'Midpoint': '1.2', 'Upper': '6.7'}  change 3.4
-interval All food          2025: made 2024-07 {'Lower': '-3.7', 'Midpoint': '2', 'Upper': '8'}  change 2.9
-interval Eggs              2020: made 2019-07 {'Lower': '-30.9', 'Midpoint': '-10', 'Upper': '18.2'}  change 4.3
-interval Eggs              2025: made 2024-07 {'Lower': '-29.5', 'Midpoint': '-7.6', 'Upper': '22.2'}  change 21.9
-interval Fresh vegetables  2020: made 2019-07 {'Lower': '-7.6', 'Midpoint': '-1.7', 'Upper': '4.3'}  change 2.6
-interval Fresh vegetables  2025: made 2024-07 {'Lower': '-8.1', 'Midpoint': '-0.6', 'Upper': '7.3'}  change -0.4
-interval Beef and veal     2020: made 2019-07 {'Lower': '-8.3', 'Midpoint': '0.8', 'Upper': '11.1'}  change 9.6
-interval Beef and veal     2025: made 2024-07 {'Lower': '-11.8', 'Midpoint': '1.4', 'Upper': '17'}  change 11.6
+range    All food          2007: made 2006-08 low 2.5 high 3.5 middle 3 | year 4.0 | held no | way up, plain guess up, went up
+range    All food          2010: made 2009-07 low 3.0 high 4.0 middle 3.5 | year 0.8 | held no | way up, plain guess up, went up
+range    Eggs              2007: made 2006-08 low 3.0 high 4.0 middle 3.5 | year 29.2 | held no | way up, plain guess up, went up
+range    Eggs              2010: made 2009-07 low 0.0 high 1.0 middle 0.5 | year 1.5 | held no | way up, plain guess up, went up
+range    Fresh vegetables  2007: made 2006-08 low 3.5 high 4.5 middle 4 | year 3.2 | held no | way up, plain guess up, went up
+range    Fresh vegetables  2010: made 2009-07 low 3.0 high 4.0 middle 3.5 | year 2.0 | held no | way up, plain guess up, went up
+range    Beef and veal     2007: made 2006-08 low 0.0 high 1.0 middle 0.5 | year 4.4 | held no | way up, plain guess up, went up
+range    Beef and veal     2010: made 2009-07 low 1.0 high 2.0 middle 1.5 | year 2.9 | held no | way up, plain guess up, went up
+interval All food          2020: made 2019-07 low -4.2 high 6.7 middle 1.2 | year 3.4 | held yes | way up, plain guess up, went up
+interval All food          2025: made 2024-07 low -3.7 high 8.0 middle 2 | year 2.9 | held yes | way up, plain guess up, went up
+interval Eggs              2020: made 2019-07 low -30.9 high 18.2 middle -10 | year 4.3 | held yes | way down, plain guess up, went up
+interval Eggs              2025: made 2024-07 low -29.5 high 22.2 middle -7.6 | year 21.9 | held yes | way down, plain guess up, went up
+interval Fresh vegetables  2020: made 2019-07 low -7.6 high 4.3 middle -1.7 | year 2.6 | held yes | way down, plain guess up, went up
+interval Fresh vegetables  2025: made 2024-07 low -8.1 high 7.3 middle -0.6 | year -0.4 | held yes | way down, plain guess up, went down
+interval Beef and veal     2020: made 2019-07 low -8.3 high 11.1 middle 0.8 | year 9.6 | held yes | way up, plain guess up, went up
+interval Beef and veal     2025: made 2024-07 low -11.8 high 17.0 middle 1.4 | year 11.6 | held yes | way up, plain guess up, went up
 
 ## usda_recount.py
 """Recount of step 75 apart from the code: reads the three ERS files with its own parsing."""
@@ -266,6 +274,8 @@ def load(path, lo_word, hi_word, mid_word):
 def sgn(x):
     return 0 if abs(x) < 1e-9 else (1 if x > 0 else -1)
 
+split = {}
+
 def report(label, best, years):
     print(f"{label}, years {years[0]} to {years[-1]}:")
     tot = [0, 0, 0, 0]
@@ -289,6 +299,7 @@ def report(label, best, years):
             if a and b and w and a != b:
                 k += 1
                 r += a == w
+                split[(label, a, w)] = split.get((label, a, w), 0) + 1
         tot = [tot[0] + h, tot[1] + n, tot[2] + r, tot[3] + k]
         print(f"  {g}: held {h} of {n}; where they differ, ERS right {r} of {k}")
     print(f"  pooled: held {tot[0]} of {tot[1]}; where they differ, ERS right {tot[2]} of {tot[3]}")
@@ -296,19 +307,33 @@ def report(label, best, years):
 report("published", load(pub_path, "Lower bound of forecast range", "Upper bound of forecast range", "-"), list(range(2004, 2024)))
 report("method", load(meth_path, "Lower bound of forecast interval", "Upper bound of forecast interval", "Midpoint of forecast interval"), list(range(2003, 2026)))
 
+print("where ERS and the plain guess differ, by ERS's way and the year's (label, ERS, year): count")
+for key in sorted(split):
+    print(f"  {key}: {split[key]}")
+
 ## usda_hand.py
 import csv, sys
 d = sys.argv[1]
 P = f"{d}/consumer-price-index-cpi-forecasts-previously-published-estimates.csv"
 H = f"{d}/historical-consumer-price-index-cpi-forecast-series.csv"
 C = f"{d}/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.csv"
-ch = {(r["Consumer Price Index item"], r["Year"]): r["Percent change"] for r in csv.DictReader(open(C, encoding="utf-8-sig"))}
-for path, years, kind in ((P, ("2007", "2010"), "range"), (H, ("2020", "2025"), "interval")):
+ch = {}
+for r in csv.DictReader(open(C, encoding="utf-8-sig")):
+    if r["Percent change"].strip():
+        ch[(r["Consumer Price Index item"], int(r["Year"]))] = float(r["Percent change"])
+sg = lambda x: 0 if x == 0 else (1 if x > 0 else -1)
+word = {1: "up", -1: "down", 0: "none"}
+for path, years, kind in ((P, (2007, 2010), "range"), (H, (2020, 2025), "interval")):
     rows = list(csv.DictReader(open(path, encoding="utf-8-sig")))
     for g in ("All food", "Eggs", "Fresh vegetables", "Beef and veal"):
         for y in years:
-            mine = [r for r in rows if r["Consumer Price Index item"] == g and r["Year being forecast"] == y
-                    and int(r["Year of forecast"]) == int(y) - 1 and r["Attribute"].endswith("forecast " + kind)]
+            mine = [r for r in rows if r["Consumer Price Index item"] == g and int(r["Year being forecast"]) == y
+                    and int(r["Year of forecast"]) == y - 1 and r["Attribute"].endswith("forecast " + kind)]
             first = min(int(r["Month of forecast"]) for r in mine)
-            vals = {r["Attribute"].split(" ")[0]: r["Forecast percent change"] for r in mine if int(r["Month of forecast"]) == first}
-            print(f"{kind:8} {g:17} {y}: made {int(y)-1}-{first:02d} {vals}  change {ch[(g, y)]}")
+            v = {r["Attribute"].split(" ")[0]: float(r["Forecast percent change"]) for r in mine if int(r["Month of forecast"]) == first}
+            mid = v.get("Midpoint", (v["Lower"] + v["Upper"]) / 2)
+            c = ch[(g, y)]
+            plain = sg(sum(sg(ch[(g, z)]) for z in range(1974, y) if (g, z) in ch))
+            held = v["Lower"] <= c <= v["Upper"]
+            print(f"{kind:8} {g:17} {y}: made {y-1}-{first:02d} low {v['Lower']} high {v['Upper']} middle {mid:g}"
+                  f" | year {c} | held {'yes' if held else 'no'} | way {word[sg(mid)]}, plain guess {word[plain]}, went {word[sg(c)]}")
