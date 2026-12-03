@@ -25,8 +25,10 @@ At the end: a Switzerland part on the page, as Germany's is, built by the same c
   2025-12, the OECD's last month: from there each month is the OECD's December 2025 times
   Eurostat's rise since.
 - **Already seen, so not a prediction:** writing this spec, the two downloads were compared: they
-  went the same way in all 20 years from 2005 to 2025, and the ratio of their levels stayed
-  between 1.0645 and 1.0669 ([evidence](swiss-food-spec.txt)). The join's outcome below is
+  went the same way in all 20 years from 2005 to 2025, and the ratio of their levels was 1.0645
+  to 1.0669 in the three Januaries printed ([evidence](swiss-food-spec.txt)). *Amended
+  2026-12-02, at results:* over all 21 Januaries 2005 to 2025 it stayed between 1.0626 and
+  1.0725 (`ch_recount.py`). The join's outcome below is
   therefore a check, not an expected outcome.
 - **Nine kinds of food** from Eurostat's HICP, the same codes and page names as Germany's
   ([step 72](germany-foods.md)), from 2004-12. On the yearly grid from 2004-12 there are 21
@@ -59,7 +61,9 @@ At the end: a Switzerland part on the page, as Germany's is, built by the same c
 
 ## The rule, fixed before anything is measured
 
-Written 2026-12-02.
+Written 2026-12-02. *Amended 2026-12-02, before building, with the spec's goldfish review:* the
+test and the counts of spans and called added to the expected outcome, and the join moved from
+the expected outcome to a check, as seen already; no whole-line number had been worked out then.
 
 - **The test:** step 65's over the year: *holds* needs at least 30 called, at least 60% right and
   p < 0.01 against a coin; *now up* when more past years rose than fell.
@@ -98,9 +102,10 @@ Written 2026-12-02.
   test, not the expectation, decides it. From `ch_recount.py` and `ch_code.py`, equal.
 - **The nine kinds, met:** each *too few*, called 16 (bread and cereals, milk, fruit, ready
   meals), 15 (meat, fish), 14 (oils), 11 (vegetables), 10 (sugar), each 16 at most less ties and
-  unchanged spans; 263 months each from 2004-12, none missing. Changes from oils' +0.4% and
-  vegetables' +5.2% to meat's −1.7%, equal in the recount and the code to 0.1 point; the recount
-  prints Eurostat's own label beside each code, and each matches its page name.
+  unchanged spans; 263 months each from 2004-12, none missing. Changes from vegetables' +5.2% to
+  meat's −1.7%, equal in the recount and the code to 0.1 point, as are the spans, up, down,
+  called and right of each; the recount prints Eurostat's own label beside each code, and each
+  matches its page name.
 - **The join, met:** 10 of 10 Januaries 2015 to 2025 the same way, rise ratio 1.004 (0.75 to
   1.33); in the code "10 of 10, ratio 1.00", joined.
 - **The seam, by hand, met:** the OECD's December 2025 is 104.8207 and Eurostat's December 2025
@@ -111,7 +116,7 @@ Written 2026-12-02.
   the OECD failing leaves the whole line out and the kinds in; a failed join gives no forecast
   and says why.
 - **The page, met:** rendered by `render_all.py` with today's code on the published page's data,
-  served on localhost: 375 of 375 px at 390 and 1265 of 1265 at 1280, light and dark (dark
+  served on localhost and measured by `measure-swiss.js`: 375 of 375 px at 390 and 1265 of 1265 at 1280, light and dark (dark
   forced by the page's own dark rules), nothing in the Switzerland part cut off; one forecast and
   the fold "The other 9, with no forecast and why".
 - **The reader, met:** all five answers right (the forecast, why to read little into it, no
@@ -122,8 +127,9 @@ Written 2026-12-02.
 - **The owner approved the words,** printed in full, on 2026-12-02.
 - **What it means in plain words:** Switzerland now has a part on the page: food and drinks
   likely to cost more in October 2027 than a year before, right in 47 of 65 past years, which
-  says little since prices usually rise; and nine kinds of food with last year's change, such
-  as vegetables up 5.2%, without a forecast before about 2040.
+  says little since prices rose in 51 of 71 years anyway; and nine kinds of food with last
+  year's change, such as vegetables up 5.2%, without a forecast before 2040 at the earliest
+  (about 2046 for sugar, with 10 called).
 
 ## How you know it is right
 

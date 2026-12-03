@@ -90,7 +90,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | # | Feature | US | UK | Canada | Germany | Switzerland |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI | ✓ CPI, food and drinks |
-| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) | partly: 9 kinds, no forecast before about 2040 (e) |
+| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) | partly: 9 kinds, no forecast before 2040 (e) |
 | 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b | ✗ e |
 | 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ | ✓ |
 | 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 | ✓ OECD to 2025 |
@@ -124,7 +124,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
   refuses a whole table at a time, as it did the prices' table on 2026-12-02.
 - **e. Switzerland, each food and shop prices** ([step 73](steps/swiss-food-basket.md)):
   Eurostat's nine kinds of food from 2004-12, shown with the year's change; 16 tested years at
-  most, so no forecast before about 2040. The statistics office (BFS) publishes its detail only
+  most, so no forecast before 2040 at the earliest (sugar, 10 tested, about 2046). The statistics office (BFS) publishes its detail only
   as Excel files, and no free file of average shop prices was found on 2026-12-02.
 
 ## Checking the change
