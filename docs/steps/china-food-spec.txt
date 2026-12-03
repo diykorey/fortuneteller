@@ -7,3 +7,7 @@ curl -s "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICE
 == China's statistics bureau (NBS), its data API:
 curl -s -w '%{http_code}' "https://data.stats.gov.cn/english/easyquery.htm?m=getTree&dbcode=hgyd&wdcode=zb&id=A0101"
 403 Forbidden, "reason:UrlACL" (2026-12-03, 08:40 EET).
+
+== The OECD's kinds of food for China:
+curl -s -w '%{http_code}' "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/CHN.M.N.CPI.IX.CP011.N._Z?startPeriod=2026-01&format=csvfilewithlabels"
+404 NoRecordsFound (2026-12-03).
