@@ -1414,6 +1414,63 @@ def parse_eurostat_months(
     return out
 
 
+# Step 76 (docs/steps/oil-expert.md): EIA's Weekly Petroleum Status Report, table 1, the US
+# stocks of crude oil and its products, free and without an account.
+EIA_TABLE1_URL = "https://ir.eia.gov/wpsr/table1.csv"
+EIA_ROWS = ("Commercial (Excluding SPR)", "Total Motor Gasoline", "Distillate Fuel Oil")
+
+
+class EiaError(RuntimeError):
+    """EIA did not answer, or answered with a table not its table 1."""
+
+
+@dataclass(frozen=True)
+class EiaStocks:
+    """One row of EIA's table 1, in millions of barrels: this week, last week, a year before."""
+
+    name: str
+    now: float
+    week_before: float
+    year_before: float
+
+
+def fetch_eia_table1(timeout: float = 60.0) -> bytes:
+    """EIA's weekly table 1 as its CSV reply."""
+    request = urllib.request.Request(EIA_TABLE1_URL, headers={"User-Agent": "fortuneteller"})
+    try:
+        return _ask(request, timeout, "EIA")
+    except NETWORK_FAILURE as exc:
+        raise EiaError(f"EIA: {type(exc).__name__}") from None
+
+
+def _eia_day(text: str) -> date:
+    month, day, year = (int(p) for p in text.split("/"))
+    return date(2000 + year, month, day)
+
+
+def parse_eia_table1(payload: bytes) -> tuple[date, date, date, list[EiaStocks]]:
+    """The week's end, the week before's and the year before's, and the ``EIA_ROWS`` of the
+    table's first part, in that order; a row missing raises ``EiaError``."""
+    rows = list(csv.reader(io.StringIO(payload.decode("cp1252", errors="replace"))))
+    try:
+        head = rows[0]
+        if head[0] != "STUB_1":
+            raise ValueError
+        now, before, year = _eia_day(head[1]), _eia_day(head[2]), _eia_day(head[5])
+        first = rows[1 : next(i for i, r in enumerate(rows) if i and r and r[0] == "STUB_1")]
+    except (IndexError, ValueError, StopIteration):
+        raise EiaError("EIA: not its table 1") from None
+    found = {r[0].strip(): r for r in first if r}
+    out = []
+    for name in EIA_ROWS:
+        try:
+            r = found[name]
+            out.append(EiaStocks(name, float(r[1]), float(r[2]), float(r[5])))
+        except (KeyError, IndexError, ValueError):
+            raise EiaError(f"EIA: no row {name!r}") from None
+    return now, before, year, out
+
+
 # Step 75 (docs/steps/usda-food-forecasts.md): ERS's Food Price Outlook, its forecasts of the
 # food CPI as first published and by its current method, and each group's change of the year.
 ERS_URL = "https://www.ers.usda.gov/media/"

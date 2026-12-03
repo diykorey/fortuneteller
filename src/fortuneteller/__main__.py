@@ -24,7 +24,7 @@ import sys
 import tempfile
 import textwrap
 import time
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from importlib.resources import files
@@ -3493,6 +3493,126 @@ def grounded_prompt(
     return body.format(**fields, base_rates=rates or "(none)", forecasts=forecasts or "(none)")
 
 
+# Step 76 (docs/steps/oil-expert.md): the oil guesser, handed the oil brief before it guesses.
+OIL_MARKETS = ("BRN", "UGA", "XLE")
+OIL_MOST = 3
+OIL_WORDS = re.compile(
+    r"\b(oil|crude|opec\+?|petrol|gasoline|diesel|refinery|refineries|brent|wti)(?![\w+])", re.I
+)
+NOT_TODAY = "(not available today)"
+
+
+def oil_prompts_dir() -> Path:
+    """Where each evening's oil prompt is kept, beside Bloomberg's replies."""
+    return settings.db_path.parent / "oil-prompts"
+
+
+def oil_version() -> str:
+    """The oil prompt's version, from its first line."""
+    first = files("fortuneteller").joinpath("oil_prompt.txt").read_text().split("\n", 1)[0]
+    return "oil-" + first.removeprefix("version:").strip()
+
+
+def oil_headlines(headlines: str) -> str:
+    """The day's headline lines whose title or summary names oil, as ``bloomberg_headlines``
+    writes them: time | feed | title | summary | link."""
+    kept = [
+        line
+        for line in headlines.splitlines()
+        if OIL_WORDS.search(" ".join(line.split(" | ")[2:4]))
+    ]
+    return "\n".join(kept) or "(no oil headlines today)"
+
+
+def _eia_part(fetch: Callable[[], bytes]) -> str:
+    try:
+        now, before, year, rows = sources.parse_eia_table1(fetch())
+    except sources.EiaError as exc:
+        print(f"guess: oil: {exc}", file=sys.stderr)
+        return NOT_TODAY
+    plain = {
+        "Commercial (Excluding SPR)": "Crude oil, without the government's emergency reserve",
+        "Total Motor Gasoline": "Petrol (gasoline)",
+        "Distillate Fuel Oil": "Diesel and heating oil",
+    }
+    lines = [
+        f"In millions of barrels, the week to {now}, the week to {before} and the week to {year}:"
+    ]
+    lines += [
+        f"{plain[r.name]}: {r.now:g}, a week before {r.week_before:g}, a year before {r.year_before:g}"
+        for r in rows
+    ]
+    return "\n".join(lines)
+
+
+def _prices_part(today: date, closes: Callable[[str], Sequence[sources.DailyClosingPrice]]) -> str:
+    lines = []
+    for market in OIL_MARKETS:
+        last = [c for c in closes(market) if c.day < today][-21:]
+        if last:
+            shown = ", ".join(f"{c.day:%m-%d} {c.price:.2f}" for c in last)
+            lines.append(f"{market}, last 21 closes: {shown}")
+        else:
+            lines.append(f"{market}: {NOT_TODAY}")
+    return "\n".join(lines)
+
+
+def _opec_part(data: Mapping[str, object]) -> str:
+    holds = data.get("holds")
+    said = [
+        str(h["say"])
+        for h in (holds if isinstance(holds, list) else [])
+        if isinstance(h, dict) and h.get("flow") == "opec"
+    ]
+    return "\n".join(said) or "(none holds yet)"
+
+
+def oil_brief(
+    today: date,
+    closes: Callable[[str], Sequence[sources.DailyClosingPrice]],
+    forecasts: Sequence[Mapping[str, str]],
+    data: Mapping[str, object],
+    headlines: str,
+    fetch_eia: Callable[[], bytes] | None = None,
+) -> str:
+    """The oil brief: EIA's US stocks, the three markets' last closes before ``today``, our open
+    tested forecasts on them and what follows an OPEC+ decision where it holds, and the day's
+    oil headlines; a part that fails reads "(not available today)"."""
+    mine = [r for r in forecasts if r.get("market") in OIL_MARKETS]
+    return "\n\n".join(
+        [
+            "US stocks (EIA's weekly report, table 1):\n"
+            + _eia_part(fetch_eia or sources.fetch_eia_table1),
+            "Prices:\n" + _prices_part(today, closes),
+            "Our tested forecasts still open on these markets:\n"
+            + (open_forecasts(mine) or "(none)"),
+            "What followed OPEC+ decisions, where it holds:\n" + _opec_part(data),
+            "Today's oil headlines (Bloomberg):\n" + oil_headlines(headlines),
+        ]
+    )
+
+
+def oil_prompt(
+    today: date,
+    rows: Sequence[Mapping[str, str]],
+    lessons: str,
+    rates: str,
+    brief: str,
+    forecasts: str,
+) -> str:
+    """The oil guesser's prompt: the grounded guesser's rules, the three oil markets, at most
+    ``OIL_MOST`` guesses, and the oil brief."""
+    body = files("fortuneteller").joinpath("oil_prompt.txt").read_text().split("\n", 1)[1]
+    fields = _guess_fields(today, _mine(rows, "oil"), lessons)
+    names = dict(line.split(": ", 1) for line in market_list().splitlines())
+    fields["markets"] = "\n".join(f"{m}: {names.get(m, m)}" for m in OIL_MARKETS)
+    fields["most"] = str(OIL_MOST)
+    oil_rates = "\n".join(line for line in rates.splitlines() if line.split(":")[0] in OIL_MARKETS)
+    return body.format(
+        **fields, brief=brief, base_rates=oil_rates or "(none)", forecasts=forecasts or "(none)"
+    )
+
+
 GUESS_TEXT_FIELDS = (
     "market",
     "direction",
@@ -3561,9 +3681,12 @@ def keep_guesses(
     guesser: str = "news",
     prompt: str = "news-1",
     made: datetime | None = None,
+    markets: Collection[str] | None = None,
+    most: int = GUESS_MAX,
 ) -> tuple[list[dict[str, str]], list[str]]:
     """``rows`` with each acceptable guess in ``answer`` added, and why each other was dropped;
-    each kept one written at ``made`` (aware)."""
+    each kept one written at ``made`` (aware); with ``markets``, a guess on another is dropped,
+    and at most ``most`` are kept."""
     guesses = _json_list(answer)
     if guesses is None:
         return rows, ["the answer held no JSON list"]
@@ -3574,6 +3697,10 @@ def keep_guesses(
             dropped.append(f"not a guess: {g!r}")
             continue
         why = _why_not(g, kept, today, guesser)
+        if not why and markets is not None and g.get("market") not in markets:
+            why = "a market not this guesser's"
+        if not why and len(kept) - len(rows) >= most:
+            why = f"more than {most}"
         if why:
             dropped.append(f"{g.get('market')} to {g.get('end')}: {why}")
             continue
@@ -3795,6 +3922,28 @@ def _guess(_args: argparse.Namespace) -> int:
     )
     for guesser, version, lessons_path, build in guessers:
         rows = guess_as(guesser, version, lessons_path, build, rows, today, ask)
+    data_path = settings.scoreboard_dir / "data.json"
+    data = json.loads(data_path.read_text()) if data_path.exists() else {}
+    brief = oil_brief(today, closes, _read_rows(folder / "forecasts.csv"), data, headlines)
+    kept_prompts = oil_prompts_dir()
+
+    def build_oil(r: Sequence[Mapping[str, str]], les: str) -> str:
+        prompt = oil_prompt(today, r, les, rates, brief, "(listed in the brief above)")
+        kept_prompts.mkdir(parents=True, exist_ok=True)
+        (kept_prompts / f"{today.isoformat()}.txt").write_text(prompt)
+        return prompt
+
+    rows = guess_as(
+        "oil",
+        oil_version(),
+        folder / "oil-lessons.md",
+        build_oil,
+        rows,
+        today,
+        ask,
+        OIL_MARKETS,
+        OIL_MOST,
+    )
     rows = with_base_rates(rows, closes)
     _write_rows(path, GUESS_FIELDS, rows)
     return 0
@@ -3808,9 +3957,12 @@ def guess_as(
     rows: list[dict[str, str]],
     today: date,
     ask: Callable[[str], str],
+    markets: Collection[str] | None = None,
+    most: int = GUESS_MAX,
 ) -> list[dict[str, str]]:
     """One guesser's evening: its lessons brought up to date from its own reviews, then its new
-    guesses kept; a failed model call keeps ``rows`` as they were."""
+    guesses kept, only on ``markets`` where given and at most ``most``; a failed model call keeps
+    ``rows`` as they were."""
     lessons = lessons_path.read_text() if lessons_path.exists() else ""
     try:
         mine = _mine(rows, guesser)
@@ -3828,6 +3980,8 @@ def guess_as(
             guesser,
             version,
             _now(),
+            markets,
+            most,
         )
         if dropped == ["the answer held no JSON list"]:
             print(f"guess: {guesser}: no JSON list, asking once more", file=sys.stderr)
@@ -3839,6 +3993,8 @@ def guess_as(
                 guesser,
                 version,
                 _now(),
+                markets,
+                most,
             )
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
         print(f"guess: {guesser}: the model failed: {exc}", file=sys.stderr)
@@ -4172,7 +4328,7 @@ def _usda_record(_args: argparse.Namespace) -> int:
 def _excess_command(_args: argparse.Namespace) -> int:
     folder = settings.scoreboard_dir.parent / "predicts"
     rows = [_ledger_row(r) for r in _read_rows(folder / "our-guesses.csv")]
-    for guesser in ("news", "grounded"):
+    for guesser in ("news", "grounded", "oil"):
         r = excess_record(rows, guesser)
         print(
             f"{guesser}: {r['counted']} counted, {r['right']} came true, {r['expected']:.1f}"

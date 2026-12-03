@@ -90,9 +90,46 @@ alike.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The brief and the guesser | Tests in `tests/test_oil_guesser.py`: EIA's table read into the three rows from a saved reply; the headline filter keeps an OPEC item and drops a bank's; a failed EIA call gives "(not available today)" and a stderr line; the prompt holds the brief and only the three markets; a guess on another market is dropped; at most 3 kept; its rows carry `oil` and `oil-1`. The first real evening's prompt saved in `data/oil-prompts/` (beside step 71's Bloomberg replies) and its brief printed in the pull request beside EIA's table that day and the store's closes. |
+| 1 | The brief and the guesser | Tests in `tests/test_oil_guesser.py`: EIA's table read into the three rows from a saved reply; the headline filter keeps an OPEC item and drops a bank's; a failed EIA call gives "(not available today)" and a stderr line; the prompt holds the brief and only the three markets; a guess on another market is dropped; at most 3 kept; its rows carry `oil` and `oil-1`. The first real evening's prompt saved in `data/oil-prompts/` (beside step 71's Bloomberg replies; *amended 2026-12-03:* moved to step 3, a dry run here) and its brief printed in the pull request beside EIA's table that day and the store's closes. |
 | 2 | The page | An `oil` card and folded line, rendered at 390 and 1280 px, light and dark: `scrollWidth` equals `clientWidth`, and none of their elements has `scrollWidth` above its `clientWidth` + 1; one fresh subagent with no financial training, given an oil card, says who made the guess, what it says will happen by when, and that it is a guess, all three right; the owner approves the words, printed in full. |
-| 3 | The first week | The first five evenings after the merge: each evening's brief checked against EIA's table and the store's closes as in step 1; each oil guess listed in Results with market, way, span and end; how many name a number from the brief in their reasoning (counted, no bar); the model time per evening. |
+| 3 | The first week | The first five evenings after the merge (*amended 2026-12-03:* the first one's saved prompt included, in step 1's place): each evening's brief checked against EIA's table and the store's closes as in step 1; each oil guess listed in Results with market, way, span and end; how many name a number from the brief in their reasoning (counted, no bar); the model time per evening. |
+
+## Results
+
+**Step 1, 2026-12-03: built; the brief's two filled parts read right, the other three empty.**
+*Amended 2026-12-03, at step 1:* the done-when asked for the first real evening's prompt, but
+the evening's draft (14:00 New York) had passed before the build was done, so the brief was
+built on the same sources in a dry run at 19:39 UTC with no model asked
+([the evidence](oil-expert-step1.txt), `uv run python -I oil_dry.py <store copy>
+docs/scoreboard/data.json docs/predicts/forecasts.csv`). The first real evening's prompt, saved
+in `data/oil-prompts/`, and its parts' dates against the draft's time are checked at step 3 with
+the other four evenings.
+
+- **Tests:** `uv run pytest tests/test_oil_guesser.py`, 8 pass: EIA's table read into its three
+  rows (a reply in Windows encoding, as EIA's is, with its en dash); the headline filter keeps an
+  OPEC+ item and drops a bank's and "soil"; a failed EIA call reads "(not available today)" and
+  is named on stderr; the brief shows the closes before the evening and not its own day's; the
+  prompt holds the brief, the three markets only and "up to 3 guesses"; a DAX guess is dropped
+  and a fourth oil guess refused; the evening keeps an oil guess with `oil` and `oil-1` and saves
+  its prompt; only OPEC+ answers that hold reach the brief. `test_our_guesses.py`'s evening test
+  now expects three guessers asked.
+- **EIA's part, checked against its source:** the brief's three rows equal table 1 fetched
+  apart the same evening (the `curl … | grep` in the evidence): the week to 2026-11-27, crude
+  without the reserve 422.194 million barrels, petrol 218.820, distillate 106.809, each with its
+  week before and year before. That week was published on Wednesday 2026-12-02, before the
+  evening's draft of 2026-12-03.
+- **Prices' part, a check of the reading only:** each market's 21 closes are the store's (the
+  evidence's one-off query prints the last two), and none is of the evening's day. The copy's
+  last close is 2026-12-01 (Brent 94.79, `UGA` 118.82, `XLE` 63.09): the store had not yet
+  loaded 2026-12-02's, so on such an evening the brief is a day behind, and says so by its dates.
+- **The other three parts were empty that evening:** no tested forecast open on the three
+  markets; no OPEC+ answer that holds ("(none holds yet)"); and of 43 Bloomberg items in the 24
+  hours, the filter kept none (`oil_heads.py`, counts only, as Bloomberg's text is never
+  republished), so "(no oil headlines today)". Their filled form is covered by the tests only,
+  until an evening fills them.
+- **Not changed:** `guess_prompt.txt` and `grounded_prompt.txt` (`git diff origin/main --stat`
+  on them prints nothing); `keep_guesses` and `guess_as` take the markets and the count as new
+  arguments, unchanged where not given.
 
 ## How you know it is right
 
