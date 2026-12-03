@@ -15,6 +15,7 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 **Step 74: China's food basket** ([the spec](steps/china-food-basket.md)), done 2026-12-03. One
 line, food as a whole from the OECD, too few years (26 tested) to forecast before 2030; its
 change is China's published one, down 2.9%. Every country in the owner's order is now built.
+The intro's sentence on ties reworded by the owner, 2026-12-03.
 
 **Step 73: Switzerland's food basket** ([the spec](steps/swiss-food-basket.md)), done 2026-12-02.
 Food and drinks as a whole holds up (right 47 of 65, under the 75% expected), the OECD's joined
