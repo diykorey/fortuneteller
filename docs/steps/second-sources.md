@@ -1,0 +1,128 @@
+# Second price sources
+
+> Step 77 of the [Roadmap](../roadmap.md). The owner's choice of 2026-12-03 and 2026-12-04: a
+> second free source for the markets where one exists, so that a day Yahoo fails does not cost a
+> release's call or a guess's grade
+> ([why](../decisions.md#2026-12-04-second-price-sources-before-dbnomics-and-gdelt-by-the-owner)).
+> Terms are in the [Glossary](../glossary.md): *daily bar*, *close-to-close return*, *flow*,
+> *second source*, *way flip*. A *market* here is one row of `study.MVP_PRICE_SERIES`, the list
+> of the 38 markets we store, each with its Yahoo ticker (or FRED series) and the time and zone
+> of its close; `COMP` is the Nasdaq Composite index.
+
+## The goal
+
+**In plain words:** every price we store comes from Yahoo. When Yahoo fails in the evening load,
+nothing is refreshed, so that release day's call and every guess ending that day wait or are lost
+([the loop's safety nets](loop-nets.md) retry only for five minutes). This step finds a second
+free source for each market that has one, checks that it gives the same closes, and lets the load
+use it for the days Yahoo did not send.
+
+At the end: when Yahoo fails for a market with a second source, `load-prices` keeps that market's
+stored closes and adds the second source's closes for the days after them, each row's `source`
+naming where it came from; the next load in which Yahoo answers replaces them, as every load does.
+
+## The way to reach it
+
+- **The sources,** each free, without an account (FRED's key is the one we have), checked from the
+  laptop on 2026-12-04:
+  - *FRED* for three US indices: `SP500` for `SPY / ES`, `NASDAQCOM` for `COMP`, `VIXCLS` for
+    `VIX`. Each answered through 2026-12-02.
+  - *Nasdaq's price history* (`api.nasdaq.com/api/quote/<symbol>/historical`, the site we read
+    the calendar from) for the nine US funds (`ITA`, `XLE`, `CORN`, `WEAT`, `SOYB`, `UGA`, `UNG`,
+    `XLU`, `ITB`) and the two companies (`COIN`, `ALL`). `XLE` answered through 2026-12-02.
+  - *Kraken's* public daily candles (`api.kraken.com/0/public/OHLC`, interval 1440) for `BTC`
+    (`XBTUSD`) and `ETH` (`ETHUSD`): 721 days, from 2024-12-13. Binance is not used: it refuses
+    US addresses, where the runner works (decision of 2026-11-24).
+  - *Frankfurter* (`api.frankfurter.dev`, the European Central Bank's reference rates) for
+    `EURUSD`, `GBPUSD`, `USDJPY`, `USDCAD` and `USDCHF`.
+  - *Stooq,* the owner's first choice, is not used: it answers with a script that checks for a
+    browser, and we do not get past such checks. The other 17 of the 38 markets keep their one
+    source: the eight other indices, gold, Brent, coffee, the 5- and 10-year yields and the
+    dollar index from Yahoo, and the yuan, the 2-year yield and the breakeven from FRED.
+- **The same moment:** a second source can stand in for Yahoo only if its close is taken at the
+  same time as the market's in `study.MVP_PRICE_SERIES`: the index's or fund's close at 16:00 New
+  York (the VIX's at 16:15, when its options stop trading), the UTC day's last price for crypto,
+  and for a currency 00:00 London, the moment Yahoo stamps a pair's daily bar with. Each source's
+  moment is read from its own documentation and quoted in Results. The ECB's rates are fixed at
+  about 14:10 Frankfurt, so Frankfurter fails this before anything is measured; its closes are
+  still compared, to show by how much the moment matters.
+- **The check,** where the two meet: a release's move is its close-to-close return, from the
+  last close before the release to the first close after it (the *reaction close*). With the
+  fallback, the close before is Yahoo's (stored) and the reaction close the second source's. So
+  for each market and each release in the window, the move is worked out again with the second
+  source's reaction close in Yahoo's place, and counted as a *way flip* when its sign differs
+  from Yahoo's own move's: up against down, or zero against either; both zero is not a flip.
+- **The window:** the releases of every flow stored (CPI, jobs, Fed decisions and the rest) from
+  2025-01-01 to 2026-11-30, the same for every source. Kraken's candles start 2024-12-13, so the
+  window starts at the first whole year it covers. The command prints each market's number of
+  moves.
+- **The fallback** (this spec's step 2): `PriceSeries` gains the second source's name;
+  `sources.py` gains one fetcher and parser per source. *Yahoo fails for a market* when its
+  fetch raises after the safety nets' retries, or its reply holds no close. Then its stored rows
+  stay; a market whose second source passed gains that source's closes after its last stored day,
+  only for days whose close moment has passed (never a day still trading), stored with `source`
+  `fred:SP500`, `nasdaq:XLE`, `kraken:XBTUSD`. A close more than 25% from the one before it is
+  not stored (a split, or a wrong reply), and is named. Each failed market gets one stderr line,
+  `load-prices: <market>: Yahoo failed; <source> to <day>` (or `kept to <day>`). `load-prices`
+  (the evening's command that refreshes every market's closes, then measures each release's
+  move) then measures and exits 0, and a release or guess whose close is still missing waits, as
+  it does today for a close not yet made.
+
+## The rule, fixed before anything is measured
+
+Written 2026-12-04, before any second source's close is compared.
+
+- **A market's second source passes** when both hold: its documented close moment is the
+  market's (above), and its way flips are at most 1 in 100 of the market's moves in the window
+  (at most 1 if it has fewer than 200 moves). Only this decides the verdict.
+- **Printed beside it, no bar:** the days both have, the days their closes are equal to the cent
+  (or to 0.0001 for a currency), the median and the largest gap between them, in percent.
+- **Expected outcome** (a miss is said in Results, with why, and changes no verdict):
+  - FRED's three: pass; equal on at least 99% of days, the same official closes.
+  - Nasdaq's eleven: pass; equal on at least 95% of days (Yahoo adjusts past closes for splits,
+    Nasdaq does not; Yahoo's closes are not adjusted for dividends), no way flip.
+  - Kraken's two: pass; a median gap below 0.3% (one exchange against Yahoo's blend of
+    several), within the 1 in 100, release days' crypto moves mostly being larger than the gap.
+  - Frankfurter's five: fail on the moment; more than 1 in 100 flips, the gap from 14:10
+    Frankfurt to midnight London being a large share of a currency's day.
+- **If an outcome falls outside its band,** Results says so and why; only a market that passes
+  gets the fallback.
+
+## What this step does not do
+
+- No second source for the 17 markets above; no paid data; no Stooq, Binance or Coinbase.
+- No history rebuilt from a second source: a full load still replaces every market's rows with
+  Yahoo's, and every measurement reads what Yahoo sent but for the days it failed.
+- No change to the retry of [the loop's safety nets](loop-nets.md), which runs before the
+  fallback.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The check | Tests in `tests/test_second_sources.py` on saved replies: each source's reply read into closes by day (Nasdaq's "63.64" and "12/02/2026", Kraken's UTC timestamps, Frankfurter's rates turned to the pair's way, e.g. `USDJPY` as yen per dollar and `EURUSD` as dollars per euro); a way flip counted as the rule says, a zero included. `fortuneteller second-sources` prints, for each of the 21 markets, the source, the days both have, the equal days, the median and largest gap, the moves and way flips, and the verdict; its output in Results against the expected outcome, and the hand check below done for `SPY / ES`, `XLE` and `BTC`. Each source asked once from the runner too (the GitHub machine in the US that runs the evening's loads; a source may answer it differently from the laptop), the replies' first lines in Results. |
+| 2 | The fallback | Tests: Yahoo made to fail for every ticker, `load-prices` keeps the stored rows, adds a passing market's later closes with its source, prints each failed market's stderr line as above, and exits 0; a close of today before its close moment, and one 25% from the day before, are not stored; a failed second source leaves the market as it was; the next load with Yahoo replaces the second source's rows. `docs/schema.md` gains the new `source` values. |
+| 3 | Live | The first evening after the merge, the runner's log of its loads (`loads.txt`, kept with each run) shows `load-prices` with Yahoo answering and every stored row's source Yahoo's or FRED's. Later, the first evening on which Yahoo fails for a market is added to Results with the rows it gained; that is a note, not part of this step's done-when. |
+
+## Results
+
+None yet.
+
+## How you know it is right
+
+- **By hand:** `SPY / ES` (FRED), `XLE` (Nasdaq) and `BTC` (Kraken), the first and the last
+  release in the window for each: the close before, Yahoo's and the second source's reaction
+  close, both moves and their ways, read off the stored rows and the saved replies, set beside
+  the command's count.
+- **A wrong moment would show:** a source whose close is taken at another time gives gaps far
+  above its neighbours' and flips on small moves; Frankfurter's is the check that it does.
+- **A wrong way of a pair would show:** a currency read upside down gives a gap near 100% and
+  half its ways flipped.
+
+## Technical details
+
+- **Code:** `sources.py`: `fetch_nasdaq_history`, `parse_nasdaq_history`, `fetch_kraken_daily`,
+  `parse_kraken_daily`, `fetch_frankfurter`, `parse_frankfurter`; FRED's through the existing
+  `fetch_series`. `study.py`: `second_source_check(...)` and, at step 2, the fallback in
+  `load_daily_bars`. `__main__.py`: `second-sources`.
+- **No new package or table;** the fallback's rows go into `daily_bars` with their own `source`.

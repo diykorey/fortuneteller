@@ -11,6 +11,20 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-04: Second price sources before DBnomics and GDELT, by the owner
+
+**What:** the next three steps, in the owner's order of 2026-12-03 ("the best and most logical
+order"): step 77, a second free price source for each market that has one; step 78, a probe of
+DBnomics for China's, Germany's and Switzerland's food detail (and econ-data-harvester's route to
+China's statistics bureau); step 79, a probe of GDELT for events already measured. For step 77,
+Stooq, the first choice, answers with a browser check; on 2026-12-04 the owner chose FRED (three
+US indices) and Nasdaq's price history (the nine funds, two companies) in its place, over no
+second source for those markets. Kraken alone for crypto, Binance refusing US addresses.
+*Amends* 2026-11-24's "no new crypto source": Kraken is added as a second source only, never for
+history. **Why:** a Yahoo failure on a release evening loses that call and the grades due that
+day, and has before; the probes lose nothing while they wait. **Retires:** nothing.
+**Where:** [step 77](steps/second-sources.md).
+
 ## 2026-12-03: One domain guesser, oil, by the owner
 
 **What:** a third evening guesser, for oil only (Brent, US petrol, US energy companies), handed
