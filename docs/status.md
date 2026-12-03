@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 65: the food basket** ([the spec](steps/food-basket.md)), done 2026-12-03. Step 3:
+USDA's Food Price Outlook found as CSV, ERS's monthly forecasts of food prices since 2003; its
+food plans not, their page refusing every way it was tried.
+
 **Step 59: crypto's weekend closes** ([the spec](steps/crypto-weekends.md)), done 2026-12-03.
 Bitcoin's and ether's weekend closes are stored, equal to Yahoo's; the weekend's three crypto
 guesses start from that weekend's closes; nothing measured changed.
@@ -115,12 +119,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   fold below. Asked for 2026-12-02 by the owner: no new guess had reached the page since
   2026-11-25. Step 1 done: the proposal and the page. Next: step 2, the first real draft's five
   read against the expected outcome.
-- **Step 65: the food basket** ([the spec](steps/food-basket.md)): US food prices item by item,
-  52 foods and drinks and CPI's three food indexes, each forecast a year ahead where its past
-  holds, on the predictions page. Asked for 2026-11-30 by the owner. Spec merged (#508). Step 1
-  done: 1 of the 32 items with enough years holds (potato chips, *up*), against 15 to 25
-  expected; the three CPI food indexes hold *up*. Step 2 done: the page's section, read right by
-  a no-finance reader and approved by the owner. Next: step 3, USDA's food plans looked for.
 - **Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md)): each weekday's
   big moves in our markets checked against our calls and guesses and explained from the news; the
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
@@ -221,7 +219,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 65, step 3: USDA's food plans looked for; then step 60 after the 2027-01-31 gate.
+A spec of its own for USDA's Food Price Outlook (step 65's find), once the owner says what it
+is for; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
