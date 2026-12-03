@@ -119,7 +119,8 @@ published one, after the index's missed it.** Everything below is in
   2.9%, from the OECD, why no single foods). They asked why 26 years when 1993 to 2026 is 33;
   the intro now says why, and "the line" became "the line below". A second fresh reader, given
   the final words, had the forecast, the change and the source right, and half of why 26 of 33:
-  they did not follow "rises and falls were even".
+  they did not follow "rises and falls were even". *Amended 2026-12-03, by the owner:* that
+  sentence now reads "a year when the past had as many rises as falls gives no guess".
 - **The owner approved the words,** the final ones, printed in full with the choice of −2.9%
   over −2.6%, on 2026-12-03.
 - **What it means in plain words:** China now has a part on the page: food prices down 2.9%
