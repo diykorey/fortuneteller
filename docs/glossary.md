@@ -93,6 +93,11 @@ Terms are grouped by what they are about, alphabetical within each group.
   on that market and counts it in its `out/hole` column ([what follows](steps/what-follows.md)).
   An event before a market's first close, or after its last, is in neither column: none of
   Alcoa's 16 reports before Howmet's closes start (2016-11-01) is counted (the owner, 2026-11-20).
+- **Yearly test** — *added 2026-12-03* ([step 74](steps/china-food-basket.md)): step 65's test
+  over the year ([the food basket](steps/food-basket.md)). Each span of the *yearly grid* is
+  *called* up or down by the way more earlier spans went; a *tie* calls nothing, an *unchanged*
+  span is left out, the first 5 only start the count. *Holds* needs at least 30 called, 60%
+  right and p < 0.01; under 30 called is *too few*.
 - **Yearly grid** — *added 2026-12-02* ([step 72](steps/germany-foods.md)): the 12-month spans of
   the yearly test, one from each month a year apart from a series' first month (January to
   January for a series starting in January); see [step 65](steps/food-basket.md).
