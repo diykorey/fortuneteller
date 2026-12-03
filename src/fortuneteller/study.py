@@ -3540,3 +3540,78 @@ def _walk(first: date, moves: Sequence[float | None]) -> LongRun:
     else:
         verdict = "doesn't hold"
     return LongRun(first, len(moves), up, down, right, called, p, verdict, ahead())
+
+
+# Step 75 (docs/steps/usda-food-forecasts.md): how often ERS's forecasts made a year ahead held
+# the year's change, as first published and by its current method.
+USDA_PUBLISHED_YEARS = range(2004, 2024)
+USDA_METHOD_YEARS = range(2003, 2026)
+
+
+@dataclass(frozen=True)
+class UsdaRecord:
+    """One group's record: ``held`` of ``graded`` year-ahead forecasts held the year's change;
+    on the ``differ`` years where the forecast's way and the plain guess's differed, the
+    forecast was right ``right``."""
+
+    group: str
+    held: int
+    graded: int
+    right: int
+    differ: int
+
+
+def year_ahead(
+    forecasts: Iterable[sources.ErsForecast],
+) -> dict[tuple[str, int], sources.ErsForecast]:
+    """Each group's first forecast of each year, made in a year before it."""
+    first: dict[tuple[str, int], sources.ErsForecast] = {}
+    for f in forecasts:
+        key = (f.group, f.year)
+        if f.made.year < f.year and (key not in first or f.made < first[key].made):
+            first[key] = f
+    return first
+
+
+def _way(x: float) -> int:
+    return (x > 0) - (x < 0)
+
+
+def plain_way(changes: Mapping[tuple[str, int], float], group: str, year: int) -> int:
+    """The way most of the group's years from 1974 to the year before went: 1 up, -1 down, 0 a
+    tie; a year of 0.0 counts for neither."""
+    ways = [_way(changes[(group, y)]) for y in range(1974, year) if (group, y) in changes]
+    return _way(sum(ways))
+
+
+def usda_record(
+    forecasts: Iterable[sources.ErsForecast],
+    changes: Mapping[tuple[str, int], float],
+    years: range,
+) -> list[UsdaRecord]:
+    """Each group's record over ``years``, by group name; a group the changes file does not
+    name raises ``ValueError``."""
+    first = year_ahead(forecasts)
+    known = {g for g, _ in changes}
+    out = []
+    for group in sorted({g for g, _ in first}):
+        if group not in known:
+            raise ValueError(f"USDA forecasts: {group!r} is not in the changes file")
+        held = graded = right = differ = 0
+        for year in years:
+            f, change = first.get((group, year)), changes.get((group, year))
+            if f is None or change is None:
+                continue
+            graded += 1
+            held += f.low - 1e-9 <= change <= f.high + 1e-9
+            middle = f.mid if f.mid is not None else (f.low + f.high) / 2
+            mine, plain, went = (
+                _way(round(middle, 2)),
+                plain_way(changes, group, year),
+                _way(change),
+            )
+            if mine and plain and went and mine != plain:
+                differ += 1
+                right += mine == went
+        out.append(UsdaRecord(group, held, graded, right, differ))
+    return out
