@@ -18,7 +18,8 @@ first in each line below. That guess often said a group's prices would fall when
 before had seen them rise: 128 times across the groups and years. It was wrong in 106 of
 them; prices rose.
 
-2. The 22 lines, printed by usda_lines() on ERS's three files as downloaded at 20:53 EET
+2. The 22 lines, printed by usda_lines.py (below, run as
+   `uv run python usda_lines.py <scratchpad>`) on ERS's three files as downloaded at 20:53 EET
    (the step 1 evidence's files). Their counts sum to 69 of 440 and 444 of 498, step 1's.
    The first line is shown; the rest under "The other 21 food groups".
 
@@ -48,7 +49,8 @@ Sugar and sweets: best guess +4.0% in 2027 (range −0.8% to +8.9%). Narrow rang
 3. Widths: the page built from the published data plus these lines, served on 127.0.0.1,
    loaded in a borderless iframe of each width in Chrome, the theme set by data-theme, every
    details element of the fold opened. Columns: width, theme, innerWidth, page scrollWidth,
-   page clientWidth, fold elements with scrollWidth > clientWidth + 1, lines shown.
+   page clientWidth, fold elements with scrollWidth > clientWidth + 1, lines shown. The page
+   was built by usda_build.py, the widths printed by widths.js run in the page's own tab; both below.
 
 390 light 390 375 375 0 22
 390 dark 390 375 375 0 22
@@ -64,3 +66,45 @@ Sugar and sweets: best guess +4.0% in 2027 (range −0.8% to +8.9%). Narrow rang
 5. The owner: the words above were printed in full with three choices (approve as they are;
    approve with changes; leave out the 106 of 128 sentence). The owner answered "Proceed",
    2026-12-03, taken as the first: approved as they are.
+
+6. Tests: `uv run pytest -q tests/test_usda_forecasts.py`:
+
+.........                                                                [100%]
+9 passed in 0.03s
+
+7. The scripts.
+
+usda_lines.py:
+
+from pathlib import Path
+import sys
+from fortuneteller import __main__ as cli
+d = Path(sys.argv[1]) / "usda/d1203"
+for l in cli.usda_lines(lambda p: (d / p.split("/", 1)[1]).read_bytes()): print(l["text"])
+
+usda_build.py:
+
+import json, re, sys
+from pathlib import Path
+from importlib.resources import files
+from fortuneteller import __main__ as cli
+sp = Path(sys.argv[1]); d = sp / "usda/d1203"
+pub = Path("/home/andriy/WorkVolume/work/projects/pet/fortuneteller/docs/predicts/index.html").read_text()
+m = re.search(r"const data = (\{.*?\});\n", pub, re.S) or re.search(r"(\{\"written\".*?\})\s*;?\s*</script>", pub, re.S)
+data = json.loads(m.group(1))
+data["usda"] = cli.usda_lines(lambda p: (d / p.split("/", 1)[1]).read_bytes())
+print(len(data["usda"]), data["usda"][0]["text"])
+t = files("fortuneteller").joinpath("predicts.html").read_text()
+(sp / "usdapage/index.html").write_text(t.replace(cli.PREDICTS_DATA_MARK, json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")))
+
+widths.js:
+
+const out=[];
+for (const w of [390,1280]) for (const t of ['light','dark']) {
+ const f=document.createElement('iframe'); f.style.cssText='border:0;width:'+w+'px;height:800px'; f.src='index.html?g='+w+t; document.body.prepend(f);
+ await new Promise(r=>f.onload=r); await new Promise(r=>setTimeout(r,300));
+ const d=f.contentDocument; d.documentElement.setAttribute('data-theme',t); const box=d.querySelector('.usda'); box.querySelectorAll('details').forEach(x=>x.open=true);
+ await new Promise(r=>setTimeout(r,150));
+ const bad=[...box.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).length;
+ out.push([w,t,f.contentWindow.innerWidth,d.documentElement.scrollWidth,d.documentElement.clientWidth,bad,box.querySelectorAll('li').length].join(' ')); f.remove(); }
+out.join('\n')
