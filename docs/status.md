@@ -14,7 +14,7 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 **Step 73: Switzerland's food basket** ([the spec](steps/swiss-food-basket.md)), done 2026-12-02.
 Food and drinks as a whole holds up (right 47 of 65, under the 75% expected), the OECD's joined
-to Eurostat's; nine kinds of food without a forecast. Next: China's food basket.
+to Eurostat's; nine kinds of food without a forecast.
 
 **Step 72: Germany's kinds of food** ([the spec](steps/germany-foods.md)), done 2026-12-02. Nine
 kinds of food from Eurostat on Germany's part, each with the year's change and no forecast
@@ -96,6 +96,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 74: China's food basket** ([the spec](steps/china-food-basket.md)): Chinese food as a
+  whole from the OECD, from 1993, too few years to forecast before 2028; held to the country
+  checklist. Next: step 1, the line.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1

@@ -1,0 +1,9 @@
+Step 74's spec, evidence, 2026-12-03.
+
+== The OECD's food index for China:
+curl -s "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/CHN.M.N.CPI.IX.CP01.N._Z?startPeriod=1950&format=csv"
+406 months, 1993-01 to 2026-10, none missing (counted with csv.DictReader; no change worked out).
+
+== China's statistics bureau (NBS), its data API:
+curl -s -w '%{http_code}' "https://data.stats.gov.cn/english/easyquery.htm?m=getTree&dbcode=hgyd&wdcode=zb&id=A0101"
+403 Forbidden, "reason:UrlACL" (2026-12-03, 08:40 EET).

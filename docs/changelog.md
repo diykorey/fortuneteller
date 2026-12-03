@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-03 | Step 74's spec: China's food basket, the OECD's food index from 1993, no forecast before 2028, no kinds (NBS refuses automated requests) | [#547](https://github.com/diykorey/fortuneteller/pull/547) |
 | 2026-12-02 | Step 73: Switzerland's food basket on the page, food and drinks holding up (47 of 65) and nine kinds without a forecast; recount, seam by hand, widths, a no-finance reader and the owner's approval | [#546](https://github.com/diykorey/fortuneteller/pull/546) |
 | 2026-12-02 | Step 73's spec: Switzerland's food basket, the OECD's food and drinks from 1955 joined to Eurostat's, nine kinds from 2004, held to the country checklist | [#543](https://github.com/diykorey/fortuneteller/pull/543) |
 | 2026-12-02 | Step 72: Germany's nine kinds of food from Eurostat on the page, each with the year's change and no forecast yet; recount, widths, a no-finance reader and the owner's approval pass | [#541](https://github.com/diykorey/fortuneteller/pull/541) |
