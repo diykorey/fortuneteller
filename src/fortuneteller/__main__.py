@@ -151,6 +151,45 @@ def company_tickers() -> list[str]:
     return list(dict.fromkeys(tickers))
 
 
+def _second_sources(_args: argparse.Namespace) -> int:
+    """Step 77 (docs/steps/second-sources.md): each second source against Yahoo's stored closes."""
+    api_key = _fred_key("second-sources")
+    if not api_key:
+        return 1
+    con = db.get_connection()
+    events = [e for flow in flows.EVENT_FLOWS for e in flows.stored_events(flow, con=con)]
+    today = datetime.now(sources.NEW_YORK).date()
+    print(
+        f"releases {study.CHECK_FROM} to {study.CHECK_TO}; gaps in % of Yahoo's close\n"
+        "market\tsource\tshared\tequal\tmedian gap\tlargest gap\tmoves\tflips\tmissing"
+        "\tverdict"
+    )
+    for instrument, source in study.SECOND_SOURCES.items():
+        try:
+            second = study.second_closes(source, api_key, today)
+        except (sources.SecondSourceError, sources.FredError) as exc:
+            print(f"{instrument}\t{source}\tfailed: {exc}")
+            continue
+        yahoo = study.stored_closes(instrument, con=con)
+        c = study.second_source_check(instrument, yahoo, second, events)
+        same = study.SAME_MOMENT[source.split(":")[0]]
+        verdict = (
+            "passes"
+            if same and c.flips <= c.flips_allowed
+            else "fails: "
+            + ", ".join(
+                why
+                for why, failed in (("moment", not same), ("flips", c.flips > c.flips_allowed))
+                if failed
+            )
+        )
+        print(
+            f"{instrument}\t{source}\t{c.shared}\t{c.equal}\t{c.median_gap:.3f}"
+            f"\t{c.largest_gap:.3f}\t{c.moves}\t{c.flips}\t{c.missing}\t{verdict}"
+        )
+    return 0
+
+
 def _load_companies(con: duckdb.DuckDBPyConnection, seed: Path | None = None) -> int:
     """The companies' closes alone, the evening's or, with ``seed``, that seed's (step 36,
     docs/steps/earnings-sp500.md); a company Yahoo fails on is reported, the rest load, and the
@@ -5239,6 +5278,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="with --companies: the companies of this seed instead (a ticker column)",
     )
     p_prices.set_defaults(func=_load_prices)
+
+    p_second = sub.add_parser(
+        "second-sources",
+        help="check each market's second source against Yahoo's stored closes (step 77)",
+    )
+    p_second.set_defaults(func=_second_sources)
 
     p_surprises = sub.add_parser(
         "load-surprises", help="load each event's surprise against every expected value"
