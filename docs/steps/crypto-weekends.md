@@ -126,4 +126,49 @@ the base rates' weekday count.
 
 ## Results
 
-Not yet measured.
+Steps 2 to 4 in [#473](https://github.com/diykorey/fortuneteller/pull/473), merged 2026-11-26;
+step 5 checked 2026-12-03.
+
+- **Step 2, the tests: met.** The nine tests of `tests/test_crypto_weekends.py`, one for each
+  case the step names, pass in `just check` and in CI on #473.
+- **Step 3, the store compared: all three bars hold,** as #473's body records them; the two
+  copies were not kept, so its numbers cannot be printed again from the repo. The copies were
+  run through `load-prices`, `scoreboard`, `raw-move --event` for all 45 flows,
+  `follows --event` for all 26, and `with_base_rates` on the ledger's 66 rows filled from blank;
+  #473 counts 77 outputs compared in all, these and each command's printout.
+  - *The store:* the only rows that differ are *after*'s weekend bars, 1,272 for `BTC` and 944
+    for `ETH`, the spec's counts exactly (no weekend day had completed since 2026-11-25); every
+    weekday row is the same (BTC 3,180, ETH 2,359, every other market unchanged).
+  - *Nothing measured changes:* every output the same byte for byte, apart from those counts.
+  - *The ledger:* no grade changed, and no crypto row was yet stated from 2026-11-28, so no
+    start changed.
+  - *The comparison, within the hour:* *after* loaded from 00:05 EET 2026-11-26 and *before*
+    from 00:42, both holding closes to 2026-11-25. A first try had run *before* at 23:28 the
+    evening before, so it held closes only to 2026-11-24 and every output differed for that
+    alone; that try is not the one counted.
+- **Step 4, the docs: met,** amended 2026-11-25 in #473: `precision.md`, `schema.md`, the
+  glossary, and the weekend lines of `publishing-schedule.md`, `honest-page.md` and
+  `guess-ledger.md`.
+- **Step 5, the first weekend: met, checked late.** *Amended 2026-12-03, at step 5:* the check
+  ran on Thursday 2026-12-03, not on the Monday, and Yahoo's bars were fetched then; the store
+  had been loaded every evening since. On a copy of the job's store and Yahoo's chart fetched the
+  same minute ([the evidence](crypto-weekends-step5.txt), `s59.py`, its command there), the store
+  holds Saturday 2026-11-28's and Sunday 2026-11-29's closes for both markets, each equal to
+  Yahoo's bar for its UTC day to every digit (bitcoin 59,321.42 and 59,959.48; ether 1,645.99
+  and 1,654.65), and Sunday's differs from Monday's (bitcoin 59,535.66, ether 1,663.07).
+- **The weekend's crypto guesses,** each starting from the close of the UTC day it was made
+  (`guess_start`, in the same script); before this step each would have started on Monday
+  2026-11-30:
+
+  | Stated | Market | Span | Way | Made (UTC) | Start | Start before this step |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Sat 2026-11-28 | BTC | month | down | 19:02 | Sat 2026-11-28 | Mon 2026-11-30 |
+  | Sat 2026-11-28 | ETH | quarter | down | 19:02 | Sat 2026-11-28 | Mon 2026-11-30 |
+  | Sun 2026-11-29 | ETH | month | down | 19:05 | Sun 2026-11-29 | Mon 2026-11-30 |
+
+  Two from the news guesser, one from the grounded one. Each was made before 23:59 UTC that day,
+  so its start is that day's close, the first close after it. None is graded yet.
+- **What it means in plain words:** since the weekend of 2026-11-28, bitcoin's and ether's
+  Saturday and Sunday prices are kept, equal to Yahoo's, and the three guesses made about them
+  that weekend start from that weekend's prices; on the day it was built, nothing measured
+  before changed.

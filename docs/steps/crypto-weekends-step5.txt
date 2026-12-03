@@ -1,0 +1,54 @@
+# Step 59, step 5: the first weekend, checked 2026-12-03 19:30 EET
+# The job's store copied (data/fortuneteller.duckdb), Yahoo fetched the same minute; the script below,
+# run as: uv run python -I s59.py <copy of data/fortuneteller.duckdb> docs/predicts/our-guesses.csv
+
+store:
+  BTC 2026-11-27 Fri 59866.37109375 yahoo:BTC-USD
+  BTC 2026-11-28 Sat 59321.421875 yahoo:BTC-USD
+  BTC 2026-11-29 Sun 59959.484375 yahoo:BTC-USD
+  BTC 2026-11-30 Mon 59535.66015625 yahoo:BTC-USD
+  BTC 2026-12-01 Tue 59621.58203125 yahoo:BTC-USD
+  ETH 2026-11-27 Fri 1661.083251953125 yahoo:ETH-USD
+  ETH 2026-11-28 Sat 1645.990966796875 yahoo:ETH-USD
+  ETH 2026-11-29 Sun 1654.6524658203125 yahoo:ETH-USD
+  ETH 2026-11-30 Mon 1663.0745849609375 yahoo:ETH-USD
+  ETH 2026-12-01 Tue 1661.653076171875 yahoo:ETH-USD
+yahoo now:
+  BTC-USD 2026-11-27 Fri 00:00 59866.37109375
+  BTC-USD 2026-11-28 Sat 00:00 59321.421875
+  BTC-USD 2026-11-29 Sun 00:00 59959.484375
+  BTC-USD 2026-11-30 Mon 00:00 59535.66015625
+  BTC-USD 2026-12-01 Tue 00:00 59621.58203125
+  BTC-USD 2026-12-02 Wed 00:00 58867.9921875
+  ETH-USD 2026-11-27 Fri 00:00 1661.083251953125
+  ETH-USD 2026-11-28 Sat 00:00 1645.990966796875
+  ETH-USD 2026-11-29 Sun 00:00 1654.6524658203125
+  ETH-USD 2026-11-30 Mon 00:00 1663.0745849609375
+  ETH-USD 2026-12-01 Tue 00:00 1661.653076171875
+  ETH-USD 2026-12-02 Wed 00:00 1645.016357421875
+guesses:
+  2026-11-28 BTC month down made 2026-11-28T19:02:23+00:00 start 2026-11-28 guesser news
+  2026-11-28 ETH quarter down made 2026-11-28T19:02:23+00:00 start 2026-11-28 guesser news
+  2026-11-29 ETH month down made 2026-11-29T19:05:30+00:00 start 2026-11-29 guesser grounded
+
+# The script, s59.py:
+import csv, sys, duckdb, json, urllib.request
+from datetime import datetime, timezone, date
+from fortuneteller.__main__ import guess_start
+db, ledger = sys.argv[1], sys.argv[2]
+con = duckdb.connect(db, read_only=True)
+print("store:")
+for r in con.execute("select instrument, day, close, source from daily_bars where instrument in ('BTC','ETH') and day between '2026-11-27' and '2026-12-01' order by 1,2").fetchall():
+    print(" ", r[0], r[1], r[1].strftime("%a"), r[2], r[3])
+print("yahoo now:")
+for sym in ("BTC-USD", "ETH-USD"):
+    p1 = int(datetime(2026,11,27,tzinfo=timezone.utc).timestamp()); p2 = int(datetime(2026,12,2,tzinfo=timezone.utc).timestamp())
+    req = urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={p1}&period2={p2}&interval=1d", headers={"User-Agent": "Mozilla/5.0"})
+    j = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]
+    for t, c in zip(j["timestamp"], j["indicators"]["quote"][0]["close"]):
+        d = datetime.fromtimestamp(t, timezone.utc)
+        print(" ", sym, d.date(), d.strftime("%a %H:%M"), c)
+print("guesses:")
+for r in csv.DictReader(open(ledger)):
+    if r["stated"] in ("2026-11-28","2026-11-29") and r["market"] in ("BTC","ETH"):
+        print(" ", r["stated"], r["market"], r["horizon"], r["direction"], "made", r["made"], "start", guess_start(r), "guesser", r["guesser"])

@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 59: crypto's weekend closes** ([the spec](steps/crypto-weekends.md)), done 2026-12-03.
+Bitcoin's and ether's weekend closes are stored, equal to Yahoo's; the weekend's three crypto
+guesses start from that weekend's closes; nothing measured changed.
+
 **Step 74: China's food basket** ([the spec](steps/china-food-basket.md)), done 2026-12-03. One
 line, food as a whole from the OECD, too few years (26 tested) to forecast before 2030; its
 change is China's published one, down 2.9%. Every country in the owner's order is now built.
@@ -122,12 +126,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
   built, run by the evening from its next full run. Next: December's rows read in the first week
   of January, with the two hand checks.
-- **Step 59: crypto's weekend closes** ([the spec](steps/crypto-weekends.md)): bitcoin's and
-  ether's Saturday and Sunday closes kept from Yahoo, read only to grade guesses; a crypto guess
-  made at a weekend from 2026-11-28 starts from that weekend's close and counts. Chosen by the
-  owner 2026-11-24. Spec merged (#472); built, and the store compared: weekend rows
-  added, nothing measured changed. Next: the first weekend's closes and crypto guesses read for
-  the Results.
 - **Step 58: the publishing schedule** ([the spec](steps/publishing-schedule.md)): guesses
   drafted at 14:00 New York, a reminder at 16:00, published at 18:00 as they stand, every day.
   Chosen by the owner 2026-11-24. Spec merged (#468); built; installed 2026-11-25.
@@ -223,7 +221,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-The Results of step 59, after the weekend of 2026-11-28; then step 60 after the 2027-01-31 gate.
+Step 65, step 3: USDA's food plans looked for; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
