@@ -702,6 +702,12 @@ Terms are grouped by what they are about, alphabetical within each group.
   The classic way a backtest produces results that evaporate in live use.
 - **Magnitude band / prediction interval** — the range a move is expected to fall in, rather than a
   single number.
+- **Forecast range** — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)): the USDA's
+  forecast of a year's food price change as a low and a high end, 1 point apart for retail food,
+  as it published them until 2023.
+- **Prediction interval, the USDA's** — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)):
+  the range its current method gives a year's food price change, which ERS expects to hold the
+  actual change 19 times in 20 (95%); wide a year ahead, narrowing as the year's months come in.
 - **Sign-flip test** — a paired permutation test: each pair's difference keeps its size but gets a
   random sign, many times over; p is the share of draws that sum to at least the real total. Rung
   3 uses it to ask whether a link's Brier score beats a coin's or the drift's by more than chance.
@@ -729,6 +735,11 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Bloomberg's RSS feeds** — *added 2026-12-02* ([step 71](steps/bloomberg-headlines.md)):
   Bloomberg's free lists of its latest stories (Markets, Economics, Businessweek), each a headline,
   a short summary, a link and a time. The articles behind the links are paywalled.
+- **ERS** (Economic Research Service) — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)):
+  the US Department of Agriculture's research agency; it publishes the *Food Price Outlook*.
+- **Food Price Outlook** — *added 2026-12-03*: ERS's monthly forecasts of the change of food
+  prices this year and next, for 22 food groups of the consumer price index, as CSV files with
+  the forecasts it made since 2003.
 - **BLS** (Bureau of Labor Statistics) — the US agency that publishes CPI and Non-Farm Payrolls.
 - **CPIAUCSL** — the **FRED series ID** for seasonally adjusted headline US CPI. The MVP's source
   for actuals.

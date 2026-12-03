@@ -11,6 +11,15 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-03: The USDA's food forecasts graded, then shown, by the owner
+
+**What:** ERS's Food Price Outlook, found by step 65, is graded first (how often its forecasts
+made a year ahead held the year's change, as first published and by its current method), then
+shown on the predictions page with that record. Chosen over grading only, showing only, or
+skipping it. **Why:** an official forecaster's own record tells a reader how far to trust its
+numbers, and sets ours beside a known yardstick. **Retires:** nothing. **Where:**
+[step 75](steps/usda-food-forecasts.md).
+
 ## 2026-12-02: Bloomberg's headlines for the evening's guesses, by the owner
 
 **What:** each evening the news guesser is given the day's items of Bloomberg's free RSS feeds
