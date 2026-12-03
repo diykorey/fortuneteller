@@ -48,6 +48,12 @@ def no_calendars(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         raise sources.EurostatError("Eurostat: not asked in tests")
 
     monkeypatch.setattr(sources, "fetch_eurostat_hicp", no_eurostat)
+
+    def no_eia(timeout: float = 60.0) -> bytes:
+        raise sources.EiaError("EIA: not asked in tests")
+
+    monkeypatch.setattr(sources, "fetch_eia_table1", no_eia)
+    monkeypatch.setattr(cli, "oil_prompts_dir", lambda: tmp_path / "oil-prompts")
     # A source that fails is asked again (step 46) without waiting, each test with the whole budget.
     monkeypatch.setattr(sources, "sleep", lambda seconds: None)
     monkeypatch.setattr(sources, "_waited", 0)

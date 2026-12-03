@@ -578,7 +578,8 @@ def test_the_evening_asks_both_and_a_failed_grounded_call_keeps_the_news_guesses
     asked: list[str] = []
 
     def model(prompt: str, web: bool) -> str:
-        asked.append("grounded" if RULE in prompt else "news")
+        oil = "oil facts of the day" in prompt
+        asked.append("oil" if oil else "grounded" if RULE in prompt else "news")
         if RULE in prompt:
             raise OSError("the grounded session timed out")
         return _answer(_g(end="2026-11-30"))
@@ -592,7 +593,7 @@ def test_the_evening_asks_both_and_a_failed_grounded_call_keeps_the_news_guesses
 
     # then both were asked, and the news guess is kept as the news guesser's
     rows = cli._read_rows(tmp_path / "predicts" / "our-guesses.csv")
-    assert code == 0 and asked == ["news", "grounded"]
+    assert code == 0 and asked == ["news", "grounded", "oil"]
     assert [(r["market"], r["guesser"], r["prompt"]) for r in rows] == [("BRN", "news", "news-2")]
 
 
