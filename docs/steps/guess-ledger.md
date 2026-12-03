@@ -131,7 +131,8 @@ more than five forecasts on the front page.
   of the market's past runs of the guess's weekdays that went its way, four decimals, filled on
   the first `guess` run that sees the row. Then `guesser` (*news* or *grounded*) and `prompt`
   (*news-1*, or *grounded-N* from the first line of `grounded_prompt.txt`); a row without them is
-  the news guesser's. The front page and this stats page read the news guesser's rows only, until
+  the news guesser's. *Amended 2026-12-03* ([step 76](oil-expert.md)): or *oil*, with
+  *oil-N* from the first line of `oil_prompt.txt`, on `BRN`, `UGA` and `XLE` only. The front page and this stats page read the news guesser's rows only, until
   step 55's step 3. Step 49's two rows are kept, read with an empty tag and reasoning.
   *Amended 2026-11-24* ([step 56](honest-page.md), step 1): then `made`, the UTC time the guess
   was written, to the second; the rows before it carry the time of the commit that first added

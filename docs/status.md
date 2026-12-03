@@ -111,7 +111,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 - **Step 76: the oil expert** ([the spec](steps/oil-expert.md)): a third evening guesser for oil,
   handed an oil brief, graded apart; signed on the page as the AI oil expert. Chosen 2026-12-03
-  by the owner. Next: the spec reviewed, then step 1, the brief and the guesser.
+  by the owner. Spec merged (#554). Step 1 done: built, the brief read right on the day's data;
+  the first evening 2026-12-04. Next: step 2, the page.
 - **Step 75: the USDA's food forecasts** ([the spec](steps/usda-food-forecasts.md)): ERS's
   forecasts of food prices a year ahead graded against what happened, then shown on the page with
   that record. Chosen 2026-12-03 by the owner. Next: the spec reviewed, then step 1, the record.

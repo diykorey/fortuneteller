@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-03 | Step 76, step 1: the oil expert built, a third evening guesser on Brent, US petrol and US energy companies, handed an oil brief (EIA's weekly stocks, closes, base rates, our oil tests, oil headlines) | [#558](https://github.com/diykorey/fortuneteller/pull/558) |
 | 2026-12-03 | Step 76's spec: the oil expert, a third evening guesser handed an oil brief, graded apart and signed on the page; the owner's choice | [#554](https://github.com/diykorey/fortuneteller/pull/554) |
 | 2026-12-03 | Step 75's spec: the USDA's food forecasts a year ahead graded against the year's change, then shown on the page with their record; the owner's choice | [#553](https://github.com/diykorey/fortuneteller/pull/553) |
 | 2026-12-03 | Step 65, step 3: USDA's Food Price Outlook found as CSV (ERS's monthly forecasts since 2003); its food plans not, their page refusing every way it was tried | [#552](https://github.com/diykorey/fortuneteller/pull/552) |

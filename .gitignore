@@ -221,3 +221,7 @@ __marimo__/
 *.duckdb
 data/cache/
 data/bloomberg/
+
+# Step 71's Bloomberg replies (never republished) and step 76's evening oil prompts, kept locally.
+data/bloomberg/
+data/oil-prompts/
