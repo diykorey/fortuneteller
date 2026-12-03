@@ -1,0 +1,110 @@
+Step 75, step 2: the page. Evidence, 2026-12-03.
+
+1. The fold's words (src/fortuneteller/predicts.html, the US part):
+
+The USDA's own forecasts
+The US Department of Agriculture (USDA) forecasts each month how much the
+prices of 22 food groups, such as eggs, beef or dairy, will change this year and next,
+comparing a year's average price with the year before's. These are its forecasts, not ours.
+We checked the ones it made a year ahead against what happened. Each forecast is a range; it
+counts as right when the real change fell inside it. A wider range is easier to get right,
+so it says less.
+For 2004 to 2023, 20 years, the USDA published a narrow range. Across all 22
+groups it was right about 1 time in 6. Its current method gives a wide range, aiming to be
+right 95 times in 100. For 2003 to 2025, 23 years, it was in fact right about 9 times in 10,
+but all of those years except 2025 were worked out afterwards, using only the figures known
+at the time, not published then. The middle of the range is its best single guess, shown
+first in each line below. That guess often said a group's prices would fall when most years
+before had seen them rise: 128 times across the groups and years. It was wrong in 106 of
+them; prices rose.
+
+2. The 22 lines, printed by usda_lines.py (below, run as
+   `uv run python usda_lines.py <scratchpad>`) on ERS's three files as downloaded at 20:53 EET
+   (the step 1 evidence's files). Their counts sum to 69 of 440 and 444 of 498, step 1's.
+   The first line is shown; the rest under "The other 21 food groups".
+
+All food: best guess +3.0% in 2027 (range −0.7% to +6.9%). Narrow range right 3 of 20 years; wide range right 19 of 23.
+Beef and veal: best guess +4.1% in 2027 (range −6.5% to +16.0%). Narrow range right 3 of 20 years; wide range right 20 of 23.
+Cereals and bakery products: best guess +0.6% in 2027 (range −5.0% to +6.5%). Narrow range right 4 of 20 years; wide range right 20 of 23.
+Dairy products: best guess +0.5% in 2027 (range −4.9% to +6.2%). Narrow range right 0 of 20 years; wide range right 19 of 23.
+Eggs: best guess −2.5% in 2027 (range −29.0% to +36.0%). Narrow range right 3 of 20 years; wide range right 21 of 23.
+Fats and oils: best guess +4.4% in 2027 (range −5.8% to +16.3%). Narrow range right 3 of 20 years; wide range right 19 of 23.
+Fish and seafood: best guess +2.2% in 2027 (range −2.2% to +7.0%). Narrow range right 3 of 20 years; wide range right 20 of 23.
+Food at home: best guess +1.9% in 2027 (range −3.4% to +7.8%). Narrow range right 0 of 20 years; wide range right 20 of 23.
+Food away from home: best guess +3.6% in 2027 (range +1.6% to +5.5%). Narrow range right 9 of 20 years; wide range right 18 of 23.
+Fresh fruits: best guess +2.5% in 2027 (range −3.2% to +8.8%). Narrow range right 3 of 20 years; wide range right 22 of 23.
+Fresh fruits and vegetables: best guess +2.4% in 2027 (range −3.2% to +8.3%). Narrow range right 5 of 20 years; wide range right 21 of 23.
+Fresh vegetables: best guess +1.5% in 2027 (range −6.5% to +10.1%). Narrow range right 2 of 20 years; wide range right 22 of 23.
+Fruits and vegetables: best guess +2.3% in 2027 (range −2.3% to +7.3%). Narrow range right 4 of 20 years; wide range right 20 of 23.
+Meats: best guess +0.5% in 2027 (range −7.9% to +9.4%). Narrow range right 5 of 20 years; wide range right 23 of 23.
+Meats, poultry, and fish: best guess +2.8% in 2027 (range −3.6% to +9.8%). Narrow range right 4 of 20 years; wide range right 21 of 23.
+Nonalcoholic beverages: best guess +3.2% in 2027 (range −1.3% to +7.9%). Narrow range right 4 of 20 years; wide range right 22 of 23.
+Other foods: best guess +1.8% in 2027 (range −2.6% to +6.5%). Narrow range right 4 of 20 years; wide range right 21 of 23.
+Other meats: best guess +2.1% in 2027 (range −2.8% to +7.4%). Narrow range right 1 of 20 years; wide range right 22 of 23.
+Pork: best guess −0.7% in 2027 (range −8.1% to +7.4%). Narrow range right 2 of 20 years; wide range right 23 of 23.
+Poultry: best guess +1.0% in 2027 (range −5.1% to +7.4%). Narrow range right 3 of 20 years; wide range right 21 of 23.
+Processed fruits and vegetables: best guess +1.0% in 2027 (range −4.0% to +6.2%). Narrow range right 2 of 20 years; wide range right 13 of 15.
+Sugar and sweets: best guess +4.0% in 2027 (range −0.8% to +8.9%). Narrow range right 2 of 20 years; wide range right 17 of 23.
+
+3. Widths: the page built from the published data plus these lines, served on 127.0.0.1,
+   loaded in a borderless iframe of each width in Chrome, the theme set by data-theme, every
+   details element of the fold opened. Columns: width, theme, innerWidth, page scrollWidth,
+   page clientWidth, fold elements with scrollWidth > clientWidth + 1, lines shown. The page
+   was built by usda_build.py, the widths printed by widths.js run in the page's own tab; both below.
+
+390 light 390 375 375 0 22
+390 dark 390 375 375 0 22
+1280 light 1280 1265 1265 0 22
+1280 dark 1280 1265 1265 0 22
+
+4. Readers: two fresh subagents with no financial training, each given only the fold's intro
+   and the lines for all food and eggs. Each gave, for both groups, the middle for next year and its two counts, all four right, and
+   said the current method's count was mostly worked out afterwards, not published then.
+   Words they found unclear (what "right" means, the 20 and 23 years, the 106 of 128, why a
+   wider range says less, 95 in 100 as an aim, "best guess") were reworded before the second.
+
+5. The owner: the words above were printed in full with three choices (approve as they are;
+   approve with changes; leave out the 106 of 128 sentence). The owner answered "Proceed",
+   2026-12-03, taken as the first: approved as they are.
+
+6. Tests: `uv run pytest -q tests/test_usda_forecasts.py`:
+
+.........                                                                [100%]
+9 passed in 0.03s
+
+7. The scripts.
+
+usda_lines.py:
+
+from pathlib import Path
+import sys
+from fortuneteller import __main__ as cli
+d = Path(sys.argv[1]) / "usda/d1203"
+for l in cli.usda_lines(lambda p: (d / p.split("/", 1)[1]).read_bytes()): print(l["text"])
+
+usda_build.py:
+
+import json, re, sys
+from pathlib import Path
+from importlib.resources import files
+from fortuneteller import __main__ as cli
+sp = Path(sys.argv[1]); d = sp / "usda/d1203"
+pub = Path("/home/andriy/WorkVolume/work/projects/pet/fortuneteller/docs/predicts/index.html").read_text()
+m = re.search(r"const data = (\{.*?\});\n", pub, re.S) or re.search(r"(\{\"written\".*?\})\s*;?\s*</script>", pub, re.S)
+data = json.loads(m.group(1))
+data["usda"] = cli.usda_lines(lambda p: (d / p.split("/", 1)[1]).read_bytes())
+print(len(data["usda"]), data["usda"][0]["text"])
+t = files("fortuneteller").joinpath("predicts.html").read_text()
+(sp / "usdapage/index.html").write_text(t.replace(cli.PREDICTS_DATA_MARK, json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")))
+
+widths.js:
+
+const out=[];
+for (const w of [390,1280]) for (const t of ['light','dark']) {
+ const f=document.createElement('iframe'); f.style.cssText='border:0;width:'+w+'px;height:800px'; f.src='index.html?g='+w+t; document.body.prepend(f);
+ await new Promise(r=>f.onload=r); await new Promise(r=>setTimeout(r,300));
+ const d=f.contentDocument; d.documentElement.setAttribute('data-theme',t); const box=d.querySelector('.usda'); box.querySelectorAll('details').forEach(x=>x.open=true);
+ await new Promise(r=>setTimeout(r,150));
+ const bad=[...box.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).length;
+ out.push([w,t,f.contentWindow.innerWidth,d.documentElement.scrollWidth,d.documentElement.clientWidth,bad,box.querySelectorAll('li').length].join(' ')); f.remove(); }
+out.join('\n')

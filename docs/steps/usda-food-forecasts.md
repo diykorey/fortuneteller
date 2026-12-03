@@ -79,7 +79,8 @@ they are.
 
 - **Expected outcome:**
   - The first file's ranges hold in 10% to 25% of the 440 (22 groups × 20 years).
-  - The second file's intervals hold in 80% to 95% of the 506 (22 × 23); fewer than 95%, as
+  - The second file's intervals hold in 80% to 95% of the 506 (22 × 23; *amended 2026-12-03,
+    at step 1:* 498, see Results); fewer than 95%, as
     ERS found.
   - The way, second file: on the years where ERS's middle and the plain guess differ, pooled,
     ERS is right in more than half. Fewer than 5 such years in all food alone.
@@ -146,6 +147,32 @@ scripts are in [the evidence](usda-forecasts-step1.txt). The 7 tests of
   Its current method's much wider ranges catch it about 9 times in 10, though all but the last
   year were worked out afterwards. When that method's best single guess said a group's prices
   would fall, where most past years rose, prices rose in 106 of 128 such years.
+
+**Step 2, 2026-12-03: the page shows each group's forecast for 2027 beside its two records;
+every check of the done-when passes.** The evidence is in [step 2's file](usda-forecasts-step2.txt), with the scripts that print each
+figure: `usda_lines.py`, `usda_build.py`, `widths.js` and `uv run pytest -q tests/test_usda_forecasts.py`.
+
+- **What shows:** the page's US part gains a fold, "The USDA's own forecasts": two paragraphs on
+  what was graded, then one line per group, all food first and the other 21 under a "more" fold.
+  Each line is the group's latest forecast for next year by the current method (made November
+  2026, for 2027), its best guess and range, and its two counts from step 1. On the saved files
+  all food reads "best guess +3.0% in 2027 (range −0.7% to +6.9%). Narrow range right 3 of 20
+  years; wide range right 19 of 23." The 22 lines' counts sum to 69 of 440 and 444 of 498,
+  step 1's. A file that fails to download leaves the fold out and is named on stderr.
+- **Widths:** at 390 and 1280 px, light and dark, the page's `scrollWidth` equals its
+  `clientWidth` (375 and 1265 inside a borderless frame of that width) and no element of the fold
+  overflows, every fold opened.
+- **Readers:** two fresh subagents with no financial training, given the intro and the lines for
+  all food and eggs, each gave both groups' middle and two counts, all four right, and said the
+  current method's count was mostly worked out afterwards. The words they found unclear were
+  reworded between them.
+- **The owner:** the words were printed in full; the owner answered "Proceed", taken as approved
+  as they are.
+- **Tests:** the 9 tests of `tests/test_usda_forecasts.py` pass, 2 of them new for the page. The
+  checklist in `docs/extending.md` gains row 17, *another forecaster's record*, ticked for the US
+  only.
+- **What it means in plain words:** anyone reading the US part now sees what the USDA expects
+  food prices to do next year, group by group, and how often its ranges were right before.
 
 ## How you know it is right
 

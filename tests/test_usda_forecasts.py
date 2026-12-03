@@ -145,3 +145,67 @@ def test_a_failed_download_leaves_its_record_out_and_names_it(
     # then
     assert records == {"published": [study.UsdaRecord("Eggs", 1, 1, 0, 0)]}
     assert "USDA forecasts: method: ERS: TimeoutError" in capsys.readouterr().err
+
+
+def _page_files() -> dict[str, bytes]:
+    published = _forecast_rows(
+        [
+            ("All food", 7, 2009, 2010, "Lower bound of forecast range", 1.0),
+            ("All food", 7, 2009, 2010, "Upper bound of forecast range", 2.0),
+            ("Eggs", 7, 2009, 2010, "Lower bound of forecast range", 1.0),
+            ("Eggs", 7, 2009, 2010, "Upper bound of forecast range", 2.0),
+        ]
+    )
+    method = _forecast_rows(
+        [
+            (g, m, 2026, y, f"{a} of forecast interval", v)
+            for g in ("Eggs", "All food")
+            for m, y in ((10, 2027), (11, 2026), (11, 2027))
+            for a, v in (("Lower bound", -0.7), ("Midpoint", 3.0 + m / 10), ("Upper bound", 6.9))
+        ]
+        + [
+            ("Eggs", 7, 2009, 2010, "Lower bound of forecast interval", 0.0),
+            ("Eggs", 7, 2009, 2010, "Upper bound of forecast interval", 3.0),
+        ]
+    )
+    return {
+        sources.ERS_CHANGES: _changes([("All food", 2010, 1.5), ("Eggs", 2010, 1.5)]),
+        sources.ERS_PUBLISHED: published,
+        sources.ERS_METHOD: method,
+    }
+
+
+def test_the_page_shows_next_years_latest_forecast_all_food_first() -> None:
+    # given forecasts of 2027 made in October and November 2026, and one of 2026
+    files = _page_files()
+
+    # when
+    lines = cli.usda_lines(files.__getitem__)
+
+    # then the November forecast of 2027 is shown, all food first, with both records
+    assert [line["text"] for line in lines] == [
+        "All food: best guess +4.1% in 2027 (range −0.7% to +6.9%)."
+        " Narrow range right 1 of 1 years; wide range right 0 of 0.",
+        "Eggs: best guess +4.1% in 2027 (range −0.7% to +6.9%)."
+        " Narrow range right 1 of 1 years; wide range right 1 of 1.",
+    ]
+
+
+def test_a_failed_file_leaves_the_fold_out_and_names_it(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # given the method file failing
+    files = _page_files()
+    del files[sources.ERS_METHOD]
+
+    def fetch(path: str) -> bytes:
+        if path not in files:
+            raise sources.ErsError("ERS: TimeoutError")
+        return files[path]
+
+    # when
+    lines = cli.usda_lines(fetch)
+
+    # then
+    assert lines == []
+    assert "USDA forecasts: method: ERS: TimeoutError" in capsys.readouterr().err

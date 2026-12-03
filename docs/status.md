@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 75: the USDA's food forecasts** ([the spec](steps/usda-food-forecasts.md)), done 2026-12-03.
+Its ranges a year ahead, as first published, held 69 of 440; the current method's 444 of 498,
+mostly worked out afterwards. The page's US part now shows each of the 22 groups' forecast for
+2027 beside those two counts, all food first.
+
 **Step 65: the food basket** ([the spec](steps/food-basket.md)), done 2026-12-03. Step 3:
 USDA's Food Price Outlook found as CSV, ERS's monthly forecasts of food prices since 2003; its
 food plans not, their page refusing every way it was tried.
@@ -113,11 +118,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   handed an oil brief, graded apart; signed on the page as the AI oil expert. Chosen 2026-12-03
   by the owner. Spec merged (#554). Step 1 done: built, the brief read right on the day's data;
   the first evening 2026-12-04. Next: step 2, the page.
-- **Step 75: the USDA's food forecasts** ([the spec](steps/usda-food-forecasts.md)): ERS's
-  forecasts of food prices a year ahead graded against what happened, then shown on the page with
-  that record. Chosen 2026-12-03 by the owner. Spec merged (#553). Step 1 done: the old ranges held 69 of
-  440, the current method's intervals 444 of 498; its way right 22 of 128 where it differed from
-  the plain guess. Next: step 2, the page.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1
@@ -228,7 +228,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 75's step 2, the page; then step 60 after the 2027-01-31 gate.
+Step 77's spec: second price sources (Stooq, Binance or Kraken, Frankfurter); then steps 78 and 79's probes, and step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
