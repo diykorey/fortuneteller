@@ -11,6 +11,18 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-03: One domain guesser, oil, by the owner
+
+**What:** a third evening guesser, for oil only (Brent, US petrol, US energy companies), handed
+an *oil brief* of EIA's weekly stocks, the markets' closes and base rates, our oil tests and the
+day's oil headlines; graded apart beside the news and grounded guessers. Its guesses are signed
+on the public page "Predicted by our AI oil expert", the owner's words. No persona is built: the
+prompt is not told it is an expert; the brief is what is tested. Chosen over a full set of
+domain personas at once, waiting until 2027-01-31, or dropping the idea. **Why:** a persona adds
+no knowledge, but data an expert would read might; one domain first, where the data is free and
+our oil record exists, shows whether it does before more are added. **Retires:** nothing.
+**Where:** [step 76](steps/oil-expert.md).
+
 ## 2026-12-03: The USDA's food forecasts graded, then shown, by the owner
 
 **What:** ERS's Food Price Outlook, found by step 65, is graded first (how often its forecasts
