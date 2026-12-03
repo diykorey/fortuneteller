@@ -927,6 +927,19 @@ Terms are grouped by what they are about, alphabetical within each group.
   LLM's guess from the day's news, one market up or down over a week or a month, kept in
   `docs/predicts/our-guesses.csv` before its span starts and graded with its own tally. Not a
   *guess* (below), which is a person's call on a release.
+- **Guesser** — *added 2026-12-03* ([step 76](steps/oil-expert.md)): one of the evening's model
+  runs that write *our guesses*, each with its own prompt, lessons and record: *news* (from the
+  day's news), *grounded* (given the base rates and tested forecasts, the control) and *oil*
+  (given the *oil brief*). The ledger's `guesser` column names it.
+- **EIA** (Energy Information Administration) — *added 2026-12-03* ([step 76](steps/oil-expert.md)):
+  the US agency for energy statistics; its weekly report each Wednesday gives the US stocks of
+  crude oil, petrol and other fuels.
+- **SPR** (Strategic Petroleum Reserve) — the US government's emergency stock of crude oil, left
+  out of the oil brief's crude figure.
+- **Oil brief** — *added 2026-12-03* ([step 76](steps/oil-expert.md)): the facts the oil guesser
+  is handed before it guesses: EIA's weekly US stocks of crude oil, petrol and distillate against
+  a week and a year before, the oil markets' last closes and base rates, our tested oil forecasts
+  and OPEC+ answers, and the day's oil headlines.
 - **Guess** — a person's call on a release, up or down for one market, in a file
   `data/guesses/<day>-<handle>.csv` added through a pull request; graded beside the machine's call
   ([beat the fortune teller](steps/beat-the-fortune-teller.md)).

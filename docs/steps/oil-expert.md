@@ -1,0 +1,111 @@
+# The oil expert
+
+> Step 76 of the [Roadmap](../roadmap.md). The owner's choice of 2026-12-03: one domain first,
+> oil, graded beside the evening's two guessers; its guesses signed on the public page as the AI
+> oil expert's, with no persona built
+> ([why](../decisions.md#2026-12-03-one-domain-guesser-oil-by-the-owner)). Terms are in the
+> [Glossary](../glossary.md): *our guess*, *guesser*, *base rate*, *excess*, *sign-flip test*,
+> *oil brief*.
+
+## The goal
+
+**In plain words:** a third guesser joins the evening, one that guesses only about oil and is
+first handed the oil facts an expert would read: how much oil and petrol the US holds against a
+week and a year before, what our own tests say about oil, and the day's oil headlines. Its
+guesses are kept and graded apart, so we learn whether that brief makes better guesses.
+
+At the end: each evening the *oil* guesser makes up to 3 guesses on Brent crude (`BRN`), US
+petrol (`UGA`) and US energy companies (`XLE`), kept in `our-guesses.csv` with guesser `oil` and
+prompt `oil-1`; a card of one on the public page reads "Predicted by our AI oil expert".
+
+## The way to reach it
+
+- **No persona.** The prompt is the grounded guesser's ([step 55](guesses-vs-base-rate.md)): the
+  same rules (reasonable, clear, new; beat the base rate; plain words), its markets cut to the
+  three, its count to 3, and the *oil brief* added before them. It is not told it is an expert;
+  the brief is the change being tested.
+- **The oil brief,** built each evening by the code, each part with its date:
+  - *US stocks,* the weekly report of the EIA (the US Energy Information Administration), its
+    table 1 (`https://ir.eia.gov/wpsr/table1.csv`, free, no account). Three of its rows, by
+    their exact names: `Commercial (Excluding SPR)` (crude oil in the US, without the government's
+    emergency stock, the Strategic Petroleum Reserve), `Total Motor Gasoline` (petrol) and
+    `Distillate Fuel Oil` (diesel and heating oil), each this week, last week and a year before,
+    in millions of barrels, as EIA prints them. Checked 2026-12-03: the file answered, its latest
+    week ending 2026-11-27. EIA publishes it on Wednesdays at 10:30 New York, before the evening's
+    draft at 14:00, so the brief never holds a figure published after it.
+  - *Prices:* Brent's, `UGA`'s (a fund that follows US petrol prices) and `XLE`'s (a fund of US
+    energy companies) last 21 closes in the store, each before the evening's draft, and the three
+    markets' base rates from `base_rate_table`.
+  - *Our tests:* the open tested forecasts on the three markets from `forecasts.csv`, and what
+    follows an OPEC+ decision ([step 24](opec.md)'s answers that hold), as one line each.
+  - *Headlines:* the day's Bloomberg items ([step 71](bloomberg-headlines.md)) whose title or
+    summary holds one of these as a whole word, any case: oil, crude, OPEC, OPEC+, petrol,
+    gasoline, diesel, refinery, refineries, Brent, WTI (so "soil" and "boil" do not match).
+  - A part that fails reads "(not available today)" and is named on stderr; the guesser still
+    runs.
+- **Graded and counted as the others:** its own lessons (`oil-lessons.md`), reviews, base rates
+  and records (`guess_record`, `excess_record`), the stats page listing it beside the two.
+- **The comparison,** read at [step 55](guesses-vs-base-rate.md)'s readings: the oil guesser's
+  excess over the base rate against the news and grounded guessers' on the same three markets
+  and the same evenings.
+- **On the public page:** the card stays headed as *our guess*, as every guess is; the
+  signature names who made it. [Step 70](five-a-day.md)'s pool, from which the day's five are picked,
+  holds the news guesser's guesses only; from this step it also holds the oil guesser's, ranked
+  among them by the same order. A card or a folded line of an `oil` guess carries "Predicted by
+  our AI oil expert" under its statement: the owner's words, checked by a no-finance reader. The
+  grounded guesser's stay off the page, as now.
+
+## The rule, fixed before anything is measured
+
+Written 2026-12-03, before the first oil guess. Every count, excess and test is
+[step 55](guesses-vs-base-rate.md)'s, applied to the oil guesser, so the three guessers are read
+alike.
+
+- **Counted:** step 55's, once per market and ISO week of the end date; the rest set aside.
+- **Beats its base rate:** step 55's bar for the oil guesser on its own: excess above zero, at
+  least 60 counted guesses, one-sided p below 0.01. Reported at each of step 55's readings,
+  *too few* short of 60.
+- **Oil beats grounded:** on the evenings on which both have graded guesses on the three markets,
+  the oil guesser's excess per guess (all that evening's graded guesses on `BRN`, `UGA` and
+  `XLE`, not deduplicated) higher than the grounded guesser's on the same three, ties dropped, on
+  enough of at least 30 evenings for a one-sided binomial p below 0.05: step 55's "grounded
+  beats news", with the grounded guesser in the news guesser's place. The grounded guesser is
+  read at whichever version is live each evening; from 2027-02-01 that is the frozen one. Read
+  on 2027-04-30; *too few* short of 30 evenings, read again three months later.
+- **What the comparison cannot rule out:** the two choose their own spans, and their base rates
+  differ with them, so a gap may come from which spans each picks; Results gives each one's
+  share of week, month, quarter and year guesses beside the verdict.
+- **Expected outcome:** at 2027-01-31, *too few* for both bars: at most 3 counted guesses a week
+  (once per market and week), about 8 weeks, and only those ended by then graded, so fewer than
+  24 counted. At 2027-04-30, the oil guesser does not beat its base rate (excess within ±0.05 a
+  guess, as step 55 expects of the others) and does not beat the grounded guesser.
+- **Its cost:** each evening's model time, from the first week's runs, in Results.
+
+## What this step does not do
+
+- No other domain, no persona, no change to the news or grounded guesser.
+- No EIA account or API key; no paid oil data; no forecast of ours from the brief alone.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The brief and the guesser | Tests in `tests/test_oil_guesser.py`: EIA's table read into the three rows from a saved reply; the headline filter keeps an OPEC item and drops a bank's; a failed EIA call gives "(not available today)" and a stderr line; the prompt holds the brief and only the three markets; a guess on another market is dropped; at most 3 kept; its rows carry `oil` and `oil-1`. The first real evening's prompt saved in `data/oil-prompts/` (beside step 71's Bloomberg replies) and its brief printed in the pull request beside EIA's table that day and the store's closes. |
+| 2 | The page | An `oil` card and folded line, rendered at 390 and 1280 px, light and dark: `scrollWidth` equals `clientWidth`, and none of their elements has `scrollWidth` above its `clientWidth` + 1; one fresh subagent with no financial training, given an oil card, says who made the guess, what it says will happen by when, and that it is a guess, all three right; the owner approves the words, printed in full. |
+| 3 | The first week | The first five evenings after the merge: each evening's brief checked against EIA's table and the store's closes as in step 1; each oil guess listed in Results with market, way, span and end; how many name a number from the brief in their reasoning (counted, no bar); the model time per evening. |
+
+## How you know it is right
+
+- **The brief against its sources:** steps 1 and 3 check six evenings' briefs, number by number,
+  against EIA's table and the store's closes; any number that differs fails the step.
+- **A guess that ignores the brief** shows in step 3's count of guesses naming a number from it.
+- **A brief that sees the future** would show as a close or an EIA week dated after the draft;
+  steps 1 and 3 check each part's date against the draft's time.
+
+## Technical details
+
+- **Code:** `sources.py`: `fetch_eia_table1()`, `parse_eia_table1(text)`. `__main__.py`:
+  `oil_brief(...)`, `oil_prompt(...)`, the third entry of `_guess`'s guessers, the markets cut.
+  `oil_prompt.txt`, its first line `version: 1`. The page's card: the signature by guesser.
+- **Docs:** this spec, status, the changelog, roadmap row 76, the decision, the glossary (*oil
+  brief*, *guesser*), and `guess-ledger.md`'s guesser list.
