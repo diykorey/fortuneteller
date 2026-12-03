@@ -9,7 +9,9 @@ Nothing here touches the database.
 
 from __future__ import annotations
 
+import csv
 import html
+import io
 import http.client
 import json
 import os
@@ -1409,4 +1411,101 @@ def parse_eurostat_months(
         ]
         if months:
             out[code] = months
+    return out
+
+
+# Step 75 (docs/steps/usda-food-forecasts.md): ERS's Food Price Outlook, its forecasts of the
+# food CPI as first published and by its current method, and each group's change of the year.
+ERS_URL = "https://www.ers.usda.gov/media/"
+ERS_PUBLISHED = "6456/consumer-price-index-cpi-forecasts-previously-published-estimates.csv"
+ERS_METHOD = "6464/historical-consumer-price-index-cpi-forecast-series.csv"
+ERS_CHANGES = "6462/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.csv"
+
+
+class ErsError(RuntimeError):
+    """ERS did not answer, or answered with a file that is not the one asked for."""
+
+
+@dataclass(frozen=True)
+class ErsForecast:
+    """One forecast of a food group's change of the yearly average, in percent: made in the
+    month ``made`` for the year ``year``, its low and high ends, and its middle where given."""
+
+    group: str
+    made: date
+    year: int
+    low: float
+    high: float
+    mid: float | None
+
+
+def fetch_ers(path: str, timeout: float = 90.0) -> bytes:
+    """One of ERS's CSV files, ``path`` after its media address."""
+    request = urllib.request.Request(ERS_URL + path, headers={"User-Agent": "fortuneteller"})
+    try:
+        return _ask(request, timeout, "ERS")
+    except NETWORK_FAILURE as exc:
+        raise ErsError(f"ERS: {type(exc).__name__}") from None
+
+
+def ers_group(name: str) -> str:
+    """A group's name as ERS's changes file spells it: "&" written "and"."""
+    return name.strip().replace(" & ", " and ")
+
+
+def _ers_rows(payload: bytes, need: tuple[str, ...]) -> list[dict[str, str]]:
+    rows = list(csv.DictReader(io.StringIO(payload.decode("utf-8-sig"))))
+    if not rows or any(n not in rows[0] for n in need):
+        raise ErsError("ERS: not the file asked for")
+    return rows
+
+
+def parse_ers_forecasts(payload: bytes, kind: str) -> list[ErsForecast]:
+    """The forecasts of an ERS forecast file whose ends are its ``kind`` ("range" or
+    "interval"): the rows "Lower bound of forecast <kind>", "Upper bound …" and "Midpoint …" of
+    one group, month and year made one forecast; one without both ends is left out."""
+    rows = _ers_rows(
+        payload,
+        (
+            "Consumer Price Index item",
+            "Month of forecast",
+            "Year of forecast",
+            "Year being forecast",
+            "Attribute",
+            "Forecast percent change",
+        ),
+    )
+    parts: dict[tuple[str, date, int], dict[str, float]] = {}
+    for r in rows:
+        attribute = r["Attribute"].strip()
+        if not attribute.endswith(f"of forecast {kind}"):
+            continue
+        try:
+            key = (
+                ers_group(r["Consumer Price Index item"]),
+                date(int(r["Year of forecast"]), int(r["Month of forecast"]), 1),
+                int(r["Year being forecast"]),
+            )
+            value = float(r["Forecast percent change"])
+        except ValueError:
+            continue
+        parts.setdefault(key, {})[attribute.split(" ", 1)[0]] = value
+    return [
+        ErsForecast(group, made, year, p["Lower"], p["Upper"], p.get("Midpoint"))
+        for (group, made, year), p in sorted(parts.items())
+        if "Lower" in p and "Upper" in p
+    ]
+
+
+def parse_ers_changes(payload: bytes) -> dict[tuple[str, int], float]:
+    """Each group's change of the yearly average, in percent, by group and year."""
+    rows = _ers_rows(payload, ("Consumer Price Index item", "Year", "Percent change"))
+    out = {}
+    for r in rows:
+        try:
+            out[(ers_group(r["Consumer Price Index item"]), int(r["Year"]))] = float(
+                r["Percent change"]
+            )
+        except ValueError:
+            continue
     return out
