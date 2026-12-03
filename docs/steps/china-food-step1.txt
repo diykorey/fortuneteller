@@ -1,0 +1,175 @@
+Step 74: China's food basket. Evidence, 2026-12-03.
+
+Downloads (saved as index.csv, index-labels.csv, year.csv):
+  curl -s "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/CHN.M.N.CPI.IX.CP01.N._Z?startPeriod=1950&format=csv"
+  the same with format=csvfilewithlabels (index-labels.csv)
+  curl -s "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/CHN.M.N.CPI.PA.CP01.N.GY?startPeriod=1990-01&format=csv"
+
+== Part 1: the recount, apart from the code: python3 -I cn_recount.py index-labels.csv year.csv
+labels: {'Food and non-alcoholic beverages', 'China (People’s Republic of)', 'Consumer price index'}
+months 406 1993-01 2026-10 | first span ('1993-01', '1994-01') last span ('2025-01', '2026-01')
+spans 33 up 24 down 9 called 26 right 18 ties 2 unchanged 0 | too few
+change 2026-10 on 2025-10: 122.1625 / 125.478 - 1 = -2.64%
+the OECD's own year-on-year for 2026-10 (CHN.M.N.CPI.PA.CP01.N.GY): -2.9%
+
+== Part 2: the code on the same replies: uv run python -I cn_code.py index.csv year.csv
+China: Food (CPI) | 1993-01-01..2026-10-01 406 months | spans 33 up 24 down 9 called 26 right 18 | too few | change -2.9
+    Food (CPI): down 2.9% over the 12 months to October 2026. No forecast: only 26 past years could be tested, and 30 are needed. It rose in 24 of 33 past years.
+
+== Part 3: the index's change against China's published one: python3 -I cn_agree.py index.csv year.csv
+394 months; within 0.1 point: 261 | within 0.3: 336 | largest 3.12
+  2015: mean difference 0.12 over 12 months
+  2016: mean difference 0.73 over 12 months
+  2020: mean difference 0.54 over 12 months
+  2021: mean difference 0.60 over 12 months
+  2025: mean difference 0.05 over 12 months
+  2026: mean difference 0.46 over 10 months
+  ('2026-01', -0.22, -0.7)
+  ('2026-02', 2.19, 1.7)
+  ('2026-03', 0.84, 0.3)
+  ('2026-04', -0.97, -1.6)
+  ('2026-05', -1.17, -1.7)
+  ('2026-06', -1.17, -1.6)
+  ('2026-07', -0.97, -1.5)
+  ('2026-08', -1.07, -1.4)
+  ('2026-09', -1.36, -1.7)
+  ('2026-10', -2.64, -2.9)
+
+== Part 4: the page, measured in Chrome (uv run python -I render_all.py docs/predicts/index.html <out>,
+the published page's data with today's code, served on 127.0.0.1:8776; dark forced by the page's own
+dark rules; measure-china.js, text at the end). Before the intro's last rewording:
+390 light/dark: page 375/375, China shown, 1 line held, fold hidden, cut 0; 1280 light/dark: page 1265/1265, the same.
+others, each width and mode: us 4+51, uk 4+34, canada 23+17, germany 1+9, switzerland 1+9, each fold shown.
+
+== Part 5: the no-finance reader (a fresh subagent, the intro before its last rewording and the line)
+Answers: 1 no forecast, 26 tested and 30 needed; 2 down 2.9%; 3 the OECD; 4 China's website does not
+answer programs. All four right. Unsure of: why 26 tested when 1993 to 2026 is 33 years (the intro now
+says why); what 'tested' means and why 30; what 'rose in 24 of 33' means; 'the line' (now 'the line
+below'); what a forecast would say. The reworded intro was not read again by a fresh reader.
+
+== Part 6: the owner's approval: the words printed in full in the console on 2026-12-03, with the choice
+of China's published -2.9% over the index's -2.6%; answer "1" (publish as written).
+
+== Part 7: tests: uv run pytest tests/test_china_food_basket.py
+4 passed in 0.03s
+
+== cn_recount.py
+"""Step 74's recount, apart from the code: python3 -I cn_recount.py <oecd.csv with labels> <gy.csv>"""
+import csv, sys
+from math import comb
+rows = [r for r in csv.DictReader(open(sys.argv[1])) if r["OBS_VALUE"]]
+print("labels:", {rows[0]["Reference area"], rows[0]["Expenditure"], rows[0]["Measure"]})
+s = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in rows}
+ms = sorted(s); first, last = ms[0], ms[-1]
+y0, m0 = int(first[:4]), int(first[5:])
+grid, k = [], 0
+while f"{y0 + k + 1}-{m0:02d}" in s:
+    grid.append((f"{y0 + k}-{m0:02d}", f"{y0 + k + 1}-{m0:02d}")); k += 1
+print("months", len(ms), first, last, "| first span", grid[0], "last span", grid[-1])
+up = down = right = called = ties = unchanged = 0
+for i, (a, b) in enumerate(grid):
+    mv = s[b] - s[a]
+    if mv == 0: unchanged += 1; continue
+    if i >= 5:
+        if up == down: ties += 1
+        else: called += 1; right += (mv > 0) == (up > down)
+    up += mv > 0; down += mv < 0
+v = "too few" if called < 30 else "holds or not"
+prev = f"{int(last[:4]) - 1}{last[4:]}"
+print(f"spans {len(grid)} up {up} down {down} called {called} right {right} ties {ties} unchanged {unchanged} | {v}")
+print(f"change {last} on {prev}: {s[last]} / {s[prev]} - 1 = {100 * (s[last] / s[prev] - 1):+.2f}%")
+gy = {r["TIME_PERIOD"]: r["OBS_VALUE"] for r in csv.DictReader(open(sys.argv[2])) if r["OBS_VALUE"]}
+print(f"the OECD's own year-on-year for {last} (CHN.M.N.CPI.PA.CP01.N.GY): {gy.get(last)}%")
+
+== cn_code.py
+"""Step 74's step 1: the code on saved replies. uv run python -I cn_code.py <index.csv> <year.csv>"""
+import sys
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+index, year = Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]).read_bytes()
+food, meta = cli.china_food(lambda key: year if key == study.CHINA_FOOD_YEAR else index)
+for key, months in food.items():
+    r = study.long_run_months(months, 12)
+    line = {"market": key, "latest": months[-1].day.isoformat(), "price": months[-1].price, "verdict": r.verdict,
+            "now": r.now, "up": r.up, "down": r.down, "right": r.right, "called": r.called, **meta[key]}
+    print(f"{key} | {months[0].day}..{months[-1].day} {len(months)} months | spans {r.spans} up {r.up} down {r.down} called {r.called} right {r.right} | {r.verdict} | change {meta[key].get('change')}")
+    print("   ", cli.basket_words(line))
+
+== cn_agree.py
+"""Step 74: the index's change against China's published one, every month: python3 -I cn_agree.py <index.csv> <year.csv>"""
+import csv, sys
+ix = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(open(sys.argv[1])) if r["OBS_VALUE"]}
+gy = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(open(sys.argv[2])) if r["OBS_VALUE"]}
+d = [(m, round(100 * (ix[m] / ix[p] - 1), 2), gy[m]) for m in sorted(gy) for p in [f"{int(m[:4]) - 1}{m[4:]}"] if m in ix and p in ix]
+x = [abs(a - b) for _, a, b in d]
+print(len(d), "months; within 0.1 point:", sum(v <= 0.1 for v in x), "| within 0.3:", sum(v <= 0.3 for v in x), "| largest", round(max(x), 2))
+for y in ("2015", "2016", "2020", "2021", "2025", "2026"):
+    ys = [abs(a - b) for m, a, b in d if m[:4] == y]
+    print(f"  {y}: mean difference {sum(ys) / len(ys):.2f} over {len(ys)} months")
+for row in d[-10:]: print(" ", row)
+
+== measure-china.js
+// Run in Chrome on http://127.0.0.1:8776/w.html, the render's folder served by
+// python3 -m http.server 8776 --bind 127.0.0.1 --directory <out's parent>, w.html an empty page.
+const measure = async (w) => {
+  const out = [];
+  for (const dark of [false, true]) {
+    const f = document.createElement('iframe');
+    f.style.cssText = `width:${w}px;height:2400px;border:0`;
+    f.src = 'predicts/index.html?' + Math.random();
+    document.body.appendChild(f);
+    await new Promise(r => f.onload = r);
+    await new Promise(r => setTimeout(r, 800));
+    const d = f.contentDocument;
+    if (dark) {
+      let css = '';
+      for (const sh of d.styleSheets) for (const r of sh.cssRules) if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+      const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    }
+    const part = d.querySelector('[data-country="china"]');
+    const e = d.documentElement;
+    const cut = [...part.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1).length;
+    const others = {};
+    for (const c of ['us','uk','canada','germany','switzerland']) { const q = d.querySelector(`[data-country="${c}"]`); others[c] = `${q.querySelectorAll('.held li').length}+${q.querySelectorAll('.rest li').length} fold ${q.querySelector('details.more').hidden ? 'hidden' : 'shown'}`; }
+    out.push({w, dark, page: `${e.scrollWidth}/${e.clientWidth}`, shown: !part.hidden, held: part.querySelectorAll('.held li').length, foldHidden: part.querySelector('details.more').hidden, cut, others});
+    f.remove();
+  }
+  return out;
+};
+document.body.innerHTML = '';
+JSON.stringify([...(await measure(390)), ...(await measure(1280))]);
+
+== render_all.py
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study  # step 73: Switzerland added
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
+uk, meta = cli.uk_food()
+ca, ca_meta = cli.canada_food()
+de, de_meta = cli.germany_food()
+ch, ch_meta = cli.swiss_food()
+cn, cn_meta = cli.china_food()
+meta |= de_meta | ch_meta | cn_meta
+meta |= ca_meta
+us = cli.food_prices(cli._fred_key("render"))
+meta |= cli.us_food_changes(us)
+food = {**us, **uk, **ca, **de, **ch, **cn}
+runs = []
+for name, months in food.items():
+    r = study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+kept = cli._read_rows(pub.parent / "basket.csv")
+lines = cli.basket(runs, kept, date(2026, 12, 2), meta)
+data["basket"] = [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+(out / "lines.json").write_text(json.dumps([(l["market"], l["text"], "row" in l) for l in lines], indent=1))
