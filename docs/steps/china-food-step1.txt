@@ -35,17 +35,27 @@ China: Food (CPI) | 1993-01-01..2026-10-01 406 months | spans 33 up 24 down 9 ca
   ('2026-09', -1.36, -1.7)
   ('2026-10', -2.64, -2.9)
 
-== Part 4: the page, measured in Chrome (uv run python -I render_all.py docs/predicts/index.html <out>,
-the published page's data with today's code, served on 127.0.0.1:8776; dark forced by the page's own
-dark rules; measure-china.js, text at the end). Before the intro's last rewording:
-390 light/dark: page 375/375, China shown, 1 line held, fold hidden, cut 0; 1280 light/dark: page 1265/1265, the same.
-others, each width and mode: us 4+51, uk 4+34, canada 23+17, germany 1+9, switzerland 1+9, each fold shown.
+== Part 4: the page, measured in Chrome on the final words (uv run python -I render_all.py
+docs/predicts/index.html <out>/predicts, the published page's data with today's code; <out>/before,
+the same data in the spec branch's page code; served by python3 -m http.server 8776 on 127.0.0.1;
+dark forced by the page's own dark rules; measure-china.js, text at the end). Each country:
+shown, lines held + folded, fold shown or hidden, elements cut.
+predicts 390 light 375/375 | us s 4+51 fs c0; uk s 4+34 fs c0; canada s 23+17 fs c0; germany s 1+9 fs c0; switzerland s 1+9 fs c0; china s 1+0 fh c0
+predicts 390 dark 375/375 | the same
+predicts 1280 light 1265/1265 | the same
+predicts 1280 dark 1265/1265 | the same
+before 390 light 375/375 | us s 4+52 fs c0; uk s 4+34 fs c0; canada s 23+17 fs c0; germany s 1+9 fs c0; switzerland s 1+9 fs c0
+(the spec's code has no China part, so China's line falls to the US: 52 there, 51 now)
 
 == Part 5: the no-finance reader (a fresh subagent, the intro before its last rewording and the line)
 Answers: 1 no forecast, 26 tested and 30 needed; 2 down 2.9%; 3 the OECD; 4 China's website does not
 answer programs. All four right. Unsure of: why 26 tested when 1993 to 2026 is 33 years (the intro now
 says why); what 'tested' means and why 30; what 'rose in 24 of 33' means; 'the line' (now 'the line
 below'); what a forecast would say. The reworded intro was not read again by a fresh reader.
+
+== Part 5b: a second fresh reader, given the final intro and line: forecast (no, 26 of 30), the change
+(down 2.9%), the source (the OECD) right; why 26 of 33 half right: the first years give the guess
+something to go on, but "a year where past rises and falls were even" not followed.
 
 == Part 6: the owner's approval: the words printed in full in the console on 2026-12-03, with the choice
 of China's published -2.9% over the index's -2.6%; answer "1" (publish as written).
@@ -111,34 +121,36 @@ for row in d[-10:]: print(" ", row)
 
 == measure-china.js
 // Run in Chrome on http://127.0.0.1:8776/w.html, the render's folder served by
-// python3 -m http.server 8776 --bind 127.0.0.1 --directory <out's parent>, w.html an empty page.
-const measure = async (w) => {
-  const out = [];
-  for (const dark of [false, true]) {
-    const f = document.createElement('iframe');
-    f.style.cssText = `width:${w}px;height:2400px;border:0`;
-    f.src = 'predicts/index.html?' + Math.random();
-    document.body.appendChild(f);
-    await new Promise(r => f.onload = r);
-    await new Promise(r => setTimeout(r, 800));
-    const d = f.contentDocument;
-    if (dark) {
-      let css = '';
-      for (const sh of d.styleSheets) for (const r of sh.cssRules) if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
-      const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
-    }
-    const part = d.querySelector('[data-country="china"]');
-    const e = d.documentElement;
-    const cut = [...part.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1).length;
-    const others = {};
-    for (const c of ['us','uk','canada','germany','switzerland']) { const q = d.querySelector(`[data-country="${c}"]`); others[c] = `${q.querySelectorAll('.held li').length}+${q.querySelectorAll('.rest li').length} fold ${q.querySelector('details.more').hidden ? 'hidden' : 'shown'}`; }
-    out.push({w, dark, page: `${e.scrollWidth}/${e.clientWidth}`, shown: !part.hidden, held: part.querySelectorAll('.held li').length, foldHidden: part.querySelector('details.more').hidden, cut, others});
-    f.remove();
+// python3 -m http.server 8776 --bind 127.0.0.1 --directory <out>, w.html an empty page.
+const run = async (path, w, dark) => {
+  const f = document.createElement('iframe');
+  f.style.cssText = `width:${w}px;height:2400px;border:0`;
+  f.src = path + '?' + Math.random();
+  document.body.appendChild(f);
+  await new Promise(r => f.onload = r);
+  await new Promise(r => setTimeout(r, 800));
+  const d = f.contentDocument;
+  if (dark) {
+    let css = '';
+    for (const sh of d.styleSheets) for (const r of sh.cssRules) if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+    const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    await new Promise(r => setTimeout(r, 100));
   }
-  return out;
+  const e = d.documentElement;
+  const page = `${e.scrollWidth}/${e.clientWidth}`;
+  const parts = [];
+  for (const q of d.querySelectorAll('#basket .country')) {
+    const cut = [...q.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1).length;
+    parts.push(`${q.dataset.country} ${q.hidden ? 'h' : 's'} ${q.querySelectorAll('.held li').length}+${q.querySelectorAll('.rest li').length} f${q.querySelector('details.more').hidden ? 'h' : 's'} c${cut}`);
+  }
+  f.remove();
+  return `${path.split('/')[0]} ${w} ${dark ? 'dark' : 'light'} ${page} | ${parts.join('; ')}`;
 };
 document.body.innerHTML = '';
-JSON.stringify([...(await measure(390)), ...(await measure(1280))]);
+const out = [];
+for (const w of [390, 1280]) for (const dark of [false, true]) out.push(await run('predicts/index.html', w, dark));
+out.push(await run('before/index.html', 390, false));
+out.join('\n');
 
 == render_all.py
 import json, re, sys
