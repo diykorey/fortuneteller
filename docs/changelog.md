@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-03 | Step 75, step 2: the USDA's forecasts for 2027 on the page's US part, each of the 22 food groups beside its two records, all food first; step 75 done | [#559](https://github.com/diykorey/fortuneteller/pull/559) |
 | 2026-12-03 | Step 76, step 1: the oil expert built, a third evening guesser on Brent, US petrol and US energy companies, handed an oil brief (EIA's weekly stocks, closes, base rates, our oil tests, oil headlines) | [#558](https://github.com/diykorey/fortuneteller/pull/558) |
 | 2026-12-03 | Step 75, step 1: the USDA's food forecasts graded, `usda-record`; old ranges held 69 of 440, the current method's intervals 444 of 498, its way right 22 of 128 where it differed from the plain guess | [#557](https://github.com/diykorey/fortuneteller/pull/557) |
 | 2026-12-03 | Step 76's spec: the oil expert, a third evening guesser handed an oil brief, graded apart and signed on the page; the owner's choice | [#554](https://github.com/diykorey/fortuneteller/pull/554) |
