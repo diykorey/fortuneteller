@@ -782,6 +782,11 @@ Terms are grouped by what they are about, alphabetical within each group.
   no Fed decision is missing from the calendar.
 - **DGS10** — the FRED series ID for the daily 10-year Treasury yield. Used to cross-check Yahoo's
   `^TNX`.
+- **Second source** — *added 2026-12-04* ([step 77](steps/second-sources.md)): a free source other
+  than Yahoo for a market's closes, at the same moment of the day, used only for the days Yahoo
+  fails to send: FRED's, Nasdaq's, Kraken's or Frankfurter's.
+- **Way flip** — *added 2026-12-04* ([step 77](steps/second-sources.md)): a release's move whose
+  way (up or down) changes when the second source's reaction close replaces Yahoo's.
 - **Stooq** — a free source of historical price data. Since at least 2026-09 it sits behind a
   JavaScript bot check and cannot be read by a program, so the MVP does not use it.
 - **Yahoo Finance chart API** — the unofficial endpoint (`query1.finance.yahoo.com/v8/finance/chart`)

@@ -114,6 +114,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
+  source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
+  Chosen 2026-12-04 by the owner. Next: the spec's review, then step 1, the check.
 - **Step 76: the oil expert** ([the spec](steps/oil-expert.md)): a third evening guesser for oil,
   handed an oil brief, graded apart; signed on the page as the AI oil expert. Chosen 2026-12-03
   by the owner. Spec merged (#554). Step 1 done: built, the brief read right on the day's data;
@@ -228,7 +231,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 77's spec: second price sources (Stooq, Binance or Kraken, Frankfurter); then steps 78 and 79's probes, and step 60 after the 2027-01-31 gate.
+Step 78's spec: the DBnomics probe; then step 79, the GDELT probe, and step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
