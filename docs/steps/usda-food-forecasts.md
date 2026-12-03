@@ -1,0 +1,124 @@
+# The USDA's food forecasts, graded and shown
+
+> Step 75 of the [Roadmap](../roadmap.md). The owner's choice of 2026-12-03, option 3 of four:
+> grade the forecasts that [step 65](food-basket.md)'s step 3 found, then show them
+> ([why](../decisions.md#2026-12-03-the-usdas-food-forecasts-graded-then-shown-by-the-owner)).
+> Terms are in the [Glossary](../glossary.md): *ERS*, *Food Price Outlook*, *forecast range*,
+> *prediction interval*.
+
+## The goal
+
+**In plain words:** each month the US Department of Agriculture forecasts how much food prices
+will change this year and next. This step counts how often those forecasts came true, and puts
+the latest ones on the predictions page with that count.
+
+At the end: `fortuneteller usda-record` prints, for each of ERS's 22 food groups, how often its
+forecast made a year ahead held the year's change; the US part of the page shows each group's
+forecast for next year beside that record.
+
+## The way to reach it
+
+- **The files,** ERS's own, CSV, from the [Food Price Outlook](https://www.ers.usda.gov/data-products/food-price-outlook)
+  page ([step 65's evidence](food-basket-step3.txt)):
+  - *As first published* (`/media/6456/…previously-published-estimates.csv`), 2003-01 to 2023-08:
+    1-point *forecast ranges* (a low and a high end), and from 2022-07 also *prediction intervals*.
+  - *The historical series* (`/media/6464/historical-consumer-price-index-cpi-forecast-series.csv`),
+    2002-07 to 2026-11: ERS's current method, a midpoint and a 95% *prediction interval*. Before
+    2023 these are not what ERS published but what its current method would have said from the
+    data then available (ERS's words on the page).
+  - *What happened* (`/media/6462/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.csv`):
+    each group's change of the yearly average on the year before, to 0.1 point, 1974 to 2025.
+    ERS's forecasts are of the same thing, the change of the yearly average, to 0.1 point.
+  - *The groups* match by name: a forecast file's name, with " & " read as " and ", must equal one
+    of the 22 names of the changes file exactly; a name that matches none fails step 1.
+  - *Read* means each row parsed into its group, the month and year it was made, the year it
+    forecasts, and its low end, middle and high end (the middle only where the file gives one).
+- **The forecast graded:** for each group and year, the first forecast made for that year, a year
+  ahead: July of the year before (August 2006 for 2007 in the first file, which has no July 2006). Its range or interval
+  *held* when its low end ≤ the year's change ≤ its high end. Later forecasts of the same year are
+  not graded; they lean on months already seen.
+  - *First file:* the forecast ranges of 2004 to 2023, 20 years. 2024's forecast has no range,
+    only an interval, so it is left out.
+  - *Second file:* the intervals of 2003 to 2025, 23 years. In 2023-09 ERS revised the whole
+    series (to make its random draws repeatable, by its revision history), so only 2025's, made
+    2024-07, was published as it stands; the other 22 years are the current method's worked out
+    afterwards. This record is the method's, not ERS's published one, and is called so wherever
+    it is shown.
+- **The way:** each graded forecast's middle (the midpoint, or the range's middle) says up or
+  down; it is *right* when the year went that way. Set beside it is the plain guess, as
+  [step 65](food-basket.md) calls a year: the way most of the group's years from 1974 to the year
+  before went. Food prices rise in most years, so the two mostly say the same; the way is
+  therefore judged only on the years they *differ*, where ERS is right or the plain guess is. A
+  year with a change of 0.0, a middle of 0.0, or a plain guess tied (as many years up as down)
+  counts for neither.
+- **Pooled** means summed over the 22 groups. The groups overlap (all food holds food at home and
+  food away from home; meats hold beef and pork), so a pooled count is not 506 separate tests; it
+  is given only to set beside ERS's own figure, with all food's alone beside it.
+- **On the page:** in the US part, under the food basket, a fold (a list closed until clicked, as
+  [step 72](germany-foods.md)'s) "The USDA's own forecasts": one
+  line per group, its forecast for next year from the latest month of the second file (midpoint
+  and interval), and its two records. All food's line is shown above the fold. The page is
+  rendered by the evening job ([step 58](publishing-schedule.md)); a failed ERS download leaves
+  the fold out, named on stderr as "USDA forecasts: *file*: *error*".
+- **[The checklist](../extending.md#a-new-countrys-food-basket-the-checklist)** gains row 17, *Another forecaster's record*: the US ✓ by this step; the five
+  others ○ (not looked for).
+
+## The rule, fixed before anything is measured
+
+Written 2026-12-03, before any graded count was worked out. The expected outcomes come from
+ERS's own count ([Technical Bulletin 1957](https://www.ers.usda.gov/sites/default/files/_laserfiche/publications/104491/TB-1957.pdf),
+2022): for 2011 to 2020, about 16% of the old 1-point ranges made a year ahead held the year's
+retail food change, and about 86% of the new 95% intervals. Here there are 22 groups, the
+volatile ones among them (eggs, fresh vegetables, beef), and 20 or 23 years, so the bands are set
+wider than ERS's figure on each side and both sit on its side of 50% and of 95%.
+
+**The bars** are the checks of The steps: the counts equal the recount's in every group, the hand
+checks agree, and the page's checks pass. The outcomes below are what is expected; one outside
+its band does not stop the step, but Results says so and why, and the page states the counts as
+they are.
+
+- **Expected outcome:**
+  - The first file's ranges hold in 10% to 25% of the 440 (22 groups × 20 years).
+  - The second file's intervals hold in 80% to 95% of the 506 (22 × 23); fewer than 95%, as
+    ERS found.
+  - The way, second file: on the years where ERS's middle and the plain guess differ, pooled,
+    ERS is right in more than half. Fewer than 5 such years in all food alone.
+- **Each group's verdict** is its counts, never a percentage alone: "held *n* of 20" (as
+  published), "held *n* of 23" (the current method's, worked out afterwards but for 2025), and
+  "where they differ, ERS right *n* of *k*". No group gets a forecast of ours from
+  this; the page states ERS's forecast as ERS's.
+- **If an outcome falls outside its band,** Results says so and why, as other steps do; the page
+  is built all the same, with the counts as they are.
+
+## What this step does not do
+
+- No forecast of ours from ERS's, and no change to the basket's own lines or tests.
+- No producer price forecasts (the PPI files), and no forecasts made later in the year graded.
+- No other country's official forecasts looked for.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The record | Tests in `tests/test_usda_forecasts.py`, on made-up files: each of the three files read as The way says, the names matched; the first forecast of a year picked; *held* at both ends inclusive; a 0.0 year counts for neither way; a failed download leaves the record out and is named on stderr. `usda-record` on the real files prints the 22 groups' counts and the pooled ones; each equals the recount's. The verdicts written here, against the expected outcome. |
+| 2 | The page | The page's `scrollWidth` equals its `clientWidth` at 390 and 1280 px, light and dark, and no element of the fold has `scrollWidth` above `clientWidth` + 1; one fresh subagent with no financial training, given the fold's intro and the lines for all food and eggs, gives for each the USDA's middle for next year and its two counts, all four right, and says the current method's count was mostly worked out afterwards; the owner approves the words, printed in full. The checklist gains row 17. |
+
+## How you know it is right
+
+- **The recount:** a script apart from the code reads the three files, saved with the evidence,
+  with its own parsing, and prints the same counts; a mismatch in any group fails step 1. It also
+  prints every forecast file's name beside the changes file's name it matched, so a wrong match
+  shows.
+- **By hand:** four groups (all food, eggs, fresh vegetables, beef and veal), each for 2007 and
+  2010 in the first file and 2020 and 2025 in the second: the row picked, its made month, its
+  ends and middle, the year's change, and whether it held and its way, read off the files.
+- **A wrong quantity would show by hand:** a forecast compared with December on December instead
+  of the yearly average would disagree with the changes file in the hand checks.
+
+## Technical details
+
+- **Code:** `sources.py`: `fetch_ers(path)`, `parse_ers_forecasts(text)`, `parse_ers_changes(text)`.
+  `study.py`: `usda_record(forecasts, changes, years)`. `__main__.py`: `usda-record`, and the
+  page's lines from the evening job. `predicts.html`: the fold in the US part.
+- **Docs:** this spec, status, the changelog, roadmap row 75, the glossary, the checklist's row
+  17, and the decision.
