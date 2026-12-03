@@ -109,6 +109,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 75: the USDA's food forecasts** ([the spec](steps/usda-food-forecasts.md)): ERS's
+  forecasts of food prices a year ahead graded against what happened, then shown on the page with
+  that record. Chosen 2026-12-03 by the owner. Next: the spec reviewed, then step 1, the record.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1
@@ -219,8 +222,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-A spec of its own for USDA's Food Price Outlook (step 65's find), once the owner says what it
-is for; then step 60 after the 2027-01-31 gate.
+Step 75's step 2, the page; then step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
