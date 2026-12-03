@@ -117,6 +117,7 @@ details.more summary { color: var(--accent); font-weight: 700; cursor: pointer; 
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 20px; display: block; }
 section.basket h2 { margin: 32px 0 6px; font-size: 22px; }
 section.basket h3 { margin: 22px 0 4px; font-size: 19px; }
+section.basket h4 { margin: 18px 0 4px; font-size: 17px; }
 section.basket ul { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
 section.basket li { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 16px; color: var(--text); overflow-wrap: anywhere; }
 section.basket li b { color: var(--ink); }
@@ -160,6 +161,25 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       indexes from the Consumer Price Index (CPI) that follow food prices as a whole.</p>
       <ul class="held"></ul>
       <details class="more"><summary></summary><ul class="rest"></ul></details>
+      <div class="usda" hidden>
+        <h4>The USDA's own forecasts</h4>
+        <p class="hint">The US Department of Agriculture (USDA) forecasts each month how much the
+        prices of 22 food groups, such as eggs, beef or dairy, will change this year and next,
+        comparing a year's average price with the year before's. These are its forecasts, not ours.
+        We checked the ones it made a year ahead against what happened. Each forecast is a range; it
+        counts as right when the real change fell inside it. A wider range is easier to get right,
+        so it says less.</p>
+        <p class="hint">For 2004 to 2023, 20 years, the USDA published a narrow range. Across all 22
+        groups it was right about 1 time in 6. Its current method gives a wide range, aiming to be
+        right 95 times in 100. For 2003 to 2025, 23 years, it was in fact right about 9 times in 10,
+        but all of those years except 2025 were worked out afterwards, using only the figures known
+        at the time, not published then. The middle of the range is its best single guess, shown
+        first in each line below. That guess often said a group's prices would fall when most years
+        before had seen them rise: 128 times across the groups and years. It was wrong in 106 of
+        them; prices rose.</p>
+        <ul class="usda-top"></ul>
+        <details class="more"><summary></summary><ul class="usda-rest"></ul></details>
+      </div>
     </div>
     <div class="country" data-country="uk" hidden>
       <h3>United Kingdom</h3>
@@ -442,6 +462,25 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       part.querySelector('details.more').hidden = !told.length || mine.length === told.length;
       part.hidden = false;
     });
+    document.getElementById('basket').hidden = false;
+  }
+  const usda = data.usda || [];
+  if (usda.length) {
+    const part = document.querySelector('#basket .country[data-country="us"]');
+    const box = part.querySelector('.usda');
+    const line = (u) => {
+      const li = el('li');
+      const at = u.text.indexOf(':');
+      li.appendChild(el('b', u.text.slice(0, at)));
+      li.appendChild(document.createTextNode(u.text.slice(at)));
+      return li;
+    };
+    box.querySelector('.usda-top').appendChild(line(usda[0]));
+    usda.slice(1).forEach((u) => box.querySelector('.usda-rest').appendChild(line(u)));
+    box.querySelector('summary').textContent = 'The other ' + (usda.length - 1) + ' food groups';
+    box.querySelector('details').hidden = usda.length < 2;
+    box.hidden = false;
+    part.hidden = false;
     document.getElementById('basket').hidden = false;
   }
   const chip = (name, t) => name + ': ' + t.open + ' open · ' + t.came_true + ' right · ' + t.did_not + ' wrong';

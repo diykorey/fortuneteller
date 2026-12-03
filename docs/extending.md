@@ -105,6 +105,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | 14 | **The owner approved the words,** printed in full | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 15 | **Tests:** the parsing and the join where there is one, with fake replies | ✓ `test_stated_forecasts.py` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 16 | **The outage, tested:** a test that a failed source leaves out only what it feeds, and names it (row 7) | ✓ one food | ✓ one product | ✓ the prices apart | ✓ Germany whole | ✓ Eurostat, OECD | ✓ OECD |
+| 17 | **Another forecaster's record:** an official forecaster's own forecasts shown, graded against what happened ([step 75](steps/usda-food-forecasts.md)) | ✓ the USDA's | ○ | ○ | ○ | ○ | ○ |
 
 **Why not, and whether it could be:**
 
