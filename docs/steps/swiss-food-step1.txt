@@ -6,18 +6,19 @@ Downloads (saved as eu.json and oecd.csv):
 
 == Part 1: the recount, apart from the code: python3 -I ch_recount.py eu.json oecd.csv
 join: 10 of 10 the same way, rise ratio 1.004
+level ratio, Januaries 2005 to 2025: 1.0626 to 1.0725
 seam: {'2025-11': (106.194, 99.51, 106.194), '2025-12': (104.821, 98.26, 104.821), '2026-01': (0, 99.08, 105.695)}
   by hand, 2026-01 = 104.8207 * 99.08 / 98.26 = 105.695
 Food and drinks, joined: 1955-01..2026-10, spans 71, up 51 down 20, called 65, right 47 (72.3%), p 0.00021, holds, now up
-  CP0111 Cereals and cereal products (ND) | 2004-12..2026-10 | change -1.1% | spans 21 up 7 down 14 called 16 | too few
-  CP0112 Live animals, and meat and other parts of slaughtered land animals (ND) | 2004-12..2026-10 | change -1.7% | spans 21 up 11 down 10 called 15 | too few
-  CP0113 Fish and other seafood (ND) | 2004-12..2026-10 | change +1.8% | spans 21 up 11 down 10 called 15 | too few
-  CP0114 Milk, other dairy products and eggs (ND) | 2004-12..2026-10 | change -0.1% | spans 21 up 10 down 11 called 16 | too few
-  CP0115 Oils and fats (ND) | 2004-12..2026-10 | change +0.4% | spans 21 up 13 down 8 called 14 | too few
-  CP0116 Fruits and nuts (ND) | 2004-12..2026-10 | change +2.1% | spans 21 up 13 down 8 called 16 | too few
-  CP0117 Vegetables, tubers, plantains, cooking bananas and pulses (ND) | 2004-12..2026-10 | change +5.2% | spans 21 up 9 down 12 called 11 | too few
-  CP0118 Sugar, confectionery and desserts (ND) | 2004-12..2026-10 | change -1.3% | spans 21 up 12 down 9 called 10 | too few
-  CP0119 Ready-made food and other food products (ND) | 2004-12..2026-10 | change -0.7% | spans 21 up 8 down 13 called 16 | too few
+  CP0111 Cereals and cereal products (ND) | 2004-12..2026-10 | change -1.1% | spans 21 up 7 down 14 called 16 right 11 | too few
+  CP0112 Live animals, and meat and other parts of slaughtered land animals (ND) | 2004-12..2026-10 | change -1.7% | spans 21 up 11 down 10 called 15 right 7 | too few
+  CP0113 Fish and other seafood (ND) | 2004-12..2026-10 | change +1.8% | spans 21 up 11 down 10 called 15 right 6 | too few
+  CP0114 Milk, other dairy products and eggs (ND) | 2004-12..2026-10 | change -0.1% | spans 21 up 10 down 11 called 16 right 8 | too few
+  CP0115 Oils and fats (ND) | 2004-12..2026-10 | change +0.4% | spans 21 up 13 down 8 called 14 right 8 | too few
+  CP0116 Fruits and nuts (ND) | 2004-12..2026-10 | change +2.1% | spans 21 up 13 down 8 called 16 right 9 | too few
+  CP0117 Vegetables, tubers, plantains, cooking bananas and pulses (ND) | 2004-12..2026-10 | change +5.2% | spans 21 up 9 down 12 called 11 right 4 | too few
+  CP0118 Sugar, confectionery and desserts (ND) | 2004-12..2026-10 | change -1.3% | spans 21 up 12 down 9 called 10 right 3 | too few
+  CP0119 Ready-made food and other food products (ND) | 2004-12..2026-10 | change -0.7% | spans 21 up 8 down 13 called 16 right 10 | too few
 
 == Part 2: the code on the same replies: uv run python -I ch_code.py eu.json oecd.csv
 (the whole line's words here lack the kept forecast row, which only the page's code passes; Part 4 has the page's words)
@@ -44,7 +45,7 @@ Switzerland: Food and drinks (CPI) | 1955-01-01..2026-10-01 862 months | holds c
 
 == Part 3: the page, measured in Chrome (uv run python -I render_all.py docs/predicts/index.html <out>, the
 published page's data with today's code, served on 127.0.0.1:8775; dark forced by the page's own dark rules;
-measure-swiss.js: as step 72's measure-kinds.js with data-country="switzerland")
+measure-swiss.js, text at the end)
 [{"w":390,"dark":false,"page":"375/375","held":1,"rest":9,"cut":0},{"w":390,"dark":true,"page":"375/375","held":1,"rest":9,"cut":0},
  {"w":1280,"dark":false,"page":"1265/1265","held":1,"rest":9,"cut":0},{"w":1280,"dark":true,"page":"1265/1265","held":1,"rest":9,"cut":0}]
 summary: "The other 9, with no forecast and why"; Germany's fold unchanged at 9
@@ -72,7 +73,9 @@ The changed sentence was not read again by a fresh reader.
 
 == Part 6: the owner's approval: the words printed in full in the console on 2026-12-02; answer "1" (publish as written).
 
-== Part 7: tests: uv run pytest tests/test_swiss_food_basket.py tests/test_germany_foods.py tests/test_germany_food_basket.py
+== Part 7: tests: uv run pytest tests/test_swiss_food_basket.py
+4 passed in 0.05s
+and with step 72's and 69's: uv run pytest uv run pytest tests/test_swiss_food_basket.py tests/test_germany_foods.py tests/test_germany_food_basket.py
 13 passed in 0.14s
 
 == ch_recount.py
@@ -93,6 +96,8 @@ e = eu("CP01")
 same = sum((oecd[f"{y+1}-01"] - oecd[f"{y}-01"]) * (e[f"{y+1}-01"] - e[f"{y}-01"]) > 0 for y in range(2015, 2025))
 ratio = (oecd["2025-01"] / oecd["2015-01"] - 1) / (e["2025-01"] / e["2015-01"] - 1)
 print(f"join: {same} of 10 the same way, rise ratio {ratio:.3f}")
+levels = [oecd[f"{y}-01"] / e[f"{y}-01"] for y in range(2005, 2026)]
+print(f"level ratio, Januaries 2005 to 2025: {min(levels):.4f} to {max(levels):.4f}")
 joined = dict(oecd)
 for m, v in e.items():
     if m > "2025-12":
@@ -121,7 +126,7 @@ print(f"Food and drinks, joined: {min(joined)}..{max(joined)}, spans {spans}, up
 for code in sorted(c for c in lab["index"] if len(c) == 6 and c.startswith("CP011")):
     s = eu(code); last = max(s); prev = f"{int(last[:4]) - 1}{last[4:]}"
     spans, up, down, called, right, p, v = test(s)
-    print(f"  {code} {lab['label'][code]} | {min(s)}..{last} | change {100 * (s[last] / s[prev] - 1):+.1f}% | spans {spans} up {up} down {down} called {called} | {v}")
+    print(f"  {code} {lab['label'][code]} | {min(s)}..{last} | change {100 * (s[last] / s[prev] - 1):+.1f}% | spans {spans} up {up} down {down} called {called} right {right} | {v}")
 
 == ch_code.py
 """Step 73's step 1: the code on saved replies. uv run python -I ch_code.py <eu.json> <oecd.csv>"""
@@ -171,3 +176,34 @@ page = files("fortuneteller").joinpath("predicts.html").read_text()
 (out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data)))
 (out / "front.csv").write_text((pub.parent / "front.csv").read_text())
 (out / "lines.json").write_text(json.dumps([(l["market"], l["text"], "row" in l) for l in lines], indent=1))
+
+== measure-swiss.js
+// Run in Chrome on http://127.0.0.1:8775/w.html, the render's folder served by
+// python3 -m http.server 8775 --bind 127.0.0.1 --directory <out's parent>, w.html an empty page.
+const measure = async (w) => {
+  const out = [];
+  for (const dark of [false, true]) {
+    const f = document.createElement('iframe');
+    f.style.cssText = `width:${w}px;height:2400px;border:0`;
+    f.src = 'predicts/index.html?' + Math.random();
+    document.body.appendChild(f);
+    await new Promise(r => f.onload = r);
+    await new Promise(r => setTimeout(r, 800));
+    const d = f.contentDocument;
+    if (dark) {
+      let css = '';
+      for (const sh of d.styleSheets) for (const r of sh.cssRules) if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+      const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    }
+    const part = d.querySelector('[data-country="switzerland"]');
+    part.querySelectorAll('details').forEach(x => x.open = true);
+    await new Promise(r => setTimeout(r, 200));
+    const e = d.documentElement;
+    const cut = [...part.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1).length;
+    out.push({w, dark, page: `${e.scrollWidth}/${e.clientWidth}`, shown: !part.hidden, held: part.querySelectorAll('.held li').length, rest: part.querySelectorAll('.rest li').length, summary: part.querySelector('summary').textContent, cut, germanyRest: d.querySelectorAll('[data-country="germany"] .rest li').length});
+    f.remove();
+  }
+  return out;
+};
+document.body.innerHTML = '';
+JSON.stringify([...(await measure(390)), ...(await measure(1280))]);
