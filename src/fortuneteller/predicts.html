@@ -203,6 +203,22 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       <ul class="held"></ul>
       <details class="more"><summary></summary><ul class="rest"></ul></details>
     </div>
+    <div class="country" data-country="switzerland" hidden>
+      <h3>Switzerland</h3>
+      <p class="hint">Switzerland pays in its own money, the Swiss franc, and is not in the
+      European Union. It publishes no free list of shop prices. Food and drinks in Swiss shops as a
+      whole are followed by their Consumer Price Index (CPI), a number that rises and falls with
+      what they cost; soft drinks, coffee and tea count with food. Until December 2025 the figures
+      are the OECD's, a group of governments that gathers their statistics; after that they are
+      Eurostat's, the European Union's statistics office, which counts Switzerland too. The OECD's
+      and Eurostat's figures rose or fell together in each of the 10 years from 2015 to 2025, so
+      Eurostat's can carry on where the OECD's stop.</p>
+      <p class="hint">Nine kinds of food, such as meat or vegetables, also come from Eurostat. Its
+      Swiss figures start at the end of 2004, too few years to test yet, so each kind shows how
+      much its prices changed over the last year, without a forecast.</p>
+      <ul class="held"></ul>
+      <details class="more"><summary></summary><ul class="rest"></ul></details>
+    </div>
   </section>
   <footer>
     <span id="written"></span>
@@ -399,7 +415,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
       return li;
     };
     document.querySelectorAll('#basket .country').forEach((part) => {
-      const prefix = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ' };
+      const prefix = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ' };
       const country = (b) => Object.keys(prefix).find((c) => b.market.startsWith(prefix[c])) || 'us';
       const mine = basket.filter((b) => country(b) === part.dataset.country);
       if (!mine.length) return;

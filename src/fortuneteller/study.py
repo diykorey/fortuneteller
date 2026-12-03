@@ -3410,6 +3410,12 @@ GERMANY_FOOD = (
 GERMANY_OECD_LAST = date(2018, 5, 1)
 GERMANY = "Germany: "
 GERMANY_JOIN = (2008, 2018)
+# Step 73 (docs/steps/swiss-food-basket.md): Swiss food and drinks, the OECD's index joined forward
+# from its last month by Eurostat's HICP of the same scope, on the default join span.
+SWISS_FOOD = ("CHE.M.N.CPI.IX.CP01.N._Z", "CP01", "Switzerland: Food and drinks (CPI)")
+SWISS_OECD_LAST = date(2025, 12, 1)
+SWISS = "Switzerland: "
+
 # Step 72 (docs/steps/germany-foods.md): each kind of food in Eurostat's HICP for Germany, its
 # 2018 COICOP code and its page name.
 GERMANY_KINDS = (
