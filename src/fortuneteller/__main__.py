@@ -4123,6 +4123,52 @@ def tag_against_base(rows: Sequence[Mapping[str, str]]) -> str:
     return "\n".join(lines)
 
 
+USDA_FILES = (
+    ("published", sources.ERS_PUBLISHED, "range", study.USDA_PUBLISHED_YEARS),
+    ("method", sources.ERS_METHOD, "interval", study.USDA_METHOD_YEARS),
+)
+
+
+def usda_records(
+    fetch: Callable[[str], bytes] = sources.fetch_ers,
+) -> dict[str, list[study.UsdaRecord]]:
+    """Step 75: each ERS file's year-ahead record by group; a failed file is named on stderr and
+    left out, and with the changes file failed, both are."""
+    try:
+        changes = sources.parse_ers_changes(fetch(sources.ERS_CHANGES))
+    except sources.ErsError as exc:
+        print(f"USDA forecasts: changes: {exc}", file=sys.stderr)
+        return {}
+    out = {}
+    for name, path, kind, years in USDA_FILES:
+        try:
+            forecasts = sources.parse_ers_forecasts(fetch(path), kind)
+            out[name] = study.usda_record(forecasts, changes, years)
+        except (sources.ErsError, ValueError) as exc:
+            print(f"USDA forecasts: {name}: {exc}", file=sys.stderr)
+    return out
+
+
+def _usda_record(_args: argparse.Namespace) -> int:
+    records = usda_records()
+    for name, _path, _kind, years in USDA_FILES:
+        rows = records.get(name)
+        if rows is None:
+            continue
+        print(f"{name}, years {years.start} to {years.stop - 1}:")
+        for r in rows:
+            print(
+                f"  {r.group}: held {r.held} of {r.graded};"
+                f" where they differ, ERS right {r.right} of {r.differ}"
+            )
+        held, graded = sum(r.held for r in rows), sum(r.graded for r in rows)
+        right, differ = sum(r.right for r in rows), sum(r.differ for r in rows)
+        print(
+            f"  pooled: held {held} of {graded}; where they differ, ERS right {right} of {differ}"
+        )
+    return 0 if records else 1
+
+
 def _excess_command(_args: argparse.Namespace) -> int:
     folder = settings.scoreboard_dir.parent / "predicts"
     rows = [_ledger_row(r) for r in _read_rows(folder / "our-guesses.csv")]
@@ -4963,6 +5009,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "forecasts", help="step 48: each market's long run, walk-forward over spans"
     ).set_defaults(func=_forecasts)
+    sub.add_parser(
+        "usda-record", help="step 75: how often ERS's food forecasts a year ahead held"
+    ).set_defaults(func=_usda_record)
     p_init.set_defaults(func=_init)
 
     p_seed = sub.add_parser("seed", help="load the seed CSVs into the store")
