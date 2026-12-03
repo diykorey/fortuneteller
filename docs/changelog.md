@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-03 | Step 65, step 3: USDA's Food Price Outlook found as CSV (ERS's monthly forecasts since 2003); its food plans not, their page refusing every way it was tried | [#552](https://github.com/diykorey/fortuneteller/pull/552) |
 | 2026-12-03 | Step 59's results: the store compared (77 outputs the same), the first weekend's closes equal to Yahoo's, and the weekend's three crypto guesses starting from them | [#551](https://github.com/diykorey/fortuneteller/pull/551) |
 | 2026-12-03 | Step 74, the owner's rewording: China's intro says "a year when the past had as many rises as falls gives no guess", which a fresh reader did not follow before | [#550](https://github.com/diykorey/fortuneteller/pull/550) |
 | 2026-12-03 | Step 74: China's food basket on the page, one line too few to forecast, its change China's published one; recount, widths, a no-finance reader and the owner's approval | [#548](https://github.com/diykorey/fortuneteller/pull/548) |

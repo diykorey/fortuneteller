@@ -173,6 +173,30 @@ rendering script.
 - **Owner:** approved the words, printed in full in the console, on 2026-12-01. The second reader
   read the same words.
 
+**Step 3, 2026-12-03: the Food Price Outlook found, the food plans not.** The pages' answers,
+the commands and the counts are in [the evidence](food-basket-step3.txt); the counts are
+printed by its `usda_count.py` on the two files as downloaded that day.
+
+- **The food plans (FNS): not found.** The monthly cost of food page answers 403 on both its
+  hosts (`www.fns.usda.gov`, `www.fna.usda.gov`) to `curl` and to a fetch tool, and "Access
+  Denied" to Chrome on this laptop. A web search names Excel files of monthly costs on that page,
+  the Thrifty plan's from before 1999, but none could be opened, so none counts.
+- **The Food Price Outlook (ERS): found,** as CSV on its own page, which answers 200. Two files
+  of ERS's forecasts of the consumer price index for food. Each row is one figure (a midpoint or
+  one end of a range) of the percent change forecast, in a month, for that year or the next:
+  - *As originally published,* 2003-01 to 2023-08: each of its 22 items (24 names, 22 once "&"
+    is read as "and") has a forecast in all 248 months; 16,676 rows.
+  - *The historical series,* 2002-07 to 2026-11: each of its 22 items has a forecast in all 293
+    months; 28,754 rows. Before 2023, ERS says, these are not the forecasts it made but the ones
+    its current method would have made from the data then available.
+
+  Each item has more than 10 years of monthly forecasts in either file, the bar. The items
+  include all food, food at home, food away from home, eggs, beef and veal, dairy and fresh
+  vegetables. As the step says, it gets its own spec.
+- **What it means in plain words:** the USDA's own forecasts of food prices, as it published
+  them each month from 2003 to 2023 and by its current method since, can be read by a program.
+  The page with its food plans turned away every way it was tried, so they were not found.
+
 ## How you know it is right
 
 - An item's latest price on the page equals FRED's last value of its series, checked by hand for
