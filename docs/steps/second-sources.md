@@ -55,8 +55,9 @@ naming where it came from; the next load in which Yahoo answers replaces them, a
   *Amended 2026-12-04, at step 1:* each move is rounded to six decimals before its way is read,
   as `release_move` rounds basis points (step 57, R9): Yahoo stores 63.64 as 63.6399993, so
   unrounded, a flat day on Yahoo read as a rise on Nasdaq, and `XLE`, equal on all 479 days,
-  counted 18 flips. Found on the first run; no verdict of FRED's, Kraken's or Frankfurter's
-  changed with it, and five of Nasdaq's eleven went from failing to passing.
+  counted 18 flips. Found on the first run (its output in the evidence, 1a): no verdict of
+  FRED's, Kraken's or Frankfurter's changed with it, and five of Nasdaq's eleven, over the 50
+  flips allowed unrounded (`CORN` 130, `SOYB` 199, `UNG` 103, `XLU` 94, `WEAT` 65), pass.
 - **The window:** the releases of every flow stored (CPI, jobs, Fed decisions and the rest) from
   2025-01-01 to 2026-11-30, the same for every source. Kraken's candles start 2024-12-13, so the
   window starts at the first whole year it covers. The command prints each market's number of
@@ -113,18 +114,23 @@ Written 2026-12-04, before any second source's close is compared.
 
 **Step 1, 2026-12-04: FRED's three, Nasdaq's eleven and Kraken's two pass; Frankfurter's five
 fail, as expected.** Every count is printed by `fortuneteller second-sources` on the store as of
-01:25 EET; its output, the hand check, the days the closes differ and the runner's replies are in
-[the evidence](second-sources-step1.txt). The 5 tests of `tests/test_second_sources.py` pass.
+01:25 EET. In [the evidence](second-sources-step1.txt), with the scripts: its output (1, and
+1a before the rounding); the hand check, `ss_hand.py` (2); the days the closes differ and the
+flips, `ss_why.py` (3); the runner's replies (4); and `uv run pytest -q
+tests/test_second_sources.py`, 5 passed (5).
 
 - **The moments,** from each source's own documentation: FRED's three are "Daily, Close", the
   S&P 500's and the Nasdaq Composite's at the market's close, typically 16:00 New York (the series'
-  notes); Nasdaq's column is "Close/Last"; Kraken's daily candle starts at 00:00 UTC and its last
+  notes); the VIX's notes name no hour. Nasdaq's column is "Close/Last", with no hour either.
+  For these twelve the moment is taken as the market's official close, Yahoo's too, a reading
+  backed by their closes being equal on 459 to 481 days in about 480, not by a stated time; Kraken's daily candle starts at 00:00 UTC and its last
   one is still open, never final (its API page, which also caps a reply at 720 candles; the
   fallback must skip that last one); the ECB sets its rates at about 14:10 Frankfurt and
   publishes them at about 16:00 (its page), read through Frankfurter's `v1`.
-- **Each release's move:** 5,068 releases of every stored flow fall in the window with both
-  closes, 4,939 for a currency (128 react on days the ECB publishes no rate); no other release
-  lacked a second source's close. Allowed: 50 flips a market.
+- **Each release's move:** 5,068 releases of every stored flow fall in the window with both of
+  Yahoo's closes; a currency's 4,939, its closes stamped at 00:00 London pairing differently,
+  and 128 more of its releases reacting on days the ECB publishes no rate. No other market
+  lacked a second source's close. Allowed: 50 flips a market, 49 for a currency.
 - **FRED's three: pass, no flip.** `SPY / ES` equal on 479 of 479 days. `COMP` on 459 of 479,
   under the 99% expected: its 20 others differ by a cent or more on an index near 20,000, under
   0.001%. `VIX` on 481 of 482; on 2026-02-06 Yahoo has 20.37 and FRED 17.76 (12.8%), the
@@ -132,8 +138,9 @@ fail, as expected.** Every count is printed by `fortuneteller second-sources` on
 - **Nasdaq's eleven: pass;** equal on 471 to 479 of 479 days, as expected. Two flips where none
   was expected: `SOYB` 4, four releases reacting on 2026-04-20, when Nasdaq has 24.52 and Yahoo
   24.54 against a close before of 24.52; `UGA` 2, on 2025-08-11, Nasdaq's 61.8564 against
-  Yahoo's 61.86, flat. Both well under 50. Nasdaq's closes are adjusted for splits as Yahoo's are
-  (`XLE` 42.83 on 2024-12-31 in both).
+  Yahoo's 61.86, flat. Both well under 50. A third miss: the spec expected Nasdaq's past closes
+  not to be adjusted for splits, and they are, as Yahoo's (`XLE`'s reaction close on 2025-01-02
+  is 43.33 in both, the hand check).
 - **Kraken's two: pass;** median gaps 0.016% (`BTC`) and 0.021% (`ETH`), under the expected
   0.3%; the largest 0.36%; 8 and 3 flips.
 - **Frankfurter's five: fail,** on the moment and on flips, as expected: 738 (`GBPUSD`) to
@@ -144,12 +151,18 @@ fail, as expected.** Every count is printed by `fortuneteller second-sources` on
   reaction closes 0.08% and 0.004% apart. The command found no flip in these three markets' rows
   but `BTC`'s 8, none on these two days.
 - **The runner:** Nasdaq, Kraken and Frankfurter answered it with HTTP 200 and the same replies'
-  shape as the laptop's; FRED asked for its key, which the runner has.
+  shape as the laptop's. FRED, asked without a key, answered with HTTP 400 naming the key; the
+  runner's evening `load-prices` already reads FRED's series with its key, so FRED is not new
+  there.
+- **The hand check is not wholly apart from the code:** it pairs each release with its closes
+  by `closing_price_before_after` and `first_reaction_day`, as the check does; the closes and
+  moves it prints can be read off the store and the replies.
 - **What it means in plain words:** for 16 of our 38 markets, a second free source gives the
-  same closing prices as Yahoo, or within a few hundredths of a percent for bitcoin and ether;
-  swapping it in on release days would change whether a move was up or down at most 8 times in
-  5,068. The European Central Bank's currency rates are taken at another hour and would change
-  it hundreds of times, so the currencies stay with Yahoo alone.
+  same closing prices as Yahoo on almost every day (for bitcoin and ether, typically 0.02% apart
+  and at most 0.36%); swapping it in on release days would change whether a move was up or down
+  17 times in all, at most 8 times in 5,068 for any one market. The European Central Bank's
+  currency rates are taken at another hour and would change it 738 to 1,207 times a currency,
+  so the currencies stay with Yahoo alone.
 
 ## How you know it is right
 
