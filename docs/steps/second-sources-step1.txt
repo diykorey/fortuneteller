@@ -26,6 +26,32 @@ USDJPY	frankfurter:USDJPY	489	1	0.216	2.262	4939	933	128	fails: moment, flips
 USDCAD	frankfurter:USDCAD	489	8	0.111	1.010	4939	859	128	fails: moment, flips
 USDCHF	frankfurter:USDCHF	489	11	0.192	1.971	4939	1207	128	fails: moment, flips
 
+1a. The first run, the same command before moves were rounded to six decimals (the amendment of
+    2026-12-04), the same store, as printed; the columns as above:
+
+SPY / ES fred:SP500 479 479 0.000 0.000 5068 0 0 passes
+COMP fred:NASDAQCOM 479 459 0.000 0.000 5068 0 0 passes
+VIX fred:VIXCLS 482 481 0.000 12.813 5068 30 0 passes
+ITA nasdaq:ITA 479 479 0.000 0.002 5068 0 0 passes
+XLE nasdaq:XLE 479 479 0.000 0.000 5068 18 0 passes
+CORN nasdaq:CORN 479 476 0.000 0.029 5068 130 0 fails: flips
+WEAT nasdaq:WEAT 479 477 0.000 0.115 5068 65 0 fails: flips
+SOYB nasdaq:SOYB 479 471 0.000 0.082 5068 199 0 fails: flips
+UGA nasdaq:UGA 479 475 0.000 0.009 5068 8 0 passes
+UNG nasdaq:UNG 479 479 0.000 0.000 5068 103 0 fails: flips
+XLU nasdaq:XLU 479 479 0.000 0.000 5068 94 0 fails: flips
+ITB nasdaq:ITB 479 476 0.000 0.006 5068 39 0 passes
+COIN nasdaq:COIN 479 477 0.000 0.005 5068 0 0 passes
+ALL nasdaq:ALL 479 479 0.000 0.000 5068 6 0 passes
+BTC kraken:XBTUSD 499 2 0.016 0.356 5068 8 0 passes
+ETH kraken:ETHUSD 499 2 0.021 0.334 5068 3 0 passes
+EURUSD frankfurter:EURUSD 489 7 0.160 1.727 4939 829 128 fails: moment, flips
+GBPUSD frankfurter:GBPUSD 489 2 0.166 1.217 4939 738 128 fails: moment, flips
+USDJPY frankfurter:USDJPY 489 1 0.216 2.262 4939 928 128 fails: moment, flips
+USDCAD frankfurter:USDCAD 489 8 0.111 1.010 4939 859 128 fails: moment, flips
+USDCHF frankfurter:USDCHF 489 11 0.192 1.971 4939 1207 128 fails: moment, flips
+
+
 2. The hand check, `uv run python ss_hand.py` (below): the first and last release in the
    window for three markets, read off the store and each source's reply.
 
@@ -38,8 +64,28 @@ BTC | kraken:XBTUSD | CPI / inflation surprise 2026-11-30 13:00 UTC | before 202
 
 3. Where the closes differ, `uv run python ss_why.py` (below): each day a market's two closes
    differ by a cent or more, and each reaction day on which a move flips (COMP's 20 days,
-   each under 0.001% apart, left out):
+   each under 0.001% apart, counted with the first three shown), run with FRED's key loaded:
 
+VIX differs 2026-02-06 20.37 17.76
+SOYB differs 2025-03-06 21.51 21.505
+SOYB differs 2025-03-07 21.52 21.515
+SOYB differs 2025-03-20 21.29 21.285
+SOYB differs 2025-04-03 21.37 21.365
+SOYB differs 2025-04-23 21.7 21.695
+SOYB differs 2025-05-15 21.78 21.775
+SOYB differs 2026-04-20 24.54 24.52
+SOYB differs 2026-06-24 24.09 24.085
+SOYB flip on 2026-04-20 before 24.52 Yahoo 24.54 second 24.52
+UGA differs 2025-06-30 60.22 60.215
+UGA differs 2025-10-06 63.58 63.575
+UGA differs 2026-05-01 119.22 119.215
+UGA differs 2026-11-24 113.93 113.925
+UGA flip on 2025-08-11 before 61.86 Yahoo 61.86 second 61.8564
+
+COMP: 20 days differ; the first three:
+COMP differs 2025-02-24 19286.9297 19286.92
+COMP differs 2025-03-26 17899.0195 17899.01
+COMP differs 2025-05-13 19010.0898 19010.08
 
 4. The runner (a GitHub ubuntu-latest machine, as the evening's loads), 2026-12-04, from a
    workflow run once on this pull request and removed before merge; each reply's start:
