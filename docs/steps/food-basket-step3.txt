@@ -1,0 +1,93 @@
+# Step 65, step 3: USDA's food plans and Food Price Outlook looked for, 2026-12-03
+
+## The pages' answers
+$ for u in <the three pages>; do curl -sL -A "Mozilla/5.0" -o /dev/null -w "%{http_code} $u\n" "$u"; done
+403 https://www.fns.usda.gov/research/cnpp/usda-food-plans/cost-food-monthly-reports
+403 https://www.fna.usda.gov/research/cnpp/usda-food-plans/cost-food-monthly-reports
+200 https://www.ers.usda.gov/data-products/food-price-outlook
+Also tried for the FNS page, by hand: curl with a full browser's headers (403), a fetch tool
+(403), and Chrome on this laptop (page titled "Access Denied").
+A web search names Excel files of monthly costs on the FNS page (the Thrifty plan's from before
+1999-09); none could be opened.
+
+## The ERS page on its two files (its own words, shortened)
+The historical series, for years before 2023, shows the forecasts that would have been produced
+each month from the data then available and the current methods; the forecasts as originally
+published are in the Archived Data file, from 2003; the two are not comparable.
+
+## The files
+$ curl -sL -A "Mozilla/5.0" -o <file> https://www.ers.usda.gov/media/6464/historical-consumer-price-index-cpi-forecast-series.csv
+$ curl -sL -A "Mozilla/5.0" -o <file> https://www.ers.usda.gov/media/6456/consumer-price-index-cpi-forecasts-previously-published-estimates.csv
+(the same for producer prices, 6466 and 6458, not counted)
+
+## $ python3 -I usda_count.py <historical file> <archived file>
+historical-consumer-price-index-cpi-forecast-series.csv
+  28754 rows, 22 item names, 22 once '&' is 'and', 293 forecast months, (2002, 7) to (2026, 11)
+  attributes (one per row): Lower bound of forecast interval; Midpoint of forecast interval; Upper bound of forecast interval
+  years ahead (year forecast minus year made): {0: 18942, 1: 9812}
+  All food: 293 months, 2002-07 to 2026-11
+  Beef and veal: 293 months, 2002-07 to 2026-11
+  Cereals and bakery products: 293 months, 2002-07 to 2026-11
+  Dairy products: 293 months, 2002-07 to 2026-11
+  Eggs: 293 months, 2002-07 to 2026-11
+  Fats and oils: 293 months, 2002-07 to 2026-11
+  Fish and seafood: 293 months, 2002-07 to 2026-11
+  Food at home: 293 months, 2002-07 to 2026-11
+  Food away from home: 293 months, 2002-07 to 2026-11
+  Fresh fruits: 293 months, 2002-07 to 2026-11
+  Fresh fruits and vegetables: 293 months, 2002-07 to 2026-11
+  Fresh vegetables: 293 months, 2002-07 to 2026-11
+  Fruits and vegetables: 293 months, 2002-07 to 2026-11
+  Meats: 293 months, 2002-07 to 2026-11
+  Meats, poultry, and fish: 293 months, 2002-07 to 2026-11
+  Nonalcoholic beverages: 293 months, 2002-07 to 2026-11
+  Other foods: 293 months, 2002-07 to 2026-11
+  Other meats: 293 months, 2002-07 to 2026-11
+  Pork: 293 months, 2002-07 to 2026-11
+  Poultry: 293 months, 2002-07 to 2026-11
+  Processed fruits and vegetables: 293 months, 2002-07 to 2026-11
+  Sugar and sweets: 293 months, 2002-07 to 2026-11
+consumer-price-index-cpi-forecasts-previously-published-estimates.csv
+  16676 rows, 24 item names, 22 once '&' is 'and', 248 forecast months, (2003, 1) to (2023, 8)
+  attributes (one per row): Lower bound of forecast range; Lower bound of prediction interval; Mid point of prediction interval; Upper bound of forecast range; Upper bound of prediction interval
+  years ahead (year forecast minus year made): {0: 11308, 1: 5368}
+  All food: 248 months, 2003-01 to 2023-08
+  Beef and veal: 248 months, 2003-01 to 2023-08
+  Cereals and bakery products: 248 months, 2003-01 to 2023-08
+  Dairy products: 248 months, 2003-01 to 2023-08
+  Eggs: 248 months, 2003-01 to 2023-08
+  Fats and oils: 248 months, 2003-01 to 2023-08
+  Fish and seafood: 248 months, 2003-01 to 2023-08
+  Food at home: 248 months, 2003-01 to 2023-08
+  Food away from home: 248 months, 2003-01 to 2023-08
+  Fresh fruits: 248 months, 2003-01 to 2023-08
+  Fresh fruits and vegetables: 248 months, 2003-01 to 2023-08
+  Fresh vegetables: 248 months, 2003-01 to 2023-08
+  Fruits and vegetables: 248 months, 2003-01 to 2023-08
+  Meats: 248 months, 2003-01 to 2023-08
+  Meats, poultry, and fish: 248 months, 2003-01 to 2023-08
+  Nonalcoholic beverages: 248 months, 2003-01 to 2023-08
+  Other foods: 248 months, 2003-01 to 2023-08
+  Other meats: 248 months, 2003-01 to 2023-08
+  Pork: 248 months, 2003-01 to 2023-08
+  Poultry: 248 months, 2003-01 to 2023-08
+  Processed fruits and vegetables: 248 months, 2003-01 to 2023-08
+  Sugar and sweets: 248 months, 2003-01 to 2023-08
+
+## usda_count.py
+import csv, sys, collections
+for f in sys.argv[1:]:
+    rows = list(csv.DictReader(open(f, encoding="utf-8-sig")))
+    norm = lambda s: s.replace(" & ", " and ")
+    items = sorted({r["Consumer Price Index item"] for r in rows})
+    months = sorted({(int(r["Year of forecast"]), int(r["Month of forecast"])) for r in rows})
+    print(f.rsplit("/", 1)[-1])
+    print(f"  {len(rows)} rows, {len(items)} item names, {len({norm(i) for i in items})} once '&' is 'and', {len(months)} forecast months, {months[0]} to {months[-1]}")
+    print("  attributes (one per row):", "; ".join(sorted({r["Attribute"] for r in rows})))
+    print("  years ahead (year forecast minus year made):", dict(sorted(collections.Counter(int(r["Year being forecast"]) - int(r["Year of forecast"]) for r in rows).items())))
+    per = collections.defaultdict(set)
+    for r in rows:
+        per[norm(r["Consumer Price Index item"])].add((int(r["Year of forecast"]), int(r["Month of forecast"])))
+    for i, m in sorted(per.items()):
+        m = sorted(m)
+        print(f"  {i}: {len(m)} months, {m[0][0]}-{m[0][1]:02d} to {m[-1][0]}-{m[-1][1]:02d}")
