@@ -103,6 +103,44 @@ they are.
 | 1 | The record | Tests in `tests/test_usda_forecasts.py`, on made-up files: each of the three files read as The way says, the names matched; the first forecast of a year picked; *held* at both ends inclusive; a 0.0 year counts for neither way; a failed download leaves the record out and is named on stderr. `usda-record` on the real files prints the 22 groups' counts and the pooled ones; each equals the recount's. The verdicts written here, against the expected outcome. |
 | 2 | The page | The page's `scrollWidth` equals its `clientWidth` at 390 and 1280 px, light and dark, and no element of the fold has `scrollWidth` above `clientWidth` + 1; one fresh subagent with no financial training, given the fold's intro and the lines for all food and eggs, gives for each the USDA's middle for next year and its two counts, all four right, and says the current method's count was mostly worked out afterwards; the owner approves the words, printed in full. The checklist gains row 17. |
 
+## Results
+
+**Step 1, 2026-12-03: the ranges as first published held 69 of 440, the current method's
+intervals 444 of 498; where ERS's way and the plain guess differed, ERS was right 22 of 128.**
+Every count here is printed by `fortuneteller usda-record` on ERS's three files as downloaded at
+20:53 EET that day, and equals the recount's in every group (`usda_recount.py`, its own parsing;
+every one of the 44 group names matched the changes file); both outputs, the hand checks and the
+scripts are in [the evidence](usda-forecasts-step1.txt).
+
+- **As first published, 2004 to 2023: held 69 of 440 (15.7%),** in the expected 10% to 25%.
+  All food held 3 of 20; the most, food away from home, 9 of 20; dairy and food at home 0 of 20.
+  ERS's own figure for 2011 to 2020 was about 16%.
+- **By the current method, 2003 to 2025: held 444 of 498 (89.2%),** in the expected 80% to 95%,
+  and under 95%, as ERS found. 498, not 506: processed fruits and vegetables has no forecast a
+  year ahead for 2003 to 2010 (empty cells in the file), so it is graded 15 years. All food held
+  19 of 23; meats and pork 23 of 23; the lowest share, sugar and sweets, 17 of 23. All but 2025's are
+  the method's worked out afterwards, as ERS says.
+- **The way, current method: not as expected.** Where ERS's middle and the plain guess differed,
+  ERS was right 22 of 128, fewer than half (expected: more than half). The method's middles a
+  year ahead often say *down* for groups whose prices mostly rose, and the year then rose: eggs
+  right 5 of 23 such years, fresh vegetables 3 of 17, dairy 6 of 17, fresh fruits and vegetables
+  0 of 11. All food differed in 1 year (expected fewer than 5), and ERS was wrong in it. In the
+  first file the two differed in 6 years in all, ERS right in 1.
+- **By hand:** all food, eggs, fresh vegetables and beef and veal, for 2007 and 2010 (first file)
+  and 2020 and 2025 (second), read off the files by `usda_hand.py`. All 8 ranges missed (all
+  food 2007: 2.5 to 3.5, the year 4.0); all 8 intervals held (eggs 2025: −29.5 to 22.2, the year
+  21.9). Eggs 2020 and 2025 and fresh vegetables 2020 had a middle below zero in a year that
+  rose; fresh vegetables 2025's middle (−0.6) and the year (−0.4) both fell. Each agrees with the
+  code's counts.
+- **Rows left out:** 795 cells the files leave empty or write as text ("to 3.5" for beef and
+  veal's range of October to December 2010). None but processed fruits and vegetables' 2003 to
+  2010 touches a graded forecast: the rest are forecasts of the same year, or forecasts made in
+  2025 for 2025 and 2026, empty in every group for some months.
+- **What it means in plain words:** the USDA's old one-point ranges a year ahead caught the
+  year's food price change about 1 time in 6. Its current method's much wider ranges catch it
+  about 9 times in 10, but mostly in years worked out afterwards. When its best single guess
+  said prices would fall while most past years rose, prices usually rose anyway.
+
 ## How you know it is right
 
 - **The recount:** a script apart from the code reads the three files, saved with the evidence,

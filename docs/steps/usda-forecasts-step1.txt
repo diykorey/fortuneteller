@@ -1,0 +1,314 @@
+# Step 75, step 1: the record, 2026-12-03 20:53 EET
+# The three ERS files downloaded then (sizes: published 1,044,545 B, method 1,886,986 B, changes 33,353 B).
+
+## $ uv run fortuneteller usda-record
+published, years 2004 to 2023:
+  All food: held 3 of 20; where they differ, ERS right 0 of 0
+  Beef and veal: held 3 of 20; where they differ, ERS right 0 of 1
+  Cereals and bakery products: held 4 of 20; where they differ, ERS right 0 of 0
+  Dairy products: held 0 of 20; where they differ, ERS right 0 of 0
+  Eggs: held 3 of 20; where they differ, ERS right 0 of 1
+  Fats and oils: held 3 of 20; where they differ, ERS right 1 of 3
+  Fish and seafood: held 3 of 20; where they differ, ERS right 0 of 0
+  Food at home: held 0 of 20; where they differ, ERS right 0 of 0
+  Food away from home: held 9 of 20; where they differ, ERS right 0 of 0
+  Fresh fruits: held 3 of 20; where they differ, ERS right 0 of 0
+  Fresh fruits and vegetables: held 5 of 20; where they differ, ERS right 0 of 0
+  Fresh vegetables: held 2 of 20; where they differ, ERS right 0 of 0
+  Fruits and vegetables: held 4 of 20; where they differ, ERS right 0 of 0
+  Meats: held 5 of 20; where they differ, ERS right 0 of 0
+  Meats, poultry, and fish: held 4 of 20; where they differ, ERS right 0 of 0
+  Nonalcoholic beverages: held 4 of 20; where they differ, ERS right 0 of 0
+  Other foods: held 4 of 20; where they differ, ERS right 0 of 0
+  Other meats: held 1 of 20; where they differ, ERS right 0 of 0
+  Pork: held 2 of 20; where they differ, ERS right 0 of 1
+  Poultry: held 3 of 20; where they differ, ERS right 0 of 0
+  Processed fruits and vegetables: held 2 of 20; where they differ, ERS right 0 of 0
+  Sugar and sweets: held 2 of 20; where they differ, ERS right 0 of 0
+  pooled: held 69 of 440; where they differ, ERS right 1 of 6
+method, years 2003 to 2025:
+  All food: held 19 of 23; where they differ, ERS right 0 of 1
+  Beef and veal: held 20 of 23; where they differ, ERS right 0 of 1
+  Cereals and bakery products: held 20 of 23; where they differ, ERS right 1 of 3
+  Dairy products: held 19 of 23; where they differ, ERS right 6 of 17
+  Eggs: held 21 of 23; where they differ, ERS right 5 of 23
+  Fats and oils: held 19 of 23; where they differ, ERS right 2 of 9
+  Fish and seafood: held 20 of 23; where they differ, ERS right 0 of 0
+  Food at home: held 20 of 23; where they differ, ERS right 1 of 1
+  Food away from home: held 18 of 23; where they differ, ERS right 0 of 0
+  Fresh fruits: held 22 of 23; where they differ, ERS right 2 of 8
+  Fresh fruits and vegetables: held 21 of 23; where they differ, ERS right 0 of 11
+  Fresh vegetables: held 22 of 23; where they differ, ERS right 3 of 17
+  Fruits and vegetables: held 20 of 23; where they differ, ERS right 0 of 11
+  Meats: held 23 of 23; where they differ, ERS right 0 of 0
+  Meats, poultry, and fish: held 21 of 23; where they differ, ERS right 0 of 0
+  Nonalcoholic beverages: held 22 of 23; where they differ, ERS right 0 of 10
+  Other foods: held 21 of 23; where they differ, ERS right 0 of 0
+  Other meats: held 22 of 23; where they differ, ERS right 1 of 4
+  Pork: held 23 of 23; where they differ, ERS right 1 of 6
+  Poultry: held 21 of 23; where they differ, ERS right 0 of 1
+  Processed fruits and vegetables: held 13 of 15; where they differ, ERS right 0 of 4
+  Sugar and sweets: held 17 of 23; where they differ, ERS right 0 of 1
+  pooled: held 444 of 498; where they differ, ERS right 22 of 128
+
+## $ python3 -I usda_recount.py <published> <method> <changes>   (its own parsing; diff against the above, match and unreadable lines left aside: no difference)
+published, years 2004 to 2023:
+  match: 'All food' -> 'All food'
+  match: 'Beef and veal' -> 'Beef and veal'
+  match: 'Cereals and bakery products' -> 'Cereals and bakery products'
+  match: 'Dairy products' -> 'Dairy products'
+  match: 'Eggs' -> 'Eggs'
+  match: 'Fats and oils' -> 'Fats and oils'
+  match: 'Fish and seafood' -> 'Fish and seafood'
+  match: 'Food at home' -> 'Food at home'
+  match: 'Food away from home' -> 'Food away from home'
+  match: 'Fresh fruits' -> 'Fresh fruits'
+  match: 'Fresh fruits and vegetables' -> 'Fresh fruits and vegetables'
+  match: 'Fresh vegetables' -> 'Fresh vegetables'
+  match: 'Fruits and vegetables' -> 'Fruits and vegetables'
+  match: 'Meats' -> 'Meats'
+  match: 'Meats, poultry, and fish' -> 'Meats, poultry, and fish'
+  match: 'Nonalcoholic beverages' -> 'Nonalcoholic beverages'
+  match: 'Other foods' -> 'Other foods'
+  match: 'Other meats' -> 'Other meats'
+  match: 'Pork' -> 'Pork'
+  match: 'Poultry' -> 'Poultry'
+  match: 'Processed fruits and vegetables' -> 'Processed fruits and vegetables'
+  match: 'Sugar and sweets' -> 'Sugar and sweets'
+  All food: held 3 of 20; where they differ, ERS right 0 of 0
+  Beef and veal: held 3 of 20; where they differ, ERS right 0 of 1
+  Cereals and bakery products: held 4 of 20; where they differ, ERS right 0 of 0
+  Dairy products: held 0 of 20; where they differ, ERS right 0 of 0
+  Eggs: held 3 of 20; where they differ, ERS right 0 of 1
+  Fats and oils: held 3 of 20; where they differ, ERS right 1 of 3
+  Fish and seafood: held 3 of 20; where they differ, ERS right 0 of 0
+  Food at home: held 0 of 20; where they differ, ERS right 0 of 0
+  Food away from home: held 9 of 20; where they differ, ERS right 0 of 0
+  Fresh fruits: held 3 of 20; where they differ, ERS right 0 of 0
+  Fresh fruits and vegetables: held 5 of 20; where they differ, ERS right 0 of 0
+  Fresh vegetables: held 2 of 20; where they differ, ERS right 0 of 0
+  Fruits and vegetables: held 4 of 20; where they differ, ERS right 0 of 0
+  Meats: held 5 of 20; where they differ, ERS right 0 of 0
+  Meats, poultry, and fish: held 4 of 20; where they differ, ERS right 0 of 0
+  Nonalcoholic beverages: held 4 of 20; where they differ, ERS right 0 of 0
+  Other foods: held 4 of 20; where they differ, ERS right 0 of 0
+  Other meats: held 1 of 20; where they differ, ERS right 0 of 0
+  Pork: held 2 of 20; where they differ, ERS right 0 of 1
+  Poultry: held 3 of 20; where they differ, ERS right 0 of 0
+  Processed fruits and vegetables: held 2 of 20; where they differ, ERS right 0 of 0
+  Sugar and sweets: held 2 of 20; where they differ, ERS right 0 of 0
+  pooled: held 69 of 440; where they differ, ERS right 1 of 6
+method, years 2003 to 2025:
+  match: 'All food' -> 'All food'
+  match: 'Beef and veal' -> 'Beef and veal'
+  match: 'Cereals and bakery products' -> 'Cereals and bakery products'
+  match: 'Dairy products' -> 'Dairy products'
+  match: 'Eggs' -> 'Eggs'
+  match: 'Fats and oils' -> 'Fats and oils'
+  match: 'Fish and seafood' -> 'Fish and seafood'
+  match: 'Food at home' -> 'Food at home'
+  match: 'Food away from home' -> 'Food away from home'
+  match: 'Fresh fruits' -> 'Fresh fruits'
+  match: 'Fresh fruits and vegetables' -> 'Fresh fruits and vegetables'
+  match: 'Fresh vegetables' -> 'Fresh vegetables'
+  match: 'Fruits and vegetables' -> 'Fruits and vegetables'
+  match: 'Meats' -> 'Meats'
+  match: 'Meats, poultry, and fish' -> 'Meats, poultry, and fish'
+  match: 'Nonalcoholic beverages' -> 'Nonalcoholic beverages'
+  match: 'Other foods' -> 'Other foods'
+  match: 'Other meats' -> 'Other meats'
+  match: 'Pork' -> 'Pork'
+  match: 'Poultry' -> 'Poultry'
+  match: 'Processed fruits and vegetables' -> 'Processed fruits and vegetables'
+  match: 'Sugar and sweets' -> 'Sugar and sweets'
+  All food: held 19 of 23; where they differ, ERS right 0 of 1
+  Beef and veal: held 20 of 23; where they differ, ERS right 0 of 1
+  Cereals and bakery products: held 20 of 23; where they differ, ERS right 1 of 3
+  Dairy products: held 19 of 23; where they differ, ERS right 6 of 17
+  Eggs: held 21 of 23; where they differ, ERS right 5 of 23
+  Fats and oils: held 19 of 23; where they differ, ERS right 2 of 9
+  Fish and seafood: held 20 of 23; where they differ, ERS right 0 of 0
+  Food at home: held 20 of 23; where they differ, ERS right 1 of 1
+  Food away from home: held 18 of 23; where they differ, ERS right 0 of 0
+  Fresh fruits: held 22 of 23; where they differ, ERS right 2 of 8
+  Fresh fruits and vegetables: held 21 of 23; where they differ, ERS right 0 of 11
+  Fresh vegetables: held 22 of 23; where they differ, ERS right 3 of 17
+  Fruits and vegetables: held 20 of 23; where they differ, ERS right 0 of 11
+  Meats: held 23 of 23; where they differ, ERS right 0 of 0
+  Meats, poultry, and fish: held 21 of 23; where they differ, ERS right 0 of 0
+  Nonalcoholic beverages: held 22 of 23; where they differ, ERS right 0 of 10
+  Other foods: held 21 of 23; where they differ, ERS right 0 of 0
+  Other meats: held 22 of 23; where they differ, ERS right 1 of 4
+  Pork: held 23 of 23; where they differ, ERS right 1 of 6
+  Poultry: held 21 of 23; where they differ, ERS right 0 of 1
+  Processed fruits and vegetables: held 13 of 15; where they differ, ERS right 0 of 4
+  Sugar and sweets: held 17 of 23; where they differ, ERS right 0 of 1
+  pooled: held 444 of 498; where they differ, ERS right 22 of 128
+
+## Rows the recount could not read, counted (the code leaves the same rows out):
+      9   unreadable, left out: 'All food' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'All food' made in 2025 for 2026, value ''
+      3   unreadable, left out: 'Beef and veal' made in 2010 for 2010, value 'to 3.5'
+      9   unreadable, left out: 'Beef and veal' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Beef and veal' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Cereals and bakery products' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Cereals and bakery products' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Dairy products' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Dairy products' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Eggs' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Eggs' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Fats and oils' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Fats and oils' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Fish and seafood' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Fish and seafood' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Food at home' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Food at home' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Food away from home' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Food away from home' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Fresh fruits and vegetables' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Fresh fruits and vegetables' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Fresh fruits' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Fresh fruits' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Fresh vegetables' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Fresh vegetables' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Fruits and vegetables' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Fruits and vegetables' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Meats' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Meats' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Meats, poultry, and fish' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Meats, poultry, and fish' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Nonalcoholic beverages' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Nonalcoholic beverages' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Other foods' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Other foods' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Other meats' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Other meats' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Pork' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Pork' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Poultry' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Poultry' made in 2025 for 2026, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2002 for 2003, value ''
+     36   unreadable, left out: 'Processed fruits and vegetables' made in 2003 for 2003, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2003 for 2004, value ''
+     36   unreadable, left out: 'Processed fruits and vegetables' made in 2004 for 2004, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2004 for 2005, value ''
+     36   unreadable, left out: 'Processed fruits and vegetables' made in 2005 for 2005, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2005 for 2006, value ''
+     36   unreadable, left out: 'Processed fruits and vegetables' made in 2006 for 2006, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2006 for 2007, value ''
+     36   unreadable, left out: 'Processed fruits and vegetables' made in 2007 for 2007, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2007 for 2008, value ''
+     36   unreadable, left out: 'Processed fruits and vegetables' made in 2008 for 2008, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2008 for 2009, value ''
+     36   unreadable, left out: 'Processed fruits and vegetables' made in 2009 for 2009, value ''
+     18   unreadable, left out: 'Processed fruits and vegetables' made in 2009 for 2010, value ''
+      9   unreadable, left out: 'Processed fruits and vegetables' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Processed fruits and vegetables' made in 2025 for 2026, value ''
+      9   unreadable, left out: 'Sugar and sweets' made in 2025 for 2025, value ''
+      9   unreadable, left out: 'Sugar and sweets' made in 2025 for 2026, value ''
+
+## By hand: $ python3 -I usda_hand.py <folder of the three files>
+range    All food          2007: made 2006-08 {'Lower': '2.5', 'Upper': '3.5'}  change 4
+range    All food          2010: made 2009-07 {'Lower': '3', 'Upper': '4'}  change 0.8
+range    Eggs              2007: made 2006-08 {'Lower': '3', 'Upper': '4'}  change 29.2
+range    Eggs              2010: made 2009-07 {'Lower': '0', 'Upper': '1'}  change 1.5
+range    Fresh vegetables  2007: made 2006-08 {'Lower': '3.5', 'Upper': '4.5'}  change 3.2
+range    Fresh vegetables  2010: made 2009-07 {'Lower': '3', 'Upper': '4'}  change 2
+range    Beef and veal     2007: made 2006-08 {'Lower': '0', 'Upper': '1'}  change 4.4
+range    Beef and veal     2010: made 2009-07 {'Lower': '1', 'Upper': '2'}  change 2.9
+interval All food          2020: made 2019-07 {'Lower': '-4.2', 'Midpoint': '1.2', 'Upper': '6.7'}  change 3.4
+interval All food          2025: made 2024-07 {'Lower': '-3.7', 'Midpoint': '2', 'Upper': '8'}  change 2.9
+interval Eggs              2020: made 2019-07 {'Lower': '-30.9', 'Midpoint': '-10', 'Upper': '18.2'}  change 4.3
+interval Eggs              2025: made 2024-07 {'Lower': '-29.5', 'Midpoint': '-7.6', 'Upper': '22.2'}  change 21.9
+interval Fresh vegetables  2020: made 2019-07 {'Lower': '-7.6', 'Midpoint': '-1.7', 'Upper': '4.3'}  change 2.6
+interval Fresh vegetables  2025: made 2024-07 {'Lower': '-8.1', 'Midpoint': '-0.6', 'Upper': '7.3'}  change -0.4
+interval Beef and veal     2020: made 2019-07 {'Lower': '-8.3', 'Midpoint': '0.8', 'Upper': '11.1'}  change 9.6
+interval Beef and veal     2025: made 2024-07 {'Lower': '-11.8', 'Midpoint': '1.4', 'Upper': '17'}  change 11.6
+
+## usda_recount.py
+"""Recount of step 75 apart from the code: reads the three ERS files with its own parsing."""
+import csv, sys
+from collections import defaultdict
+
+pub_path, meth_path, ch_path = sys.argv[1:4]
+
+def name(s):
+    return " ".join(s.replace("&", "and").split())
+
+actual = {}
+for row in csv.reader(open(ch_path, encoding="utf-8-sig")):
+    if row[0] == "Consumer Price Index item":
+        continue
+    if row[2].strip():
+        actual[(name(row[0]), int(row[1]))] = float(row[2])
+groups_actual = sorted({g for g, _ in actual})
+
+def load(path, lo_word, hi_word, mid_word):
+    by = defaultdict(dict)
+    rdr = csv.reader(open(path, encoding="utf-8-sig"))
+    next(rdr)
+    for item, m, y, yf, attr, v in rdr:
+        a = attr.strip()
+        slot = {lo_word: "lo", hi_word: "hi", mid_word: "mid"}.get(a)
+        if slot:
+            try:
+                by[(name(item), int(yf), int(y) * 100 + int(m))][slot] = float(v)
+            except ValueError:
+                print(f"  unreadable, left out: {item!r} made {y}-{m} for {yf}, {a!r} = {v!r}")
+    best = {}
+    for (g, yf, made), d in by.items():
+        if made // 100 >= yf or "lo" not in d or "hi" not in d:
+            continue
+        if (g, yf) not in best or made < best[(g, yf)][0]:
+            best[(g, yf)] = (made, d)
+    return best
+
+def sgn(x):
+    return 0 if abs(x) < 1e-9 else (1 if x > 0 else -1)
+
+def report(label, best, years):
+    print(f"{label}, years {years[0]} to {years[-1]}:")
+    tot = [0, 0, 0, 0]
+    names = sorted({g for g, _ in best})
+    for g in names:
+        found = repr(g) if g in groups_actual else "NO MATCH"
+        print(f"  match: {g!r} -> {found}")
+    for g in names:
+        h = n = r = k = 0
+        for y in years:
+            if (g, y) not in best or (g, y) not in actual:
+                continue
+            made, d = best[(g, y)]
+            c = actual[(g, y)]
+            n += 1
+            if d["lo"] - 1e-9 <= c <= d["hi"] + 1e-9:
+                h += 1
+            mid = d.get("mid", (d["lo"] + d["hi"]) / 2)
+            past = sum(sgn(actual[(g, z)]) for z in range(1974, y) if (g, z) in actual)
+            a, b, w = sgn(round(mid, 2)), sgn(past), sgn(c)
+            if a and b and w and a != b:
+                k += 1
+                r += a == w
+        tot = [tot[0] + h, tot[1] + n, tot[2] + r, tot[3] + k]
+        print(f"  {g}: held {h} of {n}; where they differ, ERS right {r} of {k}")
+    print(f"  pooled: held {tot[0]} of {tot[1]}; where they differ, ERS right {tot[2]} of {tot[3]}")
+
+report("published", load(pub_path, "Lower bound of forecast range", "Upper bound of forecast range", "-"), list(range(2004, 2024)))
+report("method", load(meth_path, "Lower bound of forecast interval", "Upper bound of forecast interval", "Midpoint of forecast interval"), list(range(2003, 2026)))
+
+## usda_hand.py
+import csv, sys
+d = sys.argv[1]
+P = f"{d}/consumer-price-index-cpi-forecasts-previously-published-estimates.csv"
+H = f"{d}/historical-consumer-price-index-cpi-forecast-series.csv"
+C = f"{d}/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.csv"
+ch = {(r["Consumer Price Index item"], r["Year"]): r["Percent change"] for r in csv.DictReader(open(C, encoding="utf-8-sig"))}
+for path, years, kind in ((P, ("2007", "2010"), "range"), (H, ("2020", "2025"), "interval")):
+    rows = list(csv.DictReader(open(path, encoding="utf-8-sig")))
+    for g in ("All food", "Eggs", "Fresh vegetables", "Beef and veal"):
+        for y in years:
+            mine = [r for r in rows if r["Consumer Price Index item"] == g and r["Year being forecast"] == y
+                    and int(r["Year of forecast"]) == int(y) - 1 and r["Attribute"].endswith("forecast " + kind)]
+            first = min(int(r["Month of forecast"]) for r in mine)
+            vals = {r["Attribute"].split(" ")[0]: r["Forecast percent change"] for r in mine if int(r["Month of forecast"]) == first}
+            print(f"{kind:8} {g:17} {y}: made {int(y)-1}-{first:02d} {vals}  change {ch[(g, y)]}")
