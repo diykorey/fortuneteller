@@ -1,0 +1,84 @@
+# Step 76, step 1: the brief built on real data, 2026-12-03 (a dry run, no model asked)
+# A copy of the job's store taken 21:3x EET, docs/scoreboard/data.json and docs/predicts/forecasts.csv on main,
+# EIA and Bloomberg asked live. Command: uv run python -I oil_dry.py <store copy> docs/scoreboard/data.json docs/predicts/forecasts.csv
+
+# dry run 2026-12-03 19:40 UTC, New York day 2026-12-03
+
+US stocks (EIA's weekly report, table 1):
+In millions of barrels, the week to 2026-11-27, the week to 2026-11-20 and the week to 2025-11-28:
+Crude oil, without the government's emergency reserve: 422.194, a week before 418.906, a year before 427.503
+Petrol (gasoline): 218.82, a week before 217.682, a year before 214.422
+Diesel and heating oil: 106.809, a week before 105.616, a year before 114.286
+
+Prices:
+BRN, last 21 closes: 11-02 104.77, 11-03 103.60, 11-04 94.62, 11-05 98.29, 11-06 98.32, 11-09 92.57, 11-10 91.49, 11-11 92.76, 11-12 95.82, 11-13 95.84, 11-16 92.44, 11-17 93.14, 11-18 91.95, 11-19 91.98, 11-20 92.57, 11-23 89.37, 11-24 91.40, 11-25 94.61, 11-27 95.44, 11-30 95.66, 12-01 94.79
+UGA, last 21 closes: 11-02 133.76, 11-03 136.50, 11-04 126.86, 11-05 128.15, 11-06 128.26, 11-09 123.00, 11-10 121.27, 11-11 120.50, 11-12 123.90, 11-13 122.14, 11-16 117.72, 11-17 117.02, 11-18 114.41, 11-19 117.06, 11-20 116.82, 11-23 112.29, 11-24 113.93, 11-25 113.43, 11-27 114.50, 11-30 113.94, 12-01 118.82
+XLE, last 21 closes: 11-02 67.25, 11-03 66.68, 11-04 63.52, 11-05 61.63, 11-06 61.62, 11-09 61.94, 11-10 62.21, 11-11 63.37, 11-12 64.33, 11-13 64.96, 11-16 63.69, 11-17 63.36, 11-18 61.29, 11-19 60.89, 11-20 60.51, 11-23 59.87, 11-24 60.45, 11-25 60.90, 11-27 61.67, 11-30 62.22, 12-01 63.09
+
+Our tested forecasts still open on these markets:
+(none)
+
+What followed OPEC+ decisions, where it holds:
+(none holds yet)
+
+Today's oil headlines (Bloomberg):
+(no oil headlines today)
+
+# base rates for the three, from base_rate_table:
+BRN: week 53 in 100, month 55 in 100, quarter 54 in 100, year 50 in 100
+XLE: week 54 in 100, month 56 in 100, quarter 59 in 100, year 63 in 100
+UGA: week 53 in 100, month 56 in 100, quarter 58 in 100, year 58 in 100
+
+## EIA's table 1 fetched the same evening (curl -sL https://ir.eia.gov/wpsr/table1.csv | head -5), and its distillate row:
+"STUB_1","11/27/26","11/20/26","Difference","Percent Change","11/28/25","Difference","Percent Change"
+"Crude Oil","692.652","692.371","0.280","0.000","839.177","-146.526","-17.500"
+"Commercial (Excluding SPR)","422.194","418.906","3.287","0.800","427.503","-5.310","-1.200"
+"Strategic Petroleum Reserve (SPR)","270.458","273.465","-3.007","-1.100","411.674","-141.216","-34.300"
+"Total Motor Gasoline","218.820","217.682","1.138","0.500","214.422","4.398","2.100"
+"Distillate Fuel Oil","106.809","105.616","1.193","1.100","114.286","-7.477","-6.500"
+
+## The store's last two closes of each (a one-off query on the same copy):
+BRN [('2026-12-01', 94.79), ('2026-11-30', 95.66)]
+UGA [('2026-12-01', 118.82), ('2026-11-30', 113.94)]
+XLE [('2026-12-01', 63.09), ('2026-11-30', 62.22)]
+
+## oil_dry.py
+import json, sys
+from datetime import datetime, UTC
+from fortuneteller import __main__ as cli, db, study, sources
+store, data_path, forecasts_path = sys.argv[1:4]
+import duckdb
+con = duckdb.connect(store, read_only=True)
+def closes(m):
+    try:
+        return study.stored_closes(m, con)
+    except ValueError:
+        return []
+now = datetime.now(UTC)
+today = now.astimezone(sources.NEW_YORK).date()
+headlines = cli.bloomberg_headlines(now)
+brief = cli.oil_brief(today, closes, cli._read_rows(__import__("pathlib").Path(forecasts_path)), json.load(open(data_path)), headlines)
+print(f"# dry run {now:%Y-%m-%d %H:%M} UTC, New York day {today}\n")
+print(brief)
+print("\n# base rates for the three, from base_rate_table:")
+print("\n".join(l for l in cli.base_rate_table(today, closes).splitlines() if l.split(":")[0] in cli.OIL_MARKETS))
+
+## Bloomberg items, counted only (their text is not republished): $ uv run python -I oil_heads.py
+43 items in the 24 hours to 2026-12-03 19:42 UTC, 0 kept by the oil filter
+
+## EIA table 1, the three rows: $ curl -sL https://ir.eia.gov/wpsr/table1.csv | grep -E "^\"(STUB_1|Commercial|Total Motor Gasoline|Distillate Fuel Oil)" | head -4
+"STUB_1","11/27/26","11/20/26","Difference","Percent Change","11/28/25","Difference","Percent Change"
+"Commercial (Excluding SPR)","422.194","418.906","3.287","0.800","427.503","-5.310","-1.200"
+"Total Motor Gasoline","218.820","217.682","1.138","0.500","214.422","4.398","2.100"
+"Distillate Fuel Oil","106.809","105.616","1.193","1.100","114.286","-7.477","-6.500"
+
+## The guess prompts not changed: $ git diff origin/main --stat -- src/fortuneteller/guess_prompt.txt src/fortuneteller/grounded_prompt.txt
+(no output: unchanged)
+
+## oil_heads.py
+from datetime import datetime, UTC
+from fortuneteller import __main__ as cli
+now = datetime.now(UTC)
+h = cli.bloomberg_headlines(now).splitlines()
+kept = [l for l in h if cli.OIL_WORDS.search(" ".join(l.split(" | ")[2:4]))]
+print(f"{len(h)} items in the 24 hours to {now:%Y-%m-%d %H:%M} UTC, {len(kept)} kept by the oil filter")
