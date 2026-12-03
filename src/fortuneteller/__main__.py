@@ -4305,6 +4305,49 @@ def usda_records(
     return out
 
 
+def _signed(value: float) -> str:
+    return f"{value:+.1f}%".replace("-", "\u2212")
+
+
+def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, str]]:
+    """Step 75's fold on the page: each group's latest forecast for next year by ERS's current
+    method, with its two records, all food first. A file that fails leaves the fold out."""
+    got: dict[str, bytes] = {}
+
+    def once(path: str) -> bytes:
+        if path not in got:
+            got[path] = (fetch or sources.fetch_ers)(path)
+        return got[path]
+
+    records = usda_records(once)
+    if set(records) != {name for name, *_ in USDA_FILES}:
+        return []
+    forecasts = sources.parse_ers_forecasts(once(sources.ERS_METHOD), "interval")
+    made = max(f.made for f in forecasts)
+    ahead = {f.group: f for f in forecasts if f.made == made and f.year == made.year + 1}
+    published = {r.group: r for r in records["published"]}
+    method = {r.group: r for r in records["method"]}
+    lines = []
+    for group in sorted(ahead, key=lambda g: (g != "All food", g)):
+        f = ahead[group]
+        if f.mid is None or group not in method:
+            continue
+        old = published.get(group)
+        new = method[group]
+        text = (
+            f"{group}: best guess {_signed(f.mid)} in {f.year}"
+            f" (range {_signed(f.low)} to {_signed(f.high)})."
+            + (
+                f" Narrow range right {old.held} of {old.graded} years;"
+                f" wide range right {new.held} of {new.graded}."
+                if old
+                else f" Wide range right {new.held} of {new.graded} years."
+            )
+        )
+        lines.append({"group": group, "text": text})
+    return lines
+
+
 def _usda_record(_args: argparse.Namespace) -> int:
     records = usda_records()
     for name, _path, _kind, years in USDA_FILES:
@@ -4715,6 +4758,7 @@ def stated_forecasts(
             for line in lines
         ],
         "basket_tally": forecast_tally(kept),
+        "usda": usda_lines(),
     }
 
 
