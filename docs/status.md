@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 78: DBnomics for the food baskets' missing detail** ([the spec](steps/dbnomics.md)), done
+2026-12-04. No gap closed: Germany has 60 food and drink products, but only from 2015; China 11
+kinds, 2025-02 to 2026-02; nothing Swiss of its own. China's statistics bureau's new data
+platform answers, with eggs monthly from 1995 to 2026-10: a route for a later step.
+
 **Step 75: the USDA's food forecasts** ([the spec](steps/usda-food-forecasts.md)), done 2026-12-03.
 Its ranges a year ahead, as first published, held 69 of 440; the current method's 444 of 498,
 mostly worked out afterwards. The page's US part now shows each of the 22 groups' forecast for
@@ -114,10 +119,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 78: DBnomics for the food baskets' missing detail** ([the spec](steps/dbnomics.md)):
-  step 1 and 2 done: no gap closed; Germany has 60 short but current products, China 11 kinds to
-  2026-02; NBS's new platform answers, with eggs from 1995 to 2026-10. Next: the results' review
-  and merge, then the owner's choice of what to build.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
