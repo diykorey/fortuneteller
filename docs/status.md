@@ -123,6 +123,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 80: the new page** ([the spec](steps/new-page.md)): regions, Today, History, Stats.
+  Next: the spec's review, then step 1, the page and Today.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -242,7 +244,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Open Prices' spec (the probe for an example shop price), then China's kinds of food from NBS's new
+After step 80: Open Prices' spec (the probe for an example shop price), then China's kinds of food from NBS's new
 platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); then six domains viewers feel, sayings first
 ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner)); step 60 after the 2027-01-31 gate.
 
