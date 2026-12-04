@@ -192,12 +192,21 @@ def test_a_yahoo_failure_keeps_each_market_and_adds_its_second_sources_later_day
 
     # then each kept market says what it has; FRED's and Kraken's closed days are added
     said = {line.split(":")[0]: line for line in failed}
-    assert said["SPY / ES"] == "SPY / ES: Yahoo failed; fred:SP500 to 2026-12-04"
-    assert said["BTC"] == "BTC: Yahoo failed; kraken:XBTUSD to 2026-12-03"
-    assert said["XLE"] == (
-        "XLE: Yahoo failed; kept to 2026-12-02; 2026-12-03 not stored, +40% from the close before"
+    assert (
+        said["SPY / ES"]
+        == "SPY / ES: Yahoo failed (Yahoo returned HTTP 503 for ^GSPC); fred:SP500 to 2026-12-04"
     )
-    assert said["DAX"] == "DAX: Yahoo failed; kept to 2026-12-02"
+    assert (
+        said["BTC"]
+        == "BTC: Yahoo failed (Yahoo returned HTTP 503 for BTC-USD); kraken:XBTUSD to 2026-12-03"
+    )
+    assert said["XLE"] == (
+        "XLE: Yahoo failed (Yahoo returned HTTP 503 for XLE); kept to 2026-12-02; 2026-12-03 not"
+        " stored, +40% from the close before"
+    )
+    assert (
+        said["DAX"] == "DAX: Yahoo failed (Yahoo returned HTTP 503 for ^GDAXI); kept to 2026-12-02"
+    )
     assert _stored(con, "SPY / ES")[-3:] == [
         (date(2026, 12, 2), 102.0, "yahoo:^GSPC"),
         (date(2026, 12, 3), 103.0, "fred:SP500"),
@@ -226,8 +235,8 @@ def test_a_failed_second_source_leaves_the_market_as_it_was(
 
     # then
     assert (
-        "SPY / ES: Yahoo failed; kept to 2026-12-02; fred:SP500 failed too: FRED is down too"
-        in (failed)
+        "SPY / ES: Yahoo failed (Yahoo returned HTTP 503 for ^GSPC); kept to 2026-12-02;"
+        " fred:SP500 failed too: FRED is down too" in (failed)
     )
     assert [r[2] for r in _stored(con, "SPY / ES")] == ["yahoo:^GSPC"] * 3
 

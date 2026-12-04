@@ -425,10 +425,12 @@ def test_load_prices_reports_a_malformed_reply(
     # when the command runs
     code = main(["load-prices"])
 
-    # then it exits non-zero with a message instead of a traceback, and stores nothing
+    # then it exits non-zero with a message instead of a traceback, and stores no Yahoo market
+    # (amended 2026-12-04, docs/steps/second-sources.md: FRED's markets still load)
     assert code == 1
     assert "load-prices:" in capsys.readouterr().err
-    assert db.count_rows("daily_bars") == 0
+    stored = db.get_connection().execute("SELECT DISTINCT source FROM daily_bars").fetchall()
+    assert all(source.startswith("fred:") for (source,) in stored)
 
 
 def test_load_prices_needs_the_fred_key(
