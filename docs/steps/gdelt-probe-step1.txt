@@ -530,8 +530,10 @@ Step 79's probe, run 2026-12-04, https://api.gdeltproject.org/api/v2/doc/doc, 20
 == 2. Outside the rule (python -I extra.py <probe-dir> <raw-dir> data/seed) ==
 opec: spike starting the day before 9 of 52; within 3 days either side 47 of 52; all days with one within 3 days 42%; found by year {2017: [0, 2], 2018: [0, 2], 2019: [0, 2], 2020: [0, 5], 2021: [7, 11], 2022: [6, 11], 2023: [1, 2], 2024: [3, 6], 2025: [5, 11]}
 tariffs: spike starting the day before 5 of 73; within 3 days either side 27 of 73; all days with one within 3 days 20%; found by year {2018: [4, 6], 2019: [1, 2], 2020: [1, 5], 2021: [0, 4], 2022: [1, 5], 2023: [1, 3], 2024: [0, 6], 2025: [4, 28], 2026: [2, 14]}
+opec: days missing from the reply 48; spikes up to the day after the last event (2025-12-02) 229, right 22 (10%); found on the day 20, the day after 2
+tariffs: days missing from the reply 48; spikes up to the day after the last event (2026-10-24) 116, right 14 (12%); found on the day 4, the day after 10
 
-== 3. The hand check: GDELT's article lists (mode=artlist&sort=hybridrel, 250 at most), first ten titles ==
+== 3. The hand check: GDELT's article lists (curl, one request each, retried while GDELT answered with its rate-limit notice) (mode=artlist&sort=hybridrel, 250 at most), first ten titles ==
 -- opec_2023-06-04
 250 articles
    20230604T174500Z khaleejtimes.com | Opec+ cuts oil output to 40 . 46 million barrels per day throughout 2024
@@ -725,3 +727,20 @@ for kind, (q, seed, col) in probe.KINDS.items():
           f" of {len(ev)}; within 3 days either side {sum(map(near, ev))} of {len(ev)};"
           f" all days with one within 3 days {sum(map(near, span)) / len(span):.0%};"
           f" found by year {by}")
+
+for kind, (q, seed, col) in probe.KINDS.items():
+    rows = json.load(open(f"{probe.OUT}/{kind}_timeline.json"))["timeline"][0]["data"]
+    days = {date(int(r["date"][:4]), int(r["date"][4:6]), int(r["date"][6:8])):
+            (int(r["value"]), int(r["norm"])) for r in rows}
+    sp, _ = probe.spikes(days)
+    starts = {d for d, _, _ in sp}
+    ev = sorted({date.fromisoformat(r[col]) for r in csv.DictReader(open(f"{probe.SEED}/{seed}"))
+                 if probe.START <= date.fromisoformat(r[col]) <= probe.END})
+    last = ev[-1] + timedelta(1)
+    inside = [d for d in starts if d <= last]
+    right = sum(d in ev or d - timedelta(1) in ev for d in inside)
+    gap0 = sum(e in starts for e in ev)
+    gap1 = sum(e not in starts and e + timedelta(1) in starts for e in ev)
+    print(f"{kind}: days missing from the reply {(probe.END - probe.START).days + 1 - len(days)};"
+          f" spikes up to the day after the last event ({last}) {len(inside)}, right {right}"
+          f" ({right / len(inside):.0%}); found on the day {gap0}, the day after {gap1}")
