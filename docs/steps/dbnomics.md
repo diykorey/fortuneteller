@@ -92,12 +92,22 @@ Written 2026-12-04, before any series but the three above was read.
 ## Results
 
 Step 1, run 2026-12-04 ([evidence](dbnomics-step1.txt): the script, its full output, the
-harvester's two requests and replies). Each count below is a line `count:` in the evidence.
+harvester's two requests and replies). The rule above was revised at the spec's review, in the
+spec's pull request (#564), merged before the probe ran. Every number below comes from
+`python -I probe.py <raw-dir>` (the script is section 3 of the evidence, its output section 1):
+each country's verdicts are its `count:` line; Germany's 215 its `not food:` line; China's
+series per dataset, Germany's 54 foods and 6 drinks (codes `CC13-011…` and `CC13-012…`) and
+the Swiss 74 by provider are tallies of the listing above those lines.
+
+*Reading the rule, 2026-12-04:* two reasons for leaving a series out are not in the rule's
+words but follow from them: "urban households only" and "rural households only" (China), as
+not nationwide, and "not food" (Germany's 215 and China's tobacco and alcohol), as not a kind
+of food.
 
 | Country | Close the gap (bar: 5) | Short but current | Expected | Verdict |
 | --- | --- | --- | --- | --- |
 | China (NBS, copied 2026-06-28) | 0 | 11 kinds, 2025-02 to 2026-02, 0 spans called each | none, none | **Gap open**; the 11 were not expected |
-| Germany (Destatis, copied 2026-12-03) | 0 | 60 products monthly (54 foods, 6 drinks), 2015-01 to 2026-10, 4 to 6 spans called; the same 60 yearly, 2015 to 2025 | none, more than nine | **Gap open**, as expected |
+| Germany (Destatis, copied 2026-12-03) | 0 | 60 products monthly (54 foods, 6 drinks), 2015-01 to 2026-10, 4 to 6 spans called; the same 60 yearly, 2015 to 2025, 4 or 5 called | none, more than nine | **Gap open**, as expected |
 | Switzerland | 0 | 0 | none | **Gap open**, as expected |
 
 - **China.** The 23 yearly kinds (`A_A090301`) have no value at all on DBnomics, not only
@@ -105,7 +115,8 @@ harvester's two requests and replies). Each count below is a line `count:` in th
   as a whole, 11 kinds of food (grain, meat, eggs, pork, beef, milk …), tobacco and alcohol
   (left out, not food), and one empty (meat, poultry and products); the 14 with values have 13
   months each, 2025-02 to 2026-02. They pass "current"
-  by the rule (a 2026 value) but stop in February: DBnomics last copied NBS on 2026-06-28. The
+  by the rule (a 2026 value) but stop in February: the grain series' page says DBnomics
+  retrieved it on 2026-03-15, though the provider's index date is 2026-06-28. The
   urban and rural datasets (16 series) are left out by the rule.
 - **Germany.** Destatis's products start in 2015-01 on DBnomics, so the checklist's 1991 is not
   copied; 215 of the 275 series are not food or drink (COICOP 01). 4 to 6 spans called each,
@@ -118,16 +129,18 @@ harvester's two requests and replies). Each count below is a line `count:` in th
   platform (`data.stats.gov.cn/dg/website/publicrelease/web/external/`). From the laptop it
   answered **200** with NBS's index tree (3.5 MB), and a second request for the national eggs
   index (same month a year before = 100) answered 200 with 382 monthly values, **1995-01 to
-  2026-10**, unbroken. By the yearly test that series calls 23 spans, under 30. The spec allowed
+  2026-10**, unbroken. By the yearly test (`called_changes` in the script) that series calls 23
+  spans, under 30. Only eggs was read; the tree names the other kinds (grain, meat, pork …),
+  their lengths unread. The spec allowed
   one request; the second was needed to show "a value". By the rule this changes no verdict: it
   is named as a route for a later step.
 
 **In plain words:** DBnomics does not close any of the three gaps. Its copy of China's bureau
 has a year of kinds of food, stopping in February; its copy of Destatis has 60 food and drink
 products, but only from 2015, so too short to forecast; it has nothing Swiss of its own. The
-surprise is China's bureau itself: its new data platform answers us, unlike the old one, and
-has the kinds of food monthly from 1995 to October 2026, current but a few years short of a
-forecast.
+surprise is China's bureau itself: its new data platform answers us, unlike the old one. The
+one kind read there, eggs, runs monthly from 1995 to October 2026, current, but 7 years short
+of a forecast; the other kinds are listed, not yet read.
 
 Step 2, the hand check, done 2026-12-04 on DBnomics's own pages, in Chrome. The checks below
 were first tried at 09:50 and failed with error 500 while the API answered "rate_limited", and
