@@ -72,7 +72,10 @@ naming where it came from; the next load in which Yahoo answers replaces them, a
   only for days whose close moment has passed (never a day still trading), stored with `source`
   `fred:SP500`, `nasdaq:XLE`, `kraken:XBTUSD`. A close more than 25% from the one before it is
   not stored (a split, or a wrong reply), and is named. Each failed market gets one stderr line,
-  `load-prices: <market>: Yahoo failed; <source> to <day>` (or `kept to <day>`). `load-prices`
+  `load-prices: <market>: Yahoo failed; <source> to <day>` (or `kept to <day>`; *amended
+  2026-12-04, at step 2:* Yahoo's reason follows "failed" in brackets, `Yahoo failed (Yahoo
+  returned HTTP 503 for ^GSPC); …`, as `load-prices` printed it before, so an outage can still be
+  told from a bad ticker). `load-prices`
   (the evening's command that refreshes every market's closes, then measures each release's
   move) then measures and exits 0, and a release or guess whose close is still missing waits, as
   it does today for a close not yet made.
@@ -187,8 +190,11 @@ its second source passed, gains that source's later closed days.** Every check i
   2026-12-02 and the load at 16:30 New York on Friday: the S&P 500 gains FRED's Thursday and
   Friday, `fred:SP500`; bitcoin Kraken's Thursday alone, Friday's candle still open; XLE nothing,
   Nasdaq's Thursday 40% above the close before; the DAX, with no second source, nothing. Each
-  says so in its line, `load-prices: <market>: Yahoo failed; <source> to <day>` or `kept to
-  <day>`, the refused day added after it. A market with no stored close says `none stored`.
+  says so in its line, `load-prices: <market>: Yahoo failed (<Yahoo's reason>); <source> to
+  <day>` or `kept to <day>`, the refused day added after it. A market with no stored close says
+  `none stored`. Two older tests of `load-prices` (`test_study_observations.py`), which expected
+  Yahoo's reason on stderr, pass with it; one, which expected nothing stored after a reply that is
+  not JSON, now expects only FRED's markets stored, its change dated in a comment.
 - `test_a_failed_second_source_leaves_the_market_as_it_was`: a second source that fails too
   leaves the market's rows as they were, its line ending
   `<source> failed too: <why>`.

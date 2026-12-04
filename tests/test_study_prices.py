@@ -456,7 +456,7 @@ def test_a_bad_ticker_leaves_its_market_alone_and_the_others_load(
 
     # then VIX alone is named and has nothing (amended 2026-12-04, docs/steps/second-sources.md:
     # a market Yahoo fails for no longer stops the others)
-    assert failed == ["VIX: Yahoo failed; none stored"]
+    assert failed == ["VIX: Yahoo failed (Yahoo sent no usable closes for ^VIX); none stored"]
     assert "VIX" not in counts and counts["SPY / ES"] == 4
 
 

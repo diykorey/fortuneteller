@@ -182,7 +182,7 @@ def load_daily_bars(
     (docs/steps/second-sources.md). A ``fred:`` ticker is read from FRED with ``api_key``.
     """
     fetched: dict[str, tuple[str, list[DailyClosingPrice]]] = {}
-    failed: list[str] = []
+    failed: dict[str, str] = {}
     for instrument, (ticker, *_rest) in MVP_PRICE_SERIES.items():
         if ticker.startswith(FRED_PREFIX):
             series_id = ticker.removeprefix(FRED_PREFIX)
@@ -194,11 +194,11 @@ def load_daily_bars(
         try:
             payload = sources.fetch_daily_bars(ticker)
             closes = sources.parse_daily_bars(payload, weekends=instrument in CRYPTO)
-        except YahooError:
-            failed.append(instrument)
+        except YahooError as exc:
+            failed[instrument] = str(exc)
             continue
         if not closes:
-            failed.append(instrument)
+            failed[instrument] = f"Yahoo sent no usable closes for {ticker}"
             continue
         fetched[instrument] = (ticker, closes)
     counts = {
@@ -215,7 +215,10 @@ def load_daily_bars(
         for instrument, (ticker, closes) in fetched.items()
     }
     at = now if now is not None else datetime.now(UTC)
-    return counts, [_fall_back(instrument, api_key, at, con) for instrument in failed]
+    return counts, [
+        f"{instrument}: Yahoo failed ({why}); {_fall_back(instrument, api_key, at, con)}"
+        for instrument, why in failed.items()
+    ]
 
 
 def _fall_back(
@@ -223,7 +226,7 @@ def _fall_back(
 ) -> str:
     """Step 77's fallback for a market Yahoo failed for: its stored closes kept, its second
     source's added for the days after them whose close has passed, one more than
-    ``FALLBACK_JUMP`` from the close before refused; the line saying what it now has."""
+    ``FALLBACK_JUMP`` from the close before refused; says what the market now has."""
     connection = con if con is not None else db.get_connection()
     series = MVP_PRICE_SERIES[instrument]
     row = connection.execute(
@@ -231,15 +234,15 @@ def _fall_back(
         [instrument],
     ).fetchone()
     if row is None:
-        return f"{instrument}: Yahoo failed; none stored"
+        return "none stored"
     last, before = cast(date, row[0]), cast(float, row[1])
     source = FALLBACKS.get(instrument)
     if source is None:
-        return f"{instrument}: Yahoo failed; kept to {last}"
+        return f"kept to {last}"
     try:
         closes = second_closes(source, api_key, now.astimezone(sources.NEW_YORK).date())
     except (sources.SecondSourceError, FredError) as exc:
-        return f"{instrument}: Yahoo failed; kept to {last}; {source} failed too: {exc}"
+        return f"kept to {last}; {source} failed too: {exc}"
     added: list[DailyBar] = []
     refused = ""
     for c in closes:
@@ -254,7 +257,7 @@ def _fall_back(
         before = c.price
     db.insert_models("daily_bars", added, con=connection)
     kept = f"{source} to {added[-1].day}" if added else f"kept to {last}"
-    return f"{instrument}: Yahoo failed; {kept}{refused}"
+    return f"{kept}{refused}"
 
 
 def load_company_bars(
