@@ -14,7 +14,8 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 **Step 80: the new page** ([the spec](steps/new-page.md)), done 2026-12-04. A row of regions and
 three tabs: Today the guesses we chose, four at a time; History every guess by day or by market,
-with what happened; Stats each kind's counts apart, beside a plain guess's. All six bars pass.
+with what happened; Stats each kind's counts apart, the guesses beside a plain guess's. All six
+bars pass; every kind is still too few to judge.
 
 **Step 79: GDELT, are measured events found on their day?** ([the spec](steps/gdelt-probe.md)),
 done 2026-12-04. Neither kind is found: GDELT's daily news count jumps on 22 of 52 OPEC+

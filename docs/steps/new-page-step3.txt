@@ -38,3 +38,267 @@ The reader (a fresh reader with no finance background, the three tabs at 390 px 
 4. Better than a plain guess: 'cannot tell', as one news guess is checked (a plain guess about 0.4, we 0) and every kind says too few to judge. That is what the page says: right.
 Raised and fixed: Today's 5 against History's 16 for Dec 3; the date line now says these are the ones we chose to show and every guess of the day is under History.
 Raised and left: the kind names (as on the stats page since step 51); the second chart near empty while one news guess is checked; 'The numbers' heading on both charts' tables.
+
+How each number is made.
+- The page: the evening's `uv run fortuneteller scoreboard` writes docs/predicts/index.html with the kinds, the charts and docs/predicts/days/. For these checks it was built by hand from the same functions (`cli.write_days`, `cli.kind_rows`, `cli.day_section` on the files above), served on 127.0.0.1 and rendered by headless Chrome.
+- The widths: each view is rendered in an iframe of the width (a scroll bar takes 15 px). The page's every <details> is opened and its title set to `document.documentElement.scrollWidth` and `clientWidth`:
+  google-chrome --headless=new --disable-gpu --no-sandbox --virtual-time-budget=6000 --window-size=1400,1000 --dump-dom http://127.0.0.1:8813/m.html
+- The counts apart, run from the repository root:
+  python3 - <<'PY'
+  import csv, json, collections
+  def c(grades):
+      g = collections.Counter(x for x in grades if x != 'void')
+      return f"{sum(g.values())}/{g['']}/{g['came true']}/{g['did not']}"
+  L = list(csv.DictReader(open('docs/predicts/our-guesses.csv')))
+  print('News', c([r['grade'] for r in L if r['guesser'] == 'news']))
+  print('Grounded', c([r['grade'] for r in L if r['guesser'] == 'grounded']))
+  print('Stated', c([r['grade'] for r in csv.DictReader(open('docs/predicts/forecasts.csv'))]))
+  print('Food', c([r['grade'] for r in csv.DictReader(open('docs/predicts/basket.csv'))]))
+  d = [x for x in json.load(open('docs/scoreboard/data.json'))['calls'] if x.get('direction')]
+  print('Live', len(d), collections.Counter(x['grade'] for x in d))
+  PY
+
+The final page, after every fix: each region, tab and History view, at three widths, light and dark (view, then scrollWidth and clientWidth):
+light 390 all-today 375 375
+light 390 world-today 375 375
+light 390 us-today 375 375
+light 390 euro-today 375 375
+light 390 uk-today 375 375
+light 390 germany-today 375 375
+light 390 canada-today 375 375
+light 390 switzerland-today 375 375
+light 390 china-today 375 375
+light 390 japan-today 375 375
+light 390 all-history by-day 375 375
+light 390 all-history by-market 375 375
+light 390 world-history by-day 375 375
+light 390 world-history by-market 375 375
+light 390 us-history by-day 375 375
+light 390 us-history by-market 375 375
+light 390 euro-history by-day 375 375
+light 390 euro-history by-market 375 375
+light 390 uk-history by-day 375 375
+light 390 uk-history by-market 375 375
+light 390 germany-history by-day 375 375
+light 390 germany-history by-market 375 375
+light 390 canada-history by-day 375 375
+light 390 canada-history by-market 375 375
+light 390 switzerland-history by-day 375 375
+light 390 switzerland-history by-market 375 375
+light 390 china-history by-day 375 375
+light 390 china-history by-market 375 375
+light 390 japan-history by-day 375 375
+light 390 japan-history by-market 375 375
+light 390 all-stats 375 375
+light 390 world-stats 375 375
+light 390 us-stats 375 375
+light 390 euro-stats 375 375
+light 390 uk-stats 375 375
+light 390 germany-stats 375 375
+light 390 canada-stats 375 375
+light 390 switzerland-stats 375 375
+light 390 china-stats 375 375
+light 390 japan-stats 375 375
+light 720 all-today 705 705
+light 720 world-today 705 705
+light 720 us-today 705 705
+light 720 euro-today 720 720
+light 720 uk-today 705 705
+light 720 germany-today 705 705
+light 720 canada-today 705 705
+light 720 switzerland-today 705 705
+light 720 china-today 705 705
+light 720 japan-today 705 705
+light 720 all-history by-day 705 705
+light 720 all-history by-market 705 705
+light 720 world-history by-day 705 705
+light 720 world-history by-market 705 705
+light 720 us-history by-day 705 705
+light 720 us-history by-market 705 705
+light 720 euro-history by-day 705 705
+light 720 euro-history by-market 705 705
+light 720 uk-history by-day 705 705
+light 720 uk-history by-market 705 705
+light 720 germany-history by-day 705 705
+light 720 germany-history by-market 705 705
+light 720 canada-history by-day 705 705
+light 720 canada-history by-market 705 705
+light 720 switzerland-history by-day 705 705
+light 720 switzerland-history by-market 705 705
+light 720 china-history by-day 705 705
+light 720 china-history by-market 705 705
+light 720 japan-history by-day 705 705
+light 720 japan-history by-market 705 705
+light 720 all-stats 705 705
+light 720 world-stats 705 705
+light 720 us-stats 705 705
+light 720 euro-stats 705 705
+light 720 uk-stats 705 705
+light 720 germany-stats 705 705
+light 720 canada-stats 705 705
+light 720 switzerland-stats 705 705
+light 720 china-stats 705 705
+light 720 japan-stats 705 705
+light 1280 all-today 1265 1265
+light 1280 world-today 1265 1265
+light 1280 us-today 1265 1265
+light 1280 euro-today 1280 1280
+light 1280 uk-today 1265 1265
+light 1280 germany-today 1265 1265
+light 1280 canada-today 1265 1265
+light 1280 switzerland-today 1265 1265
+light 1280 china-today 1265 1265
+light 1280 japan-today 1265 1265
+light 1280 all-history by-day 1265 1265
+light 1280 all-history by-market 1265 1265
+light 1280 world-history by-day 1265 1265
+light 1280 world-history by-market 1265 1265
+light 1280 us-history by-day 1265 1265
+light 1280 us-history by-market 1265 1265
+light 1280 euro-history by-day 1265 1265
+light 1280 euro-history by-market 1265 1265
+light 1280 uk-history by-day 1265 1265
+light 1280 uk-history by-market 1265 1265
+light 1280 germany-history by-day 1265 1265
+light 1280 germany-history by-market 1265 1265
+light 1280 canada-history by-day 1265 1265
+light 1280 canada-history by-market 1265 1265
+light 1280 switzerland-history by-day 1265 1265
+light 1280 switzerland-history by-market 1265 1265
+light 1280 china-history by-day 1265 1265
+light 1280 china-history by-market 1265 1265
+light 1280 japan-history by-day 1265 1265
+light 1280 japan-history by-market 1265 1265
+light 1280 all-stats 1265 1265
+light 1280 world-stats 1265 1265
+light 1280 us-stats 1265 1265
+light 1280 euro-stats 1265 1265
+light 1280 uk-stats 1265 1265
+light 1280 germany-stats 1265 1265
+light 1280 canada-stats 1265 1265
+light 1280 switzerland-stats 1265 1265
+light 1280 china-stats 1265 1265
+light 1280 japan-stats 1265 1265
+dark 390 all-today 375 375
+dark 390 world-today 375 375
+dark 390 us-today 375 375
+dark 390 euro-today 375 375
+dark 390 uk-today 375 375
+dark 390 germany-today 375 375
+dark 390 canada-today 375 375
+dark 390 switzerland-today 375 375
+dark 390 china-today 375 375
+dark 390 japan-today 375 375
+dark 390 all-history by-day 375 375
+dark 390 all-history by-market 375 375
+dark 390 world-history by-day 375 375
+dark 390 world-history by-market 375 375
+dark 390 us-history by-day 375 375
+dark 390 us-history by-market 375 375
+dark 390 euro-history by-day 375 375
+dark 390 euro-history by-market 375 375
+dark 390 uk-history by-day 375 375
+dark 390 uk-history by-market 375 375
+dark 390 germany-history by-day 375 375
+dark 390 germany-history by-market 375 375
+dark 390 canada-history by-day 375 375
+dark 390 canada-history by-market 375 375
+dark 390 switzerland-history by-day 375 375
+dark 390 switzerland-history by-market 375 375
+dark 390 china-history by-day 375 375
+dark 390 china-history by-market 375 375
+dark 390 japan-history by-day 375 375
+dark 390 japan-history by-market 375 375
+dark 390 all-stats 375 375
+dark 390 world-stats 375 375
+dark 390 us-stats 375 375
+dark 390 euro-stats 375 375
+dark 390 uk-stats 375 375
+dark 390 germany-stats 375 375
+dark 390 canada-stats 375 375
+dark 390 switzerland-stats 375 375
+dark 390 china-stats 375 375
+dark 390 japan-stats 375 375
+dark 720 all-today 705 705
+dark 720 world-today 705 705
+dark 720 us-today 705 705
+dark 720 euro-today 720 720
+dark 720 uk-today 705 705
+dark 720 germany-today 705 705
+dark 720 canada-today 705 705
+dark 720 switzerland-today 705 705
+dark 720 china-today 705 705
+dark 720 japan-today 705 705
+dark 720 all-history by-day 705 705
+dark 720 all-history by-market 705 705
+dark 720 world-history by-day 705 705
+dark 720 world-history by-market 705 705
+dark 720 us-history by-day 705 705
+dark 720 us-history by-market 705 705
+dark 720 euro-history by-day 705 705
+dark 720 euro-history by-market 705 705
+dark 720 uk-history by-day 705 705
+dark 720 uk-history by-market 705 705
+dark 720 germany-history by-day 705 705
+dark 720 germany-history by-market 705 705
+dark 720 canada-history by-day 705 705
+dark 720 canada-history by-market 705 705
+dark 720 switzerland-history by-day 705 705
+dark 720 switzerland-history by-market 705 705
+dark 720 china-history by-day 705 705
+dark 720 china-history by-market 705 705
+dark 720 japan-history by-day 705 705
+dark 720 japan-history by-market 705 705
+dark 720 all-stats 705 705
+dark 720 world-stats 705 705
+dark 720 us-stats 705 705
+dark 720 euro-stats 705 705
+dark 720 uk-stats 705 705
+dark 720 germany-stats 705 705
+dark 720 canada-stats 705 705
+dark 720 switzerland-stats 705 705
+dark 720 china-stats 705 705
+dark 720 japan-stats 705 705
+dark 1280 all-today 1265 1265
+dark 1280 world-today 1265 1265
+dark 1280 us-today 1265 1265
+dark 1280 euro-today 1280 1280
+dark 1280 uk-today 1265 1265
+dark 1280 germany-today 1265 1265
+dark 1280 canada-today 1265 1265
+dark 1280 switzerland-today 1265 1265
+dark 1280 china-today 1265 1265
+dark 1280 japan-today 1265 1265
+dark 1280 all-history by-day 1265 1265
+dark 1280 all-history by-market 1265 1265
+dark 1280 world-history by-day 1265 1265
+dark 1280 world-history by-market 1265 1265
+dark 1280 us-history by-day 1265 1265
+dark 1280 us-history by-market 1265 1265
+dark 1280 euro-history by-day 1265 1265
+dark 1280 euro-history by-market 1265 1265
+dark 1280 uk-history by-day 1265 1265
+dark 1280 uk-history by-market 1265 1265
+dark 1280 germany-history by-day 1265 1265
+dark 1280 germany-history by-market 1265 1265
+dark 1280 canada-history by-day 1265 1265
+dark 1280 canada-history by-market 1265 1265
+dark 1280 switzerland-history by-day 1265 1265
+dark 1280 switzerland-history by-market 1265 1265
+dark 1280 china-history by-day 1265 1265
+dark 1280 china-history by-market 1265 1265
+dark 1280 japan-history by-day 1265 1265
+dark 1280 japan-history by-market 1265 1265
+dark 1280 all-stats 1265 1265
+dark 1280 world-stats 1265 1265
+dark 1280 us-stats 1265 1265
+dark 1280 euro-stats 1265 1265
+dark 1280 uk-stats 1265 1265
+dark 1280 germany-stats 1265 1265
+dark 1280 canada-stats 1265 1265
+dark 1280 switzerland-stats 1265 1265
+dark 1280 china-stats 1265 1265
+dark 1280 japan-stats 1265 1265
+240 measured, 0 differ.
+
+A third fresh reader, on the final page's three tabs at 390 px under All, 2026-12-04: 1 right (Today the latest day's guesses with This year; History every guess by day or market; Stats each kind's counts and charts); 2 right (the US 10-year rate lower on Sep 30, 2027 than at the Dec 3, 2026 close, about 10 months left); 3 right (not yet judged, its date not reached); 4 right ("can't tell": one checked news guess, too few to judge, as the page says). Raised and left for the owner: finance words on the cards, the kind names alike, "0.4 of these 1" hard to read, the second chart near empty, "The numbers" headings over folded tables.
