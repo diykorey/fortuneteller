@@ -58,6 +58,13 @@ def no_calendars(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         raise sources.ErsError("ERS: not asked in tests")
 
     monkeypatch.setattr(sources, "fetch_ers", no_ers)
+
+    # Nor a second source (step 77): a market Yahoo fails for in a test keeps what it has.
+    def no_second(*_args: object, **_kwargs: object) -> bytes:
+        raise sources.SecondSourceError("second source: not asked in tests")
+
+    for name in ("fetch_nasdaq_history", "fetch_kraken_daily", "fetch_frankfurter"):
+        monkeypatch.setattr(sources, name, no_second)
     monkeypatch.setattr(cli, "oil_prompts_dir", lambda: tmp_path / "oil-prompts")
     # A source that fails is asked again (step 46) without waiting, each test with the whole budget.
     monkeypatch.setattr(sources, "sleep", lambda seconds: None)

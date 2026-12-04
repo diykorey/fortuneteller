@@ -62,7 +62,10 @@ naming where it came from; the next load in which Yahoo answers replaces them, a
   2025-01-01 to 2026-11-30, the same for every source. Kraken's candles start 2024-12-13, so the
   window starts at the first whole year it covers. The command prints each market's number of
   moves.
-- **The fallback** (this spec's step 2): `PriceSeries` gains the second source's name;
+- **The fallback** (this spec's step 2): `PriceSeries` gains the second source's name
+  (*amended 2026-12-04, at step 2:* the names are kept in one table instead,
+  `study.FALLBACKS`, the markets of `study.SECOND_SOURCES` that passed step 1, so the 38
+  rows of `MVP_PRICE_SERIES` stay as they are);
   `sources.py` gains one fetcher and parser per source. *Yahoo fails for a market* when its
   fetch raises after the safety nets' retries, or its reply holds no close. Then its stored rows
   stay; a market whose second source passed gains that source's closes after its last stored day,
@@ -163,6 +166,30 @@ tests/test_second_sources.py`, 5 passed (5).
   17 times in all, at most 8 times in 5,068 for any one market. The European Central Bank's
   currency rates are taken at another hour and would change it 738 to 1,207 times a currency,
   so the currencies stay with Yahoo alone.
+
+**Step 2, 2026-12-04: the fallback is built; a market Yahoo fails for keeps its closes and, if
+its second source passed, gains that source's later closed days.** Every check is a test in
+`tests/test_second_sources.py`, run by `uv run pytest -q tests/test_second_sources.py`, 9 passed
+(5 of step 1's, 4 new):
+
+- Yahoo failing for every ticker, with the S&P 500, XLE, the DAX and bitcoin stored to Wednesday
+  2026-12-02 and the load at 16:30 New York on Friday: the S&P 500 gains FRED's Thursday and
+  Friday, `fred:SP500`; bitcoin Kraken's Thursday alone, Friday's candle still open; XLE nothing,
+  Nasdaq's Thursday 40% above the close before; the DAX, with no second source, nothing. Each
+  says so in its line, `load-prices: <market>: Yahoo failed; <source> to <day>` or `kept to
+  <day>`, the refused day added after it. A market with no stored close says `none stored`.
+- A second source that fails too leaves the market's rows as they were, its line ending
+  `<source> failed too: <why>`.
+- The next load in which Yahoo answers leaves every row of the market Yahoo's.
+- `load-prices` prints each line on stderr and exits 0.
+- **What changed besides:** a market Yahoo fails for no longer stops the others' refresh (it
+  did, all or nothing); a FRED failure still does. The test that pinned the old way
+  (`test_study_prices.py`) now pins the new, its change dated in a comment. Every test is kept
+  from the real second sources, as from ERS and EIA (`tests/conftest.py`). `docs/schema.md`
+  names the new `source` values.
+- **What it means in plain words:** on an evening Yahoo fails, the 16 markets with a checked
+  second source still get the day's closing price, so a release's call or a guess's grade due
+  that day need not wait; the other 22 wait for their one source, as all of them did before.
 
 ## How you know it is right
 

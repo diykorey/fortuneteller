@@ -117,8 +117,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
-  pass, at most 8 way flips in 5,068 release moves; Frankfurter's five fail. Next: step 2, the
-  fallback.
+  pass, at most 8 way flips in 5,068 release moves; Frankfurter's five fail. Step 2 done: the
+  fallback. Next: step 3, the first evening live.
 - **Step 76: the oil expert** ([the spec](steps/oil-expert.md)): a third evening guesser for oil,
   handed an oil brief, graded apart; signed on the page as the AI oil expert. Chosen 2026-12-03
   by the owner. Spec merged (#554). Step 1 done: built, the brief read right on the day's data;

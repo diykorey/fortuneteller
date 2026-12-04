@@ -317,6 +317,10 @@ returned: closes from an earlier ticker for the same instrument cannot mix in.
 `load-prices --companies` (through `study.load_company_bars`) adds the CEO scandals' companies,
 each under its Yahoo ticker as its instrument, and loads nothing else.
 
+*Amended 2026-12-04* ([step 77](steps/second-sources.md)): a market Yahoo fails for keeps its
+rows; one with a second source (`study.FALLBACKS`) gains that source's closes for the days after
+its last, each row's `source` naming it, and the next load in which Yahoo answers replaces them.
+
 *Amended 2026-11-25* ([step 59](steps/crypto-weekends.md)): `BTC` and `ETH` (`study.CRYPTO`) keep
 their Saturday and Sunday rows, every other instrument trading days alone. Only a guess's grade
 reads them (`study.stored_closes(..., weekends=True)`); every measurement, `shared_in` and the
@@ -392,7 +396,11 @@ breakeven the same day.
 ### Values
 
 **`source`** — `yahoo:` followed by the vendor ticker, or for the breakeven, the yuan and the
-2-year yield `fred:` followed by FRED's series id ([the breakeven](steps/breakeven.md)), for example:
+2-year yield `fred:` followed by FRED's series id ([the breakeven](steps/breakeven.md)). From
+2026-12-04 ([step 77](steps/second-sources.md)), a day Yahoo failed to send may carry a second
+source's: `fred:SP500`, `fred:NASDAQCOM` or `fred:VIXCLS` for the S&P 500, the Nasdaq Composite
+and the VIX; `nasdaq:` and the symbol for the nine funds, `COIN` and `ALL`; `kraken:XBTUSD` or
+`kraken:ETHUSD` for bitcoin and ether. For example:
 
 | Value | Instrument | What it is |
 | --- | --- | --- |

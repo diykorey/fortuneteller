@@ -72,7 +72,7 @@ def test_the_loader_stores_weekend_closes_for_bitcoin_and_ether_alone(
     con = _store()
 
     # when every market is loaded
-    counts = study.load_daily_bars("test-key", con=con)
+    counts, _ = study.load_daily_bars("test-key", con=con)
 
     # then bitcoin and ether hold seven closes, the other Yahoo markets six
     yahoo = {
