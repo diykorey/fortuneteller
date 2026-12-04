@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-04 | Step 79's results: GDELT's daily news spikes find neither kind; OPEC+ 22 of 52 decisions found, 22 of 261 spikes right; tariffs 14 of 73, 14 of 116 | [#568](https://github.com/diykorey/fortuneteller/pull/568) |
 | 2026-12-04 | Step 79's spec: GDELT's daily news spikes for OPEC+ and tariffs against the measured events' days; a kind found at 70% of events and 50% of spikes | [#566](https://github.com/diykorey/fortuneteller/pull/566) |
 | 2026-12-04 | Step 78's results: DBnomics closes none of the three gaps; Germany has 60 products from 2015, China 11 kinds to 2026-02, nothing Swiss of its own; NBS's new data platform answers, eggs monthly 1995-01 to 2026-10 | [#565](https://github.com/diykorey/fortuneteller/pull/565) |
 | 2026-12-04 | Step 78's spec: DBnomics probed for China's kinds of food, Germany's products and Switzerland's detail, each series judged by the yearly test's 30 called spans; nothing built | [#564](https://github.com/diykorey/fortuneteller/pull/564) |

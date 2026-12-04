@@ -1,0 +1,746 @@
+Step 79, step 1: the probe, run 2026-12-04 (docs/steps/gdelt-probe.md)
+
+== 1. The probe's output (python -I probe.py data/seed <raw-dir>) ==
+Step 79's probe, run 2026-12-04, https://api.gdeltproject.org/api/v2/doc/doc, 2017-01-01 to 2026-11-30
+
+== opec: search 'OPEC sourcelang:english' ==
+ reply: 3573 days, 2017-01-01 to 2026-11-30; days matched 3557 of 3621 (98.2%); median matching articles a day 124
+ spikes: 261; median share 0.000429
+ spikes per year: {2017: 16, 2018: 29, 2019: 21, 2020: 21, 2021: 28, 2022: 31, 2023: 26, 2024: 29, 2025: 31, 2026: 29}
+
+ events (52):
+  2017-05-25  not found        share before/day/after 0.002536 0.005095 0.003034
+  2017-11-30  not found        share before/day/after 0.001697 0.003575 nan
+  2018-06-23  not found        share before/day/after 0.005199 0.002277 0.001250
+  2018-12-07  not found        share before/day/after 0.004228 0.004361 0.002033
+  2019-07-02  not found        share before/day/after 0.003091 0.002295 0.001348
+  2019-12-06  not found        share before/day/after 0.002022 0.002380 0.000736
+  2020-03-06  not found        share before/day/after 0.003106 0.003518 0.001241
+  2020-04-09  not found        share before/day/after 0.002379 0.003809 0.005573
+  2020-04-12  not found        share before/day/after 0.001948 0.003799 0.007302
+  2020-06-06  not found        share before/day/after 0.001387 0.002328 0.001903
+  2020-12-03  not found        share before/day/after 0.001370 0.002089 0.001942
+  2021-01-05  not found        share before/day/after 0.001561 0.001890 0.001086
+  2021-03-04  found, gap 0     share before/day/after 0.000953 0.002207 0.002585
+  2021-04-01  found, gap 0     share before/day/after 0.001034 0.001663 0.000646
+  2021-04-27  found, gap 0     share before/day/after 0.000460 0.000729 0.000551
+  2021-06-01  not found        share before/day/after 0.000577 0.001495 0.000983
+  2021-07-05  not found        share before/day/after 0.000898 0.002150 0.002792
+  2021-07-18  found, gap 0     share before/day/after 0.000413 0.002808 0.003566
+  2021-09-01  not found        share before/day/after 0.000841 0.001351 0.000833
+  2021-10-04  found, gap 0     share before/day/after 0.000526 0.002418 0.001853
+  2021-11-04  found, gap 0     share before/day/after 0.001088 0.001870 0.001587
+  2021-12-02  found, gap 0     share before/day/after 0.000990 0.001924 0.001820
+  2022-01-04  not found        share before/day/after 0.001039 0.001780 0.001025
+  2022-02-02  found, gap 0     share before/day/after 0.000645 0.001272 0.001245
+  2022-03-02  not found        share before/day/after 0.001257 0.001984 0.001896
+  2022-03-31  found, gap 0     share before/day/after 0.000685 0.002039 0.000924
+  2022-05-05  not found        share before/day/after 0.000891 0.001984 0.001235
+  2022-06-02  not found        share before/day/after 0.001560 0.002627 0.002903
+  2022-06-30  found, gap 0     share before/day/after 0.000695 0.001321 0.001012
+  2022-08-03  found, gap 0     share before/day/after 0.000764 0.002138 0.001639
+  2022-09-05  found, gap 0     share before/day/after 0.000314 0.002177 0.001425
+  2022-10-05  not found        share before/day/after 0.001270 0.005319 0.006348
+  2022-12-04  found, gap 0     share before/day/after 0.000910 0.003715 0.003496
+  2023-06-04  found, gap 0     share before/day/after 0.000388 0.003175 0.002572
+  2023-11-30  not found        share before/day/after 0.001320 0.002506 0.002033
+  2024-03-03  found, gap 0     share before/day/after 0.000194 0.000730 0.001964
+  2024-06-02  found, gap 0     share before/day/after 0.000134 0.001040 0.001782
+  2024-09-05  not found        share before/day/after 0.000561 0.000847 0.001036
+  2024-11-03  found, gap 1     share before/day/after 0.000194 0.000204 0.001357
+  2024-12-05  not found        share before/day/after 0.000734 0.000934 0.000663
+  2024-12-10  not found        share before/day/after 0.000408 0.000193 0.000306
+  2025-03-03  found, gap 0     share before/day/after 0.000030 0.000337 0.001010
+  2025-04-03  found, gap 0     share before/day/after 0.000212 0.000460 0.001031
+  2025-05-03  not found        share before/day/after 0.000523 0.000267 0.000310
+  2025-05-28  not found        share before/day/after 0.000479 0.000342 0.000574
+  2025-05-31  not found        share before/day/after 0.000599 0.000248 0.000320
+  2025-07-05  not found        share before/day/after 0.000476 0.000561 0.000503
+  2025-08-03  not found        share before/day/after 0.000493 0.000757 0.000932
+  2025-09-07  found, gap 0     share before/day/after 0.000212 0.000423 0.001066
+  2025-10-05  found, gap 0     share before/day/after 0.000097 0.000771 0.000901
+  2025-11-02  found, gap 1     share before/day/after 0.000169 0.000368 0.001064
+  2025-12-01  not found        share before/day/after 0.000665 0.000907 0.000331
+
+ spikes (261):
+  2017-05-05  share 0.002306  median 0.000789  x2.9  not right
+  2017-05-08  share 0.001743  median 0.000801  x2.2  not right
+  2017-05-15  share 0.001877  median 0.000930  x2.0  not right
+  2017-05-22  share 0.001917  median 0.000956  x2.0  not right
+  2017-05-24  share 0.002536  median 0.000962  x2.6  not right
+  2017-07-24  share 0.002258  median 0.000912  x2.5  not right
+  2017-07-30  share 0.001961  median 0.000951  x2.1  not right
+  2017-09-11  share 0.000768  median 0.000369  x2.1  not right
+  2017-09-22  share 0.000960  median 0.000391  x2.5  not right
+  2017-09-25  share 0.000939  median 0.000393  x2.4  not right
+  2017-10-02  share 0.001202  median 0.000485  x2.5  not right
+  2017-10-10  share 0.001527  median 0.000661  x2.3  not right
+  2017-11-13  share 0.001327  median 0.000645  x2.1  not right
+  2017-11-22  share 0.001820  median 0.000765  x2.4  not right
+  2017-11-27  share 0.001871  median 0.000822  x2.3  not right
+  2017-11-29  share 0.001697  median 0.000822  x2.1  not right
+  2018-01-02  share 0.001907  median 0.000569  x3.4  not right
+  2018-01-04  share 0.001280  median 0.000569  x2.2  not right
+  2018-03-05  share 0.001133  median 0.000512  x2.2  not right
+  2018-04-13  share 0.001092  median 0.000521  x2.1  not right
+  2018-04-19  share 0.001080  median 0.000521  x2.1  not right
+  2018-04-23  share 0.001468  median 0.000544  x2.7  not right
+  2018-04-30  share 0.002018  median 0.000585  x3.4  not right
+  2018-05-07  share 0.001238  median 0.000576  x2.2  not right
+  2018-05-09  share 0.001720  median 0.000691  x2.5  not right
+  2018-05-14  share 0.001574  median 0.000691  x2.3  not right
+  2018-05-25  share 0.002428  median 0.000808  x3.0  not right
+  2018-05-29  share 0.002275  median 0.000893  x2.5  not right
+  2018-06-13  share 0.001787  median 0.000872  x2.0  not right
+  2018-06-18  share 0.002686  median 0.000946  x2.8  not right
+  2018-06-20  share 0.002414  median 0.000986  x2.4  not right
+  2018-06-25  share 0.002427  median 0.001161  x2.1  not right
+  2018-06-30  share 0.002708  median 0.001095  x2.5  not right
+  2018-08-21  share 0.000767  median 0.000379  x2.0  not right
+  2018-09-03  share 0.000840  median 0.000393  x2.1  not right
+  2018-09-13  share 0.000897  median 0.000447  x2.0  not right
+  2018-09-18  share 0.001109  median 0.000464  x2.4  not right
+  2018-09-20  share 0.000962  median 0.000464  x2.1  not right
+  2018-10-03  share 0.001291  median 0.000574  x2.2  not right
+  2018-10-15  share 0.001766  median 0.000691  x2.6  not right
+  2018-11-12  share 0.002797  median 0.000607  x4.6  not right
+  2018-11-20  share 0.001557  median 0.000632  x2.5  not right
+  2018-11-23  share 0.001659  median 0.000715  x2.3  not right
+  2018-12-03  share 0.005307  median 0.001034  x5.1  not right
+  2018-12-06  share 0.004228  median 0.001127  x3.7  not right
+  2019-02-15  share 0.001473  median 0.000688  x2.1  not right
+  2019-03-18  share 0.001642  median 0.000692  x2.4  not right
+  2019-04-22  share 0.001901  median 0.000753  x2.5  not right
+  2019-04-29  share 0.001777  median 0.000829  x2.1  not right
+  2019-05-19  share 0.001778  median 0.000593  x3.0  not right
+  2019-06-13  share 0.001146  median 0.000555  x2.1  not right
+  2019-07-01  share 0.003091  median 0.000635  x4.9  not right
+  2019-08-08  share 0.000477  median 0.000226  x2.1  not right
+  2019-08-12  share 0.000521  median 0.000232  x2.2  not right
+  2019-08-16  share 0.000592  median 0.000243  x2.4  not right
+  2019-08-19  share 0.000620  median 0.000249  x2.5  not right
+  2019-09-03  share 0.000621  median 0.000284  x2.2  not right
+  2019-09-08  share 0.001758  median 0.000294  x6.0  not right
+  2019-09-15  share 0.001792  median 0.000329  x5.4  not right
+  2019-10-02  share 0.000754  median 0.000350  x2.2  not right
+  2019-10-10  share 0.000711  median 0.000355  x2.0  not right
+  2019-10-13  share 0.000888  median 0.000355  x2.5  not right
+  2019-10-25  share 0.000890  median 0.000397  x2.2  not right
+  2019-11-03  share 0.001599  median 0.000526  x3.0  not right
+  2019-12-02  share 0.001139  median 0.000522  x2.2  not right
+  2019-12-09  share 0.001174  median 0.000578  x2.0  not right
+  2020-01-08  share 0.001611  median 0.000476  x3.4  not right
+  2020-01-11  share 0.001171  median 0.000462  x2.5  not right
+  2020-01-27  share 0.000909  median 0.000434  x2.1  not right
+  2020-02-03  share 0.001053  median 0.000448  x2.4  not right
+  2020-03-02  share 0.001296  median 0.000615  x2.1  not right
+  2020-03-04  share 0.001551  median 0.000615  x2.5  not right
+  2020-04-03  share 0.001918  median 0.000954  x2.0  not right
+  2020-04-05  share 0.002127  median 0.000954  x2.2  not right
+  2020-04-20  share 0.002866  median 0.001315  x2.2  not right
+  2020-06-05  share 0.001387  median 0.000641  x2.2  not right
+  2020-07-13  share 0.001095  median 0.000458  x2.4  not right
+  2020-08-03  share 0.001023  median 0.000419  x2.4  not right
+  2020-08-18  share 0.001015  median 0.000358  x2.8  not right
+  2020-09-14  share 0.001038  median 0.000377  x2.8  not right
+  2020-09-17  share 0.000864  median 0.000377  x2.3  not right
+  2020-10-19  share 0.000881  median 0.000411  x2.1  not right
+  2020-11-03  share 0.001016  median 0.000416  x2.4  not right
+  2020-11-09  share 0.001126  median 0.000493  x2.3  not right
+  2020-11-12  share 0.001237  median 0.000493  x2.5  not right
+  2020-11-30  share 0.002606  median 0.000560  x4.7  not right
+  2020-12-29  share 0.000851  median 0.000340  x2.5  not right
+  2021-01-03  share 0.000737  median 0.000332  x2.2  not right
+  2021-02-03  share 0.000789  median 0.000328  x2.4  not right
+  2021-02-08  share 0.000666  median 0.000328  x2.0  not right
+  2021-02-11  share 0.000785  median 0.000335  x2.3  not right
+  2021-02-17  share 0.001471  median 0.000357  x4.1  not right
+  2021-02-23  share 0.000853  median 0.000424  x2.0  not right
+  2021-03-01  share 0.001217  median 0.000532  x2.3  not right
+  2021-03-04  share 0.002207  median 0.000576  x3.8  right
+  2021-03-08  share 0.002989  median 0.000643  x4.6  not right
+  2021-03-30  share 0.001112  median 0.000555  x2.0  not right
+  2021-04-01  share 0.001663  median 0.000555  x3.0  right
+  2021-04-27  share 0.000729  median 0.000355  x2.1  right
+  2021-05-31  share 0.000577  median 0.000209  x2.8  not right
+  2021-06-07  share 0.000592  median 0.000262  x2.3  not right
+  2021-06-11  share 0.000644  median 0.000266  x2.4  not right
+  2021-07-01  share 0.001160  median 0.000394  x2.9  not right
+  2021-07-04  share 0.000898  median 0.000426  x2.1  not right
+  2021-07-18  share 0.002808  median 0.000665  x4.2  right
+  2021-08-11  share 0.001612  median 0.000384  x4.2  not right
+  2021-08-30  share 0.000757  median 0.000316  x2.4  not right
+  2021-09-18  share 0.000932  median 0.000345  x2.7  not right
+  2021-09-28  share 0.000858  median 0.000348  x2.5  not right
+  2021-10-04  share 0.002418  median 0.000372  x6.5  right
+  2021-10-30  share 0.001312  median 0.000640  x2.0  not right
+  2021-11-02  share 0.001477  median 0.000694  x2.1  not right
+  2021-11-04  share 0.001870  median 0.000694  x2.7  right
+  2021-11-23  share 0.002592  median 0.000820  x3.2  not right
+  2021-12-02  share 0.001924  median 0.000897  x2.1  right
+  2022-01-02  share 0.000764  median 0.000304  x2.5  not right
+  2022-01-18  share 0.001247  median 0.000417  x3.0  not right
+  2022-02-02  share 0.001272  median 0.000417  x3.1  right
+  2022-02-24  share 0.001166  median 0.000438  x2.7  not right
+  2022-02-28  share 0.001093  median 0.000505  x2.2  not right
+  2022-03-07  share 0.001092  median 0.000480  x2.3  not right
+  2022-03-31  share 0.002039  median 0.000774  x2.6  right
+  2022-04-29  share 0.001056  median 0.000399  x2.6  not right
+  2022-05-04  share 0.000891  median 0.000368  x2.4  not right
+  2022-05-13  share 0.000945  median 0.000339  x2.8  not right
+  2022-05-15  share 0.000792  median 0.000392  x2.0  not right
+  2022-05-31  share 0.000817  median 0.000316  x2.6  not right
+  2022-06-06  share 0.001282  median 0.000360  x3.6  not right
+  2022-06-11  share 0.001162  median 0.000400  x2.9  not right
+  2022-06-14  share 0.001420  median 0.000352  x4.0  not right
+  2022-06-20  share 0.001088  median 0.000402  x2.7  not right
+  2022-06-30  share 0.001321  median 0.000529  x2.5  right
+  2022-07-06  share 0.001499  median 0.000426  x3.5  not right
+  2022-07-12  share 0.001126  median 0.000467  x2.4  not right
+  2022-07-15  share 0.001223  median 0.000475  x2.6  not right
+  2022-08-01  share 0.001184  median 0.000437  x2.7  not right
+  2022-08-03  share 0.002138  median 0.000447  x4.8  right
+  2022-08-11  share 0.000878  median 0.000418  x2.1  not right
+  2022-08-14  share 0.001222  median 0.000380  x3.2  not right
+  2022-08-23  share 0.000938  median 0.000325  x2.9  not right
+  2022-08-29  share 0.000822  median 0.000405  x2.0  not right
+  2022-09-05  share 0.002177  median 0.000405  x5.4  right
+  2022-10-03  share 0.002318  median 0.000397  x5.8  not right
+  2022-10-19  share 0.003451  median 0.001282  x2.7  not right
+  2022-12-02  share 0.001475  median 0.000510  x2.9  not right
+  2022-12-04  share 0.003715  median 0.000510  x7.3  right
+  2023-01-12  share 0.000618  median 0.000222  x2.8  not right
+  2023-01-18  share 0.000488  median 0.000214  x2.3  not right
+  2023-01-30  share 0.000919  median 0.000256  x3.6  not right
+  2023-02-10  share 0.000614  median 0.000268  x2.3  not right
+  2023-03-12  share 0.002693  median 0.000238  x11.3  not right
+  2023-03-15  share 0.000661  median 0.000238  x2.8  not right
+  2023-04-02  share 0.002560  median 0.000308  x8.3  not right
+  2023-04-10  share 0.001042  median 0.000362  x2.9  not right
+  2023-06-02  share 0.000937  median 0.000404  x2.3  not right
+  2023-06-04  share 0.003175  median 0.000409  x7.8  right
+  2023-07-03  share 0.000690  median 0.000322  x2.1  not right
+  2023-07-05  share 0.000713  median 0.000322  x2.2  not right
+  2023-08-02  share 0.000710  median 0.000346  x2.1  not right
+  2023-08-11  share 0.000743  median 0.000325  x2.3  not right
+  2023-08-30  share 0.001736  median 0.000340  x5.1  not right
+  2023-09-04  share 0.000976  median 0.000340  x2.9  not right
+  2023-09-13  share 0.000896  median 0.000351  x2.6  not right
+  2023-09-25  share 0.001032  median 0.000459  x2.3  not right
+  2023-10-02  share 0.000965  median 0.000452  x2.1  not right
+  2023-10-04  share 0.001071  median 0.000452  x2.4  not right
+  2023-11-13  share 0.000555  median 0.000270  x2.1  not right
+  2023-11-18  share 0.000667  median 0.000264  x2.5  not right
+  2023-11-20  share 0.001172  median 0.000264  x4.4  not right
+  2023-11-27  share 0.001375  median 0.000353  x3.9  not right
+  2023-12-05  share 0.001378  median 0.000623  x2.2  not right
+  2023-12-09  share 0.002978  median 0.000877  x3.4  not right
+  2024-01-19  share 0.000627  median 0.000285  x2.2  not right
+  2024-02-12  share 0.000461  median 0.000227  x2.0  not right
+  2024-02-27  share 0.000466  median 0.000232  x2.0  not right
+  2024-03-01  share 0.000527  median 0.000232  x2.3  not right
+  2024-03-03  share 0.000730  median 0.000232  x3.2  right
+  2024-03-10  share 0.000875  median 0.000278  x3.2  not right
+  2024-04-01  share 0.000575  median 0.000264  x2.2  not right
+  2024-04-03  share 0.000647  median 0.000264  x2.5  not right
+  2024-05-02  share 0.000586  median 0.000280  x2.1  not right
+  2024-05-14  share 0.000536  median 0.000232  x2.3  not right
+  2024-05-28  share 0.000605  median 0.000247  x2.4  not right
+  2024-06-02  share 0.001040  median 0.000251  x4.1  right
+  2024-06-11  share 0.001159  median 0.000358  x3.2  not right
+  2024-07-02  share 0.000434  median 0.000204  x2.1  not right
+  2024-07-30  share 0.000429  median 0.000185  x2.3  not right
+  2024-08-06  share 0.000475  median 0.000192  x2.5  not right
+  2024-08-13  share 0.000469  median 0.000187  x2.5  not right
+  2024-08-23  share 0.000418  median 0.000163  x2.6  not right
+  2024-09-02  share 0.000836  median 0.000166  x5.0  not right
+  2024-09-09  share 0.000552  median 0.000214  x2.6  not right
+  2024-10-01  share 0.000514  median 0.000237  x2.2  not right
+  2024-10-15  share 0.000510  median 0.000221  x2.3  not right
+  2024-10-28  share 0.000496  median 0.000225  x2.2  not right
+  2024-10-31  share 0.000447  median 0.000218  x2.0  not right
+  2024-11-04  share 0.001357  median 0.000208  x6.5  right
+  2024-11-12  share 0.000432  median 0.000207  x2.1  not right
+  2024-11-27  share 0.000473  median 0.000199  x2.4  not right
+  2024-12-02  share 0.000551  median 0.000202  x2.7  not right
+  2024-12-30  share 0.000834  median 0.000174  x4.8  not right
+  2025-01-08  share 0.000338  median 0.000163  x2.1  not right
+  2025-01-23  share 0.000618  median 0.000168  x3.7  not right
+  2025-01-27  share 0.000476  median 0.000195  x2.4  not right
+  2025-02-18  share 0.001122  median 0.000213  x5.3  not right
+  2025-03-03  share 0.000337  median 0.000160  x2.1  right
+  2025-03-10  share 0.000809  median 0.000160  x5.0  not right
+  2025-03-12  share 0.000384  median 0.000160  x2.4  not right
+  2025-03-24  share 0.000339  median 0.000169  x2.0  not right
+  2025-04-03  share 0.000460  median 0.000172  x2.7  right
+  2025-04-07  share 0.000910  median 0.000184  x5.0  not right
+  2025-04-14  share 0.000550  median 0.000205  x2.7  not right
+  2025-04-24  share 0.000507  median 0.000251  x2.0  not right
+  2025-05-05  share 0.001909  median 0.000268  x7.1  not right
+  2025-05-13  share 0.001074  median 0.000301  x3.6  not right
+  2025-05-23  share 0.000699  median 0.000308  x2.3  not right
+  2025-06-02  share 0.001339  median 0.000363  x3.7  not right
+  2025-08-01  share 0.000651  median 0.000235  x2.8  not right
+  2025-08-13  share 0.000481  median 0.000228  x2.1  not right
+  2025-09-01  share 0.000520  median 0.000187  x2.8  not right
+  2025-09-03  share 0.000461  median 0.000187  x2.5  not right
+  2025-09-07  share 0.000423  median 0.000198  x2.1  right
+  2025-09-29  share 0.000929  median 0.000191  x4.9  not right
+  2025-10-05  share 0.000771  median 0.000179  x4.3  right
+  2025-10-29  share 0.000478  median 0.000218  x2.2  not right
+  2025-11-03  share 0.001064  median 0.000210  x5.1  right
+  2025-11-13  share 0.000489  median 0.000214  x2.3  not right
+  2025-11-28  share 0.000462  median 0.000187  x2.5  not right
+  2025-11-30  share 0.000665  median 0.000212  x3.1  not right
+  2025-12-12  share 0.000711  median 0.000192  x3.7  not right
+  2025-12-17  share 0.000477  median 0.000192  x2.5  not right
+  2025-12-30  share 0.000556  median 0.000186  x3.0  not right
+  2026-01-03  share 0.000574  median 0.000186  x3.1  not right
+  2026-02-04  share 0.000498  median 0.000242  x2.1  not right
+  2026-02-25  share 0.000531  median 0.000176  x3.0  not right
+  2026-03-01  share 0.002939  median 0.000169  x17.4  not right
+  2026-03-08  share 0.000549  median 0.000184  x3.0  not right
+  2026-03-11  share 0.000505  median 0.000213  x2.4  not right
+  2026-04-05  share 0.000698  median 0.000172  x4.1  not right
+  2026-04-13  share 0.000455  median 0.000157  x2.9  not right
+  2026-04-28  share 0.002399  median 0.000130  x18.5  not right
+  2026-05-12  share 0.000510  median 0.000193  x2.6  not right
+  2026-05-14  share 0.000742  median 0.000193  x3.8  not right
+  2026-06-07  share 0.000512  median 0.000132  x3.9  not right
+  2026-06-11  share 0.000251  median 0.000123  x2.0  not right
+  2026-06-15  share 0.000366  median 0.000118  x3.1  not right
+  2026-06-18  share 0.000256  median 0.000118  x2.2  not right
+  2026-06-26  share 0.000339  median 0.000151  x2.2  not right
+  2026-07-05  share 0.000596  median 0.000180  x3.3  not right
+  2026-07-13  share 0.000391  median 0.000194  x2.0  not right
+  2026-07-30  share 0.000451  median 0.000130  x3.5  not right
+  2026-08-02  share 0.000717  median 0.000131  x5.5  not right
+  2026-08-08  share 0.000253  median 0.000118  x2.2  not right
+  2026-08-12  share 0.000242  median 0.000118  x2.1  not right
+  2026-08-26  share 0.000306  median 0.000106  x2.9  not right
+  2026-08-28  share 0.000238  median 0.000094  x2.5  not right
+  2026-09-01  share 0.000292  median 0.000106  x2.8  not right
+  2026-09-06  share 0.000324  median 0.000124  x2.6  not right
+  2026-09-11  share 0.000713  median 0.000155  x4.6  not right
+  2026-11-11  share 0.000469  median 0.000047  x10.1  not right
+  2026-11-25  share 0.000249  median 0.000056  x4.4  not right
+
+ count: events found 22 of 52 (42%); spikes right 22 of 261 (8%); verdict: not found (events under 70%, spikes under 50%)
+
+== tariffs: search '(tariff OR tariffs) sourcelang:english' ==
+ reply: 3573 days, 2017-01-01 to 2026-11-30; days matched 3572 of 3621 (98.6%); median matching articles a day 600
+ spikes: 116; median share 0.001779
+ spikes per year: {2017: 7, 2018: 12, 2019: 13, 2020: 17, 2021: 8, 2022: 19, 2023: 10, 2024: 13, 2025: 9, 2026: 8}
+
+ events (73):
+  2018-01-23  found, gap 0     share before/day/after 0.001618 0.007168 0.005506
+  2018-03-08  not found        share before/day/after 0.017223 0.018481 0.019689
+  2018-03-22  found, gap 1     share before/day/after 0.004711 0.011045 0.016844
+  2018-04-30  found, gap 1     share before/day/after 0.002830 0.003558 0.010337
+  2018-05-31  found, gap 0     share before/day/after 0.005951 0.014052 0.016813
+  2018-08-10  not found        share before/day/after 0.005806 0.006685 0.006471
+  2019-05-16  not found        share before/day/after 0.009827 0.008897 0.010116
+  2019-05-19  found, gap 1     share before/day/after 0.005894 0.004004 0.007888
+  2020-01-23  not found        share before/day/after 0.004778 0.003081 0.002380
+  2020-01-24  not found        share before/day/after 0.003081 0.002380 0.002487
+  2020-08-06  found, gap 1     share before/day/after 0.001674 0.001771 0.004728
+  2020-10-10  not found        share before/day/after 0.001223 0.000999 0.001064
+  2020-10-27  not found        share before/day/after 0.002373 0.001260 0.001599
+  2021-01-14  not found        share before/day/after 0.001226 0.001790 0.001685
+  2021-01-19  not found        share before/day/after 0.001892 0.001676 0.002214
+  2021-02-01  not found        share before/day/after 0.002511 0.001144 0.001279
+  2021-12-27  not found        share before/day/after 0.000462 0.001064 0.001105
+  2022-02-04  not found        share before/day/after 0.002706 0.002180 0.000708
+  2022-03-31  found, gap 0     share before/day/after 0.001042 0.002310 0.001842
+  2022-05-27  not found        share before/day/after 0.001675 0.001446 0.000892
+  2022-05-31  not found        share before/day/after 0.001380 0.001461 0.001259
+  2022-06-27  not found        share before/day/after 0.003202 0.004473 0.003113
+  2023-02-24  found, gap 0     share before/day/after 0.001349 0.002131 0.002024
+  2023-05-31  not found        share before/day/after 0.001101 0.001871 0.001004
+  2023-12-28  not found        share before/day/after 0.001335 0.000893 0.000971
+  2024-05-14  not found        share before/day/after 0.003020 0.004778 0.003683
+  2024-05-31  not found        share before/day/after 0.001375 0.001106 0.001035
+  2024-06-21  not found        share before/day/after 0.001852 0.001375 0.001274
+  2024-07-10  not found        share before/day/after 0.001616 0.001556 0.001572
+  2024-08-12  not found        share before/day/after 0.001200 0.001080 0.001279
+  2024-11-08  not found        share before/day/after 0.013852 0.009438 0.004160
+  2025-02-01  found, gap 1     share before/day/after 0.015018 0.014711 0.025594
+  2025-02-03  not found        share before/day/after 0.025594 0.031499 0.027649
+  2025-02-05  not found        share before/day/after 0.027649 0.020382 0.014148
+  2025-02-10  not found        share before/day/after 0.007561 0.018767 0.018566
+  2025-03-02  not found        share before/day/after 0.009588 0.005676 0.013127
+  2025-03-03  found, gap 1     share before/day/after 0.005676 0.013127 0.026000
+  2025-03-06  not found        share before/day/after 0.029629 0.024728 0.021572
+  2025-03-26  not found        share before/day/after 0.013610 0.014814 0.022216
+  2025-04-02  found, gap 1     share before/day/after 0.021665 0.028274 0.050620
+  2025-04-08  not found        share before/day/after 0.045484 0.038808 0.047177
+  2025-04-09  not found        share before/day/after 0.038808 0.047177 0.044260
+  2025-04-29  not found        share before/day/after 0.017828 0.029454 0.028678
+  2025-05-12  not found        share before/day/after 0.013821 0.020096 0.019716
+  2025-06-03  not found        share before/day/after 0.013297 0.014376 0.015681
+  2025-06-16  not found        share before/day/after nan nan nan
+  2025-07-07  not found        share before/day/after 0.007915 0.016635 0.017913
+  2025-07-30  not found        share before/day/after 0.017323 0.021186 0.023351
+  2025-07-31  found, gap 1     share before/day/after 0.021186 0.023351 0.029734
+  2025-08-06  not found        share before/day/after 0.018370 0.020242 0.025436
+  2025-08-11  not found        share before/day/after 0.009585 0.014975 0.017057
+  2025-09-04  not found        share before/day/after 0.012318 0.013144 0.013404
+  2025-09-05  not found        share before/day/after 0.013144 0.013404 0.010363
+  2025-09-29  not found        share before/day/after 0.005687 0.008360 0.010316
+  2025-10-17  not found        share before/day/after 0.010160 0.007974 0.006936
+  2025-11-04  not found        share before/day/after 0.009208 0.010279 0.011243
+  2025-11-14  not found        share before/day/after 0.007605 0.008455 0.009957
+  2025-11-20  not found        share before/day/after 0.007660 0.007132 0.007759
+  2025-12-31  not found        share before/day/after 0.005375 0.008962 0.010084
+  2026-01-14  not found        share before/day/after 0.012140 0.010091 0.006821
+  2026-02-06  not found        share before/day/after 0.008109 0.008189 0.011859
+  2026-02-20  found, gap 1     share before/day/after 0.006525 0.015731 0.022491
+  2026-04-02  not found        share before/day/after 0.006049 0.005548 0.005983
+  2026-06-01  not found        share before/day/after 0.003550 0.005073 0.004483
+  2026-07-15  not found        share before/day/after 0.004805 0.006159 0.005648
+  2026-07-20  found, gap 1     share before/day/after 0.002379 0.004619 0.007746
+  2026-07-23  not found        share before/day/after 0.008385 0.007756 0.011318
+  2026-07-31  not found        share before/day/after 0.005254 0.003763 0.002802
+  2026-08-06  not found        share before/day/after 0.005222 0.005465 0.005739
+  2026-08-13  not found        share before/day/after 0.004115 0.003991 0.005073
+  2026-08-18  not found        share before/day/after 0.003089 0.004362 0.008166
+  2026-09-08  not found        share before/day/after 0.005081 0.009079 0.008230
+  2026-10-23  not found        share before/day/after 0.005775 0.005353 0.004586
+
+ spikes (116):
+  2017-03-18  share 0.002840  median 0.001382  x2.1  not right
+  2017-03-29  share 0.002965  median 0.001300  x2.3  not right
+  2017-04-25  share 0.004265  median 0.001397  x3.1  not right
+  2017-06-09  share 0.002318  median 0.000902  x2.6  not right
+  2017-08-15  share 0.002388  median 0.001187  x2.0  not right
+  2017-08-24  share 0.002469  median 0.001139  x2.2  not right
+  2017-09-27  share 0.002701  median 0.001035  x2.6  not right
+  2018-01-23  share 0.007168  median 0.000932  x7.7  right
+  2018-03-01  share 0.006101  median 0.001381  x4.4  not right
+  2018-03-23  share 0.016844  median 0.007951  x2.1  right
+  2018-04-04  share 0.015546  median 0.006828  x2.3  not right
+  2018-04-06  share 0.016480  median 0.006828  x2.4  not right
+  2018-05-01  share 0.010337  median 0.004659  x2.2  right
+  2018-05-31  share 0.014052  median 0.003355  x4.2  right
+  2018-06-06  share 0.008019  median 0.003632  x2.2  not right
+  2018-09-18  share 0.012287  median 0.005501  x2.2  not right
+  2018-10-01  share 0.013876  median 0.005479  x2.5  not right
+  2018-11-27  share 0.008721  median 0.004250  x2.1  not right
+  2018-11-30  share 0.009830  median 0.004250  x2.3  not right
+  2019-02-25  share 0.008976  median 0.003874  x2.3  not right
+  2019-04-05  share 0.006499  median 0.002889  x2.2  not right
+  2019-05-06  share 0.010910  median 0.002459  x4.4  not right
+  2019-05-20  share 0.007888  median 0.003489  x2.3  right
+  2019-05-31  share 0.018375  median 0.006801  x2.7  not right
+  2019-06-08  share 0.017696  median 0.008392  x2.1  not right
+  2019-08-02  share 0.015126  median 0.004275  x3.5  not right
+  2019-08-05  share 0.011384  median 0.004342  x2.6  not right
+  2019-08-14  share 0.010619  median 0.005068  x2.1  not right
+  2019-08-23  share 0.014051  median 0.006258  x2.2  not right
+  2019-10-03  share 0.008499  median 0.004139  x2.1  not right
+  2019-12-03  share 0.010916  median 0.003737  x2.9  not right
+  2019-12-13  share 0.012119  median 0.003737  x3.2  not right
+  2020-01-15  share 0.007705  median 0.002730  x2.8  not right
+  2020-05-01  share 0.002579  median 0.000985  x2.6  not right
+  2020-05-04  share 0.002927  median 0.000959  x3.1  not right
+  2020-05-12  share 0.002105  median 0.001022  x2.1  not right
+  2020-05-14  share 0.002154  median 0.001073  x2.0  not right
+  2020-05-19  share 0.003596  median 0.001400  x2.6  not right
+  2020-08-07  share 0.004728  median 0.001200  x3.9  right
+  2020-09-15  share 0.003587  median 0.001654  x2.2  not right
+  2020-10-18  share 0.002782  median 0.001385  x2.0  not right
+  2020-10-23  share 0.003189  median 0.001398  x2.3  not right
+  2020-11-09  share 0.004837  median 0.001916  x2.5  not right
+  2020-11-15  share 0.006762  median 0.001916  x3.5  not right
+  2020-12-06  share 0.004239  median 0.001739  x2.4  not right
+  2020-12-09  share 0.003681  median 0.001811  x2.0  not right
+  2020-12-13  share 0.007352  median 0.002133  x3.4  not right
+  2020-12-24  share 0.008230  median 0.002604  x3.2  not right
+  2020-12-31  share 0.006578  median 0.002983  x2.2  not right
+  2021-02-11  share 0.003412  median 0.001346  x2.5  not right
+  2021-06-15  share 0.004839  median 0.001299  x3.7  not right
+  2021-09-14  share 0.001375  median 0.000661  x2.1  not right
+  2021-09-21  share 0.002124  median 0.000837  x2.5  not right
+  2021-09-23  share 0.002008  median 0.000837  x2.4  not right
+  2021-09-25  share 0.002809  median 0.000967  x2.9  not right
+  2021-10-31  share 0.004122  median 0.001171  x3.5  not right
+  2021-12-02  share 0.002192  median 0.001090  x2.0  not right
+  2022-01-20  share 0.002413  median 0.000974  x2.5  not right
+  2022-02-03  share 0.002706  median 0.000971  x2.8  not right
+  2022-03-07  share 0.002187  median 0.000971  x2.3  not right
+  2022-03-11  share 0.006788  median 0.000971  x7.0  not right
+  2022-03-15  share 0.002511  median 0.000971  x2.6  not right
+  2022-03-31  share 0.002310  median 0.001055  x2.2  right
+  2022-04-07  share 0.002982  median 0.001141  x2.6  not right
+  2022-04-18  share 0.002042  median 0.000984  x2.1  not right
+  2022-05-09  share 0.003172  median 0.001050  x3.0  not right
+  2022-05-22  share 0.003002  median 0.001217  x2.5  not right
+  2022-06-06  share 0.003611  median 0.001454  x2.5  not right
+  2022-06-26  share 0.003202  median 0.001370  x2.3  not right
+  2022-07-09  share 0.003007  median 0.001496  x2.0  not right
+  2022-07-28  share 0.003307  median 0.001309  x2.5  not right
+  2022-08-26  share 0.003226  median 0.001151  x2.8  not right
+  2022-08-28  share 0.002623  median 0.001181  x2.2  not right
+  2022-10-16  share 0.001865  median 0.000920  x2.0  not right
+  2022-11-21  share 0.001929  median 0.000907  x2.1  not right
+  2022-12-03  share 0.002115  median 0.000917  x2.3  not right
+  2023-01-13  share 0.001900  median 0.000907  x2.1  not right
+  2023-02-24  share 0.002131  median 0.000907  x2.4  right
+  2023-03-05  share 0.001961  median 0.000907  x2.2  not right
+  2023-03-31  share 0.002019  median 0.000830  x2.4  not right
+  2023-05-17  share 0.002212  median 0.000909  x2.4  not right
+  2023-08-21  share 0.002936  median 0.000963  x3.0  not right
+  2023-08-27  share 0.002177  median 0.001027  x2.1  not right
+  2023-09-29  share 0.002287  median 0.000973  x2.4  not right
+  2023-10-18  share 0.001948  median 0.000937  x2.1  not right
+  2023-11-07  share 0.002250  median 0.001069  x2.1  not right
+  2024-01-01  share 0.002556  median 0.000838  x3.1  not right
+  2024-02-18  share 0.002583  median 0.000992  x2.6  not right
+  2024-03-17  share 0.002266  median 0.001076  x2.1  not right
+  2024-04-18  share 0.002225  median 0.001063  x2.1  not right
+  2024-05-13  share 0.003020  median 0.001093  x2.8  not right
+  2024-07-15  share 0.003382  median 0.001530  x2.2  not right
+  2024-08-27  share 0.003116  median 0.001362  x2.3  not right
+  2024-09-05  share 0.003156  median 0.001509  x2.1  not right
+  2024-09-11  share 0.007693  median 0.001826  x4.2  not right
+  2024-11-05  share 0.005811  median 0.002438  x2.4  not right
+  2024-11-10  share 0.006102  median 0.002698  x2.3  not right
+  2024-11-13  share 0.006588  median 0.003249  x2.0  not right
+  2024-11-26  share 0.012393  median 0.005364  x2.3  not right
+  2025-01-06  share 0.009959  median 0.004616  x2.2  not right
+  2025-01-20  share 0.015751  median 0.005216  x3.0  not right
+  2025-01-27  share 0.012855  median 0.006179  x2.1  not right
+  2025-02-02  share 0.025594  median 0.008929  x2.9  right
+  2025-03-04  share 0.026000  median 0.011397  x2.3  right
+  2025-03-12  share 0.027321  median 0.011689  x2.3  not right
+  2025-04-03  share 0.050620  median 0.014975  x3.4  right
+  2025-04-07  share 0.045484  median 0.017238  x2.6  not right
+  2025-08-01  share 0.029734  median 0.014491  x2.1  right
+  2026-01-17  share 0.014165  median 0.006084  x2.3  not right
+  2026-02-21  share 0.022491  median 0.008374  x2.7  right
+  2026-02-23  share 0.018625  median 0.008533  x2.2  not right
+  2026-02-25  share 0.022699  median 0.008533  x2.7  not right
+  2026-05-01  share 0.011439  median 0.004724  x2.4  not right
+  2026-07-21  share 0.007746  median 0.003648  x2.1  right
+  2026-08-22  share 0.010993  median 0.004817  x2.3  not right
+  2026-08-24  share 0.011329  median 0.004827  x2.3  not right
+
+ count: events found 14 of 73 (19%); spikes right 14 of 116 (12%); verdict: not found (events under 70%, spikes under 50%)
+
+== 2. Outside the rule (python -I extra.py <probe-dir> <raw-dir> data/seed) ==
+opec: spike starting the day before 9 of 52; within 3 days either side 47 of 52; all days with one within 3 days 42%; found by year {2017: [0, 2], 2018: [0, 2], 2019: [0, 2], 2020: [0, 5], 2021: [7, 11], 2022: [6, 11], 2023: [1, 2], 2024: [3, 6], 2025: [5, 11]}
+tariffs: spike starting the day before 5 of 73; within 3 days either side 27 of 73; all days with one within 3 days 20%; found by year {2018: [4, 6], 2019: [1, 2], 2020: [1, 5], 2021: [0, 4], 2022: [1, 5], 2023: [1, 3], 2024: [0, 6], 2025: [4, 28], 2026: [2, 14]}
+opec: days missing from the reply 48; spikes up to the day after the last event (2025-12-02) 229, right 22 (10%); found on the day 20, the day after 2
+tariffs: days missing from the reply 48; spikes up to the day after the last event (2026-10-24) 116, right 14 (12%); found on the day 4, the day after 10
+
+== 3. The hand check: GDELT's article lists (curl, one request each, retried while GDELT answered with its rate-limit notice) (mode=artlist&sort=hybridrel, 250 at most), first ten titles ==
+-- opec_2023-06-04
+250 articles
+   20230604T174500Z khaleejtimes.com | Opec+ cuts oil output to 40 . 46 million barrels per day throughout 2024
+   20230604T174500Z gulfnews.com | Saudi Arabia announces further oil cut of 1 million barrels per day
+   20230605T000000Z thestar.com.my | OPEC+ adjusts output targets for 2024
+   20230604T230000Z china.org.cn | OPEC+ adjusts output targets for 2024
+   20230604T064500Z forexfactory.com | Spotlight Falls on Saudi - Russia Relationship Again
+   20230604T164500Z irishtimes.com | Opec+ attempts to agree oil production cuts in Vienna
+   20230604T210000Z asia.nikkei.com | Saudi Arabia pledges big oil cuts in July as OPEC+ extends deal into 2024 - Nikkei Asia
+   20230604T224500Z euronews.com | OPEC+ : Riyadh to reduce oil output , others to extend previous cuts
+   20230604T040000Z thenews.com.pk | OPEC+ begins meetings that may agree further output cuts : sources
+   20230604T040000Z dunyanews.tv | OPEC+ begins meetings that may agree further output cuts
+-- opec_2026-04-28
+250 articles
+   20260428T181500Z marketscreener.com | What is OPEC+ and how does it affect oil prices ? 
+   20260428T203000Z koat.com | What countries are in OPEC after UAE exit ? 
+   20260428T200000Z wyff4.com | What countries are in OPEC after UAE exit ? 
+   20260428T181500Z al-monitor.com | Explainer - What is OPEC+ and how does it affect oil prices ? 
+   20260428T141500Z timesofindia.indiatimes.com | Heavy blow for oil exporting groups ! UAE to exit OPEC , OPEC+ amid Strait of Hormuz disruptions : What it means
+   20260428T144500Z ewn.co.za | UAE pulls out of OPEC oil cartels citing  national interests  
+   20260428T213000Z sbs.com.au | UAE leaves OPEC : Why this is a blow to the oil producing group but may benefit consumers
+   20260428T143000Z npr.org | The UAE is leaving OPEC on Friday : NPR
+   20260428T141500Z capitalfm.co.ke | United Arab Emirates to quit oil cartel Opec
+   20260428T143000Z prokerala.com | UAE exits OPEC , OPEC+ in big jolt to oil cartel
+-- tariffs_2018-01-23
+250 articles
+   20180123T191500Z natlawreview.com | Trump Admin Taxes Imported Solar Panels
+   20180123T024500Z reuters.com | UPDATE 1 - S . Korea says to complain to WTO about U . S . tariffs on washing machines , solar panels
+   20180123T040000Z in.reuters.com | South Korea says to complain to WTO about U . S . tariffs on washing machines , solar panels
+   20180123T040000Z nasdaq.com | S . Korea says to complain to WTO about U . S . tariffs on washing machines , solar panels
+   20180123T024500Z in.reuters.com | South Korea says to complain to WTO about U . S . tariffs on washers
+   20180123T030000Z reuters.com | South Korea says to complain to WTO about U . S . tariffs on washing machines , solar panels
+   20180123T030000Z uk.reuters.com | South Korea says to complain to WTO about U . S . tariffs on washing machines , solar panels
+   20180123T041500Z straitstimes.com | South Korea to complain to WTO about US tariffs on washing machines , solar panels , East Asia News & Top Stories
+   20180123T051500Z agriculture.com | UPDATE 1 - S . Korea says to complain to WTO about U . S . tariffs on washing machines , solar panels
+   20180123T033000Z 4-traders.com | South Korea says to complain to WTO about U . S . tariffs on washing machines , solar panels
+-- tariffs_2022-03-11
+250 articles
+   20220311T091500Z dailyrecord.co.uk | More than 4m people on Universal Credit urged to claim £144 annual broadband discount
+   20220311T140000Z allafrica.com | Zimbabwe : Covid - 19 Delays Hwange 7 and 8 Commissioning
+   20220311T110000Z newser.com | US , EU , G7 to Revoke Russia Trade Status
+   20220311T154500Z msn.com | Biden seeks to strip Russia of favored trade status
+   20220311T153000Z msn.com | Biden seeks to strip Russia of favored trade status
+   20220311T151500Z msn.com | Biden seeks to strip Russia of favored trade status
+   20220311T183000Z bangkokpost.com | Biden seeks to strip Russia of favored trade status
+   20220311T164500Z digitaljournal.com | Biden seeks to strip Russia of favored trade status
+   20220311T164500Z enca.com | Biden seeks to strip Russia of favored trade status
+   20220311T144500Z kcci.com | Crisis in Ukraine : US , allies revoke Russia  most favored nation  status
+
+== 4. The scripts ==
+-- probe.py
+"""Step 79's probe (docs/steps/gdelt-probe.md): GDELT's daily news spikes against the measured
+OPEC+ decisions and tariff signing days, by the rule fixed before measuring."""
+
+import csv
+import json
+import statistics
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date, timedelta
+
+API = "https://api.gdeltproject.org/api/v2/doc/doc"
+SEED, OUT = sys.argv[1], sys.argv[2]
+START, END = date(2017, 1, 1), date(2026, 11, 30)
+KINDS = {
+    "opec": ("OPEC sourcelang:english", "opec.csv", "day"),
+    "tariffs": ("(tariff OR tariffs) sourcelang:english", "tariffs.csv", "signing_day"),
+}
+
+
+def ask(params: dict[str, str]) -> bytes:
+    url = API + "?" + urllib.parse.urlencode(params)
+    for _ in range(12):
+        time.sleep(6)
+        try:
+            with urllib.request.urlopen(url, timeout=180) as r:
+                body = r.read()
+            if body.lstrip().startswith(b"{"):
+                return body
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+        time.sleep(20)
+    raise RuntimeError(url)
+
+
+def timeline(kind: str, query: str) -> dict[date, tuple[int, int]]:
+    body = ask({"query": query, "mode": "timelinevolraw", "format": "json",
+                "startdatetime": START.strftime("%Y%m%d000000"),
+                "enddatetime": END.strftime("%Y%m%d235959")})
+    open(f"{OUT}/{kind}_timeline.json", "wb").write(body)
+    rows = json.loads(body)["timeline"][0]["data"]
+    return {date.fromisoformat(r["date"][:4] + "-" + r["date"][4:6] + "-" + r["date"][6:8]):
+            (int(r["value"]), int(r["norm"])) for r in rows}
+
+
+def spikes(days: dict[date, tuple[int, int]]) -> tuple[list[tuple[date, float, float]], dict]:
+    share = {d: v / n for d, (v, n) in days.items() if n}
+    out: list[tuple[date, float, float]] = []
+    flags: dict[date, bool] = {}
+    for d in sorted(share):
+        window = [share[d - timedelta(k)] for k in range(1, 29) if d - timedelta(k) in share]
+        med = statistics.median(window) if len(window) >= 21 else 0.0
+        flags[d] = d >= START + timedelta(28) and med > 0 and share[d] >= 2 * med
+        if flags[d] and not flags.get(d - timedelta(1), False):
+            out.append((d, share[d], med))
+    return out, share
+
+
+def run(kind: str) -> None:
+    query, seed, column = KINDS[kind]
+    events = sorted({date.fromisoformat(r[column]) for r in csv.DictReader(open(f"{SEED}/{seed}"))
+                     if START <= date.fromisoformat(r[column]) <= END})
+    days = timeline(kind, query)
+    span = (END - START).days + 1
+    matched = sum(1 for v, _ in days.values() if v > 0)
+    median_count = statistics.median(v for v, _ in days.values()) if days else 0
+    print(f"\n== {kind}: search {query!r} ==")
+    print(f" reply: {len(days)} days, {min(days)} to {max(days)}; days matched {matched} of {span}"
+          f" ({matched / span:.1%}); median matching articles a day {median_count}")
+    if matched < 0.9 * span or median_count < 20:
+        print(" verdict: not measured (the search is under the rule's floor)")
+        return
+    found_spikes, share = spikes(days)
+    starts = {d for d, _, _ in found_spikes}
+    print(f" spikes: {len(found_spikes)}; median share {statistics.median(share.values()):.6f}")
+    per_year: dict[int, int] = {}
+    for d in starts:
+        per_year[d.year] = per_year.get(d.year, 0) + 1
+    print(" spikes per year:", dict(sorted(per_year.items())))
+    print(f"\n events ({len(events)}):")
+    found = 0
+    for e in events:
+        gap = 0 if e in starts else 1 if e + timedelta(1) in starts else None
+        found += gap is not None
+        around = " ".join(f"{share.get(e + timedelta(k), float('nan')):.6f}" for k in (-1, 0, 1))
+        print(f"  {e}  {'found, gap ' + str(gap) if gap is not None else 'not found':<16}"
+              f" share before/day/after {around}")
+    print(f"\n spikes ({len(found_spikes)}):")
+    right = 0
+    ev = set(events)
+    for d, s, m in found_spikes:
+        ok = d in ev or d - timedelta(1) in ev
+        right += ok
+        print(f"  {d}  share {s:.6f}  median {m:.6f}  x{s / m:.1f}  {'right' if ok else 'not right'}")
+    fe, fs = found / len(events), right / len(found_spikes) if found_spikes else 0.0
+    bars = []
+    if fe < 0.7:
+        bars.append("events under 70%")
+    if fs < 0.5:
+        bars.append("spikes under 50%")
+    print(f"\n count: events found {found} of {len(events)} ({fe:.0%}); spikes right {right} of"
+          f" {len(found_spikes)} ({fs:.0%}); verdict: "
+          f"{'found' if not bars else 'not found (' + ', '.join(bars) + ')'}")
+
+
+if __name__ == "__main__":
+    print(f"Step 79's probe, run {date.today()}, {API}, {START} to {END}")
+    for k in KINDS:
+        run(k)
+-- extra.py
+"""Step 79, outside the rule: the date check over all events, found by year, and spikes within
+three days either side against the share of all days that have one."""
+import csv
+import json
+import sys
+from datetime import date, timedelta
+
+sys.path.insert(0, sys.argv[1])
+sys.argv = [sys.argv[0], sys.argv[3], sys.argv[2]]
+import probe  # noqa: E402
+
+for kind, (q, seed, col) in probe.KINDS.items():
+    rows = json.load(open(f"{probe.OUT}/{kind}_timeline.json"))["timeline"][0]["data"]
+    days = {date(int(r["date"][:4]), int(r["date"][4:6]), int(r["date"][6:8])):
+            (int(r["value"]), int(r["norm"])) for r in rows}
+    sp, _ = probe.spikes(days)
+    starts = {d for d, _, _ in sp}
+    ev = sorted({date.fromisoformat(r[col]) for r in csv.DictReader(open(f"{probe.SEED}/{seed}"))
+                 if probe.START <= date.fromisoformat(r[col]) <= probe.END})
+    near = lambda d: any(d + timedelta(k) in starts for k in range(-3, 4))  # noqa: E731
+    span = [probe.START + timedelta(28 + i) for i in range((probe.END - probe.START).days - 27)]
+    by: dict[int, list[int]] = {}
+    for e in ev:
+        by.setdefault(e.year, [0, 0])
+        by[e.year][1] += 1
+        by[e.year][0] += e in starts or e + timedelta(1) in starts
+    print(f"{kind}: spike starting the day before {sum(e - timedelta(1) in starts for e in ev)}"
+          f" of {len(ev)}; within 3 days either side {sum(map(near, ev))} of {len(ev)};"
+          f" all days with one within 3 days {sum(map(near, span)) / len(span):.0%};"
+          f" found by year {by}")
+
+for kind, (q, seed, col) in probe.KINDS.items():
+    rows = json.load(open(f"{probe.OUT}/{kind}_timeline.json"))["timeline"][0]["data"]
+    days = {date(int(r["date"][:4]), int(r["date"][4:6]), int(r["date"][6:8])):
+            (int(r["value"]), int(r["norm"])) for r in rows}
+    sp, _ = probe.spikes(days)
+    starts = {d for d, _, _ in sp}
+    ev = sorted({date.fromisoformat(r[col]) for r in csv.DictReader(open(f"{probe.SEED}/{seed}"))
+                 if probe.START <= date.fromisoformat(r[col]) <= probe.END})
+    last = ev[-1] + timedelta(1)
+    inside = [d for d in starts if d <= last]
+    right = sum(d in ev or d - timedelta(1) in ev for d in inside)
+    gap0 = sum(e in starts for e in ev)
+    gap1 = sum(e not in starts and e + timedelta(1) in starts for e in ev)
+    print(f"{kind}: days missing from the reply {(probe.END - probe.START).days + 1 - len(days)};"
+          f" spikes up to the day after the last event ({last}) {len(inside)}, right {right}"
+          f" ({right / len(inside):.0%}); found on the day {gap0}, the day after {gap1}")

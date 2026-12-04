@@ -11,6 +11,22 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-04: Six domains viewers feel, after Open Prices and China, by the owner
+
+**What:** after Open Prices and China's kinds of food, six domains, one step each and in this
+order: (1) folk market sayings, graded on the S&P 500's own closes ("Sell in May", the Santa
+Claus rally, the January barometer, the Super Bowl indicator, the presidential cycle); (2) the
+30-year mortgage rate (Freddie Mac's weekly rate, FRED `MORTGAGE30US`) after Fed decisions;
+(3) what people pay for fuel and heating: US weekly pump prices for petrol and diesel (EIA),
+the UK's Ofgem price cap as a scheduled event, German pump prices (Tankerkönig, free key);
+(4) chocolate, sugar and orange juice, from futures, their contract rolls handled; (5) jobs for
+the person: the unemployment rate after layoff news; (6) big sports and cultural events (the
+World Cup, the Olympics), expected to show little. The owner first chose the first three in this
+order, then all six. **Why:** the project forecasts mostly what traders watch (yields, the dollar,
+indexes) and reaches what a viewer pays through stand-ins (a gasoline fund, homebuilders); these
+are the things a viewer feels or talks about, and the sayings are the fortune teller's own
+content, needing no new source. **Retires:** nothing. **Where:** each domain's spec, when written.
+
 ## 2026-12-04: Open Prices and China's kinds of food after GDELT, by the owner
 
 **What:** after step 79 (GDELT), two steps, in this order: a probe of Open Prices (Open Food
