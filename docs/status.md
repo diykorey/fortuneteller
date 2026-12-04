@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 78: DBnomics for the food baskets' missing detail** ([the spec](steps/dbnomics.md)), done
+2026-12-04. No gap closed: Germany has 60 food and drink products, but only from 2015; China 11
+kinds, 2025-02 to 2026-02; nothing Swiss of its own. China's statistics bureau's new data
+platform answers, with eggs monthly from 1995 to 2026-10: a route for a later step.
+
 **Step 75: the USDA's food forecasts** ([the spec](steps/usda-food-forecasts.md)), done 2026-12-03.
 Its ranges a year ahead, as first published, held 69 of 440; the current method's 444 of 498,
 mostly worked out afterwards. The page's US part now shows each of the 22 groups' forecast for
@@ -114,9 +119,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 78: DBnomics for the food baskets' missing detail** ([the spec](steps/dbnomics.md)): a
-  probe for China's kinds of food, Germany's products and Switzerland's detail. Next: the spec's
-  review, then the probe.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -236,7 +238,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 79's spec: the GDELT probe; then step 60 after the 2027-01-31 gate.
+Step 79's spec: the GDELT probe; then Open Prices, then China's kinds of food from NBS's new
+platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
