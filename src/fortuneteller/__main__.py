@@ -3295,6 +3295,46 @@ def week_watch(today: date, cache_dir: Path) -> list[dict[str, object]]:
 SCOREBOARD_DATA_MARK = "__SCOREBOARD_DATA__"
 PREDICTS_DATA_MARK = "__PREDICTS_DATA__"
 
+# Step 80 (docs/steps/new-page.md): each market's region, the page's top row of chips. A market
+# missing here stops the page from being written, so none falls into a region by default.
+REGIONS = {
+    **dict.fromkeys(("BTC", "ETH", "GC / XAU", "BRN", "KC", "CORN", "WEAT", "SOYB"), "world"),
+    **dict.fromkeys(
+        (
+            "SPY / ES",
+            "COMP",
+            "UST10Y / ZN",
+            "UST5Y / ZF",
+            "UST2Y / ZT",
+            "DXY",
+            "VIX",
+            "T5YIE",
+            "ITA",
+            "ITB",
+            "XLE",
+            "XLU",
+            "UGA",
+            "UNG",
+            "COIN",
+            "ALL",
+            "US home prices",
+        ),
+        "us",
+    ),
+    **dict.fromkeys(("EURUSD", "SX5E", "SXXP"), "euro"),
+    "DAX": "germany",
+    **dict.fromkeys(("GBPUSD", "UKX"), "uk"),
+    **dict.fromkeys(("USDCAD", "TSX"), "canada"),
+    **dict.fromkeys(("USDCHF", "SMI"), "switzerland"),
+    **dict.fromkeys(("USDCNY", "SHCOMP"), "china"),
+    **dict.fromkeys(("USDJPY", "NKY"), "japan"),
+}
+
+
+def unplaced(markets: Iterable[str]) -> list[str]:
+    """The markets with no region in ``REGIONS``, sorted; the page is not written while any is."""
+    return sorted({m for m in markets if m not in REGIONS})
+
 
 # Steps 49 and 50, our guesses and the guess ledger (docs/steps/our-guesses.md,
 # docs/steps/guess-ledger.md): the Subscription LLM's guesses from the day's news, up to 50 an
@@ -4968,6 +5008,17 @@ def _scoreboard(_args: argparse.Namespace) -> int:
         "written": data.get("written"),
         **stated_forecasts(con, data, today, predicts / "forecasts.csv"),
     }
+    markets, stated = data.get("markets", []), told["stated"]
+    assert isinstance(markets, list) and isinstance(stated, list)
+    shown_markets = [str(m) for m in markets] + [str(s["market"]) for s in stated]
+    for name in ("front.csv", "our-guesses.csv"):
+        if (predicts / name).exists():
+            shown_markets += [r["market"] for r in _read_rows(predicts / name)]
+    missing = unplaced(shown_markets)
+    if missing:
+        print(f"scoreboard: no region for {', '.join(missing)}; add it to REGIONS", file=sys.stderr)
+        return 1
+    told["regions"] = REGIONS
     shown = json.dumps(told, ensure_ascii=False).replace("<", "\\u003c")
     template = files("fortuneteller").joinpath("predicts.html").read_text()
     (predicts / "index.html").write_text(template.replace(PREDICTS_DATA_MARK, shown))
