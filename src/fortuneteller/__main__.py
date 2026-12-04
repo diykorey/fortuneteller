@@ -4485,13 +4485,13 @@ STATS_KEYS = (
 # was made and the day it was decided, never added to another kind.
 CAME_TRUE, DID_NOT = "came true", "did not"
 KIND_WORDS = {
-    "News guesses": "Guesses drawn each evening from the day's news, for fun.",
-    "Grounded guesses": "Guesses from the same news that also look at how markets moved after"
+    "Quick guesses from the news": "Guesses drawn each evening from the day's news, for fun.",
+    "Guesses checked against the past": "Guesses from the same news that also look at how markets moved after"
     " past events of the kind.",
-    "Stated forecasts": "Long-run forecasts that held on years of past data before they were"
+    "Long-run forecasts": "Long-run forecasts that held on years of past data before they were"
     " stated.",
-    "Food basket": "Food prices a year ahead, for the foods whose past held up.",
-    "Live calls": "Calls on a market, made on the day a scheduled report such as inflation or"
+    "Food prices": "Food prices a year ahead, for the foods whose past held up.",
+    "Report-day calls": "Calls on a market, made on the day a scheduled report such as inflation or"
     " jobs comes out, and judged at that day's close, so both charts show the same days.",
 }
 
@@ -4589,7 +4589,7 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         + legend1
         + chart1
         + voided
-        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Made</th>"
+        + "<details><summary>Show the numbers in a table</summary><div class='wide'><table><tr><th>Made</th>"
         "<th>Came true</th><th>Did not</th><th>Still waiting</th></tr>"
         + rows1
         + "</table></div></details>"
@@ -4641,7 +4641,12 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         "<p class='legend'><span class='key dot'></span>share right that day"
         " <span class='key line'></span>share right, all days so far</p>"
         + chart2
-        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Outcome known</th>"
+        + (
+            "<p class='meta'>Few are checked yet, so this chart is mostly empty.</p>"
+            if sum(a + b for _, a, b, _ in bars) < 30
+            else ""
+        )
+        + "<details><summary>Show the numbers in a table</summary><div class='wide'><table><tr><th>Outcome known</th>"
         "<th>Right that day</th><th>Right so far</th></tr>"
         + rows2
         + "</table></div></details></section>"
@@ -4839,11 +4844,11 @@ def stated_forecasts(
         if c.get("direction")
     ]
     kinds = [
-        ("News guesses", guesses),
-        ("Grounded guesses", [g for g in ledger if g["guesser"] == "grounded"]),
-        ("Stated forecasts", rows),
-        ("Food basket", kept),
-        ("Live calls", live),
+        ("Quick guesses from the news", guesses),
+        ("Guesses checked against the past", [g for g in ledger if g["guesser"] == "grounded"]),
+        ("Long-run forecasts", rows),
+        ("Food prices", kept),
+        ("Report-day calls", live),
     ]
     write_stats(
         kept_path.parent / "stats" / "index.html",

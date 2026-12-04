@@ -138,7 +138,13 @@ numbers" headings unclear; those are left for the owner.
 hidden, "too few to judge" under 30, the reader's four answers, no sideways scroll. Not quite as
 expected on the reader: the full page was read three times, with fixes after the first two, one
 round more than the expected outcome allowed. The owner approved steps 1 and 2's words
-2026-12-04; step 3's are asked.
+2026-12-04, and left step 3's to a choice among options, made 2026-12-04: the kinds named Quick
+guesses from the news, Guesses checked against the past, Long-run forecasts, Food prices and
+Report-day calls; "Of the k we could check, we got r right. Always guessing the market's usual way
+would have got about x right."; "Too early to tell: k checked, 30 needed."; Today's date line
+"*day*: our picks of the day. All *n* guesses are under History."; "Show *m* more"; the chart
+tables under "Show the numbers in a table", and a note under a mostly empty chart. Remeasured
+after: 240 views, none wider than its frame.
 
 **In plain words:** the new page has its countries and its tabs. Today shows the guesses we
 chose, four at a time; History every guess we made, by day or by market, with its grade once
