@@ -227,6 +227,113 @@ def load_company_bars(
     return counts, failed
 
 
+# Step 77 (docs/steps/second-sources.md): each market's second source, checked against Yahoo's
+# closes on the releases of 2025-01-01 to 2026-11-30 by the moves whose way it would flip.
+SECOND_SOURCES = {
+    "SPY / ES": "fred:SP500",
+    "COMP": "fred:NASDAQCOM",
+    "VIX": "fred:VIXCLS",
+    **{
+        f: f"nasdaq:{f}" for f in ("ITA", "XLE", "CORN", "WEAT", "SOYB", "UGA", "UNG", "XLU", "ITB")
+    },
+    "COIN": "nasdaq:COIN",
+    "ALL": "nasdaq:ALL",
+    "BTC": "kraken:XBTUSD",
+    "ETH": "kraken:ETHUSD",
+    **{p: f"frankfurter:{p}" for p in ("EURUSD", "GBPUSD", "USDJPY", "USDCAD", "USDCHF")},
+}
+NASDAQ_COMPANIES = ("COIN", "ALL")
+# Whether each source's documented close is the market's: the official close, the UTC day; the
+# ECB's rates are fixed at about 14:10 Frankfurt, not 00:00 London.
+SAME_MOMENT = {"fred": True, "nasdaq": True, "kraken": True, "frankfurter": False}
+CHECK_FROM = date(2025, 1, 1)
+CHECK_TO = date(2026, 11, 30)
+SECOND_FETCH_FROM = date(2024, 12, 1)
+
+
+def second_closes(source: str, api_key: str, today: date) -> list[DailyClosingPrice]:
+    """A second source's closes from 2024-12-01, in the market's own way."""
+    name, code = source.split(":")
+    if name == "fred":
+        return [
+            DailyClosingPrice(d, v)
+            for d, v in sources.parse_series(sources.fetch_series(api_key, code))
+            if d >= SECOND_FETCH_FROM
+        ]
+    if name == "nasdaq":
+        asset = "stocks" if code in NASDAQ_COMPANIES else "etf"
+        payload = sources.fetch_nasdaq_history(code, asset, SECOND_FETCH_FROM, today)
+        return sources.parse_nasdaq_history(payload)
+    if name == "kraken":
+        return sources.parse_kraken_daily(sources.fetch_kraken_daily(code))
+    currency = code[3:] if code.startswith("USD") else code[:3]
+    return sources.parse_frankfurter(sources.fetch_frankfurter(currency, SECOND_FETCH_FROM), code)
+
+
+@dataclass(frozen=True)
+class SecondCheck:
+    """One market's second source against Yahoo's closes in the window."""
+
+    shared: int
+    equal: int
+    median_gap: float
+    largest_gap: float
+    moves: int
+    flips: int
+    missing: int
+
+    @property
+    def flips_allowed(self) -> int:
+        return max(1, self.moves // 100)
+
+
+def second_source_check(
+    instrument: str,
+    yahoo: Sequence[DailyClosingPrice],
+    second: Sequence[DailyClosingPrice],
+    events: Iterable[EventInstance],
+) -> SecondCheck:
+    """Each release's move worked out again with the second source's reaction close in Yahoo's
+    place, a *way flip* when its sign differs (zero against either counts, both zero does not);
+    and the two sources' closes compared day by day, a gap in percent of Yahoo's."""
+    series = MVP_PRICE_SERIES[instrument]
+    theirs = {c.day: c.price for c in second}
+    # Equal to the cent, or to 0.0001 for a currency.
+    tolerance = 0.00005 if SECOND_SOURCES[instrument].startswith("frankfurter") else 0.005
+    gaps: list[float] = []
+    equal = 0
+    for c in yahoo:
+        if CHECK_FROM <= c.day <= CHECK_TO and c.day in theirs:
+            gaps.append(abs(theirs[c.day] / c.price - 1) * 100)
+            equal += abs(theirs[c.day] - c.price) < tolerance
+    moves = flips = missing = 0
+    for event in events:
+        if not CHECK_FROM <= event.event_ts.date() <= CHECK_TO:
+            continue
+        pair = closing_price_before_after(yahoo, first_reaction_day(event, series))
+        if isinstance(pair, str):
+            continue
+        before, after = pair
+        if after.day not in theirs:
+            missing += 1
+            continue
+        ours = release_move(before, after, series.unit)
+        swapped = release_move(before, DailyClosingPrice(after.day, theirs[after.day]), series.unit)
+        moves += 1
+        # Rounded to six decimals, as release_move's basis points are: Yahoo's 63.6399993 for
+        # 63.64 must not turn a flat day into a rise (step 57, R9).
+        flips += _way(round(ours, 6)) != _way(round(swapped, 6))
+    return SecondCheck(
+        shared=len(gaps),
+        equal=equal,
+        median_gap=median(gaps) if gaps else math.nan,
+        largest_gap=max(gaps, default=math.nan),
+        moves=moves,
+        flips=flips,
+        missing=missing,
+    )
+
+
 # Step 2 — each instrument's move around each release, into observations.
 
 

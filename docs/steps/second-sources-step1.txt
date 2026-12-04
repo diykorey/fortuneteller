@@ -1,0 +1,167 @@
+Step 77, step 1: the check. Evidence, 2026-12-04.
+
+1. `uv run fortuneteller second-sources` on the store as of 2026-12-04 01:25 EET (tab-separated):
+
+releases 2025-01-01 to 2026-11-30; gaps in % of Yahoo's close
+market	source	shared	equal	median gap	largest gap	moves	flips	missing	verdict
+SPY / ES	fred:SP500	479	479	0.000	0.000	5068	0	0	passes
+COMP	fred:NASDAQCOM	479	459	0.000	0.000	5068	0	0	passes
+VIX	fred:VIXCLS	482	481	0.000	12.813	5068	0	0	passes
+ITA	nasdaq:ITA	479	479	0.000	0.002	5068	0	0	passes
+XLE	nasdaq:XLE	479	479	0.000	0.000	5068	0	0	passes
+CORN	nasdaq:CORN	479	476	0.000	0.029	5068	0	0	passes
+WEAT	nasdaq:WEAT	479	477	0.000	0.115	5068	0	0	passes
+SOYB	nasdaq:SOYB	479	471	0.000	0.082	5068	4	0	passes
+UGA	nasdaq:UGA	479	475	0.000	0.009	5068	2	0	passes
+UNG	nasdaq:UNG	479	479	0.000	0.000	5068	0	0	passes
+XLU	nasdaq:XLU	479	479	0.000	0.000	5068	0	0	passes
+ITB	nasdaq:ITB	479	476	0.000	0.006	5068	0	0	passes
+COIN	nasdaq:COIN	479	477	0.000	0.005	5068	0	0	passes
+ALL	nasdaq:ALL	479	479	0.000	0.000	5068	0	0	passes
+BTC	kraken:XBTUSD	499	2	0.016	0.356	5068	8	0	passes
+ETH	kraken:ETHUSD	499	2	0.021	0.334	5068	3	0	passes
+EURUSD	frankfurter:EURUSD	489	7	0.160	1.727	4939	829	128	fails: moment, flips
+GBPUSD	frankfurter:GBPUSD	489	2	0.166	1.217	4939	738	128	fails: moment, flips
+USDJPY	frankfurter:USDJPY	489	1	0.216	2.262	4939	933	128	fails: moment, flips
+USDCAD	frankfurter:USDCAD	489	8	0.111	1.010	4939	859	128	fails: moment, flips
+USDCHF	frankfurter:USDCHF	489	11	0.192	1.971	4939	1207	128	fails: moment, flips
+
+1a. The first run, the same command before moves were rounded to six decimals (the amendment of
+    2026-12-04), the same store, as printed; the columns as above:
+
+SPY / ES fred:SP500 479 479 0.000 0.000 5068 0 0 passes
+COMP fred:NASDAQCOM 479 459 0.000 0.000 5068 0 0 passes
+VIX fred:VIXCLS 482 481 0.000 12.813 5068 30 0 passes
+ITA nasdaq:ITA 479 479 0.000 0.002 5068 0 0 passes
+XLE nasdaq:XLE 479 479 0.000 0.000 5068 18 0 passes
+CORN nasdaq:CORN 479 476 0.000 0.029 5068 130 0 fails: flips
+WEAT nasdaq:WEAT 479 477 0.000 0.115 5068 65 0 fails: flips
+SOYB nasdaq:SOYB 479 471 0.000 0.082 5068 199 0 fails: flips
+UGA nasdaq:UGA 479 475 0.000 0.009 5068 8 0 passes
+UNG nasdaq:UNG 479 479 0.000 0.000 5068 103 0 fails: flips
+XLU nasdaq:XLU 479 479 0.000 0.000 5068 94 0 fails: flips
+ITB nasdaq:ITB 479 476 0.000 0.006 5068 39 0 passes
+COIN nasdaq:COIN 479 477 0.000 0.005 5068 0 0 passes
+ALL nasdaq:ALL 479 479 0.000 0.000 5068 6 0 passes
+BTC kraken:XBTUSD 499 2 0.016 0.356 5068 8 0 passes
+ETH kraken:ETHUSD 499 2 0.021 0.334 5068 3 0 passes
+EURUSD frankfurter:EURUSD 489 7 0.160 1.727 4939 829 128 fails: moment, flips
+GBPUSD frankfurter:GBPUSD 489 2 0.166 1.217 4939 738 128 fails: moment, flips
+USDJPY frankfurter:USDJPY 489 1 0.216 2.262 4939 928 128 fails: moment, flips
+USDCAD frankfurter:USDCAD 489 8 0.111 1.010 4939 859 128 fails: moment, flips
+USDCHF frankfurter:USDCHF 489 11 0.192 1.971 4939 1207 128 fails: moment, flips
+
+
+2. The hand check, `uv run python ss_hand.py` (below): the first and last release in the
+   window for three markets, read off the store and each source's reply.
+
+SPY / ES | fred:SP500 | Jobless claims 2025-01-02 13:30 UTC | before 2024-12-31 5881.6299 | reaction 2025-01-02: Yahoo 5868.5498, second 5868.5500 | moves -0.2224% -0.2224% | ways same
+SPY / ES | fred:SP500 | CPI / inflation surprise 2026-11-30 13:00 UTC | before 2026-11-27 7297.4902 | reaction 2026-11-30: Yahoo 7344.7300, second 7344.7300 | moves +0.6473% +0.6473% | ways same
+XLE | nasdaq:XLE | Jobless claims 2025-01-02 13:30 UTC | before 2024-12-31 42.8300 | reaction 2025-01-02: Yahoo 43.3300, second 43.3300 | moves +1.1674% +1.1674% | ways same
+XLE | nasdaq:XLE | CPI / inflation surprise 2026-11-30 13:00 UTC | before 2026-11-27 61.6700 | reaction 2026-11-30: Yahoo 62.2200, second 62.2200 | moves +0.8918% +0.8918% | ways same
+BTC | kraken:XBTUSD | Jobless claims 2025-01-02 13:30 UTC | before 2025-01-01 94419.7578 | reaction 2025-01-02: Yahoo 96886.8750, second 96805.2000 | moves +2.6129% +2.5264% | ways same
+BTC | kraken:XBTUSD | CPI / inflation surprise 2026-11-30 13:00 UTC | before 2026-11-27 59866.3711 | reaction 2026-11-30: Yahoo 59535.6602, second 59538.0000 | moves -0.5524% -0.5485% | ways same
+
+3. Where the closes differ, `uv run python ss_why.py` (below): each day a market's two closes
+   differ by a cent or more, and each reaction day on which a move flips (COMP's 20 days,
+   each under 0.001% apart, counted with the first three shown), run with FRED's key loaded:
+
+VIX differs 2026-02-06 20.37 17.76
+SOYB differs 2025-03-06 21.51 21.505
+SOYB differs 2025-03-07 21.52 21.515
+SOYB differs 2025-03-20 21.29 21.285
+SOYB differs 2025-04-03 21.37 21.365
+SOYB differs 2025-04-23 21.7 21.695
+SOYB differs 2025-05-15 21.78 21.775
+SOYB differs 2026-04-20 24.54 24.52
+SOYB differs 2026-06-24 24.09 24.085
+SOYB flip on 2026-04-20 before 24.52 Yahoo 24.54 second 24.52
+UGA differs 2025-06-30 60.22 60.215
+UGA differs 2025-10-06 63.58 63.575
+UGA differs 2026-05-01 119.22 119.215
+UGA differs 2026-11-24 113.93 113.925
+UGA flip on 2025-08-11 before 61.86 Yahoo 61.86 second 61.8564
+
+COMP: 20 days differ; the first three:
+COMP differs 2025-02-24 19286.9297 19286.92
+COMP differs 2025-03-26 17899.0195 17899.01
+COMP differs 2025-05-13 19010.0898 19010.08
+
+4. The runner (a GitHub ubuntu-latest machine, as the evening's loads), 2026-12-04, from a
+   workflow run once on this pull request and removed before merge; each reply's start:
+
+== Nasdaq XLE
+{"data":{"symbol":"XLE","totalRecords":8,"tradesTable":{"asOf":null,"headers":{"date":"Date","close":"Close/Last","volume":"Volume","open":"Open","high":"High","low":"Low"},"rows":[{"date":"12/02/2026
+HTTP 200
+== Nasdaq COIN
+{"data":{"symbol":"COIN","totalRecords":8,"tradesTable":{"asOf":null,"headers":{"date":"Date","close":"Close/Last","volume":"Volume","open":"Open","high":"High","low":"Low"},"rows":[{"date":"12/02/202
+HTTP 200
+== Kraken XBTUSD
+{"error":[],"result":{"XXBTZUSD":[[1796083200,"59538.0","61457.4","59200.1","59636.3","60465.4","5096.52093715",161435],[1796169600,"59636.3","60682.3","58719.9","58865.8","59574.1","3581.68444325",12
+HTTP 200
+== Frankfurter EUR
+{"amount":1.0,"base":"USD","start_date":"2026-11-30","end_date":"2026-12-03","rates":{"2026-11-30":{"EUR":0.91794},"2026-12-01":{"EUR":0.91684},"2026-12-02":{"EUR":0.92115},"2026-12-03":{"EUR":0.92362
+HTTP 200
+== FRED (no key: a 400 asking for one is an answer)
+{"error_code":400,"error_message":"Bad Request.  Variable api_key is not set.  Read https:\/\/fred.stlouisfed.org\/docs\/api\/api_key.html for more information."}
+HTTP 400
+
+
+5. Tests: `uv run pytest -q tests/test_second_sources.py`: 5 passed in 0.47s
+
+6. The scripts.
+
+ss_hand.py:
+
+"""Step 77's hand check: the first and last release in the window for three markets, read off
+the store and each second source's reply, with no code of the check's own but the pairing."""
+from datetime import datetime
+from fortuneteller import db, flows, sources, study
+
+con = db.get_connection()
+events = sorted(
+    (e for f in flows.EVENT_FLOWS for e in flows.stored_events(f, con=con)
+     if study.CHECK_FROM <= e.event_ts.date() <= study.CHECK_TO),
+    key=lambda e: e.event_ts,
+)
+today = datetime.now(sources.NEW_YORK).date()
+import os
+for market in ("SPY / ES", "XLE", "BTC"):
+    source = study.SECOND_SOURCES[market]
+    theirs = {c.day: c.price for c in study.second_closes(source, os.environ["FT_FRED_API_KEY"], today)}
+    rows = con.execute(
+        "SELECT day, close FROM daily_bars WHERE instrument = ? AND isodow(day) < 6 ORDER BY day",
+        [market]).fetchall()
+    yahoo = [sources.DailyClosingPrice(d, c) for d, c in rows]
+    for e in (events[0], events[-1]):
+        series = study.MVP_PRICE_SERIES[market]
+        before, after = study.closing_price_before_after(yahoo, study.first_reaction_day(e, series))
+        s = theirs[after.day]
+        ours, swapped = after.price / before.price - 1, s / before.price - 1
+        print(f"{market} | {source} | {e.event_type} {e.event_ts:%Y-%m-%d %H:%M} UTC | before {before.day} {before.price:.4f}"
+              f" | reaction {after.day}: Yahoo {after.price:.4f}, second {s:.4f}"
+              f" | moves {ours*100:+.4f}% {swapped*100:+.4f}% | ways {'same' if (ours>0)==(swapped>0) else 'FLIP'}")
+
+ss_why.py:
+
+import os
+from datetime import datetime
+from fortuneteller import db, flows, sources, study
+con = db.get_connection()
+today = datetime.now(sources.NEW_YORK).date()
+ev = [e for f in flows.EVENT_FLOWS for e in flows.stored_events(f, con=con)
+      if study.CHECK_FROM <= e.event_ts.date() <= study.CHECK_TO]
+for m in ("VIX", "COMP", "SOYB", "UGA"):
+    th = {c.day: c.price for c in study.second_closes(study.SECOND_SOURCES[m], os.environ["FT_FRED_API_KEY"], today)}
+    y = study.stored_closes(m, con=con)
+    for c in y:
+        if study.CHECK_FROM <= c.day <= study.CHECK_TO and c.day in th and abs(th[c.day] - c.price) >= 0.005:
+            print(m, "differs", c.day, round(c.price, 4), th[c.day])
+    seen = set()
+    for e in ev:
+        p = study.closing_price_before_after(y, study.first_reaction_day(e, study.MVP_PRICE_SERIES[m]))
+        if isinstance(p, str) or p[1].day not in th: continue
+        b, a = p
+        o, s = round(a.price / b.price - 1, 6), round(th[a.day] / b.price - 1, 6)
+        if ((o > 0) - (o < 0)) != ((s > 0) - (s < 0)) and a.day not in seen:
+            seen.add(a.day); print(m, "flip on", a.day, "before", round(b.price, 4), "Yahoo", round(a.price, 4), "second", th[a.day])
