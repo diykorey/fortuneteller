@@ -11,6 +11,20 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-04: Open Prices and China's kinds of food after GDELT, by the owner
+
+**What:** after step 79 (GDELT), two steps, in this order: a probe of Open Prices (Open Food
+Facts's shop prices, sent in by shoppers with a receipt or price-tag photo, ODbL) for an example
+shop price beside Germany's, Switzerland's and the UK's kinds of food; then China's kinds of food
+from the statistics bureau's new data platform, shown with the year's change, no forecast until
+30 spans are called. Chosen over doing either before GDELT, or neither. Of the other sources the
+owner sent on 2026-12-04, WFP's prices (HDX, and its Kaggle copy) cover none of the six countries
+but China, to 2020; the World Bank's diet costs, Our World in Data's charts, FAO's Data Lab and a
+DataBazaar upload add nothing the baskets can use. **Why:** both close a ✗ in
+[the checklist](extending.md#a-new-countrys-food-basket-the-checklist), and step 78 found the
+route for China ([results](steps/dbnomics.md#results)); GDELT was chosen first. **Retires:**
+nothing. **Where:** [step 78](steps/dbnomics.md), the checklist's notes b, e and f.
+
 ## 2026-12-04: Second price sources before DBnomics and GDELT, by the owner
 
 **What:** the next three steps, in the owner's order of 2026-12-03 ("the best and most logical
