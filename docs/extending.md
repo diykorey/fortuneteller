@@ -138,7 +138,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
   *2026-12-04* ([step 78](steps/dbnomics.md)): DBnomics's copy has 11 kinds of food, but only
   2025-02 to 2026-02. **Possible:** NBS's new data platform (the route econ-data-harvester uses)
   answered the laptop with the national eggs index monthly, 1995-01 to 2026-10, unbroken; 23
-  spans called, 30 needed. A later step could read the kinds of food from it.
+  spans called, 30 needed. Only eggs was read; a later step could read the other kinds from it.
 
 ## Checking the change
 
