@@ -1566,3 +1566,99 @@ def parse_ers_changes(payload: bytes) -> dict[tuple[str, int], float]:
         except ValueError:
             continue
     return out
+
+
+# Step 77 (docs/steps/second-sources.md): a second free source of a market's closes, for the days
+# Yahoo fails to send. FRED's are read through fetch_series; these are the other three.
+NASDAQ_HISTORY_URL = "https://api.nasdaq.com/api/quote/{symbol}/historical?{query}"
+KRAKEN_DAILY_URL = "https://api.kraken.com/0/public/OHLC?pair={pair}&interval=1440"
+FRANKFURTER_URL = "https://api.frankfurter.dev/v1/{start}..?from=USD&to={currency}"
+
+
+class SecondSourceError(RuntimeError):
+    pass
+
+
+def _second_get(url: str, what: str, timeout: float) -> bytes:
+    request = urllib.request.Request(url, headers={**BROWSER_HEADERS, "Accept": "application/json"})
+    try:
+        return _ask(request, timeout, what)
+    except urllib.error.HTTPError as exc:
+        raise SecondSourceError(f"{what}: HTTP {exc.code}") from None
+    except urllib.error.URLError as exc:
+        raise SecondSourceError(f"{what} failed: {exc.reason}") from None
+    except NETWORK_FAILURE as exc:
+        raise SecondSourceError(f"{what} failed: {exc}") from None
+
+
+def fetch_nasdaq_history(
+    symbol: str, asset: str, start: date, end: date, timeout: float = 60.0
+) -> bytes:
+    """Nasdaq's daily history of a fund (``asset`` "etf") or a company ("stocks")."""
+    query = urllib.parse.urlencode(
+        {"assetclass": asset, "fromdate": start, "todate": end, "limit": 9999}
+    )
+    return _second_get(
+        NASDAQ_HISTORY_URL.format(symbol=symbol, query=query), f"Nasdaq {symbol}", timeout
+    )
+
+
+def parse_nasdaq_history(payload: bytes) -> list[DailyClosingPrice]:
+    """Closes by day, oldest first, from Nasdaq's "12/02/2026" and "63.64" or "$108.10"."""
+    try:
+        rows = json.loads(payload)["data"]["tradesTable"]["rows"]
+        closes = [
+            DailyClosingPrice(
+                datetime.strptime(row["date"], "%m/%d/%Y").date(),
+                float(row["close"].replace("$", "").replace(",", "")),
+            )
+            for row in rows
+        ]
+    except MALFORMED_REPLY as exc:
+        raise SecondSourceError(f"Nasdaq sent an unexpected reply: {exc!r}") from None
+    return sorted(closes, key=lambda c: c.day)
+
+
+def fetch_kraken_daily(pair: str, timeout: float = 30.0) -> bytes:
+    """Kraken's daily candles of ``pair``: its last 721 UTC days, today's still open."""
+    return _second_get(KRAKEN_DAILY_URL.format(pair=pair), f"Kraken {pair}", timeout)
+
+
+def parse_kraken_daily(payload: bytes) -> list[DailyClosingPrice]:
+    """Each candle's close on its UTC day, the day it opens at 00:00 UTC, oldest first."""
+    try:
+        document = json.loads(payload)
+        if document["error"]:
+            raise SecondSourceError(f"Kraken returned an error: {document['error']}")
+        (candles,) = [v for k, v in document["result"].items() if k != "last"]
+        return [
+            DailyClosingPrice(datetime.fromtimestamp(int(c[0]), UTC_ZONE).date(), float(c[4]))
+            for c in candles
+        ]
+    except MALFORMED_REPLY as exc:
+        raise SecondSourceError(f"Kraken sent an unexpected reply: {exc!r}") from None
+
+
+def fetch_frankfurter(currency: str, start: date, timeout: float = 60.0) -> bytes:
+    """The ECB's reference rates of ``currency`` per US dollar, each working day from ``start``."""
+    return _second_get(
+        FRANKFURTER_URL.format(start=start, currency=currency), f"Frankfurter {currency}", timeout
+    )
+
+
+def parse_frankfurter(payload: bytes, pair: str) -> list[DailyClosingPrice]:
+    """A pair's rates in its own way: ``USDJPY`` yen per dollar, ``EURUSD`` dollars per euro."""
+    currency = pair[3:] if pair.startswith("USD") else pair[:3]
+    try:
+        rates = json.loads(payload)["rates"]
+        closes = [
+            DailyClosingPrice(
+                date.fromisoformat(day),
+                rate if pair.startswith("USD") else 1 / rate,
+            )
+            for day, by_currency in rates.items()
+            for rate in [float(by_currency[currency])]
+        ]
+    except (*MALFORMED_REPLY, ZeroDivisionError) as exc:
+        raise SecondSourceError(f"Frankfurter sent an unexpected reply: {exc!r}") from None
+    return sorted(closes, key=lambda c: c.day)
