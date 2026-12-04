@@ -5008,7 +5008,7 @@ def _scoreboard(_args: argparse.Namespace) -> int:
         "written": data.get("written"),
         **stated_forecasts(con, data, today, predicts / "forecasts.csv"),
     }
-    markets, stated = data["markets"], told["stated"]
+    markets, stated = data.get("markets", []), told["stated"]
     assert isinstance(markets, list) and isinstance(stated, list)
     shown_markets = [str(m) for m in markets] + [str(s["market"]) for s in stated]
     for name in ("front.csv", "our-guesses.csv"):
