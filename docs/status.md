@@ -114,9 +114,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 78: DBnomics for the food baskets' missing detail** ([the spec](steps/dbnomics.md)): a
-  probe for China's kinds of food, Germany's products and Switzerland's detail. Next: the spec's
-  review, then the probe.
+- **Step 78: DBnomics for the food baskets' missing detail** ([the spec](steps/dbnomics.md)):
+  step 1 and 2 done: no gap closed; Germany has 60 short but current products, China 11 kinds to
+  2026-02; NBS's new platform answers, with eggs from 1995 to 2026-10. Next: the results' review
+  and merge, then the owner's choice of what to build.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two

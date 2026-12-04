@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-04 | Step 78's results: DBnomics closes none of the three gaps; Germany has 60 products from 2015, China 11 kinds to 2026-02, nothing Swiss of its own; NBS's new data platform answers, eggs monthly 1995-01 to 2026-10 | [#565](https://github.com/diykorey/fortuneteller/pull/565) |
 | 2026-12-04 | Step 78's spec: DBnomics probed for China's kinds of food, Germany's products and Switzerland's detail, each series judged by the yearly test's 30 called spans; nothing built | [#564](https://github.com/diykorey/fortuneteller/pull/564) |
 | 2026-12-04 | Step 77, step 2: the fallback; a market Yahoo fails for keeps its closes and gains its second source's later closed days, the others still refreshed; `load-prices` names each and exits 0 | [#563](https://github.com/diykorey/fortuneteller/pull/563) |
 | 2026-12-04 | Step 77, step 1: second sources checked against Yahoo's closes, `second-sources`; FRED's three, Nasdaq's eleven and Kraken's two pass, Frankfurter's five fail on the moment and on way flips | [#562](https://github.com/diykorey/fortuneteller/pull/562) |

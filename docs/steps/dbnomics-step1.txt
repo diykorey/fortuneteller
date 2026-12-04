@@ -1,0 +1,447 @@
+Step 78, step 1: the probe, run 2026-12-04 (docs/steps/dbnomics.md)
+
+== 1. The script's output (python -I probe.py <raw-dir>, with the project's Python) ==
+Step 78's probe, run 2026-12-04, https://api.db.nomics.world/v22
+ NBS: National Bureau of Statistics of China, indexed 2026-06-28
+ DESTATIS: Federal Statistical Office Germany, indexed 2026-12-03
+ SECO: State Secretariat for Economic Affairs, Switzerland, indexed 2026-06-09
+
+== China, NBS ==
+  A09030101                                 - to -           0 values   0 called  food as a whole, shown already       Consumer Price Indices (preceding year=100), Food
+  A09030102                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Grain
+  A09030103                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Rice
+  A09030104                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Flour
+  A09030105                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Starches _and Tubers
+  A09030106                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Beans and _Bean Products
+  A09030107                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Oil or _Fat
+  A09030108                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Meat, _Poultry and Processed Products
+  A09030109                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Eggs
+  A0903010A                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Aquatic _Products
+  A0903010B                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), _Vegetables
+  A0903010C                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Fresh _Vegetables
+  A0903010D                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Flavoring
+  A0903010E                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), _Carbohydrate
+  A0903010F                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Tea and _Beverages
+  A0903010G                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Tea
+  A0903010H                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Beverages
+  A0903010I                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Dried and _Fresh Melons and Fruits
+  A0903010J                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Fresh _Fruits
+  A0903010K                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Cake, _Biscuit and Bread
+  A0903010L                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Milk and _Its Products
+  A0903010M                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Dining _Out
+  A0903010N                                 - to -           0 values   0 called  not current                          Consumer Price Indices (preceding year=100), Other _Foods
+  A01010301                           2025-02 to 2026-02    13 values   0 called  food as a whole, shown already       Consumer Price Indices (The same month last year=100), _Food
+  A01010302                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), _Grain
+  A01010303                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), _Meat
+  A01010304                                 - to -           0 values   0 called  not current                          Consumer Price Indices (The same month last year=100), _Meat, Poultry and Processed Produc
+  A01010305                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), _Eggs
+  A01010306                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), _Aquatic Products
+  A01010307                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), _Fresh Vegetables
+  A01010308                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), _Fresh Fruits
+  A01010309                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), Edible Oil and Fats
+  A0101030A                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), Pork
+  A0101030B                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), Beef
+  A0101030C                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), Mutton
+  A0101030D                           2025-02 to 2026-02    13 values   0 called  short but current                    Consumer Price Indices (The same month last year=100), Milk and Other Dairy Products
+  A0101030E                           2025-02 to 2026-02    13 values   0 called  not food                             Consumer Price Indices (The same month last year=100), Tobacco
+  A0101030F                           2025-02 to 2026-02    13 values   0 called  not food                             Consumer Price Indices (The same month last year=100), Alcohol
+  A01010601                                 - to -           0 values   0 called  urban households only                Urban Household Consumer Price Index (The same month _last year=100), Food
+  A01010602                           2025-02 to 2026-02    13 values   0 called  urban households only                Urban Household Consumer Price Index (The same month _last year=100), Grain
+  A01010603                           2025-02 to 2026-02    13 values   0 called  urban households only                Urban Household Consumer Price Index (The same _month last year=100), Meat
+  A01010604                                 - to -           0 values   0 called  urban households only                Urban Household Consumer Price Index (The same month _last year=100), Meat, Poultry and Pr
+  A01010605                           2025-02 to 2026-02    13 values   0 called  urban households only                Urban Household Consumer Price Index (The same month _last year=100), Eggs
+  A01010606                           2025-02 to 2026-02    13 values   0 called  urban households only                Urban Household Consumer Price Index (The same month _last year=100), Aquatic Products
+  A01010607                           2025-02 to 2026-02    13 values   0 called  urban households only                Urban Household Consumer Price Index (The same month _last year=100), Fresh Vegetables
+  A01010608                           2025-02 to 2026-02    13 values   0 called  urban households only                Urban Household Consumer Price Index (The same month _last year=100), Fresh Fruits
+  A01010901                                 - to -           0 values   0 called  rural households only                Rural Household Consumer Price Index (The same month _last year=100), Food
+  A01010902                           2025-02 to 2026-02    13 values   0 called  rural households only                Rural Household Consumer Price Index (The same month _last year=100), Grain
+  A01010903                           2025-02 to 2026-02    13 values   0 called  rural households only                Rural Household Consumer Price Index (The same _month last year=100), Meat
+  A01010904                                 - to -           0 values   0 called  rural households only                Rural Household Consumer Price Index (The same month _last year=100), Meat, Poultry and Pr
+  A01010905                           2025-02 to 2026-02    13 values   0 called  rural households only                Rural Household Consumer Price Index (The same month _last year=100), Eggs
+  A01010906                           2025-02 to 2026-02    13 values   0 called  rural households only                Rural Household Consumer Price Index (The same month _last year=100), Aquatic Products
+  A01010907                           2025-02 to 2026-02    13 values   0 called  rural households only                Rural Household Consumer Price Index (The same month _last year=100), Fresh Vegetables
+  A01010908                           2025-02 to 2026-02    13 values   0 called  rural households only                Rural Household Consumer Price Index (The same month _last year=100), Fresh Fruits
+  count: {'food as a whole, shown already': 2, 'not current': 23, 'short but current': 11, 'not food': 2, 'urban households only': 8, 'rural households only': 8}
+
+== Germany, DESTATIS ==
+ 61111BM005: 275 series; dimensions of the first: {'CC13A5': 'CC13-01111', 'DINSG': 'DG', 'ind': 'PREIS1'}
+  DG.CC13-01111.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Rice, including rice preparations – Consumer price index
+  DG.CC13-01112.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Flour and other cereals – Consumer price index
+  DG.CC13-01113.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Bread and bread rolls – Consumer price index
+  DG.CC13-01114.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Other bakery products – Consumer price index
+  DG.CC13-01115.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Pizza, quiches or the like – Consumer price index
+  DG.CC13-01116.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Pasta – Consumer price index
+  DG.CC13-01117.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Breakfast cereals – Consumer price index
+  DG.CC13-01118.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Other cereal products – Consumer price index
+  DG.CC13-01121.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Beef and veal – Consumer price index
+  DG.CC13-01122.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Pork – Consumer price index
+  DG.CC13-01123.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Lamb, goat meat – Consumer price index
+  DG.CC13-01124.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Poultry – Consumer price index
+  DG.CC13-01125.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Other meats – Consumer price index
+  DG.CC13-01126.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Liver or other edible offal – Consumer price index
+  DG.CC13-01127.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Meat products and sausages – Consumer price index
+  DG.CC13-01128.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Other meat, processed and prepared – Consumer price index
+  DG.CC13-01131.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Fresh or chilled fish and fish filets – Consumer price index
+  DG.CC13-01132.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Frozen fish and fish filets – Consumer price index
+  DG.CC13-01133.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Fresh or chilled seafood – Consumer price index
+  DG.CC13-01134.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Frozen seafood – Consumer price index
+  DG.CC13-01135.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Dried, smoked or salted fish – Consumer price index
+  DG.CC13-01136.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Tinned fish and other fish preparations – Consumer price index
+  DG.CC13-01141.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Whole milk – Consumer price index
+  DG.CC13-01142.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Low fat milk – Consumer price index
+  DG.CC13-01143.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Condensed milk – Consumer price index
+  DG.CC13-01144.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Yoghurt  – Consumer price index
+  DG.CC13-01145.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Cheese and curd – Consumer price index
+  DG.CC13-01146.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Other dairy products – Consumer price index
+  DG.CC13-01147.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Eggs – Consumer price index
+  DG.CC13-01151.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Butter – Consumer price index
+  DG.CC13-01152.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Margarine or vegetable fat – Consumer price index
+  DG.CC13-01153.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Olive oil – Consumer price index
+  DG.CC13-01154.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Sunflower oil, rapeseed oil or the like – Consumer price index
+  DG.CC13-01155.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Lard or other fats of animal origin – Consumer price index
+  DG.CC13-01161.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Fresh or chilled fruit – Consumer price index
+  DG.CC13-01162.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Frozen fruit – Consumer price index
+  DG.CC13-01163.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Dried fruit, nuts or the like – Consumer price index
+  DG.CC13-01164.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Tinned fruit – Consumer price index
+  DG.CC13-01171.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Fresh or chilled vegetables (excluding potatoes) – Consumer price index
+  DG.CC13-01172.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Frozen vegetables (excluding potatoes) – Consumer price index
+  DG.CC13-01173.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Dried vegetables and preserved vegetables – Consumer price index
+  DG.CC13-01174.PREIS1                2015-01 to 2026-10   142 values   4 called  short but current                    Germany – Fresh, chilled and processed potatoes – Consumer price index
+  DG.CC13-01175.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Potato crisps and potato sticks – Consumer price index
+  DG.CC13-01181.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Sugar – Consumer price index
+  DG.CC13-01182.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Jam, marmelade, honey or the like – Consumer price index
+  DG.CC13-01183.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Chocolate – Consumer price index
+  DG.CC13-01184.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Confectionery products – Consumer price index
+  DG.CC13-01185.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Ice cream – Consumer price index
+  DG.CC13-01186.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Sweeteners  – Consumer price index
+  DG.CC13-01191.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Sauces and condiments – Consumer price index
+  DG.CC13-01192.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Table salt, culinary herbs and flavourings – Consumer price index
+  DG.CC13-01193.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Baby food – Consumer price index
+  DG.CC13-01194.PREIS1                2015-01 to 2026-10   142 values   4 called  short but current                    Germany – Convenience food n.e.c. – Consumer price index
+  DG.CC13-01199.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Soups and other food preparations – Consumer price index
+  DG.CC13-01211.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Coffee or the like – Consumer price index
+  DG.CC13-01212.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Tea – Consumer price index
+  DG.CC13-01213.PREIS1                2015-01 to 2026-10   142 values   5 called  short but current                    Germany – Cocoa powder or the like – Consumer price index
+  DG.CC13-01221.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Mineral water – Consumer price index
+  DG.CC13-01222.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Refreshments (excluding mineral water) – Consumer price index
+  DG.CC13-01223.PREIS1                2015-01 to 2026-10   142 values   6 called  short but current                    Germany – Fruit and vegetable juices – Consumer price index
+  count: {'short but current': 60}
+  not food: 215
+ 61111BJ005: 275 series; dimensions of the first: {'CC13A5': 'CC13-01111', 'DINSG': 'DG', 'ind': 'PREIS1'}
+  DG.CC13-01111.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Rice, including rice preparations – Consumer price index
+  DG.CC13-01112.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Flour and other cereals – Consumer price index
+  DG.CC13-01113.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Bread and bread rolls – Consumer price index
+  DG.CC13-01114.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Other bakery products – Consumer price index
+  DG.CC13-01115.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Pizza, quiches or the like – Consumer price index
+  DG.CC13-01116.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Pasta – Consumer price index
+  DG.CC13-01117.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Breakfast cereals – Consumer price index
+  DG.CC13-01118.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Other cereal products – Consumer price index
+  DG.CC13-01121.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Beef and veal – Consumer price index
+  DG.CC13-01122.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Pork – Consumer price index
+  DG.CC13-01123.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Lamb, goat meat – Consumer price index
+  DG.CC13-01124.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Poultry – Consumer price index
+  DG.CC13-01125.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Other meats – Consumer price index
+  DG.CC13-01126.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Liver or other edible offal – Consumer price index
+  DG.CC13-01127.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Meat products and sausages – Consumer price index
+  DG.CC13-01128.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Other meat, processed and prepared – Consumer price index
+  DG.CC13-01131.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Fresh or chilled fish and fish filets – Consumer price index
+  DG.CC13-01132.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Frozen fish and fish filets – Consumer price index
+  DG.CC13-01133.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Fresh or chilled seafood – Consumer price index
+  DG.CC13-01134.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Frozen seafood – Consumer price index
+  DG.CC13-01135.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Dried, smoked or salted fish – Consumer price index
+  DG.CC13-01136.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Tinned fish and other fish preparations – Consumer price index
+  DG.CC13-01141.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Whole milk – Consumer price index
+  DG.CC13-01142.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Low fat milk – Consumer price index
+  DG.CC13-01143.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Condensed milk – Consumer price index
+  DG.CC13-01144.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Yoghurt  – Consumer price index
+  DG.CC13-01145.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Cheese and curd – Consumer price index
+  DG.CC13-01146.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Other dairy products – Consumer price index
+  DG.CC13-01147.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Eggs – Consumer price index
+  DG.CC13-01151.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Butter – Consumer price index
+  DG.CC13-01152.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Margarine or vegetable fat – Consumer price index
+  DG.CC13-01153.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Olive oil – Consumer price index
+  DG.CC13-01154.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Sunflower oil, rapeseed oil or the like – Consumer price index
+  DG.CC13-01155.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Lard or other fats of animal origin – Consumer price index
+  DG.CC13-01161.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Fresh or chilled fruit – Consumer price index
+  DG.CC13-01162.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Frozen fruit – Consumer price index
+  DG.CC13-01163.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Dried fruit, nuts or the like – Consumer price index
+  DG.CC13-01164.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Tinned fruit – Consumer price index
+  DG.CC13-01171.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Fresh or chilled vegetables (excluding potatoes) – Consumer price index
+  DG.CC13-01172.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Frozen vegetables (excluding potatoes) – Consumer price index
+  DG.CC13-01173.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Dried vegetables and preserved vegetables – Consumer price index
+  DG.CC13-01174.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Fresh, chilled and processed potatoes – Consumer price index
+  DG.CC13-01175.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Potato crisps and potato sticks – Consumer price index
+  DG.CC13-01181.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Sugar – Consumer price index
+  DG.CC13-01182.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Jam, marmelade, honey or the like – Consumer price index
+  DG.CC13-01183.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Chocolate – Consumer price index
+  DG.CC13-01184.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Confectionery products – Consumer price index
+  DG.CC13-01185.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Ice cream – Consumer price index
+  DG.CC13-01186.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Sweeteners  – Consumer price index
+  DG.CC13-01191.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Sauces and condiments – Consumer price index
+  DG.CC13-01192.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Table salt, culinary herbs and flavourings – Consumer price index
+  DG.CC13-01193.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Baby food – Consumer price index
+  DG.CC13-01194.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Convenience food n.e.c. – Consumer price index
+  DG.CC13-01199.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Soups and other food preparations – Consumer price index
+  DG.CC13-01211.PREIS1                   2015 to 2025       11 values   4 called  short but current                    Germany – Coffee or the like – Consumer price index
+  DG.CC13-01212.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Tea – Consumer price index
+  DG.CC13-01213.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Cocoa powder or the like – Consumer price index
+  DG.CC13-01221.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Mineral water – Consumer price index
+  DG.CC13-01222.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Refreshments (excluding mineral water) – Consumer price index
+  DG.CC13-01223.PREIS1                   2015 to 2025       11 values   5 called  short but current                    Germany – Fruit and vegetable juices – Consumer price index
+  count: {'short but current': 60}
+  not food: 215
+
+== Switzerland ==
+ providers with region CH or 'Swiss' in the name: [('SECO', 'State Secretariat for Economic Affairs, Switzerland', '2026-06-09')]
+ search 'switzerland consumer price': 74 datasets
+  OECD       MEI                                         512  a copy, left out  Main Economic Indicators Publication
+  OECD       DSD_PRICES@DF_PRICES_ALL                    401  a copy, left out  Consumer price indices (CPIs, HICPs), COICOP 1999
+  OECD       DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL    388  a copy, left out  Consumer price indices (CPIs,HICPs), COICOP 2018
+  IMF        CPI                                         306  a copy, left out  Consumer Price Index (CPI)
+  OECD       DF_TEST_MEI                                 263  a copy, left out  TEST - Main Economic Indicators Publication
+  OECD       DSD_PRICES_COICOP2018@DF_PRICES_HICP_C2018    138  a copy, left out  Eurostat harmonised index of consumer prices (HICP), COICOP 2018
+  OECD       DSD_PRICES@DF_PRICES_HICP                   126  a copy, left out  Eurostat harmonised index of consumer prices (HICP)
+  OECD       DSD_PRICES_EXC_C18@DF_PRICES_EXCHANGE_COICOP18     67  a copy, left out  Consumer price indices (CPIs), exchange, API only,COICOP 2018
+  Eurostat   PRC_FSC_IDX                                  52  a copy, left out  Food price monitoring tool
+  Eurostat   prc_fsc_idx                                  52  a copy, left out  Food price monitoring tool
+  Eurostat   PRC_PPP_IND                                  48  a copy, left out  Purchasing power parities (PPPs), price level indices and real expendi
+  Eurostat   prc_ppp_ind                                  48  a copy, left out  Purchasing power parities (PPPs), price level indices and real expendi
+  ILO        CPI_NCYR_COI_RT                              39  a copy, left out  National consumer price index (CPI) by COICOP, percentage change from 
+  ILO        CPI_XCPI_COI_RT                              39  a copy, left out  National consumer price index (CPI) by COICOP (2017 = 100)
+  OECD       DSD_PRICES_EXC@DF_PRICES_EXCHANGE            39  a copy, left out  Consumer price indices (CPIs), exchange, API only,COICOP 1999
+  ILO        CPI_NCPD_COI_RT                              26  a copy, left out  National consumer price index (CPI) by COICOP, percentage change from 
+  Eurostat   EI_CPHI_M                                    25  a copy, left out  Harmonised index of consumer prices - monthly data
+  Eurostat   ei_cphi_m                                    25  a copy, left out  Harmonised index of consumer prices - monthly data
+  OECD       DSD_PRICES@DF_PRICES_CONTRIB                 25  a copy, left out  Contribution to year-on-year inflation by COICOP 1999 by country
+  OECD       DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB     24  a copy, left out  Contribution to year-on-year inflation by COICOP 2018 by country
+  Eurostat   prc_ppp_ind_1                                18  a copy, left out  Purchasing power parities, price level indices, nominal and real expen
+  IMF        IFS                                          15  a copy, left out  International Financial Statistics (IFS)
+  IMF        PGI                                          14  a copy, left out  Principal Global Indicators (PGI)
+  ILO        CPI_NWGT_COI_NB                              12  a copy, left out  National consumer price index (CPI) by COICOP, country weights
+  ILO        CPI_NWGT_COI_RT                              12  a copy, left out  National consumer price index (CPI) by COICOP, country weights (%)
+  Eurostat   EI_ISIN_M                                     8  a copy, left out  Industry index by NACE Rev. 2 activity - monthly data
+  Eurostat   EI_ISIR_M                                     8  a copy, left out  Industry growth rates by NACE Rev. 2 activity - monthly data
+  Eurostat   ei_isin_m                                     8  a copy, left out  Industry index by NACE Rev. 2 activity - monthly data
+  Eurostat   ei_isir_m                                     8  a copy, left out  Industry growth rates by NACE Rev. 2 activity - monthly data
+  Eurostat   ert_eff_ic_a                                  6  a copy, left out  Industrial countries' effective exchange rates - annual data
+  Eurostat   ert_eff_ic_m                                  6  a copy, left out  Industrial countries' effective exchange rates - monthly data
+  Eurostat   ert_eff_ic_q                                  6  a copy, left out  Industrial countries' effective exchange rates - quarterly data
+  OECD       DSD_PPP@DF_PPP                                6  a copy, left out  PPP detailed results, 2022 onwards
+  OECD       DSD_PPP@DF_PPP_CPL                            6  a copy, left out  PPP detailed results, 2022 onwards: Price level indices
+  OECD       DSD_WISE_IDD@DF_IDD                           6  a copy, left out  Income distribution database
+  Eurostat   ERT_EFF_IC_A                                  5  a copy, left out  Industrial countries' effective exchange rates - annual data
+  Eurostat   ERT_EFF_IC_M                                  5  a copy, left out  Industrial countries' effective exchange rates - monthly data
+  Eurostat   ERT_EFF_IC_Q                                  5  a copy, left out  Industrial countries' effective exchange rates - quarterly data
+  ILO        CPI_ACPI_COI_RT                               5  a copy, left out  National consumer price index (CPI), annual rate of change - discontin
+  SCB        PR0401T03BArN                                 4  a copy, left out  Purchasing power parities (PPP) for GDP expenditure for ENS2010 aggreg
+  FAO        CP                                            3  a copy, left out  Prices: Consumer Price Indices
+  ILO        CPI_MCPI_COI_RT                               3  a copy, left out  National consumer price index (CPI), monthly rate of change - disconti
+  OECD       DSD_RHPI@DF_RHPI_ALL                          3  a copy, left out  National and regional house price indices
+  Eurostat   EI_MFEF_M                                     2  a copy, left out  Effective exchange rates indices - monthly data
+  Eurostat   ei_mfef_m                                     2  a copy, left out  Effective exchange rates indices - monthly data
+  OECD       DSD_EO@DF_EO                                  2  a copy, left out  Economic Outlook 119
+  OECD       DSD_EO_114@DF_EO_114                          2  a copy, left out  Economic Outlook 114
+  OECD       DSD_EO_116@DF_EO_116                          2  a copy, left out  Economic Outlook 116
+  OECD       DSD_EO_117@DF_EO_117                          2  a copy, left out  Economic Outlook 117
+  OECD       DSD_EO_118@DF_EO_118                          2  a copy, left out  Economic Outlook No 118
+  OECD       DSD_PRICES@DF_PRICES_N_CP01                   2  a copy, left out  National CPI, Growth rate over one year, All countries, Food and non-a
+  OECD       DSD_PRICES@DF_PRICES_N_CP045_0722             2  a copy, left out  National CPI, Growth rate over one year, All countries, Energy, COICOP
+  OECD       DSD_PRICES@DF_PRICES_N_TXCP01_NRG             2  a copy, left out  National CPI, Growth rate over one year, All countries, All items less
+  OECD       DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_CP01      2  a copy, left out  National CPI, Growth rate over one year, All countries, Food and non-a
+  OECD       DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_CP045_0722      2  a copy, left out  National CPI, Growth rate over one year, All countries, Energy, COICOP
+  OECD       DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_TXCP01_NRG      2  a copy, left out  National CPI, Growth rate over one year, All countries, All items less
+  OECD       EO                                            2  a copy, left out  Economic Outlook No 115 - May 2024
+  SCB        PR0401T03BAr                                  2  a copy, left out  Purchasing power parities (PPP) for GDP expenditure for ENS2010 aggreg
+  AMECO      ZCPIH                                         1  a copy, left out  Harmonised consumer price index (All-items)
+  AMECO      ZCPIN                                         1  a copy, left out  National consumer price index (All-items)
+  AMECO      ZCPIX                                         1  a copy, left out  Harmonised consumer price index (Overall index excluding energy, food,
+  BUBA       BBEE1                                         1  a copy, left out  Effective Exchange Rates
+  EC         ZCPIH                                         1  a copy, left out  Harmonised consumer price index (All-items)
+  EC         ZCPIN                                         1  a copy, left out  National consumer price index (All-items)
+  Eurostat   TEIMF250                                      1  a copy, left out  Real effective exchange rate - 42 trading partners
+  Eurostat   teimf250                                      1  a copy, left out  Real effective exchange rate - 42 trading partners
+  OECD       DSD_CPI_COU_WEIGHTS@DF_CPI_CTRY_WEIGHTS       1  a copy, left out  CPI country weights - OECD composition
+  OECD       DSD_GG@DF_GREEN_GROWTH                        1  a copy, left out  Green Growth
+  OECD       DSD_SDG@DF_SDG                                1  a copy, left out  Sustainable Development Goals
+  OECD       DSD_SDG@DF_SDG_G_2                            1  a copy, left out  Sustainable Development Goal 02 - Zero hunger
+  UNCTAD     CPIA                                          1  a copy, left out  Consumer price indices, annual
+  UNDATA     DF_SDG_GLH                                    1  a copy, left out  SDG Harmonized Global Dataflow
+  WB         JOB                                           1  a copy, left out  Jobs
+  WB         WDI                                           1  a copy, left out  World Development Indicators
+
+== 2. econ-data-harvester's route to NBS ==
+Read: github.com/ata333djb/econ-data-harvester, python/econ_core/nbs_client.py (API root data.stats.gov.cn/dg/website/publicrelease/web/external, Referer page.html, X-Requested-With: XMLHttpRequest)
+
+Request 1: GET .../getCatalogsAndIndexTree?code=1 -> status 200, 3470025 bytes; first 200 characters:
+{"data":[{"othername":"月度数据","children":[{"othername":"价格指数","children":[{"othername":"居民消费价格分类指数 (上年同月=100) ","children":[{"othername":"全国居民消费价格分类指数 (上年同月=100) (2026-)","children":[{"othername":"居民消费
+
+
+Request 2: POST .../getEsDataByIndicatorIdAndDa, national eggs index (same month last year=100), id d875f76e27844b92b17bba3c827a7a28, da 000000000000, months 1990-01 to 2026-12 -> status 200
+{'success': True, 'state': 20000, 'message': '成功'}
+444 points, 382 with values; first [('199501MM', '116.8'), ('199502MM', '113.6'), ('199503MM', '118.7')] last [('202608MM', '115.0'), ('202609MM', '114.3'), ('202610MM', '110.1')]
+Yearly test on it (probe.called_changes, step 12): 1995-01 to 2026-10, 382 values, 23 called
+
+Old address for comparison: GET data.stats.gov.cn/easyquery.htm?m=QueryData&dbcode=hgyd... -> status 403
+
+== 3. The script ==
+"""Step 78's probe (docs/steps/dbnomics.md): DBnomics's series for each basket's gap, judged by
+the rule fixed before measuring. Run with the project's Python; prints the evidence."""
+
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date
+
+from fortuneteller import study
+from fortuneteller.sources import DailyClosingPrice
+
+API = "https://api.db.nomics.world/v22"
+OUT = sys.argv[1]
+
+
+def get(path: str) -> dict:
+    for _ in range(20):
+        with urllib.request.urlopen(API + path, timeout=120) as r:
+            o = json.load(r)
+        if o.get("error") == "rate_limited":
+            time.sleep(16)
+            continue
+        time.sleep(1)
+        return o
+    raise RuntimeError(path)
+
+
+def series(provider: str, dataset: str) -> list[dict]:
+    docs: list[dict] = []
+    while True:
+        o = get(f"/series/{provider}/{dataset}?observations=1&limit=1000&offset={len(docs)}")
+        s = o["series"]
+        docs += s["docs"]
+        if len(docs) >= s["num_found"] or not s["docs"]:
+            with open(f"{OUT}/{provider}_{dataset}.json", "w") as f:
+                json.dump(docs, f)
+            return docs
+
+
+def valued(s: dict) -> list[tuple[str, float]]:
+    return [(p, float(v)) for p, v in zip(s["period"], s["value"]) if v not in ("NA", None)]
+
+
+def month(p: str) -> int:
+    y, m = (p.split("-") + ["01"])[:2]
+    return int(y) * 12 + int(m) - 1
+
+
+def called_levels(pv: list[tuple[str, float]]) -> int:
+    closes = [DailyClosingPrice(date(month(p) // 12, month(p) % 12 + 1, 1), v) for p, v in pv]
+    return study.long_run_months(closes, 12).called
+
+
+def called_changes(pv: list[tuple[str, float]], step: int) -> int:
+    """For "same period a year before = 100" series: each value on the yearly grid is a span's
+    change (value - 100); a grid point with no value calls nothing."""
+    have = {month(p): v for p, v in pv}
+    first, last = min(have), max(have)
+    moves = [have[m] - 100 if m in have else None for m in range(first, last + 1, step)]
+    return study._walk(date(first // 12, first % 12 + 1, 1), moves).called
+
+
+def judge(s: dict, own: bool, kind: str, called_by) -> dict:
+    pv = valued(s)
+    row = {
+        "provider": s["provider_code"],
+        "dataset": s["dataset_code"],
+        "code": s["series_code"],
+        "name": s["series_name"],
+        "first": pv[0][0] if pv else "-",
+        "last": pv[-1][0] if pv else "-",
+        "values": len(pv),
+        "called": called_by(pv) if len(pv) > 1 else 0,
+    }
+    yearly = s.get("@frequency") == "annual"
+    current = bool(pv) and (pv[-1][0] >= "2025" if yearly else pv[-1][0] >= "2026-01")
+    if not own:
+        why = "a copy, not the country's own office"
+    elif kind:
+        why = kind
+    elif not current:
+        why = "not current"
+    else:
+        why = ""
+    row["verdict"] = why or ("closes" if row["called"] >= 30 else "short but current")
+    return row
+
+
+def show(rows: list[dict]) -> None:
+    for r in rows:
+        print(
+            f"  {r['code']:<34} {r['first']:>8} to {r['last']:<8} {r['values']:>4} values"
+            f" {r['called']:>3} called  {r['verdict']:<36} {r['name'][:90]}"
+        )
+    tally: dict[str, int] = {}
+    for r in rows:
+        tally[r["verdict"]] = tally.get(r["verdict"], 0) + 1
+    print("  count:", tally)
+
+
+def china() -> None:
+    print("\n== China, NBS ==")
+    rows = []
+    for s in series("NBS", "A_A090301"):
+        whole = s["series_name"].replace("_", "").rstrip().endswith(", Food")
+        rows.append(judge(s, True, "food as a whole, shown already" if whole else "",
+                          lambda pv: called_changes(pv, 1)))
+    for ds, part in (("M_A010103", ""), ("M_A010106", "urban households only"),
+                     ("M_A010109", "rural households only")):
+        for s in series("NBS", ds):
+            name = s["series_name"].replace("_", "").rstrip()
+            whole = name.endswith(", Food")
+            drink = name.endswith(", Tobacco") or name.endswith(", Alcohol")
+            kind = part or ("food as a whole, shown already" if whole else "")
+            kind = kind or ("not food" if drink else "")
+            rows.append(judge(s, True, kind, lambda pv: called_changes(pv, 12)))
+    show(rows)
+
+
+def germany() -> None:
+    print("\n== Germany, DESTATIS ==")
+    for ds in ("61111BM005", "61111BJ005"):
+        docs = series("DESTATIS", ds)
+        print(f" {ds}: {len(docs)} series; dimensions of the first: {docs[0]['dimensions']}")
+        rows = []
+        for s in docs:
+            food = "-011" in s["series_code"] or "-012" in s["series_code"]
+            rows.append(judge(s, True, "" if food else "not food", called_levels))
+        show([r for r in rows if r["verdict"] != "not food"])
+        print("  not food:", sum(r["verdict"] == "not food" for r in rows))
+
+
+def switzerland() -> None:
+    print("\n== Switzerland ==")
+    providers = get("/providers")["providers"]["docs"]
+    swiss = [p for p in providers if p.get("region") == "CH" or "Swiss" in p.get("name", "")]
+    print(" providers with region CH or 'Swiss' in the name:",
+          [(p["code"], p["name"], p.get("indexed_at", "")[:10]) for p in swiss])
+    o = get("/search?" + urllib.parse.urlencode({"q": "switzerland consumer price", "limit": 100}))
+    r = o["results"]
+    print(f" search 'switzerland consumer price': {r['num_found']} datasets")
+    for d in r["docs"]:
+        own = d["provider_code"] in {p["code"] for p in swiss}
+        print(f"  {d['provider_code']:<10} {d['code']:<40} {d.get('nb_matching_series'):>6}"
+              f"  {'own office' if own else 'a copy, left out'}  {d['name'][:70]}")
+
+
+def indexed() -> None:
+    for p in ("NBS", "DESTATIS", "SECO"):
+        o = get(f"/providers/{p}")["provider"]
+        print(f" {p}: {o['name']}, indexed {o.get('indexed_at', '')[:10]}")
+
+
+if __name__ == "__main__":
+    print(f"Step 78's probe, run {date.today()}, {API}")
+    indexed()
+    china()
+    germany()
+    switzerland()
