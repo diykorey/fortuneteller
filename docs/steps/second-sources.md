@@ -84,6 +84,11 @@ Written 2026-12-04, before any second source's close is compared.
 - **A market's second source passes** when both hold: its documented close moment is the
   market's (above), and its way flips are at most 1 in 100 of the market's moves in the window
   (at most 1 if it has fewer than 200 moves). Only this decides the verdict.
+  *Amended 2026-12-04, after step 1's run:* where a source's documentation names a daily close
+  but no hour (FRED's `VIX`, Nasdaq's eleven), its moment is taken as the market's official
+  close when its closes equal Yahoo's on at least 95% of the days both have. This is weaker than
+  a documented hour, and it was written after the closes were seen; the twelve met it at 471 to
+  481 days of about 480.
 - **Printed beside it, no bar:** the days both have, the days their closes are equal to the cent
   (or to 0.0001 for a currency), the median and the largest gap between them, in percent.
 - **Expected outcome** (a miss is said in Results, with why, and changes no verdict):
@@ -131,13 +136,15 @@ tests/test_second_sources.py`, 5 passed (5).
   fallback must skip that last one); the ECB sets its rates at about 14:10 Frankfurt and
   publishes them at about 16:00 (its page), read through Frankfurter's `v1`.
 - **Each release's move:** 5,068 releases of every stored flow fall in the window with both of
-  Yahoo's closes; a currency's 4,939, its closes stamped at 00:00 London pairing differently,
-  and 128 more of its releases reacting on days the ECB publishes no rate. No other market
+  Yahoo's closes; a currency's 4,939 with an ECB rate, and 128 more reacting on days the ECB
+  publishes none. That makes 5,067: one release has no pair of Yahoo closes for the currencies,
+  stamped at 00:00 London, and was not looked into further. No other market
   lacked a second source's close. Allowed: 50 flips a market, 49 for a currency.
 - **FRED's three: pass, no flip.** `SPY / ES` equal on 479 of 479 days. `COMP` on 459 of 479,
   under the 99% expected: its 20 others differ by a cent or more on an index near 20,000, under
   0.001%. `VIX` on 481 of 482; on 2026-02-06 Yahoo has 20.37 and FRED 17.76 (12.8%), the
-  one day they differ; no move flips on it.
+  one day they differ; no move flips on it, and its cause was not found. Neither source names
+  the VIX's 16:15 close as its hour; the moment is the amended rule's.
 - **Nasdaq's eleven: pass;** equal on 471 to 479 of 479 days, as expected. Two flips where none
   was expected: `SOYB` 4, four releases reacting on 2026-04-20, when Nasdaq has 24.52 and Yahoo
   24.54 against a close before of 24.52; `UGA` 2, on 2025-08-11, Nasdaq's 61.8564 against
@@ -155,14 +162,17 @@ tests/test_second_sources.py`, 5 passed (5).
   but `BTC`'s 8, none on these two days.
 - **The runner:** Nasdaq, Kraken and Frankfurter answered it with HTTP 200 and the same replies'
   shape as the laptop's. FRED, asked without a key, answered with HTTP 400 naming the key; the
-  runner's evening `load-prices` already reads FRED's series with its key, so FRED is not new
-  there.
+  runner's evening `load-prices` already reads FRED's series with its key
+  (`.github/workflows/jobs.yml`, `FT_FRED_API_KEY` from the repository's secrets), so FRED is not
+  new there. The workflow that asked the others is in commit `01900ba` of #562 and can be run
+  again from it.
 - **The hand check is not wholly apart from the code:** it pairs each release with its closes
   by `closing_price_before_after` and `first_reaction_day`, as the check does; the closes and
   moves it prints can be read off the store and the replies.
 - **What it means in plain words:** for 16 of our 38 markets, a second free source gives the
   same closing prices as Yahoo on almost every day (for bitcoin and ether, typically 0.02% apart
-  and at most 0.36%); swapping it in on release days would change whether a move was up or down
+  and at most 0.36%; for the VIX, one day 12.8% apart); for twelve of them the hour of that
+  close is inferred from the prices agreeing, not stated by the source; swapping it in on release days would change whether a move was up or down
   17 times in all, at most 8 times in 5,068 for any one market. The European Central Bank's
   currency rates are taken at another hour and would change it 738 to 1,207 times a currency,
   so the currencies stay with Yahoo alone.
@@ -172,24 +182,31 @@ its second source passed, gains that source's later closed days.** Every check i
 `tests/test_second_sources.py`, run by `uv run pytest -q tests/test_second_sources.py`, 9 passed
 (5 of step 1's, 4 new):
 
-- Yahoo failing for every ticker, with the S&P 500, XLE, the DAX and bitcoin stored to Wednesday
+- `test_a_yahoo_failure_keeps_each_market_and_adds_its_second_sources_later_days`: Yahoo
+  failing for every ticker, with the S&P 500, XLE, the DAX and bitcoin stored to Wednesday
   2026-12-02 and the load at 16:30 New York on Friday: the S&P 500 gains FRED's Thursday and
   Friday, `fred:SP500`; bitcoin Kraken's Thursday alone, Friday's candle still open; XLE nothing,
   Nasdaq's Thursday 40% above the close before; the DAX, with no second source, nothing. Each
   says so in its line, `load-prices: <market>: Yahoo failed; <source> to <day>` or `kept to
   <day>`, the refused day added after it. A market with no stored close says `none stored`.
-- A second source that fails too leaves the market's rows as they were, its line ending
+- `test_a_failed_second_source_leaves_the_market_as_it_was`: a second source that fails too
+  leaves the market's rows as they were, its line ending
   `<source> failed too: <why>`.
-- The next load in which Yahoo answers leaves every row of the market Yahoo's.
-- `load-prices` prints each line on stderr and exits 0.
+- `test_the_next_yahoo_load_replaces_the_second_sources_rows`: the next load in which Yahoo
+  answers leaves every row of the market Yahoo's.
+- `test_load_prices_names_each_failed_market_and_exits_0`: `load-prices` prints each line on
+  stderr and exits 0.
+- The done-when's refusals (a close of today before its close moment, one 25% from the day
+  before) are in the first test: bitcoin's Friday and XLE's Thursday.
 - **What changed besides:** a market Yahoo fails for no longer stops the others' refresh (it
   did, all or nothing); a FRED failure still does. The test that pinned the old way
   (`test_study_prices.py`) now pins the new, its change dated in a comment. Every test is kept
   from the real second sources, as from ERS and EIA (`tests/conftest.py`). `docs/schema.md`
   names the new `source` values.
 - **What it means in plain words:** on an evening Yahoo fails, the 16 markets with a checked
-  second source still get the day's closing price, so a release's call or a guess's grade due
-  that day need not wait; the other 22 wait for their one source, as all of them did before.
+  second source can still get the day's closing price, unless that source fails too, its day has
+  not closed yet (bitcoin's and ether's close at midnight UTC) or its price jumps more than 25%;
+  then they wait, as the other 22 do and all of them did before. Nothing has run live yet.
 
 ## How you know it is right
 
