@@ -117,7 +117,9 @@ def _load_prices(args: argparse.Namespace) -> int:
     if not api_key:
         return 1
     try:
-        study.load_daily_bars(api_key, con=con)
+        _counts, fell_back = study.load_daily_bars(api_key, con=con)
+        for line in fell_back:
+            print(f"load-prices: {line}", file=sys.stderr)
         release_counts = study.store_observations(con=con)
     except (sources.YahooError, sources.FredError, ValueError) as exc:
         print(f"load-prices: {exc}", file=sys.stderr)

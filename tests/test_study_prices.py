@@ -277,8 +277,8 @@ def test_loading_every_instrument_twice_changes_no_row_count(
     con = _store()
 
     # when every MVP instrument is loaded twice
-    first = load_daily_bars("test-key", con=con)
-    second = load_daily_bars("test-key", con=con)
+    first, _ = load_daily_bars("test-key", con=con)
+    second, _ = load_daily_bars("test-key", con=con)
 
     # then each run reports the same counts per instrument, and the second adds nothing
     assert (
@@ -434,7 +434,9 @@ def test_read_timeout_is_a_yahoo_error(monkeypatch: pytest.MonkeyPatch) -> None:
         sources.fetch_daily_bars("^VIX")
 
 
-def test_a_bad_ticker_stores_nothing_for_any_instrument(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_bad_ticker_leaves_its_market_alone_and_the_others_load(
+    monkeypatch: pytest.MonkeyPatch, fred_breakeven: None
+) -> None:
     # given Yahoo answering normally for every ticker except VIX, which has no bars at all
     def no_bars(chart: dict[str, Any]) -> None:
         result = chart["result"][0]
@@ -449,12 +451,13 @@ def test_a_bad_ticker_stores_nothing_for_any_instrument(monkeypatch: pytest.Monk
     monkeypatch.setattr(sources, "fetch_daily_bars", fetch)
     con = _store()
 
-    # when the five instruments are loaded
-    with pytest.raises(YahooError, match=r"no usable closes for \^VIX"):
-        load_daily_bars("test-key", con=con)
+    # when every market is loaded
+    counts, failed = load_daily_bars("test-key", con=con)
 
-    # then no instrument was stored, so the table is never left half-refreshed
-    assert db.count_rows("daily_bars", con=con) == 0
+    # then VIX alone is named and has nothing (amended 2026-12-04, docs/steps/second-sources.md:
+    # a market Yahoo fails for no longer stops the others)
+    assert failed == ["VIX: Yahoo failed (Yahoo sent no usable closes for ^VIX); none stored"]
+    assert "VIX" not in counts and counts["SPY / ES"] == 4
 
 
 @pytest.mark.parametrize("failure", ["error", "empty"])
