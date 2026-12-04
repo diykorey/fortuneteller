@@ -764,6 +764,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   world's news as dated events since 2015 (daily since 1979), each with its actors, type and tone.
   The only free history of statements and shocks as events, and noisy: [roadmap](roadmap.md) step
   11 measures one narrow question against a bar fixed first.
+- **News spike** — *added 2026-12-04* ([step 79](steps/gdelt-probe.md)): a day whose share of
+  GDELT's English articles matching a search is at least twice the median of the 28 days before
+  it; days in a row that are spikes count as one.
 - **Trump Twitter Archive** — a public dump of the president's tweets, each with its time to the
   second, to the 2021 ban; with **CNN's Truth Social archive** (his posts since 2022), the source
   of [the president's trade posts](steps/presidential-posts.md) and its
