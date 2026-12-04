@@ -115,9 +115,24 @@ United States and Japan, at 390, 720 and 1280 px, light and dark, 36 measured, n
 frame; one day, one thread and each region's total match the ledger by hand. Evidence:
 [`new-page-step2.txt`](new-page-step2.txt). The owner's approval of the words: asked 2026-12-04.
 
-**In plain words:** the new page has its countries and its tabs; Today shows the approved
-guesses four at a time, and History every guess we made, by day or by market, with how each
-turned out. The scores come in step 3.
+**Step 3, 2026-12-04: Stats.** Built and tested (`uv run pytest tests/test_predicts.py`): each
+kind's four counts and base-rate sum by region on fixtures, in all being the other three added; a
+kind's rows its own, the void left out, no count summing two kinds; "too few to judge" at 29 and
+not at 30; each kind's counts in Chrome at 390, 720 and 1280 px, light and dark. On the real
+files, every kind's counts under All, and the live calls' under the United States, equal a count
+made apart from each file (by a short script, not `grep`: the ledger's fields hold line breaks);
+18 widths measured, none wider than its frame. The day-by-day charts moved into the tab; the old
+stats page links to it. The reader, on all three tabs: four of four answers right, the fourth
+being "too few to judge yet", as the page says. Evidence:
+[`new-page-step3.txt`](new-page-step3.txt).
+
+**Verdict:** all six bars pass, as expected: every market in its region, no sum across kinds, no
+wrong guess hidden, "too few to judge" under 30, the reader's four answers, no sideways scroll.
+The owner approved steps 1 and 2's words; step 3's are asked.
+
+**In plain words:** the new page has its countries and its tabs; Today shows the guesses we chose
+four at a time, History every guess we made, by day or by market, with how each turned out, and
+Stats how each kind is doing, kept apart, beside what a plain guess would have scored.
 
 ## How you know it is right
 
