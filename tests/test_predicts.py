@@ -60,6 +60,7 @@ def _render(
     dark: bool = False,
     ledger: list[dict[str, str]] | None = None,
     script: str = "",
+    kinds: list[tuple[str, list[dict[str, str]]]] | None = None,
 ) -> str:
     """The page with ``stated`` and ``front.csv`` holding ``front``, served over a local server
     without the counter and rendered by headless Chrome in a frame ``width`` pixels wide; its
@@ -72,6 +73,8 @@ def _render(
         "kept_since": None,
         "regions": cli.REGIONS,
         "days": cli.write_days(ledger or [], tmp_path / "days"),
+        "kinds": cli.kind_rows(kinds or []),
+        "charts": cli.day_section(kinds or []),
     }
     template = (Path(cli.__file__).parent / "predicts.html").read_text()
     template = re.sub(
@@ -88,7 +91,9 @@ def _render(
         " 1200)</script></body>"
     )
     (tmp_path / "index.html").write_text(
-        template.replace(cli.PREDICTS_DATA_MARK, json.dumps(page_data)).replace("</body>", probe)
+        template.replace(
+            cli.PREDICTS_DATA_MARK, json.dumps(page_data).replace("<", "\\u003c")
+        ).replace("</body>", probe)
     )
     # Chrome's window is 500 pixels wide at least, so a phone's width is a frame of that width
     (tmp_path / "frame.html").write_text(
@@ -320,8 +325,8 @@ def test_today_shows_four_cards_and_this_year_without_a_sideways_scroll(
     scroll, inner, cards = _numbers(dom)
     assert cards == 4 and scroll <= inner
     text = re.sub(r"<[^>]+>", "", dom)
-    assert "Our guesses of Thu, Dec 4, 2098" in text
-    assert "Show all 6 guesses of the day (2 more)" in text
+    assert "Thu, Dec 4, 2098: our picks of the day." in text
+    assert "Show 2 more" in text
     assert 'The yen, we think, will be "lower" on Jan 5.' in text
     today = dom[dom.index('id="today"') : dom.index('id="history"')]
     assert "made 2098-12-03" not in today and "DAX" not in today
@@ -503,4 +508,185 @@ def test_history_shows_a_wrong_guess_in_its_day_and_its_thread(tmp_path: Path, w
     scroll, inner, _ = _numbers(by_day)
     assert scroll <= inner
     scroll, inner, _ = _numbers(by_market)
+    assert scroll <= inner
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_a_kinds_four_counts_and_base_rate_sum_by_region() -> None:
+    # given guesses with base rates (two checked in the US, one open, one in Japan), and basket lines
+    guesses = [
+        ["COMP", "came true", "0.6"],
+        ["VIX", "did not", "0.45"],
+        ["SPY / ES", "", ""],
+        ["USDJPY", "came true", "0.5"],
+    ]
+    basket = [["Eggs", "came true", ""], ["UK: Bread", "", ""]]
+    regions = json.dumps(cli.REGIONS)
+
+    # when counted under All, the US and the UK
+    got = _logic(
+        f"[['all', false], ['us', false], ['uk', false]].map(([r]) => kindCounts({json.dumps(guesses)}, r, {regions}, false))"
+        f".concat([kindCounts({json.dumps(basket)}, 'us', {regions}, true), kindCounts({json.dumps(basket)}, 'uk', {regions}, true)])"
+    )
+
+    # then in all is the other three added, the plain guess sums the checked base rates, and a
+    # kind with no base rates has none
+    assert got == [
+        {
+            "all": 4,
+            "open": 1,
+            "right": 2,
+            "wrong": 1,
+            "checked": 3,
+            "expected": 1.6,
+            "tooFew": True,
+        },
+        {
+            "all": 3,
+            "open": 1,
+            "right": 1,
+            "wrong": 1,
+            "checked": 2,
+            "expected": 1.1,
+            "tooFew": True,
+        },
+        {
+            "all": 0,
+            "open": 0,
+            "right": 0,
+            "wrong": 0,
+            "checked": 0,
+            "expected": None,
+            "tooFew": True,
+        },
+        {
+            "all": 1,
+            "open": 0,
+            "right": 1,
+            "wrong": 0,
+            "checked": 1,
+            "expected": None,
+            "tooFew": True,
+        },
+        {
+            "all": 1,
+            "open": 1,
+            "right": 0,
+            "wrong": 0,
+            "checked": 0,
+            "expected": None,
+            "tooFew": True,
+        },
+    ]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_too_few_to_judge_under_30_checked() -> None:
+    # given a kind with 29 checked and one with 30
+    def rows(n: int) -> str:
+        return json.dumps([["COMP", "came true", "0.5"]] * n)
+
+    # when counted
+    got = _logic(
+        f"[kindCounts({rows(29)}, 'all', {{}}, false).tooFew, kindCounts({rows(30)}, 'all', {{}}, false).tooFew]"
+    )
+
+    # then 29 is too few and 30 is not
+    assert got == [True, False]
+
+
+def test_each_kind_keeps_its_own_rows_and_the_void_is_left_out() -> None:
+    # given two kinds, one with a voided row
+    kinds = [
+        (
+            "News guesses",
+            [
+                {"market": "COMP", "grade": "came true", "base_rate": "0.6"},
+                {"market": "VIX", "grade": "void"},
+            ],
+        ),
+        ("Live calls", [{"market": "SPY / ES", "grade": "did not"}]),
+    ]
+
+    # when written for the page
+    got = cli.kind_rows(kinds)
+
+    # then each kind has only its own rows, no kind sums another, and the void is gone
+    assert [k["name"] for k in got] == ["News guesses", "Live calls"]
+    assert got[0]["rows"] == [["COMP", "came true", "0.6"]]
+    assert got[1]["rows"] == [["SPY / ES", "did not", ""]]
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("width", [390, 720, 1280])
+def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
+    tmp_path: Path, width: int, dark: bool
+) -> None:
+    # given news guesses (one right, one wrong, one open) and live calls (two right)
+    kinds = [
+        (
+            "Quick guesses from the news",
+            [
+                _ledger(
+                    "2026-11-22",
+                    "COMP",
+                    "down",
+                    "did not",
+                    base_rate="0.42",
+                    first="2026-11-23",
+                    last="2026-11-27",
+                ),
+                _ledger(
+                    "2026-11-22",
+                    "VIX",
+                    "up",
+                    "came true",
+                    base_rate="0.5",
+                    first="2026-11-23",
+                    last="2026-11-27",
+                ),
+                _ledger("2026-11-28", "SPY / ES", "up"),
+            ],
+        ),
+        (
+            "Report-day calls",
+            [
+                {
+                    "stated": "2026-10-14",
+                    "last": "2026-10-14",
+                    "market": "SPY / ES",
+                    "grade": "came true",
+                },
+                {
+                    "stated": "2026-11-13",
+                    "last": "2026-11-13",
+                    "market": "SPY / ES",
+                    "grade": "came true",
+                },
+            ],
+        ),
+    ]
+
+    # when Chrome renders Stats under All
+    dom = _render(tmp_path, width, [], [], hash_="#all-stats", kinds=kinds, dark=dark)
+
+    # then each kind has its own four counts, the guesses their plain-guess line, none a total of
+    # both, the charts are there, and no sideways scroll
+    stats = " ".join(
+        re.sub(r"<[^>]+>", " ", dom[dom.index('id="kinds"') : dom.index('id="charts"')]).split()
+    )
+    assert (
+        "Quick guesses from the news" in stats
+        and "3 In all 1 Still open 1 Came true 1 Did not" in stats
+    )
+    assert "Report-day calls" in stats and "2 In all 0 Still open 2 Came true 0 Did not" in stats
+    assert (
+        "Of the 2 we could check, we got 1 right. Always guessing the market's usual way would have got about 0.9 right."
+        in stats
+    )
+    assert "5 In all" not in stats and "3 Came true" not in stats
+    assert stats.count("Too early to tell") == 2
+    assert dom.count("<svg") == 4
+    scroll, inner, _ = _numbers(dom)
     assert scroll <= inner

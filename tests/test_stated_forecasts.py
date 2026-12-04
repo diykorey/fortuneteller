@@ -263,8 +263,7 @@ def test_the_page_states_a_forecast_first_with_its_record(tmp_path: Path) -> Non
         check=True,
     ).stdout
 
-    # then the forecast is stated with its record under This year, the tally on Stats, and no
-    # if-arrow
+    # then the forecast is stated with its record under This year, and no if-arrow
     start = dom.index('<ol id="stated"')
     shown = dom[start : dom.index("</ol>", start)]
     assert (
@@ -275,7 +274,6 @@ def test_the_page_states_a_forecast_first_with_its_record(tmp_path: Path) -> Non
     assert "Went this way in 402 of 666 past years" in shown and " in 10" not in shown
     assert "The usual way" in shown
     assert "→" not in shown
-    assert "The usual way, all kept: 2 open · 1 right · 0 wrong" in dom
 
 
 def test_a_page_written_on_a_saturday_counts_from_friday_s_close() -> None:
