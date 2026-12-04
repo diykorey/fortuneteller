@@ -238,7 +238,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 79's spec: the GDELT probe; then step 60 after the 2027-01-31 gate.
+Step 79's spec: the GDELT probe; then Open Prices, then China's kinds of food from NBS's new
+platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
