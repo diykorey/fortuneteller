@@ -128,6 +128,33 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
   .icon { width: 44px; height: 44px; font-size: 26px; border-radius: 12px; }
   .market { font-size: 20px; }
 }
+main { max-width: 960px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 10px; margin: 0 -16px; }
+.chips::after { content: ''; flex: none; width: 8px; }
+@media (max-width: 699px) { .chips { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); } }
+.chips button { flex: none; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; min-height: 44px; }
+@media (min-width: 700px) { .chips { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 4px 0 10px; } .chips::after { display: none; } }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid var(--line); margin: 0 0 16px; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 12px 4px; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--muted); cursor: pointer; min-height: 48px; }
+.tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+.dateline { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
+.dateline b { color: var(--ink); }
+ol.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { ol.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { min-width: 0; align-content: start; }
+details.all { margin-top: 14px; }
+details.all > summary { color: var(--accent); font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+details.all > ol { margin-top: 10px; }
+h2.part { margin: 32px 0 6px; font-size: 22px; }
+details.day { border: 2px solid var(--line); border-radius: 14px; margin: 0 0 10px; background: var(--card); }
+details.day > summary { position: relative; cursor: pointer; padding: 12px 40px 12px 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; min-height: 48px; }
+details.day > summary b { color: var(--ink); }
+details.day > summary span { font-size: 15px; color: var(--muted); }
+details.day > summary::after { content: '▾'; position: absolute; right: 16px; top: 12px; color: var(--accent); }
+details.day[open] > summary::after { content: '▴'; }
+details.day > ol { padding: 0 12px 12px; }
+.more-link { color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -143,127 +170,185 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
     <p>Each says which way, not by how much. Every one is kept and checked when its time is up,
     and the two kinds are scored apart. For fun, not financial advice.</p>
   </details>
-  <ul id="tally" class="tally"></ul>
-  <ol id="predictions"></ol>
-  <details class="more earlier" hidden><summary></summary><ul id="earlier"></ul></details>
-  <section id="basket" class="basket" hidden>
-    <h2>The food basket</h2>
-    <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
-    Will each cost more a year from now?</p>
-    <p class="hint">The test, for each item: in each past year, guess that it goes the way most
-    of the years before it went, then check. A forecast is made only where that guess was right
-    in at least 30 years, at least 60 times in 100, and far more often than tossing a coin would
-    be. An item's first five years only start the count, so fewer years are tested than have
-    prices.</p>
-    <div class="country" data-country="us" hidden>
-      <h3>United States</h3>
-      <p class="hint">US average prices, from the government's monthly price survey, and three
-      indexes from the Consumer Price Index (CPI) that follow food prices as a whole.</p>
-      <ul class="held"></ul>
-      <details class="more"><summary></summary><ul class="rest"></ul></details>
-      <div class="usda" hidden>
-        <h4>The USDA's own forecasts</h4>
-        <p class="hint">The US Department of Agriculture (USDA) forecasts each month how much the
-        prices of 22 food groups, such as eggs, beef or dairy, will change this year and next,
-        comparing a year's average price with the year before's. These are its forecasts, not ours.
-        We checked the ones it made a year ahead against what happened. Each forecast is a range; it
-        counts as right when the real change fell inside it. A wider range is easier to get right,
-        so it says less.</p>
-        <p class="hint">For 2004 to 2023, 20 years, the USDA published a narrow range. Across all 22
-        groups it was right about 1 time in 6. Its current method gives a wide range, aiming to be
-        right 95 times in 100. For 2003 to 2025, 23 years, it was in fact right about 9 times in 10,
-        but all of those years except 2025 were worked out afterwards, using only the figures known
-        at the time, not published then. The middle of the range is its best single guess, shown
-        first in each line below. That guess often said a group's prices would fall when most years
-        before had seen them rise: 128 times across the groups and years. It was wrong in 106 of
-        them; prices rose.</p>
-        <ul class="usda-top"></ul>
-        <details class="more"><summary></summary><ul class="usda-rest"></ul></details>
-      </div>
-    </div>
-    <div class="country" data-country="uk" hidden>
-      <h3>United Kingdom</h3>
-      <p class="hint">UK average shop prices, in pounds, from the Office for National Statistics
-      (ONS), the UK government's statistics office, and UK food prices as a whole from its Retail
-      Prices Index (RPI), its oldest measure of how prices change.</p>
-      <p class="hint">ONS stopped publishing item prices after January 2025. It still publishes an
-      index for each kind of food, a number that rises and falls with that food's price without
-      giving the price itself. Where the index went the same way as the item's own price in at
-      least 8 of the 10 years from 2015, and rose by about as much, a later price is worked out
-      from the January 2025 price and the index's rise since: an estimate, not a price anyone
-      recorded. Where not, the item gets no forecast.</p>
-      <ul class="held"></ul>
-      <details class="more"><summary></summary><ul class="rest"></ul></details>
-    </div>
-    <div class="country" data-country="canada" hidden>
-      <h3>Canada</h3>
-      <p class="hint">Prices in Canadian dollars, from Statistics Canada, the Canadian government's
-      statistics office. Its shop prices of single products only start in 2017, too few years to
-      test. So each forecast is for a kind of food, such as fresh milk or bread, and is tested on
-      Statistics Canada's price index for that food, part of its Consumer Price Index (CPI): a
-      number that rises and falls with what that kind of food costs across Canada's shops, kept
-      since 1985 or earlier. A product's latest
-      average price is shown beside it as an example; the forecast is not about that one product.
-      Where no product fits, the line gives the index's change over the last 12 months.</p>
-      <ul class="held"></ul>
-      <details class="more"><summary></summary><ul class="rest"></ul></details>
-    </div>
-    <div class="country" data-country="germany" hidden>
-      <h3>Germany</h3>
-      <p class="hint">Germany is the largest economy of the euro area, the countries that pay in
-      euros. It publishes no shop prices of single products. Food in German shops as a whole is
-      followed by its Consumer Price Index (CPI), a number that rises and falls with what food
-      costs. Until May 2018 the figures are the OECD's, a group of governments that gathers their
-      statistics, and they count soft drinks, coffee and tea with food; since then they are the
-      Bundesbank's, Germany's central bank, for food alone. The two rose or fell together in each
-      of the 10 years from 2008 to 2018.</p>
-      <p class="hint">Nine kinds of food, such as meat or vegetables, come from Eurostat, the
-      European Union's statistics office. Its figures start in 1996, too few years to test yet, so
-      each kind shows how much its prices changed over the last year, without a forecast.</p>
-      <ul class="held"></ul>
-      <details class="more"><summary></summary><ul class="rest"></ul></details>
-    </div>
-    <div class="country" data-country="switzerland" hidden>
-      <h3>Switzerland</h3>
-      <p class="hint">Switzerland pays in its own money, the Swiss franc, and is not in the
-      European Union. It publishes no free list of shop prices. Food and drinks in Swiss shops as a
-      whole are followed by their Consumer Price Index (CPI), a number that rises and falls with
-      what they cost; soft drinks, coffee and tea count with food. Until December 2025 the figures
-      are the OECD's, a group of governments that gathers their statistics; after that they are
-      Eurostat's, the European Union's statistics office, which counts Switzerland too. The OECD's
-      and Eurostat's figures rose or fell together in each of the 10 years from 2015 to 2025, so
-      Eurostat's can carry on where the OECD's stop.</p>
-      <p class="hint">Nine kinds of food, such as meat or vegetables, also come from Eurostat. Its
-      Swiss figures start at the end of 2004, too few years to test yet, so each kind shows how
-      much its prices changed over the last year, without a forecast.</p>
-      <ul class="held"></ul>
-      <details class="more"><summary></summary><ul class="rest"></ul></details>
-    </div>
-    <div class="country" data-country="china" hidden>
-      <h3>China</h3>
-      <p class="hint">China publishes its prices on a website that does not answer programs like
-      this one, so there are no shop prices and no kinds of food here. Food and drinks in Chinese
-      shops as a whole are followed by their Consumer Price Index (CPI), a number that rises and
-      falls with what they cost, from the OECD, a group of governments that gathers their
-      statistics. Its figures start in 1993. The first years only give the guess something to go
-      on, and a year when the past had as many rises as falls gives no guess, so fewer years can
-      be tested than there are: too few yet. The line below shows how much prices changed over the
-      last year, without a forecast.</p>
-      <ul class="held"></ul>
-      <details class="more"><summary></summary><ul class="rest"></ul></details>
-    </div>
+  <nav class="chips" id="regions" aria-label="Region"></nav>
+  <div class="tabs" role="tablist" aria-label="View">
+    <button role="tab" id="tab-today" data-tab="today">Today</button>
+    <button role="tab" id="tab-history" data-tab="history">History</button>
+    <button role="tab" id="tab-stats" data-tab="stats">Stats</button>
+  </div>
+  <section id="today" role="tabpanel" aria-labelledby="tab-today">
+    <p class="dateline" id="dateline"></p>
+    <ol id="predictions" class="cards"></ol>
+    <details class="all" hidden><summary></summary><ol id="rest" class="cards"></ol></details>
+    <section id="thisyear" hidden>
+      <h2 class="part">This year</h2>
+      <ol id="stated" class="cards"></ol>
+      <section id="basket" class="basket" hidden>
+        <h2>The food basket</h2>
+        <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
+        Will each cost more a year from now?</p>
+        <p class="hint">The test, for each item: in each past year, guess that it goes the way most
+        of the years before it went, then check. A forecast is made only where that guess was right
+        in at least 30 years, at least 60 times in 100, and far more often than tossing a coin would
+        be. An item's first five years only start the count, so fewer years are tested than have
+        prices.</p>
+        <div class="country" data-country="us" hidden>
+          <h3>United States</h3>
+          <p class="hint">US average prices, from the government's monthly price survey, and three
+          indexes from the Consumer Price Index (CPI) that follow food prices as a whole.</p>
+          <ul class="held"></ul>
+          <details class="more"><summary></summary><ul class="rest"></ul></details>
+          <div class="usda" hidden>
+            <h4>The USDA's own forecasts</h4>
+            <p class="hint">The US Department of Agriculture (USDA) forecasts each month how much the
+            prices of 22 food groups, such as eggs, beef or dairy, will change this year and next,
+            comparing a year's average price with the year before's. These are its forecasts, not ours.
+            We checked the ones it made a year ahead against what happened. Each forecast is a range; it
+            counts as right when the real change fell inside it. A wider range is easier to get right,
+            so it says less.</p>
+            <p class="hint">For 2004 to 2023, 20 years, the USDA published a narrow range. Across all 22
+            groups it was right about 1 time in 6. Its current method gives a wide range, aiming to be
+            right 95 times in 100. For 2003 to 2025, 23 years, it was in fact right about 9 times in 10,
+            but all of those years except 2025 were worked out afterwards, using only the figures known
+            at the time, not published then. The middle of the range is its best single guess, shown
+            first in each line below. That guess often said a group's prices would fall when most years
+            before had seen them rise: 128 times across the groups and years. It was wrong in 106 of
+            them; prices rose.</p>
+            <ul class="usda-top"></ul>
+            <details class="more"><summary></summary><ul class="usda-rest"></ul></details>
+          </div>
+        </div>
+        <div class="country" data-country="uk" hidden>
+          <h3>United Kingdom</h3>
+          <p class="hint">UK average shop prices, in pounds, from the Office for National Statistics
+          (ONS), the UK government's statistics office, and UK food prices as a whole from its Retail
+          Prices Index (RPI), its oldest measure of how prices change.</p>
+          <p class="hint">ONS stopped publishing item prices after January 2025. It still publishes an
+          index for each kind of food, a number that rises and falls with that food's price without
+          giving the price itself. Where the index went the same way as the item's own price in at
+          least 8 of the 10 years from 2015, and rose by about as much, a later price is worked out
+          from the January 2025 price and the index's rise since: an estimate, not a price anyone
+          recorded. Where not, the item gets no forecast.</p>
+          <ul class="held"></ul>
+          <details class="more"><summary></summary><ul class="rest"></ul></details>
+        </div>
+        <div class="country" data-country="canada" hidden>
+          <h3>Canada</h3>
+          <p class="hint">Prices in Canadian dollars, from Statistics Canada, the Canadian government's
+          statistics office. Its shop prices of single products only start in 2017, too few years to
+          test. So each forecast is for a kind of food, such as fresh milk or bread, and is tested on
+          Statistics Canada's price index for that food, part of its Consumer Price Index (CPI): a
+          number that rises and falls with what that kind of food costs across Canada's shops, kept
+          since 1985 or earlier. A product's latest
+          average price is shown beside it as an example; the forecast is not about that one product.
+          Where no product fits, the line gives the index's change over the last 12 months.</p>
+          <ul class="held"></ul>
+          <details class="more"><summary></summary><ul class="rest"></ul></details>
+        </div>
+        <div class="country" data-country="germany" hidden>
+          <h3>Germany</h3>
+          <p class="hint">Germany is the largest economy of the euro area, the countries that pay in
+          euros. It publishes no shop prices of single products. Food in German shops as a whole is
+          followed by its Consumer Price Index (CPI), a number that rises and falls with what food
+          costs. Until May 2018 the figures are the OECD's, a group of governments that gathers their
+          statistics, and they count soft drinks, coffee and tea with food; since then they are the
+          Bundesbank's, Germany's central bank, for food alone. The two rose or fell together in each
+          of the 10 years from 2008 to 2018.</p>
+          <p class="hint">Nine kinds of food, such as meat or vegetables, come from Eurostat, the
+          European Union's statistics office. Its figures start in 1996, too few years to test yet, so
+          each kind shows how much its prices changed over the last year, without a forecast.</p>
+          <ul class="held"></ul>
+          <details class="more"><summary></summary><ul class="rest"></ul></details>
+        </div>
+        <div class="country" data-country="switzerland" hidden>
+          <h3>Switzerland</h3>
+          <p class="hint">Switzerland pays in its own money, the Swiss franc, and is not in the
+          European Union. It publishes no free list of shop prices. Food and drinks in Swiss shops as a
+          whole are followed by their Consumer Price Index (CPI), a number that rises and falls with
+          what they cost; soft drinks, coffee and tea count with food. Until December 2025 the figures
+          are the OECD's, a group of governments that gathers their statistics; after that they are
+          Eurostat's, the European Union's statistics office, which counts Switzerland too. The OECD's
+          and Eurostat's figures rose or fell together in each of the 10 years from 2015 to 2025, so
+          Eurostat's can carry on where the OECD's stop.</p>
+          <p class="hint">Nine kinds of food, such as meat or vegetables, also come from Eurostat. Its
+          Swiss figures start at the end of 2004, too few years to test yet, so each kind shows how
+          much its prices changed over the last year, without a forecast.</p>
+          <ul class="held"></ul>
+          <details class="more"><summary></summary><ul class="rest"></ul></details>
+        </div>
+        <div class="country" data-country="china" hidden>
+          <h3>China</h3>
+          <p class="hint">China publishes its prices on a website that does not answer programs like
+          this one, so there are no shop prices and no kinds of food here. Food and drinks in Chinese
+          shops as a whole are followed by their Consumer Price Index (CPI), a number that rises and
+          falls with what they cost, from the OECD, a group of governments that gathers their
+          statistics. Its figures start in 1993. The first years only give the guess something to go
+          on, and a year when the past had as many rises as falls gives no guess, so fewer years can
+          be tested than there are: too few yet. The line below shows how much prices changed over the
+          last year, without a forecast.</p>
+          <ul class="held"></ul>
+          <details class="more"><summary></summary><ul class="rest"></ul></details>
+        </div>
+      </section>
+    </section>
+    <p class="hint" style="margin-top:24px">Earlier guesses, and how each one turned out, are under
+    <a href="#" class="more-link" data-go="history">History</a>.</p>
+  </section>
+  <section id="history" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <p class="hint">The guesses shown here on earlier days and still open, by the day they were made.
+    Open a day to see them.</p>
+    <div id="days"></div>
+    <p class="hint"><a class="more-link" href="stats/">Every guess we ever made, and how it turned out</a></p>
+  </section>
+  <section id="stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+    <ul id="tally" class="tally"></ul>
+    <p class="hint"><a class="more-link" href="stats/">Charts of every guess, day by day</a> ·
+    <a class="more-link" href="../scoreboard/">Every number behind the tested forecasts</a></p>
   </section>
   <footer>
     <span id="written"></span>
-    <span><a href="stats/">Every guess and how it turned out</a> · <a href="../scoreboard/">Every number behind the tested forecasts</a></span>
     <span>For fun, not financial advice. The maker has no money in any market shown.</span>
     <span>Made by <a href="https://www.linkedin.com/in/andriyandrunevchyn/">Andriy Andrunevchyn</a>, CTO and co-founder of <a href="https://soft-innovation.ch/">SSI</a></span>
   </footer>
 </main>
 <script id="data" type="application/json">__PREDICTS_DATA__</script>
 <script>
+// logic:start
+// Step 80 (docs/steps/new-page.md): the regions, the address and Today's pick, kept free of the
+// page so tests can run them alone.
+const REGION_LIST = [
+  ['all', 'All'], ['world', 'World markets'], ['us', 'United States'], ['euro', 'Euro area'],
+  ['uk', 'United Kingdom'], ['germany', 'Germany'], ['canada', 'Canada'],
+  ['switzerland', 'Switzerland'], ['china', 'China'], ['japan', 'Japan'],
+];
+const TABS = ['today', 'history', 'stats'];
+const BASKET_PREFIX = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ', china: 'China: ' };
+function parseHash(hash) {
+  const [region, tab] = String(hash || '').replace(/^#/, '').split('-');
+  const known = REGION_LIST.some((r) => r[0] === region) && TABS.includes(tab);
+  return known ? { region, tab } : { region: 'all', tab: 'today' };
+}
+function inRegion(market, region, regions) {
+  return region === 'all' || regions[market] === region;
+}
+function basketRegion(market) {
+  return Object.keys(BASKET_PREFIX).find((c) => market.startsWith(BASKET_PREFIX[c])) || 'us';
+}
+// Today: front.csv's rows stated on its latest day with an open span, not taken back, in the
+// region, in file order; four cards, the rest counted. Earlier open rows go to History by day.
+function pickToday(rows, region, regions, today) {
+  const open = rows.filter((r) => !r.withdrawn && (!r.last || r.last >= today));
+  const day = open.reduce((m, r) => (r.stated > m ? r.stated : m), '');
+  const mine = open.filter((r) => inRegion(r.market, region, regions));
+  const latest = mine.filter((r) => r.stated === day);
+  const earlier = {};
+  mine.filter((r) => r.stated !== day).forEach((r) => { (earlier[r.stated] = earlier[r.stated] || []).push(r); });
+  return { day, cards: latest.slice(0, 4), rest: latest.slice(4), earlier };
+}
+// logic:end
 (function () {
   const data = JSON.parse(document.getElementById('data').textContent);
+  const regions = data.regions || {};
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text !== undefined && text !== null) node.textContent = text;
@@ -345,143 +430,181 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
   };
   const asCard = (r) => ({ guess: true, market: r.market, made: r.stated, until: r.last,
     direction: r.direction, event: r.statement, why: r.why, source: r.source, withdrawn: r.withdrawn });
-  const draw = (guesses) => {
-  // The tested forecasts, then the newest day's guesses as cards, and the earlier guesses still open
-  // folded below, each opening to its card (docs/steps/five-a-day.md); a span ended on New York's
-  // day is shown no more.
   const open = (p) => !p.until || p.until >= today;
-  const live = guesses.filter(open);
-  const newest = live.reduce((m, p) => (p.made > m ? p.made : m), '');
-  const shown = (data.stated || []).filter(open).concat(live.filter((p) => p.made === newest));
-  const earlier = live.filter((p) => p.made !== newest);
-  const list = document.getElementById('predictions');
-  if (!shown.length) list.appendChild(el('li', 'Nothing passed our tests today, so the fortune teller keeps quiet.', 'empty'));
-  const build = (p, tag) => {
-    const [icon, name] = MARKETS[p.market] || ['🔮', p.event];
-    const monthly = p.market === 'US home prices';
-    const card = el(tag, null, 'card ' + (p.guess ? 'guess' : p.direction + ' stated'));
-    card.appendChild(el('div', icon, 'icon'));
-    card.lastChild.setAttribute('aria-hidden', 'true');
-    card.appendChild(el('div', p.guess ? '💭 Our guess · made ' + short(p.made) : 'The usual way', 'kind'));
-    const top = el('div', null, 'top');
-    top.appendChild(el('h2', name, 'market'));
-    if (p.until) {
-      const way = p.direction === 'up' ? (p.guess ? '▲ Higher' : '▲ Usually higher') : (p.guess ? '▼ Lower' : '▼ Usually lower');
-      top.appendChild(el('span', way + (monthly ? ' in ' : ' on ') + short(p.until, monthly), 'badge'));
-    }
-    card.appendChild(top);
-    if (HINTS[p.market]) card.appendChild(el('p', HINTS[p.market], 'hint'));
-    card.appendChild(el('p', p.guess ? p.event : 'Usually ' + p.outcome + '.', 'say'));
-    const meta = el('div', null, 'meta');
-    if (p.until) {
-      const when = el('span', '⏳ ');
-      when.appendChild(el('b', monthly ? 'checked when the ' + short(p.until, true) + ' figure comes out' : left(p.until)));
-      meta.appendChild(when);
-    }
-    meta.appendChild(el('span', p.guess ? 'A guess with no record yet: scored when its time is up'
-      : p.called ? '📊 Went this way in ' + p.right.toLocaleString('en-US') + ' of '
-        + p.called.toLocaleString('en-US') + ' ' + p.unit : '📊 ' + p.record));
-    card.appendChild(meta);
-    if (p.withdrawn) {
-      card.classList.add('withdrawn');
-      card.appendChild(el('p', 'We took this guess back on ' + short(p.withdrawn) + '. It stays here and is still scored.', 'withdrawn-note'));
-    }
-    if (p.guess) {
-      const why = p.why || '';
-      const cut = why.search(/[.!?](\s|$)/);
-      const first = cut >= 0 ? why.slice(0, cut + 1) : why;
-      card.appendChild(el('p', 'Why: ' + first, 'why'));
-      const rest = why.slice(first.length).trim();
-      if (rest) {
-        const more = el('details', null, 'more');
-        more.appendChild(el('summary', 'Full reasoning'));
-        more.appendChild(el('p', rest));
-        card.appendChild(more);
-      }
-    } else if (p.note) {
-      card.appendChild(el('p', p.note, 'why'));
-    }
-    const links = el('div', null, 'links');
-    if (p.source && p.source.startsWith('https://')) {
-      const news = el('a', 'The news');
-      news.href = p.source;
-      news.rel = 'noopener nofollow';
-      links.appendChild(news);
-    }
-    if (p.link) {
-      const link = el('a', 'See every past case');
-      link.href = '../scoreboard/' + p.link;
-      links.appendChild(link);
-    }
-    if (links.childNodes.length) card.appendChild(links);
-    return card;
-  };
-  shown.forEach((p) => list.appendChild(build(p, 'li')));
-  if (earlier.length) {
-    const fold = document.querySelector('details.earlier');
-    fold.hidden = false;
-    fold.querySelector('summary').textContent = 'Earlier guesses, still open (' + earlier.length + ')';
-    earlier.forEach((p) => {
-      const name = (MARKETS[p.market] || ['', p.event])[1];
-      const way = p.direction === 'up' ? '▲ Higher' : '▼ Lower';
-      const one = el('details', null, 'more');
-      one.appendChild(el('summary', name + ' · ' + way + ' on ' + short(p.until) + ' · made ' + short(p.made)));
-      one.appendChild(build(p, 'div'));
-      const li = el('li');
-      li.appendChild(one);
-      document.getElementById('earlier').appendChild(li);
-    });
+  const long = (iso) => at(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const build = (p, tag) => {
+  const [icon, name] = MARKETS[p.market] || ['🔮', p.event];
+  const monthly = p.market === 'US home prices';
+  const card = el(tag, null, 'card ' + (p.guess ? 'guess' : p.direction + ' stated'));
+  card.appendChild(el('div', icon, 'icon'));
+  card.lastChild.setAttribute('aria-hidden', 'true');
+  card.appendChild(el('div', p.guess ? '💭 Our guess · made ' + short(p.made) : 'The usual way', 'kind'));
+  const top = el('div', null, 'top');
+  top.appendChild(el('h2', name, 'market'));
+  if (p.until) {
+    const way = p.direction === 'up' ? (p.guess ? '▲ Higher' : '▲ Usually higher') : (p.guess ? '▼ Lower' : '▼ Usually lower');
+    top.appendChild(el('span', way + (monthly ? ' in ' : ' on ') + short(p.until, monthly), 'badge'));
   }
+  card.appendChild(top);
+  if (HINTS[p.market]) card.appendChild(el('p', HINTS[p.market], 'hint'));
+  card.appendChild(el('p', p.guess ? p.event : 'Usually ' + p.outcome + '.', 'say'));
+  const meta = el('div', null, 'meta');
+  if (p.until) {
+    const when = el('span', '⏳ ');
+    when.appendChild(el('b', monthly ? 'checked when the ' + short(p.until, true) + ' figure comes out' : left(p.until)));
+    meta.appendChild(when);
+  }
+  meta.appendChild(el('span', p.guess ? 'A guess with no record yet: scored when its time is up'
+    : p.called ? '📊 Went this way in ' + p.right.toLocaleString('en-US') + ' of '
+      + p.called.toLocaleString('en-US') + ' ' + p.unit : '📊 ' + p.record));
+  card.appendChild(meta);
+  if (p.withdrawn) {
+    card.classList.add('withdrawn');
+    card.appendChild(el('p', 'We took this guess back on ' + short(p.withdrawn) + '. It stays here and is still scored.', 'withdrawn-note'));
+  }
+  if (p.guess) {
+    const why = p.why || '';
+    const cut = why.search(/[.!?](\s|$)/);
+    const first = cut >= 0 ? why.slice(0, cut + 1) : why;
+    card.appendChild(el('p', 'Why: ' + first, 'why'));
+    const rest = why.slice(first.length).trim();
+    if (rest) {
+      const more = el('details', null, 'more');
+      more.appendChild(el('summary', 'Full reasoning'));
+      more.appendChild(el('p', rest));
+      card.appendChild(more);
+    }
+  } else if (p.note) {
+    card.appendChild(el('p', p.note, 'why'));
+  }
+  const links = el('div', null, 'links');
+  if (p.source && p.source.startsWith('https://')) {
+    const news = el('a', 'The news');
+    news.href = p.source;
+    news.rel = 'noopener nofollow';
+    links.appendChild(news);
+  }
+  if (p.link) {
+    const link = el('a', 'See every past case');
+    link.href = '../scoreboard/' + p.link;
+    links.appendChild(link);
+  }
+  if (links.childNodes.length) card.appendChild(links);
+  return card;
+};
+  const state = parseHash(location.hash);
+  const draw = (front) => {
+    document.getElementById('regions').replaceChildren(...REGION_LIST.map(([key, name]) => {
+      const b = el('button', name);
+      b.type = 'button';
+      b.dataset.region = key;
+      b.setAttribute('aria-pressed', String(key === state.region));
+      return b;
+    }));
+    const chips = document.getElementById('regions');
+    const pressed = chips.querySelector('[aria-pressed="true"]');
+    const from = pressed.getBoundingClientRect().left - chips.getBoundingClientRect().left + chips.scrollLeft;
+    if (from + pressed.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollLeft = from - 16;
+    TABS.forEach((t) => {
+      document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === state.tab));
+      document.getElementById(t).hidden = t !== state.tab;
+    });
+    const name = REGION_LIST.find((r) => r[0] === state.region)[1];
+    const pick = pickToday(front, state.region, regions, today);
+    const list = document.getElementById('predictions');
+    list.replaceChildren(...pick.cards.map((p) => build(asCard(p), 'li')));
+    const line = document.getElementById('dateline');
+    if (pick.cards.length) {
+      line.replaceChildren('Our guesses of ', el('b', long(pick.day)));
+    } else {
+      line.textContent = 'No new guess for ' + (state.region === 'all' ? 'any market' : name) + ' today.';
+    }
+    const all = document.querySelector('details.all');
+    all.hidden = !pick.rest.length;
+    all.querySelector('summary').textContent = 'Show all ' + (pick.cards.length + pick.rest.length) + ' guesses of the day (' + pick.rest.length + ' more)';
+    document.getElementById('rest').replaceChildren(...pick.rest.map((p) => build(asCard(p), 'li')));
+    const stated = (data.stated || []).filter((p) => open(p) && inRegion(p.market, state.region, regions));
+    document.getElementById('stated').replaceChildren(...stated.map((p) => build(p, 'li')));
+    const basketShown = drawBasket(state.region);
+    document.getElementById('thisyear').hidden = !stated.length && !basketShown;
+    const days = document.getElementById('days');
+    const dates = Object.keys(pick.earlier).sort().reverse();
+    days.replaceChildren(...dates.map((d) => {
+      const box = el('details', null, 'day');
+      const head = el('summary');
+      head.appendChild(el('b', long(d)));
+      const n = pick.earlier[d].length;
+      head.appendChild(el('span', n + (n === 1 ? ' guess' : ' guesses') + ', still open'));
+      box.appendChild(head);
+      const inner = el('ol', null, 'cards');
+      box.appendChild(inner);
+      box.addEventListener('toggle', () => {
+        if (box.open && !inner.childNodes.length) pick.earlier[d].forEach((p) => inner.appendChild(build(asCard(p), 'li')));
+      });
+      return box;
+    }));
+    if (!dates.length) days.appendChild(el('p', 'No earlier guess is still open' + (state.region === 'all' ? '.' : ' for ' + name + '.'), 'empty'));
   };
+  let front = [];
+  const go = () => {
+    const want = state.region + '-' + state.tab;
+    if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
+    draw(front);
+  };
+  document.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-region]');
+    const t = e.target.closest('[data-tab]');
+    const g = e.target.closest('[data-go]');
+    if (r) state.region = r.dataset.region;
+    else if (t) state.tab = t.dataset.tab;
+    else if (g) { e.preventDefault(); state.tab = g.dataset.go; window.scrollTo(0, 0); }
+    else return;
+    go();
+  });
+  window.addEventListener('hashchange', () => { Object.assign(state, parseHash(location.hash)); draw(front); });
   fetch('front.csv', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.text() : ''))
-    .then((text) => draw(parseCsv(text).map(asCard)), () => draw([]));
+    .then((text) => { front = parseCsv(text); go(); }, () => go());
   document.getElementById('written').textContent = 'Updated ' + at(data.written).toLocaleDateString('en-US',
     { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + '. New guesses each weekday evening.';
   const basket = data.basket || [];
-  if (basket.length) {
-    const item = (b) => {
-      const li = el('li');
-      const at = b.text.indexOf(':');
-      li.appendChild(el('b', at > 0 ? b.text.slice(0, at) : b.text));
-      if (at > 0) li.appendChild(document.createTextNode(b.text.slice(at)));
-      return li;
-    };
-    document.querySelectorAll('#basket .country').forEach((part) => {
-      const prefix = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ', china: 'China: ' };
-      const country = (b) => Object.keys(prefix).find((c) => b.market.startsWith(prefix[c])) || 'us';
-      const mine = basket.filter((b) => country(b) === part.dataset.country);
-      if (!mine.length) return;
-      const told = mine.filter((b) => b.forecast);
-      // A country with no forecast at all shows its lines as they are, with no fold.
-      const shown = told.length ? told : mine;
-      shown.forEach((b) => part.querySelector('.held').appendChild(item(b)));
-      if (told.length) mine.filter((b) => !b.forecast).forEach((b) => part.querySelector('.rest').appendChild(item(b)));
-      part.querySelector('summary').textContent =
-        'The other ' + (mine.length - told.length) + ', with no forecast and why';
-      part.querySelector('details.more').hidden = !told.length || mine.length === told.length;
-      part.hidden = false;
-    });
-    document.getElementById('basket').hidden = false;
-  }
   const usda = data.usda || [];
+  const item = (b) => {
+    const li = el('li');
+    const colon = b.text.indexOf(':');
+    li.appendChild(el('b', colon > 0 ? b.text.slice(0, colon) : b.text));
+    if (colon > 0) li.appendChild(document.createTextNode(b.text.slice(colon)));
+    return li;
+  };
+  const filled = new Set();
+  document.querySelectorAll('#basket .country').forEach((part) => {
+    const mine = basket.filter((b) => basketRegion(b.market) === part.dataset.country);
+    const told = mine.filter((b) => b.forecast);
+    // A country with no forecast at all shows its lines as they are, with no fold.
+    (told.length ? told : mine).forEach((b) => part.querySelector('.held').appendChild(item(b)));
+    if (told.length) mine.filter((b) => !b.forecast).forEach((b) => part.querySelector('.rest').appendChild(item(b)));
+    part.querySelector('summary').textContent = 'The other ' + (mine.length - told.length) + ', with no forecast and why';
+    part.querySelector('details.more').hidden = !told.length || mine.length === told.length;
+    if (mine.length) filled.add(part.dataset.country);
+  });
   if (usda.length) {
-    const part = document.querySelector('#basket .country[data-country="us"]');
-    const box = part.querySelector('.usda');
-    const line = (u) => {
-      const li = el('li');
-      const at = u.text.indexOf(':');
-      li.appendChild(el('b', u.text.slice(0, at)));
-      li.appendChild(document.createTextNode(u.text.slice(at)));
-      return li;
-    };
-    box.querySelector('.usda-top').appendChild(line(usda[0]));
-    usda.slice(1).forEach((u) => box.querySelector('.usda-rest').appendChild(line(u)));
+    const box = document.querySelector('#basket .usda');
+    box.querySelector('.usda-top').appendChild(item(usda[0]));
+    usda.slice(1).forEach((u) => box.querySelector('.usda-rest').appendChild(item(u)));
     box.querySelector('summary').textContent = 'The other ' + (usda.length - 1) + ' food groups';
     box.querySelector('details').hidden = usda.length < 2;
     box.hidden = false;
-    part.hidden = false;
-    document.getElementById('basket').hidden = false;
+    filled.add('us');
+  }
+  // The food basket's countries under the region's chip, or all of them under All.
+  function drawBasket(region) {
+    let any = false;
+    document.querySelectorAll('#basket .country').forEach((part) => {
+      part.hidden = !filled.has(part.dataset.country) || (region !== 'all' && region !== part.dataset.country);
+      any = any || !part.hidden;
+    });
+    document.getElementById('basket').hidden = !any;
+    return any;
   }
   const chip = (name, t) => name + ': ' + t.open + ' open · ' + t.came_true + ' right · ' + t.did_not + ' wrong';
   const tally = document.getElementById('tally');
@@ -489,13 +612,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
   const f = data.front_tally;
   if (f && f.came_true + f.did_not + f.open) tally.appendChild(el('li', chip('🃏 Guesses ever shown here', f)));
   const g = data.guess_tally;
-  if (g && g.came_true + g.did_not + g.open) {
-    const item = el('li');
-    const all = el('a', chip('🔮 Guesses', g) + ' · see all');
-    all.href = 'stats/';
-    item.appendChild(all);
-    tally.appendChild(item);
-  }
+  if (g && g.came_true + g.did_not + g.open) tally.appendChild(el('li', chip('🔮 Guesses', g)));
 })();
 </script>
 </body>

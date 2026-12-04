@@ -263,8 +263,10 @@ def test_the_page_states_a_forecast_first_with_its_record(tmp_path: Path) -> Non
         check=True,
     ).stdout
 
-    # then the forecast is stated with its record and the tally, and no if-arrow
-    shown = dom[dom.index('<ol id="predictions">') : dom.index("</ol>")]
+    # then the forecast is stated with its record under This year, the tally on Stats, and no
+    # if-arrow
+    start = dom.index('<ol id="stated"')
+    shown = dom[start : dom.index("</ol>", start)]
     assert (
         "US stock market" in shown
         and "▲ Usually higher on" in shown
