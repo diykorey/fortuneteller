@@ -295,6 +295,13 @@ Terms are grouped by what they are about, alphabetical within each group.
   inflation, currencies, energy, gold, food, crypto, homes (`AREAS` in the code). Each day's five
   new guesses on the front page are in five areas where the day allows (since 2026-12-02,
   [step 70](steps/five-a-day.md)); from 2026-11-25 to then, one card per area.
+- **Region** — *added 2026-12-04* ([step 80](steps/new-page.md)): one of nine groups of the
+  markets by place, the page's top row: World markets, the United States, the Euro area, the
+  United Kingdom, Germany, Canada, Switzerland, China, Japan. Not an *area*, which is a kind of
+  market.
+- **Thread** — *added 2026-12-04* ([step 80](steps/new-page.md)): every guess on one market, in
+  the order made, each marked *said*, *held* (the same way as the one before) or *changed to*,
+  each with its own grade.
 - **Front page** — the predictions page, `docs/predicts/index.html`: the tested forecasts, then
   the newest day's guesses as cards, and the earlier open ones folded below (since 2026-12-02,
   [step 70](steps/five-a-day.md); one card per area from 2026-11-25, five cards at most before).
