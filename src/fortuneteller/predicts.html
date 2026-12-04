@@ -352,8 +352,8 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
     <div id="markets" hidden></div>
   </section>
   <section id="stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
-    <p class="hint">Each kind of prediction is counted on its own, never added to another: a guess
-    from the news is not a tested forecast.</p>
+    <p class="hint">Each kind is scored separately. A hunch from the news and a tested forecast are
+    never mixed.</p>
     <div id="kinds" class="kinds"></div>
     <div id="charts"></div>
     <p class="hint"><a class="more-link" href="stats/">Every guess with its reasoning</a> ·
@@ -613,13 +613,15 @@ const build = (p, tag) => {
     list.replaceChildren(...pick.cards.map((p) => build(asCard(p), 'li')));
     const line = document.getElementById('dateline');
     if (pick.cards.length) {
-      line.replaceChildren('Our guesses of ', el('b', long(pick.day)), ', the ones we chose to show. Every guess of the day is under History.');
+      const total = (data.days && data.days[pick.day] || []).filter((x) => inRegion(x[0], state.region, regions)).length;
+      line.replaceChildren(el('b', long(pick.day)), ': our picks of the day.'
+        + (total > pick.cards.length + pick.rest.length ? ' All ' + total + ' guesses are under History.' : ''));
     } else {
       line.textContent = 'No new guess for ' + (state.region === 'all' ? 'any market' : name) + ' today.';
     }
     const all = document.querySelector('details.all');
     all.hidden = !pick.rest.length;
-    all.querySelector('summary').textContent = 'Show all ' + (pick.cards.length + pick.rest.length) + ' we chose (' + pick.rest.length + ' more)';
+    all.querySelector('summary').textContent = 'Show ' + pick.rest.length + ' more';
     document.getElementById('rest').replaceChildren(...pick.rest.map((p) => build(asCard(p), 'li')));
     const stated = (data.stated || []).filter((p) => open(p) && inRegion(p.market, state.region, regions));
     document.getElementById('stated').replaceChildren(...stated.map((p) => build(p, 'li')));
@@ -631,7 +633,7 @@ const build = (p, tag) => {
   const drawStats = (name) => {
     const box = document.getElementById('kinds');
     box.replaceChildren(...(data.kinds || []).map((k) => {
-      const c = kindCounts(k.rows, state.region, regions, k.name === 'Food basket');
+      const c = kindCounts(k.rows, state.region, regions, k.name === 'Food prices');
       const card = el('div', null, 'kindcard');
       card.appendChild(el('h3', k.name));
       if (k.words) card.appendChild(el('p', k.words));
@@ -649,10 +651,10 @@ const build = (p, tag) => {
         });
       card.appendChild(counts);
       if (c.expected !== null) {
-        card.appendChild(el('p', 'A plain guess, the way the market usually goes, would have got about '
-          + c.expected.toFixed(1) + ' of these ' + c.checked + ' right; we got ' + c.right + '.'));
+        card.appendChild(el('p', 'Of the ' + c.checked + ' we could check, we got ' + c.right + ' right. Always guessing the'
+          + " market's usual way would have got about " + c.expected.toFixed(1) + ' right.'));
       }
-      if (c.tooFew) card.appendChild(el('p', 'Too few checked to judge yet: ' + c.checked + ' of the 30 needed.', 'verdict'));
+      if (c.tooFew) card.appendChild(el('p', 'Too early to tell: ' + c.checked + ' checked, 30 needed.', 'verdict'));
       return card;
     }));
   };

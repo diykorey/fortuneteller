@@ -325,8 +325,8 @@ def test_today_shows_four_cards_and_this_year_without_a_sideways_scroll(
     scroll, inner, cards = _numbers(dom)
     assert cards == 4 and scroll <= inner
     text = re.sub(r"<[^>]+>", "", dom)
-    assert "Our guesses of Thu, Dec 4, 2098, the ones we chose to show." in text
-    assert "Show all 6 we chose (2 more)" in text
+    assert "Thu, Dec 4, 2098: our picks of the day." in text
+    assert "Show 2 more" in text
     assert 'The yen, we think, will be "lower" on Jan 5.' in text
     today = dom[dom.index('id="today"') : dom.index('id="history"')]
     assert "made 2098-12-03" not in today and "DAX" not in today
@@ -626,7 +626,7 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
     # given news guesses (one right, one wrong, one open) and live calls (two right)
     kinds = [
         (
-            "News guesses",
+            "Quick guesses from the news",
             [
                 _ledger(
                     "2026-11-22",
@@ -650,7 +650,7 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
             ],
         ),
         (
-            "Live calls",
+            "Report-day calls",
             [
                 {
                     "stated": "2026-10-14",
@@ -676,11 +676,17 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
     stats = " ".join(
         re.sub(r"<[^>]+>", " ", dom[dom.index('id="kinds"') : dom.index('id="charts"')]).split()
     )
-    assert "News guesses" in stats and "3 In all 1 Still open 1 Came true 1 Did not" in stats
-    assert "Live calls" in stats and "2 In all 0 Still open 2 Came true 0 Did not" in stats
-    assert "would have got about 0.9 of these 2 right; we got 1." in stats
+    assert (
+        "Quick guesses from the news" in stats
+        and "3 In all 1 Still open 1 Came true 1 Did not" in stats
+    )
+    assert "Report-day calls" in stats and "2 In all 0 Still open 2 Came true 0 Did not" in stats
+    assert (
+        "Of the 2 we could check, we got 1 right. Always guessing the market's usual way would have got about 0.9 right."
+        in stats
+    )
     assert "5 In all" not in stats and "3 Came true" not in stats
-    assert stats.count("Too few checked to judge yet") == 2
+    assert stats.count("Too early to tell") == 2
     assert dom.count("<svg") == 4
     scroll, inner, _ = _numbers(dom)
     assert scroll <= inner
