@@ -1,0 +1,49 @@
+Step 80, step 2: History (docs/steps/new-page.md)
+Built 2026-12-04 from docs/predicts/our-guesses.csv (195 rows, 12 days) and the live page's data, written Thu Dec 3.
+
+Day files: write_days wrote 12 files under docs/predicts/days/, 195 rows in all.
+
+Widths: History by day and by market, every panel opened, scrollWidth against clientWidth in a frame of the width (a scroll bar takes 15 px). The entries count also holds the other view's panels once opened, so by market shows twice the guesses:
+light 390 all-history by-day scrollWidth/clientWidth/entries 375 375 195
+light 390 us-history by-day scrollWidth/clientWidth/entries 375 375 84
+light 390 japan-history by-day scrollWidth/clientWidth/entries 375 375 15
+light 390 all-history by-market scrollWidth/clientWidth/entries 375 375 390
+light 390 us-history by-market scrollWidth/clientWidth/entries 375 375 168
+light 390 japan-history by-market scrollWidth/clientWidth/entries 375 375 30
+light 720 all-history by-day scrollWidth/clientWidth/entries 705 705 195
+light 720 us-history by-day scrollWidth/clientWidth/entries 705 705 84
+light 720 japan-history by-day scrollWidth/clientWidth/entries 705 705 15
+light 720 all-history by-market scrollWidth/clientWidth/entries 705 705 390
+light 720 us-history by-market scrollWidth/clientWidth/entries 705 705 168
+light 720 japan-history by-market scrollWidth/clientWidth/entries 705 705 30
+light 1280 all-history by-day scrollWidth/clientWidth/entries 1265 1265 195
+light 1280 us-history by-day scrollWidth/clientWidth/entries 1265 1265 84
+light 1280 japan-history by-day scrollWidth/clientWidth/entries 1265 1265 15
+light 1280 all-history by-market scrollWidth/clientWidth/entries 1265 1265 390
+light 1280 us-history by-market scrollWidth/clientWidth/entries 1265 1265 168
+light 1280 japan-history by-market scrollWidth/clientWidth/entries 1265 1265 30
+dark 390 all-history by-day scrollWidth/clientWidth/entries 375 375 195
+dark 390 us-history by-day scrollWidth/clientWidth/entries 375 375 84
+dark 390 japan-history by-day scrollWidth/clientWidth/entries 375 375 15
+dark 390 all-history by-market scrollWidth/clientWidth/entries 375 375 390
+dark 390 us-history by-market scrollWidth/clientWidth/entries 375 375 168
+dark 390 japan-history by-market scrollWidth/clientWidth/entries 375 375 30
+dark 720 all-history by-day scrollWidth/clientWidth/entries 705 705 195
+dark 720 us-history by-day scrollWidth/clientWidth/entries 705 705 84
+dark 720 japan-history by-day scrollWidth/clientWidth/entries 705 705 15
+dark 720 all-history by-market scrollWidth/clientWidth/entries 705 705 390
+dark 720 us-history by-market scrollWidth/clientWidth/entries 705 705 168
+dark 720 japan-history by-market scrollWidth/clientWidth/entries 705 705 30
+dark 1280 all-history by-day scrollWidth/clientWidth/entries 1265 1265 195
+dark 1280 us-history by-day scrollWidth/clientWidth/entries 1265 1265 84
+dark 1280 japan-history by-day scrollWidth/clientWidth/entries 1265 1265 15
+dark 1280 all-history by-market scrollWidth/clientWidth/entries 1265 1265 390
+dark 1280 us-history by-market scrollWidth/clientWidth/entries 1265 1265 168
+dark 1280 japan-history by-market scrollWidth/clientWidth/entries 1265 1265 30
+
+36 measured, 0 differ.
+
+By hand, against our-guesses.csv:
+- Thu Dec 3 under the United States: 8 guesses, all still open; the ledger's 8 US rows of that day, in the same order (SPY / ES, UST10Y / ZN, UST2Y / ZT, UST5Y / ZF, ITA, ITA, XLU, DXY).
+- US tech stocks (COMP) by market: first said down (week, 2026-11-22), did not, 'We said down; it went up 0.2%, from 24,089.6 to 24,129.5.'; changed to higher (quarter, 2026-11-28), still open; held (year, 2026-12-01), still open. The ledger's three COMP rows.
+- Entries by day: All 195, the United States 84, Japan 15; the ledger has 195, 84 and 15.

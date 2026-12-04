@@ -4840,6 +4840,39 @@ def stated_forecasts(
         ],
         "basket_tally": forecast_tally(kept),
         "usda": usda_lines(),
+        "days": write_days(ledger, kept_path.parent / "days"),
+    }
+
+
+DAY_FIELDS = (
+    "market",
+    "horizon",
+    "direction",
+    "first",
+    "last",
+    "statement",
+    "reasoning",
+    "guesser",
+    "grade",
+    "move",
+    "base_rate",
+)
+
+
+def write_days(ledger: Sequence[Mapping[str, str]], out: Path) -> dict[str, list[list[str]]]:
+    """Step 80's History (docs/steps/new-page.md): each day's ledger rows as ``out/<day>.json``,
+    loaded when that day's panel opens, and the index the page heads its panels with: each day's
+    markets and grades, newest day first."""
+    days: dict[str, list[Mapping[str, str]]] = {}
+    for row in ledger:
+        days.setdefault(row["stated"], []).append(row)
+    out.mkdir(parents=True, exist_ok=True)
+    for day, rows in days.items():
+        text = json.dumps([{k: r.get(k, "") for k in DAY_FIELDS} for r in rows], ensure_ascii=False)
+        (out / f"{day}.json").write_text(text + "\n")
+    return {
+        day: [[r["market"], r.get("grade", "")] for r in days[day]]
+        for day in sorted(days, reverse=True)
     }
 
 
