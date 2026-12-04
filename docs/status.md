@@ -119,6 +119,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 79: GDELT, are measured events found on their day?** ([the spec](steps/gdelt-probe.md)):
+  OPEC+ decisions and tariff signings against GDELT's daily news spikes. Next: the spec's review,
+  then the probe.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -238,7 +241,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 79's spec: the GDELT probe; then Open Prices, then China's kinds of food from NBS's new
+Open Prices' spec, then China's kinds of food from NBS's new
 platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
