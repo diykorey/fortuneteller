@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-04 | Step 80, step 1: the new page's region chips, three tabs and Today, four approved cards a region, This year below; widths pass at 390, 720 and 1280 px | [#570](https://github.com/diykorey/fortuneteller/pull/570) |
 | 2026-12-04 | Step 80's spec: the new page, a row of regions and three tabs (Today, History, Stats), from the owner's approved mock-up | [#569](https://github.com/diykorey/fortuneteller/pull/569) |
 | 2026-12-04 | Step 79's results: GDELT's daily news spikes find neither kind; OPEC+ 22 of 52 decisions found, 22 of 261 spikes right; tariffs 14 of 73, 14 of 116 | [#568](https://github.com/diykorey/fortuneteller/pull/568) |
 | 2026-12-04 | Step 79's spec: GDELT's daily news spikes for OPEC+ and tariffs against the measured events' days; a kind found at 70% of events and 50% of spikes | [#566](https://github.com/diykorey/fortuneteller/pull/566) |
