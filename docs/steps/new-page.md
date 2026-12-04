@@ -1,0 +1,126 @@
+# The new page: countries, Today, History, Stats
+
+> Step 80 of the [Roadmap](../roadmap.md), asked for 2026-12-04 by the owner: "we should have
+> menu bar with name of countries, then another menu bar with three items Today, History, Stats
+> … 4 cards with predictions … disclosure panels per day … History should provide older
+> forecasts with summary was it successful or not … Stats should show diagram with success of
+> our predictions" ([why](../decisions.md#2026-12-04-a-new-page-by-country-and-tab-by-the-owner)).
+> Terms are in the [Glossary](../glossary.md): *region*, *area*, *thread*, *front page*, *base
+> rate*, *the usual way*.
+
+## The goal
+
+**In plain words:** today the predictions page is one long scroll and the record lives on a
+second page. The new page puts a row of regions at the top and three tabs under it: *Today*
+(the day's guesses as up to four cards), *History* (every earlier day, opened one at a time,
+and each market's guesses in order, where we held our view and where we changed it) and
+*Stats* (how many we made, how many are still open, how many came true and did not, beside what
+a plain guess would have scored). It measures nothing new: it shows grades already kept.
+
+At the end: `docs/predicts/index.html` is the new page, and the owner has approved it.
+
+## The way to reach it
+
+This spec, not the owner's mock-up of 2026-12-04 (a private page built on that day's ledger),
+is what the page must do; the mock-up showed the layout, and the owner's one change to it was to
+keep earlier days on History only.
+
+- **Regions, by a fixed table** (in the code, and in Technical details below). Each market is
+  in exactly one; a market missing from the table stops the page from being written, so nothing
+  falls into a region by default. A market's *area* (stocks, rates, food …) stays as it is.
+- **The chips:** All, World markets, United States, Euro area, United Kingdom, Germany, Canada,
+  Switzerland, China, Japan. They filter all three tabs. The address keeps the view:
+  `#<region>-<tab>`, with regions `all world us euro uk germany canada switzerland china japan`
+  and tabs `today history stats`; an unknown address opens `#all-today`.
+- **Today shows only approved cards.** The cards are the rows of `front.csv` (the guesses the
+  owner approves each evening, [front staging](front-staging.md)) stated on its latest day,
+  not withdrawn, in the region, in their order in the file, which is the order
+  [step 70](five-a-day.md) chose. The first four are cards; the rest are behind "Show all *n*".
+  The date line: "Our guesses of *weekday, date*". A region with none that day says "No new
+  guess for *region* today" and still shows *This year*. Cards from earlier days that are still
+  open are on History, not Today.
+- **This year,** under the cards: the region's stated forecasts (`forecasts.csv`) and its
+  country's food basket, worded as the page words them now. Regions with neither leave it out.
+- **History shows the ledger.** Every guess in `our-guesses.csv`, as the
+  [stats page](https://diykorey.github.io/fortuneteller/predicts/stats/) already publishes:
+  - *By day:* a panel per day, newest first, headed "*n* guesses · *r* came true · *w* did not ·
+    *o* still open", where *n* = *r* + *w* + *o*; its guesses load when it opens.
+  - *By market:* each market's *thread*, its guesses by the day made, then by span; each marked
+    *said* (the first), *held* (the same way as the guess just before it in the thread, whatever
+    the span) or *changed to*; every guess with its own grade.
+  - A checked guess says **what happened**, from its stored closes: "we said down; it went up
+    0.2%, from 24,089.6 to 24,129.5" (the change to one decimal, the closes as stored). The
+    model's reading of why is a later step's.
+- **One file per day.** `scoreboard` (the evening job's page writer) also writes
+  `docs/predicts/days/<date>.json`, that day's ledger rows with the fields History shows.
+- **Stats keeps the kinds apart.** A *kind* here is one source of predictions: news guesses,
+  grounded guesses (each a `guesser` in the ledger; a guesser added later is its own kind),
+  stated forecasts, the food basket, release-day calls. For each, four counts: *in all*, *still
+  open* (not yet graded), *came true*, *did not*; in all = the other three added. Where the kind
+  has base rates (the guesses), beside them: "a plain guess, the way the market usually goes,
+  would have got about *x* of these *k* right", *x* the sum of the checked guesses' base rates,
+  to one decimal; the others show their four counts alone. Under 30 checked, the kind adds "too
+  few to judge". The [day-by-day](day-by-day.md) charts move into this tab.
+
+## The rule, fixed before anything is built
+
+Written 2026-12-04. The step measures nothing; these are what the page must pass.
+
+- **Every market is in its right region**, tested against the table below: each market in
+  `our-guesses.csv`, `front.csv`, `forecasts.csv` and the scoreboard is in the table, and the
+  page puts it under that region and no other.
+- **Nothing is added up across kinds**, tested: no count or chart on Stats sums two kinds.
+- **A wrong guess is never hidden:** a thread or a day shows every guess in it, and none carries
+  one grade for all its guesses. Tested on a fixture with a wrong guess among right ones.
+- **"Too few to judge" under 30 checked**, tested at 29 and 30.
+- **The words pass a reader:** one fresh reader with no finance background, given the page at
+  390 px, answers four questions: what each tab is for; what the first card says will happen,
+  and by when; what "still open" means; on Stats, whether we did better than a plain guess. It
+  passes when all four answers match the page.
+- **Nothing is cut off:** at 390, 720 and 1280 px, light and dark, the page's `scrollWidth`
+  equals its `clientWidth` on each tab.
+- **Expected outcome:** all six pass, the reader's first time or after one round of fixes.
+
+## What this step does not do
+
+- No new guess, grade, market or model; no change to how guesses are made or approved.
+- No "our reading" text; it is a later step if the owner wants it.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The page, the chips, Today | Tests: the region table against every market in the four files; the card pick on a fixture (the latest day's approved, open cards of the region in file order, at most four, the rest counted); the empty-region line; the address parsed, an unknown one opening `#all-today`; *This year* filtered by region. The page built from the real files, its widths measured, the reader's four answers in Results, the owner's approval. |
+| 2 | History | Tests: a day file holds exactly that day's ledger rows; the day heading's counts add up; a thread's said / held / changed to on a fixture; a wrong guess shown in its thread and day; "what happened" worded and rounded as above. The real day files written; widths measured. |
+| 3 | Stats | Tests: each kind's four counts and base-rate sum on a fixture; no sum across kinds; "too few to judge" at 29 and 30. On the built page, each kind's counts against a count made apart, by `grep`, from its own file. The old stats page linking to the tab. |
+
+## Results
+
+None yet.
+
+## How you know it is right
+
+- **By hand:** on the built page, under three regions (All, United States, Japan): one day's
+  panel against its rows in `our-guesses.csv`; one thread against the same; Today's cards
+  against `front.csv`.
+- **A misfiled market would show:** the region test fails, since it compares with the table,
+  not just "some region".
+- **A misleading total would show:** the no-sum test, the counts made apart by `grep`, and the
+  reader's fourth answer.
+
+## Technical details
+
+- **The region table** (by symbol, as in `data/seed/instruments.csv`):
+  - World markets: `BTC`, `ETH`, `GC / XAU`, `BRN`, `KC`, `CORN`, `WEAT`, `SOYB`
+  - United States: `SPY / ES`, `COMP`, `UST10Y / ZN`, `UST5Y / ZF`, `UST2Y / ZT`, `DXY`, `VIX`,
+    `T5YIE`, `ITA`, `ITB`, `XLE`, `XLU`, `UGA`, `UNG`, `COIN`, `ALL`, `US home prices`
+  - Euro area: `EURUSD`, `SX5E`, `SXXP` · Germany: `DAX` · United Kingdom: `GBPUSD`, `UKX`
+  - Canada: `USDCAD`, `TSX` · Switzerland: `USDCHF`, `SMI` · China: `USDCNY`, `SHCOMP`
+  - Japan: `USDJPY`, `NKY`
+  - The food basket by its country's part (US, UK, Canada, Germany, Switzerland, China).
+- **A day file:** a JSON array, one object per ledger row of that day: `market`, `horizon`,
+  `direction`, `first`, `last`, `statement`, `reasoning`, `guesser`, `grade`, `move`,
+  `base_rate`.
+- **Files:** `src/fortuneteller/predicts.html` rewritten; `scoreboard` writes
+  `docs/predicts/days/*.json`; `stats.html`'s charts move into the Stats tab.
+- **Evidence:** `docs/steps/new-page-step1.txt` (widths, the reader's answers), one per step.

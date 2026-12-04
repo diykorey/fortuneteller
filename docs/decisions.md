@@ -11,6 +11,19 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-04: A new page by country and tab, by the owner
+
+**What:** the predictions page becomes one page with a row of regions (World markets and eight
+countries or blocs, chosen over the six countries alone) and three tabs: Today (up to four
+approved cards, the rest behind "show all", chosen over always four), History (every earlier day
+and each market's thread, facts first; the model's reading of why later, chosen over both at
+once) and Stats (four counts per kind beside the usual way's score). It comes before Open Prices
+and the six domains, chosen over after them, since it changes how they are shown. The owner
+approved a mock-up on 2026-12-04, with earlier days on History only. **Why:** the page is one
+long scroll and the record is on a second page; a viewer could not see by country, or see at a
+glance how many guesses came true. **Retires:** the separate stats page, which links to the new
+tab. **Where:** [step 80](steps/new-page.md).
+
 ## 2026-12-04: Six domains viewers feel, after Open Prices and China, by the owner
 
 **What:** after Open Prices and China's kinds of food, six domains, one step each and in this
