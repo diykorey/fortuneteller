@@ -800,6 +800,11 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **DBnomics** — *added 2026-12-04* ([step 78](steps/dbnomics.md)): a free service of the French
   research centre CEPREMAP that copies the statistics of about 90 official institutions (China's
   NBS and Germany's Destatis among them) into one API, with no account.
+- **Open Prices, ODbL, proof** — *added 2026-12-04* ([step 81](steps/open-prices.md)): Open
+  Prices is Open Food Facts's free database of shop prices, each sent in by a shopper with a
+  *proof*, a photo of the receipt or the price tag. Its data is under the ODbL (Open Database
+  Licence), which asks that the source be named and that a copy of the database be shared
+  under the same licence.
 - **Stooq** — a free source of historical price data. Since at least 2026-09 it sits behind a
   JavaScript bot check and cannot be read by a program, so the MVP does not use it.
 - **Yahoo Finance chart API** — the unofficial endpoint (`query1.finance.yahoo.com/v8/finance/chart`)
