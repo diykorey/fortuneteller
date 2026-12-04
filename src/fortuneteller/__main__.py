@@ -4485,13 +4485,13 @@ STATS_KEYS = (
 # was made and the day it was decided, never added to another kind.
 CAME_TRUE, DID_NOT = "came true", "did not"
 KIND_WORDS = {
-    "News guesses": "Guesses drawn each evening from the day's news, for fun.",
-    "Grounded guesses": "Guesses from the same news that also look at how markets moved after"
+    "Quick guesses from the news": "Guesses drawn each evening from the day's news, for fun.",
+    "Guesses checked against the past": "Guesses from the same news that also look at how markets moved after"
     " past events of the kind.",
-    "Stated forecasts": "Long-run forecasts that held on years of past data before they were"
+    "Long-run forecasts": "Long-run forecasts that held on years of past data before they were"
     " stated.",
-    "Food basket": "Food prices a year ahead, for the foods whose past held up.",
-    "Live calls": "Calls on a market, made on the day a scheduled report such as inflation or"
+    "Food prices": "Food prices a year ahead, for the foods whose past held up.",
+    "Report-day calls": "Calls on a market, made on the day a scheduled report such as inflation or"
     " jobs comes out, and judged at that day's close, so both charts show the same days.",
 }
 
@@ -4559,7 +4559,7 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
                     f" height='{max(y0 - y1 - 2, 1):.1f}' rx='2'><title>{escape(tip)}</title></rect>"
                 )
                 base += count
-        if i % every == 0 or i == len(bars) - 1:
+        if i == len(bars) - 1 or (i % every == 0 and len(bars) - 1 - i >= max(2, every)):
             labels.append(
                 f"<text class='tick' x='{x + width / 2:.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
             )
@@ -4589,7 +4589,7 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         + legend1
         + chart1
         + voided
-        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Made</th>"
+        + "<details><summary>Show the numbers in a table</summary><div class='wide'><table><tr><th>Made</th>"
         "<th>Came true</th><th>Did not</th><th>Still waiting</th></tr>"
         + rows1
         + "</table></div></details>"
@@ -4619,7 +4619,7 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         dots.append(
             f"<circle class='day' cx='{px(i):.1f}' cy='{y(100 * rd / nd, 100):.1f}' r='4'><title>{escape(tip)}</title></circle>"
         )
-        if i % every2 == 0 or i == len(points) - 1:
+        if i == len(points) - 1 or (i % every2 == 0 and len(points) - 1 - i >= max(2, every2)):
             labels2.append(
                 f"<text class='tick' x='{px(i):.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
             )
@@ -4641,7 +4641,12 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         "<p class='legend'><span class='key dot'></span>share right that day"
         " <span class='key line'></span>share right, all days so far</p>"
         + chart2
-        + "<details><summary>The numbers</summary><div class='wide'><table><tr><th>Outcome known</th>"
+        + (
+            "<p class='meta'>Few are checked yet, so this chart is mostly empty.</p>"
+            if sum(a + b for _, a, b, _ in bars) < 30
+            else ""
+        )
+        + "<details><summary>Show the numbers in a table</summary><div class='wide'><table><tr><th>Outcome known</th>"
         "<th>Right that day</th><th>Right so far</th></tr>"
         + rows2
         + "</table></div></details></section>"
@@ -4672,6 +4677,25 @@ def day_section(kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]]) -> str
         " b.forEach(x => x.addEventListener('click', () => show(x.dataset.kind)));"
         " if (b.length) show(b[0].dataset.kind); })();</script>"
     )
+
+
+def kind_rows(
+    kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]],
+) -> list[dict[str, object]]:
+    """Step 80's Stats (docs/steps/new-page.md): each kind's predictions as [market, grade, base
+    rate], the void left out, for the page to count by region; kinds are never added together."""
+    return [
+        {
+            "name": name,
+            "words": KIND_WORDS.get(name, ""),
+            "rows": [
+                [r.get("market", ""), r.get("grade", ""), r.get("base_rate", "")]
+                for r in rows
+                if r.get("grade") != "void"
+            ],
+        }
+        for name, rows in kinds
+    ]
 
 
 def write_stats(
@@ -4752,7 +4776,8 @@ def write_stats(
             else ""
         )
         + "</p>"
-        + day_section(kinds)
+        + "<p>The day-by-day charts and each kind's counts are on the main page's"
+        " <a href='../#all-stats'>Stats</a>.</p>"
         + against_base(ledger)
         + "".join(table(k, title) for k, title in STATS_KEYS)
         + "<h2>Every guess, newest first</h2><ol class='all'>"
@@ -4809,16 +4834,21 @@ def stated_forecasts(
     assert isinstance(calls, list)
     grades = {"right": CAME_TRUE, "wrong": DID_NOT, "void": "void"}
     live = [
-        {"stated": c["day"], "last": c["day"], "grade": grades.get(c.get("grade") or "", "")}
+        {
+            "stated": c["day"],
+            "last": c["day"],
+            "market": c.get("market") or "",
+            "grade": grades.get(c.get("grade") or "", ""),
+        }
         for c in calls
         if c.get("direction")
     ]
     kinds = [
-        ("News guesses", guesses),
-        ("Grounded guesses", [g for g in ledger if g["guesser"] == "grounded"]),
-        ("Stated forecasts", rows),
-        ("Food basket", kept),
-        ("Live calls", live),
+        ("Quick guesses from the news", guesses),
+        ("Guesses checked against the past", [g for g in ledger if g["guesser"] == "grounded"]),
+        ("Long-run forecasts", rows),
+        ("Food prices", kept),
+        ("Report-day calls", live),
     ]
     write_stats(
         kept_path.parent / "stats" / "index.html",
@@ -4841,6 +4871,8 @@ def stated_forecasts(
         "basket_tally": forecast_tally(kept),
         "usda": usda_lines(),
         "days": write_days(ledger, kept_path.parent / "days"),
+        "kinds": kind_rows(kinds),
+        "charts": day_section(kinds),
     }
 
 

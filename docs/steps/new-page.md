@@ -92,7 +92,7 @@ Written 2026-12-04. The step measures nothing; these are what the page must pass
 | --- | --- | --- |
 | 1 | The page, the chips, Today | Tests: the region table against every market in the four files; the card pick on a fixture (the latest day's approved, open cards of the region in file order, at most four, the rest counted); the empty-region line; the address parsed, an unknown one opening `#all-today`; *This year* filtered by region. The page built from the real files, its widths measured, the reader's four answers in Results, the owner's approval. |
 | 2 | History | Tests: a day file holds exactly that day's ledger rows; the day heading's counts add up; a thread's said / held / changed to on a fixture; a wrong guess shown in its thread and day; "what happened" worded and rounded as above. The real day files written; widths measured. |
-| 3 | Stats | Tests: each kind's four counts and base-rate sum on a fixture; no sum across kinds; "too few to judge" at 29 and 30. On the built page, each kind's counts against a count made apart, by `grep`, from its own file. The old stats page linking to the tab. |
+| 3 | Stats | Tests: each kind's four counts and base-rate sum on a fixture; no sum across kinds; "too few to judge" at 29 and 30. On the built page, each kind's counts against a count made apart, by `grep`, from its own file (*amended 2026-12-04, before step 3 was measured:* by a short Python script reading each file, kept in the evidence, as the ledger's fields hold line breaks). The old stats page linking to the tab. |
 
 ## Results
 
@@ -104,7 +104,7 @@ every tab under All, the United States and Japan, at 390, 720 and 1280 px, light
 measured, none wider than its frame. The reader: three of the four answers right; the fourth,
 whether we did better than a plain guess, cannot be answered until step 3 builds Stats. Three
 things the reader found were fixed. Evidence: [`new-page-step1.txt`](new-page-step1.txt). The
-owner's approval of the built page: asked 2026-12-04.
+owner approved the built page's words 2026-12-04.
 
 **Step 2, 2026-12-04: History.** Built and tested (`uv run pytest tests/test_predicts.py`): a
 day file holds exactly its day's rows; a day's heading counts add up under each region; a thread
@@ -113,11 +113,43 @@ marks said, held and changed to whatever the span; "what happened" is worded and
 thread. On the real ledger, 195 guesses over 12 days: History by day and by market under All, the
 United States and Japan, at 390, 720 and 1280 px, light and dark, 36 measured, none wider than its
 frame; one day, one thread and each region's total match the ledger by hand. Evidence:
-[`new-page-step2.txt`](new-page-step2.txt). The owner's approval of the words: asked 2026-12-04.
+[`new-page-step2.txt`](new-page-step2.txt). The owner approved the words 2026-12-04.
 
-**In plain words:** the new page has its countries and its tabs; Today shows the approved
-guesses four at a time, and History every guess we made, by day or by market, with how each
-turned out. The scores come in step 3.
+**Step 3, 2026-12-04: Stats.** Built and tested (`uv run pytest tests/test_predicts.py`): each
+kind's four counts and base-rate sum by region on fixtures, in all being the other three added; a
+kind's rows its own, the void left out, no count summing two kinds; "too few to judge" at 29 and
+not at 30; each kind's counts in Chrome at 390, 720 and 1280 px, light and dark. On the real
+files, every kind's counts under All, and the live calls' under the United States, equal a count
+made apart from each file (by the script in the evidence file, not `grep`: the ledger's fields
+hold line breaks). The charts draw each kind in its own section from its own rows
+(`tests/test_day_by_day.py`), so none sums two kinds. The day-by-day charts moved into the tab; the old
+stats page links to it. The reader, on all three tabs: four of four answers right, the fourth
+being "too few to judge yet", as the page says. Evidence:
+[`new-page-step3.txt`](new-page-step3.txt).
+
+**The final page, 2026-12-04**, built from 2026-12-03's data after every fix above: every region,
+every tab and both History views, at 390, 720 and 1280 px, light and dark, 240 measured, none
+wider than its frame (`new-page-step3.txt` holds the command). A fresh reader on its three tabs:
+four of four right, the fourth being "can't tell: one checked, too few to judge", as the page
+says. It still found the kind names alike, a near-empty chart, and the chart tables' "The
+numbers" headings unclear; those are left for the owner.
+
+**Verdict:** all six bars pass: every market in its region, no sum across kinds, no wrong guess
+hidden, "too few to judge" under 30, the reader's four answers, no sideways scroll. Not quite as
+expected on the reader: the full page was read three times, with fixes after the first two, one
+round more than the expected outcome allowed. The owner approved steps 1 and 2's words
+2026-12-04, and left step 3's to a choice among options, made 2026-12-04: the kinds named Quick
+guesses from the news, Guesses checked against the past, Long-run forecasts, Food prices and
+Report-day calls; "Of the k we could check, we got r right. Always guessing the market's usual way
+would have got about x right."; "Too early to tell: k checked, 30 needed."; Today's date line
+"*day*: our picks of the day. All *n* guesses are under History."; "Show *m* more"; the chart
+tables under "Show the numbers in a table", and a note under a mostly empty chart. Remeasured
+after: 240 views, none wider than its frame.
+
+**In plain words:** the new page has its countries and its tabs. Today shows the guesses we
+chose, four at a time; History every guess we made, by day or by market, with its grade once
+checked (one of 195 so far); Stats each kind's counts kept apart, and for the guesses what a plain
+guess would have scored. Every kind is still too few to judge.
 
 ## How you know it is right
 
@@ -126,7 +158,7 @@ turned out. The scores come in step 3.
   against `front.csv`.
 - **A misfiled market would show:** the region test fails, since it compares with the table,
   not just "some region".
-- **A misleading total would show:** the no-sum test, the counts made apart by `grep`, and the
+- **A misleading total would show:** the no-sum test, the counts made apart from each file, and the
   reader's fourth answer.
 
 ## Technical details
