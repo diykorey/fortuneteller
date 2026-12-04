@@ -114,6 +114,9 @@ reason says why not. Asked for by the owner on 2026-12-02.
   change; 25 tested years at most, where 30 are needed, so the first forecast comes in 2031 at the
   earliest (milk and oils, 20 tested, about 2036). Single products: Destatis has an index per product from 1991, but its database needs a
   registered account.
+  *2026-12-04* ([step 78](steps/dbnomics.md)): DBnomics copies 60 of Destatis's food and drink
+  products without an account, monthly to 2026-10 but only from 2015, so 4 to 6 spans called
+  where 30 are needed; they could be shown with the year's change, no forecast.
 - **b. Germany, a shop price.** Germany publishes no average shop prices of single products. Not
   possible from a public source.
 - **c. US, the year's change,** done 2026-12-02 (#535), approved by the owner. The three CPI
@@ -127,9 +130,15 @@ reason says why not. Asked for by the owner on 2026-12-02.
   Eurostat's nine kinds of food from 2004-12, shown with the year's change; 16 tested years at
   most, so no forecast before 2040 at the earliest (sugar, 10 tested, about 2046). The statistics office (BFS) publishes its detail only
   as Excel files, and no free file of average shop prices was found on 2026-12-02.
+  *2026-12-04* ([step 78](steps/dbnomics.md)): DBnomics has no Swiss price office; the 74
+  datasets its search finds are copies of the OECD, Eurostat and others.
 - **f. China, each food and shop prices** ([step 74](steps/china-food-basket.md)): China's
   statistics bureau (NBS) publishes its detail on a data site whose API answered 403 Forbidden on
   2026-12-03, and the OECD's dataset has no kinds of food for China.
+  *2026-12-04* ([step 78](steps/dbnomics.md)): DBnomics's copy has 11 kinds of food, but only
+  2025-02 to 2026-02. **Possible:** NBS's new data platform (the route econ-data-harvester uses)
+  answered the laptop with the national eggs index monthly, 1995-01 to 2026-10, unbroken; 23
+  spans called, 30 needed. Only eggs was read; a later step could read the other kinds from it.
 
 ## Checking the change
 
