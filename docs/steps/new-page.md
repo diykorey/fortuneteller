@@ -106,8 +106,18 @@ whether we did better than a plain guess, cannot be answered until step 3 builds
 things the reader found were fixed. Evidence: [`new-page-step1.txt`](new-page-step1.txt). The
 owner's approval of the built page: asked 2026-12-04.
 
-**In plain words:** the new page has its countries and its tabs, and Today shows the approved
-guesses four at a time; the record by day and the scores come in steps 2 and 3.
+**Step 2, 2026-12-04: History.** Built and tested (`uv run pytest tests/test_predicts.py`): a
+day file holds exactly its day's rows; a day's heading counts add up under each region; a thread
+marks said, held and changed to whatever the span; "what happened" is worded and rounded as above
+(including under 0.1% and no move); a wrong guess among right ones shows in its day and its
+thread. On the real ledger, 195 guesses over 12 days: History by day and by market under All, the
+United States and Japan, at 390, 720 and 1280 px, light and dark, 36 measured, none wider than its
+frame; one day, one thread and each region's total match the ledger by hand. Evidence:
+[`new-page-step2.txt`](new-page-step2.txt). The owner's approval of the words: asked 2026-12-04.
+
+**In plain words:** the new page has its countries and its tabs; Today shows the approved
+guesses four at a time, and History every guess we made, by day or by market, with how each
+turned out. The scores come in step 3.
 
 ## How you know it is right
 
