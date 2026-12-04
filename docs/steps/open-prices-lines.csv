@@ -1,0 +1,47 @@
+country,line,match,size
+DE CH,Bread and cereals,en:cereals-and-their-products | en:breads | en:breakfast-cereals | en:pastas | en:rices | en:flours,
+DE CH,Meat,en:meats,
+DE CH,Fish and seafood,en:seafood | en:fishes,
+DE CH,"Milk, cheese and eggs",en:milks | en:cheeses | en:dairies | en:eggs,
+DE CH,Oils and fats,en:fats | en:vegetable-oils | en:butters | en:margarines,
+DE CH,Fruit and nuts,en:fruits | en:nuts,
+DE CH,"Vegetables, potatoes, beans and lentils",en:vegetables | en:potatoes | en:legumes,
+DE CH,"Sugar, sweets and desserts",en:sugars | en:confectioneries | en:chocolates | en:honeys | en:jams | en:desserts | en:ice-creams,
+DE CH,Ready meals and other foods,en:meals | en:sauces | en:condiments | en:soups | en:spices,
+GB,"Bananas, a kilo",en:bananas,1000 g
+GB,"Oranges, each",en:oranges,each
+GB,"Dessert pears, a kilo",en:pears,1000 g
+GB,"Dessert apples, a kilo",en:apples,1000 g
+GB,"Grapes, a kilo",en:grapes,1000 g
+GB,"Grapefruit, each",en:grapefruits,each
+GB,"Avocado, each",en:avocados,each
+GB,"Iceberg lettuce, each",en:iceberg-lettuce,each
+GB,"Cucumber, each",en:cucumbers,each
+GB,"Mushrooms, a kilo",en:mushrooms,1000 g
+GB,"Onions, a kilo",en:onions,1000 g
+GB,"Carrots, a kilo",en:carrots,1000 g
+GB,"Cauliflower, each",en:cauliflowers,each
+GB,"Cabbage hearts, a kilo",en:cabbages,1000 g
+GB,"Tomatoes, a kilo",en:tomatoes,1000 g
+GB,"Broccoli, a kilo",en:broccoli,1000 g
+GB,"New potatoes, a kilo",en:new-potatoes,1000 g
+GB,"Granulated sugar, a kilo",en:granulated-sugars | en:white-sugars,1000 g
+GB,"Instant coffee, 100 grams",en:instant-coffees,100 g
+GB,"Tea bags, 250 grams",en:black-teas,250 g
+GB,"Milk, a pint",en:milks,568 ml
+GB,"Cheddar cheese, a kilo",en:cheddar-cheese,1000 g
+GB,"Self-raising flour, 1.5 kilos",en:wheat-flours,1500 g
+GB,"White loaf, unwrapped, 800 grams",en:white-breads & !en:sliced-breads,800 g
+GB,"White loaf, sliced, 800 grams",en:white-breads & en:sliced-breads,800 g
+GB,"Wholemeal loaf, sliced, 800 grams",en:wholemeal-breads & en:sliced-breads,800 g
+GB,"White fish fillets, a kilo",en:cod-fillets | en:haddock-fillets,1000 g
+GB,"Salmon fillets, a kilo",en:salmon-fillets,1000 g
+GB,"Roasting chicken, a kilo",en:whole-chickens,1000 g
+GB,"Pork sausages, a kilo",en:pork-sausages,1000 g
+GB,"Ham, 113 grams",en:hams & !en:bacon,113 g
+GB,"Gammon bacon, a kilo",en:hams & en:bacon,1000 g
+GB,"Back bacon, a kilo",en:back-bacon,1000 g
+GB,"Rump steak, a kilo",en:beef-steaks,1000 g
+GB,"Beef mince, a kilo",en:ground-meats & en:beef,1000 g
+GB,"Lamb loin chops, a kilo",en:lamb-chop,1000 g
+GB,"Margarine or low-fat spread, 400 to 500 grams",en:margarines | en:light-margarines,450 g
