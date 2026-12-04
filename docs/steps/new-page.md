@@ -96,7 +96,18 @@ Written 2026-12-04. The step measures nothing; these are what the page must pass
 
 ## Results
 
-None yet.
+**Step 1, 2026-12-04: the page, the chips, Today.** Built and tested (`uv run pytest
+tests/test_predicts.py`): the code's region table equals the one above, market by market, 39 of
+them, and every market in the four files has one; Today's pick, the empty region's line, the
+address and the basket's regions each pass on fixtures. On the page built from 2026-12-03's data,
+every tab under All, the United States and Japan, at 390, 720 and 1280 px, light and dark: 54
+measured, none wider than its frame. The reader: three of the four answers right; the fourth,
+whether we did better than a plain guess, cannot be answered until step 3 builds Stats. Three
+things the reader found were fixed. Evidence: [`new-page-step1.txt`](new-page-step1.txt). The
+owner's approval of the built page: asked 2026-12-04.
+
+**In plain words:** the new page has its countries and its tabs, and Today shows the approved
+guesses four at a time; the record by day and the scores come in steps 2 and 3.
 
 ## How you know it is right
 

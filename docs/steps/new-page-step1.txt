@@ -1,0 +1,68 @@
+Step 80, step 1: the page, the chips, Today (docs/steps/new-page.md)
+Built 2026-12-04 from the live page's data (docs/predicts/index.html of a418354's day, written Thu Dec 3) and front.csv, with the new template and REGIONS.
+
+Widths: page scrollWidth against clientWidth, in a frame of the width (a scroll bar takes 15 px), every <details> opened, regions all / us / japan:
+light 390 all-today scrollWidth/clientWidth 375 375
+light 390 us-today scrollWidth/clientWidth 375 375
+light 390 japan-today scrollWidth/clientWidth 375 375
+light 390 all-history scrollWidth/clientWidth 375 375
+light 390 us-history scrollWidth/clientWidth 375 375
+light 390 japan-history scrollWidth/clientWidth 375 375
+light 390 all-stats scrollWidth/clientWidth 375 375
+light 390 us-stats scrollWidth/clientWidth 375 375
+light 390 japan-stats scrollWidth/clientWidth 375 375
+light 720 all-today scrollWidth/clientWidth 705 705
+light 720 us-today scrollWidth/clientWidth 705 705
+light 720 japan-today scrollWidth/clientWidth 705 705
+light 720 all-history scrollWidth/clientWidth 705 705
+light 720 us-history scrollWidth/clientWidth 705 705
+light 720 japan-history scrollWidth/clientWidth 705 705
+light 720 all-stats scrollWidth/clientWidth 720 720
+light 720 us-stats scrollWidth/clientWidth 720 720
+light 720 japan-stats scrollWidth/clientWidth 720 720
+light 1280 all-today scrollWidth/clientWidth 1265 1265
+light 1280 us-today scrollWidth/clientWidth 1265 1265
+light 1280 japan-today scrollWidth/clientWidth 1265 1265
+light 1280 all-history scrollWidth/clientWidth 1265 1265
+light 1280 us-history scrollWidth/clientWidth 1265 1265
+light 1280 japan-history scrollWidth/clientWidth 1265 1265
+light 1280 all-stats scrollWidth/clientWidth 1280 1280
+light 1280 us-stats scrollWidth/clientWidth 1280 1280
+light 1280 japan-stats scrollWidth/clientWidth 1280 1280
+dark 390 all-today scrollWidth/clientWidth 375 375
+dark 390 us-today scrollWidth/clientWidth 375 375
+dark 390 japan-today scrollWidth/clientWidth 375 375
+dark 390 all-history scrollWidth/clientWidth 375 375
+dark 390 us-history scrollWidth/clientWidth 375 375
+dark 390 japan-history scrollWidth/clientWidth 375 375
+dark 390 all-stats scrollWidth/clientWidth 375 375
+dark 390 us-stats scrollWidth/clientWidth 375 375
+dark 390 japan-stats scrollWidth/clientWidth 375 375
+dark 720 all-today scrollWidth/clientWidth 705 705
+dark 720 us-today scrollWidth/clientWidth 705 705
+dark 720 japan-today scrollWidth/clientWidth 705 705
+dark 720 all-history scrollWidth/clientWidth 705 705
+dark 720 us-history scrollWidth/clientWidth 705 705
+dark 720 japan-history scrollWidth/clientWidth 705 705
+dark 720 all-stats scrollWidth/clientWidth 720 720
+dark 720 us-stats scrollWidth/clientWidth 720 720
+dark 720 japan-stats scrollWidth/clientWidth 720 720
+dark 1280 all-today scrollWidth/clientWidth 1265 1265
+dark 1280 us-today scrollWidth/clientWidth 1265 1265
+dark 1280 japan-today scrollWidth/clientWidth 1265 1265
+dark 1280 all-history scrollWidth/clientWidth 1265 1265
+dark 1280 us-history scrollWidth/clientWidth 1265 1265
+dark 1280 japan-history scrollWidth/clientWidth 1265 1265
+dark 1280 all-stats scrollWidth/clientWidth 1280 1280
+dark 1280 us-stats scrollWidth/clientWidth 1280 1280
+dark 1280 japan-stats scrollWidth/clientWidth 1280 1280
+
+54 measured, 0 differ.
+
+The reader (a fresh reader with no finance background, given the three tabs at 390 px under All), 2026-12-04:
+1. Each tab: right. Today the newest guesses with This year's usual-way cards; History the earlier days' guesses by date, still to be checked; Stats how many came out right or wrong.
+2. The first card: right. The US 10-year interest rate lower on Sep 30, 2027 than at the Dec 3, 2026 close, about 10 months away.
+3. "Still open": right. Not yet checked, its end date not reached.
+4. Better than a plain guess: cannot tell, as the page shows no plain guess's score. Not yet passed; Stats is step 3.
+Also raised, and fixed before the widths above were measured: the chip row gave no sign it scrolls (now fades at the edge); a day's arrow wrapped alone onto a line (now held at the right); "Show all 5" under four cards (now "Show all 5 guesses of the day (1 more)").
+Raised and left to step 3: the three Stats lines' difference is unclear.
