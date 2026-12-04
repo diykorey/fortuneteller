@@ -787,6 +787,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   fails to send: FRED's, Nasdaq's, Kraken's or Frankfurter's.
 - **Way flip** — *added 2026-12-04* ([step 77](steps/second-sources.md)): a release's move whose
   way (up or down) changes when the second source's reaction close replaces Yahoo's.
+- **DBnomics** — *added 2026-12-04* ([step 78](steps/dbnomics.md)): a free service of the French
+  research centre CEPREMAP that copies the statistics of about 90 official institutions (China's
+  NBS and Germany's Destatis among them) into one API, with no account.
 - **Stooq** — a free source of historical price data. Since at least 2026-09 it sits behind a
   JavaScript bot check and cannot be read by a program, so the MVP does not use it.
 - **Yahoo Finance chart API** — the unofficial endpoint (`query1.finance.yahoo.com/v8/finance/chart`)
