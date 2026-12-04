@@ -688,7 +688,7 @@ def test_load_prices_loads_the_companies_and_a_failing_one_does_not_fail_it(
     asked: list[str] = []
     monkeypatch.setattr(cli, "company_tickers", lambda: ["AAA", "BAD"])
     monkeypatch.setattr(cli, "_fred_key", lambda _command: "key")
-    monkeypatch.setattr(study, "load_daily_bars", lambda _key, con=None: None)
+    monkeypatch.setattr(study, "load_daily_bars", lambda _key, con=None: ({}, []))
     monkeypatch.setattr(study, "store_observations", lambda con=None: {})
 
     def load(tickers: list[str], con: object = None) -> tuple[dict[str, int], list[str]]:

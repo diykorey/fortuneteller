@@ -170,13 +170,19 @@ def store_daily_bars(
     return db.replace_rows("daily_bars", bars, "instrument = ?", [instrument], con=con)
 
 
-def load_daily_bars(api_key: str, con: duckdb.DuckDBPyConnection | None = None) -> dict[str, int]:
-    """Fetch, parse and store every MVP instrument's daily closes; return the count per instrument.
+def load_daily_bars(
+    api_key: str, con: duckdb.DuckDBPyConnection | None = None, now: datetime | None = None
+) -> tuple[dict[str, int], list[str]]:
+    """Fetch, parse and store every MVP instrument's daily closes; return the count per instrument
+    stored from Yahoo or FRED, and a line for each market Yahoo failed for.
 
-    All are fetched and parsed before any is stored, so a failure on one leaves ``daily_bars``
-    as it was rather than half-refreshed. A ``fred:`` ticker is read from FRED with ``api_key``.
+    All are fetched and parsed before any is stored, so a FRED failure leaves ``daily_bars`` as it
+    was. A market Yahoo fails for keeps its stored closes and, if it has a second source that
+    passed step 77's check, gains that source's closes for the days after them
+    (docs/steps/second-sources.md). A ``fred:`` ticker is read from FRED with ``api_key``.
     """
     fetched: dict[str, tuple[str, list[DailyClosingPrice]]] = {}
+    failed: dict[str, str] = {}
     for instrument, (ticker, *_rest) in MVP_PRICE_SERIES.items():
         if ticker.startswith(FRED_PREFIX):
             series_id = ticker.removeprefix(FRED_PREFIX)
@@ -185,15 +191,17 @@ def load_daily_bars(api_key: str, con: duckdb.DuckDBPyConnection | None = None) 
                 raise FredError(f"FRED sent no usable closes for {series_id}")
             fetched[instrument] = (ticker, [DailyClosingPrice(d, v) for d, v in values])
             continue
-        payload = sources.fetch_daily_bars(ticker)
         try:
+            payload = sources.fetch_daily_bars(ticker)
             closes = sources.parse_daily_bars(payload, weekends=instrument in CRYPTO)
         except YahooError as exc:
-            raise YahooError(f"{ticker}: {exc}") from None
+            failed[instrument] = str(exc)
+            continue
         if not closes:
-            raise YahooError(f"Yahoo sent no usable closes for {ticker}")
+            failed[instrument] = f"Yahoo sent no usable closes for {ticker}"
+            continue
         fetched[instrument] = (ticker, closes)
-    return {
+    counts = {
         instrument: store_daily_bars(
             instrument,
             ticker,
@@ -206,6 +214,50 @@ def load_daily_bars(api_key: str, con: duckdb.DuckDBPyConnection | None = None) 
         )
         for instrument, (ticker, closes) in fetched.items()
     }
+    at = now if now is not None else datetime.now(UTC)
+    return counts, [
+        f"{instrument}: Yahoo failed ({why}); {_fall_back(instrument, api_key, at, con)}"
+        for instrument, why in failed.items()
+    ]
+
+
+def _fall_back(
+    instrument: str, api_key: str, now: datetime, con: duckdb.DuckDBPyConnection | None
+) -> str:
+    """Step 77's fallback for a market Yahoo failed for: its stored closes kept, its second
+    source's added for the days after them whose close has passed, one more than
+    ``FALLBACK_JUMP`` from the close before refused; says what the market now has."""
+    connection = con if con is not None else db.get_connection()
+    series = MVP_PRICE_SERIES[instrument]
+    row = connection.execute(
+        "SELECT day, close FROM daily_bars WHERE instrument = ? ORDER BY day DESC LIMIT 1",
+        [instrument],
+    ).fetchone()
+    if row is None:
+        return "none stored"
+    last, before = cast(date, row[0]), cast(float, row[1])
+    source = FALLBACKS.get(instrument)
+    if source is None:
+        return f"kept to {last}"
+    try:
+        closes = second_closes(source, api_key, now.astimezone(sources.NEW_YORK).date())
+    except (sources.SecondSourceError, FredError) as exc:
+        return f"kept to {last}; {source} failed too: {exc}"
+    added: list[DailyBar] = []
+    refused = ""
+    for c in closes:
+        if c.day <= last or (instrument not in CRYPTO and c.day.weekday() >= 5):
+            continue
+        if datetime.combine(c.day, series.close, series.zone) > now:
+            break
+        if abs(c.price / before - 1) > FALLBACK_JUMP:
+            refused = f"; {c.day} not stored, {c.price / before - 1:+.0%} from the close before"
+            break
+        added.append(DailyBar(instrument=instrument, day=c.day, close=c.price, source=source))
+        before = c.price
+    db.insert_models("daily_bars", added, con=connection)
+    kept = f"{source} to {added[-1].day}" if added else f"kept to {last}"
+    return f"{kept}{refused}"
 
 
 def load_company_bars(
@@ -246,6 +298,11 @@ NASDAQ_COMPANIES = ("COIN", "ALL")
 # Whether each source's documented close is the market's: the official close, the UTC day; the
 # ECB's rates are fixed at about 14:10 Frankfurt, not 00:00 London.
 SAME_MOMENT = {"fred": True, "nasdaq": True, "kraken": True, "frankfurter": False}
+# The sources that passed step 77's check (step 1's results): every second source but
+# Frankfurter's, whose rates are fixed at 14:10 Frankfurt, not at the pairs' 00:00 London.
+FALLBACKS = {m: s for m, s in SECOND_SOURCES.items() if not s.startswith("frankfurter:")}
+# A second source's close this far from the close before is refused: a split, or a wrong reply.
+FALLBACK_JUMP = 0.25
 CHECK_FROM = date(2025, 1, 1)
 CHECK_TO = date(2026, 11, 30)
 SECOND_FETCH_FROM = date(2024, 12, 1)
