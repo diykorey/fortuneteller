@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 80: the new page** ([the spec](steps/new-page.md)), done 2026-12-04. A row of regions and
+three tabs: Today the guesses we chose, four at a time; History every guess by day or by market,
+with what happened; Stats each kind's counts apart, beside a plain guess's. All six bars pass.
+
 **Step 79: GDELT, are measured events found on their day?** ([the spec](steps/gdelt-probe.md)),
 done 2026-12-04. Neither kind is found: GDELT's daily news count jumps on 22 of 52 OPEC+
 decisions and 14 of 73 tariff signings, and only 8% and 12% of its jumps fall on one.
@@ -123,9 +127,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 80: the new page** ([the spec](steps/new-page.md)): regions, Today, History, Stats.
-  Spec merged (#569). Step 1 built (#570): the region chips, the three tabs and Today, with
-  This year. Step 2 built: History from the ledger, by day and by market. Next: step 3, Stats.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -245,7 +246,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-After step 80: Open Prices' spec (the probe for an example shop price), then China's kinds of food from NBS's new
+Open Prices' spec (the probe for an example shop price), then China's kinds of food from NBS's new
 platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); then six domains viewers feel, sayings first
 ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner)); step 60 after the 2027-01-31 gate.
 
