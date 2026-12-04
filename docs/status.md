@@ -243,7 +243,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 ## Next
 
 Open Prices' spec (the probe for an example shop price), then China's kinds of food from NBS's new
-platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); step 60 after the 2027-01-31 gate.
+platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); then six domains viewers feel, sayings first
+([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner)); step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 

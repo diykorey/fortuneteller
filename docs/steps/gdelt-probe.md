@@ -90,7 +90,9 @@ Written 2026-12-04, before any day's count was set beside an event.
 Step 1, run 2026-12-04 ([evidence](gdelt-probe-step1.txt): the script, its full output, the two
 timelines and the four article lists). Every number below is printed by `python -I probe.py
 <seed-dir> <raw-dir>` (the script is in the evidence): the `reply:`, `spikes:`, `spikes per
-year:` and `count:` lines, and each event's and spike's own line.
+year:` and `count:` lines, and each event's and spike's own line; the rest by `python -I
+extra.py`, named where used. The rule was revised at the spec's review, in its pull request
+(#566), merged before the probe ran.
 
 | Kind | Events found (bar 70%) | Spikes right (bar 50%) | Expected | Verdict |
 | --- | --- | --- | --- | --- |
@@ -98,32 +100,38 @@ year:` and `count:` lines, and each event's and spike's own line.
 | Tariffs | 14 of 73 (19%) | 14 of 116 (12%) | under 40%; under 25% | **Not found**, on both bars, as expected |
 
 - **The searches are measured, not broken.** Both replies cover 2017-01-01 to 2026-11-30, 3,573
-  of 3,621 days (48 days missing in both); OPEC matched on 98.2% of days, a median of 124
+  of 3,621 days (48 days missing in both, `extra.py`); OPEC matched on 98.2% of days, a median of 124
   articles a day; tariffs on 98.6%, a median of 600.
-- **OPEC+.** OPEC's name spikes 16 to 31 times a year, about twice a month; a decision is one
-  spike in twelve. No decision of 2017 to 2020 is found (0 of 11), 22 of 41 from 2021
+- **OPEC+.** OPEC's name spikes 16 to 31 times a year, about twice a month. 32 of the 261
+  spikes come after 2025-12-02, past the last decision on the list, and cannot be right; up to
+  that day, 22 of 229 are (10%, `extra.py`), still under the bar. No decision of 2017 to 2020 is found (0 of 11), 22 of 41 from 2021
   (`extra.py`'s found by year).
 - **Tariffs.** 116 spikes, 7 to 19 a year; of the 14 signings found, 10 spike the day after,
-  4 on the day. In 2025, 28 signing days, 4 found.
+  4 on the day (`extra.py`); of OPEC+'s 22, 20 on the day, 2 the day after. In 2025, 28 signing days, 4 found.
 - **The date check (step 3).** The first five found events of each kind, with their shares the
-  day before, on the day and after, are in the evidence; none of the ten has its spike the day
-  before. Over all events, a spike starts the day before 9 of 52 OPEC+ decisions and 5 of 73
-  signings (`extra.py`), under a quarter: the dates are aligned.
+  day before, on the day and after, are in the evidence. *Reading the rule, 2026-12-04:* as
+  worded the check cannot fail, since a found event's spike is on its day or the next by
+  definition. What does test the alignment, outside the rule: over all events, a spike starts
+  the day before 9 of 52 OPEC+ decisions and 5 of 73 signings (`extra.py`), under a quarter.
+  Nothing suggests the dates are shifted.
 
 **In plain words:** GDELT does not tell us that an OPEC+ decision or a tariff signing happened.
-OPEC is in the news so often that its count jumps about twice a month, and only one jump in
-twelve is a decision; fewer than half the decisions make a jump on their day at all. Tariff news
-jumps on speeches, trade fights and sanctions more than on signings, and only one signing in five
-makes a jump. Neither kind can be read from GDELT's counts this way.
+OPEC is in the news so often that its count jumps about twice a month, and only one jump in ten
+falls on a decision; fewer than half the decisions make a jump on their day or the next. Only
+one tariff signing in five makes a jump, mostly the day after, and nearly nine jumps in ten fall
+on no signing; the one such day read was about sanctions on Russia. Neither kind can be read
+from GDELT's counts this way.
 
-Step 2, the hand check: GDELT's article lists, ten first titles each, in the evidence.
+Step 2, the hand check: GDELT's article lists, ten first titles each, in the evidence
+(section 3); the counts of titles below are by hand from them, the ratios from `probe.py`'s
+spike lines.
 
 | Kind | Day | Why picked | Titles naming the subject |
 | --- | --- | --- | --- |
-| OPEC+ | 2023-06-04 | found decision, highest ratio (7.8×) | 9 of 10: OPEC+'s cuts to 2024 and Saudi Arabia's extra million barrels a day; the tenth on Saudi Arabia and Russia. Asked four times before GDELT stopped refusing (rate limit), the third two-minute retry answered |
-| OPEC+ | 2026-04-28 | not-right spike, highest ratio (18.5×) | 10 of 10 name OPEC, but none a decision on output: the UAE leaving OPEC |
+| OPEC+ | 2023-06-04 | found decision, highest ratio (7.8×) | 9 of 10: OPEC+'s cuts to 2024 and Saudi Arabia's extra million barrels a day; the tenth on Saudi Arabia and Russia. GDELT refused it for its rate limit several times before answering |
+| OPEC+ | 2026-04-28 | not-right spike, highest ratio (18.5×); after the list's last decision, so not right by construction | 10 of 10 name OPEC, so not one the search mistook: real news, the UAE leaving OPEC, but no decision on output |
 | Tariffs | 2018-01-23 | found signing, highest ratio (7.7×) | 10 of 10: tariffs on washing machines and solar panels, the day's proclamations |
-| Tariffs | 2022-03-11 | not-right spike, highest ratio (7.0×) | 0 of 10 about a tariff signing; 7 on the US and its allies revoking Russia's trade status, 2 off the subject |
+| Tariffs | 2022-03-11 | not-right spike, highest ratio (7.0×) | 0 of 10 about a tariff signing; 8 on the US and its allies revoking Russia's trade status, 2 off the subject |
 
 **Outside the rule** (`python -I extra.py`, in the evidence; it changes no verdict): 47 of 52
 OPEC+ decisions have a spike within three days either side, where 42% of all days do; for
