@@ -58,6 +58,8 @@ def _render(
     hash_: str = "",
     open_days: bool = False,
     dark: bool = False,
+    ledger: list[dict[str, str]] | None = None,
+    script: str = "",
 ) -> str:
     """The page with ``stated`` and ``front.csv`` holding ``front``, served over a local server
     without the counter and rendered by headless Chrome in a frame ``width`` pixels wide; its
@@ -69,6 +71,7 @@ def _render(
         "tally": None,
         "kept_since": None,
         "regions": cli.REGIONS,
+        "days": cli.write_days(ledger or [], tmp_path / "days"),
     }
     template = (Path(cli.__file__).parent / "predicts.html").read_text()
     template = re.sub(
@@ -76,15 +79,13 @@ def _render(
     )
     if dark:
         template = template.replace('<html lang="en">', '<html lang="en" data-theme="dark">')
+    opener = " document.querySelectorAll('details').forEach((d) => { d.open = true });"
     probe = (
-        "<script>setTimeout(() => {"
-        + (
-            " document.querySelectorAll('details').forEach((d) => { d.open = true });"
-            if open_days
-            else ""
-        )
-        + " setTimeout(() => { document.title = [document.documentElement.scrollWidth,"
-        " innerWidth, document.querySelectorAll('#predictions li.card').length].join(' ') }, 300) }, 1700)</script></body>"
+        f"<script>setTimeout(() => {{ {script} setTimeout(() => {{"
+        f"{opener if open_days else ''} setTimeout(() => {{ document.title ="
+        " [document.documentElement.scrollWidth, innerWidth,"
+        " document.querySelectorAll('#predictions li.card').length].join(' ') }, 600) }, 500) },"
+        " 1200)</script></body>"
     )
     (tmp_path / "index.html").write_text(
         template.replace(cli.PREDICTS_DATA_MARK, json.dumps(page_data)).replace("</body>", probe)
@@ -347,29 +348,159 @@ def test_a_region_shows_only_its_own_and_an_empty_one_says_so(tmp_path: Path) ->
     assert "No new guess for China today." in re.sub(r"<[^>]+>", "", china)
 
 
-@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
-@pytest.mark.parametrize("width", [390, 1280])
-def test_history_shows_earlier_open_guesses_by_day_without_a_sideways_scroll(
-    tmp_path: Path, width: int
-) -> None:
-    # given a guess of the latest day and three of two earlier days
-    front = [
-        _front("2098-12-04", "COMP"),
-        _front("2098-12-03", "VIX"),
-        _front("2098-12-03", "SPY / ES"),
-        _front("2098-12-01", "XLE"),
+def _ledger(
+    stated: str, market: str, direction: str, grade: str = "", **more: str
+) -> dict[str, str]:
+    row = dict.fromkeys(cli.GUESS_FIELDS, "")
+    row |= {"stated": stated, "market": market, "direction": direction, "horizon": "month"}
+    row |= {
+        "last": "2099-01-30",
+        "statement": f"{market} {direction}, said {stated}.",
+        "guesser": "news",
+    }
+    return row | {"grade": grade} | more
+
+
+def test_a_day_file_holds_exactly_that_days_ledger_rows(tmp_path: Path) -> None:
+    # given three guesses on two days
+    ledger = [
+        _ledger("2026-12-01", "COMP", "up", "came true", move="10.0 to 11.0"),
+        _ledger("2026-12-02", "VIX", "down"),
+        _ledger("2026-12-01", "USDJPY", "down", "did not"),
     ]
 
-    # when Chrome renders History under the US with every day opened
-    dom = _render(tmp_path, width, [], front, hash_="#us-history", open_days=True)
+    # when the day files are written
+    index = cli.write_days(ledger, tmp_path / "days")
 
-    # then two day panels, newest first, each with its guesses, and no sideways scroll
-    history = re.sub(r"<[^>]+>", " ", dom[dom.index('id="history"') : dom.index('id="stats"')])
-    history = " ".join(history.split())
-    assert "Wed, Dec 3, 2098 2 guesses, still open" in history
-    assert "Mon, Dec 1, 2098 1 guess, still open" in history
-    assert history.index("Dec 3, 2098") < history.index("Dec 1, 2098")
-    assert "A guess on VIX" in history and "A guess on XLE" in history
-    assert "A guess on COMP" not in history
-    scroll, inner, _ = _numbers(dom)
+    # then each day's file has its rows and the History fields only, and the index is newest first
+    first = json.loads((tmp_path / "days/2026-12-01.json").read_text())
+    assert [r["market"] for r in first] == ["COMP", "USDJPY"]
+    assert set(first[0]) == set(cli.DAY_FIELDS) and first[0]["move"] == "10.0 to 11.0"
+    assert sorted(p.name for p in (tmp_path / "days").iterdir()) == [
+        "2026-12-01.json",
+        "2026-12-02.json",
+    ]
+    assert list(index) == ["2026-12-02", "2026-12-01"]
+    assert index["2026-12-01"] == [["COMP", "came true"], ["USDJPY", "did not"]]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_a_days_heading_counts_add_up_by_region() -> None:
+    # given a day's markets and grades, one not scored
+    pairs = [
+        ["COMP", "came true"],
+        ["VIX", "did not"],
+        ["SPY / ES", ""],
+        ["USDJPY", ""],
+        ["DXY", "void"],
+    ]
+    regions = json.dumps(cli.REGIONS)
+
+    # when counted under All, the US and Japan
+    got = _logic(f"['all', 'us', 'japan'].map((r) => dayCounts({json.dumps(pairs)}, r, {regions}))")
+
+    # then the parts add up to the whole each time
+    assert got == [
+        {"n": 5, "right": 1, "wrong": 1, "open": 2, "unscored": 1},
+        {"n": 4, "right": 1, "wrong": 1, "open": 1, "unscored": 1},
+        {"n": 1, "right": 0, "wrong": 0, "open": 1, "unscored": 0},
+    ]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_a_thread_marks_said_held_and_changed_whatever_the_span() -> None:
+    # given one market's guesses out of order, two on one day of different spans
+    rows = [
+        {"stated": "2026-12-03", "horizon": "year", "direction": "up"},
+        {"stated": "2026-11-22", "horizon": "week", "direction": "down"},
+        {"stated": "2026-12-03", "horizon": "month", "direction": "up"},
+        {"stated": "2026-11-28", "horizon": "quarter", "direction": "up"},
+        {"stated": "2026-12-04", "horizon": "week", "direction": "down"},
+    ]
+
+    # when threaded
+    got = _logic(f"thread({json.dumps(rows)}).map((r) => [r.stated, r.horizon, r.mark])")
+
+    # then by day, then span, each set against the one just before it
+    assert got == [
+        ["2026-11-22", "week", "said"],
+        ["2026-11-28", "quarter", "changed to"],
+        ["2026-12-03", "month", "held"],
+        ["2026-12-03", "year", "held"],
+        ["2026-12-04", "week", "changed to"],
+    ]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_what_happened_is_worded_from_the_stored_closes() -> None:
+    # given checked guesses with their closes, one barely moved, one flat, and an open one
+    rows = [
+        {"grade": "did not", "direction": "down", "move": "24089.6 to 24129.5"},
+        {"grade": "came true", "direction": "up", "move": "1.0520 to 1.0521"},
+        {"grade": "did not", "direction": "up", "move": "150 to 150"},
+        {"grade": "came true", "direction": "down", "move": "4.12 to 3.9"},
+        {"grade": "", "direction": "up", "move": ""},
+    ]
+
+    # when each is worded
+    got = _logic(f"{json.dumps(rows)}.map(whatHappened)")
+
+    # then the change to one decimal, the closes as stored, nothing while open
+    assert got == [
+        "We said down; it went up 0.2%, from 24,089.6 to 24,129.5.",
+        "We said up; it went up less than 0.1%, from 1.0520 to 1.0521.",
+        "We said up; it went nowhere, from 150 to 150.",
+        "We said down; it went down 5.3%, from 4.12 to 3.9.",
+        None,
+    ]
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("width", [390, 1280])
+def test_history_shows_a_wrong_guess_in_its_day_and_its_thread(tmp_path: Path, width: int) -> None:
+    # given a ledger where one wrong guess sits among right ones, and a Japan guess
+    ledger = [
+        _ledger("2026-11-22", "COMP", "down", "did not", move="24089.6 to 24129.5"),
+        _ledger("2026-11-22", "VIX", "up", "came true", move="20 to 22"),
+        _ledger("2026-11-28", "COMP", "up", "came true", move="24129.5 to 24500.0"),
+        _ledger("2026-11-28", "USDJPY", "down"),
+    ]
+
+    # when Chrome renders History under the US by day, every day opened, and then by market
+    by_day = _render(tmp_path, width, [], [], hash_="#us-history", open_days=True, ledger=ledger)
+    by_market = _render(
+        tmp_path,
+        width,
+        [],
+        [],
+        hash_="#us-history",
+        open_days=True,
+        ledger=ledger,
+        script="document.querySelector('[data-view=market]').click();",
+    )
+
+    # then each day's heading counts its US guesses, the wrong one shown in its day and thread
+    # with what happened, the Japan guess left out, and no sideways scroll
+    day = " ".join(
+        re.sub(
+            r"<[^>]+>", " ", by_day[by_day.index('id="days"') : by_day.index('id="markets"')]
+        ).split()
+    )
+    assert "Sun, Nov 22, 2026 2 guesses · 1 came true · 1 did not · 0 still open" in day
+    assert "Sat, Nov 28, 2026 1 guess · 1 came true · 0 did not · 0 still open" in day
+    assert "✗ Did not We said down; it went up 0.2%, from 24,089.6 to 24,129.5." in day
+    assert "USDJPY" not in day and "Japanese yen" not in day
+    market = " ".join(
+        re.sub(
+            r"<[^>]+>",
+            " ",
+            by_market[by_market.index('id="markets"') : by_market.index('id="stats"')],
+        ).split()
+    )
+    assert "US tech stocks 2 guesses · 1 came true · 1 did not" in market
+    assert market.index("First said US tech stocks") < market.index("✗ Did not")
+    assert market.index("✗ Did not") < market.index("Changed to higher US tech stocks")
+    scroll, inner, _ = _numbers(by_day)
+    assert scroll <= inner
+    scroll, inner, _ = _numbers(by_market)
     assert scroll <= inner

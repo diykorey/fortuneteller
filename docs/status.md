@@ -124,8 +124,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 ## In progress
 
 - **Step 80: the new page** ([the spec](steps/new-page.md)): regions, Today, History, Stats.
-  Spec merged (#569). Step 1 built: the region chips, the three tabs and Today, with This year
-  and the earlier open guesses on History. Next: step 2, History from the ledger.
+  Spec merged (#569). Step 1 built (#570): the region chips, the three tabs and Today, with
+  This year. Step 2 built: History from the ledger, by day and by market. Next: step 3, Stats.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
