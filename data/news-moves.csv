@@ -114,3 +114,8 @@ day,market,symbol,move,link,model
 2026-12-03,D-Wave Quantum,,jumped 13%,https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/,claude-opus-5-5
 2026-12-03,SoftBank Group,,surged 12.2%,https://ksat.com/business/2026/12/03/asian-stocks-are-mixed-as-the-nvidia-inquiry-widens-in-the-us,claude-opus-5-5
 2026-12-03,KOSPI,,"up 3.2% to 5,518.27",https://squawknews.com/news/1010106-asian-markets-close-mixed-nikkei-225-1-61-hang-seng-1-31-shanghai-composite-0-3-kospi,claude-opus-5-5
+2026-12-04,Nasdaq Composite,COMP,sank about 2.4% (down 2.37%) as the AI sell-off deepened,https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html,claude-opus-5-5
+2026-12-04,S&P 500,SPY / ES,"sank, down 1.47% to 7,297.07",https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html,claude-opus-5-5
+2026-12-04,Bitcoin,BTC,"fell below $50,000, a 12-month low (intraday low of $50,001, lowest since August 2024)",https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-4-2026/,claude-opus-5-5
+2026-12-04,Nvidia shares,,"plunged about 8% (closed down 7.81%), its biggest one-day drop since November 20",https://finance.biggo.com/news/771a9882-f23f-4fcb-a59a-a0e21307f5d5,claude-opus-5-5
+2026-12-04,Oracle shares,,plunged 5.2% premarket after a report that OpenAI missed its internal Q4 revenue target,https://businessupturn.com/usa/money/us-markets/oracle-shares-plunge-5-2-premarket-after-report-says-openai-misses-internal-q4-revenue-target/,claude-opus-5-5
