@@ -1,4 +1,4 @@
-82 rows in data/calls.csv, each call graded on its market's close that day beside the replay of every stored release
+88 rows in data/calls.csv, each call graded on its market's close that day beside the replay of every stored release
 
 cpi: core against Nasdaq's consensus
 
@@ -79,6 +79,56 @@ UST2Y / ZT   —               —
 
 void: 1
   cpi 2026-11-10 EURUSD: logged 09:19 New York, not from the release at 08:30 until its close at 00:00
+
+nfp: payrolls against Nasdaq's consensus
+
+walk-forward (live)
+instrument   expected  from     predicted  right  hit rate  p       always expected  verdict
+UST10Y / ZN  up        2026-11  1          1      100%      0.5000  0%               too few
+DXY          up        2026-11  1          1      100%      0.5000  0%               too few
+EURUSD       down      —        0          0      —         —       —                too few
+UST5Y / ZF   up        2026-11  1          1      100%      0.5000  0%               too few
+XLU          down      —        0          0      —         —       —                too few
+UST2Y / ZT   up        —        0          0      —         —       —                too few
+
+walk-forward (replay)
+instrument   expected  from     predicted  right  hit rate  p       always expected  verdict
+UST10Y / ZN  up        2010-09  102        67     66%       0.0010  61%              holds
+DXY          up        2014-06  83         57     69%       0.0004  47%              holds
+EURUSD       down      2014-06  82         57     70%       0.0003  56%              holds
+UST5Y / ZF   up        2010-09  103        73     71%       0.0000  56%              holds
+XLU          down      —        0          0      —         —       —                too few
+UST2Y / ZT   up        2010-07  105        69     66%       0.0008  50%              holds
+
+confidence (live)
+instrument   calls  stated  right  Brier   coin p  drift Brier  drift p  in band (allowed)  verdict
+UST10Y / ZN  1      65%     100%   0.1222  0.5054  0.3640       0.5054   1/1 (0–1)          too few
+DXY          1      68%     100%   0.1033  0.5054  0.2541       0.5054   1/1 (0–1)          too few
+EURUSD       0      —       —      —       —       —            —        —                  too few
+UST5Y / ZF   1      70%     100%   0.0888  0.5054  0.3158       0.5054   0/1 (0–1)          too few
+XLU          0      —       —      —       —       —            —        —                  too few
+UST2Y / ZT   0      —       —      —       —       —            —        —                  too few
+
+calibration (live)
+instrument   group          calls  stated  right  allowed
+UST10Y / ZN  60–70%         1      65%     1      0–1  too few to check
+DXY          60–70%         1      68%     1      0–1  too few to check
+UST5Y / ZF   70% and over   1      70%     1      0–1  too few to check
+
+hit rate by surprise size, calls with a probability (live)
+instrument   under 2×50k     2×50k and over
+UST10Y / ZN  1/1             —
+DXY          1/1             —
+EURUSD       —               —
+UST5Y / ZF   1/1             —
+XLU          —               —
+UST2Y / ZT   —               —
+
+void: 1
+  nfp 2026-12-04 EURUSD: logged 08:30 New York, not from the release at 08:30 until its close at 00:00
+
+waiting: 1
+  nfp 2026-12-04 UST2Y / ZT: its move is not loaded
 
 retail: retail_sales against Nasdaq's consensus
 
