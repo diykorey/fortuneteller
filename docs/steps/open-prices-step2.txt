@@ -1,0 +1,67 @@
+# Step 81, step 2: the hand check (docs/steps/open-prices.md)
+#
+# Done 2026-12-05, 00:00 to 06:30 EET. Each drawn price: (a) its page,
+# prices.openfoodfacts.org/prices/<id>, read in Chrome: price, currency, date and shop as the
+# probe printed them; (b) its proof photo, prices.openfoodfacts.org/img/<file>, read by eye (every
+# photo was public); (c) its product's name against its line. Shoppers' nicknames, shown on the
+# pages, are left out here.
+#
+# Three draws were checked:
+#   first:   the run of 2026-12-04, drawn from qualifying prices sorted by line, then id (not the
+#            rule's order; found by the results review);
+#   as written: the rule's draw, sorted by id (step 1's evidence, section 1a);
+#   amended: the rule's draw under test 2 read as a place tagged as a shop (section 1b).
+# Every price in any of the three is listed once, with the draws it is in.
+
+## Germany (EUR)
+
+price   draws              line                         page (a)                                              proof (b)                                     name (c)
+330246  first              Ready meals and other foods  Saté Sauce 250 mL, 1.69, 9/12/26, REWE Jena            receipt "SATE SAUCE 1,69"                     a sauce: yes
+359181  first              Sugar, sweets and desserts   Choco Fresh 102 g, 1.89, 11/4/26, HIT Wiesbaden        receipt "Ferrero Choco Fr 1,89" (1)           a sweet: yes
+337837  first              Vegetables, potatoes, ...    Weiße Riesenbohnen 240 g, 1.49, 10/1/26, Rewe Bielefeld  receipt "WEISSE RIESENBOH 2 Stk x 1,49"    beans: yes
+355151  first              Ready meals and other foods  Lasagne Bolognese 400 g, 1.99, 10/27/26, Kaufland Leipzig  receipt "K.Lasagne Bolog. 1,99", 27.10.26  a ready meal: yes
+338512  first              Ready meals and other foods  Zaziki 379 g, 1.99, 10/2/26, Norma München            receipt "Zaziki 2 x 1,99 €", 02.10.26         a dip: yes
+364264  as written         Fruit and nuts               Kiwi SunGold, 0.59, 11/18/26, EDEKA Fellbach           shelf tag "Zespri Kiwis Gold 0.59", "AKTION" (2)  fruit: yes
+361906  as written         Milk, cheese and eggs        Eier 15 Stück, 4.49, 11/11/26, Netto Strausberg        shelf tag "15 FL-EIER 4.49"                   eggs: yes
+353171  as written         Bread and cereals            bread rolls, per unit, 0.19, 10/23/26, Norma München   receipt "Weizenbrötchen 2 x 0,19", 23.10.26   bread: yes
+369353  as written         Milk, cheese and eggs        10 deutsche Bio-Eier, 3.99, 11/23/26, "Bayern"         a screenshot of a Netto advert, "Bio Eier 10 Stück 3.99" (3)  eggs: yes
+367801  as written, amended  Bread and cereals          HIGH PROTEIN Wraps 320 g, 1.69, 11/19/26, Rewe Bielefeld  receipt "HIGH PROT. TORT. 1,69"           wraps: yes
+362272  amended            Milk, cheese and eggs        Comté 170 g, 3.99, 10/2/26, Rewe Stuttgart             receipt "RFW COMTE 3,99", 02.10.2026          cheese: yes
+353535  amended            Fruit and nuts               Cashews Sour Creme & Onion 150 g, 1.95, 10/21/26, Netto Marken-Discount Strausberg  shelf tag "Cashews Dose Clarkys 150 g 1.95"  nuts: yes
+370797  amended            Ready meals and other foods  Zimt gemahlen 30 g, 2.69, 11/30/26, Rewe Bielefeld     receipt "BIO ZIMT 2,69"                       a spice: yes
+369615  amended            Fruit and nuts               Mandeln gehobelt 100 g, 1.25, 11/27/26, Netto Strausberg  shelf tag "Mandeln gehobelt 100 g 1.25"   nuts: yes
+
+Germany: every check agrees in each draw (first 5 of 5, as written 5 of 5, amended 5 of 5).
+(1) The receipt is dated 03.11.26 21:52, the price 2026-11-04; the line sits under
+    "*** Discount Preis ***", though the price is not marked discounted.
+(2) The tag says "AKTION" (an offer), though the price is not marked discounted.
+(3) Not a shop's price: the proof is an advert, and the price is filed under the state of Bavaria
+    (an OpenStreetMap boundary), not a shop. Its page shows the same, so by the rule's three
+    checks it agrees; it shows that test 2 as written lets in places that are not shops
+    (93 German prices filed under Bayern, 17 under other places; step 1, section 1c).
+
+## Switzerland (CHF)
+
+330964  first              Ready meals and other foods  Kartoffel Creme Suppe 80 g, 1.70, 9/14/26, Migros Murten  shelf tag "1.70 Bon Chef Kartoffelcrème"   a soup: yes
+330961  first              Sugar, sweets and desserts   Kinder Country 211 g, 3.80, 9/14/26, Migros Murten      shelf tag "3.80 Kinder Country"              sweets: yes
+330977  first              Ready meals and other foods  Tomatensuppe 80 g, 1.70, 9/14/26, Migros Murten         shelf tag "1.70 Bon Chef Tomatensuppe"       a soup: yes
+330976  all three          Sugar, sweets and desserts   Kinder Maxi 210 g, 3.60, 9/14/26, Migros Murten         shelf tag "3.60 Kinder Riegel" (4)           sweets: yes
+330974  all three          Sugar, sweets and desserts   Chocolats suisses assortis 500 g, 24.95, 9/14/26, Migros Murten  shelf tag "24.95 Lindt Napolitains assortiert"  sweets: yes
+330987  as written, amended  Ready meals and other foods  Velouté aux bolets 75 g, 1.70, 9/14/26, Migros Murten  shelf tag "1.70 Bon Chef Steinpilzcrème"   a soup: yes
+330978  as written, amended  Ready meals and other foods  Lauchcréme Suppe 75 g, 1.70, 9/14/26, Migros Murten    shelf tag "1.70 Bon Chef Lauchcrème Suppe"  a soup: yes
+335439  as written, amended  Ready meals and other foods  Apfelessig 5% 500 mL, 2.80, 9/25/26, Migros Gotzenwil  a screenshot of Migros's app, "2.80 Apfelessig Klar 500 ml"  vinegar: yes
+
+Switzerland: every check agrees in each draw. 7 of the 8 come from one Migros (Murten) on
+2026-09-14. (4) Kinder Maxi is the name Kinder Riegel is sold under in some countries; tag and
+price agree.
+
+## The UK (GBP); the same 5 in all three draws
+
+367760  Margarine or low-fat spread  "Butter", Flora, 450 g, 2.15, 11/22/26, Lidl Tettenhall Wood   receipt "Flora Spread Light 2.15"   MISMATCH (c): named butter; the receipt says a light spread
+347336  Pork sausages, a kilo        Caramelised Onion Pork Sausages 400 g, 2.29, 10/10/26, Lidl Wokingham  receipt "RSPCA CaramelisedOnion Sausa 2.29", 10/10/26  pork sausages: yes
+353893  Tomatoes, a kilo             Italian Finely Chopped Tomatoes 400 g, 90.00, 10/24/26, Tesco Sheffield  receipt "Tesco Italian Finely Chopped Tomatoes 400g £0.47 each"  MISMATCH (b): £90.00 entered, £0.47 on the receipt; and (c): a tin, not fresh tomatoes
+367759  Milk, a pint                 Filtered Semi-Skimmed British Milk 2 L, 1.69, 11/22/26, Lidl Tettenhall Wood  receipt "Filtered Semi Skimmed Milk 2 1.69", 22 Nov 2026  milk: yes
+329661  Self-raising flour, 1.5 kilos  Plain Flour 1.5 kg, 0.70, 9/9/26, Lidl Cardiff  shelf tag "Belbake Plain Flour 1.5KG 70p"  MISMATCH (c): plain flour, not self-raising
+
+The UK: 3 of the 5 prices have a mismatch, 4 faults in all: one wrong price, one wrong name
+and two in the wrong line (the tomatoes are both wrong price and wrong line).

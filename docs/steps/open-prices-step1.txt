@@ -1,0 +1,532 @@
+# Step 81, step 1: the probe (docs/steps/open-prices.md)
+#
+# Fetched 2026-12-04 about 23:52 EET, after the spec (#575) was merged; run again 2026-12-05 after the results review.
+# Commands, from the scratchpad:
+#   python3 -I fetch.py opraw        # the prices, 100 a page; raw replies kept out of the repository
+#   python3 -I probe.py opraw docs/steps/open-prices-lines.csv docs/predicts/index.html draw
+#   SHOPS_ONLY=1 python3 probe.py opraw docs/steps/open-prices-lines.csv docs/predicts/index.html draw
+# The page file is main at 8b27673, read for the UK joined prices of October 2026.
+# The fetch asks by country code and date, so tests 1 and 3 see only what the API already filtered.
+#
+# Fetch log (country, page, total, pages), last lines:
+#   DE 16 1719 18
+#   DE 17 1719 18
+#   DE 18 1719 18
+#   CH 1 68 1
+#   GB 1 75 1
+#   
+
+## 1a. The output, the rule as written (test 2: a place on the map, not an online shop)
+#     The draw is from the qualifying prices sorted by id, as the rule says. (A first run, on
+#     2026-12-04, drew from them sorted by line, then id; corrected 2026-12-05. Counts unchanged.)
+
+
+== DE: 1719 prices fetched (1719 rows)
+  left out by test 1 country and currency: 1
+  left out by test 2 shop on the map: 0
+  left out by test 3 dated in the window: 0
+  left out by test 4 proof, not discounted, not duplicate: 447
+  test 5: no line 455, two lines or kinds 81, a drink 116
+  qualifying: 619
+  Bread and cereals: Sep 42, Oct 47, Nov 27; shops 39; HAS A PRICE
+      newest: Weizenmischbrot, 1000g, 1.39 EUR, 2026-11-30, Kaufland (price 371812)
+  Meat: Sep 7, Oct 5, Nov 1; shops 5; HAS A PRICE
+      newest: Lyoner mit Kalbsfleisch, 0,400 kg, 4.12 EUR, 2026-11-19, EDEKA (price 370162)
+  Fish and seafood: Sep 10, Oct 7, Nov 7; shops 10; HAS A PRICE
+      newest: atum em posta em óleo vegetal, 120 g (78 g), 2.99 EUR, 2026-11-25, Cantinho de Portugal (price 371326)
+  Milk, cheese and eggs: Sep 27, Oct 32, Nov 45; shops 31; HAS A PRICE
+      newest: Bio frische Vollmilch 3,8 %, 1 l, 1.35 EUR, 2026-11-30, Rewe (price 371085)
+  Oils and fats: Sep 3, Oct 2, Nov 0; shops 5; no
+      newest: Bratöl Sonnenblume, 750ml, 2.75 EUR, 2026-10-22, dm (price 353498)
+  Fruit and nuts: Sep 20, Oct 21, Nov 23; shops 29; HAS A PRICE
+      newest: Kiwi Gold, 1pcs, 0.89 EUR, 2026-11-28, REWE (price 370261)
+  Vegetables, potatoes, beans and lentils: Sep 20, Oct 15, Nov 18; shops 18; HAS A PRICE
+      newest: Gemüse Mix italienische Küche, 600g, 3.69 EUR, 2026-11-30, Rewe (price 370792)
+  Sugar, sweets and desserts: Sep 19, Oct 62, Nov 32; shops 30; HAS A PRICE
+      newest: Bio Bourbon Vanille Zucker, 8 g, 1.85 EUR, 2026-11-30, Rewe (price 371087)
+  Ready meals and other foods: Sep 51, Oct 48, Nov 28; shops 36; HAS A PRICE
+      newest: Vegane Bolognese, 350ml, 1.35 EUR, 2026-11-30, dm (price 371712)
+  count: 8 of 9 lines have a price; closable by count: True
+  drawn for the hand check:
+    price 364264: Fruit and nuts: Kiwi SunGold, 125 gram, 0.59 EUR, 2026-11-18, EDEKA, proof 145563
+    price 361906: Milk, cheese and eggs: Frische Eier aus deutscher Freilandhaltung, 15 Stück, 4.49 EUR, 2026-11-11, Netto, proof 144679
+    price 353171: Bread and cereals: en:bread-rolls, UNIT, 0.19 EUR, 2026-10-23, Norma, proof 141004
+    price 369353: Milk, cheese and eggs: 10 deutsche Bio-Eier, 10 Stück, 3.99 EUR, 2026-11-23, Bayern, proof 147905
+    price 367801: Bread and cereals: HIGH PROTEIN Wraps, 320g, 1.69 EUR, 2026-11-19, Rewe, proof 147234
+
+== CH: 68 prices fetched (68 rows)
+  left out by test 1 country and currency: 0
+  left out by test 2 shop on the map: 0
+  left out by test 3 dated in the window: 0
+  left out by test 4 proof, not discounted, not duplicate: 5
+  test 5: no line 29, two lines or kinds 0, a drink 8
+  qualifying: 26
+  Bread and cereals: Sep 1, Oct 0, Nov 3; shops 4; no
+      newest: None, 500g, 1.19 CHF, 2026-11-29, Lidl (price 370307)
+  Meat: Sep 0, Oct 0, Nov 0; shops 0; no
+  Fish and seafood: Sep 0, Oct 0, Nov 0; shops 0; no
+  Milk, cheese and eggs: Sep 3, Oct 0, Nov 0; shops 2; no
+      newest: Eier, 55g, 4.2 CHF, 2026-09-14, Migros (price 330973)
+  Oils and fats: Sep 0, Oct 0, Nov 0; shops 0; no
+  Fruit and nuts: Sep 0, Oct 0, Nov 0; shops 0; no
+  Vegetables, potatoes, beans and lentils: Sep 0, Oct 0, Nov 0; shops 0; no
+  Sugar, sweets and desserts: Sep 8, Oct 0, Nov 0; shops 1; no
+      newest: Kinder Maxi, 10 x 21g, 3.6 CHF, 2026-09-14, Migros (price 330976)
+  Ready meals and other foods: Sep 6, Oct 3, Nov 2; shops 7; HAS A PRICE
+      newest: Bio Ketchup 500ml, 580g, 4.95 CHF, 2026-11-03, Coop (price 358923)
+  count: 1 of 9 lines have a price; closable by count: False
+  drawn for the hand check:
+    price 330987: Ready meals and other foods: Velouté aux bolets, 75g, 1.7 CHF, 2026-09-14, Migros, proof 133731
+    price 330978: Ready meals and other foods: Lauchcréme Suppe, 75g, 1.7 CHF, 2026-09-14, Migros, proof 133731
+    price 330974: Sugar, sweets and desserts: Chocolats suisses assortis, 500 g, 24.95 CHF, 2026-09-14, Migros, proof 133736
+    price 335439: Ready meals and other foods: Apfelessig 5%, 500ml, 2.8 CHF, 2026-09-25, Migros, proof 135396
+    price 330976: Sugar, sweets and desserts: Kinder Maxi, 10 x 21g, 3.6 CHF, 2026-09-14, Migros, proof 133734
+
+== GB: 75 prices fetched (75 rows)
+  left out by test 1 country and currency: 0
+  left out by test 2 shop on the map: 0
+  left out by test 3 dated in the window: 0
+  left out by test 4 proof, not discounted, not duplicate: 7
+  test 5: no line 58, two lines or kinds 0, a drink 0
+  test 6, the UK's size: left out 1
+  qualifying: 9
+  Bananas, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Oranges, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Dessert pears, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Dessert apples, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Grapes, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Grapefruit, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Avocado, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Iceberg lettuce, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Cucumber, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Mushrooms, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Onions, a kilo: Sep 1, Oct 0, Nov 0; shops 1; no
+      newest: Brown Onions, 1 kg, 0.95 GBP, 2026-09-18, Lidl (price 332213)
+  Carrots, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Cauliflower, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Cabbage hearts, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Tomatoes, a kilo: Sep 1, Oct 1, Nov 0; shops 2; no
+      newest: Italian Finely Chopped Tomatoes, 400 g, 90.0 GBP, 2026-10-24, Tesco (price 353893)
+  Broccoli, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  New potatoes, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Granulated sugar, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Instant coffee, 100 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Tea bags, 250 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Milk, a pint: Sep 0, Oct 1, Nov 1; shops 2; no
+      newest: Filtered Semi-Skimmed British Milk, 2 L, 1.69 GBP, 2026-11-22, Lidl (price 367759)
+  Cheddar cheese, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Self-raising flour, 1.5 kilos: Sep 1, Oct 0, Nov 0; shops 1; no
+      newest: Plain Flour, 1.5kg, 0.7 GBP, 2026-09-09, Lidl (price 329661)
+  White loaf, unwrapped, 800 grams: Sep 1, Oct 0, Nov 0; shops 1; no
+      newest: Taste the Difference White Sourdough Bloomer, 400g, 2.35 GBP, 2026-09-07, Sainsbury's Local (price 326237)
+  White loaf, sliced, 800 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Wholemeal loaf, sliced, 800 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  White fish fillets, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Salmon fillets, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Roasting chicken, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Pork sausages, a kilo: Sep 0, Oct 1, Nov 0; shops 1; no
+      newest: Caramelised Onion Pork Sausages, 400 g, 2.29 GBP, 2026-10-10, Lidl (price 347336)
+  Ham, 113 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Gammon bacon, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Back bacon, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Rump steak, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Beef mince, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Lamb loin chops, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Margarine or low-fat spread, 400 to 500 grams: Sep 0, Oct 0, Nov 1; shops 1; no
+      newest: Butter, 450g, 2.15 GBP, 2026-11-22, Lidl (price 367760)
+  count: 0 of 37 lines have a price; closable by count: False
+  drawn for the hand check:
+    price 367760: Margarine or low-fat spread, 400 to 500 grams: Butter, 450g, 2.15 GBP, 2026-11-22, Lidl, proof 147209
+    price 367759: Milk, a pint: Filtered Semi-Skimmed British Milk, 2 L, 1.69 GBP, 2026-11-22, Lidl, proof 147209
+    price 329661: Self-raising flour, 1.5 kilos: Plain Flour, 1.5kg, 0.7 GBP, 2026-09-09, Lidl, proof 133070
+    price 347336: Pork sausages, a kilo: Caramelised Onion Pork Sausages, 400 g, 2.29 GBP, 2026-10-10, Lidl, proof 139525
+    price 353893: Tomatoes, a kilo: Italian Finely Chopped Tomatoes, 400 g, 90.0 GBP, 2026-10-24, Tesco, proof 141171
+
+UK against ONS's: 0 lines with a price and a joined price; 0 within half to twice; not judged (fewer than 3)
+joined prices read from the page: 14
+
+## 1b. The output, test 2 read as a place tagged as a shop (amended reading, 2026-12-05)
+
+
+== DE: 1719 prices fetched (1719 rows)
+  left out by test 1 country and currency: 1
+  left out by test 2 shop on the map: 110
+  left out by test 3 dated in the window: 0
+  left out by test 4 proof, not discounted, not duplicate: 403
+  test 5: no line 429, two lines or kinds 79, a drink 109
+  qualifying: 588
+  Bread and cereals: Sep 42, Oct 44, Nov 27; shops 38; HAS A PRICE
+      newest: Weizenmischbrot, 1000g, 1.39 EUR, 2026-11-30, Kaufland (price 371812)
+  Meat: Sep 5, Oct 2, Nov 1; shops 4; HAS A PRICE
+      newest: Lyoner mit Kalbsfleisch, 0,400 kg, 4.12 EUR, 2026-11-19, EDEKA (price 370162)
+  Fish and seafood: Sep 10, Oct 7, Nov 7; shops 10; HAS A PRICE
+      newest: atum em posta em óleo vegetal, 120 g (78 g), 2.99 EUR, 2026-11-25, Cantinho de Portugal (price 371326)
+  Milk, cheese and eggs: Sep 27, Oct 29, Nov 44; shops 29; HAS A PRICE
+      newest: Bio frische Vollmilch 3,8 %, 1 l, 1.35 EUR, 2026-11-30, Rewe (price 371085)
+  Oils and fats: Sep 3, Oct 2, Nov 0; shops 5; no
+      newest: Bratöl Sonnenblume, 750ml, 2.75 EUR, 2026-10-22, dm (price 353498)
+  Fruit and nuts: Sep 20, Oct 17, Nov 22; shops 27; HAS A PRICE
+      newest: en:bananas, per kilogram, 1.29 EUR, 2026-11-28, Netto City (price 370192)
+  Vegetables, potatoes, beans and lentils: Sep 18, Oct 15, Nov 17; shops 16; HAS A PRICE
+      newest: Gemüse Mix italienische Küche, 600g, 3.69 EUR, 2026-11-30, Rewe (price 370792)
+  Sugar, sweets and desserts: Sep 19, Oct 57, Nov 31; shops 27; HAS A PRICE
+      newest: Bio Bourbon Vanille Zucker, 8 g, 1.85 EUR, 2026-11-30, Rewe (price 371087)
+  Ready meals and other foods: Sep 48, Oct 48, Nov 26; shops 35; HAS A PRICE
+      newest: Vegane Bolognese, 350ml, 1.35 EUR, 2026-11-30, dm (price 371712)
+  count: 8 of 9 lines have a price; closable by count: True
+  drawn for the hand check:
+    price 367801: Bread and cereals: HIGH PROTEIN Wraps, 320g, 1.69 EUR, 2026-11-19, Rewe, proof 147234
+    price 362272: Milk, cheese and eggs: Comté, 170 g, 3.99 EUR, 2026-10-02, Rewe, proof 144833
+    price 353535: Fruit and nuts: Cashews Sour Creme & Onion, 150 g, 1.95 EUR, 2026-10-21, Netto Marken-Discount, proof 141131
+    price 370797: Ready meals and other foods: Zimt gemahlen, 30g, 2.69 EUR, 2026-11-30, Rewe, proof 148438
+    price 369615: Fruit and nuts: Mandeln, blanchiert und gehobelt, 100g, 1.25 EUR, 2026-11-27, Netto, proof 147953
+
+== CH: 68 prices fetched (68 rows)
+  left out by test 1 country and currency: 0
+  left out by test 2 shop on the map: 0
+  left out by test 3 dated in the window: 0
+  left out by test 4 proof, not discounted, not duplicate: 5
+  test 5: no line 29, two lines or kinds 0, a drink 8
+  qualifying: 26
+  Bread and cereals: Sep 1, Oct 0, Nov 3; shops 4; no
+      newest: None, 500g, 1.19 CHF, 2026-11-29, Lidl (price 370307)
+  Meat: Sep 0, Oct 0, Nov 0; shops 0; no
+  Fish and seafood: Sep 0, Oct 0, Nov 0; shops 0; no
+  Milk, cheese and eggs: Sep 3, Oct 0, Nov 0; shops 2; no
+      newest: Eier, 55g, 4.2 CHF, 2026-09-14, Migros (price 330973)
+  Oils and fats: Sep 0, Oct 0, Nov 0; shops 0; no
+  Fruit and nuts: Sep 0, Oct 0, Nov 0; shops 0; no
+  Vegetables, potatoes, beans and lentils: Sep 0, Oct 0, Nov 0; shops 0; no
+  Sugar, sweets and desserts: Sep 8, Oct 0, Nov 0; shops 1; no
+      newest: Kinder Maxi, 10 x 21g, 3.6 CHF, 2026-09-14, Migros (price 330976)
+  Ready meals and other foods: Sep 6, Oct 3, Nov 2; shops 7; HAS A PRICE
+      newest: Bio Ketchup 500ml, 580g, 4.95 CHF, 2026-11-03, Coop (price 358923)
+  count: 1 of 9 lines have a price; closable by count: False
+  drawn for the hand check:
+    price 330987: Ready meals and other foods: Velouté aux bolets, 75g, 1.7 CHF, 2026-09-14, Migros, proof 133731
+    price 330978: Ready meals and other foods: Lauchcréme Suppe, 75g, 1.7 CHF, 2026-09-14, Migros, proof 133731
+    price 330974: Sugar, sweets and desserts: Chocolats suisses assortis, 500 g, 24.95 CHF, 2026-09-14, Migros, proof 133736
+    price 335439: Ready meals and other foods: Apfelessig 5%, 500ml, 2.8 CHF, 2026-09-25, Migros, proof 135396
+    price 330976: Sugar, sweets and desserts: Kinder Maxi, 10 x 21g, 3.6 CHF, 2026-09-14, Migros, proof 133734
+
+== GB: 75 prices fetched (75 rows)
+  left out by test 1 country and currency: 0
+  left out by test 2 shop on the map: 4
+  left out by test 3 dated in the window: 0
+  left out by test 4 proof, not discounted, not duplicate: 7
+  test 5: no line 54, two lines or kinds 0, a drink 0
+  test 6, the UK's size: left out 1
+  qualifying: 9
+  Bananas, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Oranges, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Dessert pears, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Dessert apples, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Grapes, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Grapefruit, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Avocado, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Iceberg lettuce, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Cucumber, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Mushrooms, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Onions, a kilo: Sep 1, Oct 0, Nov 0; shops 1; no
+      newest: Brown Onions, 1 kg, 0.95 GBP, 2026-09-18, Lidl (price 332213)
+  Carrots, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Cauliflower, each: Sep 0, Oct 0, Nov 0; shops 0; no
+  Cabbage hearts, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Tomatoes, a kilo: Sep 1, Oct 1, Nov 0; shops 2; no
+      newest: Italian Finely Chopped Tomatoes, 400 g, 90.0 GBP, 2026-10-24, Tesco (price 353893)
+  Broccoli, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  New potatoes, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Granulated sugar, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Instant coffee, 100 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Tea bags, 250 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Milk, a pint: Sep 0, Oct 1, Nov 1; shops 2; no
+      newest: Filtered Semi-Skimmed British Milk, 2 L, 1.69 GBP, 2026-11-22, Lidl (price 367759)
+  Cheddar cheese, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Self-raising flour, 1.5 kilos: Sep 1, Oct 0, Nov 0; shops 1; no
+      newest: Plain Flour, 1.5kg, 0.7 GBP, 2026-09-09, Lidl (price 329661)
+  White loaf, unwrapped, 800 grams: Sep 1, Oct 0, Nov 0; shops 1; no
+      newest: Taste the Difference White Sourdough Bloomer, 400g, 2.35 GBP, 2026-09-07, Sainsbury's Local (price 326237)
+  White loaf, sliced, 800 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Wholemeal loaf, sliced, 800 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  White fish fillets, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Salmon fillets, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Roasting chicken, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Pork sausages, a kilo: Sep 0, Oct 1, Nov 0; shops 1; no
+      newest: Caramelised Onion Pork Sausages, 400 g, 2.29 GBP, 2026-10-10, Lidl (price 347336)
+  Ham, 113 grams: Sep 0, Oct 0, Nov 0; shops 0; no
+  Gammon bacon, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Back bacon, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Rump steak, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Beef mince, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Lamb loin chops, a kilo: Sep 0, Oct 0, Nov 0; shops 0; no
+  Margarine or low-fat spread, 400 to 500 grams: Sep 0, Oct 0, Nov 1; shops 1; no
+      newest: Butter, 450g, 2.15 GBP, 2026-11-22, Lidl (price 367760)
+  count: 0 of 37 lines have a price; closable by count: False
+  drawn for the hand check:
+    price 367760: Margarine or low-fat spread, 400 to 500 grams: Butter, 450g, 2.15 GBP, 2026-11-22, Lidl, proof 147209
+    price 367759: Milk, a pint: Filtered Semi-Skimmed British Milk, 2 L, 1.69 GBP, 2026-11-22, Lidl, proof 147209
+    price 329661: Self-raising flour, 1.5 kilos: Plain Flour, 1.5kg, 0.7 GBP, 2026-09-09, Lidl, proof 133070
+    price 347336: Pork sausages, a kilo: Caramelised Onion Pork Sausages, 400 g, 2.29 GBP, 2026-10-10, Lidl, proof 139525
+    price 353893: Tomatoes, a kilo: Italian Finely Chopped Tomatoes, 400 g, 90.0 GBP, 2026-10-24, Tesco, proof 141171
+
+UK against ONS's: 0 lines with a price and a joined price; 0 within half to twice; not judged (fewer than 3)
+joined prices read from the page: 14
+
+## 1c. Every fetched price by the kind of place it is filed under (OpenStreetMap tag; shop tags merged)
+
+DE shop * 1609
+DE boundary administrative 93
+GB shop * 71
+CH shop * 68
+DE amenity parking 15
+GB amenity parking 2
+DE amenity cafe 1
+DE amenity charging_station 1
+GB amenity recycling 1
+GB building temple 1
+
+## 2. fetch.py
+
+"""Step 81: fetch Open Prices' prices dated 2026-09-01 to 2026-11-30 for DE, CH, GB into a raw dir."""
+
+import json
+import pathlib
+import sys
+import time
+import urllib.request
+
+API = "https://prices.openfoodfacts.org/api/v1/prices"
+UA = {"User-Agent": "fortuneteller-probe"}
+
+
+def get(url: str) -> dict:
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+                return json.load(r)
+        except Exception as e:  # noqa: BLE001
+            print("retry", attempt, url, e, file=sys.stderr)
+            time.sleep(5)
+    raise SystemExit("failed: " + url)
+
+
+def main(out: pathlib.Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    for c in ("DE", "CH", "GB"):
+        page = 1
+        while True:
+            f = out / f"{c}-{page:03d}.json"
+            if not f.exists():
+                url = (f"{API}?location__osm_address_country_code={c}&date__gte=2026-09-01"
+                       f"&date__lte=2026-11-30&size=100&page={page}&order_by=id")
+                f.write_text(json.dumps(get(url)))
+                time.sleep(1)
+            d = json.loads(f.read_text())
+            print(c, page, d.get("total"), d.get("pages"), flush=True)
+            if page >= (d.get("pages") or 1):
+                break
+            page += 1
+
+
+if __name__ == "__main__":
+    main(pathlib.Path(sys.argv[1]))
+
+## 3. probe.py
+
+"""Step 81 (docs/steps/open-prices.md): the rule applied to the fetched prices.
+
+python3 -I probe.py <raw-dir> <open-prices-lines.csv> <predicts index.html> [draw]
+Prints counts and, per line, the newest qualifying price. Never prints a shopper's nickname or
+a shop's address. Category tags' parents are asked from Open Food Facts and cached in raw-dir.
+"""
+
+import csv
+import json
+import pathlib
+import random
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+COUNTRIES = {"DE": "EUR", "CH": "CHF", "GB": "GBP"}
+MONTHS = ("2026-09", "2026-10", "2026-11")
+RAW = pathlib.Path(sys.argv[1])
+# Amended reading of test 2, 2026-12-05 (after the hand check): a place on the map tagged as a
+# shop in OpenStreetMap; set by the environment variable SHOPS_ONLY=1.
+SHOPS_ONLY = __import__("os").environ.get("SHOPS_ONLY") == "1"
+
+
+def parents_of(tags: set[str]) -> dict[str, list[str]]:
+    cache = RAW / "taxonomy.json"
+    known = json.loads(cache.read_text()) if cache.exists() else {}
+    todo = set(tags) - set(known)
+    while todo:
+        batch = sorted(todo)[:50]
+        url = ("https://world.openfoodfacts.org/api/v2/taxonomy?tagtype=categories&fields=name,parents&tags="
+               + urllib.parse.quote(",".join(batch), safe=",:"))
+        req = urllib.request.Request(url, headers={"User-Agent": "fortuneteller-probe"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            d = json.load(r)
+        for t in batch:
+            known[t] = (d.get(t) or {}).get("parents") or []
+        todo = {p for t in batch for p in known[t]} - set(known)
+        todo |= set(tags) - set(known)
+    cache.write_text(json.dumps(known))
+    return known
+
+
+def ancestors(tag: str, tree: dict[str, list[str]]) -> set[str]:
+    seen, stack = set(), [tag]
+    while stack:
+        t = stack.pop()
+        if t not in seen:
+            seen.add(t)
+            stack.extend(tree.get(t, []))
+    return seen
+
+
+def matches(expr: str, tags: set[str]) -> bool:
+    for alt in expr.split("|"):
+        ok = True
+        for term in alt.split("&"):
+            term = term.strip()
+            ok &= (term[1:] not in tags) if term.startswith("!") else (term in tags)
+        if ok:
+            return True
+    return False
+
+
+def size_g(line_size: str) -> float | None:
+    m = re.match(r"([\d.]+) (g|ml)", line_size)
+    return float(m.group(1)) if m else None
+
+
+def load_lines(path: str) -> list[dict]:
+    rows = list(csv.DictReader(open(path)))
+    out = []
+    for r in rows:
+        for c in r["country"].split():
+            out.append({"country": c, "line": r["line"], "match": r["match"], "size": r["size"]})
+    return out
+
+
+def joined(page: str) -> dict[str, float]:
+    found = re.findall(r'"text": "([^"]+?): £([\d.]+) in October 2026, carried forward from January 2025', page)
+    return {name: float(p) for name, p in found}
+
+
+def main() -> None:
+    lines = load_lines(sys.argv[2])
+    onsp = joined(pathlib.Path(sys.argv[3]).read_text())
+    draw = len(sys.argv) > 4
+    prices = {c: [] for c in COUNTRIES}
+    for f in sorted(RAW.glob("??-*.json")):
+        prices[f.name[:2]] += json.loads(f.read_text())["items"]
+    cat_tags = {p["category_tag"] for c in prices for p in prices[c] if p.get("category_tag")}
+    tree = parents_of(cat_tags)
+    report = {}
+    for c, cur in COUNTRIES.items():
+        mine = [l for l in lines if l["country"] == c]
+        items = sorted({p["id"]: p for p in prices[c]}.values(), key=lambda p: p["id"])
+        print(f"\n== {c}: {len(items)} prices fetched ({len(prices[c])} rows)")
+        steps = [
+            ("1 country and currency", lambda p: (p.get("location") or {}).get("osm_address_country_code") == c and p.get("currency") == cur),
+            ("2 shop on the map", lambda p: (p.get("location") or {}).get("type") == "OSM"
+             and (not SHOPS_ONLY or (p.get("location") or {}).get("osm_tag_key") == "shop")),
+            ("3 dated in the window", lambda p: bool(p.get("date")) and "2026-09-01" <= p["date"] <= "2026-11-30"),
+            ("4 proof, not discounted, not duplicate", lambda p: bool(p.get("proof_id")) and not p.get("price_is_discounted") and not p.get("duplicate_of")),
+        ]
+        left = items
+        for name, test in steps:
+            kept = [p for p in left if test(p)]
+            print(f"  left out by test {name}: {len(left) - len(kept)}")
+            left = kept
+        no_line = two = drink = size_out = 0
+        per_line = {l["line"]: [] for l in mine}
+        for p in left:
+            if p.get("product"):
+                tags = set(p["product"].get("categories_tags") or [])
+            elif p.get("category_tag"):
+                tags = ancestors(p["category_tag"], tree)
+            else:
+                tags = set()
+            hit = [l for l in mine if matches(l["match"], tags)]
+            if c != "GB":
+                if "en:beverages" in tags:
+                    drink += 1
+                    continue
+                if len(hit) > 1:
+                    two += 1
+                    continue
+            if not hit:
+                no_line += 1
+                continue
+            l = hit[0]
+            if c == "GB":
+                prod = p.get("product") or {}
+                qty, unit = prod.get("product_quantity"), prod.get("product_quantity_unit")
+                ok = False
+                scaled = None
+                if l["size"] == "each":
+                    ok = (p.get("price_per") == "UNIT") if not prod else (qty in (None, "", 0))
+                    scaled = p["price"] if ok else None
+                else:
+                    want = size_g(l["size"])
+                    if prod and qty and unit in ("g", "ml"):
+                        q = float(qty)
+                        ok = want / 4 <= q <= want * 4
+                        scaled = p["price"] * want / q if ok else None
+                    elif not prod and p.get("price_per") == "KILOGRAM":
+                        ok = True
+                        scaled = p["price"] * want / 1000
+                if not ok:
+                    size_out += 1
+                    continue
+                p["_scaled"] = scaled
+            per_line[l["line"]].append(p)
+        print(f"  test 5: no line {no_line}, two lines or kinds {two}, a drink {drink}")
+        if c == "GB":
+            print(f"  test 6, the UK's size: left out {size_out}")
+        qual = sorted((p for ps in per_line.values() for p in ps), key=lambda p: p["id"])
+        print(f"  qualifying: {len(qual)}")
+        have = []
+        for l in mine:
+            ps = per_line[l["line"]]
+            by_m = [sum(1 for p in ps if p["date"].startswith(m)) for m in MONTHS]
+            shops = len({p["location_id"] for p in ps})
+            has = all(by_m) and shops >= 2
+            if has:
+                have.append(l["line"])
+            line = f"  {l['line']}: Sep {by_m[0]}, Oct {by_m[1]}, Nov {by_m[2]}; shops {shops}; {'HAS A PRICE' if has else 'no'}"
+            if ps:
+                n = max(ps, key=lambda p: (p["date"], p["id"]))
+                prod = n.get("product") or {}
+                what = prod.get("product_name") or n.get("category_tag")
+                q = prod.get("quantity") or (f"per {n.get('price_per', '').lower()}" if not prod else "")
+                shop = (n.get("location") or {}).get("osm_brand") or (n.get("location") or {}).get("osm_name")
+                line += f"\n      newest: {what}, {q}, {n['price']} {cur}, {n['date']}, {shop} (price {n['id']})"
+                if c == "GB" and l["line"] in onsp:
+                    ratio = n["_scaled"] / onsp[l["line"]]
+                    line += f"\n      scaled {n['_scaled']:.2f} against joined {onsp[l['line']]:.2f}: ratio {ratio:.2f}"
+                    report.setdefault("ons", []).append((l["line"], ratio, has))
+            print(line)
+        print(f"  count: {len(have)} of {len(mine)} lines have a price; closable by count: {len(have) >= 5}")
+        if draw:
+            picks = random.Random(81).sample(qual, min(5, len(qual)))
+            print("  drawn for the hand check:")
+            for p in picks:
+                l = next(k for k, v in per_line.items() if p in v)
+                prod = p.get("product") or {}
+                shop = (p.get("location") or {}).get("osm_brand") or (p.get("location") or {}).get("osm_name")
+                print(f"    price {p['id']}: {l}: {prod.get('product_name') or p.get('category_tag')}, "
+                      f"{prod.get('quantity') or p.get('price_per')}, {p['price']} {cur}, {p['date']}, {shop}, proof {p['proof_id']}")
+    ons = [r for r in report.get("ons", []) if r[2]]
+    within = sum(1 for _, r, _ in ons if 0.5 <= r <= 2)
+    print(f"\nUK against ONS's: {len(ons)} lines with a price and a joined price; {within} within half to twice"
+          + ("; not judged (fewer than 3)" if len(ons) < 3 else f"; {'pass' if within >= 0.8 * len(ons) else 'fail'}"))
+    print(f"joined prices read from the page: {len(onsp)}")
+
+
+if __name__ == "__main__":
+    main()
