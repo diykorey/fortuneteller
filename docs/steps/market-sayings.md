@@ -101,7 +101,7 @@ Written 2026-12-05.
 ## Technical details
 
 - `study.py`: the windows, the five records and the binomial test against a chance rate
-  (`stats.binomial_tail`, the one-sided binomial against a rate); `SUPER_BOWLS`, a tuple of (year played, winner, counted), from
+  (`stats.binomial_tail`, the one-sided binomial against a rate; *named 2026-12-05, at the build: the spec first named `stats.binomial_p`, which tests against 50% only*); `SUPER_BOWLS`, a tuple of (year played, winner, counted), from
   Pro-Football-Reference's list of Super Bowls, 1967 to 2026.
 - `__main__.py`: `fortuneteller sayings` prints each saying's graded years, right count, chance
   rate, p and verdict; the evening's page gets the same lines.
@@ -110,15 +110,18 @@ Written 2026-12-05.
 ## Results
 
 Steps 1 and 2 measured 2026-12-05 ([evidence](market-sayings.txt): the code's years and records
-by `fortuneteller sayings`, section 1; the recount by `sayings_recount.py`, section 2; the closes,
-section 3; the Super Bowl winners by hand, section 4; the tests, section 5). Step 3, the page, is
+by `fortuneteller sayings`, section 1; the recount by `sayings_recount.py`, section 2; the
+percentages, chance counts, unchanged years, fewest right that would hold and the closes by
+`sayings_derived.py`, section 3; the Super Bowl winners by hand, section 4; the tests, section 5). Step 3, the page, is
 not done yet.
 
-**In plain words:** none of the five sayings holds. Each came true in most years, from 64% to
-86%, but each would have come true nearly as often by chance alone, because the S&P 500 rose in
-most years and most weeks. The Santa Claus rally comes closest: it came true in 41 of 56 years
-where chance gives about 32, but that is not quite enough by the bar. The expected outcome was
-wrong for it.
+**In plain words:** none of the five sayings holds. Four were tested; each came true in about
+two years in three or more (64% to 73%), and each more often than chance would give, by 4 to 9
+years in 55 or 56, but not by enough to rule chance out. Chance is high for three of them because
+the S&P 500 rose in most years and over most runs of 7 trading days; for Sell in May, which
+compares two halves of the year, chance is a half. The Santa Claus rally comes closest: right in
+41 of 56 years where chance gives about 32, one short of the 42 that would hold. The expected
+outcome was wrong for it. The presidential cycle, right in 12 of 14, has too few years to test.
 
 | Saying | Graded years | Right | Right by chance (rate) | p | Verdict |
 | --- | --- | --- | --- | --- | --- |
@@ -130,9 +133,9 @@ wrong for it.
 
 - **Verdicts against the rule:** each saying with 30 graded years or more is right in at least
   60%, but none has p < 0.01 against its chance rate, so none holds; the presidential cycle has
-  14 graded years, under 30: too few. No window was unchanged.
+  14 graded years, under 30: too few. No window was unchanged (section 3).
 - **Expected outcome:** met for four of five, not for the Santa Claus rally, expected to hold and
-  missing p < 0.01 at p = 0.0115 (42 right of 56 would have held). Sell in May, called the least
+  missing p < 0.01 at p = 0.0115 (42 right of 56 would have held, section 3). Sell in May, called the least
   sure guess, missed by more than the rule's edge suggested: 36 right, where 38 holds.
 - **Chance across five:** four tested, at most 0.04 expected to pass by chance; none passed.
 - **The recount** equals the code in every year of every saying: the same closes, moves and
@@ -141,5 +144,8 @@ wrong for it.
 - **The closes:** every year but 2001 has 250 to 254; the three gaps over four days are market
   closures (section 3), so no window is a day off for a missing close.
 - **The Super Bowl winners:** all 60 equal Pro-Football-Reference's (section 4).
-- **Tests:** `tests/test_sayings.py`, 8 tests (section 5), each named in step 1, and a test that
-  the old NFL's teams now in the AFC count.
+- **Tests:** `tests/test_sayings.py`, 8 tests (section 5): the Santa window with Christmas on a
+  weekday and on a weekend with January starting on the 3rd (two tests); Sell in May's two cases,
+  one falling half and the points-against-percent case (one test); an unchanged window left out;
+  the barometer's chance rate on 4 years; 45 and 40 of 56 against 0.6 (one test); under 30 too
+  few; and the old NFL's teams now in the AFC counting.

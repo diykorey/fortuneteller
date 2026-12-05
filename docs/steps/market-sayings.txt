@@ -262,14 +262,25 @@ Sell in May            graded  56  right  36  chance 0.5000  p 0.02202  does not
 Super Bowl indicator   graded  55  right  36  chance 0.5759  p 0.148  does not hold
 Presidential cycle     graded  14  right  12  chance 0.7455  p 0.2682  too few
 
-== 3. The closes ==
-Every year 1970-2025 has 250 to 254 weekday closes but 2001 (248, the four days closed after
-11 September). Gaps over 4 days: 2001-09-10 to 09-17, 2006-12-29 to 2007-01-03 (closed for
-President Ford), 2012-10-26 to 10-31 (Hurricane Sandy), all closures.
+== 3. The numbers worked out, and the closes: FT_DB_PATH=<store> uv run python -I sayings_derived.py ==
+Each saying's percent right, right by chance (rate x graded), its rate to five places, its
+unchanged years, and the fewest right that would hold; each year's count of closes; the gaps over
+four days (2001-09: closed after 11 September; 2007-01-02: closed for President Ford; 2012-10:
+Hurricane Sandy).
+
+Santa Claus rally      right 73%  by chance 32.2 of 56  chance 0.57586  unchanged 0  fewest right that holds 42
+January barometer      right 65%  by chance 30.4 of 55  chance 0.55273  unchanged 0  fewest right that holds 40
+Sell in May            right 64%  by chance 28.0 of 56  chance 0.50000  unchanged 0  fewest right that holds 38
+Super Bowl indicator   right 65%  by chance 31.7 of 55  chance 0.57587  unchanged 0  fewest right that holds 41
+Presidential cycle     right 86%  by chance 10.4 of 14  chance 0.74545  unchanged 0  fewest right that holds None
+closes a year, 1970-2025: fewest 248 most 254 ; under 250: {2001: 248}
+gaps over 4 days: [('2001-09-10', '2001-09-17'), ('2006-12-29', '2007-01-03'), ('2012-10-26', '2012-10-31')]
 
 == 4. The Super Bowl winners, by hand off Pro-Football-Reference's Super Bowl page, 2026-12-05 ==
 Its table's 60 games, 1967 to 2026, each winner by the year played, equal to study.SUPER_BOWLS
-in all 60 (compared in the page: 0 mismatches). Counted for the indicator, by the spec's rule:
+in all 60: the script below, run in Chrome on that page, printed
+"page rows 61, years 61, mismatches 1: NaN Winner", the one mismatch the table's repeated header
+row, which has no year. Counted for the indicator, by the spec's rule:
 every NFC winner and the Colts (1971, 2007) and Steelers (1975, 1976, 1979, 1980, 2006, 2009);
 not the AFL's or the AFC's others (the Chiefs, Jets, Dolphins, Raiders, Broncos, Ravens,
 Patriots).
@@ -277,6 +288,29 @@ Patriots).
 == 5. The tests: uv run pytest -q tests/test_sayings.py ==
 ........                                                                 [100%]
 8 passed in 0.05s
+
+== the comparison run in Chrome on Pro-Football-Reference's Super Bowl page ==
+const mine = {1967: "Green Bay Packers", ..., 2026: "Seattle Seahawks"};  // study.SUPER_BOWLS, all 60
+const rows = [...document.querySelectorAll('table#super_bowls tbody tr')].map(r => [
+  +r.querySelector('[data-stat=game_date]').textContent.slice(-4),
+  r.querySelector('[data-stat=sb_winner]').textContent]);
+const diff = rows.filter(([y, w]) => mine[y] !== w).map(x => x.join(' '));
+`page rows ${rows.length}, years ${new Set(rows.map(r => r[0])).size}, mismatches ${diff.length}: ${diff.join('; ')}`
+
+== sayings_derived.py ==
+"""Step 83: the numbers Results works out from the records and the closes.
+FT_DB_PATH=<store> uv run --project <worktree> python -I sayings_derived.py"""
+from collections import Counter
+from fortuneteller import stats, study
+c = study.stored_closes(study.SAYINGS_MARKET)
+for r in study.sayings(c):
+    unchanged = sum(y.right is None for y in r.years)
+    least = next((k for k in range(r.graded + 1) if k >= 0.6 * r.graded and stats.binomial_tail(k, r.graded, r.chance) < 0.01), None)
+    print(f"{r.name:<22} right {100 * r.right / r.graded:.0f}%  by chance {r.chance * r.graded:.1f} of {r.graded}"
+          f"  chance {r.chance:.5f}  unchanged {unchanged}  fewest right that holds {least}")
+n = Counter(x.day.year for x in c if 1970 <= x.day.year <= 2025)
+print("closes a year, 1970-2025: fewest", min(n.values()), "most", max(n.values()), "; under 250:", {y: k for y, k in n.items() if k < 250})
+print("gaps over 4 days:", [(a.day.isoformat(), b.day.isoformat()) for a, b in zip(c, c[1:]) if (b.day - a.day).days > 4])
 
 == sayings_recount.py ==
 """Step 83's recount, written from the spec's table without the code's: reads the S&P 500's
