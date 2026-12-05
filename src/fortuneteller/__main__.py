@@ -4486,6 +4486,26 @@ def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, st
     return lines
 
 
+def _sayings(_args: argparse.Namespace) -> int:
+    """Step 83 (docs/steps/market-sayings.md): each saying's years and its record."""
+    records = study.sayings(study.stored_closes(study.SAYINGS_MARKET))
+    for r in records:
+        print(f"{r.name}:")
+        for y in r.years:
+            way = "unchanged" if y.right is None else "right" if y.right else "wrong"
+            days = " ".join(d.isoformat() for d in y.days)
+            moves = " ".join(f"{m:+.4f}" for m in y.moves)
+            print(f"  {y.year} {days} {moves} {way}")
+    for r in records:
+        print(
+            f"{r.name:<22} graded {r.graded:>3}  right {r.right:>3}  chance {r.chance:.4f}"
+            f"  p {r.p:.4g}  {r.verdict}"
+        )
+    tested = sum(r.graded >= 30 for r in records)
+    print(f"{tested} tested; by chance at p 0.01: at most {tested * 0.01:.2f}")
+    return 0
+
+
 def _usda_record(_args: argparse.Namespace) -> int:
     records = usda_records()
     for name, _path, _kind, years in USDA_FILES:
@@ -5423,6 +5443,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "forecasts", help="step 48: each market's long run, walk-forward over spans"
     ).set_defaults(func=_forecasts)
+    sub.add_parser(
+        "sayings", help="step 83: old market sayings, graded on the S&P 500 since 1970"
+    ).set_defaults(func=_sayings)
     sub.add_parser(
         "usda-record", help="step 75: how often ERS's food forecasts a year ahead held"
     ).set_defaults(func=_usda_record)

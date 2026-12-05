@@ -1,0 +1,398 @@
+Step 83's evidence, 2026-12-05 (docs/steps/market-sayings.md, Results).
+
+== 1. The code: FT_DB_PATH=<store> uv run fortuneteller sayings ==
+Each year: the year, the window's closes (start, [middle,] end), the moves in percent (the Super
+Bowl's second figure is 1 when the winner counts, 0 when not), and right, wrong or unchanged.
+
+Santa Claus rally:
+  1970 1970-12-23 1971-01-05 +1.8868 right
+  1971 1971-12-23 1972-01-04 +1.3401 right
+  1972 1972-12-20 1973-01-03 +3.1220 right
+  1973 1973-12-21 1974-01-03 +6.6923 right
+  1974 1974-12-23 1975-01-03 +7.2013 right
+  1975 1975-12-23 1976-01-05 +4.3390 right
+  1976 1976-12-23 1977-01-04 +0.8203 right
+  1977 1977-12-22 1978-01-04 -0.2985 wrong
+  1978 1978-12-21 1979-01-03 +3.2626 right
+  1979 1979-12-21 1980-01-03 -2.2028 wrong
+  1980 1980-12-23 1981-01-05 +1.9734 right
+  1981 1981-12-23 1982-01-05 -1.8478 wrong
+  1982 1982-12-23 1983-01-04 +1.1738 right
+  1983 1983-12-22 1984-01-04 +1.9874 right
+  1984 1984-12-21 1985-01-03 -0.5679 wrong
+  1985 1985-12-23 1986-01-03 +1.1075 right
+  1986 1986-12-23 1987-01-05 +2.3748 right
+  1987 1987-12-23 1988-01-05 +2.1607 right
+  1988 1988-12-22 1989-01-04 +0.9246 right
+  1989 1989-12-21 1990-01-03 +4.0548 right
+  1990 1990-12-21 1991-01-03 -2.9661 wrong
+  1991 1991-12-23 1992-01-03 +5.6751 right
+  1992 1992-12-23 1993-01-05 -1.0683 wrong
+  1993 1993-12-23 1994-01-04 -0.1048 wrong
+  1994 1994-12-22 1995-01-04 +0.2241 right
+  1995 1995-12-21 1996-01-03 +1.7740 right
+  1996 1996-12-23 1997-01-03 +0.1486 right
+  1997 1997-12-23 1998-01-05 +4.0399 right
+  1998 1998-12-23 1999-01-05 +1.3219 right
+  1999 1999-12-23 2000-01-04 -4.0402 wrong
+  2000 2000-12-21 2001-01-03 +5.7026 right
+  2001 2001-12-21 2002-01-03 +1.7801 right
+  2002 2002-12-23 2003-01-03 +1.2492 right
+  2003 2003-12-23 2004-01-05 +2.3905 right
+  2004 2004-12-23 2005-01-04 -1.8246 wrong
+  2005 2005-12-22 2006-01-04 +0.4211 right
+  2006 2006-12-21 2007-01-04 +0.0028 right
+  2007 2007-12-21 2008-01-03 -2.5127 wrong
+  2008 2008-12-23 2009-01-05 +7.4482 right
+  2009 2009-12-23 2010-01-05 +1.4216 right
+  2010 2010-12-23 2011-01-04 +1.0686 right
+  2011 2011-12-22 2012-01-04 +1.8581 right
+  2012 2012-12-21 2013-01-03 +2.0431 right
+  2013 2013-12-23 2014-01-03 +0.1849 right
+  2014 2014-12-23 2015-01-05 -2.9580 wrong
+  2015 2015-12-23 2016-01-05 -2.3049 wrong
+  2016 2016-12-22 2017-01-04 +0.4330 right
+  2017 2017-12-21 2018-01-03 +1.0612 right
+  2018 2018-12-21 2019-01-03 +1.2939 right
+  2019 2019-12-23 2020-01-03 +0.3362 right
+  2020 2020-12-23 2021-01-05 +0.9986 right
+  2021 2021-12-23 2022-01-04 +1.4336 right
+  2022 2022-12-22 2023-01-04 +0.8000 right
+  2023 2023-12-21 2024-01-03 -0.8836 wrong
+  2024 2024-12-23 2025-01-03 -0.5289 wrong
+  2025 2025-12-23 2026-01-05 -0.1120 wrong
+January barometer:
+  1971 1970-12-31 1971-01-29 1971-12-31 +4.0477 +6.4768 right
+  1972 1971-12-31 1972-01-31 1972-12-29 +1.8121 +13.5751 right
+  1973 1972-12-29 1973-01-31 1973-12-31 -1.7111 -15.9269 right
+  1974 1973-12-31 1974-01-31 1974-12-31 -1.0046 -29.0049 right
+  1975 1974-12-31 1975-01-31 1975-12-31 +12.2812 +17.1603 right
+  1976 1975-12-31 1976-01-30 1976-12-31 +11.8306 +6.5437 right
+  1977 1976-12-31 1977-01-31 1977-12-30 -5.0530 -6.7921 right
+  1978 1977-12-30 1978-01-31 1978-12-29 -6.1514 +7.6863 wrong
+  1979 1978-12-29 1979-01-31 1979-12-31 +3.9746 +8.0156 right
+  1980 1979-12-31 1980-01-31 1980-12-31 +5.7625 +18.9208 right
+  1981 1980-12-31 1981-01-30 1981-12-31 -4.5742 -5.4033 right
+  1982 1981-12-31 1982-01-29 1982-12-31 -1.7544 +16.8106 wrong
+  1983 1982-12-31 1983-01-31 1983-12-30 +3.3134 +13.5100 right
+  1984 1983-12-30 1984-01-31 1984-12-31 -0.9216 +2.3438 wrong
+  1985 1984-12-31 1985-01-31 1985-12-31 +7.4085 +17.6195 right
+  1986 1985-12-31 1986-01-31 1986-12-31 +0.2367 +14.3498 right
+  1987 1986-12-31 1987-01-30 1987-12-31 +13.1767 -9.8511 wrong
+  1988 1987-12-31 1988-01-29 1988-12-30 +4.0432 +8.0328 right
+  1989 1988-12-30 1989-01-31 1989-12-29 +7.1115 +18.8019 right
+  1990 1989-12-29 1990-01-31 1990-12-31 -6.8817 +0.3464 wrong
+  1991 1990-12-31 1991-01-31 1991-12-31 +4.1518 +21.2718 right
+  1992 1991-12-31 1992-01-31 1992-12-31 -1.9924 +6.5879 wrong
+  1993 1992-12-31 1993-01-29 1993-12-31 +0.7046 +6.3061 right
+  1994 1993-12-31 1994-01-31 1994-12-30 +3.2501 -4.6386 wrong
+  1995 1994-12-30 1995-01-31 1995-12-29 +2.4278 +30.9319 right
+  1996 1995-12-29 1996-01-31 1996-12-31 +3.2617 +16.4649 right
+  1997 1996-12-31 1997-01-31 1997-12-31 +6.1317 +23.4393 right
+  1998 1997-12-31 1998-01-30 1998-12-31 +1.0150 +25.3958 right
+  1999 1998-12-31 1999-01-29 1999-12-31 +4.1009 +14.8174 right
+  2000 1999-12-31 2000-01-31 2000-12-29 -5.0904 -5.3196 right
+  2001 2000-12-29 2001-01-31 2001-12-31 +3.4637 -15.9538 wrong
+  2002 2001-12-31 2002-01-31 2002-12-31 -1.5574 -22.1536 right
+  2003 2002-12-31 2003-01-31 2003-12-31 -2.7415 +29.9427 wrong
+  2004 2003-12-31 2004-01-30 2004-12-31 +1.7276 +7.1424 right
+  2005 2004-12-31 2005-01-31 2005-12-30 -2.5290 +5.6736 wrong
+  2006 2005-12-30 2006-01-31 2006-12-29 +2.5467 +10.7978 right
+  2007 2006-12-29 2007-01-31 2007-12-31 +1.4059 +2.0942 right
+  2008 2007-12-31 2008-01-31 2008-12-31 -6.1163 -34.4783 right
+  2009 2008-12-31 2009-01-30 2009-12-31 -8.5657 +35.0196 wrong
+  2010 2009-12-31 2010-01-29 2010-12-31 -3.6974 +17.1129 wrong
+  2011 2010-12-31 2011-01-31 2011-12-30 +2.2646 -2.2175 wrong
+  2012 2011-12-30 2012-01-31 2012-12-31 +4.3583 +8.6695 right
+  2013 2012-12-31 2013-01-31 2013-12-31 +5.0428 +23.3795 right
+  2014 2013-12-31 2014-01-31 2014-12-31 -3.5583 +15.5005 wrong
+  2015 2014-12-31 2015-01-30 2015-12-31 -3.1041 +2.4536 wrong
+  2016 2015-12-31 2016-01-29 2016-12-30 -5.0735 +15.3893 wrong
+  2017 2016-12-30 2017-01-31 2017-12-29 +1.7884 +17.3217 right
+  2018 2017-12-29 2018-01-31 2018-12-31 +5.6179 -11.2245 wrong
+  2019 2018-12-31 2019-01-31 2019-12-31 +7.8684 +19.4771 right
+  2020 2019-12-31 2020-01-31 2020-12-31 -0.1628 +16.4485 wrong
+  2021 2020-12-31 2021-01-29 2021-12-31 -1.1137 +28.3218 wrong
+  2022 2021-12-31 2022-01-31 2022-12-30 -5.2585 -14.9716 right
+  2023 2022-12-30 2023-01-31 2023-12-29 +6.1753 +17.0051 right
+  2024 2023-12-29 2024-01-31 2024-12-31 +1.5896 +21.3796 right
+  2025 2024-12-31 2025-01-31 2025-12-31 +2.7016 +13.3262 right
+Sell in May:
+  1970 1970-04-30 1970-10-30 1971-04-30 +2.1222 +24.8649 right
+  1971 1971-04-30 1971-10-29 1972-04-28 -9.3506 +14.2630 right
+  1972 1972-04-28 1972-10-31 1973-04-30 +3.6315 -4.1316 wrong
+  1973 1973-04-30 1973-10-31 1974-04-30 +1.2340 -16.6036 wrong
+  1974 1974-04-30 1974-10-31 1975-04-30 -18.1707 +18.1326 right
+  1975 1975-04-30 1975-10-31 1976-04-30 +1.9931 +14.1509 right
+  1976 1976-04-30 1976-10-29 1977-04-29 +1.2397 -4.3343 wrong
+  1977 1977-04-29 1977-10-31 1978-04-28 -6.1967 +4.8625 right
+  1978 1978-04-28 1978-10-31 1979-04-30 -3.8005 +9.2432 right
+  1979 1979-04-30 1979-10-31 1980-04-30 +0.0590 +4.3901 right
+  1980 1980-04-30 1980-10-31 1981-04-30 +19.9266 +4.1892 wrong
+  1981 1981-04-30 1981-10-30 1982-04-30 -8.2223 -4.4712 right
+  1982 1982-04-30 1982-10-29 1983-04-29 +14.8403 +22.9659 right
+  1983 1983-04-29 1983-10-31 1984-04-30 -0.5352 -2.1400 wrong
+  1984 1984-04-30 1984-10-31 1985-04-30 +3.7738 +8.2726 right
+  1985 1985-04-30 1985-10-31 1986-04-30 +5.5552 +24.0754 right
+  1986 1986-04-30 1986-10-31 1987-04-30 +3.5920 +18.1900 right
+  1987 1987-04-30 1987-10-30 1988-04-29 -12.6821 +3.7889 right
+  1988 1988-04-29 1988-10-31 1989-04-28 +6.7501 +10.9940 right
+  1989 1989-04-28 1989-10-31 1990-04-30 +9.9212 -2.8088 wrong
+  1990 1990-04-30 1990-10-31 1991-04-30 -8.1016 +23.4671 right
+  1991 1991-04-30 1991-10-31 1992-04-30 +4.5585 +5.7332 right
+  1992 1992-04-30 1992-10-30 1993-04-30 +0.8989 +5.1376 right
+  1993 1993-04-30 1993-10-29 1994-04-29 +6.2791 -3.6167 wrong
+  1994 1994-04-29 1994-10-31 1995-04-28 +4.7548 +8.9679 right
+  1995 1995-04-28 1995-10-31 1996-04-30 +12.9762 +12.4970 wrong
+  1996 1996-04-30 1996-10-31 1997-04-30 +7.8114 +13.6217 right
+  1997 1997-04-30 1997-10-31 1998-04-30 +14.1363 +21.5532 right
+  1998 1998-04-30 1998-10-30 1999-04-30 -1.1765 +21.5269 right
+  1999 1999-04-30 1999-10-29 2000-04-28 +2.0784 +6.5667 right
+  2000 2000-04-28 2000-10-31 2001-04-30 -1.5856 -12.5885 wrong
+  2001 2001-04-30 2001-10-31 2002-04-30 -15.1810 +1.6173 right
+  2002 2002-04-30 2002-10-31 2003-04-30 -17.7506 +3.5179 right
+  2003 2003-04-30 2003-10-31 2004-04-30 +14.5912 +5.3859 wrong
+  2004 2004-04-30 2004-10-29 2005-04-29 +2.0681 +2.3580 right
+  2005 2005-04-29 2005-10-31 2006-04-28 +4.3359 +8.5832 right
+  2006 2006-04-28 2006-10-31 2007-04-30 +5.1373 +7.5787 right
+  2007 2007-04-30 2007-10-31 2008-04-30 +4.5205 -10.5713 wrong
+  2008 2008-04-30 2008-10-31 2009-04-30 -30.0839 -9.9035 right
+  2009 2009-04-30 2009-10-30 2010-04-30 +18.7188 +14.5244 wrong
+  2010 2010-04-30 2010-10-29 2011-04-29 -0.2890 +15.2418 right
+  2011 2011-04-29 2011-10-31 2012-04-30 -8.0896 +11.5383 right
+  2012 2012-04-30 2012-10-31 2013-04-30 +1.0194 +13.1295 right
+  2013 2013-04-30 2013-10-31 2014-04-30 +9.9507 +7.2535 wrong
+  2014 2014-04-30 2014-10-31 2015-04-30 +7.1180 +3.3428 wrong
+  2015 2015-04-30 2015-10-30 2016-04-29 -0.2949 -0.6762 wrong
+  2016 2016-04-29 2016-10-31 2017-04-28 +2.9463 +12.1370 right
+  2017 2017-04-28 2017-10-31 2018-04-30 +8.0136 +2.8265 wrong
+  2018 2018-04-30 2018-10-31 2019-04-30 +2.4052 +8.6325 right
+  2019 2019-04-30 2019-10-31 2020-04-30 +3.1139 -4.1194 wrong
+  2020 2020-04-30 2020-10-30 2021-04-30 +12.2760 +27.8661 right
+  2021 2021-04-30 2021-10-29 2022-04-29 +10.1457 -10.2804 wrong
+  2022 2022-04-29 2022-10-31 2023-04-28 -6.2913 +7.6834 right
+  2023 2023-04-28 2023-10-31 2024-04-30 +0.5833 +20.0746 right
+  2024 2024-04-30 2024-10-31 2025-04-30 +13.3003 -2.3905 wrong
+  2025 2025-04-30 2025-10-31 2026-04-30 +22.8250 +5.3918 wrong
+Super Bowl indicator:
+  1971 1970-12-31 1971-12-31 +10.7868 +1.0000 right
+  1972 1971-12-31 1972-12-29 +15.6333 +1.0000 right
+  1973 1972-12-29 1973-12-31 -17.3655 +0.0000 right
+  1974 1973-12-31 1974-12-31 -29.7181 +0.0000 right
+  1975 1974-12-31 1975-12-31 +31.5490 +1.0000 right
+  1976 1975-12-31 1976-12-31 +19.1485 +1.0000 right
+  1977 1976-12-31 1977-12-30 -11.5020 +0.0000 right
+  1978 1977-12-30 1978-12-29 +1.0620 +1.0000 right
+  1979 1978-12-29 1979-12-31 +12.3088 +1.0000 right
+  1980 1979-12-31 1980-12-31 +25.7736 +1.0000 right
+  1981 1980-12-31 1981-12-31 -9.7304 +0.0000 right
+  1982 1981-12-31 1982-12-31 +14.7613 +1.0000 right
+  1983 1982-12-31 1983-12-30 +17.2710 +1.0000 right
+  1984 1983-12-30 1984-12-31 +1.4006 +0.0000 wrong
+  1985 1984-12-31 1985-12-31 +26.3334 +1.0000 right
+  1986 1985-12-31 1986-12-31 +14.6204 +1.0000 right
+  1987 1986-12-31 1987-12-31 +2.0275 +1.0000 right
+  1988 1987-12-31 1988-12-30 +12.4008 +1.0000 right
+  1989 1988-12-30 1989-12-29 +27.2505 +1.0000 right
+  1990 1989-12-29 1990-12-31 -6.5591 +1.0000 wrong
+  1991 1990-12-31 1991-12-31 +26.3067 +1.0000 right
+  1992 1991-12-31 1992-12-31 +4.4643 +1.0000 right
+  1993 1992-12-31 1993-12-31 +7.0552 +1.0000 right
+  1994 1993-12-31 1994-12-30 -1.5393 +1.0000 wrong
+  1995 1994-12-30 1995-12-29 +34.1107 +1.0000 right
+  1996 1995-12-29 1996-12-31 +20.2637 +1.0000 right
+  1997 1996-12-31 1997-12-31 +31.0082 +1.0000 right
+  1998 1997-12-31 1998-12-31 +26.6686 +0.0000 wrong
+  1999 1998-12-31 1999-12-31 +19.5260 +0.0000 wrong
+  2000 1999-12-31 2000-12-29 -10.1392 +1.0000 wrong
+  2001 2000-12-29 2001-12-31 -13.0427 +0.0000 right
+  2002 2001-12-31 2002-12-31 -23.3660 +0.0000 right
+  2003 2002-12-31 2003-12-31 +26.3804 +1.0000 right
+  2004 2003-12-31 2004-12-31 +8.9935 +0.0000 wrong
+  2005 2004-12-31 2005-12-30 +3.0010 +0.0000 wrong
+  2006 2005-12-30 2006-12-29 +13.6194 +1.0000 right
+  2007 2006-12-29 2007-12-31 +3.5296 +1.0000 right
+  2008 2007-12-31 2008-12-31 -38.4858 +1.0000 wrong
+  2009 2008-12-31 2009-12-31 +23.4542 +1.0000 right
+  2010 2009-12-31 2010-12-31 +12.7827 +1.0000 right
+  2011 2010-12-31 2011-12-30 -0.0032 +1.0000 wrong
+  2012 2011-12-30 2012-12-31 +13.4057 +1.0000 right
+  2013 2012-12-31 2013-12-31 +29.6012 +0.0000 wrong
+  2014 2013-12-31 2014-12-31 +11.3906 +1.0000 right
+  2015 2014-12-31 2015-12-31 -0.7266 +0.0000 right
+  2016 2015-12-31 2016-12-30 +9.5350 +0.0000 wrong
+  2017 2016-12-30 2017-12-29 +19.4200 +0.0000 wrong
+  2018 2017-12-29 2018-12-31 -6.2373 +1.0000 wrong
+  2019 2018-12-31 2019-12-31 +28.8781 +0.0000 wrong
+  2020 2019-12-31 2020-12-31 +16.2589 +0.0000 wrong
+  2021 2020-12-31 2021-12-31 +26.8927 +1.0000 right
+  2022 2021-12-31 2022-12-30 -19.4428 +1.0000 wrong
+  2023 2022-12-30 2023-12-29 +24.2305 +0.0000 wrong
+  2024 2023-12-29 2024-12-31 +23.3090 +0.0000 wrong
+  2025 2024-12-31 2025-12-31 +16.3878 +1.0000 right
+Presidential cycle:
+  1971 1970-12-31 1971-12-31 +10.7868 right
+  1975 1974-12-31 1975-12-31 +31.5490 right
+  1979 1978-12-29 1979-12-31 +12.3088 right
+  1983 1982-12-31 1983-12-30 +17.2710 right
+  1987 1986-12-31 1987-12-31 +2.0275 right
+  1991 1990-12-31 1991-12-31 +26.3067 right
+  1995 1994-12-30 1995-12-29 +34.1107 right
+  1999 1998-12-31 1999-12-31 +19.5260 right
+  2003 2002-12-31 2003-12-31 +26.3804 right
+  2007 2006-12-29 2007-12-31 +3.5296 right
+  2011 2010-12-31 2011-12-30 -0.0032 wrong
+  2015 2014-12-31 2015-12-31 -0.7266 wrong
+  2019 2018-12-31 2019-12-31 +28.8781 right
+  2023 2022-12-30 2023-12-29 +24.2305 right
+Santa Claus rally      graded  56  right  41  chance 0.5759  p 0.01146  does not hold
+January barometer      graded  55  right  36  chance 0.5527  p 0.08234  does not hold
+Sell in May            graded  56  right  36  chance 0.5000  p 0.02202  does not hold
+Super Bowl indicator   graded  55  right  36  chance 0.5759  p 0.148  does not hold
+Presidential cycle     graded  14  right  12  chance 0.7455  p 0.2682  too few
+4 tested; by chance at p 0.01: at most 0.04
+
+== 2. The recount: uv run python -I sayings_recount.py <store> ==
+Its own code, from the spec's table; its output equals section 1's, line for line, but for
+section 1's last line (diff <(head -n -1 code.txt) recount.txt: no difference). Its summary:
+
+Santa Claus rally      graded  56  right  41  chance 0.5759  p 0.01146  does not hold
+January barometer      graded  55  right  36  chance 0.5527  p 0.08234  does not hold
+Sell in May            graded  56  right  36  chance 0.5000  p 0.02202  does not hold
+Super Bowl indicator   graded  55  right  36  chance 0.5759  p 0.148  does not hold
+Presidential cycle     graded  14  right  12  chance 0.7455  p 0.2682  too few
+
+== 3. The numbers worked out, and the closes: FT_DB_PATH=<store> uv run python -I sayings_derived.py ==
+Each saying's percent right, right by chance (rate x graded), its rate to five places, its
+unchanged years, and the fewest right that would hold; each year's count of closes; the gaps over
+four days (2001-09: closed after 11 September; 2007-01-02: closed for President Ford; 2012-10:
+Hurricane Sandy).
+
+Santa Claus rally      right 73%  by chance 32.2 of 56  chance 0.57586  unchanged 0  fewest right that holds 42
+January barometer      right 65%  by chance 30.4 of 55  chance 0.55273  unchanged 0  fewest right that holds 40
+Sell in May            right 64%  by chance 28.0 of 56  chance 0.50000  unchanged 0  fewest right that holds 38
+Super Bowl indicator   right 65%  by chance 31.7 of 55  chance 0.57587  unchanged 0  fewest right that holds 41
+Presidential cycle     right 86%  by chance 10.4 of 14  chance 0.74545  unchanged 0  fewest right that holds None
+closes a year, 1970-2025: fewest 248 most 254 ; under 250: {2001: 248}
+gaps over 4 days: [('2001-09-10', '2001-09-17'), ('2006-12-29', '2007-01-03'), ('2012-10-26', '2012-10-31')]
+
+== 4. The Super Bowl winners, by hand off Pro-Football-Reference's Super Bowl page, 2026-12-05 ==
+Its table's 60 games, 1967 to 2026, each winner by the year played, equal to study.SUPER_BOWLS
+in all 60: the script below, run in Chrome on that page, printed
+"page rows 61, years 61, mismatches 1: NaN Winner", the one mismatch the table's repeated header
+row, which has no year. Counted for the indicator, by the spec's rule:
+every NFC winner and the Colts (1971, 2007) and Steelers (1975, 1976, 1979, 1980, 2006, 2009);
+not the AFL's or the AFC's others (the Chiefs, Jets, Dolphins, Raiders, Broncos, Ravens,
+Patriots).
+
+== 5. The tests: uv run pytest -q tests/test_sayings.py ==
+........                                                                 [100%]
+8 passed in 0.05s
+
+== the comparison run in Chrome on Pro-Football-Reference's Super Bowl page ==
+const mine = {1967: "Green Bay Packers", ..., 2026: "Seattle Seahawks"};  // study.SUPER_BOWLS, all 60
+const rows = [...document.querySelectorAll('table#super_bowls tbody tr')].map(r => [
+  +r.querySelector('[data-stat=game_date]').textContent.slice(-4),
+  r.querySelector('[data-stat=sb_winner]').textContent]);
+const diff = rows.filter(([y, w]) => mine[y] !== w).map(x => x.join(' '));
+`page rows ${rows.length}, years ${new Set(rows.map(r => r[0])).size}, mismatches ${diff.length}: ${diff.join('; ')}`
+
+== sayings_derived.py ==
+"""Step 83: the numbers Results works out from the records and the closes.
+FT_DB_PATH=<store> uv run --project <worktree> python -I sayings_derived.py"""
+from collections import Counter
+from fortuneteller import stats, study
+c = study.stored_closes(study.SAYINGS_MARKET)
+for r in study.sayings(c):
+    unchanged = sum(y.right is None for y in r.years)
+    least = next((k for k in range(r.graded + 1) if k >= 0.6 * r.graded and stats.binomial_tail(k, r.graded, r.chance) < 0.01), None)
+    print(f"{r.name:<22} right {100 * r.right / r.graded:.0f}%  by chance {r.chance * r.graded:.1f} of {r.graded}"
+          f"  chance {r.chance:.5f}  unchanged {unchanged}  fewest right that holds {least}")
+n = Counter(x.day.year for x in c if 1970 <= x.day.year <= 2025)
+print("closes a year, 1970-2025: fewest", min(n.values()), "most", max(n.values()), "; under 250:", {y: k for y, k in n.items() if k < 250})
+print("gaps over 4 days:", [(a.day.isoformat(), b.day.isoformat()) for a, b in zip(c, c[1:]) if (b.day - a.day).days > 4])
+
+== sayings_recount.py ==
+"""Step 83's recount, written from the spec's table without the code's: reads the S&P 500's
+weekday closes from the store read-only and prints each saying's years and record in the same
+form as `fortuneteller sayings`. uv run --project <worktree> python -I sayings_recount.py <store>"""
+import math, sys
+from collections import defaultdict
+import duckdb
+
+con = duckdb.connect(sys.argv[1], read_only=True)
+rows = con.execute(
+    "SELECT day, close FROM daily_bars WHERE instrument = 'SPY / ES' AND dayofweek(day) BETWEEN 1 AND 5 ORDER BY day"
+).fetchall()
+days = [r[0] for r in rows]
+px = [r[1] for r in rows]
+last_of = {}
+for i, d in enumerate(days):
+    last_of[(d.year, d.month)] = i  # the last close seen in each month
+YEARS = range(1970, 2026)
+def pct(i, j):
+    return (px[j] / px[i] - 1) * 100
+def tail(k, n, r):
+    return min(1.0, sum(math.comb(n, j) * r**j * (1 - r) ** (n - j) for j in range(k, n + 1)))
+def verdict(n, k, chance):
+    p = tail(k, n, chance) if n else 1.0
+    v = "too few" if n < 30 else "holds" if k >= 0.6 * n and p < 0.01 else "does not hold"
+    return p, v
+out = {}
+# Santa
+yrs = []
+for y in YEARS:
+    i = last_of[(y, 12)]
+    s, e = i - 5, i + 2
+    if days[e].year != y + 1:
+        continue
+    m = pct(s, e)
+    yrs.append((y, (days[s], days[e]), (m,), None if m == 0 else m > 0))
+lo, hi = days.index(yrs[0][1][0]), days.index(yrs[-1][1][1])
+runs = [pct(k, k + 7) for k in range(lo, hi - 7 + 1)]
+runs = [r for r in runs if r != 0]
+out["Santa Claus rally"] = (yrs, sum(r > 0 for r in runs) / len(runs))
+# January barometer
+yrs = []
+for y in range(1971, 2026):
+    a, b, d = last_of[(y - 1, 12)], last_of[(y, 1)], last_of[(y, 12)]
+    j, r = pct(a, b), pct(b, d)
+    yrs.append((y, (days[a], days[b], days[d]), (j, r), None if j == 0 or r == 0 else (j > 0) == (r > 0)))
+g = [t for t in yrs if t[3] is not None]
+p_ = sum(t[2][0] > 0 for t in g) / len(g); q_ = sum(t[2][1] > 0 for t in g) / len(g)
+out["January barometer"] = (yrs, p_ * q_ + (1 - p_) * (1 - q_))
+# Sell in May
+yrs = []
+for y in YEARS:
+    a, b, d = last_of[(y, 4)], last_of[(y, 10)], last_of[(y + 1, 4)]
+    s1, s2 = pct(a, b), pct(b, d)
+    yrs.append((y, (days[a], days[b], days[d]), (s1, s2), None if s1 == s2 else s1 < s2))
+out["Sell in May"] = (yrs, 0.5)
+# Super Bowl: an NFC winner, or the Steelers, Colts or Browns (old NFL); pre-1970, an NFL winner.
+NFL_SIDE = {1971, 1972, 1975, 1976, 1978, 1979, 1980, 1982, 1983, 1985, 1986, 1987, 1988, 1989,
+            1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 2000, 2003, 2006, 2007, 2008, 2009,
+            2010, 2011, 2012, 2014, 2018, 2021, 2022, 2025}
+yrs = []; allyears = []
+for y in range(1971, 2026):
+    a, d = last_of[(y - 1, 12)], last_of[(y, 12)]
+    m = pct(a, d)
+    allyears.append(m)
+    yrs.append((y, (days[a], days[d]), (m, 1.0 if y in NFL_SIDE else 0.0), None if m == 0 else (m > 0) == (y in NFL_SIDE)))
+g = [t for t in yrs if t[3] is not None]
+p_ = sum(t[2][0] > 0 for t in g) / len(g); q_ = sum(t[2][1] == 1.0 for t in g) / len(g)
+out["Super Bowl indicator"] = (yrs, p_ * q_ + (1 - p_) * (1 - q_))
+# Presidential cycle: years before an election year
+pres = [t for t in yrs if (t[0] + 1) % 4 == 0]
+pres = [(y, ds, (ms[0],), None if ms[0] == 0 else ms[0] > 0) for y, ds, ms, _ in pres]
+nz = [m for m in allyears if m != 0]
+out["Presidential cycle"] = (pres, sum(m > 0 for m in nz) / len(nz))
+for name, (yrs, chance) in out.items():
+    print(f"{name}:")
+    for y, ds, ms, r in yrs:
+        way = "unchanged" if r is None else "right" if r else "wrong"
+        print(f"  {y} {' '.join(d.isoformat() for d in ds)} {' '.join(f'{m:+.4f}' for m in ms)} {way}")
+for name, (yrs, chance) in out.items():
+    g = [t for t in yrs if t[3] is not None]
+    k = sum(t[3] for t in g)
+    p, v = verdict(len(g), k, chance)
+    print(f"{name:<22} graded {len(g):>3}  right {k:>3}  chance {chance:.4f}  p {p:.4g}  {v}")
