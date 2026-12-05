@@ -14,7 +14,7 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 **Step 81: Open Prices, a shop price for Germany, Switzerland and the UK**
 ([the spec](steps/open-prices.md)), done 2026-12-04. Germany is closable: shoppers' receipts give
-a price every month for 8 of 9 kinds, the 5 read by hand right. Switzerland 1 of 9; the UK 0 of
+a price every month for 8 of 9 kinds, the 14 read by hand right. Switzerland 1 of 9; the UK 0 of
 37, and 3 of 5 read by hand wrong. Building Germany's is for the owner to choose.
 
 **Step 80: the new page** ([the spec](steps/new-page.md)), done 2026-12-04. A row of regions and

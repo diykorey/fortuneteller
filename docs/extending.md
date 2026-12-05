@@ -121,8 +121,9 @@ reason says why not. Asked for by the owner on 2026-12-02.
   possible from a public source.
   *2026-12-04* ([step 81](steps/open-prices.md)): **closable, 8 of 9 kinds.** Open Prices,
   shoppers' receipts, has a price in each of September to November 2026 from at least 2 shops for
-  8 kinds (not oils and fats); the 5 read by hand agree with their receipts. Shown, it is one
-  shop's receipt, not Germany's price.
+  8 kinds (not oils and fats), also when only places tagged as shops count; the 14 read by hand
+  agree with their receipts and tags. Building it: count shops only, leave out offers, and say it
+  is one shop's price, not Germany's.
 - **c. US, the year's change,** done 2026-12-02 (#535), approved by the owner. The three CPI
   lines gave an index ("index 322.9 in October 2026"); they now give the change on the same month
   a year before, matched by date. October 2025 has no US figure, so until November 2026's lands
