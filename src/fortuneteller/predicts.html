@@ -231,6 +231,18 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
     <section id="thisyear" hidden>
       <h2 class="part">This year</h2>
       <ol id="stated" class="cards"></ol>
+      <section id="sayings" class="basket" hidden>
+        <h2>Old market sayings</h2>
+        <p class="hint">Old sayings about the US stock market, checked against the S&amp;P 500, an
+        index of the shares of 500 large US companies, in every year since 1970. The S&amp;P 500 rose
+        in most years, so a saying that it will rise comes true in most years by luck alone. Each line
+        says how often the saying came true, and how often it would have come true by chance alone,
+        given how often the S&amp;P 500 rose in those years (for Sell in May, which compares two
+        halves of the year, half the years). A saying holds only where it came true in at least 30
+        years, in at least 60% of them, and so much more often than chance that luck would do as
+        well less than once in 100 tries.</p>
+        <ul class="said"></ul>
+      </section>
       <section id="basket" class="basket" hidden>
         <h2>The food basket</h2>
         <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
@@ -629,7 +641,8 @@ const build = (p, tag) => {
     const stated = (data.stated || []).filter((p) => open(p) && inRegion(p.market, state.region, regions));
     document.getElementById('stated').replaceChildren(...stated.map((p) => build(p, 'li')));
     const basketShown = drawBasket(state.region);
-    document.getElementById('thisyear').hidden = !stated.length && !basketShown;
+    const sayingsShown = drawSayings(state.region);
+    document.getElementById('thisyear').hidden = !stated.length && !basketShown && !sayingsShown;
     drawHistory(name);
     drawStats(name);
   };
@@ -792,6 +805,14 @@ const build = (p, tag) => {
     box.querySelector('details').hidden = usda.length < 2;
     box.hidden = false;
     filled.add('us');
+  }
+  // The old sayings, all about the S&P 500: under the US and All.
+  const sayings = data.sayings || [];
+  document.querySelector('#sayings .said').replaceChildren(...sayings.map(item));
+  function drawSayings(region) {
+    const box = document.getElementById('sayings');
+    box.hidden = !sayings.length || (region !== 'all' && region !== 'us');
+    return !box.hidden;
   }
   // The food basket's countries under the region's chip, or all of them under All.
   function drawBasket(region) {
