@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 81: Open Prices, a shop price for Germany, Switzerland and the UK**
+([the spec](steps/open-prices.md)), done 2026-12-04. Germany is closable: shoppers' receipts give
+a price every month for 8 of 9 kinds, the 5 read by hand right. Switzerland 1 of 9; the UK 0 of
+37, and 3 of 5 read by hand wrong. Building Germany's is for the owner to choose.
+
 **Step 80: the new page** ([the spec](steps/new-page.md)), done 2026-12-04. A row of regions and
 three tabs: Today the guesses we chose, four at a time; History every guess by day or by market,
 with what happened; Stats each kind's counts apart, the guesses beside a plain guess's. All six
@@ -128,9 +133,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 81: Open Prices** ([the spec](steps/open-prices.md)): a probe of shoppers' shop
-  prices for Germany's and Switzerland's kinds of food and the UK's products; nothing built.
-  Chosen 2026-12-04 by the owner. Spec written.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
