@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-05: Sayings graded against their chance rate
+
+**What:** an old market saying is graded each year right or wrong, and *holds* by the glossary's
+bars with one change: the binomial test is against the saying's *chance rate*, how often a claim
+of its shape comes true in the same years without it, not against 50%. For a rise, the share of
+spans of its length that rose; for a match of two ways, *p·q + (1−p)(1−q)*; for two halves of
+equal length compared, 50%. **Why:** the S&P 500 rose in most years since 1970, so against 50% a
+saying that only says "up" would hold on the market's drift alone. **Retires:** nothing.
+**Where:** [step 83](steps/market-sayings.md).
+
 ## 2026-12-05: Germany's shop price after China's kinds of food, by the owner
 
 **What:** step 81 found Open Prices closable for Germany (a price every month for 8 of 9 kinds,

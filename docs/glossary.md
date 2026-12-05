@@ -977,6 +977,15 @@ Terms are grouped by what they are about, alphabetical within each group.
   was merged in time for, logged in `data/trigger-log.csv` and graded when the span ends
   ([a trigger arrives](steps/trigger-file.md)). It stands in for a news item until step 20 reads
   the news. Not a *graduation trigger*.
+- **Saying** — *added 2026-12-05* ([step 83](steps/market-sayings.md)): an old market saying
+  graded on the S&P 500's closes each year: the *Santa Claus rally* (the last 5 trading days of
+  December and the first 2 of January rise), the *January barometer* (February to December goes
+  January's way), *Sell in May* (May to October gains less than the November to April after it),
+  the *Super Bowl indicator* (the year rises if an old NFL team wins) and the *presidential cycle*
+  (the year before an election rises).
+- **Chance rate** — *added 2026-12-05* ([step 83](steps/market-sayings.md)): how often a
+  saying's claim would come true in the same years without the saying; it replaces 50% in the
+  binomial test of *holds* for a saying.
 - **The reset** — 2026-08-05, when `main` was rolled back to the M0 spine because the
   implementation had become over-engineered for the stage. Recorded in [CLAUDE.md](../CLAUDE.md).
 - **The spine** — the M0 data layer: models, schema, store, seed loader, CLI. Shipped.
