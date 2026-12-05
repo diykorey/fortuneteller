@@ -415,7 +415,7 @@ class ReleaseCounts:
 
 
 def closing_price_before_after(
-    closes: Sequence[DailyClosingPrice], release_date: date
+    closes: Sequence[DailyClosingPrice], release_date: date, gap: int = MAX_CLOSE_GAP_DAYS
 ) -> tuple[DailyClosingPrice, DailyClosingPrice] | str:
     """The last close before the release date and the first on or after it, or why there is none.
 
@@ -429,9 +429,9 @@ def closing_price_before_after(
     if i == len(closes):
         return NO_CLOSE_NEARBY
     before, after = closes[i - 1], closes[i]
-    if (release_date - before.day).days > MAX_CLOSE_GAP_DAYS:
+    if (release_date - before.day).days > gap:
         return NO_CLOSE_NEARBY
-    if (after.day - release_date).days > MAX_CLOSE_GAP_DAYS:
+    if (after.day - release_date).days > gap:
         return NO_CLOSE_NEARBY
     return before, after
 
@@ -1867,7 +1867,9 @@ class Span(NamedTuple):
     move: float
 
 
-def span_moves(closes: Sequence[DailyClosingPrice], unit: str, c: int) -> dict[date, Span]:
+def span_moves(
+    closes: Sequence[DailyClosingPrice], unit: str, c: int, gap: int = MAX_CLOSE_GAP_DAYS
+) -> dict[date, Span]:
     """Every span of ``c`` closes keyed on its first close: from the close before it to the
     ``c``-th close from it, signed; a span with a hole in the data is skipped, as in
     ``weekly_moves``."""
@@ -1875,7 +1877,7 @@ def span_moves(closes: Sequence[DailyClosingPrice], unit: str, c: int) -> dict[d
     for i in range(1, len(closes) - c + 1):
         window = closes[i - 1 : i + c]
         if all(
-            (after.day - before.day).days <= MAX_CLOSE_GAP_DAYS
+            (after.day - before.day).days <= gap
             for before, after in zip(window, window[1:], strict=False)
         ):
             spans[closes[i].day] = Span(
@@ -2025,6 +2027,7 @@ def kept_keys(
     spans: Mapping[date, Span],
     c: int,
     after: bool = False,
+    gap: int = MAX_CLOSE_GAP_DAYS,
 ) -> tuple[list[Kept], set[date]]:
     """Part 1's non-overlap walk over ``decisions``, oldest first: a decision is left out if its
     span starts before the end of the last one kept, whatever its kind; one whose span is still open
@@ -2035,7 +2038,7 @@ def kept_keys(
     reacted: set[date] = set()
     last_end: int | None = None
     for day, _kind in decisions:
-        pair = closing_price_before_after(closes, day)
+        pair = closing_price_before_after(closes, day, gap)
         if pair == BEFORE_HISTORY or day > closes[-1].day:
             walk.append(Kept(NO_CLOSE))
             continue
@@ -2067,6 +2070,8 @@ def follow_market(
     order: Sequence[str] = KINDS,
     after: bool = False,
     cycles: Sequence[int] | None = None,
+    gap: int = MAX_CLOSE_GAP_DAYS,
+    shift: int = PLACEBO_SHIFT,
 ) -> dict[str, Follow]:
     """Each kind's record on one market over spans of ``c`` closes; with ``cycles``, a cycle
     number per decision, also its answer counting each cycle once (``by_cycle``).
@@ -2076,13 +2081,13 @@ def follow_market(
     With ``after``, a decision's span is keyed on the close after its reaction close, so it starts
     at that close (docs/steps/after-the-day.md). A decision whose span is still open is not counted.
     """
-    spans = span_moves(closes, unit, c)
+    spans = span_moves(closes, unit, c, gap)
     index = {close.day: i for i, close in enumerate(closes)}
     keys: dict[str, list[date]] = {kind: [] for kind in order}
     overlapped = dict.fromkeys(order, 0)
     holes = dict.fromkeys(order, 0)
     firsts: dict[str, dict[int, date]] = {kind: {} for kind in order}
-    walk, reacted = kept_keys(decisions, closes, spans, c, after)
+    walk, reacted = kept_keys(decisions, closes, spans, c, after, gap)
     numbers = cycles if cycles is not None else [0] * len(decisions)
     for (_day, kind), kept, cycle in zip(decisions, walk, numbers, strict=True):
         if kept.status == HOLE:
@@ -2105,7 +2110,7 @@ def follow_market(
             reacted,
             overlapped[kind],
             holes[kind],
-            max(PLACEBO_SHIFT, c + 1 if after else c),
+            max(shift, c + 1 if after else c),
         )
         for kind in order
     }
@@ -4031,4 +4036,65 @@ def sayings(
         saying_verdict("Sell in May", may, 0.5),
         saying_verdict("Super Bowl indicator", bowl, bowl_chance),
         saying_verdict("Presidential cycle", president, president_chance),
+    ]
+
+
+# Step 84 (docs/steps/mortgage-after-fed.md): Freddie Mac's weekly 30-year mortgage rate after the
+# Fed's decisions, by part 1's and part 2's rules counted in weekly readings.
+
+MORTGAGE_SERIES = "MORTGAGE30US"
+MORTGAGE = "mortgage 30y"
+MORTGAGE_SPANS = {"week": 1, "month": 4, "quarter": 13, "year": 52}
+MORTGAGE_LONG = ("quarter", "year")
+# Two readings more than this many days apart are a hole: a week missed.
+MORTGAGE_GAP_DAYS = 10
+# The placebo moves each key by two readings, two weeks as part 1's 10 closes are.
+MORTGAGE_PLACEBO_SHIFT = 2
+
+
+def key_reading(readings: Sequence[DailyClosingPrice], day: date) -> int | None:
+    """The index of a decision's key reading: the first dated after ``day``."""
+    i = bisect_right(readings, day, key=lambda r: r.day)
+    return i if i < len(readings) else None
+
+
+def decision_day(event: EventInstance) -> date:
+    """The day of a decision in New York; ``event_ts`` is naive UTC."""
+    assert event.event_ts is not None
+    return event.event_ts.replace(tzinfo=UTC).astimezone(NEW_YORK).date()
+
+
+def follow_mortgage(
+    events: Sequence[EventInstance],
+    kinds: Mapping[int, str],
+    order: Sequence[str],
+    readings: Sequence[DailyClosingPrice],
+) -> list[tuple[str, str, str, Follow]]:
+    """A record per kind and span on the mortgage rate: each decision's spans run from its key
+    reading to the reading 1, 4, 13 or 52 later; over the quarter and the year each cycle is also
+    counted once."""
+    kept = sorted((e for e in events if e.event_id in kinds), key=decision_day)
+    # follow_market reads a span from the reading before the day it is given to the reading c on
+    # from the first on or after it, so it is given the day after the key reading.
+    decisions = []
+    for e in kept:
+        k = key_reading(readings, decision_day(e))
+        day = readings[k].day + timedelta(days=1) if k is not None else date.max
+        decisions.append((day, kinds[e.event_id]))
+    cycles = fed_cycles([kind for _, kind in decisions])
+    by_span = {
+        span: follow_market(
+            decisions,
+            readings,
+            "bps",
+            c,
+            order,
+            cycles=cycles if span in MORTGAGE_LONG else None,
+            gap=MORTGAGE_GAP_DAYS,
+            shift=MORTGAGE_PLACEBO_SHIFT,
+        )
+        for span, c in MORTGAGE_SPANS.items()
+    }
+    return [
+        (kind, span, MORTGAGE, by_span[span][kind]) for kind in order for span in MORTGAGE_SPANS
     ]

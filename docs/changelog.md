@@ -6,6 +6,9 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-05 | Step 84, step 1: the 30-year mortgage rate after Fed decisions, by `follows --mortgage`; no kind and span gives an answer, holds over a week closest (chance 0.023); recount equal for all 276 decisions | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-05 | Step 84's spec: the 30-year mortgage rate after Fed decisions, counted in weekly readings from the first after each decision | [#582](https://github.com/diykorey/fortuneteller/pull/582) |
+| 2026-12-05 | Step 83, step 3 and done: the five sayings on the page's US part, each with how often it came true against chance and its verdict | [#581](https://github.com/diykorey/fortuneteller/pull/581) |
 | 2026-12-05 | Step 83, step 3 and done: the five sayings on the page's US part, each with how often it came true against chance and its verdict | [#581](https://github.com/diykorey/fortuneteller/pull/581) |
 | 2026-12-05 | Step 83, steps 1 and 2: the five sayings graded on the S&P 500 since 1970 against their chance rate; none holds, the Santa Claus rally closest at 41 of 56 (p 0.0115); recount equal in every year, all 60 Super Bowl winners checked | [#580](https://github.com/diykorey/fortuneteller/pull/580) |
 | 2026-12-05 | Step 83's spec: five old market sayings, graded each year against how often they would come true by chance | [#579](https://github.com/diykorey/fortuneteller/pull/579) |

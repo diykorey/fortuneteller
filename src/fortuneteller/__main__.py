@@ -853,9 +853,76 @@ def follows_cells(
     return FollowCells(events, kinds, order, cells, noun)
 
 
+def mortgage_follows(
+    con: duckdb.DuckDBPyConnection, fetch: Callable[[str, str], bytes] = sources.fetch_series
+) -> tuple[FollowCells, list[sources.DailyClosingPrice]]:
+    """Step 84 (docs/steps/mortgage-after-fed.md): the Fed's decisions and the mortgage rate's
+    record per kind and span, with the readings; raises ``FollowsUnavailable`` with the reason."""
+    flow = flows.FED_FLOW
+    try:
+        stored, kinds, order = follows_kinds(flow, con)
+        key = _fred_key("follows")
+        payload = fetch(key, study.MORTGAGE_SERIES)
+        readings = [sources.DailyClosingPrice(d, v) for d, v in sources.parse_series(payload)]
+    except (sources.FredError, ValueError) as exc:
+        raise FollowsUnavailable(str(exc)) from exc
+    events = [e for e in stored if e.event_id in kinds]
+    if not events or not readings:
+        raise FollowsUnavailable("no Fed decisions with a kind, or no mortgage readings")
+    cells = study.follow_mortgage(events, kinds, order, readings)
+    return FollowCells(events, kinds, order, cells, FOLLOWS_NOUNS["fomc"]), readings
+
+
+def mortgage_each(
+    events: Sequence[EventInstance],
+    kinds: Mapping[int, str],
+    readings: Sequence[sources.DailyClosingPrice],
+) -> list[str]:
+    """A line per decision: its day and weekday, its kind, its key reading, and each span's end
+    reading and move in basis points, or why there is none."""
+    lines = []
+    for e in sorted(events, key=study.decision_day):
+        day = study.decision_day(e)
+        k = study.key_reading(readings, day)
+        head = f"{day.isoformat()} {day:%a} {kinds[e.event_id]:<5}"
+        if k is None:
+            lines.append(f"{head} no key reading")
+            continue
+        parts = [f"key {readings[k].day.isoformat()} {readings[k].price:.2f}"]
+        for span, c in study.MORTGAGE_SPANS.items():
+            if k + c >= len(readings):
+                parts.append(f"{span} open")
+                continue
+            end = readings[k + c]
+            move = study.release_move(readings[k], end, "bps")
+            parts.append(f"{span} {end.day.isoformat()} {end.price:.2f} {move:+.0f}")
+        lines.append(f"{head} " + "  ".join(parts))
+    return lines
+
+
 def _follows(args: argparse.Namespace) -> int:
+    if args.mortgage and (args.event != "fomc" or args.long or args.after_the_day):
+        print(
+            "follows: the mortgage rate is measured on the Fed's decisions alone, without"
+            " --long or --after-the-day",
+            file=sys.stderr,
+        )
+        return 1
     con = db.get_connection()
     db.init_db(con=con)
+    if args.mortgage:
+        try:
+            f, readings = mortgage_follows(con)
+        except FollowsUnavailable as exc:
+            print(f"follows: {exc}", file=sys.stderr)
+            return 1
+        for line in describe_follows(f.events, f.kinds, f.cells, f.order, f.noun, long=True):
+            print(line)
+        if args.each:
+            print()
+            for line in mortgage_each(f.events, f.kinds, readings):
+                print(line)
+        return 0
     try:
         f = follows_cells(args.event, con, args.after_the_day, args.long)
     except FollowsUnavailable as exc:
@@ -5573,6 +5640,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--long",
         action="store_true",
         help="over a quarter and a year, each answer also counting each cycle once (Fed only)",
+    )
+    p_follows.add_argument(
+        "--mortgage",
+        action="store_true",
+        help="step 84: the 30-year mortgage rate over the week, month, quarter and year (Fed only)",
+    )
+    p_follows.add_argument(
+        "--each",
+        action="store_true",
+        help="with --mortgage, a line per decision: its key reading and each span's end",
     )
     p_follows.set_defaults(func=_follows)
 

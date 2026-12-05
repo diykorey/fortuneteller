@@ -75,7 +75,7 @@ Written 2026-12-05.
 ## How you know it is right
 
 - **A key reading from after the move.** Taking the reading after the key as the key would drop the
-  first week's move; the recount finds each key by the rule above, and the hand check reads five.
+  first week's move; the recount finds each key by the rule above, and the hand check reads six (*amended 2026-12-05*: five before, six named in step 1).
 - **Every span a hole.** With the daily gap rule, every span would be left out and the table would
   print *too few* everywhere; the test of a 7-day gap not being a hole catches it.
 - **A trend taken for the Fed.** A *down* after holds over the year must be marked *the period* by
@@ -102,4 +102,43 @@ Written 2026-12-05.
 
 ## Results
 
-Not yet measured.
+Step 1 measured 2026-12-05 ([evidence](mortgage-after-fed.txt): the table and each decision's
+lines by `follows --mortgage --each`, section 1; the recount by `mortgage_recount.py` and the
+weekdays, section 2; six decisions by hand off FRED, section 3; the tests, section 4). Step 2, the
+page, is not done yet.
+
+**In plain words:** after the Fed cut, held or hiked, the 30-year mortgage rate went up, stayed
+about the same or went down over the next week, month, quarter and year in shares no test can tell from those of any span of
+that length. No kind of decision and no span gives an answer: every cell is *can't say* or *too
+few*. The closest, holds over a week (184 decisions: 41 up, 69 about the same, 74 down), leans
+*down*: 74 of the 115 that moved went down, where about 0.55 of the moved base spans did; the
+chance of 74 or more is 0.023, short of the 0.01 an answer needs.
+
+| Kind | Week | Month | Quarter | Year |
+| --- | --- | --- | --- | --- |
+| Cut (40) | can't say, 40 kept | can't say, 32 | can't say, 13; 6 cycles, too few | too few, 3 |
+| Hold (184) | can't say, 184 | can't say, 181 | can't say, 82; 27 cycles, can't say | can't say, 20; 13 cycles |
+| Hike (52) | can't say, 52 | can't say, 52 | can't say, 19; 5 cycles, too few | too few, 8 |
+
+- **Arithmetic, as written first:** cuts and hikes over the quarter and the year are *too few
+  cycles* (6, 2, 5 and 6 cycles among their kept decisions, all under 10); no year cell reaches 30
+  graded walk-forward. Both hold.
+- **The guesses:** nothing holds walk-forward on the week or the month, as expected. That holds
+  could reach 30 graded there was wrong: no cell is graded at all, as no answer as of any decision
+  passes 0.01. Holds
+  do **not** answer *down* over the year: 20 kept, 5 up, 6 the same, 9 down, chance 0.45, *can't
+  say*; the expected outcome was wrong there. Answers on all history: 0, against 0.3 by chance,
+  within the chance line plus 2.
+- **No hole:** every cell has 0 holes: no decision's span crosses a gap of more than 10 days.
+- **The key reading:** 170 of 276 decisions are on a Wednesday, 88 on a Tuesday, 9 on a
+  Thursday, 4 on a Friday, 3 on a Monday and 2 on a Sunday (section 2). For the 106 not on a
+  Wednesday, the key reading's week runs past the decision, so the first days of the reaction are
+  inside it and missed, not counted.
+- **The recount** equals the code's per-decision lines for all 276 decisions, the kind aside
+  (section 2); the six read by hand off FRED equal them (section 3).
+- **Tests:** `tests/test_mortgage_after_fed.py`, 6 tests, by name in section 4: the key reading
+  for a Wednesday, Tuesday, Friday and Thursday decision; a decision's day read in New York; the
+  week from the key reading and the base from the first key on; a 14-day gap a hole and a
+  Wednesday-dated holiday reading not; the spans of 1, 4, 13 and 52 readings with a gap of 10 days
+  and a placebo shift of 2, cycles over the quarter and the year only; `--mortgage` with `--long`
+  refused.
