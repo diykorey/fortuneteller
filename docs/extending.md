@@ -90,7 +90,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | # | Feature | US | UK | Canada | Germany | Switzerland | China |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI | ✓ CPI, food and drinks | ✓ CPI, no forecast before 2030 |
-| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) | partly: 9 kinds, no forecast before 2040 (e) | ✗ f |
+| 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) | partly: 9 kinds, no forecast before 2040 (e) | partly: 11 kinds, no forecast before 2030 at the earliest (f) |
 | 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out (g) | ✓ an example product | ○ b | ✗ e | ✗ f |
 | 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ | ✓ | ✓ China's published |
 | 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 | ✓ OECD to 2025 | — |
@@ -146,6 +146,8 @@ reason says why not. Asked for by the owner on 2026-12-02.
   2025-02 to 2026-02. **Possible:** NBS's new data platform (the route econ-data-harvester uses)
   answered the laptop with the national eggs index monthly, 1995-01 to 2026-10, unbroken; 23
   spans called, 30 needed. Only eggs was read; a later step could read the other kinds from it.
+  *2026-12-05* ([step 82](steps/china-foods.md)): partly done: 11 kinds from NBS's new data
+  platform, shown with the year's change, no forecast before 2030 at the earliest.
 - **g. The UK, a shop price after January 2025** ([step 81](steps/open-prices.md)): *2026-12-04*:
   Open Prices has 75 UK prices from September to November 2026, none of the 37 products every
   month (5 needed), and 3 of the 5 read by hand were wrong (a £90 tin of tomatoes, plain flour

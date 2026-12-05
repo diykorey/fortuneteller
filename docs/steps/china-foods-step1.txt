@@ -1,0 +1,235 @@
+Step 82's evidence, 2026-12-05 (docs/steps/china-foods.md, Results).
+
+== 1a. The code on NBS's real replies, each reply saved ==
+uv run --project <worktree> python cn_code.py <replies-dir>
+
+requests: 12; kinds: 11
+Grain: 1995-01 to 2026-10, 382 months, called 25, too few, change -0.5
+    Grain: down 0.5% over the 12 months to October 2026. No forecast: only 25 past years could be tested, and 30 are needed. Its prices rose in 23 of 31 past years.
+Meat, not counting poultry: 2016-01 to 2026-10, 130 months, called 3, too few, change -2.7
+    Meat, not counting poultry: down 2.7% over the 12 months to October 2026. No forecast: only 3 past years could be tested, and 30 are needed. Its prices rose in 5 of 10 past years.
+Eggs: 1995-01 to 2026-10, 382 months, called 24, too few, change 10.1
+    Eggs: up 10.1% over the 12 months to October 2026. No forecast: only 24 past years could be tested, and 30 are needed. Its prices rose in 19 of 31 past years.
+Fish and seafood: 1995-01 to 2026-10, 382 months, called 23, too few, change -0.3
+    Fish and seafood: down 0.3% over the 12 months to October 2026. No forecast: only 23 past years could be tested, and 30 are needed. Its prices rose in 24 of 30 past years.
+Fresh vegetables: 1995-01 to 2026-10, 382 months, called 26, too few, change -16.9
+    Fresh vegetables: down 16.9% over the 12 months to October 2026. No forecast: only 26 past years could be tested, and 30 are needed. Its prices rose in 22 of 31 past years.
+Fresh fruit: 2003-01 to 2026-10, 286 months, called 18, too few, change -3.8
+    Fresh fruit: down 3.8% over the 12 months to October 2026. No forecast: only 18 past years could be tested, and 30 are needed. Its prices rose in 17 of 23 past years.
+Cooking oil: 2021-01 to 2026-10, 70 months, called 0, too few, change -1.1
+    Cooking oil: down 1.1% over the 12 months to October 2026. No forecast: no past year could be tested yet, and 30 are needed. Its prices rose in 2 of 5 past years.
+Pork: 2011-01 to 2026-10, 102 months, called 3, too few, change -8.6
+    Pork: down 8.6% over the 12 months to October 2026. No forecast: only 3 past years could be tested, and 30 are needed. Its prices rose in 3 of 8 past years.
+Beef: 2021-01 to 2026-10, 70 months, called 0, too few, change 8.7
+    Beef: up 8.7% over the 12 months to October 2026. No forecast: no past year could be tested yet, and 30 are needed. Its prices rose in 3 of 5 past years.
+Lamb: 2021-01 to 2026-10, 70 months, called 0, too few, change 5.8
+    Lamb: up 5.8% over the 12 months to October 2026. No forecast: no past year could be tested yet, and 30 are needed. Its prices rose in 1 of 5 past years.
+Milk: 2005-01 to 2026-10, 174 months, called 8, too few, change -1.2
+    Milk: down 1.2% over the 12 months to October 2026. No forecast: only 8 past years could be tested, and 30 are needed. Its prices rose in 10 of 13 past years.
+
+== 1b. The recount, its own code on the same saved replies, no page names ==
+python3 -I cn_kinds.py <replies-dir>
+
+食品类居民消费价格指数 (上年同月=100): not asked
+粮食类居民消费价格指数 (上年同月=100): 382 months, 199501MM to 202610MM, codes ['000000000000'], latest 99.5, change -0.5, called 25, rose 23 of 31
+畜肉类居民消费价格指数 (上年同月=100): 130 months, 201601MM to 202610MM, codes ['000000000000'], latest 97.3, change -2.7, called 3, rose 5 of 10
+肉禽及其制品类居民消费价格指数 (上年同月=100): not asked
+蛋类居民消费价格指数 (上年同月=100): 382 months, 199501MM to 202610MM, codes ['000000000000'], latest 110.1, change 10.1, called 24, rose 19 of 31
+水产品类居民消费价格指数 (上年同月=100): 382 months, 199501MM to 202610MM, codes ['000000000000'], latest 99.7, change -0.3, called 23, rose 24 of 30
+鲜菜类居民消费价格指数 (上年同月=100): 382 months, 199501MM to 202610MM, codes ['000000000000'], latest 83.1, change -16.9, called 26, rose 22 of 31
+鲜果类居民消费价格指数 (上年同月=100): 286 months, 200301MM to 202610MM, codes ['000000000000'], latest 96.2, change -3.8, called 18, rose 17 of 23
+食用油居民消费价格指数 (上年同月=100): 70 months, 202101MM to 202610MM, codes ['000000000000'], latest 98.9, change -1.1, called 0, rose 2 of 5
+猪肉居民消费价格指数 (上年同月=100): 102 months, 201101MM to 202610MM, codes ['000000000000'], latest 91.4, change -8.6, called 3, rose 3 of 8
+牛肉居民消费价格指数 (上年同月=100): 70 months, 202101MM to 202610MM, codes ['000000000000'], latest 108.7, change 8.7, called 0, rose 3 of 5
+羊肉居民消费价格指数 (上年同月=100): 70 months, 202101MM to 202610MM, codes ['000000000000'], latest 105.8, change 5.8, called 0, rose 1 of 5
+奶类居民消费价格指数 (上年同月=100): 174 months, 200501MM to 202610MM, codes ['000000000000'], latest 98.8, change -1.2, called 8, rose 10 of 13
+卷烟居民消费价格指数 (上年同月=100): not asked
+酒类居民消费价格指数 (上年同月=100): not asked
+
+== 1c. Pork's and milk's yearly spans with a figure ==
+python3 -I cn_gaps.py <replies-dir>
+
+猪肉居民消费价格指数 (上年同月=100) yearly spans 15 with a figure 8
+奶类居民消费价格指数 (上年同月=100) yearly spans 21 with a figure 13
+
+== 2. Read by hand off NBS's page, data.stats.gov.cn, 2026-12-05 ==
+月度数据 > 价格指数 > 居民消费价格分类指数 (上年同月=100) > 全国食品类居民消费价格指数 (上年同月=100),
+column 2026年10月: 粮食 (grain) 99.5, 猪肉 (pork) 91.4; the line says down 0.5% and down 8.6%.
+The other nine in that column, also as the lines: 畜肉 97.3, 蛋 110.1, 水产品 99.7, 鲜菜 83.1,
+鲜果 96.2, 食用油 98.9, 牛肉 108.7, 羊肉 105.8, 奶 98.8.
+
+== 3. The page, in Chrome on the rendered page served on 127.0.0.1 (render_china.py, then measure.js) ==
+Each line: width, theme, the page's scrollWidth/clientWidth (an iframe of 390 px has 375 px inside
+its scrollbar), the China part shown, its lines held and in the fold, and elements overflowing.
+
+390 light page 375/375 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+390 dark page 375/375 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+1280 light page 1280/1280 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+1280 dark page 1280/1280 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+
+== 4. The readers, fresh subagents with no finance, given only the words ==
+First reader, the intro and the grain, meat and cooking oil lines. In short: no forecast for any of
+the three, as a forecast needs 30 tested years and grain has 25, meat 3, cooking oil none; grain
+down 0.5% over the last year; the meat line leaves out poultry; the kinds come from China's
+statistics office. Unclear to it: "the guess", "too few yet" (wording every country's part shares),
+and "with figures starting between 1995 and 2021, too few years to test yet" (reworded).
+Second reader, the reworded paragraph alone. In short: the figures come from China's statistics
+office; no kind has a forecast, too few years to test; they start between 1995 and 2021. Unclear
+to it: "changed on the same month a year before" (reworded to "changed, compared with the same
+month a year before").
+
+== 5. The tests ==
+uv run pytest -q tests/test_china_foods.py
+
+.......                                                                  [100%]
+7 passed in 0.07s
+
+== cn_code.py ==
+"""Step 82, step 1: the code's eleven lines from NBS's real replies, each reply saved for the recount.
+uv run --project <worktree> python cn_code.py <out-dir>"""
+import json, pathlib, sys
+from datetime import date
+import fortuneteller.__main__ as cli
+from fortuneteller import sources, study
+
+out = pathlib.Path(sys.argv[1]); out.mkdir(exist_ok=True)
+n = 0
+def ask(path, body):
+    global n
+    reply = sources.ask_nbs(path, body)
+    name = "tree.json" if body is None else f"series-{body['id']}.json"
+    (out / name).write_bytes(reply)
+    n += 1
+    return reply
+
+food, meta = cli.china_kinds(ask)
+print(f"requests: {n}; kinds: {len(food)}")
+for _, page in study.CHINA_KINDS:
+    name = study.CHINA + page
+    if name not in food:
+        print(f"{page}: left out"); continue
+    run = study.long_run_changes(food[name])
+    line = {"market": name, "latest": food[name][-1].day.isoformat(), "price": food[name][-1].price,
+            "verdict": run.verdict, "up": run.up, "down": run.down, "right": run.right,
+            "called": run.called, **meta[name]}
+    print(f"{page}: {food[name][0].day:%Y-%m} to {food[name][-1].day:%Y-%m}, {len(food[name])} months,"
+          f" called {run.called}, {run.verdict}, change {meta[name]['change']}")
+    print("   ", cli.basket_words(line))
+
+== cn_kinds.py ==
+"""Step 82's recount: NBS's saved replies read with their own code, no page names.
+python3 -I cn_kinds.py <replies-dir>
+For each series in the food catalogue: NBS's name, months with a figure, the latest month's dt as
+NBS sent it, its place code and figure, the change (figure - 100), and spans called on the yearly
+grid (first 5 start the count; a tie, an unchanged span or a missing month calls nothing)."""
+import json, pathlib, sys
+d = pathlib.Path(sys.argv[1])
+tree = json.loads((d / "tree.json").read_text())["data"][0]
+def walk(n):
+    yield n
+    for c in n.get("children") or []:
+        yield from walk(c)
+cat = next(n for n in walk(tree) if str(n.get("othername", "")).strip() == "全国食品类居民消费价格指数 (上年同月=100)")
+for node in cat["children"]:
+    f = d / f"series-{node['_id']}.json"
+    if not f.exists():
+        print(f"{node['name'].strip()}: not asked"); continue
+    pts = [p for p in json.loads(f.read_text())["data"] if p["v"] not in ("", None)]
+    codes = {p["code"] for p in pts}
+    fig = {p["dt"]: float(p["v"]) for p in pts}
+    first, last = pts[0]["dt"], pts[-1]["dt"]
+    y0, m0 = int(first[:4]), int(first[4:6])
+    up = down = called = 0
+    y = y0 + 1
+    while f"{y}{m0:02d}MM" <= last:
+        v = fig.get(f"{y}{m0:02d}MM")
+        y += 1
+        if v is None or v == 100:
+            continue
+        went = v > 100
+        if up + down >= 5 and up != down:
+            called += 1
+        up += went; down += not went
+    print(f"{node['name'].strip()}: {len(pts)} months, {first} to {last}, codes {sorted(codes)},"
+          f" latest {pts[-1]['v']}, change {float(pts[-1]['v']) - 100:.1f}, called {called}, rose {up} of {up + down}")
+
+
+== cn_gaps.py ==
+"""Step 82: pork's and milk's yearly spans, and how many have a figure. python3 -I cn_gaps.py <replies-dir>"""
+import json, pathlib, sys
+d = pathlib.Path(sys.argv[1])
+tree = json.loads((d / "tree.json").read_text())["data"][0]
+def walk(n):
+    yield n
+    for c in n.get("children") or []:
+        yield from walk(c)
+cat = next(n for n in walk(tree) if str(n.get("othername", "")).strip() == "全国食品类居民消费价格指数 (上年同月=100)")
+for node in cat["children"]:
+    if not any(k in node["name"] for k in ("猪肉", "奶类")):
+        continue
+    pts = {p["dt"]: p["v"] for p in json.loads((d / f"series-{node['_id']}.json").read_text())["data"]}
+    have = sorted(k for k, v in pts.items() if v not in ("", None))
+    m = have[0][4:6]
+    grid = [f"{y}{m}MM" for y in range(int(have[0][:4]) + 1, 2027) if f"{y}{m}MM" <= have[-1]]
+    print(node["name"].strip(), "yearly spans", len(grid), "with a figure", sum(pts.get(g) not in ("", None) for g in grid))
+
+== render_china.py ==
+"""Step 82, step 2: the live page's data with China's lines rebuilt by the new code (OECD and NBS
+asked now), written with the new template. uv run --project <worktree> python render_china.py <live index.html> <out-dir>"""
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1).replace("\\u003c", "<"))
+food, meta = cli.china_food()
+kinds = {study.CHINA + n for _, n in study.CHINA_KINDS}
+runs = []
+for name, months in food.items():
+    r = study.long_run_changes(months) if name in kinds else study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+lines = cli.basket(runs, [], date(2026, 12, 5), meta)
+old = [l for l in data["basket"] if not str(l["market"]).startswith(study.CHINA)]
+data["basket"] = old + [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data).replace("<", "\\u003c")))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+for l in lines:
+    print(l["text"])
+
+== measure.js (run in Chrome on http://127.0.0.1:8782/w.html, an empty page beside predicts/) ==
+const run = async (w, dark) => {
+  const f = document.createElement('iframe');
+  f.style.cssText = `width:${w}px;height:2400px;border:0`;
+  f.src = 'predicts/index.html?' + Math.random() + '#china-today';
+  document.body.appendChild(f);
+  await new Promise(r => f.onload = r);
+  await new Promise(r => setTimeout(r, 1200));
+  const d = f.contentDocument;
+  if (dark) {
+    let css = '';
+    for (const sh of d.styleSheets) for (const r of sh.cssRules)
+      if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+    const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    await new Promise(r => setTimeout(r, 100));
+  }
+  const e = d.documentElement;
+  const q = d.querySelector('.country[data-country=china]');
+  const det = q.querySelector('details.more'); det.open = true;
+  await new Promise(r => setTimeout(r, 100));
+  const cut = [...q.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1);
+  const res = `${w} ${dark ? 'dark' : 'light'} page ${e.scrollWidth}/${e.clientWidth} china ${q.hidden ? 'hidden' : 'shown'}`
+    + ` held ${q.querySelectorAll('.held li').length} rest ${q.querySelectorAll('.rest li').length}`
+    + ` summary '${det.querySelector('summary').textContent}' cut ${cut.length}`;
+  f.remove();
+  return res;
+};
+document.body.innerHTML = '';
+const out = [];
+for (const w of [390, 1280]) for (const dark of [false, true]) out.push(await run(w, dark));
+out.join('\n');
