@@ -1,0 +1,44 @@
+# Step 81, step 2: the hand check, done 2026-12-04 (docs/steps/open-prices.md)
+#
+# The 15 prices drawn by probe.py (random.Random(81).sample, 5 per country, from the country's
+# qualifying prices sorted by id), as printed in open-prices-step1.txt, section 1.
+# For each: (a) its page, prices.openfoodfacts.org/prices/<id>, read in Chrome: price, currency,
+# date and shop as the probe printed them; (b) its proof photo, prices.openfoodfacts.org/img/<file>,
+# read by eye (all 15 photos were public); (c) its product's name against its line.
+# Shoppers' nicknames, shown on the pages, are left out here.
+
+## Germany (EUR)
+
+price   line                              page (a)                                  proof (b)                                              name (c)
+330246  Ready meals and other foods       Saté Sauce 250 mL, 1.69, 9/12/26, REWE Jena    receipt: "SATE SAUCE 1,69"                             a sauce: yes
+359181  Sugar, sweets and desserts        Choco Fresh 102 g, 1.89, 11/4/26, HIT Wiesbaden  receipt: "Ferrero Choco Fr 1,89" (*)                a sweet: yes
+337837  Vegetables, potatoes, beans ...   Weiße Riesenbohnen 240 g, 1.49, 10/1/26, Rewe Bielefeld  receipt: "WEISSE RIESENBOH 2 Stk x 1,49"   beans: yes
+355151  Ready meals and other foods       Lasagne Bolognese 400 g, 1.99, 10/27/26, Kaufland Leipzig  receipt: "K.Lasagne Bolog. 1,99", 27.10.26  a ready meal: yes
+338512  Ready meals and other foods       Zaziki 379 g, 1.99, 10/2/26, Norma München     receipt: "Zaziki 2 x 1,99 €", 02.10.26                a dip: yes
+
+Germany: 5 of 5 agree. No mismatch.
+(*) Noted, not a mismatch by the rule: the receipt is dated 03.11.26 21:52 and the price
+2026-11-04; and on the receipt the line sits under "*** Discount Preis ***", while the price is
+not marked discounted. The rule's photo check is of the price, which agrees.
+
+## Switzerland (CHF)
+
+330964  Ready meals and other foods       Kartoffel Creme Suppe 80 g, 1.70, 9/14/26, Migros Murten   shelf tag: "1.70 Bon Chef Kartoffelcrème"   a soup: yes
+330976  Sugar, sweets and desserts        Kinder Maxi 210 g, 3.60, 9/14/26, Migros Murten            shelf tag: "3.60 Kinder Riegel"            sweets: yes
+330961  Sugar, sweets and desserts        Kinder Country 211 g, 3.80, 9/14/26, Migros Murten         shelf tag: "3.80 Kinder Country"           sweets: yes
+330977  Ready meals and other foods       Tomatensuppe 80 g, 1.70, 9/14/26, Migros Murten            shelf tag: "1.70 Bon Chef Tomatensuppe"    a soup: yes
+330974  Sugar, sweets and desserts        Chocolats suisses assortis 500 g, 24.95, 9/14/26, Migros Murten  shelf tag: "24.95 Lindt Napolitains assortiert"  sweets: yes
+
+Switzerland: 5 of 5 agree. All five come from one shop on one day (three photos taken 14/09/2026
+12:22-12:23). Kinder Maxi is the name Kinder Riegel is sold under in some countries; the tag and
+the price agree.
+
+## The UK (GBP)
+
+367760  Margarine or low-fat spread       "Butter", Flora, 450 g, 2.15, 11/22/26, Lidl Tettenhall Wood   receipt: "Flora Spread Light 2.15"   MISMATCH (c): named butter; the receipt says a light spread
+347336  Pork sausages, a kilo             Caramelised Onion Pork Sausages 400 g, 2.29, 10/10/26, Lidl Wokingham   receipt: "RSPCA CaramelisedOnion Sausa 2.29", 10/10/26   pork sausages: yes
+353893  Tomatoes, a kilo                  Italian Finely Chopped Tomatoes 400 g, 90.00, 10/24/26, Tesco Sheffield   receipt: "2 Tesco Italian Finely Chopped Tomatoes 400g £0.47 each"   MISMATCH (b): £90.00 entered, £0.47 on the receipt; MISMATCH (c): a tin, not fresh tomatoes
+367759  Milk, a pint                      Filtered Semi-Skimmed British Milk 2 L, 1.69, 11/22/26, Lidl Tettenhall Wood   receipt: "Filtered Semi Skimmed Milk 2 1.69", 22 Nov 2026   milk: yes
+329661  Self-raising flour, 1.5 kilos     Plain Flour 1.5 kg, 0.70, 9/9/26, Lidl Cardiff   shelf tag: "Belbake Plain Flour 1.5KG 70p"   MISMATCH (c): plain flour, not self-raising
+
+The UK: 2 of 5 agree; 3 prices with a mismatch (one wrong price, three wrong lines).

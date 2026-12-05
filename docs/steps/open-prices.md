@@ -119,7 +119,41 @@ Written 2026-12-04, before any price was matched to a line.
 
 ## Results
 
-Not yet measured.
+Steps 1 and 2, run 2026-12-04 ([step 1's evidence](open-prices-step1.txt): the scripts and their
+full output; [step 2's](open-prices-step2.txt): the 15 drawn prices, each read on its page and its
+proof photo). The spec was merged (#575) before the probe ran. Every count below is printed by
+`python3 -I probe.py opraw open-prices-lines.csv index.html draw` (section 1 of step 1's evidence):
+each country's verdict by count is its `count:` line, the tests' counts its `left out by test`
+and `test 5` lines, the drawn prices its `drawn for the hand check` lines.
+
+| Country | Prices fetched | Qualifying | Lines with a price (bar: 5) | Hand check | Expected | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Germany | 1,719 | 619 | **8 of 9**; oils and fats has none in November | 5 of 5 agree | closable, 8 or 9 | **Closable**, as expected |
+| Switzerland | 68 | 26 | **1 of 9**, ready meals and other foods | 5 of 5 agree | not, 2 or fewer | **Not closable**, as expected |
+| The UK | 75 | 9 | **0 of 37** | 3 of 5 mismatch | not, fewer than 5 | **Not closable**, as expected |
+
+- **Germany.** Test 1 left out 1 price, test 2 none, test 4 447 (no proof, discounted or a
+  duplicate); of the rest, 455 match no kind, 81 two kinds and 116 are drinks. Each of the 8
+  kinds with a price has prices in all three months from 5 shops (meat) to 39 (bread and
+  cereals). Meat is the thinnest: 7, 5 and 1 prices. The newest prices are from 2026-11-19 to
+  2026-11-30, for instance bread, *Weizenmischbrot* 1000 g, 1.39 EUR at Kaufland on 2026-11-30.
+- **Switzerland.** 68 prices in three months, 26 qualifying; ready meals and other foods has
+  prices in each month from 7 shops. The 5 drawn are all from one Migros on one day.
+- **The UK.** 75 prices in three months, 9 qualifying, spread over 7 of the 37 lines, none in all three
+  months. The comparison with ONS's has no line with a price, so it is printed and not judged.
+- **The hand check.** Germany's and Switzerland's 15 checks agree: page, photo (all public) and
+  name. One German receipt is dated a day before its price and shows the price under "Discount
+  Preis", though it is not marked discounted; noted, not a mismatch by the rule, whose photo check
+  is of the price. The UK's fail three times: chopped tomatoes entered at £90.00 where the receipt
+  says £0.47; that tin matched *tomatoes, a kilo*; plain flour matched *self-raising flour*; a
+  light spread named *Butter*. The UK's table is too loose (`en:tomatoes`, `en:wheat-flours`)
+  for products of one kind; a later UK step would need narrower categories.
+
+**In plain words:** shoppers send Open Prices enough German receipts for a recent shop price in 8
+of Germany's 9 kinds of food, every month, from many shops; the five read by hand were right. For
+Switzerland they send too few, mostly from one shop on one day; for the UK too few, and three of
+five read by hand were wrong (a £90 tin of tomatoes, plain flour taken for self-raising). Germany's
+shop price can be built in a later step, worded as one shop's receipt.
 
 ## How you know it is right
 
