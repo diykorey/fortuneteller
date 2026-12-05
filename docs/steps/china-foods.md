@@ -160,7 +160,7 @@ eggs up 10.1%. None has a forecast: the most tested is fresh vegetables with 26 
   second fresh reader read the new paragraph (section 4). It also found the wording every
   country's part shares ("the guess", "too few yet") unclear; that wording is not this step's and
   is left as it is.
-- **The owner's approval of the words:** not yet given; this step is done when it is.
+- **The owner's approval of the words:** given 2026-12-05, the words printed in full in the console.
 
 ## How you know it is right
 
