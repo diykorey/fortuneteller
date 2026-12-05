@@ -46,11 +46,43 @@ python3 -I cn_kinds.py <replies-dir>
 卷烟居民消费价格指数 (上年同月=100): not asked
 酒类居民消费价格指数 (上年同月=100): not asked
 
+== 1c. Pork's and milk's yearly spans with a figure ==
+python3 -I cn_gaps.py <replies-dir>
+
+猪肉居民消费价格指数 (上年同月=100) yearly spans 15 with a figure 8
+奶类居民消费价格指数 (上年同月=100) yearly spans 21 with a figure 13
+
 == 2. Read by hand off NBS's page, data.stats.gov.cn, 2026-12-05 ==
 月度数据 > 价格指数 > 居民消费价格分类指数 (上年同月=100) > 全国食品类居民消费价格指数 (上年同月=100),
 column 2026年10月: 粮食 (grain) 99.5, 猪肉 (pork) 91.4; the line says down 0.5% and down 8.6%.
 The other nine in that column, also as the lines: 畜肉 97.3, 蛋 110.1, 水产品 99.7, 鲜菜 83.1,
 鲜果 96.2, 食用油 98.9, 牛肉 108.7, 羊肉 105.8, 奶 98.8.
+
+== 3. The page, in Chrome on the rendered page served on 127.0.0.1 (render_china.py, then measure.js) ==
+Each line: width, theme, the page's scrollWidth/clientWidth (an iframe of 390 px has 375 px inside
+its scrollbar), the China part shown, its lines held and in the fold, and elements overflowing.
+
+390 light page 375/375 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+390 dark page 375/375 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+1280 light page 1280/1280 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+1280 dark page 1280/1280 china shown held 12 rest 0 summary 'The other 12, with no forecast and why' cut 0
+
+== 4. The readers, fresh subagents with no finance, given only the words ==
+First reader, the intro and the grain, meat and cooking oil lines. In short: no forecast for any of
+the three, as a forecast needs 30 tested years and grain has 25, meat 3, cooking oil none; grain
+down 0.5% over the last year; the meat line leaves out poultry; the kinds come from China's
+statistics office. Unclear to it: "the guess", "too few yet" (wording every country's part shares),
+and "with figures starting between 1995 and 2021, too few years to test yet" (reworded).
+Second reader, the reworded paragraph alone. In short: the figures come from China's statistics
+office; no kind has a forecast, too few years to test; they start between 1995 and 2021. Unclear
+to it: "changed on the same month a year before" (reworded to "changed, compared with the same
+month a year before").
+
+== 5. The tests ==
+uv run pytest -q tests/test_china_foods.py
+
+.......                                                                  [100%]
+7 passed in 0.07s
 
 == cn_code.py ==
 """Step 82, step 1: the code's eleven lines from NBS's real replies, each reply saved for the recount.
@@ -121,3 +153,83 @@ for node in cat["children"]:
     print(f"{node['name'].strip()}: {len(pts)} months, {first} to {last}, codes {sorted(codes)},"
           f" latest {pts[-1]['v']}, change {float(pts[-1]['v']) - 100:.1f}, called {called}, rose {up} of {up + down}")
 
+
+== cn_gaps.py ==
+"""Step 82: pork's and milk's yearly spans, and how many have a figure. python3 -I cn_gaps.py <replies-dir>"""
+import json, pathlib, sys
+d = pathlib.Path(sys.argv[1])
+tree = json.loads((d / "tree.json").read_text())["data"][0]
+def walk(n):
+    yield n
+    for c in n.get("children") or []:
+        yield from walk(c)
+cat = next(n for n in walk(tree) if str(n.get("othername", "")).strip() == "全国食品类居民消费价格指数 (上年同月=100)")
+for node in cat["children"]:
+    if not any(k in node["name"] for k in ("猪肉", "奶类")):
+        continue
+    pts = {p["dt"]: p["v"] for p in json.loads((d / f"series-{node['_id']}.json").read_text())["data"]}
+    have = sorted(k for k, v in pts.items() if v not in ("", None))
+    m = have[0][4:6]
+    grid = [f"{y}{m}MM" for y in range(int(have[0][:4]) + 1, 2027) if f"{y}{m}MM" <= have[-1]]
+    print(node["name"].strip(), "yearly spans", len(grid), "with a figure", sum(pts.get(g) not in ("", None) for g in grid))
+
+== render_china.py ==
+"""Step 82, step 2: the live page's data with China's lines rebuilt by the new code (OECD and NBS
+asked now), written with the new template. uv run --project <worktree> python render_china.py <live index.html> <out-dir>"""
+import json, re, sys
+from datetime import date
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1).replace("\\u003c", "<"))
+food, meta = cli.china_food()
+kinds = {study.CHINA + n for _, n in study.CHINA_KINDS}
+runs = []
+for name, months in food.items():
+    r = study.long_run_changes(months) if name in kinds else study.long_run_months(months, 12)
+    runs.append({"market": name, "verdict": r.verdict, "now": r.now, "up": r.up, "down": r.down,
+                 "right": r.right, "called": r.called, "first": r.first.isoformat(),
+                 "latest": months[-1].day.isoformat(), "price": months[-1].price})
+lines = cli.basket(runs, [], date(2026, 12, 5), meta)
+old = [l for l in data["basket"] if not str(l["market"]).startswith(study.CHINA)]
+data["basket"] = old + [{k: v for k, v in l.items() if k != "row"} | {"forecast": "row" in l} for l in lines]
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data).replace("<", "\\u003c")))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+for l in lines:
+    print(l["text"])
+
+== measure.js (run in Chrome on http://127.0.0.1:8782/w.html, an empty page beside predicts/) ==
+const run = async (w, dark) => {
+  const f = document.createElement('iframe');
+  f.style.cssText = `width:${w}px;height:2400px;border:0`;
+  f.src = 'predicts/index.html?' + Math.random() + '#china-today';
+  document.body.appendChild(f);
+  await new Promise(r => f.onload = r);
+  await new Promise(r => setTimeout(r, 1200));
+  const d = f.contentDocument;
+  if (dark) {
+    let css = '';
+    for (const sh of d.styleSheets) for (const r of sh.cssRules)
+      if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+    const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    await new Promise(r => setTimeout(r, 100));
+  }
+  const e = d.documentElement;
+  const q = d.querySelector('.country[data-country=china]');
+  const det = q.querySelector('details.more'); det.open = true;
+  await new Promise(r => setTimeout(r, 100));
+  const cut = [...q.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1);
+  const res = `${w} ${dark ? 'dark' : 'light'} page ${e.scrollWidth}/${e.clientWidth} china ${q.hidden ? 'hidden' : 'shown'}`
+    + ` held ${q.querySelectorAll('.held li').length} rest ${q.querySelectorAll('.rest li').length}`
+    + ` summary '${det.querySelector('summary').textContent}' cut ${cut.length}`;
+  f.remove();
+  return res;
+};
+document.body.innerHTML = '';
+const out = [];
+for (const w of [390, 1280]) for (const dark of [false, true]) out.push(await run(w, dark));
+out.join('\n');

@@ -115,14 +115,16 @@ printed (above); nothing else was worked out.
 ## Results
 
 Measured 2026-12-05 ([evidence](china-foods-step1.txt): the code by `cn_code.py`, the recount by
-`cn_kinds.py`, both on the same saved replies, and the hand check).
+`cn_kinds.py`, both on the same saved replies; the hand check; the page checks; the readers'
+answers; the tests). The most a count could be is the rule's bound; for pork and milk, the
+yearly spans with a figure (`cn_gaps.py`, section 1c) less the 5 that start the count.
 
 **In plain words:** China's part now shows eleven kinds of food, each with how much its prices
 changed over the year to October 2026 as NBS published it, from fresh vegetables down 16.9% to
 eggs up 10.1%. None has a forecast: the most tested is fresh vegetables with 26 past years of the
 30 needed, and cooking oil, beef and lamb have none yet. This is the outcome the rule expected.
 
-| Kind | Months | Called (bound) | Year's change | Verdict |
+| Kind | Months with a figure | Called (most it could be) | Year's change | Verdict |
 | --- | --- | --- | --- | --- |
 | Grain | 1995-01 to 2026-10, 382 | 25 (26) | −0.5% | too few |
 | Meat, not counting poultry | 2016-01 to 2026-10, 130 | 3 (5) | −2.7% | too few |
@@ -131,10 +133,10 @@ eggs up 10.1%. None has a forecast: the most tested is fresh vegetables with 26 
 | Fresh vegetables | 1995-01 to 2026-10, 382 | 26 (26) | −16.9% | too few |
 | Fresh fruit | 2003-01 to 2026-10, 286 | 18 (18) | −3.8% | too few |
 | Cooking oil | 2021-01 to 2026-10, 70 | 0 (0) | −1.1% | too few |
-| Pork | 2011-01 to 2026-10, 102 | 3 (10 less gaps) | −8.6% | too few |
+| Pork | 2011-01 to 2026-10, 102 of 190 | 3 (3: 8 of its 15 yearly spans have a figure) | −8.6% | too few |
 | Beef | 2021-01 to 2026-10, 70 | 0 (0) | +8.7% | too few |
 | Lamb | 2021-01 to 2026-10, 70 | 0 (0) | +5.8% | too few |
-| Milk | 2005-01 to 2026-10, 174 | 8 (16 less gaps) | −1.2% | too few |
+| Milk | 2005-01 to 2026-10, 174 of 262 | 8 (8: 13 of its 21 yearly spans have a figure) | −1.2% | too few |
 
 - **Expected outcome:** met. Eleven lines, each *too few*, each count at or under its bound, none
   with a forecast (`cn_code.py`, section 1a).
@@ -144,17 +146,21 @@ eggs up 10.1%. None has a forecast: the most tested is fresh vegetables with 26 
 - **The hand check:** NBS's own page, the national food catalogue's column for 2026年10月, shows
   grain 99.5 and pork 91.4, the lines' −0.5% and −8.6%; the other nine in that column equal their
   lines too (section 2).
-- **Tests:** `tests/test_china_foods.py`, 7 tests: the tree read by NBS's names, a reply read to
+- **Tests:** `tests/test_china_foods.py`, 7 tests (`uv run pytest tests/test_china_foods.py`,
+  section 5): the tree read by NBS's names, a reply read to
   months, another place's figure and a page not NBS's failing, a span's way against 100 with an
   unchanged and a missing month left out, the eleven built too few with the line's words, a series
   stopped over 12 months before left out and named, NBS failing named while food as a whole stays.
 - **The page:** at 390 and 1280 px, light and dark, the page's `scrollWidth` equals its
   `clientWidth` and no element of `.country[data-country=china]` overflows; the part holds China's
-  12 lines (food as a whole and the eleven). A fresh no-finance reader, given the intro and the
-  grain, meat and cooking oil lines, said there is no forecast, that 30 tested years are needed
-  and grain has 25, grain down 0.5%, and that the meat line leaves out poultry. It found the old
-  wording shared by every country ("guess" and "forecast") unclear, and one new clause ambiguous,
-  which was reworded. The owner approved the words *(pending)*.
+  12 lines, food as a whole and the eleven (`measure.js` in Chrome, section 3). A fresh
+  no-finance reader, given the intro and the grain, meat and cooking oil lines, said there is no
+  forecast, that 30 tested years are needed and grain has 25, grain down 0.5%, and that the meat
+  line leaves out poultry (section 4). It found one new clause ambiguous; it was reworded, and a
+  second fresh reader read the new paragraph (section 4). It also found the wording every
+  country's part shares ("the guess", "too few yet") unclear; that wording is not this step's and
+  is left as it is.
+- **The owner's approval of the words:** not yet given; this step is done when it is.
 
 ## How you know it is right
 
