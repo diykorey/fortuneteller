@@ -112,8 +112,7 @@ Written 2026-12-05.
 Steps 1 and 2 measured 2026-12-05 ([evidence](market-sayings.txt): the code's years and records
 by `fortuneteller sayings`, section 1; the recount by `sayings_recount.py`, section 2; the
 percentages, chance counts, unchanged years, fewest right that would hold and the closes by
-`sayings_derived.py`, section 3; the Super Bowl winners by hand, section 4; the tests, section 5). Step 3, the page, is
-not done yet.
+`sayings_derived.py`, section 3; the Super Bowl winners by hand, section 4; the tests, section 5). Step 3, the page, done the same day: section 6.
 
 **In plain words:** none of the five sayings holds. Four were tested; each came true in about
 two years in three or more (64% to 73%), and each more often than chance would give, by 4 to 9
@@ -149,3 +148,11 @@ outcome was wrong for it. The presidential cycle, right in 12 of 14, has too few
   one falling half and the points-against-percent case (one test); an unchanged window left out;
   the barometer's chance rate on 4 years; 45 and 40 of 56 against 0.6 (one test); under 30 too
   few; and the old NFL's teams now in the AFC counting.
+- **The page (step 3):** the five lines, under "This year" in the US and All regions and hidden
+  under the others. At 390 and 1280 px, light and dark, the page's `scrollWidth` equals its
+  `clientWidth` and nothing in `#sayings` overflows (section 6). A fresh no-finance reader said
+  none holds, that the Santa Claus rally fails on its gap over chance, that the presidential cycle
+  has too few years, and that the page says nothing of this December; it asked how chance is
+  worked out and what "far more often" means, so the intro now says both; a second reader read
+  the new intro rightly and found "trading days" unclear, reworded (section 6). The owner approved
+  the words on 2026-12-05, printed in full in the console.
