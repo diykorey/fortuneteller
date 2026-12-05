@@ -144,7 +144,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 - **Step 84: the 30-year mortgage rate after Fed decisions** ([the spec](steps/mortgage-after-fed.md)):
   Freddie Mac's weekly rate over the week, month, quarter and year after each Fed decision, by
-  `follows`' rules. Chosen 2026-12-04 by the owner. Spec written.
+  `follows`' rules. Chosen 2026-12-04 by the owner. Step 1 done: no kind and span gives an
+  answer, holds over a week closest (chance 0.023). Next: step 2, the page.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
