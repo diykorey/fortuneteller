@@ -49,6 +49,11 @@ def no_calendars(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(sources, "fetch_eurostat_hicp", no_eurostat)
 
+    def no_nbs(path: str, body: dict[str, object] | None = None, timeout: float = 90.0) -> bytes:
+        raise sources.NbsError("NBS: not asked in tests")
+
+    monkeypatch.setattr(sources, "ask_nbs", no_nbs)
+
     def no_eia(timeout: float = 60.0) -> bytes:
         raise sources.EiaError("EIA: not asked in tests")
 
