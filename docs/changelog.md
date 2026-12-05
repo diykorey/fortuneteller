@@ -6,6 +6,8 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-05 | Step 83, steps 1 and 2: the five sayings graded on the S&P 500 since 1970 against their chance rate; none holds, the Santa Claus rally closest at 41 of 56 (p 0.0115); recount equal in every year, all 60 Super Bowl winners checked | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-05 | Step 83's spec: five old market sayings, graded each year against how often they would come true by chance | [#579](https://github.com/diykorey/fortuneteller/pull/579) |
 | 2026-12-05 | Step 82's build and results: China's eleven kinds of food from NBS, each with the year's change and too few to forecast (most tested: fresh vegetables, 26 of 30); recount and hand check equal | [#578](https://github.com/diykorey/fortuneteller/pull/578) |
 | 2026-12-04 | Step 81's results: Open Prices gives Germany a shop price every month for 8 of 9 kinds, hand check clean, closable; Switzerland 1 of 9, the UK 0 of 37 with 3 of 5 hand-checked prices wrong | [#576](https://github.com/diykorey/fortuneteller/pull/576) |
 | 2026-12-04 | Step 81's spec: Open Prices, shoppers' shop prices, probed for Germany's and Switzerland's kinds of food and the UK's products; a line needs a price each month from 2 shops, a country 5 lines and a clean hand check | [#575](https://github.com/diykorey/fortuneteller/pull/575) |

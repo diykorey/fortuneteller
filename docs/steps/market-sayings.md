@@ -101,7 +101,7 @@ Written 2026-12-05.
 ## Technical details
 
 - `study.py`: the windows, the five records and the binomial test against a chance rate
-  (`stats.binomial_p`, as rung 2); `SUPER_BOWLS`, a tuple of (year played, winner, counted), from
+  (`stats.binomial_tail`, the one-sided binomial against a rate); `SUPER_BOWLS`, a tuple of (year played, winner, counted), from
   Pro-Football-Reference's list of Super Bowls, 1967 to 2026.
 - `__main__.py`: `fortuneteller sayings` prints each saying's graded years, right count, chance
   rate, p and verdict; the evening's page gets the same lines.
@@ -109,4 +109,37 @@ Written 2026-12-05.
 
 ## Results
 
-Not yet measured.
+Steps 1 and 2 measured 2026-12-05 ([evidence](market-sayings.txt): the code's years and records
+by `fortuneteller sayings`, section 1; the recount by `sayings_recount.py`, section 2; the closes,
+section 3; the Super Bowl winners by hand, section 4; the tests, section 5). Step 3, the page, is
+not done yet.
+
+**In plain words:** none of the five sayings holds. Each came true in most years, from 64% to
+86%, but each would have come true nearly as often by chance alone, because the S&P 500 rose in
+most years and most weeks. The Santa Claus rally comes closest: it came true in 41 of 56 years
+where chance gives about 32, but that is not quite enough by the bar. The expected outcome was
+wrong for it.
+
+| Saying | Graded years | Right | Right by chance (rate) | p | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Santa Claus rally | 56 | 41 (73%) | 32.2 (0.5759) | 0.0115 | does not hold |
+| January barometer | 55 | 36 (65%) | 30.4 (0.5527) | 0.082 | does not hold |
+| Sell in May | 56 | 36 (64%) | 28.0 (0.5) | 0.022 | does not hold |
+| Super Bowl indicator | 55 | 36 (65%) | 31.7 (0.5759) | 0.148 | does not hold |
+| Presidential cycle | 14 | 12 (86%) | 10.4 (0.7455) | 0.268 | too few |
+
+- **Verdicts against the rule:** each saying with 30 graded years or more is right in at least
+  60%, but none has p < 0.01 against its chance rate, so none holds; the presidential cycle has
+  14 graded years, under 30: too few. No window was unchanged.
+- **Expected outcome:** met for four of five, not for the Santa Claus rally, expected to hold and
+  missing p < 0.01 at p = 0.0115 (42 right of 56 would have held). Sell in May, called the least
+  sure guess, missed by more than the rule's edge suggested: 36 right, where 38 holds.
+- **Chance across five:** four tested, at most 0.04 expected to pass by chance; none passed.
+- **The recount** equals the code in every year of every saying: the same closes, moves and
+  right or wrong (section 2). The Santa Claus rally's and the Super Bowl's chance rates agree to
+  four places by coincidence: 0.57586 and 0.57587, from different counts.
+- **The closes:** every year but 2001 has 250 to 254; the three gaps over four days are market
+  closures (section 3), so no window is a day off for a missing close.
+- **The Super Bowl winners:** all 60 equal Pro-Football-Reference's (section 4).
+- **Tests:** `tests/test_sayings.py`, 8 tests (section 5), each named in step 1, and a test that
+  the old NFL's teams now in the AFC count.
