@@ -3809,3 +3809,226 @@ def usda_record(
                 right += mine == went
         out.append(UsdaRecord(group, held, graded, right, differ))
     return out
+
+
+# Step 83 (docs/steps/market-sayings.md): old market sayings, graded each year on the S&P 500's
+# closes against their chance rate.
+
+SAYINGS_MARKET = "SPY / ES"
+SAYINGS_FIRST, SAYINGS_LAST = 1970, 2025
+# Each Super Bowl by the year it was played, its winner, and whether the winner counts for the
+# indicator: an NFC team, or the Steelers, the Colts or the Browns (the old NFL's teams now in the
+# AFC); before the 1970 merger, an NFL team. From Pro-Football-Reference's list of Super Bowls.
+SUPER_BOWLS = (
+    (1967, "Green Bay Packers", True),
+    (1968, "Green Bay Packers", True),
+    (1969, "New York Jets", False),
+    (1970, "Kansas City Chiefs", False),
+    (1971, "Baltimore Colts", True),
+    (1972, "Dallas Cowboys", True),
+    (1973, "Miami Dolphins", False),
+    (1974, "Miami Dolphins", False),
+    (1975, "Pittsburgh Steelers", True),
+    (1976, "Pittsburgh Steelers", True),
+    (1977, "Oakland Raiders", False),
+    (1978, "Dallas Cowboys", True),
+    (1979, "Pittsburgh Steelers", True),
+    (1980, "Pittsburgh Steelers", True),
+    (1981, "Oakland Raiders", False),
+    (1982, "San Francisco 49ers", True),
+    (1983, "Washington Redskins", True),
+    (1984, "Los Angeles Raiders", False),
+    (1985, "San Francisco 49ers", True),
+    (1986, "Chicago Bears", True),
+    (1987, "New York Giants", True),
+    (1988, "Washington Redskins", True),
+    (1989, "San Francisco 49ers", True),
+    (1990, "San Francisco 49ers", True),
+    (1991, "New York Giants", True),
+    (1992, "Washington Redskins", True),
+    (1993, "Dallas Cowboys", True),
+    (1994, "Dallas Cowboys", True),
+    (1995, "San Francisco 49ers", True),
+    (1996, "Dallas Cowboys", True),
+    (1997, "Green Bay Packers", True),
+    (1998, "Denver Broncos", False),
+    (1999, "Denver Broncos", False),
+    (2000, "St. Louis Rams", True),
+    (2001, "Baltimore Ravens", False),
+    (2002, "New England Patriots", False),
+    (2003, "Tampa Bay Buccaneers", True),
+    (2004, "New England Patriots", False),
+    (2005, "New England Patriots", False),
+    (2006, "Pittsburgh Steelers", True),
+    (2007, "Indianapolis Colts", True),
+    (2008, "New York Giants", True),
+    (2009, "Pittsburgh Steelers", True),
+    (2010, "New Orleans Saints", True),
+    (2011, "Green Bay Packers", True),
+    (2012, "New York Giants", True),
+    (2013, "Baltimore Ravens", False),
+    (2014, "Seattle Seahawks", True),
+    (2015, "New England Patriots", False),
+    (2016, "Denver Broncos", False),
+    (2017, "New England Patriots", False),
+    (2018, "Philadelphia Eagles", True),
+    (2019, "New England Patriots", False),
+    (2020, "Kansas City Chiefs", False),
+    (2021, "Tampa Bay Buccaneers", True),
+    (2022, "Los Angeles Rams", True),
+    (2023, "Kansas City Chiefs", False),
+    (2024, "Kansas City Chiefs", False),
+    (2025, "Philadelphia Eagles", True),
+    (2026, "Seattle Seahawks", True),
+)
+
+
+@dataclass(frozen=True)
+class SayingYear:
+    """One year of a saying: the closes its window used, the moves in percent, and whether the
+    saying came true (None when unchanged, left out)."""
+
+    year: int
+    days: tuple[date, ...]
+    moves: tuple[float, ...]
+    right: bool | None
+
+
+@dataclass(frozen=True)
+class SayingRecord:
+    name: str
+    years: tuple[SayingYear, ...]
+    graded: int
+    right: int
+    chance: float
+    p: float
+    verdict: str
+
+
+def _pct(a: DailyClosingPrice, b: DailyClosingPrice) -> float:
+    return (b.price / a.price - 1) * 100
+
+
+def _month_end(closes: Sequence[DailyClosingPrice], year: int, month: int) -> int:
+    """The index of the last close in ``month`` of ``year``."""
+    days = [c.day for c in closes]
+    i = bisect_left(days, date(year + month // 12, month % 12 + 1, 1)) - 1
+    if i < 0 or (days[i].year, days[i].month) != (year, month):
+        raise ValueError(f"no close in {year}-{month:02d}")
+    return i
+
+
+def saying_verdict(name: str, years: Sequence[SayingYear], chance: float) -> SayingRecord:
+    """A saying's record: holds with at least 30 graded years, 60% right and a one-sided binomial
+    p < 0.01 against ``chance``; under 30 graded is too few."""
+    graded = [y for y in years if y.right is not None]
+    right = sum(bool(y.right) for y in graded)
+    p = stats.binomial_tail(right, len(graded), chance) if graded else 1.0
+    if len(graded) < 30:
+        verdict = "too few"
+    elif right >= 0.6 * len(graded) and p < 0.01:
+        verdict = "holds"
+    else:
+        verdict = "does not hold"
+    return SayingRecord(name, tuple(years), len(graded), right, chance, p, verdict)
+
+
+def _match_rate(
+    years: Sequence[SayingYear],
+    first: Callable[[SayingYear], bool],
+    second: Callable[[SayingYear], bool],
+) -> float:
+    graded = [y for y in years if y.right is not None]
+    if not graded:
+        return 0.0
+    p = sum(first(y) for y in graded) / len(graded)
+    q = sum(second(y) for y in graded) / len(graded)
+    return p * q + (1 - p) * (1 - q)
+
+
+def sayings(
+    closes: Sequence[DailyClosingPrice], first: int = SAYINGS_FIRST, last: int = SAYINGS_LAST
+) -> list[SayingRecord]:
+    """Step 83's five sayings, graded each year from ``first`` (or the first it can be) to
+    ``last`` on ``closes``, the S&P 500's daily closes in date order."""
+    c = list(closes)
+
+    def end(year: int, month: int) -> int:
+        return _month_end(c, year, month)
+
+    def has(year: int, month: int) -> bool:
+        try:
+            end(year, month)
+        except ValueError:
+            return False
+        return True
+
+    def one(
+        year: int, idx: Sequence[int], right: bool | None, moves: Sequence[float]
+    ) -> SayingYear:
+        return SayingYear(year, tuple(c[i].day for i in idx), tuple(moves), right)
+
+    # Santa Claus rally: the close before the last 5 trading days of December to the 2nd of January.
+    santa: list[SayingYear] = []
+    for y in range(first, last + 1):
+        i = end(y, 12)
+        if i - 5 < 0 or i + 2 >= len(c) or c[i + 2].day.year != y + 1:
+            continue
+        move = _pct(c[i - 5], c[i + 2])
+        santa.append(one(y, (i - 5, i + 2), None if move == 0 else move > 0, (move,)))
+    santa_chance = 0.0
+    if santa:
+        days = [x.day for x in c]
+        lo, hi = days.index(santa[0].days[0]), days.index(santa[-1].days[1])
+        runs = [r for k in range(lo, hi - 6) if (r := _pct(c[k], c[k + 7])) != 0]
+        santa_chance = sum(r > 0 for r in runs) / len(runs) if runs else 0.0
+
+    # January barometer: February to December goes January's way.
+    january: list[SayingYear] = []
+    for y in range(first, last + 1):
+        if not (has(y - 1, 12) and has(y, 12)):
+            continue
+        a, b, d = end(y - 1, 12), end(y, 1), end(y, 12)
+        jan, rest = _pct(c[a], c[b]), _pct(c[b], c[d])
+        right = None if jan == 0 or rest == 0 else (jan > 0) == (rest > 0)
+        january.append(one(y, (a, b, d), right, (jan, rest)))
+    january_chance = _match_rate(january, lambda y: y.moves[0] > 0, lambda y: y.moves[1] > 0)
+
+    # Sell in May: May to October gains less than the November to April after it.
+    may: list[SayingYear] = []
+    for y in range(first, last + 1):
+        if not (has(y, 4) and has(y + 1, 4)):
+            continue
+        a, b, d = end(y, 4), end(y, 10), end(y + 1, 4)
+        summer, winter = _pct(c[a], c[b]), _pct(c[b], c[d])
+        may.append(
+            one(y, (a, b, d), None if summer == winter else summer < winter, (summer, winter))
+        )
+
+    # Super Bowl indicator and the presidential cycle: the calendar year's close against the last.
+    counted = {year: won for year, _, won in SUPER_BOWLS}
+    bowl: list[SayingYear] = []
+    president: list[SayingYear] = []
+    every: list[float] = []
+    for y in range(first, last + 1):
+        if not (has(y - 1, 12) and has(y, 12)):
+            continue
+        a, d = end(y - 1, 12), end(y, 12)
+        move = _pct(c[a], c[d])
+        if move != 0:
+            every.append(move)
+        if y in counted:
+            right = None if move == 0 else (move > 0) == counted[y]
+            bowl.append(one(y, (a, d), right, (move, 1.0 if counted[y] else 0.0)))
+        if (y + 1) % 4 == 0:
+            president.append(one(y, (a, d), None if move == 0 else move > 0, (move,)))
+    bowl_chance = _match_rate(bowl, lambda y: y.moves[0] > 0, lambda y: y.moves[1] == 1.0)
+    president_chance = sum(m > 0 for m in every) / len(every) if every else 0.0
+
+    return [
+        saying_verdict("Santa Claus rally", santa, santa_chance),
+        saying_verdict("January barometer", january, january_chance),
+        saying_verdict("Sell in May", may, 0.5),
+        saying_verdict("Super Bowl indicator", bowl, bowl_chance),
+        saying_verdict("Presidential cycle", president, president_chance),
+    ]
