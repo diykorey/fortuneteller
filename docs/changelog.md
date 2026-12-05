@@ -6,6 +6,8 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-04 | Step 81's results: Open Prices gives Germany a shop price every month for 8 of 9 kinds, hand check clean, closable; Switzerland 1 of 9, the UK 0 of 37 with 3 of 5 hand-checked prices wrong | [#576](https://github.com/diykorey/fortuneteller/pull/576) |
+| 2026-12-04 | Step 81's spec: Open Prices, shoppers' shop prices, probed for Germany's and Switzerland's kinds of food and the UK's products; a line needs a price each month from 2 shops, a country 5 lines and a clean hand check | [#575](https://github.com/diykorey/fortuneteller/pull/575) |
 | 2026-12-04 | Step 80, step 3 and done: Stats, each kind's four counts by region beside a plain guess's, too few to judge under 30, the day-by-day charts moved in; all six bars pass | [#572](https://github.com/diykorey/fortuneteller/pull/572) |
 | 2026-12-04 | Step 80, step 2: History from the ledger, by day (a file per day, loaded when opened) and by market (said, held, changed to), with what happened to each checked guess | [#571](https://github.com/diykorey/fortuneteller/pull/571) |
 | 2026-12-04 | Step 80, step 1: the new page's region chips, three tabs and Today, four approved cards a region, This year below; widths pass at 390, 720 and 1280 px | [#570](https://github.com/diykorey/fortuneteller/pull/570) |

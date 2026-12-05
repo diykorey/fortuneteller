@@ -91,7 +91,7 @@ reason says why not. Asked for by the owner on 2026-12-02.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Food as a whole:** a line for all food, tested over the year | ✓ 3 CPI lines | ✓ RPI | ✓ CPI, food bought in shops | ✓ CPI | ✓ CPI, food and drinks | ✓ CPI, no forecast before 2030 |
 | 2 | **Each food:** a line per product or kind of food, each tested on its own | ✓ 52 products | ✓ 37 products | ✓ 39 kinds | partly: 9 kinds, no forecast before 2031 (a) | partly: 9 kinds, no forecast before 2040 (e) | ✗ f |
-| 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out | ✓ an example product | ✗ b | ✗ e | ✗ f |
+| 3 | **A shop price shown:** a real product's latest price beside its line | ✓ | ✓ to January 2025, then worked out (g) | ✓ an example product | ○ b | ✗ e | ✗ f |
 | 4 | **The year's change in words:** a line with no price says how much it rose or fell over 12 months, not an index number | ✓ c | ✓ RPI | ✓ | ✓ | ✓ | ✓ China's published |
 | 5 | **A stopped series carried on:** joined forward by an index, only where a join check passes | — | ✓ ONS prices to 2025 | — | ✓ OECD to 2018 | ✓ OECD to 2025 | — |
 | 6 | **A failed join explained:** no forecast, and the line says why | — | ✓ | — | ✓ | ✓ | — |
@@ -119,6 +119,11 @@ reason says why not. Asked for by the owner on 2026-12-02.
   where 30 are needed; they could be shown with the year's change, no forecast.
 - **b. Germany, a shop price.** Germany publishes no average shop prices of single products. Not
   possible from a public source.
+  *2026-12-04* ([step 81](steps/open-prices.md)): **closable, 8 of 9 kinds.** Open Prices,
+  shoppers' receipts, has a price in each of September to November 2026 from at least 2 shops for
+  8 kinds (not oils and fats), also when only places tagged as shops count; the 14 read by hand
+  agree with their receipts and tags. Building it: count shops only, leave out offers, and say it
+  is one shop's price, not Germany's.
 - **c. US, the year's change,** done 2026-12-02 (#535), approved by the owner. The three CPI
   lines gave an index ("index 322.9 in October 2026"); they now give the change on the same month
   a year before, matched by date. October 2025 has no US figure, so until November 2026's lands
@@ -132,6 +137,8 @@ reason says why not. Asked for by the owner on 2026-12-02.
   as Excel files, and no free file of average shop prices was found on 2026-12-02.
   *2026-12-04* ([step 78](steps/dbnomics.md)): DBnomics has no Swiss price office; the 74
   datasets its search finds are copies of the OECD, Eurostat and others.
+  *2026-12-04* ([step 81](steps/open-prices.md)): Open Prices has 68 Swiss prices from
+  September to November 2026, a price every month for 1 kind of 9 (ready meals); 5 are needed.
 - **f. China, each food and shop prices** ([step 74](steps/china-food-basket.md)): China's
   statistics bureau (NBS) publishes its detail on a data site whose API answered 403 Forbidden on
   2026-12-03, and the OECD's dataset has no kinds of food for China.
@@ -139,6 +146,10 @@ reason says why not. Asked for by the owner on 2026-12-02.
   2025-02 to 2026-02. **Possible:** NBS's new data platform (the route econ-data-harvester uses)
   answered the laptop with the national eggs index monthly, 1995-01 to 2026-10, unbroken; 23
   spans called, 30 needed. Only eggs was read; a later step could read the other kinds from it.
+- **g. The UK, a shop price after January 2025** ([step 81](steps/open-prices.md)): *2026-12-04*:
+  Open Prices has 75 UK prices from September to November 2026, none of the 37 products every
+  month (5 needed), and 3 of the 5 read by hand were wrong (a £90 tin of tomatoes, plain flour
+  matched as self-raising). Not enough.
 
 ## Checking the change
 
