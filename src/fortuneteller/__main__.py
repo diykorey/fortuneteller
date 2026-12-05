@@ -4536,12 +4536,14 @@ def saying_lines(records: Sequence[study.SayingRecord]) -> list[dict[str, str]]:
 
 def _sayings(_args: argparse.Namespace) -> int:
     """Step 83 (docs/steps/market-sayings.md): each saying's years and its record."""
-    records = study.sayings(study.stored_closes(study.SAYINGS_MARKET))
+    closes = study.stored_closes(study.SAYINGS_MARKET)
+    price = {c.day: c.price for c in closes}
+    records = study.sayings(closes)
     for r in records:
         print(f"{r.name}:")
         for y in r.years:
             way = "unchanged" if y.right is None else "right" if y.right else "wrong"
-            days = " ".join(d.isoformat() for d in y.days)
+            days = " ".join(f"{d.isoformat()} {price[d]:.2f}" for d in y.days)
             moves = " ".join(f"{m:+.4f}" for m in y.moves)
             print(f"  {y.year} {days} {moves} {way}")
     for r in records:

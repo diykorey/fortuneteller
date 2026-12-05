@@ -84,6 +84,8 @@ def test_an_unchanged_window_is_left_out_of_the_record_and_the_chance_rate() -> 
     # then every year is unchanged and none is graded
     assert all(r.graded == 0 and r.right == 0 for r in records)
     assert all(y.right is None for r in records for y in r.years)
+    assert _record(records, "Santa Claus rally").chance == 0.0
+    assert _record(records, "January barometer").chance == 0.0
 
 
 def test_the_january_barometers_chance_rate_is_pq_plus_both_misses() -> None:
