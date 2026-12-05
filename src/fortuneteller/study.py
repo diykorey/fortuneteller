@@ -3580,6 +3580,22 @@ CHINA_FOOD = ("CHN.M.N.CPI.IX.CP01.N._Z", "China: Food (CPI)")
 # every five years, and its published change then differs from the chained index's.
 CHINA_FOOD_YEAR = "CHN.M.N.CPI.PA.CP01.N.GY"
 CHINA = "China: "
+# Step 82 (docs/steps/china-foods.md): China's kinds of food, NBS's national figures of the same month
+# a year before = 100, by NBS's name in its catalogue, with their page names.
+CHINA_KINDS_CATALOGUE = "全国食品类居民消费价格指数 (上年同月=100)"
+CHINA_KINDS = (
+    ("粮食类居民消费价格指数 (上年同月=100)", "Grain"),
+    ("畜肉类居民消费价格指数 (上年同月=100)", "Meat, not counting poultry"),
+    ("蛋类居民消费价格指数 (上年同月=100)", "Eggs"),
+    ("水产品类居民消费价格指数 (上年同月=100)", "Fish and seafood"),
+    ("鲜菜类居民消费价格指数 (上年同月=100)", "Fresh vegetables"),
+    ("鲜果类居民消费价格指数 (上年同月=100)", "Fresh fruit"),
+    ("食用油居民消费价格指数 (上年同月=100)", "Cooking oil"),
+    ("猪肉居民消费价格指数 (上年同月=100)", "Pork"),
+    ("牛肉居民消费价格指数 (上年同月=100)", "Beef"),
+    ("羊肉居民消费价格指数 (上年同月=100)", "Lamb"),
+    ("奶类居民消费价格指数 (上年同月=100)", "Milk"),
+)
 
 # Step 73 (docs/steps/swiss-food-basket.md): Swiss food and drinks, the OECD's index joined forward
 # from its last month by Eurostat's HICP of the same scope, on the default join span.
@@ -3676,6 +3692,20 @@ def long_run_months(closes: Sequence[DailyClosingPrice], months: int) -> LongRun
         b = price.get((end // 12, end % 12 + 1))
         moves.append(None if a is None or b is None else b - a)
     return _walk(closes[0].day, moves)
+
+
+def long_run_changes(figures: Sequence[DailyClosingPrice]) -> LongRun:
+    """Step 82: ``long_run_months`` over the year for figures of the same month a year before =
+    100: the span ending in a month on the yearly grid went the way its figure lies from 100, and
+    a month with no figure leaves its span out."""
+    figure = {(c.day.year, c.day.month): c.price for c in figures}
+    start = figures[0].day.year * 12 + figures[0].day.month - 1
+    last = figures[-1].day.year * 12 + figures[-1].day.month - 1
+    moves: list[float | None] = []
+    for end in range(start + 12, last + 1, 12):
+        got = figure.get((end // 12, end % 12 + 1))
+        moves.append(None if got is None else got - 100)
+    return _walk(figures[0].day, moves)
 
 
 def _walk(first: date, moves: Sequence[float | None]) -> LongRun:

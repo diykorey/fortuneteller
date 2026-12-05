@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 82: China's kinds of food** ([the spec](steps/china-foods.md)), done 2026-12-05. China's
+part shows eleven kinds from NBS, each with the year's change to October 2026 (vegetables −16.9%,
+eggs +10.1%); none has a forecast, fresh vegetables the most tested at 26 of 30 years.
+
 **Step 81: Open Prices, a shop price for Germany, Switzerland and the UK**
 ([the spec](steps/open-prices.md)), done 2026-12-04. Germany is closable: shoppers' receipts give
 a price every month for 8 of 9 kinds, the 14 read by hand right. Switzerland 1 of 9; the UK 0 of
@@ -133,9 +137,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 82: China's kinds of food** ([the spec](steps/china-foods.md)): eleven kinds from
-  NBS's new data platform, with the year's change and no forecast. Chosen 2026-12-04 by the
-  owner. Spec written.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -255,7 +256,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Six domains viewers feel, sayings first
+Six domains viewers feel, folk market sayings first
 ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
 ([why](decisions.md#2026-12-05-germanys-shop-price-after-chinas-kinds-of-food-by-the-owner));

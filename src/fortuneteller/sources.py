@@ -1662,3 +1662,93 @@ def parse_frankfurter(payload: bytes, pair: str) -> list[DailyClosingPrice]:
     except (*MALFORMED_REPLY, ZeroDivisionError) as exc:
         raise SecondSourceError(f"Frankfurter sent an unexpected reply: {exc!r}") from None
     return sorted(closes, key=lambda c: c.day)
+
+
+# China's statistics bureau, its new data platform (step 82, docs/steps/china-foods.md)
+
+
+NBS_URL = "https://data.stats.gov.cn/dg/website/publicrelease/web/external/"
+NBS_HEADERS = {
+    "Referer": "https://data.stats.gov.cn/dg/website/page.html",
+    "X-Requested-With": "XMLHttpRequest",
+    "Accept": "application/json, text/plain, */*",
+    "User-Agent": "Mozilla/5.0",
+}
+NBS_NATIONAL = "000000000000"
+
+
+class NbsError(RuntimeError):
+    """NBS did not answer, or answered with nothing readable."""
+
+
+def ask_nbs(path: str, body: dict[str, object] | None = None, timeout: float = 90.0) -> bytes:
+    """NBS's reply to ``path`` under its API root: a GET, or with ``body`` a JSON POST, sent with
+    the headers its own page sends."""
+    headers = dict(NBS_HEADERS)
+    data = None
+    if body is not None:
+        headers["Content-Type"] = "application/json;charset=UTF-8"
+        data = json.dumps(body).encode()
+    request = urllib.request.Request(NBS_URL + path, data=data, headers=headers)
+    try:
+        return _ask(request, timeout, "NBS")
+    except NETWORK_FAILURE as exc:
+        raise NbsError(f"NBS: {type(exc).__name__}") from None
+
+
+def _nbs_data(payload: bytes) -> Any:
+    try:
+        reply = json.loads(payload)
+        ok = reply["success"] is True
+        data = reply["data"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise NbsError(f"NBS: not its JSON ({type(exc).__name__})") from None
+    if not ok:
+        raise NbsError(f"NBS: {reply.get('message', 'no success')}")
+    return data
+
+
+def parse_nbs_catalogue(payload: bytes, catalogue: str) -> tuple[str, str, dict[str, str]]:
+    """From NBS's monthly index tree, the tree's root id, the id of the catalogue named
+    ``catalogue``, and its series' ids by their names, spaces trimmed."""
+    try:
+        root = _nbs_data(payload)[0]
+
+        def find(node: dict[str, Any]) -> dict[str, Any] | None:
+            if str(node.get("othername", "")).strip() == catalogue:
+                return node
+            for child in node.get("children") or []:
+                if found := find(child):
+                    return found
+            return None
+
+        node = find(root)
+        if node is None:
+            raise NbsError(f"NBS: no catalogue {catalogue}")
+        series = {
+            str(c["name"]).strip(): str(c["_id"])
+            for c in node.get("children") or []
+            if c.get("type") == "indicator"
+        }
+        return str(root["_id"]), str(node["_id"]), series
+    except MALFORMED_REPLY as exc:
+        raise NbsError(f"NBS: an unexpected tree ({type(exc).__name__})") from None
+
+
+def parse_nbs_months(payload: bytes) -> list[DailyClosingPrice]:
+    """The national figures of one NBS series by month, oldest first; a month with none is left
+    out, and a figure for any other place is an error."""
+    out = []
+    try:
+        for point in _nbs_data(payload):
+            if point["v"] in ("", None):
+                continue
+            if point["code"] != NBS_NATIONAL:
+                raise NbsError(f"NBS: a figure for place {point['code']}, not the nation")
+            when = str(point["dt"])
+            if not when.endswith("MM"):
+                raise NbsError(f"NBS: not a month, {when}")
+            out.append(DailyClosingPrice(date(int(when[:4]), int(when[4:6]), 1), float(point["v"])))
+    except MALFORMED_REPLY as exc:
+        raise NbsError(f"NBS: an unexpected series ({type(exc).__name__})") from None
+    return sorted(out, key=lambda c: c.day)
