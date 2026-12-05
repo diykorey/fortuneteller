@@ -436,6 +436,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   the last day of its span, whose close settles whether it came true.
 - **Span** — *added 2026-11-04* ([Legend](legend.md#the-target)): how long after an event its
   move is measured: a day, a week (5 closes), a month (21), a quarter (63) or a year (252).
+  *Amended 2026-12-05* ([step 84](steps/mortgage-after-fed.md)): on a weekly series, a week,
+  month, quarter and year are 1, 4, 13 and 52 readings.
 - **Average price (BLS)** — *added 2026-11-30* ([food basket](steps/food-basket.md)): the US
   city average price of one item in shops, such as a dozen eggs or a pound of white bread, that
   the Bureau of Labor Statistics publishes monthly with CPI; FRED's series `APU0000…`.
@@ -977,6 +979,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   was merged in time for, logged in `data/trigger-log.csv` and graded when the span ends
   ([a trigger arrives](steps/trigger-file.md)). It stands in for a news item until step 20 reads
   the news. Not a *graduation trigger*.
+- **Key reading** — *added 2026-12-05* ([step 84](steps/mortgage-after-fed.md)): for a weekly
+  series, the first reading dated after an event's day; its spans run from it, as a daily
+  market's run from its close before.
 - **Saying** — *added 2026-12-05* ([step 83](steps/market-sayings.md)): an old market saying
   graded on the S&P 500's closes each year: the *Santa Claus rally* (the last 5 trading days of
   December and the first 2 of January rise), the *January barometer* (February to December goes
