@@ -4486,14 +4486,64 @@ def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, st
     return lines
 
 
+SAYING_WORDS = {
+    "Santa Claus rally": "the S&P 500 rises over the last 5 days the market is open in December"
+    " and the first 2 in January",
+    "January barometer": "the S&P 500 goes the same way, up or down, from February to December"
+    " as it went in January",
+    "Sell in May": "the S&P 500 gains less from May to October than from November to April",
+    "Super Bowl indicator": "the S&P 500 rises in a year when an NFC team, or the Pittsburgh"
+    " Steelers or the Indianapolis Colts, wins the Super Bowl, and falls when another team wins",
+    "Presidential cycle": "the S&P 500 rises in the year before a US presidential election",
+}
+
+
+def _page_sayings(con: duckdb.DuckDBPyConnection) -> list[dict[str, str]]:
+    try:
+        closes = study.stored_closes(study.SAYINGS_MARKET, con)
+        return saying_lines(study.sayings(closes))
+    except ValueError as exc:
+        print(f"sayings: {exc}", file=sys.stderr)
+        return []
+
+
+def saying_lines(records: Sequence[study.SayingRecord]) -> list[dict[str, str]]:
+    """Step 83's lines on the page: each saying in plain words, how often it came true, how often
+    chance alone would give, and its verdict."""
+    lines = []
+    for r in records:
+        first = min(y.year for y in r.years)
+        chance = round(r.chance * r.graded)
+        if r.verdict == "holds":
+            verdict = "It holds: it came true far more often than chance would give."
+        elif r.verdict == "too few":
+            verdict = f"Too few years to test: {r.graded} where 30 are needed."
+        else:
+            verdict = (
+                "It does not hold: more often than chance, but not by enough to rule chance out."
+            )
+        lines.append(
+            {
+                "saying": r.name,
+                "verdict": r.verdict,
+                "text": f"{r.name}: {SAYING_WORDS[r.name]}. It came true in {r.right} of"
+                f" {r.graded} years from {first}; chance alone would give about {chance}."
+                f" {verdict}",
+            }
+        )
+    return lines
+
+
 def _sayings(_args: argparse.Namespace) -> int:
     """Step 83 (docs/steps/market-sayings.md): each saying's years and its record."""
-    records = study.sayings(study.stored_closes(study.SAYINGS_MARKET))
+    closes = study.stored_closes(study.SAYINGS_MARKET)
+    price = {c.day: c.price for c in closes}
+    records = study.sayings(closes)
     for r in records:
         print(f"{r.name}:")
         for y in r.years:
             way = "unchanged" if y.right is None else "right" if y.right else "wrong"
-            days = " ".join(d.isoformat() for d in y.days)
+            days = " ".join(f"{d.isoformat()} {price[d]:.2f}" for d in y.days)
             moves = " ".join(f"{m:+.4f}" for m in y.moves)
             print(f"  {y.year} {days} {moves} {way}")
     for r in records:
@@ -4947,6 +4997,7 @@ def stated_forecasts(
         ],
         "basket_tally": forecast_tally(kept),
         "usda": usda_lines(),
+        "sayings": _page_sayings(con),
         "days": write_days(ledger, kept_path.parent / "days"),
         "kinds": kind_rows(kinds),
         "charts": day_section(kinds),

@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 83: old market sayings, graded** ([the spec](steps/market-sayings.md)), done 2026-12-05.
+Five sayings checked on the S&P 500 since 1970 against how often they would come true by chance;
+none holds, the Santa Claus rally closest (41 of 56 years, chance about 32). Shown on the page's
+US part.
+
 **Step 82: China's kinds of food** ([the spec](steps/china-foods.md)), done 2026-12-05. China's
 part shows eleven kinds from NBS, each with the year's change to October 2026 (vegetables −16.9%,
 eggs +10.1%); none has a forecast, fresh vegetables the most tested at 26 of 30 years.
@@ -137,10 +142,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 83: old market sayings, graded** ([the spec](steps/market-sayings.md)): five sayings
-  checked against the S&P 500 since 1970, each against its chance rate. Chosen 2026-12-04 by the
-  owner. Steps 1 and 2 done: none holds, the Santa Claus rally closest (41 of 56, p 0.0115).
-  Next: step 3, the page.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -260,7 +261,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-The 30-year mortgage rate after Fed decisions, the second of the six domains
+Step 84: the 30-year mortgage rate after Fed decisions, the second of the six domains
 ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
 ([why](decisions.md#2026-12-05-germanys-shop-price-after-chinas-kinds-of-food-by-the-owner));

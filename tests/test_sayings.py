@@ -2,6 +2,7 @@
 
 from datetime import date, timedelta
 
+import fortuneteller.__main__ as cli
 from fortuneteller import study
 from fortuneteller.sources import DailyClosingPrice
 
@@ -83,6 +84,8 @@ def test_an_unchanged_window_is_left_out_of_the_record_and_the_chance_rate() -> 
     # then every year is unchanged and none is graded
     assert all(r.graded == 0 and r.right == 0 for r in records)
     assert all(y.right is None for r in records for y in r.years)
+    assert _record(records, "Santa Claus rally").chance == 0.0
+    assert _record(records, "January barometer").chance == 0.0
 
 
 def test_the_january_barometers_chance_rate_is_pq_plus_both_misses() -> None:
@@ -138,3 +141,31 @@ def test_the_old_nfl_teams_now_in_the_afc_count_for_the_super_bowl() -> None:
     assert counted[1971] and counted[2007] and counted[1975] and counted[2009]
     assert not counted[1970] and not counted[2024]
     assert len(study.SUPER_BOWLS) == 60
+
+
+def test_a_sayings_line_says_what_it_claims_how_often_and_its_verdict() -> None:
+    # given the Santa Claus rally right in 41 of 56 years from 1970 against a chance rate of 0.5759
+    years = [study.SayingYear(1970 + i, (), (), i < 41) for i in range(56)]
+    record = study.saying_verdict("Santa Claus rally", years, 0.5759)
+
+    # when its line is written
+    (line,) = cli.saying_lines([record])
+
+    # then it says the claim, the record against chance, and that it does not hold
+    assert line["text"] == (
+        "Santa Claus rally: the S&P 500 rises over the last 5 days the market is open in December"
+        " and the first 2 in January. It came true in 41 of 56 years from 1970; chance alone would give"
+        " about 32. It does not hold: more often than chance, but not by enough to rule chance"
+        " out."
+    )
+
+
+def test_a_saying_with_too_few_years_says_how_many_are_needed() -> None:
+    # given the presidential cycle right in 12 of 14 years
+    years = [study.SayingYear(1971 + 4 * i, (), (), i < 12) for i in range(14)]
+
+    # when its line is written
+    (line,) = cli.saying_lines([study.saying_verdict("Presidential cycle", years, 0.7455)])
+
+    # then it ends saying too few
+    assert line["text"].endswith("Too few years to test: 14 where 30 are needed.")
