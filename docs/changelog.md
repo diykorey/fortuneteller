@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-05 | Step 83, step 3 and done: the five sayings on the page's US part, each with how often it came true against chance and its verdict | [#581](https://github.com/diykorey/fortuneteller/pull/581) |
 | 2026-12-05 | Step 83, steps 1 and 2: the five sayings graded on the S&P 500 since 1970 against their chance rate; none holds, the Santa Claus rally closest at 41 of 56 (p 0.0115); recount equal in every year, all 60 Super Bowl winners checked | [#580](https://github.com/diykorey/fortuneteller/pull/580) |
 | 2026-12-05 | Step 83's spec: five old market sayings, graded each year against how often they would come true by chance | [#579](https://github.com/diykorey/fortuneteller/pull/579) |
 | 2026-12-05 | Step 82's build and results: China's eleven kinds of food from NBS, each with the year's change and too few to forecast (most tested: fresh vegetables, 26 of 30); recount and hand check equal | [#578](https://github.com/diykorey/fortuneteller/pull/578) |
