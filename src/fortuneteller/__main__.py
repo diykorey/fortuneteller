@@ -1294,18 +1294,21 @@ def eurostat_kinds(
 
 def china_food(
     fetch_oecd: Callable[[str], bytes] = sources.fetch_oecd_prices,
+    ask_nbs: Callable[[str, dict[str, object] | None], bytes] | None = None,
 ) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
     """Step 74 (docs/steps/china-food-basket.md): Chinese food by month, the OECD's index, with
     the year's change China published for its latest month, or the index's own where that is
-    missing; the OECD failing leaves it out, named on stderr."""
+    missing; and step 82's kinds of food from NBS. Each source failing leaves out what it feeds,
+    named on stderr."""
+    food, kinds_meta = china_kinds(ask_nbs or sources.ask_nbs)
     key, name = study.CHINA_FOOD
     try:
         months = sources.parse_oecd_months(fetch_oecd(key))
     except sources.OecdError as exc:
         print(f"food basket: {name}: {exc}", file=sys.stderr)
-        return {}, {}
+        return food, kinds_meta
     if not months:
-        return {}, {}
+        return food, kinds_meta
     meta = year_change(months)
     try:
         published = sources.parse_oecd_months(fetch_oecd(study.CHINA_FOOD_YEAR))
@@ -1314,7 +1317,53 @@ def china_food(
         published = []
     if published and published[-1].day == months[-1].day:
         meta = {"change": round(published[-1].price, 1)}
-    return {name: months}, {name: meta}
+    return {name: months} | food, {name: meta} | kinds_meta
+
+
+def china_kinds(
+    ask_nbs: Callable[[str, dict[str, object] | None], bytes],
+) -> tuple[dict[str, list[sources.DailyClosingPrice]], dict[str, dict[str, object]]]:
+    """Step 82 (docs/steps/china-foods.md): each kind of food NBS sends, its national figures of
+    the same month a year before = 100, with the year's change NBS published for its latest month
+    with one; a series stopped more than 12 months before the newest is left out. NBS failing
+    leaves the kinds out, and a kind it does not send is left out alone, each named on stderr."""
+    try:
+        root, catalogue, ids = sources.parse_nbs_catalogue(
+            ask_nbs("getCatalogsAndIndexTree?code=1", None), study.CHINA_KINDS_CATALOGUE
+        )
+    except sources.NbsError as exc:
+        print(f"food basket: China's kinds of food: {exc}", file=sys.stderr)
+        return {}, {}
+    months = [f"{y}{m:02d}MM" for y in range(1990, date.today().year + 1) for m in range(1, 13)]
+    got: dict[str, list[sources.DailyClosingPrice]] = {}
+    for nbs_name, name in study.CHINA_KINDS:
+        body: dict[str, object] = {
+            "cid": catalogue,
+            "id": ids.get(nbs_name, ""),
+            "da": sources.NBS_NATIONAL,
+            "dt": "",
+            "rootId": root,
+            "dts": months,
+        }
+        try:
+            if nbs_name not in ids:
+                raise sources.NbsError("NBS: not in its catalogue")
+            figures = sources.parse_nbs_months(ask_nbs("getEsDataByIndicatorIdAndDa", body))
+        except sources.NbsError as exc:
+            print(f"food basket: {study.CHINA + name}: {exc}", file=sys.stderr)
+            continue
+        if figures:
+            got[study.CHINA + name] = figures
+    newest = max((f[-1].day for f in got.values()), default=None)
+    food: dict[str, list[sources.DailyClosingPrice]] = {}
+    meta: dict[str, dict[str, object]] = {}
+    for name, figures in got.items():
+        if newest and _months_after(figures[-1].day, 12) < newest:
+            print(f"food basket: {name}: NBS stopped in {figures[-1].day:%Y-%m}", file=sys.stderr)
+            continue
+        food[name] = figures
+        meta[name] = {"change": round(figures[-1].price - 100, 1)}
+    return food, meta
 
 
 def swiss_food(
@@ -1408,7 +1457,15 @@ def long_runs(
         runs += [(market, s, study.long_run(closes, n)) for s, n in study.LONG_RUN_SPANS.items()]
     if home:
         runs += [(HOME, s, study.long_run(home, n)) for s, n in study.HOME_SPANS.items()]
-    runs += [(name, "year", study.long_run_months(months, 12)) for name, months in food.items()]
+    kinds = {study.CHINA + name for _, name in study.CHINA_KINDS}
+    runs += [
+        (
+            name,
+            "year",
+            study.long_run_changes(months) if name in kinds else study.long_run_months(months, 12),
+        )
+        for name, months in food.items()
+    ]
     latest = {HOME: home[-1].day.isoformat() if home else None}
     latest.update({name: months[-1].day.isoformat() for name, months in food.items()})
     price = {name: months[-1].price for name, months in food.items()}

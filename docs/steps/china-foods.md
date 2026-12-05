@@ -114,7 +114,47 @@ printed (above); nothing else was worked out.
 
 ## Results
 
-Not yet measured.
+Measured 2026-12-05 ([evidence](china-foods-step1.txt): the code by `cn_code.py`, the recount by
+`cn_kinds.py`, both on the same saved replies, and the hand check).
+
+**In plain words:** China's part now shows eleven kinds of food, each with how much its prices
+changed over the year to October 2026 as NBS published it, from fresh vegetables down 16.9% to
+eggs up 10.1%. None has a forecast: the most tested is fresh vegetables with 26 past years of the
+30 needed, and cooking oil, beef and lamb have none yet. This is the outcome the rule expected.
+
+| Kind | Months | Called (bound) | Year's change | Verdict |
+| --- | --- | --- | --- | --- |
+| Grain | 1995-01 to 2026-10, 382 | 25 (26) | −0.5% | too few |
+| Meat, not counting poultry | 2016-01 to 2026-10, 130 | 3 (5) | −2.7% | too few |
+| Eggs | 1995-01 to 2026-10, 382 | 24 (26) | +10.1% | too few |
+| Fish and seafood | 1995-01 to 2026-10, 382 | 23 (26) | −0.3% | too few |
+| Fresh vegetables | 1995-01 to 2026-10, 382 | 26 (26) | −16.9% | too few |
+| Fresh fruit | 2003-01 to 2026-10, 286 | 18 (18) | −3.8% | too few |
+| Cooking oil | 2021-01 to 2026-10, 70 | 0 (0) | −1.1% | too few |
+| Pork | 2011-01 to 2026-10, 102 | 3 (10 less gaps) | −8.6% | too few |
+| Beef | 2021-01 to 2026-10, 70 | 0 (0) | +8.7% | too few |
+| Lamb | 2021-01 to 2026-10, 70 | 0 (0) | +5.8% | too few |
+| Milk | 2005-01 to 2026-10, 174 | 8 (16 less gaps) | −1.2% | too few |
+
+- **Expected outcome:** met. Eleven lines, each *too few*, each count at or under its bound, none
+  with a forecast (`cn_code.py`, section 1a).
+- **Each line's year's change** equals NBS's October 2026 figure less 100 as the recount reads it,
+  and each called count and "rose in" count equals the recount's, all eleven (sections 1a and 1b).
+  Every figure came back with the national code `000000000000` (1b).
+- **The hand check:** NBS's own page, the national food catalogue's column for 2026年10月, shows
+  grain 99.5 and pork 91.4, the lines' −0.5% and −8.6%; the other nine in that column equal their
+  lines too (section 2).
+- **Tests:** `tests/test_china_foods.py`, 7 tests: the tree read by NBS's names, a reply read to
+  months, another place's figure and a page not NBS's failing, a span's way against 100 with an
+  unchanged and a missing month left out, the eleven built too few with the line's words, a series
+  stopped over 12 months before left out and named, NBS failing named while food as a whole stays.
+- **The page:** at 390 and 1280 px, light and dark, the page's `scrollWidth` equals its
+  `clientWidth` and no element of `.country[data-country=china]` overflows; the part holds China's
+  12 lines (food as a whole and the eleven). A fresh no-finance reader, given the intro and the
+  grain, meat and cooking oil lines, said there is no forecast, that 30 tested years are needed
+  and grain has 25, grain down 0.5%, and that the meat line leaves out poultry. It found the old
+  wording shared by every country ("guess" and "forecast") unclear, and one new clause ambiguous,
+  which was reworded. The owner approved the words *(pending)*.
 
 ## How you know it is right
 
