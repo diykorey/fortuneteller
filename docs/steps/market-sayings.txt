@@ -400,7 +400,7 @@ for name, (yrs, chance) in out.items():
 == 6. The page (step 3), 2026-12-05 ==
 render_sayings.py: the live page's data with the sayings added (FT_DB_PATH=<store> uv run python -I
 render_sayings.py <live index.html> <out-dir>), served on 127.0.0.1 and measured in Chrome with
-step 82's measure.js, its part `#sayings`. Each line: width, theme, region, the page's
+measure-sayings.js, below. Each line: width, theme, region, the page's
 scrollWidth/clientWidth, the part shown, its lines, elements overflowing, "This year" shown.
 
 390 light #us-today page 375/375 sayings shown lines 5 cut 0 thisyear shown
@@ -436,3 +436,35 @@ page = files("fortuneteller").joinpath("predicts.html").read_text()
 (out / "front.csv").write_text((pub.parent / "front.csv").read_text())
 for l in data["sayings"]:
     print(l["text"])
+
+== measure-sayings.js (run in Chrome on http://127.0.0.1:8783/w.html, an empty page beside predicts/) ==
+const run = async (w, dark, hash) => {
+  const f = document.createElement('iframe');
+  f.style.cssText = `width:${w}px;height:2400px;border:0`;
+  f.src = 'predicts/index.html?' + Math.random() + hash;
+  document.body.appendChild(f);
+  await new Promise(r => f.onload = r);
+  await new Promise(r => setTimeout(r, 1200));
+  const d = f.contentDocument;
+  if (dark) {
+    let css = '';
+    for (const sh of d.styleSheets) for (const r of sh.cssRules)
+      if (r.media && /dark/.test(r.media.mediaText)) for (const x of r.cssRules) css += x.cssText;
+    const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    await new Promise(r => setTimeout(r, 100));
+  }
+  const e = d.documentElement;
+  const q = d.getElementById('sayings');
+  const cut = [...q.querySelectorAll('*')].filter(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1).length;
+  const res = `${w} ${dark ? 'dark' : 'light'} ${hash} page ${e.scrollWidth}/${e.clientWidth}`
+    + ` sayings ${q.hidden ? 'hidden' : 'shown'} lines ${q.querySelectorAll('li').length} cut ${cut}`
+    + ` thisyear ${d.getElementById('thisyear').hidden ? 'hidden' : 'shown'}`;
+  f.remove();
+  return res;
+};
+document.body.innerHTML = '';
+const out = [];
+for (const w of [390, 1280]) for (const dark of [false, true]) out.push(await run(w, dark, '#us-today'));
+out.push(await run(390, false, '#all-today'));
+out.push(await run(390, false, '#japan-today'));
+out.join('\n');
