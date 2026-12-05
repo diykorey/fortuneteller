@@ -396,3 +396,43 @@ for name, (yrs, chance) in out.items():
     k = sum(t[3] for t in g)
     p, v = verdict(len(g), k, chance)
     print(f"{name:<22} graded {len(g):>3}  right {k:>3}  chance {chance:.4f}  p {p:.4g}  {v}")
+
+== 6. The page (step 3), 2026-12-05 ==
+render_sayings.py: the live page's data with the sayings added (FT_DB_PATH=<store> uv run python -I
+render_sayings.py <live index.html> <out-dir>), served on 127.0.0.1 and measured in Chrome with
+step 82's measure.js, its part `#sayings`. Each line: width, theme, region, the page's
+scrollWidth/clientWidth, the part shown, its lines, elements overflowing, "This year" shown.
+
+390 light #us-today page 375/375 sayings shown lines 5 cut 0 thisyear shown
+390 dark #us-today page 375/375 sayings shown lines 5 cut 0 thisyear shown
+1280 light #us-today page 1265/1265 sayings shown lines 5 cut 0 thisyear shown
+1280 dark #us-today page 1265/1265 sayings shown lines 5 cut 0 thisyear shown
+390 light #all-today page 375/375 sayings shown lines 5 cut 0 thisyear shown
+390 light #japan-today page 390/390 sayings hidden lines 5 cut 0 thisyear hidden
+
+First reader, the intro and the five lines. In short: none holds; the Santa Claus rally meets 30
+years and 60% but not the gap over chance; the presidential cycle has 14 years where 30 are
+needed; the page does not say what the market will do this December. Unclear to it: how "chance
+alone would give about 32" is worked out, and what "far more often" means in numbers (the intro
+now says both); "goes the same way" (now "up or down").
+Second reader, the new intro and the Santa line. In short: chance is what luck would score given
+how often the S&P 500 rose; the three bars; the Santa Claus rally fails the third. Unclear to it:
+"trading days" (now "days the market is open").
+
+== render_sayings.py ==
+"""Step 83, step 3: the live page's data with the sayings added, written with the new template.
+FT_DB_PATH=<store> uv run --project <worktree> python -I render_sayings.py <live index.html> <out-dir>"""
+import json, re, sys
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+from fortuneteller import study
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+t = pub.read_text()
+data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1).replace("\\u003c", "<"))
+data["sayings"] = cli.saying_lines(study.sayings(study.stored_closes(study.SAYINGS_MARKET)))
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data).replace("<", "\\u003c")))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+for l in data["sayings"]:
+    print(l["text"])
