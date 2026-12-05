@@ -11,6 +11,14 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-05: Germany's shop price after China's kinds of food, by the owner
+
+**What:** step 81 found Open Prices closable for Germany (a price every month for 8 of 9 kinds,
+the 14 read by hand right); the owner chose to keep the order, China's kinds of food next and
+Germany's shop price later, its place not yet set, over building it first or not at all.
+**Why:** not given. **Retires:** nothing. **Where:** [step 81](steps/open-prices.md#results),
+the checklist's note b.
+
 ## 2026-12-04: A new page by country and tab, by the owner
 
 **What:** the predictions page becomes one page with a row of regions (World markets and eight

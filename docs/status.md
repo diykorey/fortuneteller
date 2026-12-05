@@ -133,6 +133,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 82: China's kinds of food** ([the spec](steps/china-foods.md)): eleven kinds from
+  NBS's new data platform, with the year's change and no forecast. Chosen 2026-12-04 by the
+  owner. Spec written.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -252,8 +255,11 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-China's kinds of food from NBS's new platform ([why](decisions.md#2026-12-04-open-prices-and-chinas-kinds-of-food-after-gdelt-by-the-owner)); then six domains viewers feel, sayings first
-([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner)); step 60 after the 2027-01-31 gate.
+Six domains viewers feel, sayings first
+([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
+Germany's shop price from Open Prices, its place not yet set
+([why](decisions.md#2026-12-05-germanys-shop-price-after-chinas-kinds-of-food-by-the-owner));
+step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
 
