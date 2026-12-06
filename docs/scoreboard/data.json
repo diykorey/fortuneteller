@@ -1,5 +1,5 @@
 {
- "written": "2026-12-05",
+ "written": "2026-12-06",
  "data_until": "2026-12-04",
  "markets": [
   "SPY / ES",
@@ -1067,7 +1067,7 @@
      "median_event": "1.28%",
      "median_other": "1.24%",
      "ratio": 1.04,
-     "p": 0.3175,
+     "p": 0.318,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -1399,7 +1399,7 @@
       "expected": "either",
       "n": 323,
       "rank_corr": 0.07,
-      "p": 0.2409,
+      "p": 0.2245,
       "hit_rate": null,
       "hit_n": 0,
       "verdict": "doesn't"
@@ -27341,9 +27341,9 @@
      "up": 15,
      "same": 9,
      "down": 9,
-     "base_up": 0.3304,
+     "base_up": 0.3306,
      "base_same": 0.3333,
-     "base_down": 0.3363,
+     "base_down": 0.3361,
      "base_n": 6483,
      "answer": "can't say",
      "graded": 0,
@@ -27351,7 +27351,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Fed rate cut, Coffee (arabica front month) on the day: up 15, about the same 9, down 9, of 33. On every day of its history: up 2142, about the same 2161, down 2180, of 6483. Answer: can't say. Not replayed."
+     "say": "After a Fed rate cut, Coffee (arabica front month) on the day: up 15, about the same 9, down 9, of 33. On every day of its history: up 2143, about the same 2161, down 2179, of 6483. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -44149,8 +44149,8 @@
      "market": "KC",
      "market_name": "Coffee (arabica front month)",
      "up": 22,
-     "same": 11,
-     "down": 18,
+     "same": 12,
+     "down": 17,
      "base_up": 0.3292,
      "base_same": 0.3334,
      "base_down": 0.3374,
@@ -44161,7 +44161,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a jobs report below the consensus, Coffee (arabica front month) on the day: up 22, about the same 11, down 18, of 51. On every day of its history: up 1552, about the same 1572, down 1591, of 4715. Answer: can't say. Not replayed.",
+     "say": "After a jobs report below the consensus, Coffee (arabica front month) on the day: up 22, about the same 12, down 17, of 51. On every day of its history: up 1552, about the same 1572, down 1591, of 4715. Answer: can't say. Not replayed.",
      "open_until": "2026-12-04"
     },
     {
@@ -46551,9 +46551,9 @@
      "up": 16,
      "same": 21,
      "down": 14,
-     "base_up": 0.3283,
+     "base_up": 0.3285,
      "base_same": 0.3335,
-     "base_down": 0.3382,
+     "base_down": 0.338,
      "base_n": 4648,
      "answer": "can't say",
      "graded": 0,
@@ -46561,7 +46561,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a retail sales release above the consensus, Coffee (arabica front month) on the day: up 16, about the same 21, down 14, of 51. On every day of its history: up 1526, about the same 1550, down 1572, of 4648. Answer: can't say. Not replayed."
+     "say": "After a retail sales release above the consensus, Coffee (arabica front month) on the day: up 16, about the same 21, down 14, of 51. On every day of its history: up 1527, about the same 1550, down 1571, of 4648. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -62794,12 +62794,12 @@
      "span": "day",
      "market": "KC",
      "market_name": "Coffee (arabica front month)",
-     "up": 75,
-     "same": 58,
+     "up": 76,
+     "same": 57,
      "down": 82,
-     "base_up": 0.3297,
+     "base_up": 0.33,
      "base_same": 0.3335,
-     "base_down": 0.3367,
+     "base_down": 0.3364,
      "base_n": 3430,
      "answer": "can't say",
      "graded": 0,
@@ -62807,7 +62807,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a jobless claims report as expected, Coffee (arabica front month) on the day: up 75, about the same 58, down 82, of 215. On every day of its history: up 1131, about the same 1144, down 1155, of 3430. Answer: can't say. Not replayed."
+     "say": "After a jobless claims report as expected, Coffee (arabica front month) on the day: up 76, about the same 57, down 82, of 215. On every day of its history: up 1132, about the same 1144, down 1154, of 3430. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -67500,9 +67500,9 @@
      "up": 7,
      "same": 6,
      "down": 2,
-     "base_up": 0.3298,
+     "base_up": 0.3301,
      "base_same": 0.3333,
-     "base_down": 0.3368,
+     "base_down": 0.3365,
      "base_n": 3420,
      "answer": "can't say",
      "graded": 0,
@@ -67510,7 +67510,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an ECB rate cut, Coffee (arabica front month) on the day: up 7, about the same 6, down 2, of 15. On every day of its history: up 1128, about the same 1140, down 1152, of 3420. Answer: can't say. Not replayed."
+     "say": "After an ECB rate cut, Coffee (arabica front month) on the day: up 7, about the same 6, down 2, of 15. On every day of its history: up 1129, about the same 1140, down 1151, of 3420. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -90917,9 +90917,9 @@
      "up": 3,
      "same": 2,
      "down": 1,
-     "base_up": 0.3523,
+     "base_up": 0.3538,
      "base_same": 0.3333,
-     "base_down": 0.3143,
+     "base_down": 0.3129,
      "base_n": 684,
      "answer": "too few",
      "graded": 0,
@@ -90927,7 +90927,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of Japan rate hike, Coffee (arabica front month) on the day: up 3, about the same 2, down 1, of 6. On every day of its history: up 241, about the same 228, down 215, of 684. Too few events to answer: 6, against the 10 it needs. Not replayed."
+     "say": "After a Bank of Japan rate hike, Coffee (arabica front month) on the day: up 3, about the same 2, down 1, of 6. On every day of its history: up 242, about the same 228, down 214, of 684. Too few events to answer: 6, against the 10 it needs. Not replayed."
     },
     {
      "kind": "hike",
@@ -95652,9 +95652,9 @@
      "up": 17,
      "same": 13,
      "down": 14,
-     "base_up": 0.3311,
+     "base_up": 0.3314,
      "base_same": 0.3335,
-     "base_down": 0.3354,
+     "base_down": 0.3351,
      "base_n": 3226,
      "answer": "can't say",
      "graded": 0,
@@ -95662,7 +95662,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a crypto hack of $100 million or more, Coffee (arabica front month) on the day: up 17, about the same 13, down 14, of 44. On every day of its history: up 1068, about the same 1076, down 1082, of 3226. Answer: can't say. Not replayed.",
+     "say": "After a crypto hack of $100 million or more, Coffee (arabica front month) on the day: up 17, about the same 13, down 14, of 44. On every day of its history: up 1069, about the same 1076, down 1081, of 3226. Answer: can't say. Not replayed.",
      "open_until": "2026-10-29"
     },
     {
@@ -98065,9 +98065,9 @@
      "up": 19,
      "same": 11,
      "down": 15,
-     "base_up": 0.3314,
+     "base_up": 0.3315,
      "base_same": 0.3333,
-     "base_down": 0.3353,
+     "base_down": 0.3351,
      "base_n": 6057,
      "answer": "can't say",
      "graded": 0,
@@ -98075,7 +98075,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US hurricane landfall, Coffee (arabica front month) on the day: up 19, about the same 11, down 15, of 45. On every day of its history: up 2007, about the same 2019, down 2031, of 6057. Answer: can't say. Not replayed.",
+     "say": "After a US hurricane landfall, Coffee (arabica front month) on the day: up 19, about the same 11, down 15, of 45. On every day of its history: up 2008, about the same 2019, down 2030, of 6057. Answer: can't say. Not replayed.",
      "open_until": "2024-10-10"
     },
     {
@@ -100478,9 +100478,9 @@
      "up": 8,
      "same": 14,
      "down": 4,
-     "base_up": 0.3301,
+     "base_up": 0.3302,
      "base_same": 0.3334,
-     "base_down": 0.3365,
+     "base_down": 0.3363,
      "base_n": 6544,
      "answer": "can't say",
      "graded": 0,
@@ -100488,7 +100488,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a billion-dollar US flood, Coffee (arabica front month) on the day: up 8, about the same 14, down 4, of 26. On every day of its history: up 2160, about the same 2182, down 2202, of 6544. Answer: can't say. Not replayed.",
+     "say": "After a billion-dollar US flood, Coffee (arabica front month) on the day: up 8, about the same 14, down 4, of 26. On every day of its history: up 2161, about the same 2182, down 2201, of 6544. Answer: can't say. Not replayed.",
      "open_until": "2024-06-16"
     },
     {
@@ -105367,9 +105367,9 @@
      "up": 22,
      "same": 47,
      "down": 43,
-     "base_up": 0.3284,
+     "base_up": 0.3286,
      "base_same": 0.3333,
-     "base_down": 0.3383,
+     "base_down": 0.3381,
      "base_n": 4650,
      "answer": "down",
      "graded": 15,
@@ -105377,7 +105377,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After the Bank of Canada holding its rate, Coffee (arabica front month) on the day: up 22, about the same 47, down 43, of 112. On every day of its history: up 1527, about the same 1550, down 1573, of 4650. Answer: down. Too few replayed to judge: right 6 of 15."
+     "say": "After the Bank of Canada holding its rate, Coffee (arabica front month) on the day: up 22, about the same 47, down 43, of 112. On every day of its history: up 1528, about the same 1550, down 1572, of 4650. Answer: down. Too few replayed to judge: right 6 of 15."
     },
     {
      "kind": "hold",
@@ -107670,9 +107670,9 @@
      "up": 8,
      "same": 3,
      "down": 8,
-     "base_up": 0.328,
+     "base_up": 0.3282,
      "base_same": 0.3335,
-     "base_down": 0.3386,
+     "base_down": 0.3383,
      "base_n": 4153,
      "answer": "can't say",
      "graded": 0,
@@ -107680,7 +107680,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of Canada rate hike, Coffee (arabica front month) on the day: up 8, about the same 3, down 8, of 19. On every day of its history: up 1362, about the same 1385, down 1406, of 4153. Answer: can't say. Not replayed.",
+     "say": "After a Bank of Canada rate hike, Coffee (arabica front month) on the day: up 8, about the same 3, down 8, of 19. On every day of its history: up 1363, about the same 1385, down 1405, of 4153. Answer: can't say. Not replayed.",
      "open_until": "2026-10-28"
     },
     {
@@ -112373,9 +112373,9 @@
      "up": 20,
      "same": 19,
      "down": 22,
-     "base_up": 0.3282,
+     "base_up": 0.3285,
      "base_same": 0.3334,
-     "base_down": 0.3384,
+     "base_down": 0.3381,
      "base_n": 4643,
      "answer": "can't say",
      "graded": 0,
@@ -112383,7 +112383,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After the SNB holding its rate, Coffee (arabica front month) on the day: up 20, about the same 19, down 22, of 61. On every day of its history: up 1524, about the same 1548, down 1571, of 4643. Answer: can't say. Not replayed.",
+     "say": "After the SNB holding its rate, Coffee (arabica front month) on the day: up 20, about the same 19, down 22, of 61. On every day of its history: up 1525, about the same 1548, down 1570, of 4643. Answer: can't say. Not replayed.",
      "open_until": "2026-09-24"
     },
     {
@@ -114744,9 +114744,9 @@
      "up": 3,
      "same": 1,
      "down": 1,
-     "base_up": 0.3369,
+     "base_up": 0.3378,
      "base_same": 0.3333,
-     "base_down": 0.3298,
+     "base_down": 0.3289,
      "base_n": 1125,
      "answer": "too few",
      "graded": 0,
@@ -114754,7 +114754,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an SNB rate hike, Coffee (arabica front month) on the day: up 3, about the same 1, down 1, of 5. On every day of its history: up 379, about the same 375, down 371, of 1125. Too few events to answer: 5, against the 10 it needs. Not replayed."
+     "say": "After an SNB rate hike, Coffee (arabica front month) on the day: up 3, about the same 1, down 1, of 5. On every day of its history: up 380, about the same 375, down 370, of 1125. Too few events to answer: 5, against the 10 it needs. Not replayed."
     },
     {
      "kind": "hike",
@@ -140305,9 +140305,9 @@
      "up": 12,
      "same": 19,
      "down": 12,
-     "base_up": 0.3302,
+     "base_up": 0.3305,
      "base_same": 0.3335,
-     "base_down": 0.3362,
+     "base_down": 0.3359,
      "base_n": 3319,
      "answer": "can't say",
      "graded": 0,
@@ -140315,7 +140315,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US durable goods release as expected, Coffee (arabica front month) on the day: up 12, about the same 19, down 12, of 43. On every day of its history: up 1096, about the same 1107, down 1116, of 3319. Answer: can't say. Not replayed.",
+     "say": "After a US durable goods release as expected, Coffee (arabica front month) on the day: up 12, about the same 19, down 12, of 43. On every day of its history: up 1097, about the same 1107, down 1115, of 3319. Answer: can't say. Not replayed.",
      "open_until": "2026-11-25"
     },
     {
@@ -145008,9 +145008,9 @@
      "up": 11,
      "same": 9,
      "down": 18,
-     "base_up": 0.3331,
+     "base_up": 0.3335,
      "base_same": 0.3335,
-     "base_down": 0.3335,
+     "base_down": 0.3331,
      "base_n": 2828,
      "answer": "can't say",
      "graded": 0,
@@ -145018,7 +145018,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US job openings release above the consensus, Coffee (arabica front month) on the day: up 11, about the same 9, down 18, of 38. On every day of its history: up 942, about the same 943, down 943, of 2828. Answer: can't say. Not replayed.",
+     "say": "After a US job openings release above the consensus, Coffee (arabica front month) on the day: up 11, about the same 9, down 18, of 38. On every day of its history: up 943, about the same 943, down 942, of 2828. Answer: can't say. Not replayed.",
      "open_until": "2026-12-01"
     },
     {
@@ -147379,9 +147379,9 @@
      "up": 13,
      "same": 14,
      "down": 17,
-     "base_up": 0.3311,
+     "base_up": 0.3314,
      "base_same": 0.3333,
-     "base_down": 0.3356,
+     "base_down": 0.3353,
      "base_n": 3123,
      "answer": "can't say",
      "graded": 0,
@@ -147389,7 +147389,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US job openings release as expected, Coffee (arabica front month) on the day: up 13, about the same 14, down 17, of 44. On every day of its history: up 1034, about the same 1041, down 1048, of 3123. Answer: can't say. Not replayed."
+     "say": "After a US job openings release as expected, Coffee (arabica front month) on the day: up 13, about the same 14, down 17, of 44. On every day of its history: up 1035, about the same 1041, down 1047, of 3123. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -149659,9 +149659,9 @@
      "up": 9,
      "same": 12,
      "down": 5,
-     "base_up": 0.3335,
+     "base_up": 0.3338,
      "base_same": 0.3335,
-     "base_down": 0.3331,
+     "base_down": 0.3327,
      "base_n": 2765,
      "answer": "can't say",
      "graded": 0,
@@ -149669,7 +149669,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US job openings release below the consensus, Coffee (arabica front month) on the day: up 9, about the same 12, down 5, of 26. On every day of its history: up 922, about the same 922, down 921, of 2765. Answer: can't say. Not replayed."
+     "say": "After a US job openings release below the consensus, Coffee (arabica front month) on the day: up 9, about the same 12, down 5, of 26. On every day of its history: up 923, about the same 922, down 920, of 2765. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -151991,9 +151991,9 @@
      "up": 5,
      "same": 4,
      "down": 6,
-     "base_up": 0.3299,
+     "base_up": 0.3303,
      "base_same": 0.3335,
-     "base_down": 0.3366,
+     "base_down": 0.3362,
      "base_n": 2531,
      "answer": "can't say",
      "graded": 0,
@@ -152001,7 +152001,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Michigan consumer sentiment release above the consensus, Coffee (arabica front month) on the day: up 5, about the same 4, down 6, of 15. On every day of its history: up 835, about the same 844, down 852, of 2531. Answer: can't say. Not replayed.",
+     "say": "After a Michigan consumer sentiment release above the consensus, Coffee (arabica front month) on the day: up 5, about the same 4, down 6, of 15. On every day of its history: up 836, about the same 844, down 851, of 2531. Answer: can't say. Not replayed.",
      "open_until": "2026-12-04"
     },
     {
@@ -165934,9 +165934,9 @@
      "up": 15,
      "same": 11,
      "down": 12,
-     "base_up": 0.3258,
+     "base_up": 0.3261,
      "base_same": 0.3333,
-     "base_down": 0.3408,
+     "base_down": 0.3406,
      "base_n": 3726,
      "answer": "can't say",
      "graded": 0,
@@ -165944,7 +165944,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 11, down 12, of 38. On every day of its history: up 1214, about the same 1242, down 1270, of 3726. Answer: can't say. Not replayed."
+     "say": "After a Chinese CPI release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 11, down 12, of 38. On every day of its history: up 1215, about the same 1242, down 1269, of 3726. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -172917,9 +172917,9 @@
      "up": 5,
      "same": 8,
      "down": 3,
-     "base_up": 0.3256,
+     "base_up": 0.3259,
      "base_same": 0.3334,
-     "base_down": 0.341,
+     "base_down": 0.3407,
      "base_n": 3965,
      "answer": "can't say",
      "graded": 0,
@@ -172927,7 +172927,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese factory survey above the consensus, Coffee (arabica front month) on the day: up 5, about the same 8, down 3, of 16. On every day of its history: up 1291, about the same 1322, down 1352, of 3965. Answer: can't say. Not replayed."
+     "say": "After a Chinese factory survey above the consensus, Coffee (arabica front month) on the day: up 5, about the same 8, down 3, of 16. On every day of its history: up 1292, about the same 1322, down 1351, of 3965. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -175220,9 +175220,9 @@
      "up": 4,
      "same": 6,
      "down": 5,
-     "base_up": 0.3258,
+     "base_up": 0.3261,
      "base_same": 0.3335,
-     "base_down": 0.3407,
+     "base_down": 0.3404,
      "base_n": 3901,
      "answer": "can't say",
      "graded": 0,
@@ -175230,7 +175230,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese factory survey as expected, Coffee (arabica front month) on the day: up 4, about the same 6, down 5, of 15. On every day of its history: up 1271, about the same 1301, down 1329, of 3901. Answer: can't say. Not replayed.",
+     "say": "After a Chinese factory survey as expected, Coffee (arabica front month) on the day: up 4, about the same 6, down 5, of 15. On every day of its history: up 1272, about the same 1301, down 1328, of 3901. Answer: can't say. Not replayed.",
      "open_until": "2026-11-30"
     },
     {
@@ -177591,9 +177591,9 @@
      "up": 9,
      "same": 9,
      "down": 2,
-     "base_up": 0.3295,
+     "base_up": 0.3297,
      "base_same": 0.3333,
-     "base_down": 0.3372,
+     "base_down": 0.3369,
      "base_n": 4425,
      "answer": "can't say",
      "graded": 0,
@@ -177601,7 +177601,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese factory survey below the consensus, Coffee (arabica front month) on the day: up 9, about the same 9, down 2, of 20. On every day of its history: up 1458, about the same 1475, down 1492, of 4425. Answer: can't say. Not replayed."
+     "say": "After a Chinese factory survey below the consensus, Coffee (arabica front month) on the day: up 9, about the same 9, down 2, of 20. On every day of its history: up 1459, about the same 1475, down 1491, of 4425. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -182180,9 +182180,9 @@
      "up": 8,
      "same": 16,
      "down": 10,
-     "base_up": 0.3281,
+     "base_up": 0.3284,
      "base_same": 0.3334,
-     "base_down": 0.3385,
+     "base_down": 0.3382,
      "base_n": 3551,
      "answer": "can't say",
      "graded": 8,
@@ -182190,7 +182190,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese industrial output release as expected, Coffee (arabica front month) on the day: up 8, about the same 16, down 10, of 34. On every day of its history: up 1165, about the same 1184, down 1202, of 3551. Answer: can't say. Too few replayed to judge: right 3 of 8."
+     "say": "After a Chinese industrial output release as expected, Coffee (arabica front month) on the day: up 8, about the same 16, down 10, of 34. On every day of its history: up 1166, about the same 1184, down 1201, of 3551. Answer: can't say. Too few replayed to judge: right 3 of 8."
     },
     {
      "kind": "as expected",
@@ -186883,9 +186883,9 @@
      "up": 15,
      "same": 17,
      "down": 10,
-     "base_up": 0.3263,
+     "base_up": 0.3265,
      "base_same": 0.3335,
-     "base_down": 0.3402,
+     "base_down": 0.34,
      "base_n": 4018,
      "answer": "can't say",
      "graded": 0,
@@ -186893,7 +186893,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 17, down 10, of 42. On every day of its history: up 1311, about the same 1340, down 1367, of 4018. Answer: can't say. Not replayed."
+     "say": "After a Chinese trade release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 17, down 10, of 42. On every day of its history: up 1312, about the same 1340, down 1366, of 4018. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -189186,9 +189186,9 @@
      "up": 19,
      "same": 12,
      "down": 13,
-     "base_up": 0.3256,
+     "base_up": 0.3258,
      "base_same": 0.3335,
-     "base_down": 0.3409,
+     "base_down": 0.3407,
      "base_n": 3916,
      "answer": "can't say",
      "graded": 0,
@@ -189196,7 +189196,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release as expected, Coffee (arabica front month) on the day: up 19, about the same 12, down 13, of 44. On every day of its history: up 1275, about the same 1306, down 1335, of 3916. Answer: can't say. Not replayed.",
+     "say": "After a Chinese trade release as expected, Coffee (arabica front month) on the day: up 19, about the same 12, down 13, of 44. On every day of its history: up 1276, about the same 1306, down 1334, of 3916. Answer: can't say. Not replayed.",
      "open_until": "2026-11-10"
     },
     {
@@ -191557,9 +191557,9 @@
      "up": 14,
      "same": 16,
      "down": 12,
-     "base_up": 0.3261,
+     "base_up": 0.3263,
      "base_same": 0.3333,
-     "base_down": 0.3406,
+     "base_down": 0.3403,
      "base_n": 3999,
      "answer": "can't say",
      "graded": 0,
@@ -191567,7 +191567,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release below the consensus, Coffee (arabica front month) on the day: up 14, about the same 16, down 12, of 42. On every day of its history: up 1304, about the same 1333, down 1362, of 3999. Answer: can't say. Not replayed."
+     "say": "After a Chinese trade release below the consensus, Coffee (arabica front month) on the day: up 14, about the same 16, down 12, of 42. On every day of its history: up 1305, about the same 1333, down 1361, of 3999. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
