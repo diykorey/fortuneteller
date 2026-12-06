@@ -901,6 +901,95 @@ def pump_follows(
     return FollowCells(events, kinds, order, cells, FOLLOWS_NOUNS["opec"]), readings, brent
 
 
+OFGEM_GUESS_COLUMNS = (
+    "stated",
+    "announced",
+    "window_mean",
+    "previous_mean",
+    "guess",
+    "change_pct",
+    "grade",
+)
+
+
+def _ofgem_ttf(reply: Path | None) -> list[sources.DailyClosingPrice]:
+    payload = reply.read_bytes() if reply else sources.fetch_daily_bars(study.TTF_TICKER)
+    return sources.parse_daily_bars(payload)
+
+
+def _ofgem(args: argparse.Namespace) -> int:
+    """Step 86 (docs/steps/ofgem-cap.md): the rule's guess for every past Ofgem announcement,
+    or, with ``--next``, our guess for the next one written to the guesses file."""
+    caps = study.read_caps(settings.seed_dir / study.OFGEM_CAPS)
+    try:
+        ttf = _ofgem_ttf(args.reply)
+    except sources.YahooError as exc:
+        print(f"ofgem: {exc}", file=sys.stderr)
+        return 1
+    if args.next:
+        return _ofgem_next(args.next, caps, ttf, _now().astimezone(sources.LONDON).date())
+    lines = study.cap_lines(caps, ttf)
+    for line in lines:
+        print(
+            f"{line.announced}  window {line.window[0]}..{line.window[1]}  mean {line.mean:.2f}"
+            f"  previous {line.previous:.2f}  gas {(line.mean / line.previous - 1) * 100:+.1f}%"
+            f"  guess {line.guess:<4}  Ofgem {line.change:+g}%"
+            f"  {'right' if line.right else 'wrong'}"
+        )
+    right = sum(line.right for line in lines)
+    always_up = sum(line.always_up_right for line in lines)
+    print(
+        f"right {right} of {len(lines)} graded; always up right {always_up};"
+        f" chance {stats.binomial_p(right, len(lines)):.2g}"
+    )
+    return 0
+
+
+def _ofgem_next(
+    announced: date,
+    caps: Sequence[study.Cap],
+    ttf: Sequence[sources.DailyClosingPrice],
+    today: date,
+) -> int:
+    window = study.cap_window(announced, caps[-1].announced)
+    if today >= announced:
+        print(f"ofgem: {announced} has come; a guess is kept only before it", file=sys.stderr)
+        return 1
+    if today <= window[1]:
+        print(f"ofgem: the window closes on {window[1]}; guess after it", file=sys.stderr)
+        return 1
+    previous_window = study.cap_window(
+        caps[-1].announced, caps[-2].announced if len(caps) > 1 else None
+    )
+    mean, previous = study.cap_mean(window, ttf), study.cap_mean(previous_window, ttf)
+    if mean is None or previous is None:
+        print("ofgem: no TTF close in a window", file=sys.stderr)
+        return 1
+    path = settings.scoreboard_dir.parent / "predicts" / "ofgem-guesses.csv"
+    rows = _read_rows(path) if path.exists() else []
+    if any(row["announced"] == announced.isoformat() for row in rows):
+        print(f"ofgem: a guess for {announced} is kept already")
+        return 0
+    guess = study.cap_guess(mean, previous)
+    with path.open("a", newline="") as file:
+        writer = csv.DictWriter(file, OFGEM_GUESS_COLUMNS, lineterminator="\n")
+        if not rows:
+            writer.writeheader()
+        writer.writerow(
+            {
+                "stated": today.isoformat(),
+                "announced": announced.isoformat(),
+                "window_mean": f"{mean:.2f}",
+                "previous_mean": f"{previous:.2f}",
+                "guess": guess,
+                "change_pct": "",
+                "grade": "",
+            }
+        )
+    print(f"ofgem: our guess for {announced}: {guess} (mean {mean:.2f}, previous {previous:.2f})")
+    return 0
+
+
 def _span_ends(
     readings: Sequence[sources.DailyClosingPrice], k: int, spans: Mapping[str, int], unit: str
 ) -> str:
@@ -5835,6 +5924,16 @@ def build_parser() -> argparse.ArgumentParser:
         "runs", type=Path, help="the jobs workflow's runs, as gh run list --json createdAt,event"
     )
     p_unstarted.set_defaults(func=_unstarted)
+
+    p_ofgem = sub.add_parser(
+        "ofgem",
+        help="the Ofgem cap's past guesses from TTF, or our guess for the next; step 86",
+    )
+    p_ofgem.add_argument(
+        "--next", type=date.fromisoformat, help="write our guess for Ofgem's next announcement DAY"
+    )
+    p_ofgem.add_argument("--reply", type=Path, help="read a saved Yahoo reply for TTF=F")
+    p_ofgem.set_defaults(func=_ofgem)
 
     p_scoreboard = sub.add_parser(
         "scoreboard",
