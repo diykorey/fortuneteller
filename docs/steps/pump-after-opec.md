@@ -111,7 +111,12 @@ Step 1 measured 2026-12-06 ([evidence](pump-after-opec.txt): the table and each 
 `follows --event opec --pump --each`, section 1; the recount by `pump_recount.py`, the weekdays,
 the lines not measured and the gap, section 2; twelve readings by hand off FRED, section 3; the
 mortgage unchanged, section 4; the first run, section 5; the tests, section 6). Step 2, the page,
-is not done yet.
+done 2026-12-06: the US part's section *Pump prices after OPEC+*, a fixed text in `predicts.html`
+shown under the United States and All; at 390 and 1280 px, light and dark, no overflow, hidden
+under the other countries; a fresh no-finance reader answered rightly that the announcements did
+not tell what pump prices did next, and named as unclear what traders expected, the size of
+*barely moved*, which twelve cases, the 56 against 77 and why 1 in 100; the owner approved the
+words.
 
 **In plain words:** after OPEC+ announcements the oil market read as less oil or as more, US
 petrol and diesel prices went up, stayed about the same or went down over the next week, month
