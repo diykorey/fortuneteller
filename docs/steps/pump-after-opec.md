@@ -28,7 +28,13 @@ today, and the US part of the predictions page gains one section saying what fol
   that Monday.
 - **The key reading starts after the kind is known.** An announcement's kind is oil futures' move
   over its day, read at Brent's first close after the word (step 24's *reaction close*: the
-  word's day at 08:00 New York, or the next trading day for a weekend). Step 57's R3 retired
+  word's day at 08:00 New York, or the next trading day for a weekend). *Amended 2026-12-06,
+  after a first run:* the first run's code read the reaction close from Brent's stored closes,
+  which start on 2007-07-30, so it measured only the 80 announcements after them and left out
+  ones this spec counts below, 67 on petrol and 54 on diesel; the rule above needs no Brent price, so before 2007-07-30 the reaction close's day is the
+  first weekday on or after the word's day, the kind still the source's. That run's table is in
+  the evidence beside the full one; no pre-2007 reaction day falls on a Friday market holiday,
+  where the two could differ. Step 57's R3 retired
   spans that hold the close reading the kind: they say only what the kind says. So the **key
   reading** is the first reading dated after the reaction close's day, as the mortgage's is the
   first after the decision's day ([the glossary](../glossary.md)); its spans run from it to the
@@ -101,4 +107,47 @@ Written 2026-12-06.
 
 ## Results
 
-Not yet measured.
+Step 1 measured 2026-12-06 ([evidence](pump-after-opec.txt): the table and each line by
+`follows --event opec --pump --each`, section 1; the recount by `pump_recount.py`, the weekdays,
+the lines not measured and the gap, section 2; twelve readings by hand off FRED, section 3; the
+mortgage unchanged, section 4; the first run, section 5; the tests, section 6). Step 2, the page,
+is not done yet.
+
+**In plain words:** after OPEC+ announcements the oil market read as less oil or as more, US
+petrol and diesel prices went up, stayed about the same or went down over the next week, month
+and three months in shares that differ from those of any span of that length by no more than
+luck could give under the 0.01 bar. No cell answers: all twelve are *can't say*. The closest, diesel over the week after *oil up* (77
+announcements: 34 up, 21 about the same, 22 down), leans *up*: 34 of the 56 that moved went up,
+where about 0.49 of the moved base spans did; the chance of 34 or more is 0.052, short of the
+0.01 an answer needs. Next, diesel over the month after *oil up* (chance 0.085) and petrol over
+the week after *oil down* (27 of 43 that moved went down, chance 0.089).
+
+Each cell: its answer, the announcements kept, and the chance of its likeliest answer (section 1).
+
+| Kind | Fuel | Week | Month | Quarter |
+| --- | --- | --- | --- | --- |
+| Oil up | Petrol | can't say, 82, 0.43 | can't say, 77, 0.38 | can't say, 48, 0.43 |
+| Oil down | Petrol | can't say, 64, 0.089 | can't say, 63, 0.18 | can't say, 40, 0.42 |
+| Oil up | Diesel | can't say, 77, 0.052 | can't say, 72, 0.085 | can't say, 44, 0.17 |
+| Oil down | Diesel | can't say, 57, 0.17 | can't say, 56, 0.29 | can't say, 36, 0.27 |
+
+- **Arithmetic, as written first:** no year span, so no year cell. Holds.
+- **The guesses:** that at least one week cell answers with the kind was **wrong**: none answers.
+  That none holds walk-forward holds: one answer is graded in the whole table (diesel's month
+  after *oil up*, wrong), against the 30 a cell needs. The month and the quarter *can't say*, as expected. Answers on all history: 0,
+  against 0.4 by chance.
+- **The first run** (section 5) read the reaction close from Brent's stored closes alone, from
+  2007-07-30, so it measured 2007 to 2025 only; there, diesel answered *up* after *oil up* over
+  the week (chance 0.0052) and the month (0.0043), graded 5 and 24 times, too few to hold. No
+  verdict depends on the fix: nothing holds in either run. The full run is the spec's population,
+  and the 2007-on answers are not a finding.
+- **Left out:** announcements before each series' first reading (petrol 22, diesel 35); one hole,
+  petrol's 1990-12-13 inside FRED's missing weeks of 1990-12-10 to 1991-01-14. The weekdays:
+  44 Wednesday, 40 Thursday, 24 Tuesday, 18 Friday, 15 Monday, 15 Sunday, 13 Saturday.
+- **The recount** equals the code's 338 lines (section 2); by hand, eleven rows of readings, ten
+  equal to the code's and one the hole (section 3); `follows --mortgage --each` is unchanged (section 4).
+- **Tests:** `tests/test_pump_after_opec.py`, 8, by name in section 6: the key reading after the
+  reaction close for a Wednesday, a Monday and a Sunday announcement; the weekday rule before
+  Brent's first close; spans of 1, 4 and 13 readings in percent with the gap and the shift; the
+  base from the first kept key and an overlap left out; an announcement in a gap a hole; `--pump`
+  refused off OPEC, with `--long` and with `--after-the-day`.
