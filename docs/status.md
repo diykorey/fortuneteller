@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 84: the 30-year mortgage rate after Fed decisions** ([the spec](steps/mortgage-after-fed.md)),
+done 2026-12-06. Freddie Mac's weekly rate after 276 Fed decisions since 1994: no kind and span
+gives an answer, holds over a week closest (74 of 115 moves down, chance 0.023). Shown on the
+page's US part.
+
 **Step 83: old market sayings, graded** ([the spec](steps/market-sayings.md)), done 2026-12-05.
 Five sayings checked on the S&P 500 since 1970 against how often they would come true by chance;
 none holds, the Santa Claus rally closest (41 of 56 years, chance about 32). Shown on the page's
@@ -142,10 +147,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 84: the 30-year mortgage rate after Fed decisions** ([the spec](steps/mortgage-after-fed.md)):
-  Freddie Mac's weekly rate over the week, month, quarter and year after each Fed decision, by
-  `follows`' rules. Chosen 2026-12-04 by the owner. Step 1 done: no kind and span gives an
-  answer, holds over a week closest (chance 0.023). Next: step 2, the page.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
