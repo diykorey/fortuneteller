@@ -750,6 +750,25 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Food Price Outlook** — *added 2026-12-03*: ERS's monthly forecasts of the change of food
   prices this year and next, for 22 food groups of the consumer price index, as CSV files with
   the forecasts it made since 2003.
+- **Ofgem** — *added 2026-12-06* ([step 86](steps/ofgem-cap.md)): Britain's energy regulator
+  for gas and electricity.
+- **Price cap** (Ofgem's) — *added 2026-12-06*: the most a British supplier may charge a household
+  on a standard tariff for each unit of gas and electricity and each day's standing charge, set
+  by Ofgem since 1 January 2019, every six months to September 2022 and every three months since,
+  announced about five weeks ahead. Quoted as a *typical* household's yearly dual-fuel bill.
+- **TDCV** (typical domestic consumption values) — *added 2026-12-06*: the yearly gas and
+  electricity use Ofgem takes as typical when it quotes the cap as a bill; changed from time to
+  time, so bills either side of a change are not comparable, only Ofgem's stated change is.
+- **TTF** (Title Transfer Facility) — *added 2026-12-06*: the Dutch wholesale gas hub; its
+  front-month future (Yahoo `TTF=F`, euros a megawatt hour) is Europe's benchmark gas price.
+- **NBP** (National Balancing Point) — *added 2026-12-06*: Britain's wholesale gas hub, whose
+  forward prices Ofgem uses for the cap; no free daily history, so step 86 reads *TTF* instead.
+- **Energy Price Guarantee** — *added 2026-12-06*: the UK government's limit on a typical
+  household's bill from October 2022 to June 2023, below the cap then; while it ran it, not the
+  cap, set what households paid.
+- **Cap window** — *added 2026-12-06* ([step 86](steps/ofgem-cap.md)): for one Ofgem
+  announcement, the days from the day after the previous one to 8 days before it, over which
+  *our guess* of the cap reads TTF's mean; a stand-in for Ofgem's own observation window.
 - **BLS** (Bureau of Labor Statistics) — the US agency that publishes CPI and Non-Farm Payrolls.
 - **CPIAUCSL** — the **FRED series ID** for seasonally adjusted headline US CPI. The MVP's source
   for actuals.

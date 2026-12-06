@@ -42,6 +42,19 @@ long scroll and the record is on a second page; a viewer could not see by countr
 glance how many guesses came true. **Retires:** the separate stats page, which links to the new
 tab. **Where:** [step 80](steps/new-page.md).
 
+## 2026-12-06: The Ofgem cap as a fact and a guess, by the owner
+
+**What:** step 86 shows the UK's Ofgem price cap on the page's UK part (the cap now and the one
+announced next, with its change) and, before each announcement, *our guess* of its direction,
+read from Dutch wholesale gas (TTF) over a window like Ofgem's, kept before the announcement and
+scored apart. Chosen over the cap as a fact alone, and over UK markets (the pound, the FTSE 100)
+measured after each announcement. **Why:** the cap is what a British household pays; once
+announced it is a fact, and a guess before it is the only call the rules allow ahead of it. The
+cap is computed from wholesale prices, so the guess should mostly be right by the formula, and the
+page says what it is read from rather than claiming skill. About 26 announcements since 2019 are
+too few for a `follows` table, and the markets after them are not what a household feels.
+**Retires:** nothing. **Where:** [step 86](steps/ofgem-cap.md).
+
 ## 2026-12-06: Fuel and heating in three steps, by the owner
 
 **What:** the third domain of 2026-12-04, what people pay for fuel and heating, goes as three

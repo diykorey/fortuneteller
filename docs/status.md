@@ -152,8 +152,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 86: the UK's Ofgem price cap**: the cap on household energy bills as a scheduled
-  event. Chosen 2026-12-04 by the owner, split 2026-12-06. Next: the spec.
+- **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
+  UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
+  before each announcement. The way chosen 2026-12-06 by the owner. Spec written; next: step 1,
+  the history and the rule. The first live guess is due between 2027-02-15 and 2027-02-22.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
