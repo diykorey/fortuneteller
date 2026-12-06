@@ -105,7 +105,11 @@ Written 2026-12-05.
 Step 1 measured 2026-12-05 ([evidence](mortgage-after-fed.txt): the table and each decision's
 lines by `follows --mortgage --each`, section 1; the recount by `mortgage_recount.py` and the
 weekdays, section 2; six decisions by hand off FRED, section 3; the tests, section 4). Step 2, the
-page, is not done yet.
+page, done 2026-12-06: the US part's section *Mortgage rates after the Fed*, a fixed text in
+`predicts.html` shown under the United States and All; at 390 and 1280 px in light mode no
+overflow, hidden under Germany; a fresh no-finance reader answered rightly that the decisions did
+not tell what the rate did next, and the gaps they named (usual against what, no counts for cuts
+and raises, why 1 in 100) were fixed in the words; the owner approved the words.
 
 **In plain words:** after the Fed cut, held or hiked, the 30-year mortgage rate went up, stayed
 about the same or went down over the next week, month, quarter and year in shares no test can tell from those of any span of
