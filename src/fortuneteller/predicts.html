@@ -281,6 +281,32 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
         check twelve, the odds that at least one looks that good by luck alone are nearly 1 in 2.
         So we only count a result that luck would give less than 1 time in 100.</li></ul>
       </section>
+      <section id="ofgem" class="basket" hidden>
+        <h2>The UK's energy price cap</h2>
+        <p class="hint">Ofgem, Britain's energy regulator, limits what suppliers may charge most
+        homes for gas and electricity. It sets this cap every three months and announces it about
+        five weeks before it starts. It is quoted as the yearly bill of a typical home that uses
+        both gas and electricity and pays by direct debit (a set amount taken from its bank account
+        each month).</p>
+        <ul class="said">
+          <li><b>Now,</b> October to December 2026: £1,723 a year, 4% more than the three months
+          before.</li>
+          <li><b>Next,</b> January to March 2027: £2,166 a year, 26% more. Ofgem announced it on
+          25 November 2026.</li>
+          <li><b>Our guess</b> for April to June 2027, which Ofgem announces on 23 February 2027,
+          comes on 16 February: will the cap go <i>up</i> or <i>down</i>? We will compare the
+          average price of gas in Europe's main wholesale market, where suppliers buy it in bulk,
+          between Ofgem's last announcement and a week before the next (26 November to 15
+          February) with its average between the two announcements before (27 August to 17
+          November). If gas cost more,
+          we guess up; if not, down. Ofgem builds the cap mostly from wholesale gas and electricity
+          prices, so this guess reads roughly what Ofgem reads; we do not see
+          Ofgem's own figures in advance. Tried
+          on Ofgem's 25 announcements from February 2019 to November 2026, the same rule was right
+          22 times; guessing that the cap goes up every time would have been right 15 times. Its
+          three misses all came when the gas price had changed by less than 10%.</li>
+        </ul>
+      </section>
       <section id="basket" class="basket" hidden>
         <h2>The food basket</h2>
         <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
@@ -681,7 +707,9 @@ const build = (p, tag) => {
     const basketShown = drawBasket(state.region);
     const sayingsShown = drawSayings(state.region);
     const mortgageShown = drawMortgage(state.region);
-    document.getElementById('thisyear').hidden = !stated.length && !basketShown && !sayingsShown && !mortgageShown;
+    const ofgemShown = drawOfgem(state.region);
+    document.getElementById('thisyear').hidden = !stated.length && !basketShown && !sayingsShown && !mortgageShown
+      && !ofgemShown;
     drawHistory(name);
     drawStats(name);
   };
@@ -858,6 +886,12 @@ const build = (p, tag) => {
   function drawMortgage(region) {
     const shown = region === 'all' || region === 'us';
     ['mortgage', 'pump'].forEach((id) => { document.getElementById(id).hidden = !shown; });
+    return shown;
+  }
+  // Step 86, the UK's energy price cap and our guess of the next: under the UK and All.
+  function drawOfgem(region) {
+    const shown = region === 'all' || region === 'uk';
+    document.getElementById('ofgem').hidden = !shown;
     return shown;
   }
   // The food basket's countries under the region's chip, or all of them under All.

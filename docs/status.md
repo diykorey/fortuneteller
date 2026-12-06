@@ -155,8 +155,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
-  announcements since 2019 the rule is right 22 times (*always up* 15, chance 0.000078). Next:
-  step 2, the page. The first live guess is due between 2027-02-16 and 2027-02-22.
+  announcements since 2019 the rule is right 22 times (*always up* 15, chance 0.000078). Step 2
+  done: the cap on the page's UK part. Next: step 3, the first live guess, due between
+  2027-02-16 and 2027-02-22 by `fortuneteller ofgem --next 2027-02-23`.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
