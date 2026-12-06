@@ -1,0 +1,122 @@
+# The UK's Ofgem price cap
+
+> Step 86 of the [Roadmap](../roadmap.md), the third of six domains viewers feel, chosen
+> 2026-12-04 by the owner ([why](../decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner)),
+> split off 2026-12-06 ([why](../decisions.md#2026-12-06-fuel-and-heating-in-three-steps-by-the-owner));
+> the way chosen 2026-12-06 by the owner, option B of three
+> ([why](../decisions.md#2026-12-06-the-ofgem-cap-as-a-fact-and-a-guess-by-the-owner)).
+> Terms are in the [Glossary](../glossary.md): *price cap*, *Ofgem*, *TTF*, *NBP*, *TDCV*,
+> *Energy Price Guarantee*, *cap window*, *our guess*.
+
+## The goal
+
+**In plain words:** most British households pay for gas and electricity at a price no higher
+than Ofgem's cap, which Ofgem sets every three months and announces about five weeks ahead. The
+UK part of the predictions page shows the cap now and next, with its change, and, before each
+announcement, the fortune teller's guess whether the next cap goes up or down, read from what
+wholesale gas cost while Ofgem was counting. The guess is headed *Our guess*, kept before the
+announcement and scored apart.
+
+At the end: `data/seed/ofgem_cap.csv` holds every cap since the first, 1 January 2019, with its
+announcement day, typical yearly bill and change, each from Ofgem's own page;
+`fortuneteller ofgem` prints, for every announcement after the first, the two windows' mean gas
+price, the guess the rule would have made and whether Ofgem's change went its way;
+`fortuneteller ofgem --next` writes the guess for the next announcement into
+`docs/predicts/ofgem-guesses.csv` once its window has closed; the page shows the cap and the
+guess.
+
+## The way to reach it
+
+- **The obstacle: a call before the actual.** CLAUDE.md forbids calling a release before it
+  lands, save an *our guess* ([step 49](our-guesses.md)): headed as a guess, kept before its
+  span and scored apart. The guess here is one, with its own file and tally; it never joins the
+  tested forecasts' record or the ledger of [step 50](guess-ledger.md), which grades market
+  closes, not announcements.
+- **The obstacle: the guess restates a formula.** Ofgem computes the cap mostly from wholesale
+  gas and electricity prices over an observation window that ends before the announcement, so
+  a rule reading gas over a like window should mostly be right. That is not skill and the page
+  does not say it is; it says what the guess is read from. What can make it wrong: Ofgem prices
+  UK gas (NBP) and electricity forwards for the cap's own months, not the Dutch front month;
+  network, policy and operating costs move the cap too; Ofgem's windows differ from this rule's
+  (Ofgem names its own in each announcement; they are not used, so the rule stays one line).
+- **The source of the cap: Ofgem's pages**, entered by hand into the seed with each row's page
+  address: period start and end, announcement day, the typical dual-fuel direct-debit yearly
+  bill (gas and electricity both, paid by direct debit), and the change Ofgem states in percent. Ofgem changed its typical use (TDCV) in some
+  periods; the change in percent is Ofgem's own, at the same use, so it is never computed across
+  a change. The six-monthly caps to September 2022 and the quarterly ones since are all rows.
+  From October 2022 to June 2023 the government's Energy Price Guarantee, not the cap, set what
+  households paid; the cap was still announced, and the guess is graded on the cap.
+- **The source of gas: Yahoo's `TTF=F`**, the Dutch TTF front-month future in euros a megawatt
+  hour, from 2017-10-23, fetched from Yahoo's free chart address each run and not kept in the
+  database, as [step 84](mortgage-after-fed.md) fetches FRED's.
+  A free stand-in for NBP; a euro move against the pound is not taken out.
+- **The rule.** An announcement's *cap window* is the days from the day after the previous
+  announcement to 8 days before it; the first announcement's is the 91 days ending 8 days before
+  it. The guess is *up* when the mean of TTF's closes in the window is above the mean in the
+  previous announcement's window, otherwise *down* (an equal mean too). Means, not sums: a
+  six-monthly window and a quarterly one compare as averages, whatever their lengths. It is right when Ofgem's stated change has
+  its sign; an unchanged cap counts as wrong. A window with no close leaves its announcement out.
+  *Always up*, the comparison, says *up* every time, so it is right on every rise.
+- **Seen before this rule was written:** that the first cap (1 January 2019) was announced in
+  November 2018; TTF's first close (2017-10-23) and its count, 2,297 to
+  2026-12-04; that the cap went quarterly from 1 October 2022, that the latest announcement
+  (2026-11-25) raises it 26% from January 2027, and that the next is due 2027-02-23, all from
+  Ofgem's pages. No window mean and no other cap change was looked at.
+
+## The rule, fixed before anything is measured
+
+Written 2026-12-06.
+
+- **No bar decides what is shown:** the guess is shown because it is made, headed as a guess,
+  as step 49 rules. Its history is shown as what the rule would have said, never as a record.
+- **The past check:** right out of graded, and beside it how many *always up* would have had
+  right on the same rows. Better than a coin if the one-sided binomial chance is below 0.01,
+  which at 25 graded is 19 right or more.
+- **Expected outcome,** a guess from how the cap is made, no window mean having been looked at:
+  26 announcements (8 six-monthly, 18 quarterly), 25 graded; the rule right on at least 20 (80%,
+  a chance of about 0.002), so better than a coin, and right on at least 3 more than *always up*.
+  Each wrong one where the two windows' means differ by less than 10%.
+- **The live guesses:** each graded on Ofgem's announcement; a test against a coin once 30 are
+  graded, years away, a later step's.
+- **If the past check is not better than a coin,** the guess is still made and shown, as step 49
+  allows, with the past check beside it; whether to keep it is put to the owner.
+- **If the outcome differs,** Results says so plainly and the page states what the code gives.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The history and the rule | `data/seed/ofgem_cap.csv` has every cap from 2019-01-01 to 2027-03-31, 26 rows, each row's page address an `ofgem.gov.uk` one. Every row read off its page on the day the seed is written, and read again by a fresh reader given only the 26 addresses, whose table, `diff`ed against the seed's announcement days, bills and changes, prints nothing; a page changed since is taken as read that day. Tests with made-up closes and caps: a window from the day after the previous announcement to 8 days before; the first window of 91 days; *up* when the mean rises, *down* when it falls or is equal; an unchanged cap wrong for the rule and for *always up*; a window with no close left out; `--next` refused on or after the announcement day. `fortuneteller ofgem` prints one line per announcement (day, both means, guess, Ofgem's change, right or wrong) and the totals: right, graded, *always up*'s right, the binomial chance. A recount, `ofgem_recount.py`, reads Yahoo's reply saved the same day and the seed with its own code and prints the same lines; `diff` prints nothing. The window means of three announcements checked by hand off the saved reply: the first graded (February 2019), the one of August 2022 for 2022-10-01, and the latest (2026-11-25). Evidence in `docs/steps/ofgem-cap.txt`; Results, status, changelog and roadmap in the same change. |
+| 2 | The page | The UK part gains one section: the cap now and the one announced next, as Ofgem's typical yearly bill and change; the rule's past check as counts; *Our guess* for the next announcement, or the day it will be made. At 390 and 1280 px, light and dark, no overflow (in an iframe of each width, no element's right edge past the page's), shown under the United Kingdom and All only; a fresh no-finance reader, given the words, says what the guess is read from and that it is a guess; the owner approves the words, printed in full. |
+| 3 | The first live guess | `fortuneteller ofgem --next` run between 2027-02-15 and 2027-02-22 writes one row (stated day, announcement day, the two means, guess) to `docs/predicts/ofgem-guesses.csv`, merged before 2027-02-23 (if Ofgem moves its day, between its window's close and the new day); a second run the same day writes nothing new; after Ofgem announces, the row's `grade` is filled and the page shows *1 guessed, 1 or 0 right*. |
+
+## How you know it is right
+
+- **A window that peeks.** A window reaching into the 8 days before the announcement or past it
+  would read prices Ofgem had not counted; the window test and the hand check catch it.
+- **A change computed across a TDCV change.** The seed carries Ofgem's own change; the hand
+  check of 2024-01-01's row, beside a use change, catches a computed one.
+- **The guaranteed price graded instead of the cap.** The 2022-10-01 row's hand check catches it.
+- **A mis-keyed seed row.** A wrong day or a flipped change would move a window or a grade; the
+  second, fresh reading of all 26 pages catches it, and the recount does not, as it reads the
+  same seed.
+- **A guess written after the announcement.** `--next` refuses once the announcement day has
+  come; a test checks it.
+
+## What this step does not do
+
+- No size of the next cap, only its direction; no electricity price; no NBP.
+- No call on any market, and no guess in the ledger of step 50.
+- No German pump price (a later step); no store row, no `instruments.csv` row.
+
+## Technical details
+
+- `study.py`: `cap_windows(caps)`, `cap_guess(window, previous, ttf)`. `__main__.py`:
+  `fortuneteller ofgem`, `--next` (writes the CSV). The cap seed's columns: `start, end,
+  announced, typical_bill_gbp, change_pct, source`.
+- `docs/predicts/ofgem-guesses.csv`: `stated` (the day it was written), `announced` (Ofgem's
+  day), `window_mean`, `previous_mean`, `guess` (*up* or *down*), `change_pct` and `grade`
+  (*right* or *wrong*, empty until Ofgem announces).
+- `ofgem_recount.py` is kept in the evidence file, as step 85's recount is.
+- `tests/test_ofgem_cap.py`. The glossary gains *price cap*, *Ofgem*, *TTF*, *NBP*, *TDCV*,
+  *Energy Price Guarantee* and *cap window*; `docs/schema.md` the two CSVs.
