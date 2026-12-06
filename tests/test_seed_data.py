@@ -115,6 +115,7 @@ def test_seed_dir_has_no_unexpected_csvs() -> None:
         "boc-changes.csv",
         "snb-changes.csv",
         "fomc_sentiment_dictionary.csv",
+        "ofgem_cap.csv",
     }
     # then exactly those files are present
     assert actual == expected
