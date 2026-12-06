@@ -873,6 +873,80 @@ def mortgage_follows(
     return FollowCells(events, kinds, order, cells, FOLLOWS_NOUNS["fomc"]), readings
 
 
+def pump_follows(
+    con: duckdb.DuckDBPyConnection, fetch: Callable[[str, str], bytes] = sources.fetch_series
+) -> tuple[
+    FollowCells, dict[str, list[sources.DailyClosingPrice]], list[sources.DailyClosingPrice]
+]:
+    """Step 85 (docs/steps/pump-after-opec.md): OPEC+'s announcements and the pump prices' record
+    per kind, span and fuel, with the readings and Brent's closes; raises ``FollowsUnavailable``
+    with the reason."""
+    flow = flows.OPEC_FLOW
+    try:
+        stored, kinds, order = follows_kinds(flow, con)
+        key = _fred_key("follows")
+        readings = {
+            market: [
+                sources.DailyClosingPrice(d, v) for d, v in sources.parse_series(fetch(key, series))
+            ]
+            for market, series in study.PUMP_SERIES.items()
+        }
+    except (sources.FredError, ValueError) as exc:
+        raise FollowsUnavailable(str(exc)) from exc
+    brent = study.stored_closes(study.KIND_MARKET, con=con)
+    events = [e for e in stored if e.event_id in kinds]
+    if not events or not brent or not all(readings.values()):
+        raise FollowsUnavailable("no OPEC announcements, no Brent closes, or no pump readings")
+    cells = study.follow_pump(events, kinds, order, brent, readings)
+    return FollowCells(events, kinds, order, cells, FOLLOWS_NOUNS["opec"]), readings, brent
+
+
+def _span_ends(
+    readings: Sequence[sources.DailyClosingPrice], k: int, spans: Mapping[str, int], unit: str
+) -> str:
+    """A key reading and each span's end reading and move: basis points, or percent."""
+    parts = [f"key {readings[k].day.isoformat()} {readings[k].price:.3f}"]
+    for span, c in spans.items():
+        if k + c >= len(readings):
+            parts.append(f"{span} open")
+            continue
+        end = readings[k + c]
+        move = study.release_move(readings[k], end, unit)
+        shown = f"{move:+.0f}" if unit == "bps" else f"{move * 100:+.2f}%"
+        parts.append(f"{span} {end.day.isoformat()} {end.price:.3f} {shown}")
+    return "  ".join(parts)
+
+
+def pump_each(
+    events: Sequence[EventInstance],
+    kinds: Mapping[int, str],
+    readings: Mapping[str, Sequence[sources.DailyClosingPrice]],
+    brent: Sequence[sources.DailyClosingPrice],
+) -> list[str]:
+    """A line per fuel and announcement: its day and weekday, kind and reaction day, its key
+    reading, and each span's end reading and move in percent, or why there is none."""
+    lines = []
+    for market, series in readings.items():
+        for e in sorted(events, key=lambda e: e.event_ts):
+            day = e.event_ts.date()
+            head = f"{market} {day.isoformat()} {day:%a} {kinds[e.event_id]:<8}"
+            reaction = study.opec_reaction_day(e, brent)
+            if reaction is None:
+                lines.append(f"{head} no reaction close")
+                continue
+            k = study.key_reading(series, reaction)
+            if reaction < series[0].day:
+                lines.append(f"{head} reaction {reaction.isoformat()} before the series")
+            elif k is None:
+                lines.append(f"{head} reaction {reaction.isoformat()} no key reading")
+            elif k > 0 and (series[k].day - series[k - 1].day).days > study.WEEKLY_GAP_DAYS:
+                lines.append(f"{head} reaction {reaction.isoformat()} in a hole")
+            else:
+                ends = _span_ends(series, k, study.PUMP_SPANS, "pct")
+                lines.append(f"{head} reaction {reaction.isoformat()} {ends}")
+    return lines
+
+
 def mortgage_each(
     events: Sequence[EventInstance],
     kinds: Mapping[int, str],
@@ -908,8 +982,28 @@ def _follows(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
+    if args.pump and (args.event != "opec" or args.long or args.after_the_day or args.mortgage):
+        print(
+            "follows: pump prices are measured on OPEC's announcements alone, without --long,"
+            " --after-the-day or --mortgage",
+            file=sys.stderr,
+        )
+        return 1
     con = db.get_connection()
     db.init_db(con=con)
+    if args.pump:
+        try:
+            f, pumps, brent = pump_follows(con)
+        except FollowsUnavailable as exc:
+            print(f"follows: {exc}", file=sys.stderr)
+            return 1
+        for line in describe_follows(f.events, f.kinds, f.cells, f.order, f.noun):
+            print(line)
+        if args.each:
+            print()
+            for line in pump_each(f.events, f.kinds, pumps, brent):
+                print(line)
+        return 0
     if args.mortgage:
         try:
             f, readings = mortgage_follows(con)
@@ -5649,7 +5743,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_follows.add_argument(
         "--each",
         action="store_true",
-        help="with --mortgage, a line per decision: its key reading and each span's end",
+        help="with --mortgage or --pump, a line per event: its key reading and each span's end",
+    )
+    p_follows.add_argument(
+        "--pump",
+        action="store_true",
+        help="step 85: US petrol and diesel prices over the week, month and quarter (OPEC only)",
     )
     p_follows.set_defaults(func=_follows)
 
