@@ -119,4 +119,55 @@ Written 2026-12-06.
   (*right* or *wrong*, empty until Ofgem announces).
 - `ofgem_recount.py` is kept in the evidence file, as step 85's recount is.
 - `tests/test_ofgem_cap.py`. The glossary gains *price cap*, *Ofgem*, *TTF*, *NBP*, *TDCV*,
-  *Energy Price Guarantee* and *cap window*; `docs/schema.md` the two CSVs.
+  *Energy Price Guarantee* and *cap window*; `docs/schema.md` the two CSVs (*amended
+  2026-12-06:* not there, see Results).
+
+## Results
+
+Step 1 measured 2026-12-06 ([evidence](ofgem-cap.txt): the table by `fortuneteller ofgem`, run
+on Yahoo's reply saved that day, and the caps by length, section 1; the recount by
+`ofgem_recount.py`, section 2; window means and two rows' changes by hand, section 3; the seed
+read twice, section 4; the tests, section 5). Step 2, the page, and step 3, the first live guess,
+are not done yet.
+
+**In plain words:** the rule says the next cap goes up when Dutch wholesale gas cost more on
+average in the weeks before an announcement than in the weeks before the previous one, and down
+otherwise. Over the 25 announcements from February 2019 to November 2026 it would have been right
+22 times; saying *up* every time would have been right 15 times. Its three misses were rises of
+the cap while gas had eased by under 10%: February 2019 (cap +10%, gas −9.2%), August 2025 (+2%,
+−8.9%) and November 2025 (+0.2%, −7.6%). Six announcements came after gas moved under 10%; the
+rule missed three of them.
+
+| | Measured | Expected | Verdict |
+| --- | --- | --- | --- |
+| Announcements, graded | 26, 25 | 26, 25 | as expected |
+| Caps by length | 7 of six months, 19 of three | 8 and 18 | **wrong**: the first cap, January to March 2019, lasted three months, so the six-monthly ones were 7 |
+| Right | 22 of 25, chance 0.000078 | at least 20; below 0.01 (19 or more) is better than a coin | better than a coin; held |
+| *Always up* right | 15 | at least 3 fewer than the rule | 7 fewer; held |
+| Each wrong one's gas move | −9.2%, −8.9%, −7.6% | under 10% | held |
+
+`fortuneteller ofgem` prints the counts, the chance and each line's gas move (section 1); the caps
+by length come from the seed by the `awk` line printed there. The wrong count of six-monthly caps
+was arithmetic in the spec, and no verdict rests on it.
+
+- **The seed** holds the 26 caps from 2019-01-01 to 2027-03-31. The announcement day is the date
+  on Ofgem's letter or summary, and the decision's publication date for the first. By hand,
+  2024-01-01's +5% is Ofgem's own, against the previous cap at the new typical use (from the
+  seed's bills it would be +0.3%), and 2022-10-01 is graded on the cap's +80%, not the Energy
+  Price Guarantee (section 3).
+- **Read twice.** *Amended 2026-12-06:* a fresh reader of the 26 documents differed from the seed
+  only on the first row, whose document, a table of charges, gave no date or bill. Its source
+  became Ofgem's decision of 6 November 2018, which gives both, and a second fresh reader, given
+  that one address, matched the seed. So the second reading of row 1 is not the first reader's,
+  as the "done when" had it (section 4).
+- **The recount** equals the code's 26 lines, the 25 graded and the totals. By hand, six window
+  means equal the code's, 2019-02-07's and its first 91-day window among them (sections 2 and 3).
+- **The tests:** `uv run pytest -q tests/test_ofgem_cap.py`, 11 passed (section 5). They also
+  refuse `--next` before its window closes, which the spec did not ask for: a guess then would
+  read a window still open.
+- **The next guess:** Ofgem's next announcement is due 2027-02-23. By the rule, its window runs
+  from 2026-11-26 to 2027-02-15 and is compared with the last window's mean, 82.01 (section 1).
+  `fortuneteller ofgem --next 2027-02-23` writes the guess on any day from 2027-02-16 to
+  2027-02-22.
+- *Amended 2026-12-06:* `docs/schema.md` describes the store's tables only, so the two CSVs'
+  columns stay in Technical details rather than going there.

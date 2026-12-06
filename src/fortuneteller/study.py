@@ -4170,3 +4170,88 @@ def follow_pump(
         for kind in order
         for span in PUMP_SPANS
     ]
+
+
+# Step 86 (docs/steps/ofgem-cap.md): the Ofgem cap and our guess of its direction from TTF.
+OFGEM_CAPS = "ofgem_cap.csv"
+TTF_TICKER = "TTF=F"
+CAP_GAP_DAYS = 8
+CAP_FIRST_WINDOW_DAYS = 91
+
+
+class Cap(NamedTuple):
+    start: date
+    end: date
+    announced: date
+    bill: float
+    change: float | None
+    source: str
+
+
+class CapLine(NamedTuple):
+    announced: date
+    window: tuple[date, date]
+    mean: float
+    previous: float
+    guess: str
+    change: float
+    right: bool
+    always_up_right: bool
+
+
+def read_caps(path: Path) -> list[Cap]:
+    """The caps of ``data/seed/ofgem_cap.csv``, oldest first; the first has no change."""
+    with path.open(newline="") as file:
+        caps = [
+            Cap(
+                date.fromisoformat(row["start"]),
+                date.fromisoformat(row["end"]),
+                date.fromisoformat(row["announced"]),
+                float(row["typical_bill_gbp"]),
+                float(row["change_pct"]) if row["change_pct"] else None,
+                row["source"],
+            )
+            for row in csv.DictReader(file)
+        ]
+    return sorted(caps, key=lambda cap: cap.announced)
+
+
+def cap_window(announced: date, previous: date | None) -> tuple[date, date]:
+    """An announcement's cap window, first and last day: from the day after the previous
+    announcement to 8 days before this one; the first's is the 91 days ending 8 days before it."""
+    last = announced - timedelta(days=CAP_GAP_DAYS)
+    if previous is None:
+        return last - timedelta(days=CAP_FIRST_WINDOW_DAYS - 1), last
+    return previous + timedelta(days=1), last
+
+
+def cap_mean(window: tuple[date, date], ttf: Sequence[DailyClosingPrice]) -> float | None:
+    """TTF's mean close over the window, or None when it has no close."""
+    closes = [c.price for c in ttf if window[0] <= c.day <= window[1]]
+    return sum(closes) / len(closes) if closes else None
+
+
+def cap_guess(mean: float, previous: float) -> str:
+    """*up* when the window's mean is above the previous window's, otherwise *down*."""
+    return "up" if mean > previous else "down"
+
+
+def cap_lines(caps: Sequence[Cap], ttf: Sequence[DailyClosingPrice]) -> list[CapLine]:
+    """The rule's guess for every announcement after the first, graded on Ofgem's stated change;
+    an announcement whose window or previous window has no close is left out."""
+    windows = [
+        cap_window(cap.announced, caps[i - 1].announced if i else None)
+        for i, cap in enumerate(caps)
+    ]
+    lines = []
+    for i in range(1, len(caps)):
+        change = caps[i].change
+        mean, previous = cap_mean(windows[i], ttf), cap_mean(windows[i - 1], ttf)
+        if change is None or mean is None or previous is None:
+            continue
+        guess = cap_guess(mean, previous)
+        right = change > 0 if guess == "up" else change < 0
+        lines.append(
+            CapLine(caps[i].announced, windows[i], mean, previous, guess, change, right, change > 0)
+        )
+    return lines

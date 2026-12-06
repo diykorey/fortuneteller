@@ -1,0 +1,156 @@
+Step 86, the UK's Ofgem price cap: evidence (docs/steps/ofgem-cap.md)
+Measured 2026-12-06, Yahoo's TTF=F reply saved that day (236,775 bytes; last close 2026-12-04).
+
+== 1. The table: uv run fortuneteller ofgem --reply ttf.json
+
+2019-02-07  window 2018-11-07..2019-01-30  mean 23.49  previous 25.86  gas -9.2%  guess down  Ofgem +10%  wrong
+2019-08-07  window 2019-02-08..2019-07-30  mean 13.71  previous 23.49  gas -41.7%  guess down  Ofgem -6%  right
+2020-02-07  window 2019-08-08..2020-01-30  mean 13.66  previous 13.71  gas -0.4%  guess down  Ofgem -1%  right
+2020-08-07  window 2020-02-08..2020-07-30  mean 6.48  previous 13.66  gas -52.5%  guess down  Ofgem -7%  right
+2021-02-05  window 2020-08-08..2021-01-28  mean 14.26  previous 6.48  gas +120.0%  guess up    Ofgem +9%  right
+2021-08-06  window 2021-02-06..2021-07-29  mean 24.42  previous 14.26  gas +71.2%  guess up    Ofgem +12%  right
+2022-02-03  window 2021-08-07..2022-01-26  mean 82.27  previous 24.42  gas +236.9%  guess up    Ofgem +54%  right
+2022-08-26  window 2022-02-04..2022-08-18  mean 125.87  previous 82.27  gas +53.0%  guess up    Ofgem +80%  right
+2022-11-24  window 2022-08-27..2022-11-16  mean 161.89  previous 125.87  gas +28.6%  guess up    Ofgem +21%  right
+2023-02-27  window 2022-11-25..2023-02-19  mean 85.31  previous 161.89  gas -47.3%  guess down  Ofgem -23%  right
+2023-05-26  window 2023-02-28..2023-05-18  mean 41.15  previous 85.31  gas -51.8%  guess down  Ofgem -37%  right
+2023-08-25  window 2023-05-27..2023-08-17  mean 31.31  previous 41.15  gas -23.9%  guess down  Ofgem -7%  right
+2023-11-23  window 2023-08-26..2023-11-15  mean 42.80  previous 31.31  gas +36.7%  guess up    Ofgem +5%  right
+2024-02-23  window 2023-11-24..2024-02-15  mean 32.68  previous 42.80  gas -23.6%  guess down  Ofgem -12%  right
+2024-05-24  window 2024-02-24..2024-05-16  mean 28.21  previous 32.68  gas -13.7%  guess down  Ofgem -7%  right
+2024-08-23  window 2024-05-25..2024-08-15  mean 34.44  previous 28.21  gas +22.1%  guess up    Ofgem +10%  right
+2024-11-22  window 2024-08-24..2024-11-14  mean 39.08  previous 34.44  gas +13.5%  guess up    Ofgem +1.2%  right
+2025-02-25  window 2024-11-23..2025-02-17  mean 48.15  previous 39.08  gas +23.2%  guess up    Ofgem +6.4%  right
+2025-05-23  window 2025-02-26..2025-05-15  mean 37.97  previous 48.15  gas -21.1%  guess down  Ofgem -7%  right
+2025-08-27  window 2025-05-24..2025-08-19  mean 34.61  previous 37.97  gas -8.9%  guess down  Ofgem +2%  wrong
+2025-11-21  window 2025-08-28..2025-11-13  mean 31.98  previous 34.61  gas -7.6%  guess down  Ofgem +0.2%  wrong
+2026-02-25  window 2025-11-22..2026-02-17  mean 31.05  previous 31.98  gas -2.9%  guess down  Ofgem -7%  right
+2026-05-27  window 2026-02-26..2026-05-19  mean 48.00  previous 31.05  gas +54.6%  guess up    Ofgem +13%  right
+2026-08-26  window 2026-05-28..2026-08-18  mean 51.59  previous 48.00  gas +7.5%  guess up    Ofgem +4%  right
+2026-11-25  window 2026-08-27..2026-11-17  mean 82.01  previous 51.59  gas +59.0%  guess up    Ofgem +26%  right
+right 22 of 25 graded; always up right 15; chance 7.8e-05
+
+Each line's gas is the window's mean against the previous window's, in percent. The lines
+whose gas moved less than 10%, from that column:
+2019-02-07 -9.2% wrong; 2020-02-07 -0.4% right; 2025-08-27 -8.9% wrong; 2025-11-21 -7.6% wrong; 2026-02-25 -2.9% right; 2026-08-26 +7.5% right.
+
+The caps by length, from the seed (months from start to end of each row):
+awk -F, 'NR>1 {split($1,a,"-"); split($2,b,"-"); c[(b[1]-a[1])*12+b[2]-a[2]+1]++} END {for (k in c) print k, c[k]}' data/seed/ofgem_cap.csv
+3 months: 19 (the first, 2019-01-01 to 2019-03-31, and the 18 from 2022-10-01)
+6 months: 7
+
+== 2. The recount: python3 -I ofgem_recount.py ttf.json data/seed/ofgem_cap.csv
+
+diff of its 26 lines (25 graded, then the totals) against section 1's: empty. The script,
+with no project code:
+
+"""Step 86's recount (docs/steps/ofgem-cap.md): the rule's lines from Yahoo's saved TTF reply and
+the cap seed, with no project code.
+python3 -I ofgem_recount.py <ttf.json> <data/seed/ofgem_cap.csv>"""
+import csv
+import json
+import sys
+from datetime import date, datetime, timedelta
+from math import comb
+from zoneinfo import ZoneInfo
+
+reply = json.load(open(sys.argv[1]))["chart"]["result"][0]
+zone = ZoneInfo(reply["meta"]["exchangeTimezoneName"])
+closes = {}
+for t, c in zip(reply["timestamp"], reply["indicators"]["quote"][0]["close"]):
+    d = datetime.fromtimestamp(t, zone).date()
+    if c is not None and d.weekday() < 5 and d < date(2026, 12, 6):
+        closes[d] = c
+
+rows = list(csv.DictReader(open(sys.argv[2])))
+days = [date.fromisoformat(r["announced"]) for r in rows]
+
+
+def window(i):
+    last = days[i] - timedelta(days=8)
+    first = days[i - 1] + timedelta(days=1) if i else last - timedelta(days=90)
+    return first, last
+
+
+def mean(w):
+    xs = [c for d, c in closes.items() if w[0] <= d <= w[1]]
+    return sum(xs) / len(xs) if xs else None
+
+
+right = up = n = 0
+for i in range(1, len(rows)):
+    w, m, p = window(i), mean(window(i)), mean(window(i - 1))
+    ch = float(rows[i]["change_pct"])
+    g = "up" if m > p else "down"
+    ok = ch > 0 if g == "up" else ch < 0
+    n, right, up = n + 1, right + ok, up + (ch > 0)
+    print(
+        f"{days[i]}  window {w[0]}..{w[1]}  mean {m:.2f}  previous {p:.2f}"
+        f"  gas {(m / p - 1) * 100:+.1f}%  guess {g:<4}"
+        f"  Ofgem {ch:+g}%  {'right' if ok else 'wrong'}"
+    )
+chance = sum(comb(n, k) for k in range(right, n + 1)) / 2**n
+print(f"right {right} of {n} graded; always up right {up}; chance {chance:.2g}")
+
+== 3. By hand
+
+Window means off the saved reply: each close listed as 'day close' (ttf_days.txt), then, per
+window, awk -v a=FIRST -v b=LAST '$1>=a && $1<=b {s+=$2; n++} END {print n, s/n}' ttf_days.txt:
+
+2018-11-07..2019-01-30  56 closes, first 2018-11-07 last 2019-01-30, mean 23.49
+2022-02-04..2022-08-18  135 closes, first 2022-02-04 last 2022-08-18, mean 125.87
+2022-08-27..2022-11-16  57 closes, first 2022-08-29 last 2022-11-16, mean 161.89
+2026-05-28..2026-08-18  57 closes, first 2026-05-28 last 2026-08-18, mean 51.59
+2026-08-27..2026-11-17  58 closes, first 2026-08-27 last 2026-11-17, mean 82.01
+2018-07-31..2018-10-29  64 closes, first 2018-07-31 last 2018-10-29, mean 25.86
+
+Equal to section 1: 2019-02-07's mean 23.49 and previous 25.86 (the first window, 91 days
+ending 2018-10-29); 2022-08-26's 125.87; 2022-11-24's 161.89; 2026-11-25's 82.01 and
+previous 51.59. No window holds a weekend close: awk reads every day the reply holds.
+
+Two rows' changes off their documents (pdftotext -layout of each row's source):
+- 2024-01-01, the first row after Ofgem's typical use changed: the letter says the cap 'will
+  increase to £1,928 for a typical customer', an increase of £94 (5%) on the previous level.
+  £1,928 less £94 is £1,834, 2023-10-01's level at the new use, not the £1,923 the seed keeps
+  for 2023-10-01 at the old one. The seed's +5 is Ofgem's; computed from the seed's bills it
+  would be +0.3%.
+- 2022-10-01, under the Energy Price Guarantee: the letter says the cap 'has increased by 80%'
+  and will 'increase to £3,549'. The seed keeps 3549 and +80, the cap, not the guarantee's
+  £2,500, and section 1 grades the 2022-08-26 line on +80%.
+
+== 4. The seed, read twice
+
+data/seed/ofgem_cap.csv, 26 rows, written 2026-12-06 from each row's Ofgem document (its
+source column): the cap letters and summaries listed on Ofgem's page 'Energy price cap
+(default tariff) levels', and for the first cap Ofgem's decision of 6 November 2018. The
+announcement day is the date the letter carries ('Date:' at its head), the decision's its
+publication date. Where a document gives two typical-use bases (1 October 2023, 1 July 2026),
+the row takes the one compared with the previous period, with Ofgem's change for it.
+
+A fresh reader, given only the 26 addresses, read each document and wrote its own table;
+compared field by field with the seed (dates equal, numbers equal as numbers):
+
+26 26
+row 1 announced: seed '2018-11-06' reader 'none'
+row 1 typical_bill_gbp: seed '1137' reader 'none'
+row 1 change_pct: seed '' reader 'none'
+
+Row 1's first address was Ofgem's table of the first cap's charges, which has no date, no
+bill and no change; its source became Ofgem's decision overview of 6 November 2018, which
+states both (£1,137 for a typical dual-fuel direct-debit customer). A second fresh reader,
+given that address alone, wrote 2019-01-01, 2019-03-31, 2018-11-06, 1137, none: equal to the
+seed. With it, the two readings differ nowhere. Step 1's 'done when' has one reader read all
+26; the spec's Results says why it was two (amended 2026-12-06).
+
+== 5. The tests: uv run pytest -q tests/test_ofgem_cap.py: 11 passed
+
+9 tests, the refusal run on three days:
+test_a_window_runs_from_the_day_after_the_previous_announcement_to_8_days_before
+test_the_first_window_is_the_91_days_ending_8_days_before
+test_the_guess_is_up_when_the_mean_rises_and_down_when_it_falls_or_is_equal
+test_a_close_on_the_8th_day_before_is_read_and_one_after_it_is_not
+test_an_unchanged_cap_is_wrong_for_the_rule_and_for_always_up
+test_a_window_with_no_close_leaves_its_announcement_out
+test_next_is_refused_on_or_after_the_announcement_or_before_its_window_closes
+test_next_writes_one_guess_and_a_second_run_writes_nothing_new
+test_the_seed_holds_every_cap_from_2019_with_ofgems_addresses
