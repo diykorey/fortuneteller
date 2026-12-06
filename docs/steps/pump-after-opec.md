@@ -116,7 +116,11 @@ shown under the United States and All; at 390 and 1280 px, light and dark, no ov
 under the other countries; a fresh no-finance reader answered rightly that the announcements did
 not tell what pump prices did next, and named as unclear what traders expected, the size of
 *barely moved*, which twelve cases, the 56 against 77 and why 1 in 100; the owner approved the
-words.
+words. *Amended 2026-12-06,* the owner choosing to fix them: the words now say what traders
+expected, name the twelve cases, give *changed very little* as the smallest third of weekly
+changes, leave those out of the 56, and say that among twelve cases one passes 5 in 100 by luck
+nearly 1 time in 2; two more fresh readers' gaps were fixed the same way, and the layout
+re-checked at 390 and 1280 px, light and dark, with no overflow.
 
 **In plain words:** after OPEC+ announcements the oil market read as less oil or as more, US
 petrol and diesel prices went up, stayed about the same or went down over the next week, month
