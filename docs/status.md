@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 85: US pump prices after OPEC+ decisions** ([the spec](steps/pump-after-opec.md)),
+done 2026-12-06. EIA's weekly petrol and diesel prices after 147 and 134 OPEC+ announcements: no
+kind, span or fuel gives an answer, diesel's week after *oil up* closest (34 of 56 moves up,
+chance 0.052). Shown on the page's US part.
+
 **Step 84: the 30-year mortgage rate after Fed decisions** ([the spec](steps/mortgage-after-fed.md)),
 done 2026-12-06. Freddie Mac's weekly rate after 276 Fed decisions since 1994: no kind and span
 gives an answer, holds over a week closest (74 of 115 moves down, chance 0.023). Shown on the
@@ -147,10 +152,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 85: US pump prices after OPEC+ decisions** ([the spec](steps/pump-after-opec.md)):
-  EIA's weekly petrol and diesel prices over the week, month and quarter after each OPEC+
-  announcement. Chosen 2026-12-04 by the owner, split 2026-12-06. Step 1 done: no cell answers,
-  diesel's week after *oil up* closest (chance 0.052). Next: step 2, the page.
+- **Step 86: the UK's Ofgem price cap**: the cap on household energy bills as a scheduled
+  event. Chosen 2026-12-04 by the owner, split 2026-12-06. Next: the spec.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
@@ -270,8 +273,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 86, the UK's Ofgem price cap; then German pump prices, the owner making Tankerkönig's free
-key ([why](decisions.md#2026-12-06-fuel-and-heating-in-three-steps-by-the-owner)); then
+German pump prices, the owner making Tankerkönig's free key
+([why](decisions.md#2026-12-06-fuel-and-heating-in-three-steps-by-the-owner)); then
 chocolate, sugar and orange juice, the fourth of the six domains
 ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
