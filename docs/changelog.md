@@ -6,6 +6,8 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-06 | Step 85, step 1: US pump prices after OPEC+ announcements, by `follows --event opec --pump`; no cell answers, diesel's week after *oil up* closest (chance 0.052); recount equal on 338 lines | [#589](https://github.com/diykorey/fortuneteller/pull/589) |
+| 2026-12-06 | Step 85's spec: US pump prices after OPEC+ decisions, from the first reading after Brent's reaction close; fuel and heating split in three steps | [#588](https://github.com/diykorey/fortuneteller/pull/588) |
 | 2026-12-06 | Step 84, step 2 and done: the mortgage rate after Fed decisions on the page's US part, saying the decisions did not tell where it went next | [#587](https://github.com/diykorey/fortuneteller/pull/587) |
 | 2026-12-05 | Step 84, step 1: the 30-year mortgage rate after Fed decisions, by `follows --mortgage`; no kind and span gives an answer, holds over a week closest (chance 0.023); recount equal for all 276 decisions | [#583](https://github.com/diykorey/fortuneteller/pull/583) |
 | 2026-12-05 | Step 84's spec: the 30-year mortgage rate after Fed decisions, counted in weekly readings from the first after each decision | [#582](https://github.com/diykorey/fortuneteller/pull/582) |

@@ -4046,14 +4046,14 @@ MORTGAGE_SERIES = "MORTGAGE30US"
 MORTGAGE = "mortgage 30y"
 MORTGAGE_SPANS = {"week": 1, "month": 4, "quarter": 13, "year": 52}
 MORTGAGE_LONG = ("quarter", "year")
-# Two readings more than this many days apart are a hole: a week missed.
-MORTGAGE_GAP_DAYS = 10
-# The placebo moves each key by two readings, two weeks as part 1's 10 closes are.
-MORTGAGE_PLACEBO_SHIFT = 2
+# On a weekly series (steps 84 and 85): two readings more than this many days apart are a hole, a
+# week missed; the placebo moves each key by two readings, two weeks as part 1's 10 closes are.
+WEEKLY_GAP_DAYS = 10
+WEEKLY_PLACEBO_SHIFT = 2
 
 
 def key_reading(readings: Sequence[DailyClosingPrice], day: date) -> int | None:
-    """The index of a decision's key reading: the first dated after ``day``."""
+    """The index of an event's key reading: the first dated after ``day``."""
     i = bisect_right(readings, day, key=lambda r: r.day)
     return i if i < len(readings) else None
 
@@ -4064,6 +4064,50 @@ def decision_day(event: EventInstance) -> date:
     return event.event_ts.replace(tzinfo=UTC).astimezone(NEW_YORK).date()
 
 
+def follow_weekly(
+    afters: Sequence[tuple[date, str]],
+    readings: Sequence[DailyClosingPrice],
+    unit: str,
+    spans: Mapping[str, int],
+    order: Sequence[str],
+    long: Sequence[str] = (),
+) -> dict[str, dict[str, Follow]]:
+    """A record per span and kind on a weekly series: each event, given as the day its key reading
+    comes after and its kind, oldest first, runs from its key reading to the reading the span's
+    length later; an event before the series' first reading is left out, and one whose key reading
+    comes after a hole in the readings is a hole. Over the ``long`` spans each Fed cycle is also
+    counted once."""
+    # follow_market reads a span from the reading before the day it is given to the reading c on
+    # from the first on or after it, so it is given the day after the key reading.
+    decisions = []
+    for after, kind in afters:
+        k = key_reading(readings, after)
+        if after < readings[0].day:
+            day = readings[0].day
+        elif k is None:
+            day = date.max
+        elif k > 0 and (readings[k].day - readings[k - 1].day).days > WEEKLY_GAP_DAYS:
+            # Given the key reading's own day, follow_market finds the hole before it.
+            day = readings[k].day
+        else:
+            day = readings[k].day + timedelta(days=1)
+        decisions.append((day, kind))
+    cycles = fed_cycles([kind for _, kind in decisions]) if long else None
+    return {
+        span: follow_market(
+            decisions,
+            readings,
+            unit,
+            c,
+            order,
+            cycles=cycles if span in long else None,
+            gap=WEEKLY_GAP_DAYS,
+            shift=WEEKLY_PLACEBO_SHIFT,
+        )
+        for span, c in spans.items()
+    }
+
+
 def follow_mortgage(
     events: Sequence[EventInstance],
     kinds: Mapping[int, str],
@@ -4071,30 +4115,58 @@ def follow_mortgage(
     readings: Sequence[DailyClosingPrice],
 ) -> list[tuple[str, str, str, Follow]]:
     """A record per kind and span on the mortgage rate: each decision's spans run from its key
-    reading to the reading 1, 4, 13 or 52 later; over the quarter and the year each cycle is also
-    counted once."""
+    reading, the first after its day, to the reading 1, 4, 13 or 52 later; over the quarter and the
+    year each cycle is also counted once."""
     kept = sorted((e for e in events if e.event_id in kinds), key=decision_day)
-    # follow_market reads a span from the reading before the day it is given to the reading c on
-    # from the first on or after it, so it is given the day after the key reading.
-    decisions = []
-    for e in kept:
-        k = key_reading(readings, decision_day(e))
-        day = readings[k].day + timedelta(days=1) if k is not None else date.max
-        decisions.append((day, kinds[e.event_id]))
-    cycles = fed_cycles([kind for _, kind in decisions])
-    by_span = {
-        span: follow_market(
-            decisions,
-            readings,
-            "bps",
-            c,
-            order,
-            cycles=cycles if span in MORTGAGE_LONG else None,
-            gap=MORTGAGE_GAP_DAYS,
-            shift=MORTGAGE_PLACEBO_SHIFT,
-        )
-        for span, c in MORTGAGE_SPANS.items()
-    }
+    afters = [(decision_day(e), kinds[e.event_id]) for e in kept]
+    by_span = follow_weekly(afters, readings, "bps", MORTGAGE_SPANS, order, MORTGAGE_LONG)
     return [
         (kind, span, MORTGAGE, by_span[span][kind]) for kind in order for span in MORTGAGE_SPANS
+    ]
+
+
+# Step 85 (docs/steps/pump-after-opec.md): EIA's weekly US pump prices after OPEC+ announcements,
+# by part 1's rules counted in weekly readings, from the first reading after Brent's reaction close.
+
+PUMP_SERIES = {"petrol": "GASREGW", "diesel": "GASDESW"}
+PUMP_SPANS = {"week": 1, "month": 4, "quarter": 13}
+
+
+def opec_reaction_day(event: EventInstance, brent: Sequence[DailyClosingPrice]) -> date | None:
+    """The day of Brent's reaction close, the close that reads an announcement's kind; before
+    Brent's first stored close, the first weekday on or after its reaction day (step 85, amended
+    2026-12-06); ``None`` with no close nearby."""
+    reaction = first_reaction_day(event, KIND_SERIES)
+    if not brent or reaction < brent[0].day:
+        while reaction.weekday() >= 5:
+            reaction += timedelta(days=1)
+        return reaction
+    pair = closing_price_before_after(brent, reaction)
+    return None if isinstance(pair, str) else pair[1].day
+
+
+def follow_pump(
+    events: Sequence[EventInstance],
+    kinds: Mapping[int, str],
+    order: Sequence[str],
+    brent: Sequence[DailyClosingPrice],
+    readings: Mapping[str, Sequence[DailyClosingPrice]],
+) -> list[tuple[str, str, str, Follow]]:
+    """A record per kind, span and pump price: each announcement's spans run from its key reading,
+    the first after its reaction close's day, to the reading 1, 4 or 13 later; an announcement with
+    no reaction close is left out."""
+    afters = sorted(
+        (day, kinds[e.event_id])
+        for e in events
+        if e.event_id in kinds and (day := opec_reaction_day(e, brent)) is not None
+    )
+    by_market = {
+        market: follow_weekly(afters, series, "pct", PUMP_SPANS, order)
+        for market, series in readings.items()
+    }
+    return [
+        (kind, span, market, by_market[market][span][kind])
+        for market in readings
+        for kind in order
+        for span in PUMP_SPANS
     ]
