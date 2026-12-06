@@ -149,7 +149,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 - **Step 85: US pump prices after OPEC+ decisions** ([the spec](steps/pump-after-opec.md)):
   EIA's weekly petrol and diesel prices over the week, month and quarter after each OPEC+
-  announcement. Chosen 2026-12-04 by the owner, split 2026-12-06. Spec written.
+  announcement. Chosen 2026-12-04 by the owner, split 2026-12-06. Step 1 done: no cell answers,
+  diesel's week after *oil up* closest (chance 0.052). Next: step 2, the page.
 - **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
   source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
   Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two

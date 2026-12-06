@@ -97,8 +97,8 @@ def test_a_14_day_gap_is_a_hole_and_a_holiday_reading_dated_wednesday_is_not() -
     del readings[20]
 
     # when the spans of 1 and 4 readings are found with the weekly gap
-    week = study.span_moves(readings, "bps", 1, study.MORTGAGE_GAP_DAYS)
-    month = study.span_moves(readings, "bps", 4, study.MORTGAGE_GAP_DAYS)
+    week = study.span_moves(readings, "bps", 1, study.WEEKLY_GAP_DAYS)
+    month = study.span_moves(readings, "bps", 4, study.WEEKLY_GAP_DAYS)
 
     # then the holiday reading's spans are kept and those across the missing week are not
     assert readings[3].day in week and readings[4].day in week
