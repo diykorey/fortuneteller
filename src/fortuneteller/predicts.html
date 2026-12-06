@@ -259,6 +259,26 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
         Luck alone would give that many falls about 2 times in 100; a link on this page must beat
         luck by more, under 1 time in 100.</li></ul>
       </section>
+      <section id="pump" class="basket" hidden>
+        <h2>Pump prices after OPEC+</h2>
+        <p class="hint">OPEC+, the group of oil-exporting countries (OPEC until Russia and others
+        joined it in 2016), announces several times a year how much oil its members will pump. On
+        the day, oil traders read each announcement as less oil than they expected, and oil prices
+        rise, or as more, and they fall. Does that tell what petrol and diesel will cost at US
+        pumps? We checked the 147 announcements since 1990 for petrol, and the 134 since 1994 for
+        diesel, when the US government's weekly average pump prices for each begin. Each one is
+        counted from the first weekly price taken after that day's oil prices were in, usually the
+        next Monday.</p>
+        <ul class="said"><li><b>No.</b> After both kinds of announcement, petrol and diesel went up,
+        barely moved or went down over the next week, month and three months about as they do over
+        any week, month or three months: no difference was bigger than luck could give. The
+        closest of the twelve cases checked: in the week after an announcement read as less oil,
+        diesel rose 34 times, fell 22 times and barely moved 21 times. Of the 56 weeks it moved, it
+        rose in 34, or 61 in 100, where over all weeks it rose in about 49 in 100. Luck alone would
+        give that many rises about 5 times in 100. Because this page checks many cases, a few would
+        pass a 5-in-100 bar by luck alone, so a link here must beat luck by more: under 1 time in
+        100.</li></ul>
+      </section>
       <section id="basket" class="basket" hidden>
         <h2>The food basket</h2>
         <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
@@ -832,10 +852,11 @@ const build = (p, tag) => {
     return !box.hidden;
   }
   // Step 84, the mortgage rate after the Fed's decisions: under the US and All.
+  // Step 85, US pump prices after OPEC+'s announcements: likewise.
   function drawMortgage(region) {
-    const box = document.getElementById('mortgage');
-    box.hidden = region !== 'all' && region !== 'us';
-    return !box.hidden;
+    const shown = region === 'all' || region === 'us';
+    ['mortgage', 'pump'].forEach((id) => { document.getElementById(id).hidden = !shown; });
+    return shown;
   }
   // The food basket's countries under the region's chip, or all of them under All.
   function drawBasket(region) {
