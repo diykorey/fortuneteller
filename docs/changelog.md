@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-06 | Step 86, step 2: the UK's energy price cap on the page's UK part, now and next, and when our guess of the next comes | [#594](https://github.com/diykorey/fortuneteller/pull/594) |
 | 2026-12-06 | Step 86, step 1: the Ofgem cap's 26 periods in `data/seed/ofgem_cap.csv` and `fortuneteller ofgem`; the gas rule right on 22 of 25 announcements, *always up* 15; recount equal on 26 lines | [#593](https://github.com/diykorey/fortuneteller/pull/593) |
 | 2026-12-06 | Step 85's page words made plainer after a fresh reader's gaps: what traders expected, the twelve cases, *changed very little*, why 1 in 100 | [#592](https://github.com/diykorey/fortuneteller/pull/592) |
 | 2026-12-06 | Step 86's spec: the UK's Ofgem price cap on the page and *our guess* of its next direction from wholesale gas | [#591](https://github.com/diykorey/fortuneteller/pull/591) |
