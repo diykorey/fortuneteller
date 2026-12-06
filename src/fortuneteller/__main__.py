@@ -932,7 +932,8 @@ def _ofgem(args: argparse.Namespace) -> int:
     for line in lines:
         print(
             f"{line.announced}  window {line.window[0]}..{line.window[1]}  mean {line.mean:.2f}"
-            f"  previous {line.previous:.2f}  guess {line.guess:<4}  Ofgem {line.change:+g}%"
+            f"  previous {line.previous:.2f}  gas {(line.mean / line.previous - 1) * 100:+.1f}%"
+            f"  guess {line.guess:<4}  Ofgem {line.change:+g}%"
             f"  {'right' if line.right else 'wrong'}"
         )
     right = sum(line.right for line in lines)
