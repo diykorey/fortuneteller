@@ -6,7 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
-| 2026-12-06 | Step 84, step 2 and done: the mortgage rate after Fed decisions on the page's US part, saying the decisions did not tell where it went next | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-06 | Step 84, step 2 and done: the mortgage rate after Fed decisions on the page's US part, saying the decisions did not tell where it went next | [#587](https://github.com/diykorey/fortuneteller/pull/587) |
 | 2026-12-05 | Step 84, step 1: the 30-year mortgage rate after Fed decisions, by `follows --mortgage`; no kind and span gives an answer, holds over a week closest (chance 0.023); recount equal for all 276 decisions | [#583](https://github.com/diykorey/fortuneteller/pull/583) |
 | 2026-12-05 | Step 84's spec: the 30-year mortgage rate after Fed decisions, counted in weekly readings from the first after each decision | [#582](https://github.com/diykorey/fortuneteller/pull/582) |
 | 2026-12-05 | Step 83, step 3 and done: the five sayings on the page's US part, each with how often it came true against chance and its verdict | [#581](https://github.com/diykorey/fortuneteller/pull/581) |
