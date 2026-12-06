@@ -42,6 +42,15 @@ long scroll and the record is on a second page; a viewer could not see by countr
 glance how many guesses came true. **Retires:** the separate stats page, which links to the new
 tab. **Where:** [step 80](steps/new-page.md).
 
+## 2026-12-06: Fuel and heating in three steps, by the owner
+
+**What:** the third domain of 2026-12-04, what people pay for fuel and heating, goes as three
+steps: US pump prices for petrol and diesel after OPEC+ decisions (step 85), then the UK's Ofgem
+price cap (step 86), then German pump prices from Tankerkönig in a later step, its free key to be
+made by the owner then. Chosen over all three in one step, or the US alone. **Why:** one flow or
+one set of markets per pull request, and no account is needed for the first two. **Retires:**
+nothing. **Where:** [step 85](steps/pump-after-opec.md).
+
 ## 2026-12-04: Six domains viewers feel, after Open Prices and China, by the owner
 
 **What:** after Open Prices and China's kinds of food, six domains, one step each and in this
