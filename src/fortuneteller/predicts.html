@@ -243,6 +243,22 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
         well less than once in 100 tries.</p>
         <ul class="said"></ul>
       </section>
+      <section id="mortgage" class="basket" hidden>
+        <h2>Mortgage rates after the Fed</h2>
+        <p class="hint">The Federal Reserve, the US central bank, decides at its eight meetings a
+        year, and sometimes between them, whether to cut its interest rate, hold it or raise it.
+        Does that decision tell where the interest rate on a 30-year home loan goes next? We checked
+        every decision from 1994 to October 2026, 276 in all, against the average 30-year mortgage
+        rate that Freddie Mac, a company that buys US home loans, publishes every Thursday.</p>
+        <ul class="said"><li><b>No.</b> After cuts (40 of them), holds (184) and raises (52)
+        alike, the mortgage rate went up, barely moved or went down over the next week, month, three
+        months and year about as it does over any week, month, three months or year: no difference
+        was bigger than luck could give. The closest case: in the week after the Fed held its rate,
+        the mortgage rate fell 74 times, rose 41 times and barely moved 69 times. Of the weeks it
+        moved, it fell in 64 of 100, where over all weeks since 1994 it fell in about 55 of 100.
+        Luck alone would give that many falls about 2 times in 100; a link on this page must beat
+        luck by more, under 1 time in 100.</li></ul>
+      </section>
       <section id="basket" class="basket" hidden>
         <h2>The food basket</h2>
         <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
@@ -642,7 +658,8 @@ const build = (p, tag) => {
     document.getElementById('stated').replaceChildren(...stated.map((p) => build(p, 'li')));
     const basketShown = drawBasket(state.region);
     const sayingsShown = drawSayings(state.region);
-    document.getElementById('thisyear').hidden = !stated.length && !basketShown && !sayingsShown;
+    const mortgageShown = drawMortgage(state.region);
+    document.getElementById('thisyear').hidden = !stated.length && !basketShown && !sayingsShown && !mortgageShown;
     drawHistory(name);
     drawStats(name);
   };
@@ -812,6 +829,12 @@ const build = (p, tag) => {
   function drawSayings(region) {
     const box = document.getElementById('sayings');
     box.hidden = !sayings.length || (region !== 'all' && region !== 'us');
+    return !box.hidden;
+  }
+  // Step 84, the mortgage rate after the Fed's decisions: under the US and All.
+  function drawMortgage(region) {
+    const box = document.getElementById('mortgage');
+    box.hidden = region !== 'all' && region !== 'us';
     return !box.hidden;
   }
   // The food basket's countries under the region's chip, or all of them under All.
