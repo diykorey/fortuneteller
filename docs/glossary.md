@@ -613,7 +613,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   hit rates count only these, since a tiny surprise has no direction worth grading.
 - **Placebo** — the same test run with each event's key close moved away (10 closes earlier and
   10 later, or a span's length if longer), so an answer the period alone would give is caught
-  ([what follows](steps/what-follows.md)).
+  ([what follows](steps/what-follows.md)). *Amended 2026-12-06*: on a weekly series, 2 readings
+  ([step 84](steps/mortgage-after-fed.md), [step 85](steps/pump-after-opec.md)).
 - **Open link** — in rung 2, an event × market link allowed to predict at a release because it
   passes the surprise test on earlier releases; a closed link stays silent.
 - **Payroll model** — the jobs report's free forecast, the `payroll_model` expectation source
@@ -981,7 +982,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   the news. Not a *graduation trigger*.
 - **Key reading** — *added 2026-12-05* ([step 84](steps/mortgage-after-fed.md)): for a weekly
   series, the first reading dated after an event's day; its spans run from it, as a daily
-  market's run from its close before.
+  market's run from its close before. *Amended 2026-12-06* ([step 85](steps/pump-after-opec.md)):
+  for OPEC+, the first reading dated after Brent's reaction close's day, after the kind is known.
 - **Saying** — *added 2026-12-05* ([step 83](steps/market-sayings.md)): an old market saying
   graded on the S&P 500's closes each year: the *Santa Claus rally* (the last 5 trading days of
   December and the first 2 of January rise), the *January barometer* (February to December goes
