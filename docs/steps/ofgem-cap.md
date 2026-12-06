@@ -120,3 +120,42 @@ Written 2026-12-06.
 - `ofgem_recount.py` is kept in the evidence file, as step 85's recount is.
 - `tests/test_ofgem_cap.py`. The glossary gains *price cap*, *Ofgem*, *TTF*, *NBP*, *TDCV*,
   *Energy Price Guarantee* and *cap window*; `docs/schema.md` the two CSVs.
+
+## Results
+
+Step 1 measured 2026-12-06 ([evidence](ofgem-cap.txt): the table by `fortuneteller ofgem`, run
+on Yahoo's reply saved that day, section 1; the recount by `ofgem_recount.py`, section 2; window
+means by hand, section 3; the seed read twice, section 4; the tests, section 5). Step 2, the page,
+and step 3, the first live guess, are not done yet.
+
+**In plain words:** the rule says the next cap goes up when Dutch wholesale gas cost more on
+average while Ofgem was counting than it did before the previous announcement, and down
+otherwise. Over the 25 announcements from February 2019 to November 2026 it would have been right
+22 times; saying *up* every time would have been right 15 times. Its three misses were small
+rises of the cap while gas had eased a little: February 2019 (cap +10%, gas −9.2%), August 2025
+(+2%, −8.8%) and November 2025 (+0.2%, −7.6%). This is mostly the formula showing through, not
+foresight: Ofgem sets the cap from wholesale prices.
+
+| | Rule | Expected | Verdict |
+| --- | --- | --- | --- |
+| Announcements, graded | 26, 25 | 26, 25 | as expected |
+| Right | 22 of 25, chance 0.000078 | at least 20; below 0.01 is better than a coin (19 or more) | better than a coin; held |
+| *Always up* right | 15 | at least 3 fewer than the rule | 7 fewer; held |
+| Each wrong one's gas move | −9.2%, −8.8%, −7.6% | under 10% | held |
+
+All four numbers are printed by `fortuneteller ofgem` (its last line, and each line's means).
+Under 10% is not where the rule is always wrong: six announcements had means within 10% of each
+other, three wrong and three right (section 1).
+
+- **The seed** holds the 26 caps from 2019-01-01 to 2027-03-31. A fresh reader of the 26
+  documents differed from it only on the first row, whose document gave no date or bill. Its
+  source became Ofgem's decision of 6 November 2018, which gives both, and a second fresh
+  reader matched it (section 4). The announcement day is the date on Ofgem's letter or summary,
+  and the decision's publication date for the first. *Amended 2026-12-06:* `docs/schema.md`
+  describes the store's tables only, so the two CSVs' columns stay in Technical details above
+  rather than going there.
+- **The recount** equals the code's 26 lines; by hand, six window means equal the code's,
+  2019-02-07's and its first 91-day window among them (sections 2 and 3).
+- **The next guess:** Ofgem's next announcement is due 2027-02-23. Its window runs from
+  2026-11-26 to 2027-02-15 and is compared with the last window's mean, 82.01. `fortuneteller
+  ofgem --next 2027-02-23` writes the guess on any day from 2027-02-16 to 2027-02-22.
