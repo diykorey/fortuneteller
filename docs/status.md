@@ -169,6 +169,11 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 90: cocoa, sugar and orange juice futures after events**
+  ([the spec](steps/softs-after-events.md)): the front month over the day and the week after
+  Florida's orange forecasts, hurricanes and freezes and the world crop reports, each span holding
+  a roll left out. The way chosen 2026-12-07 by the owner. Next: step 1, the probe of the event
+  lists, the series and their rolls.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
