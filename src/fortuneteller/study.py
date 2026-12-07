@@ -4178,6 +4178,43 @@ def follow_pump(
     ]
 
 
+# Step 91 (docs/steps/germany-pump-after-opec.md): Germany's pump prices from the EU's Weekly Oil
+# Bulletin, each Monday's average, by step 85's rules.
+
+DE_PUMP = "de_pump.csv"
+TAX_STEPS = frozenset(
+    {
+        date(2007, 1, 1),
+        date(2020, 7, 1),
+        date(2021, 1, 1),
+        date(2022, 1, 1),
+        date(2022, 6, 1),
+        date(2022, 9, 1),
+        date(2024, 1, 1),
+        date(2025, 1, 1),
+        date(2026, 1, 1),
+    }
+)
+
+
+def de_pump_readings(seed_dir: Path, net: bool = False) -> dict[str, list[DailyClosingPrice]]:
+    """Germany's petrol and diesel readings from the seed, with taxes or, with ``net``, without."""
+    suffix = "_net" if net else ""
+    with (seed_dir / DE_PUMP).open() as f:
+        rows = list(csv.DictReader(f))
+    return {
+        fuel: [
+            DailyClosingPrice(date.fromisoformat(r["day"]), float(r[fuel + suffix])) for r in rows
+        ]
+        for fuel in ("petrol", "diesel")
+    }
+
+
+def holds_tax_step(start: date, end: date) -> bool:
+    """Whether a span from one reading to a later one holds a German tax step."""
+    return any(start < step <= end for step in TAX_STEPS)
+
+
 # Step 86 (docs/steps/ofgem-cap.md): the Ofgem cap and our guess of its direction from TTF.
 OFGEM_CAPS = "ofgem_cap.csv"
 TTF_TICKER = "TTF=F"
