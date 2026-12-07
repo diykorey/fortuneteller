@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-07 | Step 90's spec: cocoa, sugar and orange juice futures after Florida's orange forecasts, hurricanes and freezes and the crop reports, from the front month with roll spans left out | [#605](https://github.com/diykorey/fortuneteller/pull/605) |
 | 2026-12-07 | Step 89, step 1: the probe; no free per-contract prices for cocoa, sugar or orange juice, the step stops as not buildable from free data | [#604](https://github.com/diykorey/fortuneteller/pull/604) |
 | 2026-12-07 | Step 89's spec: cocoa, sugar and orange juice futures' seasons, opening with a probe for free per-contract prices | [#603](https://github.com/diykorey/fortuneteller/pull/603) |
 | 2026-12-07 | Step 88, step 2: chocolate, sugar and orange juice on the Studies tab, under the US and All | [#602](https://github.com/diykorey/fortuneteller/pull/602) |
