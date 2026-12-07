@@ -139,7 +139,8 @@ no-finance readers each answered for every pair as Results says: sugar and juice
 too few years, and why; *always up* as the guess that prices rise every year. The first's gaps
 (US raw sugar beside world prices, "no" read as prices not rising, which year follows which, why
 30) and the second's (sugar's count beside *always up*'s, "rarer by luck", 30 of what) were fixed
-in the words; each reader's text is in section 5.
+in the words; each reader's text is in section 5. The owner approved the words on 2026-12-07,
+printed in full in the console.
 
 Step 1 measured 2026-12-07 ([evidence](shop-after-world.txt): the table by `fortuneteller
 shop-after-world --replies` on FRED's replies saved that day, section 1; the recount by
