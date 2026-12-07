@@ -352,6 +352,26 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
         forecast from it.</li>
       </ul>
     </section>
+    <section id="depump" class="basket" hidden>
+      <h2>German pump prices after OPEC+</h2>
+      <p class="hint">OPEC+, the group of oil-exporting countries, announces several times a year
+      how much oil its members will pump. On the day, oil traders judge whether it means less oil
+      for sale than they had expected (then oil prices rise) or more (then they fall). Does that
+      tell what petrol and diesel will cost at German pumps? We checked the 92 announcements since
+      2005, when the European Commission's weekly record of German pump prices begins: each
+      Monday's average over the country's petrol stations, taxes included. For each, we start from
+      the first Monday after oil traders had reacted.</p>
+      <ul class="said"><li><b>No.</b> We checked twelve cases: two kinds of announcement (54 that
+      oil traders read as less oil, 38 as more oil), two fuels, and three spans of time (the next
+      week, month and three months). For each case we counted how often prices went up, went down
+      or barely moved, and compared that with any span of the same length. In none was the
+      difference bigger than luck could explain. The closest case: of the 31 less-oil
+      announcements we could use for a month (the other 23 overlapped an earlier one or ran across
+      a Christmas or Easter break in the weekly record), petrol barely moved, among the smallest third of monthly changes,
+      after 17, where about 1 month in 3 does. Luck alone would give that about 11 times in 1,000,
+      a little more often than the 1 time in 100 we allow, so it does not count; and when you
+      check twelve cases, one of them looking that good by luck is not rare.</li></ul>
+    </section>
     <section id="ofgem" class="basket" hidden>
       <h2>The UK's energy price cap</h2>
       <p class="hint">Ofgem, Britain's energy regulator, limits what suppliers may charge most
@@ -826,7 +846,8 @@ const build = (p, tag) => {
     });
     const name = REGION_LIST.find((r) => r[0] === state.region)[1];
     drawToday(front, name);
-    const shown = [drawSayings(state.region), drawMortgage(state.region), drawOfgem(state.region),
+    const shown = [drawSayings(state.region), drawMortgage(state.region), drawGermanyPump(state.region),
+      drawOfgem(state.region),
       drawBasket(state.region)].some(Boolean);
     const none = document.getElementById('nostudies');
     none.hidden = shown;
@@ -1019,6 +1040,12 @@ const build = (p, tag) => {
   function drawMortgage(region) {
     const shown = region === 'all' || region === 'us';
     ['mortgage', 'pump', 'sweets', 'softs'].forEach((id) => { document.getElementById(id).hidden = !shown; });
+    return shown;
+  }
+  // Step 91, German pump prices after OPEC+: under Germany and All.
+  function drawGermanyPump(region) {
+    const shown = region === 'all' || region === 'germany';
+    document.getElementById('depump').hidden = !shown;
     return shown;
   }
   // Step 86, the UK's energy price cap and our guess of the next: under the UK and All.

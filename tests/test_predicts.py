@@ -503,6 +503,7 @@ STUDIES = {
     "pump": "Pump prices after OPEC+",
     "sweets": "Chocolate, sugar and orange juice",
     "softs": "Orange juice and sugar after the news",
+    "depump": "German pump prices after OPEC+",
     "ofgem": "The UK's energy price cap",
     "basket": "The food basket",
 }
@@ -540,9 +541,10 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
         )
 
     everything, us, uk, japan = page("all"), page("us"), page("uk"), page("japan")
+    germany = page("germany")
 
-    # then All has the seven, the US its six, the UK the cap and its basket, Japan none and says
-    # so; no Today holds one; and no sideways scroll
+    # then All has the eight, the US its six, Germany its pump prices, the UK the cap and its
+    # basket, Japan none and says so; no Today holds one; and no sideways scroll
     assert all(_shown(everything, s) for s in STUDIES)
     assert [s for s in STUDIES if _shown(us, s)] == [
         "sayings",
@@ -553,6 +555,7 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
         "basket",
     ]
     assert [s for s in STUDIES if _shown(uk, s)] == ["ofgem", "basket"]
+    assert "depump" in [s for s in STUDIES if _shown(germany, s)]
     assert not any(_shown(japan, s) for s in STUDIES)
     assert "No studies for Japan yet." in _text(japan, 'id="studies"', 'id="stats"')
     assert 'data-display="none"' in everything and 'data-display="block"' in japan
