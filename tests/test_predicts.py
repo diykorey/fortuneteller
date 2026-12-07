@@ -543,7 +543,13 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
     # then All has the six, the US its five, the UK the cap and its basket, Japan none and says
     # so; no Today holds one; and no sideways scroll
     assert all(_shown(everything, s) for s in STUDIES)
-    assert [s for s in STUDIES if _shown(us, s)] == ["sayings", "mortgage", "pump", "sweets", "basket"]
+    assert [s for s in STUDIES if _shown(us, s)] == [
+        "sayings",
+        "mortgage",
+        "pump",
+        "sweets",
+        "basket",
+    ]
     assert [s for s in STUDIES if _shown(uk, s)] == ["ofgem", "basket"]
     assert not any(_shown(japan, s) for s in STUDIES)
     assert "No studies for Japan yet." in _text(japan, 'id="studies"', 'id="stats"')
