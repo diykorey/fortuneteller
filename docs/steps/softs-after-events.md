@@ -123,10 +123,10 @@ Written 2026-12-07.
      and October), and some reports are missing or give maturity only (October 2013, November
      2023, October 2025). Each season's forecasts are those NASS published, so "the season's
      previous one" is the previous published forecast, whatever its month. The arithmetic stays
-     about 250 since 2000. NASS's "12 noon" is read as 12:00 New York, before orange juice's
+     about 250 since 2000, an estimate from the archive's file lists, not a count. NASS's "12 noon" is read as 12:00 New York, before orange juice's
      14:00 close, so a forecast reacts on its own day.
   2. *Sugar:* the free circulars start in May 2007 (ESMIS to May 2025; FAS's own site since), so
-     about 40 reports, about 20 a kind: *too few* walk-forward, and the day can answer only with
+     about 40 reports (estimated from the file lists): *too few* walk-forward for either kind, and the day can answer only with
      10 or more of a kind. No release hour is printed; 12:00 New York, USDA's custom, is used.
      **Known miss:** a circular released after sugar's 13:00 close is read a day early. A
      circular moved from its due day (November 2025, to 2025-12-16) is dated by its release.
@@ -137,11 +137,15 @@ Written 2026-12-07.
   4. *Cocoa:* no free list passes (ICCO's forecasts are sold by subscription), so cocoa has no
      cells, as the rule says. The cells are orange juice's 4 kinds and sugar's 2, over 2 spans:
      12.
-  5. *The close check:* cocoa's 20 latest days straddle a day when Yahoo's 5-minute feed had
-     moved to the March contract and its daily series had not (from 2026-11-13); its check is
+  5. *The close check:* on cocoa's 20 latest days the check fails, a median 2.16%: from
+     2026-11-13 Yahoo's close sits 1.8% to 3.6% below its last 5-minute bar every day, an offset
+     that looks like the two feeds on different contracts (the cause is not shown). Its check is
      taken on the 20 days before, to 2026-11-12. ICE states no settlement time; each session's
      close (cocoa 13:30, sugar 13:00, orange juice 14:00 New York) is taken as it, as coffee's
      was.
+  6. *The counts by kind* (step 1's done-when) come from copying every report and record,
+     which is step 2's work; step 1 gives estimates and says so. The hurricanes, a stored list,
+     are counted in full (section 6).
 - **If a list fails** for a future, that future goes on without it, and Results says so. If no
   list passes for any future, the step stops as *not buildable from free data*.
 - **If the outcome differs,** Results says so plainly, and the page says what the code gives.
@@ -183,25 +187,37 @@ Written 2026-12-07.
 
 ## Results
 
-Step 1 probed 2026-12-07 ([evidence](softs-after-events.txt): the lists, section 1; the series,
-section 2; ICE's rules, section 3; the roll days, section 4; the close check, section 5, each
-script's command printed above its output and the scripts at the end).
+Step 1 probed 2026-12-07 ([evidence](softs-after-events.txt): the lists, section 1, and ICE's
+rules, section 3, read by hand from the pages named; the series, section 2; the roll days,
+section 4; the close check, section 5; the hurricanes, section 6. Sections 2, 4, 5 and 6 print
+each script's command above its output, the scripts at the end).
 
-**In plain words:** three of the four event lists are free and pass: Florida's orange forecasts
-(about 250 since 2000), freezes in the citrus belt (from 1996) and the world sugar report (about
-40 since 2007). Cocoa's forecasts are sold, so cocoa is left out. Yahoo's three series start in
-2000 and 2001, jump on the days ICE's rules give, and close at ICE's closing time.
+**In plain words:** four event lists pass: Florida's orange forecasts (about 250 since 2000, an
+estimate), freezes in the citrus belt (recorded from 1996, not yet counted), the world sugar
+report (about 40 since 2007, an estimate) and the stored hurricane landfalls (15 in Florida since
+orange juice's series starts). Cocoa's forecasts are sold, so cocoa is left out. Yahoo's three
+series start in 2000 and 2001 and jump on the days ICE's rules give. Their close matches the end
+of ICE's session for sugar and orange juice, and for cocoa only on days when the two Yahoo feeds
+agree.
 
-- **The lists:** oranges, freezes and sugar pass all four parts of the rule; cocoa fails free and
-  no account. NASS's Quick Stats API needs a key; it is not needed, the free archive having every
-  report since October 1996.
+- **The lists:** oranges, freezes and sugar are free, need no account and date every event; a
+  kind can be read from their figures, checked on four orange reports and three sugar reports,
+  the rest at copying. NASS's hour is "12 noon" with no zone printed, and sugar's is not printed;
+  amendments 1 and 2 fix both. Cocoa fails free and no account. NASS's Quick Stats API needs a
+  key; it is not needed, the free archive having the reports from October 1996, less those it
+  never published (October 2013, October 2025) or gave as maturity only (November 2023).
+- **The hurricanes** (section 6, `florida_landfalls.py`): 25 of the weather flow's 79 landfalls
+  lie in the Florida box, 15 since 2001-09-17; none within 0.5° of its northern edge, so none is
+  checked by hand. 15 is under the 40 a walk-forward needs, and over the 10 an answer needs.
 - **The series** (section 2): cocoa 6,753 closes from 2000-01-03, sugar 6,714 from 2000-03-01,
   orange juice 6,329 from 2001-09-17, with 19, 18 and 16 gaps of more than four days, at
-  holidays and 9/11.
+  holidays, 9/11 and Hurricane Sandy (2012-10-26 to 10-31).
 - **The rolls** (section 4, `rolls.py`): on ICE's rule days the median absolute move is cocoa
   1.74% against 1.37% the day before and 1.04% after (1.27 times the larger), sugar 3.48% against
   1.68% and 1.44% (2.08), orange juice 2.13% against 1.65% and 1.01% (1.29): each passes the 20%
-  bar. Scanning 25 closes before to 3 after (`roll_scan.py`), the rule day is each series' largest.
+  bar. Scanning 25 closes before to 3 after (`roll_scan.py`), the rule day is each series' largest;
+  cocoa's next is 20 closes before it (1.55%).
 - **The close** (section 5, `settle.py`): Yahoo's close against its last 5-minute bar before
-  ICE's close, a median 0.08% for sugar and 0.41% for orange juice over the 20 latest days, and
-  0.27% for cocoa over the 20 days to 2026-11-12 (amendment 5); each under the 1% bar.
+  ICE's close, a median 0.08% for sugar and 0.41% for orange juice over the 20 latest days, under
+  the 1% bar. Cocoa fails on the 20 latest days (2.16%) and passes on the 20 days to 2026-11-12
+  (0.27%), amendment 5. Cocoa has no cells, so its close is not used.
