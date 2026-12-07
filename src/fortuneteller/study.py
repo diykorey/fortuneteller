@@ -4435,9 +4435,15 @@ def soft_events(seed_dir: Path) -> dict[str, list[tuple[datetime, str | None, st
     forecast) and a word on where it came from."""
     zone = NEW_YORK
     with (seed_dir / ORANGE_FORECASTS).open(newline="") as f:
-        oranges = [
-            (date.fromisoformat(r["day"]), float(r["forecast_mboxes"])) for r in csv.DictReader(f)
-        ]
+        listed = list(csv.DictReader(f))
+    oranges = [(date.fromisoformat(r["day"]), float(r["forecast_mboxes"])) for r in listed]
+    # The first forecast under a new definition (Temples in from 2006-07, out from 2016-17) is no
+    # change from the one before: no kind.
+    changed = {
+        date.fromisoformat(r["day"])
+        for before, r in zip(listed, listed[1:], strict=False)
+        if r["definition"] != before["definition"]
+    }
     with (seed_dir / SUGAR_REPORTS).open(newline="") as f:
         sugar = [
             (date.fromisoformat(r["day"]), r["marketing_year"], float(r["production_mmt"]))
@@ -4462,7 +4468,7 @@ def soft_events(seed_dir: Path) -> dict[str, list[tuple[datetime, str | None, st
         ]
     noon = REPORT_HOUR
     juice: list[tuple[datetime, str | None, str]] = [
-        (datetime.combine(day, noon, zone), kind, "NASS forecast")
+        (datetime.combine(day, noon, zone), None if day in changed else kind, "NASS forecast")
         for day, kind in forecast_kinds(oranges, FEWER_ORANGES, MORE_ORANGES)
     ]
     juice += [(at, LANDFALL, storm) for at, storm in landfalls]

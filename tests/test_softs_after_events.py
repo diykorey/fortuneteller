@@ -120,7 +120,7 @@ def test_only_landfalls_in_florida_are_kept(tmp_path) -> None:  # type: ignore[n
         "2018-10-10,17:30,landfall,Michael,140,30.0,-85.5\n"
         "2020-09-16,09:45,landfall,Sally,90,30.3,-87.7\n"
     )
-    (tmp_path / study.ORANGE_FORECASTS).write_text("day,season,forecast_mboxes\n")
+    (tmp_path / study.ORANGE_FORECASTS).write_text("day,season,forecast_mboxes,definition\n")
     (tmp_path / study.SUGAR_REPORTS).write_text("day,marketing_year,production_mmt\n")
     (tmp_path / study.FLORIDA_FREEZES).write_text("day,time,kind,counties\n")
 
@@ -132,3 +132,22 @@ def test_only_landfalls_in_florida_are_kept(tmp_path) -> None:  # type: ignore[n
         (datetime(2018, 10, 10, 17, 30, tzinfo=UTC), study.LANDFALL, "Michael")
     ]
     assert time(12, 0) == study.REPORT_HOUR
+
+
+def test_the_first_forecast_under_a_new_definition_has_no_kind(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    # given July 2006 without Temples, October 2006 with them (higher) and November lower
+    (tmp_path / study.ORANGE_FORECASTS).write_text(
+        "day,season,forecast_mboxes,definition\n"
+        "2006-07-12,2005-06,147.0,without Temples\n"
+        "2006-10-12,2006-07,135.0,with Temples\n"
+        "2006-11-09,2006-07,130.0,with Temples\n"
+    )
+    (tmp_path / study.HURRICANES).write_text("day,time,kind,storm,knots,lat,lon\n")
+    (tmp_path / study.SUGAR_REPORTS).write_text("day,marketing_year,production_mmt\n")
+    (tmp_path / study.FLORIDA_FREEZES).write_text("day,time,kind,counties\n")
+
+    # when the events are read
+    events = study.soft_events(tmp_path)
+
+    # then October is not read against a July counted another way; November is fewer oranges
+    assert [kind for _, kind, _ in events["OJ"]] == [None, study.FEWER_ORANGES]
