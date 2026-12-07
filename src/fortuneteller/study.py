@@ -4255,3 +4255,83 @@ def cap_lines(caps: Sequence[Cap], ttf: Sequence[DailyClosingPrice]) -> list[Cap
             CapLine(caps[i].announced, windows[i], mean, previous, guess, change, right, change > 0)
         )
     return lines
+
+
+# Step 88 (docs/steps/shop-after-world.md): US shop prices after IMF world prices, year by year.
+
+
+class ShopPair(NamedTuple):
+    name: str
+    world: str
+    shop: str
+    world_title: str
+    shop_title: str
+
+
+SHOP_PAIRS = (
+    ShopPair("chocolate", "PCOCOUSDM", "CUUR0000SEFR02", "Cocoa", "Candy and Chewing Gum"),
+    ShopPair("sugar", "PSUGAUSAUSDM", "CUUR0000SEFR", "Sugar, No. 16", "Sugar and Sweets"),
+    ShopPair("juice", "PORANGUSDM", "APU0000713111", "Orange", "Orange Juice, Frozen Concentrate"),
+)
+SHOP_MIN_YEARS = 30
+SHOP_MARGIN = 3
+
+
+class ShopYear(NamedTuple):
+    month: date
+    world: tuple[float, float] | None
+    shop: tuple[float, float] | None
+    guess: str | None
+    right: bool | None
+    always_up_right: bool | None
+
+
+def months_on(day: date, months: int) -> date:
+    total = day.year * 12 + day.month - 1 + months
+    return date(total // 12, total % 12 + 1, 1)
+
+
+def shop_years(world: Mapping[date, float], shop: Mapping[date, float]) -> list[ShopYear]:
+    """The pair's years, oldest first, counted back in steps of 12 from the shop series' latest
+    month: the world change from M − 12 to M, the shop change from M to M + 12. A year one of whose
+    four months has no value is kept with no guess, as left out."""
+    anchor, world_first, shop_first = max(shop), min(world), min(shop)
+    years = []
+    month = months_on(anchor, -12)
+    while months_on(month, -12) >= world_first and month >= shop_first:
+        w0, w1 = world.get(months_on(month, -12)), world.get(month)
+        s0, s1 = shop.get(month), shop.get(months_on(month, 12))
+        if w0 is None or w1 is None or s0 is None or s1 is None:
+            years.append(ShopYear(month, None, None, None, None, None))
+        else:
+            guess = "up" if w1 > w0 else "down"
+            right = s1 > s0 if guess == "up" else s1 < s0
+            years.append(ShopYear(month, (w0, w1), (s0, s1), guess, right, s1 > s0))
+        month = months_on(month, -12)
+    return years[::-1]
+
+
+def shop_ahead(world: Mapping[date, float], shop: Mapping[date, float]) -> ShopYear | None:
+    """The rule's guess for the year after the shop series' latest month, or None when the world
+    price lacks that month or the one a year before."""
+    anchor = max(shop)
+    w0, w1 = world.get(months_on(anchor, -12)), world.get(anchor)
+    if w0 is None or w1 is None:
+        return None
+    return ShopYear(anchor, (w0, w1), None, "up" if w1 > w0 else "down", None, None)
+
+
+def shop_verdict(years: Sequence[ShopYear]) -> tuple[int, int, int, float, str]:
+    """Right, graded, *always up*'s right, the chance against a coin, and the verdict: *too few*
+    under 30 graded, *holds* with a chance below 0.01 and 3 more right than *always up*."""
+    graded = [y for y in years if y.right is not None]
+    right = sum(bool(y.right) for y in graded)
+    always = sum(bool(y.always_up_right) for y in graded)
+    chance = stats.binomial_p(right, len(graded))
+    if len(graded) < SHOP_MIN_YEARS:
+        verdict = "too few"
+    elif chance < 0.01 and right >= always + SHOP_MARGIN:
+        verdict = "holds"
+    else:
+        verdict = "does not hold"
+    return right, len(graded), always, chance, verdict

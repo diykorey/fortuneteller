@@ -127,4 +127,41 @@ Written 2026-12-07.
 
 ## Results
 
-Not yet measured.
+Step 1 measured 2026-12-07 ([evidence](shop-after-world.txt): the table by `fortuneteller
+shop-after-world --replies` on FRED's replies saved that day, section 1; the recount by
+`shop_recount.py` and its empty diff, section 2; three years by hand off FRED's CSV download,
+section 3; the tests, section 4).
+
+**In plain words:** in none of the three pairs did a year's rise or fall in the world price tell
+which way the US shop price went over the next year better than chance and better than guessing
+that it rises. Sugar and sweets rose in 27 of 31 years whatever US sugar did; the rule, right 17
+times, did worse than that. Juice came closest: right 21 of 33 years, one more than *always up*,
+with a chance of 0.081, far from the 0.01 needed. Chocolate has too few years to judge (26), and
+its rule was right 16 times against *always up*'s 22.
+
+| Pair | Graded (left out) | Right | *Always up* right | Chance | Verdict | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chocolate: cocoa → candy and gum | 26 (2) | 16 | 22 | 0.16 | too few | too few, 26: **as expected** |
+| Sugar: US sugar → sugar and sweets | 31 (2) | 17 | 27 | 0.36 | does not hold | *always up* at least 26, the rule short of 29: **as expected** |
+| Juice: oranges → frozen orange juice | 33 (0) | 21 | 20 | 0.081 | does not hold | right 18 to 23, short of 24: **as expected** |
+
+- **No pair holds,** as expected. Each count above is printed by `fortuneteller
+  shop-after-world` (section 1) and equal in the recount (section 2).
+- **Juice's world price is fresh oranges,** not juice, the weakest link of the three, as the way
+  above says; its record is the closest to an answer, and still not one.
+- **The guesses for the year ahead,** printed but not shown, as no pair holds: chocolate *down*
+  by October 2027 (cocoa 5,954 to 5,742 dollars a tonne over the year to October 2026), sugar
+  *up* (34.75 to 41.56 cents a pound), juice *down* by July 2027 (2.85 to 1.50 dollars a pound).
+- **The series are the ones named:** each title, unit and adjustment printed matches the table,
+  all not seasonally adjusted (section 1).
+- **Seen before, amended:** FRED's replies list the IMF series' months from 1980-01, those up to
+  1991-12 as "." with no value; their first value is 1992-01, as written. The code starts at the
+  first value; the recount at first took the first listed month and went back to 1981, and was
+  fixed to start where the series does (section 2).
+- **By hand:** chocolate *M* 2023-10 (cocoa 2,243.63 to 3,691.61, candy 192.176 to 197.214),
+  sugar 2008-10 (20.2791 to 21.6157; 190.515 to 196.747) and juice 2024-07 (2.929 to 4.4068;
+  4.248 to 4.641), each equal to FRED's download and right (section 3).
+- **Tests:** `tests/test_shop_after_world.py`, 9 passed (section 4): the years counted back
+  without overlap, a missing month's two years left out, an equal world price *down* and an
+  unchanged shop price wrong, the three bars at their edges, the guess ahead, and a wrong series
+  stopping the run.

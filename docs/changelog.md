@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-07 | Step 88, step 1: `fortuneteller shop-after-world`, three pairs year by year; no pair holds (sugar 17 of 31 against *always up*'s 27, juice 21 of 33, chocolate too few); recount equal | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
 | 2026-12-07 | Step 88's spec: chocolate, sugar and orange juice, US shop prices after IMF world prices, each pair year by year against *always up* | [#600](https://github.com/diykorey/fortuneteller/pull/600) |
 | 2026-12-07 | Step 87: Today a day at a time (four picks, every guess of the day behind Show more, older days by "Show forecasts from *date*"), each card naming its origin; the fixed sections on a new Studies tab | [#599](https://github.com/diykorey/fortuneteller/pull/599) |
 | 2026-12-07 | Step 87's spec: Today as one list a day at a time (four picks, every ledger guess behind Show more, older days by a dated link), the fixed sections on a Studies tab; steps 88 to 90, chocolate, sugar and orange juice three ways, planned | [#598](https://github.com/diykorey/fortuneteller/pull/598) |

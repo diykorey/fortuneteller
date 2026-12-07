@@ -945,6 +945,61 @@ def _ofgem(args: argparse.Namespace) -> int:
     return 0
 
 
+def _shop_after_world(args: argparse.Namespace) -> int:
+    """Step 88 (docs/steps/shop-after-world.md): each pair's years, its counts and verdict, and
+    the guess for the year ahead; each series' title, units and adjustment checked first."""
+    replies: Path | None = args.replies
+    key = "" if replies else _fred_key("shop-after-world")
+    if not replies and not key:
+        return 1
+
+    def read(series_id: str, info: bool) -> bytes:
+        if replies:
+            return (replies / f"{series_id}{'.info' if info else ''}.json").read_bytes()
+        if info:
+            return sources.fetch_series_info(key, series_id)
+        return sources.fetch_series(key, series_id)
+
+    def fmt(v: float | None) -> str:
+        return "—" if v is None else f"{v:g}"
+
+    try:
+        for pair in study.SHOP_PAIRS:
+            series = {}
+            for series_id, words in ((pair.world, pair.world_title), (pair.shop, pair.shop_title)):
+                title, units, adjustment = sources.parse_series_info(read(series_id, True))
+                print(f"{series_id}: {title} | {units} | {adjustment}")
+                if words not in title or adjustment != "NSA":
+                    print(f"shop-after-world: {series_id} is not {words}, NSA", file=sys.stderr)
+                    return 1
+                series[series_id] = dict(sources.parse_series(read(series_id, False)))
+            world, shop = series[pair.world], series[pair.shop]
+            years = study.shop_years(world, shop)
+            for y in years:
+                w = y.world or (None, None)
+                s = y.shop or (None, None)
+                verdict = "left out" if y.right is None else "right" if y.right else "wrong"
+                print(
+                    f"{pair.name}  M {y.month:%Y-%m}  world {fmt(w[0])} to {fmt(w[1])}"
+                    f"  guess {y.guess or '—'}  shop {fmt(s[0])} to {fmt(s[1])}  {verdict}"
+                )
+            right, graded, always, chance, verdict = study.shop_verdict(years)
+            print(
+                f"{pair.name}: right {right} of {graded} graded; always up right {always};"
+                f" chance {chance:.2g}; {verdict}; left out {len(years) - graded}"
+            )
+            ahead = study.shop_ahead(world, shop)
+            if ahead and ahead.world:
+                print(
+                    f"{pair.name}: guess for {study.months_on(ahead.month, 12):%Y-%m}: {ahead.guess}"
+                    f" (world {fmt(ahead.world[0])} to {fmt(ahead.world[1])})"
+                )
+    except (sources.FredError, OSError) as exc:
+        print(f"shop-after-world: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _ofgem_next(
     announced: date,
     caps: Sequence[study.Cap],
@@ -5936,6 +5991,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_ofgem.add_argument("--reply", type=Path, help="read a saved Yahoo reply for TTF=F")
     p_ofgem.set_defaults(func=_ofgem)
+
+    p_shop = sub.add_parser(
+        "shop-after-world",
+        help="US shop prices of candy, sugar and orange juice after IMF world prices; step 88",
+    )
+    p_shop.add_argument(
+        "--replies", type=Path, help="read saved FRED replies, <id>.json and <id>.info.json"
+    )
+    p_shop.set_defaults(func=_shop_after_world)
 
     p_scoreboard = sub.add_parser(
         "scoreboard",
