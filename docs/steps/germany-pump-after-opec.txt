@@ -829,3 +829,20 @@ taxes = [("VAT cut to 16%", date(2020, 7, 1)), ("VAT back to 19%, CO2 price", da
 print(taxes)
 
 Germany's notes (2018_germany_notes.pdf): "Date of data collection or reference period: Consumer prices on Monday"; "Price averages: Arithmetic average"; data from the Federal Cartel Office's Market Transparency Unit for Fuels.
+
+== 7. The announcements in range, by kind and weekday ==
+$ grep '^petrol' each lines | grep -v 'before the series' | awk '{print $4, $5}' | sort | uniq -c
+     38 oil down
+     54 oil up
+$ ... | grep -c 'in a hole'
+6
+$ ... | awk '{print $3}' | sort | uniq -c | sort -rn
+     25 Thu
+     21 Wed
+     13 Sun
+     10 Tue
+      9 Fri
+      7 Sat
+      7 Mon
+$ uv run pytest -q tests/test_germany_pump_after_opec.py
+6 passed in 0.08s
