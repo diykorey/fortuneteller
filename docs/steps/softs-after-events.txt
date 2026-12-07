@@ -1,0 +1,303 @@
+STEP 90, STEP 1: THE PROBE (evidence)
+
+== 1. The event lists, read 2026-12-07 ==
+SOFTS AFTER EVENTS, STEP 1: EVENT-LIST PROBE (lists only; no prices, rolls or settlement)
+Read 2026-12-07. Read-only: page fetches and a few small files (each under 7 MB) saved in the scratchpad
+folder probe-dl. No account, form, key request or terms accepted. Nothing recorded about any person.
+
+Pass rule (spec "A list passes"): free / no account / every event dated / a kind from the source's own numbers or type.
+No price or count was used to give a kind. Counts below are ESTIMATES unless marked "read".
+
+=====================================================================
+LIST 1. FLORIDA ALL-ORANGE FORECASTS (NASS)
+=====================================================================
+URLs read (2026-12-07):
+- https://www.nass.usda.gov/Statistics_by_State/Florida/Publications/Citrus/Citrus_Forecast/   (current season page)
+- https://www.nass.usda.gov/statistics-by-state/florida/publications/citrus/citrus-forecast/history   (history page)
+- Files, pattern .../Citrus_Forecast/<season>/citMMYY.pdf under
+  https://www.nass.usda.gov/sites/default/files/Statistics_by_State/Florida/Publications/Citrus/Citrus_Forecast/
+  opened: 2000-01/cit1000.pdf, 2005-06/cit1005.pdf, 2023-24/cit1023.pdf, 2025-26/cit0126.pdf (all HTTP 200, 150-460 KB, text layer reads with pdftotext)
+- https://esmis.nal.usda.gov/publication/citrus-fruits (annual "Citrus Fruits Summary", Aug 27 2026 latest; 1945 onward; pdf/txt/zip) - annual only, NOT the monthly forecast.
+- https://esmis.nal.usda.gov/publication/crop-production (monthly, Jan 1964 to Nov 10 2026, pdf/txt/zip, no login) - the page does not mention citrus; not used.
+- https://quickstats.nass.usda.gov/api (key page)
+
+Where the full history lives: the NASS history page above lists 30 seasons, 1996-97 to 2025-26, every file a PDF, free, no login.
+Free / no account: PASS (plain GET; no key).
+Depth: first file Oct 11, 1996. Since 2000: seasons 2000-01 onward.
+Dated: PASS. Each release's date is on the history page and in the PDF ("released today").
+Kind: PASS, with a reading step. Each PDF states the Florida all-orange forecast figure in 1,000 boxes
+  (examples read: Oct 12 2023 = 20.5 million boxes, "up 30 percent from last season's final"; Jan 12 2026 = 12.0 million
+  boxes, "down 2 percent from last season"). The kind needs the previous forecast's figure, which is the figure in the
+  previous release's PDF, so every figure has to be copied from its own PDF. Layout varies by era (2000 table "Total All
+  Oranges ... " in 1,000 boxes; 2005 headline "ALL ORANGES 190.0 MILLION BOXES"; 2023 on is a headline table).
+  Reading older PDFs is by text layer; the 2000-era file read as text but its table columns were not hand-checked here.
+Hour: stated by NASS on the current-season page: "released at 12 noon" (it may appear on the site 15-30 minutes later).
+  Time zone not printed on that line; Eastern is NASS's custom, not read here, so treat as unconfirmed.
+Schedule facts that change the spec's "October to July, up to ten a season":
+  - 1996-97 to 2024-25: monthly (Sep to Jul, about 11 files). All-orange forecasts in Oct to Jul.
+  - Oct 2013: no report (furlough). 2013-14 has 9 Oct-to-Jul forecasts.
+  - Nov 2023 is labelled "Maturity only" in the Oct 2023 report's schedule, so it may carry no all-orange forecast.
+    NASS's 2019 program review also says it was ending the November forecasts (begun 2014); whether Nov reports from
+    2014 on carry a figure must be read per file.
+  - Freeze Damage Reports (extra files) in 2008-09, 2009-10, 2010-11: not forecasts of the monthly series.
+  - 2025-26: monthly conference calls ended; forecasts now quarterly (Jan 12 2026, Apr 9 2026, Jul 10 2026). Oct 9 2025 was
+    NOT published (funding lapse). 2026-27: Oct 9 2026 published; Jan 12, Apr 9, Jul 9 2027 scheduled.
+    So from 2025-26 the "previous forecast" is up to three months earlier, and the Oct 2025 comparison skips a release.
+Counts (estimate from the history page's file lists, not from reading each figure):
+  Oct to Jul, 2000-01 to 2024-25: 25 seasons x 10 = 250, minus Oct 2013 = about 249 (fewer if Nov 2019+ is maturity-only;
+  Nov counts are inside the 10).
+  Since: Jan, Apr, Jul 2026 and Oct 2026 = 4 more. Total about 250 forecasts since 2000. How many are unchanged: unknown
+  (not read). Kind split: unknown.
+Counties (five with the most orange trees):
+  Source: Florida Citrus Statistics 2024-25 ("FCS 2024-2025 (March 2026)"; the NASS listing page shows release 05/26/26),
+  https://www.nass.usda.gov/sites/default/files/Statistics_by_State/Florida/Publications/Citrus/Citrus_Statistics/2024-25/FCS2025.pdf
+  Listing page: https://www.nass.usda.gov/Statistics_by_State/Florida/Publications/Citrus/Citrus_Statistics/ (17 editions, 2008-09 to 2024-25;
+  no 2025-26 edition listed on 2026-12-07, so 2024-25 is the current edition).
+  Table: "All Orange Trees in Leading 10 Counties (Based on Acreage), by Year Set - Florida: Crop Year 2024-2025", page 50-51,
+  Total row, 1,000 trees:
+    Polk 6,703.8; Highlands 6,200.4; DeSoto 4,846.0; Hardee 3,878.7; Hendry 2,733.0
+    (next: Collier 1,122.9; Other counties 1,053.5; St. Lucie 841.0; Charlotte 586.1; Lake 439.8; Osceola 318.3). State total 28,723.5.
+  Note: the leading 10 are chosen by acreage; ranking by trees gives the same five here. Storm Events spells DeSoto "DE SOTO".
+Key route, not used: NASS Quick Stats API needs agreeing to NASS Terms of Service and an emailed key (form with email).
+  It would give: the same forecast figures as tabulated series (not verified here which reference periods are included).
+  Key is for the owner to decide. Not needed, because the PDFs pass.
+RESULT: free PASS | no account PASS | dated PASS | kind PASS (figures copied from PDFs) | hour: noon stated, zone unconfirmed.
+  Depth from 1996-97; count about 250 since 2000.
+
+=====================================================================
+LIST 2. FREEZES IN FLORIDA'S CITRUS BELT (NOAA Storm Events, NCEI)
+=====================================================================
+URLs read (2026-12-07):
+- https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/   (bulk directory listing)
+- .../csvfiles/Storm-Data-Bulk-csv-Format.pdf (field guide, 341 KB) - lists Frost/Freeze in the event-type table
+- .../csvfiles/StormEvents_details-ftp_v1.0_d1995_c20260323.csv.gz and ..._d1996_c20260323.csv.gz (about 6 MB for 1996), opened to test types
+- https://www.ncei.noaa.gov/stormevents/ and /details.jsp (search front end; page text gave no detail)
+Free, no account: PASS. Plain HTTPS directory, no key or login; the page states no access restriction or terms.
+  Files: StormEvents_details-ftp_v1.0_d<YYYY>_c<compile date>.csv.gz, one per year 1950 to 2026 (2026 compiled 20261119).
+  1996 file is about 6.3 MB, 2026 about 11.6 MB; all years together are large (not downloaded).
+First year typed Frost/Freeze: 1996. Read: the 1995 details file has 3 types only (Hail, Thunderstorm Wind, Tornado), 0 Frost/Freeze;
+  the 1996 file has 34 types and 72 Frost/Freeze rows nationwide. This matches NCEI's known history (1950-54 tornado only;
+  1955-95 tornado, thunderstorm wind, hail; from Jan 1996 the 48 types). Freezes before 1996 (for example Dec 1989) are not typed.
+Dated: PASS. Fields BEGIN_YEARMONTH / BEGIN_DAY / BEGIN_TIME (hhmm) / CZ_TIMEZONE (local standard time of the zone) per episode, plus
+  BEGIN_DATE_TIME and EPISODE_ID/EVENT_ID. New York conversion needed from the stated zone.
+Kind: PASS. EVENT_TYPE = "Frost/Freeze" is the source's own type; one kind, freeze.
+Sample, 1996 only (read): Frost/Freeze rows in Florida zones: Citrus 3, Hernando 3, Lee 2, Levy 3, Manatee 2, Pasco 3, Hardee 2, DeSoto ("DE SOTO") 2,
+  Sumter 3, Hillsborough 2, Charlotte 2, Highlands 2, Polk 2. Of the five counties: Polk 2, Highlands 2, DeSoto 2, Hardee 2, Hendry 0.
+  Frost/Freeze is recorded by forecast zone (a county's rows are the zone's); a single cold night can show as several rows,
+  which the spec's 7-day merge handles.
+Hour: begin time is in the row, to the minute as recorded; no release hour applies (an event is a cold night, not a release).
+  The spec's first-reaction-day rule uses the begin time in New York time.
+Depth: from 1996. Since 2000: 2000 to 2026 in the files.
+Count since 2000: NOT read (would need about 27 files of 6-12 MB each). Estimate (guess): 25 to 45 merged events with
+  at least one of the five counties; to be counted in the code step.
+RESULT: free PASS | no account PASS | dated PASS | kind PASS | depth 1996 | count estimated.
+
+=====================================================================
+LIST 3. SUGAR: USDA FAS "Sugar: World Markets and Trade"
+=====================================================================
+URLs read (2026-12-07):
+- https://esmis.nal.usda.gov/publication/sugar-world-markets-and-trade (listing, pages 0-3)
+- https://esmis.nal.usda.gov/sites/default/release-files/z029p472x/g732g729c/6q184j00v/sugar.pdf (May 2025)
+- https://apps.fas.usda.gov/psdonline/circulars/2025/11/sugar.pdf, .../2026/05/sugar.pdf, .../2026/11/sugar.pdf (all HTTP 200, PDF)
+- https://www.fas.usda.gov/data/sugar-world-markets-and-trade and the FAS reschedule notice: both returned 403 to the fetcher; only
+  search-result snippets seen (see Hour).
+Free, no account: PASS. No login on ESMIS or the apps.fas.usda.gov circular path.
+Where the history lives: ESMIS listing runs May 2007 to May 22 2025 and then stops (no Nov 2025 or May 2026 there). The apps.fas.usda.gov
+  path /psdonline/circulars/<YYYY>/<MM>/sugar.pdf holds 2025-11, 2026-05 and 2026-11. The same path for 2007-05, 2006-11, 2005-05 and earlier
+  returned 404. Other earlier copies: https://www.fas.usda.gov/sites/default/files/2025-02/Sugar-<Month>-<Year>.pdf (seen 2011 to 2022 in search).
+Depth: first issue on ESMIS is May 2007 (listing shows May 15 2007, Nov 15/19 2007). Nothing found for 2000 to 2006.
+Cadence: twice a year, May and November. May 2007 to Nov 2026 = 40 releases (estimate: 2 x 20 years). Since 2000 is not reachable: the first 7 years are missing.
+Dated: PASS. Release dates on the ESMIS list (May 22 2025, Nov 21 2024, Nov 21 2023, May 25 2023, Nov 22 2022, May 26 2022 ...);
+  the circular names the next release date (May 2025 issue: "scheduled for November 20, 2025").
+Kind: PASS. Each issue states a global production forecast for the marketing year (read: Nov 2025: "Global sugar production is forecast up
+  8.6 million tons to 189.3 million" [2025/26]; May 2025 revisions section: "Global production is down 5.9 million tons to 180.8
+  million" [2024/25]; Nov 2026: "Global production is forecast at 178.1 million metric tons raw value ... about 5 percent lower than the revised
+  2025/26 estimate"). The kind needs the previous issue's figure for the same year (and for a year's first forecast, the previous
+  report's figure for the year before), so figures are copied from two issues. The report's change statements are not used as the kind.
+Hour: the PDFs read state no release hour. One search snippet (not read at source, 403) quotes a USDA notice that the Nov 2025 sugar circular
+  (due Nov 20) was rescheduled to Dec 16 2025 at 3 p.m. ET after the funding lapse; the regular hour is NOT confirmed.
+  Note: Nov 2025's release date was moved, so its first reaction day is Dec 16 2025 (if the snippet holds), not Nov 20.
+Count by kind: not read. About 40 reports since 2007; some unchanged. Since 2000 the list cannot be built (nothing before May 2007 found).
+  Consequence for the arithmetic: 40 or fewer sugar events, about 20 per kind, so too few walk-forward, as the spec guessed.
+RESULT: free PASS | no account PASS | dated PASS | kind PASS | depth May 2007 (not 2000) | hour unconfirmed.
+
+=====================================================================
+LIST 4. COCOA: any free dated world production forecast
+=====================================================================
+URLs read (2026-12-07):
+- https://www.icco.org/february-2026-quarterly-bulletin-of-cocoa-statistics/
+- https://www.icco.org/statistics/
+- https://www.icco.org/icco-documentation/quarterly-bulletin-of-cocoa-statistics/
+- https://www.icco.org/wp-content/uploads/Cocoa-Market-Report_September-2025.pdf (free PDF, 5 MB)
+- search results for USDA FAS cocoa and ICCO
+ICCO Quarterly Bulletin of Cocoa Statistics (QBCS): published Feb, May, Aug, Nov; data from 1960 onward; dated (the Feb 2026 announcement is
+  dated 27 February 2026). Access: "Copies ... in Microsoft Excel and Adobe PDF formats, can be ordered from the new ICCO e-Shop", and
+  the statistics page says the QBCS needs an annual subscription (order form to the statistics section). Price not shown.
+  What it would give: world production, grindings, stocks and surplus by cocoa year; the Feb 2026 page shows revised ESTIMATES for 2024/25
+  (4.728 million t production, up from 4.698), and a first-forecast figure for the new year is not shown on the free page.
+  Free: FAIL (paid subscription). Account: FAIL (order/e-shop). Dated: PASS. Kind: not testable on the free page.
+ICCO monthly Cocoa Market Reports: free PDFs, but the September 2025 issue speaks of outlook in prose ("global production surplus is
+  anticipated for the 2025/26 season"), not a dated forecast figure each release; and the statistics page says Monthly Reports older than six
+  months move behind the subscription. FAIL as a dated, numbered, history list.
+USDA FAS: no world cocoa circular found; only country posts (Ghana Dec 2025, Cote d'Ivoire Jan 2026, voluntary reports) with PSD tables for one
+  country each. Not a world forecast: FAIL.
+Hour, depth, count: none for a free list. The ICCO QBCS release hour is not stated.
+RESULT: cocoa has no free, no-account list that passes: NEEDS A KEY / PAYMENT (ICCO QBCS subscription) for any numbered world production
+  forecast with history. Per the spec, cocoa has no cells and no nearby report stands in.
+
+=====================================================================
+SUMMARY TABLE
+=====================================================================
+list              free  no account  dated  kind   depth                 hour                      count since 2000
+Florida oranges   pass  pass        pass   pass   Oct 1996              noon (zone unconfirmed)   about 250 (est.)
+Florida freezes   pass  pass        pass   pass   1996 (Frost/Freeze)   per-event begin time      est. 25-45, not read
+Sugar             pass  pass        pass   pass   May 2007              not found                 about 40 since 2007 (est.); 2000-06 not reachable
+Cocoa             FAIL  FAIL        pass   n/a    1960 (paid)           not stated                none free
+
+
+== 2. The series: Yahoo's front month, fetched 2026-12-07 ==
+$ fetch_daily_bars / parse_daily_bars for CC=F, SB=F, OJ=F; closes, first and last day, gaps of more than four days
+CC=F: 6753 closes, 2000-01-03 to 2026-12-04; 19 gaps over four days:
+   2000-06-30..2000-07-05, 2000-11-22..2000-11-27, 2001-09-11..2001-09-17, 2001-11-21..2001-11-26, 2001-12-21..2001-12-27, 2001-12-28..2002-01-02, 2002-07-03..2002-07-08, 2002-11-27..2002-12-02, 2003-02-14..2003-02-19, 2003-11-26..2003-12-01, 2003-12-24..2003-12-29, 2003-12-31..2004-01-05, 2004-11-24..2004-11-29, 2005-11-23..2005-11-28, 2006-11-22..2006-11-27, 2006-12-29..2007-01-03, 2007-11-21..2007-11-26, 2007-12-21..2007-12-26, 2012-10-26..2012-10-31
+SB=F: 6714 closes, 2000-03-01 to 2026-12-04; 18 gaps over four days:
+   2000-11-22..2000-11-27, 2001-09-10..2001-09-17, 2001-11-21..2001-11-26, 2001-12-21..2001-12-27, 2001-12-28..2002-01-02, 2002-07-03..2002-07-08, 2002-11-27..2002-12-02, 2003-02-14..2003-02-19, 2003-11-26..2003-12-01, 2003-12-24..2003-12-29, 2003-12-31..2004-01-05, 2004-11-24..2004-11-29, 2005-11-23..2005-11-28, 2006-11-22..2006-11-27, 2006-12-29..2007-01-03, 2007-11-21..2007-11-26, 2007-12-21..2007-12-26, 2012-10-26..2012-10-31
+OJ=F: 6329 closes, 2001-09-17 to 2026-12-04; 16 gaps over four days:
+   2001-11-21..2001-11-26, 2001-12-21..2001-12-26, 2001-12-28..2002-01-02, 2002-07-03..2002-07-08, 2002-11-27..2002-12-02, 2003-02-14..2003-02-19, 2003-11-26..2003-12-01, 2003-12-24..2003-12-29, 2003-12-31..2004-01-05, 2004-11-24..2004-11-29, 2005-11-23..2005-11-28, 2006-11-22..2006-11-27, 2006-12-29..2007-01-03, 2007-11-21..2007-11-26, 2007-12-21..2007-12-26, 2012-10-26..2012-10-31
+
+== 3. ICE's rules, read 2026-12-07 from each contract page ==
+Cocoa (https://www.ice.com/products/7/Cocoa-Futures): Last Trading Day "One business day prior to last
+  notice day."; Last Notice Day "Ten business days prior to last business day of delivery month".
+  Trading hours New York "4:45 AM - 1:30 PM".
+Sugar No. 11 (https://www.ice.com/products/23/Sugar-No-11-Futures): Last Trading Day "Last business day
+  of the month preceding the delivery month". Trading hours New York "3:30 AM - 1:00 PM".
+FCOJ-A (https://www.ice.com/products/30/FCOJ-A-Futures): Last Trading Day "14th business day prior to
+  the last business day of the month". Trading hours New York "8:00 AM - 2:00 PM".
+No settlement time is stated on the pages or in the product guides (/api/productguide/spec/{7,23,30}/pdf);
+the session's close is taken as the settlement's time, as coffee's 13:30 was.
+Delivery months: step 89's evidence (cocoa Mar May Jul Sep Dec; sugar Mar May Jul Oct; OJ Jan Mar May Jul Sep Nov).
+Business days are read as the days the series has a close.
+
+== 4. The roll days and the 20% bar ==
+$ python -I rolls.py <raw>
+CC=F: roll days 134; median |move| roll 1.74%, day before 1.37%, day after 1.04%; all days 1.15%; roll / larger neighbour 1.27
+SB=F: roll days 107; median |move| roll 3.48%, day before 1.68%, day after 1.44%; all days 1.16%; roll / larger neighbour 2.08
+OJ=F: roll days 151; median |move| roll 2.13%, day before 1.65%, day after 1.01%; all days 1.20%; roll / larger neighbour 1.29
+
+$ python -I roll_scan.py <raw> <scripts>  (median |move| k closes from the rule roll day, k -25..+3; the four largest)
+CC=F all days 1.15 | top offsets: +0: 1.74, -20: 1.55, -2: 1.45, -5: 1.39
+SB=F all days 1.16 | top offsets: +0: 3.48, -2: 2.10, -1: 1.68, +1: 1.44
+OJ=F all days 1.20 | top offsets: +0: 2.13, -5: 1.69, -1: 1.65, -7: 1.55
+
+== 5. Yahoo's close against the last 5-minute bar before ICE's close ==
+$ python -I settle.py <raw>   (the 20 latest days)
+CC=F ['11-06 +0.70', '11-09 -2.13', '11-10 +0.38', '11-11 -0.33', '11-12 +0.30', '11-13 -2.81', '11-16 -3.04', '11-17 -2.97', '11-18 -3.58', '11-19 -2.05', '11-20 -3.19', '11-23 -1.80', '11-24 -2.99', '11-25 -2.20', '11-27 -2.07', '11-30 -1.89', '12-01 -2.77', '12-02 -2.51', '12-03 -1.93', '12-04 -2.58']
+CC=F: 20 days 2026-11-06 to 2026-12-04; median |close - last bar before 13:30| 2.16% (range -3.58% to +0.70%)
+SB=F ['11-06 -0.05', '11-09 +0.00', '11-10 -0.33', '11-11 +0.05', '11-12 +0.00', '11-13 +0.05', '11-16 +0.00', '11-17 +0.00', '11-18 -0.17', '11-19 +0.06', '11-20 -0.23', '11-23 +0.17', '11-24 -0.23', '11-25 -0.43', '11-27 -0.21', '11-30 +0.11', '12-01 +0.16', '12-02 -0.06', '12-03 +0.00', '12-04 +0.22']
+SB=F: 20 days 2026-11-06 to 2026-12-04; median |close - last bar before 13:00| 0.08% (range -0.43% to +0.22%)
+OJ=F ['11-06 -4.25', '11-09 -3.59', '11-10 +0.41', '11-11 -0.58', '11-12 +0.25', '11-13 -0.40', '11-16 +0.29', '11-17 +0.93', '11-18 +0.35', '11-19 +0.45', '11-20 -1.28', '11-23 -0.81', '11-24 +0.15', '11-25 -0.12', '11-27 -0.36', '11-30 -0.29', '12-01 +0.00', '12-02 +0.45', '12-03 +0.88', '12-04 -0.38']
+OJ=F: 20 days 2026-11-06 to 2026-12-04; median |close - last bar before 14:00| 0.41% (range -4.25% to +0.93%)
+
+$ python -I settle.py <raw> 2026-11-12   (cocoa, the 20 days before the 5-minute feed switched contract)
+CC=F ['10-16 -0.72', '10-19 -0.14', '10-20 +0.03', '10-21 +0.07', '10-22 -0.45', '10-23 +0.58', '10-26 -0.24', '10-27 +0.25', '10-28 -0.11', '10-29 -0.05', '10-30 -0.02', '11-02 +0.80', '11-03 -0.11', '11-04 +0.53', '11-05 +0.08', '11-06 +0.70', '11-09 -2.13', '11-10 +0.38', '11-11 -0.33', '11-12 +0.30']
+CC=F: 20 days 2026-10-16 to 2026-11-12; median |close - last bar before 13:30| 0.27% (range -2.13% to +0.80%)
+
+-- the scripts --
+# rolls.py
+"""Step 90, step 1: roll days by ICE's last-trading-day rules, and Yahoo's moves on them."""
+import sys
+from statistics import median
+from fortuneteller import sources
+
+RAW = sys.argv[1]
+MONTHS = {"CC=F": [3, 5, 7, 9, 12], "SB=F": [3, 5, 7, 10], "OJ=F": [1, 3, 5, 7, 9, 11]}
+
+
+def last_trading_day(ticker, days, year, month):
+    in_month = [d for d in days if d.year == year and d.month == month]
+    if ticker == "SB=F":  # last business day of the month before delivery
+        py, pm = (year - 1, 12) if month == 1 else (year, month - 1)
+        prev = [d for d in days if d.year == py and d.month == pm]
+        return prev[-1] if prev else None
+    if not in_month:
+        return None
+    back = 11 if ticker == "CC=F" else 14  # cocoa: 1 before LND, LND 10 before last; OJ: 14th before last
+    i = len(in_month) - 1 - back
+    return in_month[i] if i >= 0 else None
+
+
+for t, months in MONTHS.items():
+    bars = sources.parse_daily_bars(open(f"{RAW}/{t}.json", "rb").read())
+    days = [b.day for b in bars]
+    move = {}
+    for a, b in zip(bars, bars[1:]):
+        move[b.day] = abs(b.price / a.price - 1) * 100
+    roll, before, after = [], [], []
+    for y in range(days[0].year, days[-1].year + 1):
+        for m in months:
+            ltd = last_trading_day(t, days, y, m)
+            if ltd is None or ltd not in days:
+                continue
+            i = days.index(ltd)
+            if i < 1 or i + 2 >= len(days):
+                continue
+            r = days[i + 1]
+            roll.append(move[r]); before.append(move[ltd]); after.append(move[days[i + 2]])
+    print(f"{t}: roll days {len(roll)}; median |move| roll {median(roll):.2f}%, day before {median(before):.2f}%,"
+          f" day after {median(after):.2f}%; all days {median(move.values()):.2f}%;"
+          f" roll / larger neighbour {median(roll) / max(median(before), median(after)):.2f}")
+# roll_scan.py
+"""Step 90, step 1: the median |move| k trading days from ICE's roll day, to find where Yahoo jumps."""
+import sys
+from statistics import median
+from fortuneteller import sources
+sys.path.insert(0, sys.argv[2])
+from rolls_rule import MONTHS, last_trading_day  # noqa: E402
+
+RAW = sys.argv[1]
+for t, months in MONTHS.items():
+    bars = sources.parse_daily_bars(open(f"{RAW}/{t}.json", "rb").read())
+    days = [b.day for b in bars]
+    move = {b.day: abs(b.price / a.price - 1) * 100 for a, b in zip(bars, bars[1:])}
+    out = []
+    for k in range(-25, 4):
+        vals = []
+        for y in range(days[0].year, days[-1].year + 1):
+            for m in months:
+                ltd = last_trading_day(t, days, y, m)
+                if ltd is None:
+                    continue
+                i = days.index(ltd) + 1 + k
+                if 1 <= i < len(days):
+                    vals.append(move[days[i]])
+        out.append((k, median(vals)))
+    top = sorted(out, key=lambda x: -x[1])[:4]
+    print(t, "all days", f"{median(move.values()):.2f}", "| top offsets:", ", ".join(f"{k:+d}: {v:.2f}" for k, v in top))
+# settle.py
+"""Step 90, step 1: Yahoo's daily close against its last 5-minute bar before ICE's close, 20 latest days."""
+import json, urllib.request, sys
+from datetime import datetime, time
+from statistics import median
+from zoneinfo import ZoneInfo
+from fortuneteller import sources
+
+RAW = sys.argv[1]
+NY = ZoneInfo("America/New_York")
+CLOSE = {"CC=F": time(13, 30), "SB=F": time(13, 0), "OJ=F": time(14, 0)}
+for t, close in CLOSE.items():
+    url = f"{sources.YAHOO_CHART_URL}{t}?range=60d&interval=5m"
+    doc = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=sources.BROWSER_HEADERS), timeout=30).read())
+    r = doc["chart"]["result"][0]
+    last = {}
+    for ts, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
+        if c is None:
+            continue
+        dt = datetime.fromtimestamp(ts, NY)
+        if dt.time() < close:
+            last[dt.date()] = c
+    daily = {b.day: b.price for b in sources.parse_daily_bars(open(f"{RAW}/{t}.json", "rb").read())}
+    END = datetime.fromisoformat(sys.argv[2]).date() if len(sys.argv) > 2 else max(daily)
+    days = sorted(d for d in last if d in daily and d <= END)[-20:]
+    diffs = [(daily[d] / last[d] - 1) * 100 for d in days]
+    print(t, [f"{d:%m-%d} {x:+.2f}" for d, x in zip(days, diffs)])
+    print(f"{t}: {len(days)} days {days[0]} to {days[-1]}; median |close - last bar before {close:%H:%M}| "
+          f"{median(abs(x) for x in diffs):.2f}% (range {min(diffs):+.2f}% to {max(diffs):+.2f}%)")
