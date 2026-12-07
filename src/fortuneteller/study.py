@@ -1868,18 +1868,23 @@ class Span(NamedTuple):
 
 
 def span_moves(
-    closes: Sequence[DailyClosingPrice], unit: str, c: int, gap: int = MAX_CLOSE_GAP_DAYS
+    closes: Sequence[DailyClosingPrice],
+    unit: str,
+    c: int,
+    gap: int = MAX_CLOSE_GAP_DAYS,
+    rolls: frozenset[date] = frozenset(),
 ) -> dict[date, Span]:
     """Every span of ``c`` closes keyed on its first close: from the close before it to the
     ``c``-th close from it, signed; a span with a hole in the data is skipped, as in
-    ``weekly_moves``."""
+    ``weekly_moves``, and so is one holding the move of a day in ``rolls``
+    (docs/steps/softs-after-events.md)."""
     spans = {}
     for i in range(1, len(closes) - c + 1):
         window = closes[i - 1 : i + c]
         if all(
             (after.day - before.day).days <= gap
             for before, after in zip(window, window[1:], strict=False)
-        ):
+        ) and not any(close.day in rolls for close in window[1:]):
             spans[closes[i].day] = Span(
                 window[0].day, window[-1].day, release_move(window[0], window[-1], unit)
             )
@@ -2072,6 +2077,7 @@ def follow_market(
     cycles: Sequence[int] | None = None,
     gap: int = MAX_CLOSE_GAP_DAYS,
     shift: int = PLACEBO_SHIFT,
+    rolls: frozenset[date] = frozenset(),
 ) -> dict[str, Follow]:
     """Each kind's record on one market over spans of ``c`` closes; with ``cycles``, a cycle
     number per decision, also its answer counting each cycle once (``by_cycle``).
@@ -2079,9 +2085,9 @@ def follow_market(
     ``decisions`` are (first reaction day on this market, kind), oldest first. A decision is left
     out if its span starts before the end of the last one kept, whatever its kind, or has a hole.
     With ``after``, a decision's span is keyed on the close after its reaction close, so it starts
-    at that close (docs/steps/after-the-day.md). A decision whose span is still open is not counted.
+    at that close (docs/steps/after-the-day.md). A decision whose span is still open is not counted. A span holding a day in ``rolls`` is skipped, as a hole is.
     """
-    spans = span_moves(closes, unit, c, gap)
+    spans = span_moves(closes, unit, c, gap, rolls)
     index = {close.day: i for i, close in enumerate(closes)}
     keys: dict[str, list[date]] = {kind: [] for kind in order}
     overlapped = dict.fromkeys(order, 0)
@@ -4335,3 +4341,186 @@ def shop_verdict(years: Sequence[ShopYear]) -> tuple[int, int, int, float, str]:
     else:
         verdict = "does not hold"
     return right, len(graded), always, chance, verdict
+
+
+# Step 90 (docs/steps/softs-after-events.md): Yahoo's cocoa, sugar No. 11 and orange juice front
+# months, at each ICE session's close, after Florida's orange forecasts, hurricanes and freezes and
+# the world sugar report, over the day and the week; every span holding a roll day left out.
+SOFT_SERIES = {
+    "CC": PriceSeries("CC=F", "pct", time(13, 30), NEW_YORK),
+    "SB": PriceSeries("SB=F", "pct", time(13, 0), NEW_YORK),
+    "OJ": PriceSeries("OJ=F", "pct", time(14, 0), NEW_YORK),
+}
+# ICE's delivery months (docs/steps/soft-seasons.txt), and for cocoa and orange juice how many
+# business days before the delivery month's last the last trading day falls: cocoa one before its
+# last notice day, itself ten before the month's last; orange juice the 14th before.
+SOFT_DELIVERY = {"CC": (3, 5, 7, 9, 12), "SB": (3, 5, 7, 10), "OJ": (1, 3, 5, 7, 9, 11)}
+SOFT_LAST_BACK = {"CC": 11, "OJ": 14}
+SOFT_SPANS = {"day": 1, "week": 5}
+FEWER_ORANGES, MORE_ORANGES = "fewer oranges", "more oranges"
+LESS_SUGAR, MORE_SUGAR = "less sugar", "more sugar"
+FREEZE = "freeze"
+SOFT_KINDS = {
+    "OJ": (FEWER_ORANGES, MORE_ORANGES, LANDFALL, FREEZE),
+    "SB": (LESS_SUGAR, MORE_SUGAR),
+}
+# NASS's and USDA's reports at 12:00 New York (the spec's amendments 1 and 2).
+REPORT_HOUR = time(12, 0)
+# A landfall in Florida: below 31.0°N and east of the Perdido River.
+FLORIDA_NORTH, FLORIDA_WEST = 31.0, -87.63
+ORANGE_FORECASTS = "florida_oranges.csv"
+SUGAR_REPORTS = "sugar_reports.csv"
+FLORIDA_FREEZES = "florida_freezes.csv"
+HURRICANES = "hurricanes.csv"
+
+
+def roll_days(future: str, days: Sequence[date]) -> frozenset[date]:
+    """The first trading day after each contract's last, by ICE's rule, a business day read as a
+    day with a close: sugar's last is the last business day of the month before delivery; cocoa's
+    and orange juice's ``SOFT_LAST_BACK`` business days before the delivery month's last. A delivery
+    month whose closes do not yet run past its end is left out."""
+    months: dict[tuple[int, int], list[date]] = {}
+    for day in days:
+        months.setdefault((day.year, day.month), []).append(day)
+    index = {day: i for i, day in enumerate(days)}
+    latest = (days[-1].year, days[-1].month) if days else (0, 0)
+    rolls = set()
+    for (year, month), in_month in months.items():
+        if month not in SOFT_DELIVERY[future]:
+            continue
+        if future == "SB":
+            before = months.get((year - 1, 12) if month == 1 else (year, month - 1))
+            if not before:
+                continue
+            last = before[-1]
+        else:
+            back = SOFT_LAST_BACK[future]
+            if (year, month) >= latest or len(in_month) <= back:
+                continue
+            last = in_month[-1 - back]
+        if index[last] + 1 < len(days):
+            rolls.add(days[index[last] + 1])
+    return frozenset(rolls)
+
+
+def forecast_kinds(
+    forecasts: Sequence[tuple[date, float]], down: str, up: str
+) -> list[tuple[date, str | None]]:
+    """Each forecast after the first against the one before it, oldest first: ``down`` below it,
+    ``up`` above it, none unchanged."""
+    return [
+        (day, down if value < before else up if value > before else None)
+        for (_, before), (day, value) in zip(forecasts, forecasts[1:], strict=False)
+    ]
+
+
+def sugar_forecasts(rows: Sequence[tuple[date, str, float]]) -> list[tuple[date, float, float]]:
+    """Each report's newest marketing year's production against the report before: its figure for
+    the same year, or for a year the report before did not give, that report's newest year's."""
+    by_day: dict[date, dict[str, float]] = {}
+    for day, year, value in rows:
+        by_day.setdefault(day, {})[year] = value
+    days = sorted(by_day)
+    changes = []
+    for before, day in zip(days, days[1:], strict=False):
+        newest = max(by_day[day])
+        earlier = by_day[before]
+        then = earlier.get(newest, earlier[max(earlier)])
+        changes.append((day, by_day[day][newest], then))
+    return changes
+
+
+def soft_events(seed_dir: Path) -> dict[str, list[tuple[datetime, str | None, str]]]:
+    """The events by future, oldest first: each one's moment, its kind (none for an unchanged
+    forecast) and a word on where it came from."""
+    zone = NEW_YORK
+    with (seed_dir / ORANGE_FORECASTS).open(newline="") as f:
+        listed = list(csv.DictReader(f))
+    oranges = [(date.fromisoformat(r["day"]), float(r["forecast_mboxes"])) for r in listed]
+    # The first forecast under a new definition (Temples in from 2006-07, out from 2016-17) is no
+    # change from the one before: no kind.
+    changed = {
+        date.fromisoformat(r["day"])
+        for before, r in zip(listed, listed[1:], strict=False)
+        if r["definition"] != before["definition"]
+    }
+    with (seed_dir / SUGAR_REPORTS).open(newline="") as f:
+        sugar = [
+            (date.fromisoformat(r["day"]), r["marketing_year"], float(r["production_mmt"]))
+            for r in csv.DictReader(f)
+        ]
+    with (seed_dir / FLORIDA_FREEZES).open(newline="") as f:
+        freezes = [
+            (
+                datetime.combine(date.fromisoformat(r["day"]), time.fromisoformat(r["time"]), zone),
+                r["counties"],
+            )
+            for r in csv.DictReader(f)
+        ]
+    with (seed_dir / HURRICANES).open(newline="") as f:
+        landfalls = [
+            (
+                datetime.combine(date.fromisoformat(r["day"]), time.fromisoformat(r["time"]), UTC),
+                r["storm"],
+            )
+            for r in csv.DictReader(f)
+            if float(r["lat"]) < FLORIDA_NORTH and float(r["lon"]) > FLORIDA_WEST
+        ]
+    noon = REPORT_HOUR
+    juice: list[tuple[datetime, str | None, str]] = [
+        (datetime.combine(day, noon, zone), None if day in changed else kind, "NASS forecast")
+        for day, kind in forecast_kinds(oranges, FEWER_ORANGES, MORE_ORANGES)
+    ]
+    juice += [(at, LANDFALL, storm) for at, storm in landfalls]
+    juice += [(at, FREEZE, counties) for at, counties in freezes]
+    sweet = [
+        (
+            datetime.combine(day, noon, zone),
+            LESS_SUGAR if now < then else MORE_SUGAR if now > then else None,
+            "USDA sugar report",
+        )
+        for day, now, then in sugar_forecasts(sugar)
+    ]
+    return {"OJ": sorted(juice, key=lambda e: e[0]), "SB": sweet}
+
+
+class SoftCell(NamedTuple):
+    """One kind's record on one future over one span, with how many events a roll left out."""
+
+    kind: str
+    span: str
+    future: str
+    follow: Follow
+    rolled: int
+
+
+def follow_softs(
+    events: Mapping[str, Sequence[tuple[datetime, str | None, str]]],
+    closes: Mapping[str, Sequence[DailyClosingPrice]],
+) -> list[SoftCell]:
+    """Part 1's record per kind, span and future, from the close before each event's first
+    reaction day; a span holding a roll day is left out of the events and the base, and counted
+    apart from the holes. An unchanged forecast has no kind and is not followed."""
+    cells = []
+    for future, kinds in SOFT_KINDS.items():
+        series, bars = SOFT_SERIES[future], closes[future]
+        rolls = roll_days(future, [bar.day for bar in bars])
+        decisions = [
+            (first_close_after(at, series), kind)
+            for at, kind, _ in events[future]
+            if kind is not None
+        ]
+        for span, c in SOFT_SPANS.items():
+            plain = span_moves(bars, series.unit, c)
+            rolled = span_moves(bars, series.unit, c, rolls=rolls)
+            by_kind = follow_market(decisions, bars, series.unit, c, kinds, rolls=rolls)
+            for kind in kinds:
+                left = 0
+                for day, k in decisions:
+                    pair = closing_price_before_after(bars, day, MAX_CLOSE_GAP_DAYS)
+                    if k == kind and not isinstance(pair, str):
+                        key = pair[1].day
+                        left += key in plain and key not in rolled
+                f = by_kind[kind]
+                cells.append(SoftCell(kind, span, future, replace(f, holes=f.holes - left), left))
+    return cells
