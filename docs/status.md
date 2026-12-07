@@ -158,6 +158,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 88: chocolate, sugar and orange juice, shop prices after world prices**
+  ([the spec](steps/shop-after-world.md)): IMF's cocoa, US sugar and orange prices against US
+  shop prices of candy, sugar and sweets, and frozen orange juice, year by year against *always
+  up*. Chosen 2026-12-07 by the owner. Next: the spec's review, then step 1, the table.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
@@ -283,8 +287,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 88, chocolate, sugar and orange juice: shop prices after world prices, then steps 89 and 90,
-their futures ([why](decisions.md#2026-12-07-chocolate-sugar-and-orange-juice-three-ways-by-the-owner));
+Steps 89 and 90, cocoa, sugar and orange juice futures: their seasons, then after events ([why](decisions.md#2026-12-07-chocolate-sugar-and-orange-juice-three-ways-by-the-owner));
 German pump prices once Tankerkönig's key, requested 2026-12-07, arrives
 ([why](decisions.md#2026-12-06-fuel-and-heating-in-three-steps-by-the-owner)); the remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
