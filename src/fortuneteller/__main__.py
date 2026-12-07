@@ -881,23 +881,24 @@ def mortgage_follows(
 
 
 def pump_follows(
-    con: duckdb.DuckDBPyConnection, fetch: Callable[[str, str], bytes] = sources.fetch_series
+    con: duckdb.DuckDBPyConnection,
+    fetch: Callable[[str, str], bytes] = sources.fetch_series,
+    country: str = "us",
+    net: bool = False,
 ) -> tuple[
     FollowCells, dict[str, list[sources.DailyClosingPrice]], list[sources.DailyClosingPrice]
 ]:
     """Step 85 (docs/steps/pump-after-opec.md): OPEC+'s announcements and the pump prices' record
     per kind, span and fuel, with the readings and Brent's closes; raises ``FollowsUnavailable``
-    with the reason."""
+    with the reason; step 91 (docs/steps/germany-pump-after-opec.md): Germany's, with ``country``
+    ``de``, from the seed, with taxes or, with ``net``, without."""
     flow = flows.OPEC_FLOW
     try:
         stored, kinds, order = follows_kinds(flow, con)
-        key = _fred_key("follows")
-        readings = {
-            market: [
-                sources.DailyClosingPrice(d, v) for d, v in sources.parse_series(fetch(key, series))
-            ]
-            for market, series in study.PUMP_SERIES.items()
-        }
+        if country == "de":
+            readings = study.de_pump_readings(settings.seed_dir, net)
+        else:
+            readings = _us_pump(fetch)
     except (sources.FredError, ValueError) as exc:
         raise FollowsUnavailable(str(exc)) from exc
     brent = study.stored_closes(study.KIND_MARKET, con=con)
@@ -906,6 +907,19 @@ def pump_follows(
         raise FollowsUnavailable("no OPEC announcements, no Brent closes, or no pump readings")
     cells = study.follow_pump(events, kinds, order, brent, readings)
     return FollowCells(events, kinds, order, cells, FOLLOWS_NOUNS["opec"]), readings, brent
+
+
+def _us_pump(
+    fetch: Callable[[str, str], bytes],
+) -> dict[str, list[sources.DailyClosingPrice]]:
+    """Step 85's US petrol and diesel readings from FRED."""
+    key = _fred_key("follows")
+    return {
+        market: [
+            sources.DailyClosingPrice(d, v) for d, v in sources.parse_series(fetch(key, series))
+        ]
+        for market, series in study.PUMP_SERIES.items()
+    }
 
 
 def softs_follows(
@@ -1103,9 +1117,14 @@ def _ofgem_next(
 
 
 def _span_ends(
-    readings: Sequence[sources.DailyClosingPrice], k: int, spans: Mapping[str, int], unit: str
+    readings: Sequence[sources.DailyClosingPrice],
+    k: int,
+    spans: Mapping[str, int],
+    unit: str,
+    taxes: bool = False,
 ) -> str:
-    """A key reading and each span's end reading and move: basis points, or percent."""
+    """A key reading and each span's end reading and move: basis points, or percent; with
+    ``taxes``, a span holding a German tax step is marked."""
     parts = [f"key {readings[k].day.isoformat()} {readings[k].price:.3f}"]
     for span, c in spans.items():
         if k + c >= len(readings):
@@ -1114,7 +1133,8 @@ def _span_ends(
         end = readings[k + c]
         move = study.release_move(readings[k], end, unit)
         shown = f"{move:+.0f}" if unit == "bps" else f"{move * 100:+.2f}%"
-        parts.append(f"{span} {end.day.isoformat()} {end.price:.3f} {shown}")
+        mark = " tax" if taxes and study.holds_tax_step(readings[k].day, end.day) else ""
+        parts.append(f"{span} {end.day.isoformat()} {end.price:.3f} {shown}{mark}")
     return "  ".join(parts)
 
 
@@ -1123,9 +1143,11 @@ def pump_each(
     kinds: Mapping[int, str],
     readings: Mapping[str, Sequence[sources.DailyClosingPrice]],
     brent: Sequence[sources.DailyClosingPrice],
+    taxes: bool = False,
 ) -> list[str]:
     """A line per fuel and announcement: its day and weekday, kind and reaction day, its key
-    reading, and each span's end reading and move in percent, or why there is none."""
+    reading, and each span's end reading and move in percent, or why there is none; with
+    ``taxes``, each span holding a German tax step marked."""
     lines = []
     for market, series in readings.items():
         for e in sorted(events, key=lambda e: e.event_ts):
@@ -1143,7 +1165,7 @@ def pump_each(
             elif k > 0 and (series[k].day - series[k - 1].day).days > study.WEEKLY_GAP_DAYS:
                 lines.append(f"{head} reaction {reaction.isoformat()} in a hole")
             else:
-                ends = _span_ends(series, k, study.PUMP_SPANS, "pct")
+                ends = _span_ends(series, k, study.PUMP_SPANS, "pct", taxes)
                 lines.append(f"{head} reaction {reaction.isoformat()} {ends}")
     return lines
 
@@ -1177,7 +1199,15 @@ def mortgage_each(
 
 def _follows(args: argparse.Namespace) -> int:
     if args.event == "softs":
-        if args.long or args.after_the_day or args.mortgage or args.pump or args.each:
+        if (
+            args.long
+            or args.after_the_day
+            or args.mortgage
+            or args.pump
+            or args.each
+            or args.net
+            or args.country != "us"
+        ):
             print("follows: the softs are measured from the close before alone", file=sys.stderr)
             return 1
         try:
@@ -1202,11 +1232,14 @@ def _follows(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
+    if (args.country != "us" and not args.pump) or (args.net and args.country != "de"):
+        print("follows: --country is for --pump, and --net for --country de", file=sys.stderr)
+        return 1
     con = db.get_connection()
     db.init_db(con=con)
     if args.pump:
         try:
-            f, pumps, brent = pump_follows(con)
+            f, pumps, brent = pump_follows(con, country=args.country, net=args.net)
         except FollowsUnavailable as exc:
             print(f"follows: {exc}", file=sys.stderr)
             return 1
@@ -1214,7 +1247,7 @@ def _follows(args: argparse.Namespace) -> int:
             print(line)
         if args.each:
             print()
-            for line in pump_each(f.events, f.kinds, pumps, brent):
+            for line in pump_each(f.events, f.kinds, pumps, brent, args.country == "de"):
                 print(line)
         return 0
     if args.mortgage:
@@ -5968,6 +6001,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--pump",
         action="store_true",
         help="step 85: US petrol and diesel prices over the week, month and quarter (OPEC only)",
+    )
+    p_follows.add_argument(
+        "--country",
+        choices=["us", "de"],
+        default="us",
+        help="step 91: with --pump, de for Germany's prices from the EU's Weekly Oil Bulletin",
+    )
+    p_follows.add_argument(
+        "--net",
+        action="store_true",
+        help="step 91: with --country de, the prices without taxes (not judged)",
     )
     p_follows.set_defaults(func=_follows)
 

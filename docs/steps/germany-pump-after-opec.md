@@ -70,6 +70,14 @@ Written 2026-12-07.
   table is more than chance gives.
 - **Step 2 measures nothing;** the page says what step 1 found.
 - **If the outcome differs,** Results says so plainly and the page states what the code gives.
+- *Amended 2026-12-07, at the spec's review, before any pump move was measured* (PR #611): the
+  expected outcome made gradable (0 answers, the chance line named), the guess on taxes' share
+  dropped, `TAX_STEPS` widened from four dates to nine and the answering cell's rerun added.
+- *Amended 2026-12-07, after step 1's first run, by stating a rule already in step 85's code:*
+  an announcement whose key reading comes after a gap of more than 10 days is a hole in every
+  span, its starting price being stale, as is any span holding such a gap. Step 85's code does
+  this; the spec said only "a hole when two readings are more than 10 days apart". The recount,
+  written without it, found one answer at chance 0.0098 (Results).
 
 ## The steps
 
@@ -99,3 +107,59 @@ Written 2026-12-07.
 - `study.py`: step 85's weekly code reads the seed's two series when the country is `de`.
   `__main__.py`: `follows --pump --country de`. `scripts/oil_bulletin.py`.
 - `tests/test_germany_pump_after_opec.py`.
+
+## Results
+
+Step 1 measured 2026-12-07 ([evidence](germany-pump-after-opec.txt): the table and each line by
+`follows --event opec --pump --country de --each`, section 1; without taxes by `--net`, section 2;
+the recount by `de_pump_recount.py` and its diff, section 3; five readings by hand by `hand.py`,
+section 4; the US output unchanged, section 5; the seed by `oil_bulletin.py` and the dates by
+`arith.py`, section 6).
+
+**In plain words:** after OPEC+ announcements the oil market read as less oil or as more, German
+petrol and diesel prices went up, stayed about the same or went down over the next week, month and
+three months in shares no further from those of any span of that length than luck gives under the
+0.01 bar. No cell answers: all twelve are *can't say*, as expected; that means none met the bar,
+not that the prices behaved like any other span. The closest is petrol over the month after *oil
+up*, about the same 17 times of 31 (chance 0.0112), then diesel over the week after *oil up* (44
+kept: 20 up, 14 about the same, 10 down; chance 0.0502) and over the month (chance 0.0505).
+
+Each cell: its answer, the announcements kept, and the chance of its likeliest answer (section 1).
+
+| Kind | Fuel | Week | Month | Quarter |
+| --- | --- | --- | --- | --- |
+| Oil up | Petrol | can't say, 44, 0.25 | can't say, 31, 0.011 | can't say, 16, 0.21 |
+| Oil down | Petrol | can't say, 35, 0.40 | can't say, 28, 0.32 | can't say, 15, 0.53 |
+| Oil up | Diesel | can't say, 44, 0.050 | can't say, 31, 0.051 | can't say, 16, 0.22 |
+| Oil down | Diesel | can't say, 35, 0.089 | can't say, 28, 0.20 | can't say, 15, 0.34 |
+
+- **Arithmetic, as written first:** no year cell; the quarter thin (15 and 16 kept, 17 to 27
+  holes). Holds. No cell grades 30 walk-forward answers (the most, 1): none holds, as expected.
+- **The guess,** no cell answers: right. Answers 0, against the chance line's 0.4.
+- **The events in range** (section 7): 92, 54 *oil up* and 38 *oil down*; 6 of them in a hole,
+  their key reading after a pause (2008-12-17, 2009-12-22, 2020-04-09, 2020-04-12, 2021-01-05,
+  2021-04-01). The spec's 52 and 36, from `arith.py`, counted only key readings within 7 days of
+  the reaction day, so left out four of the six. By weekday: Thursday 25, Wednesday 21, Sunday 13,
+  Tuesday 10, Friday 9, Saturday 7, Monday 7.
+- **Holes:** more than the 3% of weeks the spec reckoned over all spans: 10 of 54 *oil up* weeks
+  and 3 of 38 *oil down* (section 1), the six above among them; why announcements fall near the
+  pauses more often than weeks do is not measured.
+- **Tax steps:** spans holding one are marked `tax` in section 1, per fuel 1 week span, 10 month
+  spans and 20 quarter spans, kept or not; no cell answers, so none is rerun without them.
+- **Without taxes** (section 2, not judged): petrol's month after *oil up* answers *about the
+  same*, 18 of 31, chance 0.0041; 3 walk-forward answers graded, 2 right, too few. The other
+  eleven are *can't say*. It is not a finding: only the price with taxes was to be judged, and
+  one answer in twelve cells is within what chance gives.
+- **The recount** (section 3), from the specs alone, gives the same counts, holes and answers in
+  every cell; the chances differ by 0.0045 at most (petrol's month after *oil down*, 0.3171
+  against 0.3126), from how each builds the base, none near 0.01. Its lines differ from `--each` only in the reaction day of three
+  announcements on US market holidays, where the code reads Brent's next close; every key reading,
+  end reading and move is the same. Its first run, without the rule that a key reading after a
+  pause is a hole, found one answer at chance 0.0098; that rule is step 85's code, stated in the
+  spec only as "a hole when two readings are more than 10 days apart".
+- **Hand checks** (section 4): five Mondays read off the workbook's own Germany cells, with taxes
+  and without, equal the seed; each the Monday its date says, between the readings a week either
+  side.
+- **The US** (section 5): `follows --event opec --pump --each` byte for byte as before.
+- **Tests:** `uv run pytest tests/test_germany_pump_after_opec.py`, 6 passed (section 7).
+
