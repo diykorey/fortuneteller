@@ -1,0 +1,831 @@
+Step 91, German pump prices after OPEC+ decisions: evidence (docs/steps/germany-pump-after-opec.md)
+
+== 1. The table and each announcement, prices with taxes (judged) ==
+$ uv run fortuneteller follows --event opec --pump --country de --each
+follows: 169 OPEC announcements 1983-07-19 … 2025-12-01: 96 oil up, 73 oil down
+kind     span     market        n  up same down  out/hole  base up/same/down  answer          chance  placebo  walk-forward
+oil up   week     petrol        44  17   15   12     0/10  0.34/0.33/0.33     can't say       0.2508  -        0: 0 right, too few
+oil up   month    petrol        31   9   17    5     2/21  0.34/0.33/0.32     can't say       0.0112  -        1: 0 right, too few
+oil up   quarter  petrol        16   6    7    3    11/27  0.32/0.33/0.35     can't say       0.2121  -        0: 0 right, too few
+oil down week     petrol        35  12    9   14      0/3  0.34/0.33/0.33     can't say       0.3990  -        0: 0 right, too few
+oil down month    petrol        28   8   11    9      1/9  0.33/0.33/0.33     can't say       0.3171  -        0: 0 right, too few
+oil down quarter  petrol        15   5    5    5     6/17  0.31/0.33/0.36     can't say       0.5336  -        0: 0 right, too few
+oil up   week     diesel        44  20   14   10     0/10  0.33/0.33/0.33     can't say       0.0502  -        0: 0 right, too few
+oil up   month    diesel        31  14   12    5     2/21  0.35/0.33/0.32     can't say       0.0505  -        1: 0 right, too few
+oil up   quarter  diesel        16   7    6    3    11/27  0.35/0.33/0.32     can't say       0.2155  -        0: 0 right, too few
+oil down week     diesel        35   9    9   17      0/3  0.33/0.33/0.33     can't say       0.0891  -        0: 0 right, too few
+oil down month    diesel        28   7   10   11      1/9  0.34/0.33/0.32     can't say       0.2025  -        0: 0 right, too few
+oil down quarter  diesel        15   4    5    6     6/17  0.34/0.33/0.32     can't say       0.3403  -        0: 0 right, too few
+by chance: about 0.4 answers on all history, 0.0 holds walk-forward
+
+petrol 1983-07-19 Tue oil up   reaction 1983-07-19 before the series
+petrol 1983-12-09 Fri oil down reaction 1983-12-09 before the series
+petrol 1984-07-11 Wed oil up   reaction 1984-07-11 before the series
+petrol 1984-10-31 Wed oil up   reaction 1984-10-31 before the series
+petrol 1984-12-29 Sat oil down reaction 1984-12-31 before the series
+petrol 1985-01-30 Wed oil up   reaction 1985-01-30 before the series
+petrol 1985-07-07 Sun oil down reaction 1985-07-08 before the series
+petrol 1985-07-25 Thu oil up   reaction 1985-07-25 before the series
+petrol 1985-10-04 Fri oil down reaction 1985-10-04 before the series
+petrol 1985-12-09 Mon oil down reaction 1985-12-09 before the series
+petrol 1986-04-21 Mon oil up   reaction 1986-04-21 before the series
+petrol 1986-08-05 Tue oil up   reaction 1986-08-05 before the series
+petrol 1986-10-22 Wed oil down reaction 1986-10-22 before the series
+petrol 1986-12-20 Sat oil up   reaction 1986-12-22 before the series
+petrol 1987-06-27 Sat oil up   reaction 1987-06-29 before the series
+petrol 1987-12-14 Mon oil down reaction 1987-12-14 before the series
+petrol 1988-06-14 Tue oil up   reaction 1988-06-14 before the series
+petrol 1988-11-28 Mon oil up   reaction 1988-11-28 before the series
+petrol 1989-06-07 Wed oil down reaction 1989-06-07 before the series
+petrol 1989-09-27 Wed oil up   reaction 1989-09-27 before the series
+petrol 1989-11-28 Tue oil down reaction 1989-11-28 before the series
+petrol 1990-07-27 Fri oil up   reaction 1990-07-27 before the series
+petrol 1990-12-13 Thu oil up   reaction 1990-12-13 before the series
+petrol 1991-03-12 Tue oil up   reaction 1991-03-12 before the series
+petrol 1991-06-04 Tue oil down reaction 1991-06-04 before the series
+petrol 1991-09-25 Wed oil up   reaction 1991-09-25 before the series
+petrol 1991-11-27 Wed oil up   reaction 1991-11-27 before the series
+petrol 1992-02-15 Sat oil down reaction 1992-02-17 before the series
+petrol 1992-05-22 Fri oil up   reaction 1992-05-22 before the series
+petrol 1992-09-17 Thu oil down reaction 1992-09-17 before the series
+petrol 1992-11-27 Fri oil down reaction 1992-11-27 before the series
+petrol 1993-02-16 Tue oil down reaction 1993-02-16 before the series
+petrol 1993-06-10 Thu oil down reaction 1993-06-10 before the series
+petrol 1993-09-29 Wed oil up   reaction 1993-09-29 before the series
+petrol 1993-11-24 Wed oil down reaction 1993-11-24 before the series
+petrol 1994-03-26 Sat oil down reaction 1994-03-28 before the series
+petrol 1994-06-16 Thu oil down reaction 1994-06-16 before the series
+petrol 1994-11-22 Tue oil up   reaction 1994-11-22 before the series
+petrol 1995-06-20 Tue oil up   reaction 1995-06-20 before the series
+petrol 1995-11-22 Wed oil down reaction 1995-11-22 before the series
+petrol 1996-06-07 Fri oil up   reaction 1996-06-07 before the series
+petrol 1996-11-28 Thu oil up   reaction 1996-11-28 before the series
+petrol 1997-06-26 Thu oil down reaction 1997-06-26 before the series
+petrol 1997-12-01 Mon oil down reaction 1997-12-01 before the series
+petrol 1998-03-30 Mon oil down reaction 1998-03-30 before the series
+petrol 1998-06-24 Wed oil down reaction 1998-06-24 before the series
+petrol 1998-11-26 Thu oil down reaction 1998-11-26 before the series
+petrol 1999-03-23 Tue oil down reaction 1999-03-23 before the series
+petrol 1999-09-22 Wed oil down reaction 1999-09-22 before the series
+petrol 2000-03-29 Wed oil up   reaction 2000-03-29 before the series
+petrol 2000-06-21 Wed oil down reaction 2000-06-21 before the series
+petrol 2000-09-11 Mon oil up   reaction 2000-09-11 before the series
+petrol 2000-11-13 Mon oil up   reaction 2000-11-13 before the series
+petrol 2001-01-17 Wed oil down reaction 2001-01-17 before the series
+petrol 2001-03-17 Sat oil down reaction 2001-03-19 before the series
+petrol 2001-06-05 Tue oil up   reaction 2001-06-05 before the series
+petrol 2001-07-03 Tue oil up   reaction 2001-07-03 before the series
+petrol 2001-07-25 Wed oil up   reaction 2001-07-25 before the series
+petrol 2001-09-27 Thu oil up   reaction 2001-09-27 before the series
+petrol 2001-11-14 Wed oil down reaction 2001-11-14 before the series
+petrol 2001-12-28 Fri oil down reaction 2001-12-28 before the series
+petrol 2002-03-15 Fri oil up   reaction 2002-03-15 before the series
+petrol 2002-06-26 Wed oil up   reaction 2002-06-26 before the series
+petrol 2002-09-19 Thu oil up   reaction 2002-09-19 before the series
+petrol 2002-12-12 Thu oil up   reaction 2002-12-12 before the series
+petrol 2003-01-12 Sun oil up   reaction 2003-01-13 before the series
+petrol 2003-03-11 Tue oil up   reaction 2003-03-11 before the series
+petrol 2003-04-24 Thu oil up   reaction 2003-04-24 before the series
+petrol 2003-06-11 Wed oil up   reaction 2003-06-11 before the series
+petrol 2003-07-31 Thu oil up   reaction 2003-07-31 before the series
+petrol 2003-09-24 Wed oil up   reaction 2003-09-24 before the series
+petrol 2003-12-04 Thu oil up   reaction 2003-12-04 before the series
+petrol 2004-02-10 Tue oil up   reaction 2004-02-10 before the series
+petrol 2004-03-31 Wed oil down reaction 2004-03-31 before the series
+petrol 2004-06-03 Thu oil down reaction 2004-06-03 before the series
+petrol 2004-09-15 Wed oil down reaction 2004-09-15 before the series
+petrol 2004-12-10 Fri oil down reaction 2004-12-10 before the series
+petrol 2005-01-30 Sun oil up   reaction 2005-01-31 key 2005-02-07 1126.800  week 2005-02-14 1110.300 -1.46%  month 2005-03-07 1126.000 -0.07%  quarter 2005-05-16 1199.000 +6.41%
+petrol 2005-03-16 Wed oil up   reaction 2005-03-16 key 2005-03-21 1142.500  week 2005-04-04 1176.000 +2.93%  month 2005-04-25 1185.300 +3.75%  quarter 2005-06-27 1232.800 +7.90%
+petrol 2005-06-15 Wed oil up   reaction 2005-06-15 key 2005-06-20 1232.800  week 2005-06-27 1232.800 +0.00%  month 2005-07-18 1260.800 +2.27%  quarter 2005-09-19 1347.800 +9.33%
+petrol 2005-09-20 Tue oil down reaction 2005-09-20 key 2005-09-26 1340.500  week 2005-10-03 1355.500 +1.12%  month 2005-10-24 1300.500 -2.98%  quarter 2006-01-16 1262.250 -5.84%
+petrol 2005-12-12 Mon oil up   reaction 2005-12-12 key 2005-12-19 1237.500  week 2006-01-09 1264.500 +2.18%  month 2006-01-30 1264.500 +2.18%  quarter 2006-04-03 1304.500 +5.41%
+petrol 2006-01-31 Tue oil down reaction 2006-01-31 key 2006-02-06 1292.000  week 2006-02-13 1261.750 -2.34%  month 2006-03-06 1235.000 -4.41%  quarter 2006-05-15 1338.750 +3.62%
+petrol 2006-03-08 Wed oil down reaction 2006-03-08 key 2006-03-13 1238.250  week 2006-03-20 1273.000 +2.81%  month 2006-04-10 1301.250 +5.09%  quarter 2006-06-19 1330.000 +7.41%
+petrol 2006-06-01 Thu oil down reaction 2006-06-01 key 2006-06-05 1336.250  week 2006-06-12 1353.000 +1.25%  month 2006-07-03 1362.000 +1.93%  quarter 2006-09-04 1304.750 -2.36%
+petrol 2006-09-11 Mon oil down reaction 2006-09-11 key 2006-09-18 1251.300  week 2006-09-25 1210.800 -3.24%  month 2006-10-16 1216.000 -2.82%  quarter 2006-12-18 1203.990 -3.78%
+petrol 2006-10-20 Fri oil down reaction 2006-10-20 key 2006-10-23 1199.250  week 2006-10-30 1186.250 -1.08%  month 2006-11-20 1203.250 +0.33%  quarter 2007-02-05 1226.750 +2.29% tax
+petrol 2006-12-14 Thu oil up   reaction 2006-12-14 key 2006-12-18 1203.990  week 2007-01-08 1254.500 +4.20% tax  month 2007-01-29 1213.500 +0.79% tax  quarter 2007-04-02 1316.500 +9.34% tax
+petrol 2007-03-15 Thu oil down reaction 2007-03-15 key 2007-03-19 1280.750  week 2007-03-26 1279.250 -0.12%  month 2007-04-23 1340.750 +4.68%  quarter 2007-06-25 1395.250 +8.94%
+petrol 2007-09-11 Tue oil up   reaction 2007-09-11 key 2007-09-17 1361.250  week 2007-09-24 1371.300 +0.74%  month 2007-10-15 1332.750 -2.09%  quarter 2007-12-17 1356.500 -0.35%
+petrol 2007-12-05 Wed oil down reaction 2007-12-05 key 2007-12-10 1317.000  week 2007-12-17 1356.500 +3.00%  month 2008-01-21 1349.500 +2.47%  quarter 2008-03-31 1389.500 +5.50%
+petrol 2008-02-01 Fri oil down reaction 2008-02-01 key 2008-02-04 1370.500  week 2008-02-11 1333.250 -2.72%  month 2008-03-03 1411.500 +2.99%  quarter 2008-05-12 1442.000 +5.22%
+petrol 2008-03-05 Wed oil up   reaction 2008-03-05 key 2008-03-10 1418.000  week 2008-03-17 1431.500 +0.95%  month 2008-04-14 1410.750 -0.51%  quarter 2008-06-16 1515.500 +6.88%
+petrol 2008-09-10 Wed oil down reaction 2008-09-10 key 2008-09-15 1436.750  week 2008-09-22 1421.000 -1.10%  month 2008-10-13 1352.000 -5.90%  quarter 2008-12-15 1091.000 -24.06%
+petrol 2008-10-24 Fri oil down reaction 2008-10-24 key 2008-10-27 1282.000  week 2008-11-03 1254.500 -2.15%  month 2008-11-24 1162.000 -9.36%  quarter 2009-02-09 1177.000 -8.19%
+petrol 2008-12-17 Wed oil down reaction 2008-12-17 in a hole
+petrol 2009-03-15 Sun oil up   reaction 2009-03-16 key 2009-03-23 1167.250  week 2009-03-30 1207.000 +3.41%  month 2009-04-27 1235.500 +5.85%  quarter 2009-06-29 1321.500 +13.21%
+petrol 2009-05-28 Thu oil up   reaction 2009-05-28 key 2009-06-01 1310.250  week 2009-06-08 1321.000 +0.82%  month 2009-06-29 1321.500 +0.86%  quarter 2009-08-31 1308.000 -0.17%
+petrol 2009-09-10 Thu oil up   reaction 2009-09-10 key 2009-09-14 1307.000  week 2009-09-21 1288.250 -1.43%  month 2009-10-12 1265.000 -3.21%  quarter 2009-12-14 1280.000 -2.07%
+petrol 2009-12-22 Tue oil up   reaction 2009-12-22 in a hole
+petrol 2010-03-17 Wed oil up   reaction 2010-03-17 key 2010-03-22 1388.000  week 2010-03-29 1450.250 +4.48%  month 2010-04-26 1437.000 +3.53%  quarter 2010-06-28 1432.000 +3.17%
+petrol 2010-10-14 Thu oil down reaction 2010-10-14 key 2010-10-18 1378.000  week 2010-10-25 1409.000 +2.25%  month 2010-11-22 1389.000 +0.80%  quarter 2011-01-31 1444.000 +4.79%
+petrol 2010-12-11 Sat oil up   reaction 2010-12-13 key 2010-12-20 1470.000  week 2011-01-03 1469.000 -0.07%  month 2011-01-24 1468.000 -0.14%  quarter 2011-03-28 1616.000 +9.93%
+petrol 2011-06-08 Wed oil up   reaction 2011-06-08 key 2011-06-13 1524.000  week 2011-06-20 1540.000 +1.05%  month 2011-07-11 1508.000 -1.05%  quarter 2011-09-19 1555.000 +2.03%
+petrol 2011-12-14 Wed oil down reaction 2011-12-14 key 2011-12-19 1507.000  week 2012-01-09 1601.000 +6.24%  month 2012-01-30 1589.000 +5.44%  quarter 2012-04-02 1703.000 +13.01%
+petrol 2012-06-14 Thu oil up   reaction 2012-06-14 key 2012-06-18 1600.000  week 2012-06-25 1557.000 -2.69%  month 2012-07-16 1636.000 +2.25%  quarter 2012-09-17 1704.000 +6.50%
+petrol 2012-12-12 Wed oil up   reaction 2012-12-12 key 2012-12-17 1559.000  week 2013-01-07 1598.000 +2.50%  month 2013-01-28 1605.000 +2.95%  quarter 2013-04-01 1672.000 +7.25%
+petrol 2013-05-31 Fri oil down reaction 2013-05-31 key 2013-06-03 1609.000  week 2013-06-10 1602.000 -0.44%  month 2013-07-01 1595.000 -0.87%  quarter 2013-09-02 1647.000 +2.36%
+petrol 2013-12-04 Wed oil up   reaction 2013-12-04 key 2013-12-09 1565.000  week 2013-12-16 1546.000 -1.21%  month 2014-01-20 1524.000 -2.62%  quarter 2014-03-24 1521.000 -2.81%
+petrol 2014-06-11 Wed oil up   reaction 2014-06-11 key 2014-06-16 1598.000  week 2014-06-23 1606.000 +0.50%  month 2014-07-14 1603.000 +0.31%  quarter 2014-09-15 1571.000 -1.69%
+petrol 2014-11-27 Thu oil down reaction 2014-11-28 key 2014-12-01 1444.000  week 2014-12-08 1398.000 -3.19%  month 2015-01-12 1296.000 -10.25%  quarter 2015-03-16 1417.000 -1.87%
+petrol 2015-06-05 Fri oil up   reaction 2015-06-05 key 2015-06-08 1488.000  week 2015-06-15 1499.000 +0.74%  month 2015-07-06 1504.000 +1.08%  quarter 2015-09-07 1375.000 -7.59%
+petrol 2015-12-04 Fri oil down reaction 2015-12-04 key 2015-12-07 1318.000  week 2015-12-14 1299.000 -1.44%  month 2016-01-18 1239.000 -5.99%  quarter 2016-03-21 1244.000 -5.61%
+petrol 2016-06-02 Thu oil up   reaction 2016-06-02 key 2016-06-06 1359.000  week 2016-06-13 1352.000 -0.52%  month 2016-07-04 1345.000 -1.03%  quarter 2016-09-05 1290.000 -5.08%
+petrol 2016-09-28 Wed oil up   reaction 2016-09-28 key 2016-10-03 1336.000  week 2016-10-10 1350.000 +1.05%  month 2016-10-31 1328.000 -0.60%  quarter 2017-01-09 1403.000 +5.01%
+petrol 2016-11-30 Wed oil up   reaction 2016-11-30 key 2016-12-05 1358.000  week 2016-12-12 1365.000 +0.52%  month 2017-01-09 1403.000 +3.31%  quarter 2017-03-13 1381.000 +1.69%
+petrol 2016-12-10 Sat oil up   reaction 2016-12-12 key 2016-12-19 1380.000  week 2017-01-02 1405.000 +1.81%  month 2017-01-23 1393.000 +0.94%  quarter 2017-03-27 1361.000 -1.38%
+petrol 2017-05-25 Thu oil down reaction 2017-05-25 key 2017-05-29 1381.000  week 2017-06-05 1377.000 -0.29%  month 2017-06-26 1344.000 -2.68%  quarter 2017-08-28 1362.000 -1.38%
+petrol 2017-11-30 Thu oil up   reaction 2017-11-30 key 2017-12-04 1359.000  week 2017-12-11 1348.000 -0.81%  month 2018-01-08 1376.000 +1.25%  quarter 2018-03-12 1326.000 -2.43%
+petrol 2018-06-23 Sat oil down reaction 2018-06-25 key 2018-07-02 1462.000  week 2018-07-09 1458.000 -0.27%  month 2018-07-30 1466.000 +0.27%  quarter 2018-10-01 1510.000 +3.28%
+petrol 2018-12-07 Fri oil up   reaction 2018-12-07 key 2018-12-10 1460.000  week 2018-12-17 1425.000 -2.40%  month 2019-01-21 1338.000 -8.36%  quarter 2019-03-25 1382.000 -5.34%
+petrol 2019-07-02 Tue oil down reaction 2019-07-02 key 2019-07-08 1460.000  week 2019-07-15 1478.000 +1.23%  month 2019-08-05 1451.000 -0.62%  quarter 2019-10-07 1408.000 -3.56%
+petrol 2019-12-06 Fri oil up   reaction 2019-12-06 key 2019-12-09 1387.000  week 2019-12-16 1371.000 -1.15%  month 2020-01-20 1401.000 +1.01%  quarter 2020-03-23 1264.000 -8.87%
+petrol 2020-03-06 Fri oil down reaction 2020-03-06 key 2020-03-09 1359.000  week 2020-03-16 1303.000 -4.12%  month 2020-04-06 1234.000 -9.20%  quarter 2020-06-15 1265.000 -6.92%
+petrol 2020-04-09 Thu oil down reaction 2020-04-09 in a hole
+petrol 2020-04-12 Sun oil up   reaction 2020-04-13 in a hole
+petrol 2020-06-06 Sat oil down reaction 2020-06-08 key 2020-06-15 1265.000  week 2020-06-22 1292.000 +2.13%  month 2020-07-13 1300.000 +2.77% tax  quarter 2020-09-14 1283.000 +1.42% tax
+petrol 2020-12-03 Thu oil up   reaction 2020-12-03 key 2020-12-07 1267.000  week 2020-12-14 1257.000 -0.79%  month 2021-01-18 1406.000 +10.97% tax  quarter 2021-03-22 1508.000 +19.02% tax
+petrol 2021-01-05 Tue oil up   reaction 2021-01-05 in a hole
+petrol 2021-03-04 Thu oil up   reaction 2021-03-04 key 2021-03-08 1506.000  week 2021-03-15 1524.000 +1.20%  month 2021-04-12 1517.000 +0.73%  quarter 2021-06-14 1556.000 +3.32%
+petrol 2021-04-01 Thu oil up   reaction 2021-04-01 in a hole
+petrol 2021-04-27 Tue oil up   reaction 2021-04-27 key 2021-05-03 1526.000  week 2021-05-10 1550.000 +1.57%  month 2021-05-31 1548.000 +1.44%  quarter 2021-08-02 1623.000 +6.36%
+petrol 2021-06-01 Tue oil up   reaction 2021-06-01 key 2021-06-07 1549.000  week 2021-06-14 1556.000 +0.45%  month 2021-07-05 1594.000 +2.91%  quarter 2021-09-06 1624.000 +4.84%
+petrol 2021-07-05 Mon oil down reaction 2021-07-06 key 2021-07-12 1603.000  week 2021-07-19 1615.000 +0.75%  month 2021-08-09 1621.000 +1.12%  quarter 2021-10-11 1702.000 +6.18%
+petrol 2021-07-18 Sun oil down reaction 2021-07-19 key 2021-07-26 1613.000  week 2021-08-02 1623.000 +0.62%  month 2021-08-23 1603.000 -0.62%  quarter 2021-10-25 1735.000 +7.56%
+petrol 2021-09-01 Wed oil up   reaction 2021-09-01 key 2021-09-06 1624.000  week 2021-09-13 1629.000 +0.31%  month 2021-10-04 1667.000 +2.65%  quarter 2021-12-06 1663.000 +2.40%
+petrol 2021-10-04 Mon oil up   reaction 2021-10-04 key 2021-10-11 1702.000  week 2021-10-18 1730.000 +1.65%  month 2021-11-08 1752.000 +2.94%  quarter 2022-01-17 1732.000 +1.76% tax
+petrol 2021-11-04 Thu oil down reaction 2021-11-04 key 2021-11-08 1752.000  week 2021-11-15 1760.000 +0.46%  month 2021-12-06 1663.000 -5.08%  quarter 2022-02-14 1806.000 +3.08% tax
+petrol 2021-12-02 Thu oil up   reaction 2021-12-02 key 2021-12-06 1663.000  week 2021-12-13 1671.000 +0.48%  month 2022-01-10 1722.000 +3.55% tax  quarter 2022-03-14 2259.000 +35.84% tax
+petrol 2022-01-04 Tue oil up   reaction 2022-01-04 key 2022-01-10 1722.000  week 2022-01-17 1732.000 +0.58%  month 2022-02-07 1789.000 +3.89%  quarter 2022-04-11 2026.000 +17.65%
+petrol 2022-02-02 Wed oil up   reaction 2022-02-02 key 2022-02-07 1789.000  week 2022-02-14 1806.000 +0.95%  month 2022-03-07 2067.000 +15.54%  quarter 2022-05-16 2131.000 +19.12%
+petrol 2022-03-02 Wed oil up   reaction 2022-03-02 key 2022-03-07 2067.000  week 2022-03-14 2259.000 +9.29%  month 2022-04-04 2056.000 -0.53%  quarter 2022-06-13 2007.000 -2.90% tax
+petrol 2022-03-31 Thu oil down reaction 2022-03-31 key 2022-04-04 2056.000  week 2022-04-11 2026.000 -1.46%  month 2022-05-09 2093.000 +1.80%  quarter 2022-07-11 1884.000 -8.37% tax
+petrol 2022-05-05 Thu oil up   reaction 2022-05-05 key 2022-05-09 2093.000  week 2022-05-16 2131.000 +1.82%  month 2022-06-06 1999.000 -4.49% tax  quarter 2022-08-08 1760.000 -15.91% tax
+petrol 2022-06-02 Thu oil up   reaction 2022-06-02 key 2022-06-06 1999.000  week 2022-06-13 2007.000 +0.40%  month 2022-07-04 1900.000 -4.95%  quarter 2022-09-05 2068.000 +3.45% tax
+petrol 2022-06-30 Thu oil down reaction 2022-06-30 key 2022-07-04 1900.000  week 2022-07-11 1884.000 -0.84%  month 2022-08-01 1814.000 -4.53%  quarter 2022-10-03 1941.000 +2.16% tax
+petrol 2022-08-03 Wed oil down reaction 2022-08-03 key 2022-08-08 1760.000  week 2022-08-15 1767.000 +0.40%  month 2022-09-05 2068.000 +17.50% tax  quarter 2022-11-07 1974.000 +12.16% tax
+petrol 2022-09-05 Mon oil up   reaction 2022-09-06 key 2022-09-12 2017.000  week 2022-09-19 1985.000 -1.59%  month 2022-10-10 2005.000 -0.59%  quarter 2022-12-12 1716.000 -14.92%
+petrol 2022-10-05 Wed oil up   reaction 2022-10-05 key 2022-10-10 2005.000  week 2022-10-17 2012.000 +0.35%  month 2022-11-07 1974.000 -1.55%  quarter 2023-01-09 1780.000 -11.22%
+petrol 2022-12-04 Sun oil down reaction 2022-12-05 key 2022-12-12 1716.000  week 2022-12-19 1732.000 +0.93%  month 2023-01-09 1780.000 +3.73%  quarter 2023-03-13 1832.000 +6.76%
+petrol 2023-06-04 Sun oil up   reaction 2023-06-05 key 2023-06-12 1859.000  week 2023-06-19 1857.000 -0.11%  month 2023-07-10 1854.000 -0.27%  quarter 2023-09-11 1941.000 +4.41%
+petrol 2023-11-30 Thu oil down reaction 2023-11-30 key 2023-12-04 1803.000  week 2023-12-11 1781.000 -1.22%  month 2024-01-01 1784.000 -1.05% tax  quarter 2024-03-04 1836.000 +1.83% tax
+petrol 2024-03-03 Sun oil down reaction 2024-03-04 key 2024-03-11 1824.000  week 2024-03-18 1840.000 +0.88%  month 2024-04-08 1912.000 +4.82%  quarter 2024-06-10 1816.000 -0.44%
+petrol 2024-06-02 Sun oil down reaction 2024-06-03 key 2024-06-10 1816.000  week 2024-06-17 1818.000 +0.11%  month 2024-07-08 1835.000 +1.05%  quarter 2024-09-09 1705.000 -6.11%
+petrol 2024-09-05 Thu oil up   reaction 2024-09-05 key 2024-09-09 1705.000  week 2024-09-16 1693.000 -0.70%  month 2024-10-07 1719.000 +0.82%  quarter 2024-12-09 1700.000 -0.29%
+petrol 2024-11-03 Sun oil up   reaction 2024-11-04 key 2024-11-11 1708.000  week 2024-11-18 1706.000 -0.12%  month 2024-12-09 1700.000 -0.47%  quarter 2025-02-10 1806.000 +5.74% tax
+petrol 2024-12-05 Thu oil down reaction 2024-12-05 key 2024-12-09 1700.000  week 2024-12-16 1729.000 +1.71%  month 2025-01-06 1784.000 +4.94% tax  quarter 2025-03-10 1745.000 +2.65% tax
+petrol 2024-12-10 Tue oil up   reaction 2024-12-10 key 2024-12-16 1729.000  week 2024-12-23 1731.000 +0.12%  month 2025-01-13 1777.000 +2.78% tax  quarter 2025-03-17 1736.000 +0.40% tax
+petrol 2025-03-03 Mon oil down reaction 2025-03-03 key 2025-03-10 1745.000  week 2025-03-17 1736.000 -0.52%  month 2025-04-07 1745.000 +0.00%  quarter 2025-06-09 1720.000 -1.43%
+petrol 2025-04-03 Thu oil down reaction 2025-04-03 key 2025-04-07 1745.000  week 2025-04-14 1730.000 -0.86%  month 2025-05-05 1728.000 -0.97%  quarter 2025-07-07 1729.000 -0.92%
+petrol 2025-05-03 Sat oil down reaction 2025-05-05 key 2025-05-12 1733.000  week 2025-05-19 1732.000 -0.06%  month 2025-06-09 1720.000 -0.75%  quarter 2025-08-11 1711.000 -1.27%
+petrol 2025-05-28 Wed oil up   reaction 2025-05-28 key 2025-06-02 1718.000  week 2025-06-09 1720.000 +0.12%  month 2025-06-30 1733.000 +0.87%  quarter 2025-09-01 1702.000 -0.93%
+petrol 2025-05-31 Sat oil up   reaction 2025-06-02 key 2025-06-09 1720.000  week 2025-06-16 1743.000 +1.34%  month 2025-07-07 1729.000 +0.52%  quarter 2025-09-08 1711.000 -0.52%
+petrol 2025-07-05 Sat oil up   reaction 2025-07-07 key 2025-07-14 1725.000  week 2025-07-21 1726.000 +0.06%  month 2025-08-11 1711.000 -0.81%  quarter 2025-10-13 1720.000 -0.29%
+petrol 2025-08-03 Sun oil down reaction 2025-08-04 key 2025-08-11 1711.000  week 2025-08-18 1701.000 -0.58%  month 2025-09-08 1711.000 +0.00%  quarter 2025-11-10 1732.000 +1.23%
+petrol 2025-09-07 Sun oil up   reaction 2025-09-08 key 2025-09-15 1715.000  week 2025-09-22 1715.000 +0.00%  month 2025-10-13 1720.000 +0.29%  quarter 2025-12-15 1699.000 -0.93%
+petrol 2025-10-05 Sun oil up   reaction 2025-10-06 key 2025-10-13 1720.000  week 2025-10-20 1702.000 -1.05%  month 2025-11-10 1732.000 +0.70%  quarter 2026-01-12 1789.000 +4.01% tax
+petrol 2025-11-02 Sun oil up   reaction 2025-11-03 key 2025-11-10 1732.000  week 2025-11-17 1745.000 +0.75%  month 2025-12-08 1714.000 -1.04%  quarter 2026-02-09 1804.000 +4.16% tax
+petrol 2025-12-01 Mon oil up   reaction 2025-12-01 key 2025-12-08 1714.000  week 2025-12-15 1699.000 -0.88%  month 2026-01-05 1780.000 +3.85% tax  quarter 2026-03-09 2075.000 +21.06% tax
+diesel 1983-07-19 Tue oil up   reaction 1983-07-19 before the series
+diesel 1983-12-09 Fri oil down reaction 1983-12-09 before the series
+diesel 1984-07-11 Wed oil up   reaction 1984-07-11 before the series
+diesel 1984-10-31 Wed oil up   reaction 1984-10-31 before the series
+diesel 1984-12-29 Sat oil down reaction 1984-12-31 before the series
+diesel 1985-01-30 Wed oil up   reaction 1985-01-30 before the series
+diesel 1985-07-07 Sun oil down reaction 1985-07-08 before the series
+diesel 1985-07-25 Thu oil up   reaction 1985-07-25 before the series
+diesel 1985-10-04 Fri oil down reaction 1985-10-04 before the series
+diesel 1985-12-09 Mon oil down reaction 1985-12-09 before the series
+diesel 1986-04-21 Mon oil up   reaction 1986-04-21 before the series
+diesel 1986-08-05 Tue oil up   reaction 1986-08-05 before the series
+diesel 1986-10-22 Wed oil down reaction 1986-10-22 before the series
+diesel 1986-12-20 Sat oil up   reaction 1986-12-22 before the series
+diesel 1987-06-27 Sat oil up   reaction 1987-06-29 before the series
+diesel 1987-12-14 Mon oil down reaction 1987-12-14 before the series
+diesel 1988-06-14 Tue oil up   reaction 1988-06-14 before the series
+diesel 1988-11-28 Mon oil up   reaction 1988-11-28 before the series
+diesel 1989-06-07 Wed oil down reaction 1989-06-07 before the series
+diesel 1989-09-27 Wed oil up   reaction 1989-09-27 before the series
+diesel 1989-11-28 Tue oil down reaction 1989-11-28 before the series
+diesel 1990-07-27 Fri oil up   reaction 1990-07-27 before the series
+diesel 1990-12-13 Thu oil up   reaction 1990-12-13 before the series
+diesel 1991-03-12 Tue oil up   reaction 1991-03-12 before the series
+diesel 1991-06-04 Tue oil down reaction 1991-06-04 before the series
+diesel 1991-09-25 Wed oil up   reaction 1991-09-25 before the series
+diesel 1991-11-27 Wed oil up   reaction 1991-11-27 before the series
+diesel 1992-02-15 Sat oil down reaction 1992-02-17 before the series
+diesel 1992-05-22 Fri oil up   reaction 1992-05-22 before the series
+diesel 1992-09-17 Thu oil down reaction 1992-09-17 before the series
+diesel 1992-11-27 Fri oil down reaction 1992-11-27 before the series
+diesel 1993-02-16 Tue oil down reaction 1993-02-16 before the series
+diesel 1993-06-10 Thu oil down reaction 1993-06-10 before the series
+diesel 1993-09-29 Wed oil up   reaction 1993-09-29 before the series
+diesel 1993-11-24 Wed oil down reaction 1993-11-24 before the series
+diesel 1994-03-26 Sat oil down reaction 1994-03-28 before the series
+diesel 1994-06-16 Thu oil down reaction 1994-06-16 before the series
+diesel 1994-11-22 Tue oil up   reaction 1994-11-22 before the series
+diesel 1995-06-20 Tue oil up   reaction 1995-06-20 before the series
+diesel 1995-11-22 Wed oil down reaction 1995-11-22 before the series
+diesel 1996-06-07 Fri oil up   reaction 1996-06-07 before the series
+diesel 1996-11-28 Thu oil up   reaction 1996-11-28 before the series
+diesel 1997-06-26 Thu oil down reaction 1997-06-26 before the series
+diesel 1997-12-01 Mon oil down reaction 1997-12-01 before the series
+diesel 1998-03-30 Mon oil down reaction 1998-03-30 before the series
+diesel 1998-06-24 Wed oil down reaction 1998-06-24 before the series
+diesel 1998-11-26 Thu oil down reaction 1998-11-26 before the series
+diesel 1999-03-23 Tue oil down reaction 1999-03-23 before the series
+diesel 1999-09-22 Wed oil down reaction 1999-09-22 before the series
+diesel 2000-03-29 Wed oil up   reaction 2000-03-29 before the series
+diesel 2000-06-21 Wed oil down reaction 2000-06-21 before the series
+diesel 2000-09-11 Mon oil up   reaction 2000-09-11 before the series
+diesel 2000-11-13 Mon oil up   reaction 2000-11-13 before the series
+diesel 2001-01-17 Wed oil down reaction 2001-01-17 before the series
+diesel 2001-03-17 Sat oil down reaction 2001-03-19 before the series
+diesel 2001-06-05 Tue oil up   reaction 2001-06-05 before the series
+diesel 2001-07-03 Tue oil up   reaction 2001-07-03 before the series
+diesel 2001-07-25 Wed oil up   reaction 2001-07-25 before the series
+diesel 2001-09-27 Thu oil up   reaction 2001-09-27 before the series
+diesel 2001-11-14 Wed oil down reaction 2001-11-14 before the series
+diesel 2001-12-28 Fri oil down reaction 2001-12-28 before the series
+diesel 2002-03-15 Fri oil up   reaction 2002-03-15 before the series
+diesel 2002-06-26 Wed oil up   reaction 2002-06-26 before the series
+diesel 2002-09-19 Thu oil up   reaction 2002-09-19 before the series
+diesel 2002-12-12 Thu oil up   reaction 2002-12-12 before the series
+diesel 2003-01-12 Sun oil up   reaction 2003-01-13 before the series
+diesel 2003-03-11 Tue oil up   reaction 2003-03-11 before the series
+diesel 2003-04-24 Thu oil up   reaction 2003-04-24 before the series
+diesel 2003-06-11 Wed oil up   reaction 2003-06-11 before the series
+diesel 2003-07-31 Thu oil up   reaction 2003-07-31 before the series
+diesel 2003-09-24 Wed oil up   reaction 2003-09-24 before the series
+diesel 2003-12-04 Thu oil up   reaction 2003-12-04 before the series
+diesel 2004-02-10 Tue oil up   reaction 2004-02-10 before the series
+diesel 2004-03-31 Wed oil down reaction 2004-03-31 before the series
+diesel 2004-06-03 Thu oil down reaction 2004-06-03 before the series
+diesel 2004-09-15 Wed oil down reaction 2004-09-15 before the series
+diesel 2004-12-10 Fri oil down reaction 2004-12-10 before the series
+diesel 2005-01-30 Sun oil up   reaction 2005-01-31 key 2005-02-07 958.300  week 2005-02-14 940.800 -1.83%  month 2005-03-07 985.000 +2.79%  quarter 2005-05-16 1049.300 +9.50%
+diesel 2005-03-16 Wed oil up   reaction 2005-03-16 key 2005-03-21 1011.800  week 2005-04-04 1025.800 +1.38%  month 2005-04-25 1036.000 +2.39%  quarter 2005-06-27 1086.500 +7.38%
+diesel 2005-06-15 Wed oil up   reaction 2005-06-15 key 2005-06-20 1086.500  week 2005-06-27 1086.500 +0.00%  month 2005-07-18 1109.300 +2.10%  quarter 2005-09-19 1114.000 +2.53%
+diesel 2005-09-20 Tue oil down reaction 2005-09-20 key 2005-09-26 1132.300  week 2005-10-03 1155.800 +2.08%  month 2005-10-24 1149.800 +1.55%  quarter 2006-01-16 1093.500 -3.43%
+diesel 2005-12-12 Mon oil up   reaction 2005-12-12 key 2005-12-19 1092.250  week 2006-01-09 1112.250 +1.83%  month 2006-01-30 1096.500 +0.39%  quarter 2006-04-03 1122.500 +2.77%
+diesel 2006-01-31 Tue oil down reaction 2006-01-31 key 2006-02-06 1127.750  week 2006-02-13 1099.500 -2.50%  month 2006-03-06 1084.250 -3.86%  quarter 2006-05-15 1132.000 +0.38%
+diesel 2006-03-08 Wed oil down reaction 2006-03-08 key 2006-03-13 1102.250  week 2006-03-20 1128.500 +2.38%  month 2006-04-10 1113.500 +1.02%  quarter 2006-06-19 1110.750 +0.77%
+diesel 2006-06-01 Thu oil down reaction 2006-06-01 key 2006-06-05 1139.000  week 2006-06-12 1135.000 -0.35%  month 2006-07-03 1150.500 +1.01%  quarter 2006-09-04 1143.750 +0.42%
+diesel 2006-09-11 Mon oil down reaction 2006-09-11 key 2006-09-18 1114.500  week 2006-09-25 1079.300 -3.16%  month 2006-10-16 1094.250 -1.82%  quarter 2006-12-18 1072.000 -3.81%
+diesel 2006-10-20 Fri oil down reaction 2006-10-20 key 2006-10-23 1075.000  week 2006-10-30 1064.750 -0.95%  month 2006-11-20 1073.250 -0.16%  quarter 2007-02-05 1070.500 -0.42% tax
+diesel 2006-12-14 Thu oil up   reaction 2006-12-14 key 2006-12-18 1072.000  week 2007-01-08 1095.000 +2.15% tax  month 2007-01-29 1059.250 -1.19% tax  quarter 2007-04-02 1132.250 +5.62% tax
+diesel 2007-03-15 Thu oil down reaction 2007-03-15 key 2007-03-19 1090.000  week 2007-03-26 1092.000 +0.18%  month 2007-04-23 1138.250 +4.43%  quarter 2007-06-25 1170.750 +7.41%
+diesel 2007-09-11 Tue oil up   reaction 2007-09-11 key 2007-09-17 1189.750  week 2007-09-24 1214.300 +2.06%  month 2007-10-15 1182.500 -0.61%  quarter 2007-12-17 1275.000 +7.17%
+diesel 2007-12-05 Wed oil down reaction 2007-12-05 key 2007-12-10 1284.500  week 2007-12-17 1275.000 -0.74%  month 2008-01-21 1236.500 -3.74%  quarter 2008-03-31 1308.500 +1.87%
+diesel 2008-02-01 Fri oil down reaction 2008-02-01 key 2008-02-04 1249.750  week 2008-02-11 1223.250 -2.12%  month 2008-03-03 1310.500 +4.86%  quarter 2008-05-12 1404.000 +12.34%
+diesel 2008-03-05 Wed oil up   reaction 2008-03-05 key 2008-03-10 1327.750  week 2008-03-17 1341.750 +1.05%  month 2008-04-14 1333.000 +0.40%  quarter 2008-06-16 1487.500 +12.03%
+diesel 2008-09-10 Wed oil down reaction 2008-09-10 key 2008-09-15 1336.750  week 2008-09-22 1327.000 -0.73%  month 2008-10-13 1287.000 -3.72%  quarter 2008-12-15 1026.000 -23.25%
+diesel 2008-10-24 Fri oil down reaction 2008-10-24 key 2008-10-27 1252.000  week 2008-11-03 1224.750 -2.18%  month 2008-11-24 1141.750 -8.81%  quarter 2009-02-09 1047.000 -16.37%
+diesel 2008-12-17 Wed oil down reaction 2008-12-17 in a hole
+diesel 2009-03-15 Sun oil up   reaction 2009-03-16 key 2009-03-23 995.250  week 2009-03-30 1034.000 +3.89%  month 2009-04-27 1034.750 +3.97%  quarter 2009-06-29 1101.500 +10.68%
+diesel 2009-05-28 Thu oil up   reaction 2009-05-28 key 2009-06-01 1050.250  week 2009-06-08 1069.000 +1.79%  month 2009-06-29 1101.500 +4.88%  quarter 2009-08-31 1097.000 +4.45%
+diesel 2009-09-10 Thu oil up   reaction 2009-09-10 key 2009-09-14 1069.000  week 2009-09-21 1088.250 +1.80%  month 2009-10-12 1077.000 +0.75%  quarter 2009-12-14 1078.000 +0.84%
+diesel 2009-12-22 Tue oil up   reaction 2009-12-22 in a hole
+diesel 2010-03-17 Wed oil up   reaction 2010-03-17 key 2010-03-22 1175.000  week 2010-03-29 1226.000 +4.34%  month 2010-04-26 1235.000 +5.11%  quarter 2010-06-28 1242.000 +5.70%
+diesel 2010-10-14 Thu oil down reaction 2010-10-14 key 2010-10-18 1206.000  week 2010-10-25 1240.000 +2.82%  month 2010-11-22 1232.000 +2.16%  quarter 2011-01-31 1306.000 +8.29%
+diesel 2010-12-11 Sat oil up   reaction 2010-12-13 key 2010-12-20 1313.000  week 2011-01-03 1312.000 -0.08%  month 2011-01-24 1317.000 +0.30%  quarter 2011-03-28 1415.000 +7.77%
+diesel 2011-06-08 Wed oil up   reaction 2011-06-08 key 2011-06-13 1411.000  week 2011-06-20 1400.000 -0.78%  month 2011-07-11 1375.000 -2.55%  quarter 2011-09-19 1375.000 -2.55%
+diesel 2011-12-14 Wed oil down reaction 2011-12-14 key 2011-12-19 1399.000  week 2012-01-09 1489.000 +6.43%  month 2012-01-30 1443.000 +3.15%  quarter 2012-04-02 1514.000 +8.22%
+diesel 2012-06-14 Thu oil up   reaction 2012-06-14 key 2012-06-18 1416.000  week 2012-06-25 1373.000 -3.04%  month 2012-07-16 1456.000 +2.82%  quarter 2012-09-17 1526.000 +7.77%
+diesel 2012-12-12 Wed oil up   reaction 2012-12-12 key 2012-12-17 1411.000  week 2013-01-07 1463.000 +3.69%  month 2013-01-28 1460.000 +3.47%  quarter 2013-04-01 1464.000 +3.76%
+diesel 2013-05-31 Fri oil down reaction 2013-05-31 key 2013-06-03 1415.000  week 2013-06-10 1407.000 -0.57%  month 2013-07-01 1413.000 -0.14%  quarter 2013-09-02 1463.000 +3.39%
+diesel 2013-12-04 Wed oil up   reaction 2013-12-04 key 2013-12-09 1422.000  week 2013-12-16 1408.000 -0.98%  month 2014-01-20 1377.000 -3.16%  quarter 2014-03-24 1353.000 -4.85%
+diesel 2014-06-11 Wed oil up   reaction 2014-06-11 key 2014-06-16 1383.000  week 2014-06-23 1390.000 +0.51%  month 2014-07-14 1377.000 -0.43%  quarter 2014-09-15 1374.000 -0.65%
+diesel 2014-11-27 Thu oil down reaction 2014-11-28 key 2014-12-01 1271.000  week 2014-12-08 1239.000 -2.52%  month 2015-01-12 1141.000 -10.23%  quarter 2015-03-16 1225.000 -3.62%
+diesel 2015-06-05 Fri oil up   reaction 2015-06-05 key 2015-06-08 1243.000  week 2015-06-15 1241.000 -0.16%  month 2015-07-06 1237.000 -0.48%  quarter 2015-09-07 1152.000 -7.32%
+diesel 2015-12-04 Fri oil down reaction 2015-12-04 key 2015-12-07 1099.000  week 2015-12-14 1056.000 -3.91%  month 2016-01-18 978.000 -11.01%  quarter 2016-03-21 1046.000 -4.82%
+diesel 2016-06-02 Thu oil up   reaction 2016-06-02 key 2016-06-06 1121.000  week 2016-06-13 1124.000 +0.27%  month 2016-07-04 1121.000 +0.00%  quarter 2016-09-05 1077.000 -3.93%
+diesel 2016-09-28 Wed oil up   reaction 2016-09-28 key 2016-10-03 1123.000  week 2016-10-10 1142.000 +1.69%  month 2016-10-31 1132.000 +0.80%  quarter 2017-01-09 1210.000 +7.75%
+diesel 2016-11-30 Wed oil up   reaction 2016-11-30 key 2016-12-05 1167.000  week 2016-12-12 1176.000 +0.77%  month 2017-01-09 1210.000 +3.68%  quarter 2017-03-13 1183.000 +1.37%
+diesel 2016-12-10 Sat oil up   reaction 2016-12-12 key 2016-12-19 1194.000  week 2017-01-02 1216.000 +1.84%  month 2017-01-23 1189.000 -0.42%  quarter 2017-03-27 1159.000 -2.93%
+diesel 2017-05-25 Thu oil down reaction 2017-05-25 key 2017-05-29 1159.000  week 2017-06-05 1149.000 -0.86%  month 2017-06-26 1114.000 -3.88%  quarter 2017-08-28 1138.000 -1.81%
+diesel 2017-11-30 Thu oil up   reaction 2017-11-30 key 2017-12-04 1179.000  week 2017-12-11 1174.000 -0.42%  month 2018-01-08 1214.000 +2.97%  quarter 2018-03-12 1168.000 -0.93%
+diesel 2018-06-23 Sat oil down reaction 2018-06-25 key 2018-07-02 1278.000  week 2018-07-09 1276.000 -0.16%  month 2018-07-30 1275.000 -0.23%  quarter 2018-10-01 1336.000 +4.54%
+diesel 2018-12-07 Fri oil up   reaction 2018-12-07 key 2018-12-10 1334.000  week 2018-12-17 1299.000 -2.62%  month 2019-01-21 1236.000 -7.35%  quarter 2019-03-25 1258.000 -5.70%
+diesel 2019-07-02 Tue oil down reaction 2019-07-02 key 2019-07-08 1241.000  week 2019-07-15 1257.000 +1.29%  month 2019-08-05 1248.000 +0.56%  quarter 2019-10-07 1261.000 +1.61%
+diesel 2019-12-06 Fri oil up   reaction 2019-12-06 key 2019-12-09 1246.000  week 2019-12-16 1254.000 +0.64%  month 2020-01-20 1284.000 +3.05%  quarter 2020-03-23 1119.000 -10.19%
+diesel 2020-03-06 Fri oil down reaction 2020-03-06 key 2020-03-09 1189.000  week 2020-03-16 1139.000 -4.21%  month 2020-04-06 1109.000 -6.73%  quarter 2020-06-15 1089.000 -8.41%
+diesel 2020-04-09 Thu oil down reaction 2020-04-09 in a hole
+diesel 2020-04-12 Sun oil up   reaction 2020-04-13 in a hole
+diesel 2020-06-06 Sat oil down reaction 2020-06-08 key 2020-06-15 1089.000  week 2020-06-22 1102.000 +1.19%  month 2020-07-13 1091.000 +0.18% tax  quarter 2020-09-14 1049.000 -3.67% tax
+diesel 2020-12-03 Thu oil up   reaction 2020-12-03 key 2020-12-07 1086.000  week 2020-12-14 1097.000 +1.01%  month 2021-01-18 1236.000 +13.81% tax  quarter 2021-03-22 1311.000 +20.72% tax
+diesel 2021-01-05 Tue oil up   reaction 2021-01-05 in a hole
+diesel 2021-03-04 Thu oil up   reaction 2021-03-04 key 2021-03-08 1317.000  week 2021-03-15 1325.000 +0.61%  month 2021-04-12 1308.000 -0.68%  quarter 2021-06-14 1361.000 +3.34%
+diesel 2021-04-01 Thu oil up   reaction 2021-04-01 in a hole
+diesel 2021-04-27 Tue oil up   reaction 2021-04-27 key 2021-05-03 1315.000  week 2021-05-10 1337.000 +1.67%  month 2021-05-31 1343.000 +2.13%  quarter 2021-08-02 1400.000 +6.46%
+diesel 2021-06-01 Tue oil up   reaction 2021-06-01 key 2021-06-07 1351.000  week 2021-06-14 1361.000 +0.74%  month 2021-07-05 1385.000 +2.52%  quarter 2021-09-06 1395.000 +3.26%
+diesel 2021-07-05 Mon oil down reaction 2021-07-06 key 2021-07-12 1392.000  week 2021-07-19 1399.000 +0.50%  month 2021-08-09 1391.000 -0.07%  quarter 2021-10-11 1522.000 +9.34%
+diesel 2021-07-18 Sun oil down reaction 2021-07-19 key 2021-07-26 1395.000  week 2021-08-02 1400.000 +0.36%  month 2021-08-23 1374.000 -1.51%  quarter 2021-10-25 1569.000 +12.47%
+diesel 2021-09-01 Wed oil up   reaction 2021-09-01 key 2021-09-06 1395.000  week 2021-09-13 1401.000 +0.43%  month 2021-10-04 1474.000 +5.66%  quarter 2021-12-06 1523.000 +9.18%
+diesel 2021-10-04 Mon oil up   reaction 2021-10-04 key 2021-10-11 1522.000  week 2021-10-18 1560.000 +2.50%  month 2021-11-08 1575.000 +3.48%  quarter 2022-01-17 1604.000 +5.39% tax
+diesel 2021-11-04 Thu oil down reaction 2021-11-04 key 2021-11-08 1575.000  week 2021-11-15 1573.000 -0.13%  month 2021-12-06 1523.000 -3.30%  quarter 2022-02-14 1666.000 +5.78% tax
+diesel 2021-12-02 Thu oil up   reaction 2021-12-02 key 2021-12-06 1523.000  week 2021-12-13 1530.000 +0.46%  month 2022-01-10 1594.000 +4.66% tax  quarter 2022-03-14 2312.000 +51.81% tax
+diesel 2022-01-04 Tue oil up   reaction 2022-01-04 key 2022-01-10 1594.000  week 2022-01-17 1604.000 +0.63%  month 2022-02-07 1663.000 +4.33%  quarter 2022-04-11 1999.000 +25.41%
+diesel 2022-02-02 Wed oil up   reaction 2022-02-02 key 2022-02-07 1663.000  week 2022-02-14 1666.000 +0.18%  month 2022-03-07 2032.000 +22.19%  quarter 2022-05-16 2039.000 +22.61%
+diesel 2022-03-02 Wed oil up   reaction 2022-03-02 key 2022-03-07 2032.000  week 2022-03-14 2312.000 +13.78%  month 2022-04-04 2058.000 +1.28%  quarter 2022-06-13 2041.000 +0.44% tax
+diesel 2022-03-31 Thu oil down reaction 2022-03-31 key 2022-04-04 2058.000  week 2022-04-11 1999.000 -2.87%  month 2022-05-09 2075.000 +0.83%  quarter 2022-07-11 1965.000 -4.52% tax
+diesel 2022-05-05 Thu oil up   reaction 2022-05-05 key 2022-05-09 2075.000  week 2022-05-16 2039.000 -1.73%  month 2022-06-06 1980.000 -4.58% tax  quarter 2022-08-08 1906.000 -8.14% tax
+diesel 2022-06-02 Thu oil up   reaction 2022-06-02 key 2022-06-06 1980.000  week 2022-06-13 2041.000 +3.08%  month 2022-07-04 2000.000 +1.01%  quarter 2022-09-05 2159.000 +9.04% tax
+diesel 2022-06-30 Thu oil down reaction 2022-06-30 key 2022-07-04 2000.000  week 2022-07-11 1965.000 -1.75%  month 2022-08-01 1943.000 -2.85%  quarter 2022-10-03 2016.000 +0.80% tax
+diesel 2022-08-03 Wed oil down reaction 2022-08-03 key 2022-08-08 1906.000  week 2022-08-15 1924.000 +0.94%  month 2022-09-05 2159.000 +13.27% tax  quarter 2022-11-07 2087.000 +9.50% tax
+diesel 2022-09-05 Mon oil up   reaction 2022-09-06 key 2022-09-12 2135.000  week 2022-09-19 2034.000 -4.73%  month 2022-10-10 2141.000 +0.28%  quarter 2022-12-12 1775.000 -16.86%
+diesel 2022-10-05 Wed oil up   reaction 2022-10-05 key 2022-10-10 2141.000  week 2022-10-17 2156.000 +0.70%  month 2022-11-07 2087.000 -2.52%  quarter 2023-01-09 1823.000 -14.85%
+diesel 2022-12-04 Sun oil down reaction 2022-12-05 key 2022-12-12 1775.000  week 2022-12-19 1821.000 +2.59%  month 2023-01-09 1823.000 +2.70%  quarter 2023-03-13 1732.000 -2.42%
+diesel 2023-06-04 Sun oil up   reaction 2023-06-05 key 2023-06-12 1588.000  week 2023-06-19 1606.000 +1.13%  month 2023-07-10 1630.000 +2.64%  quarter 2023-09-11 1828.000 +15.11%
+diesel 2023-11-30 Thu oil down reaction 2023-11-30 key 2023-12-04 1729.000  week 2023-12-11 1706.000 -1.33%  month 2024-01-01 1700.000 -1.68% tax  quarter 2024-03-04 1742.000 +0.75% tax
+diesel 2024-03-03 Sun oil down reaction 2024-03-04 key 2024-03-11 1727.000  week 2024-03-18 1730.000 +0.17%  month 2024-04-08 1763.000 +2.08%  quarter 2024-06-10 1625.000 -5.91%
+diesel 2024-06-02 Sun oil down reaction 2024-06-03 key 2024-06-10 1625.000  week 2024-06-17 1651.000 +1.60%  month 2024-07-08 1669.000 +2.71%  quarter 2024-09-09 1550.000 -4.62%
+diesel 2024-09-05 Thu oil up   reaction 2024-09-05 key 2024-09-09 1550.000  week 2024-09-16 1536.000 -0.90%  month 2024-10-07 1571.000 +1.35%  quarter 2024-12-09 1577.000 +1.74%
+diesel 2024-11-03 Sun oil up   reaction 2024-11-04 key 2024-11-11 1575.000  week 2024-11-18 1583.000 +0.51%  month 2024-12-09 1577.000 +0.13%  quarter 2025-02-10 1680.000 +6.67% tax
+diesel 2024-12-05 Thu oil down reaction 2024-12-05 key 2024-12-09 1577.000  week 2024-12-16 1607.000 +1.90%  month 2025-01-06 1658.000 +5.14% tax  quarter 2025-03-10 1628.000 +3.23% tax
+diesel 2024-12-10 Tue oil up   reaction 2024-12-10 key 2024-12-16 1607.000  week 2024-12-23 1607.000 +0.00%  month 2025-01-13 1667.000 +3.73% tax  quarter 2025-03-17 1609.000 +0.12% tax
+diesel 2025-03-03 Mon oil down reaction 2025-03-03 key 2025-03-10 1628.000  week 2025-03-17 1609.000 -1.17%  month 2025-04-07 1593.000 -2.15%  quarter 2025-06-09 1545.000 -5.10%
+diesel 2025-04-03 Thu oil down reaction 2025-04-03 key 2025-04-07 1593.000  week 2025-04-14 1570.000 -1.44%  month 2025-05-05 1558.000 -2.20%  quarter 2025-07-07 1610.000 +1.07%
+diesel 2025-05-03 Sat oil down reaction 2025-05-05 key 2025-05-12 1555.000  week 2025-05-19 1559.000 +0.26%  month 2025-06-09 1545.000 -0.64%  quarter 2025-08-11 1580.000 +1.61%
+diesel 2025-05-28 Wed oil up   reaction 2025-05-28 key 2025-06-02 1541.000  week 2025-06-09 1545.000 +0.26%  month 2025-06-30 1604.000 +4.09%  quarter 2025-09-01 1562.000 +1.36%
+diesel 2025-05-31 Sat oil up   reaction 2025-06-02 key 2025-06-09 1545.000  week 2025-06-16 1579.000 +2.20%  month 2025-07-07 1610.000 +4.21%  quarter 2025-09-08 1576.000 +2.01%
+diesel 2025-07-05 Sat oil up   reaction 2025-07-07 key 2025-07-14 1616.000  week 2025-07-21 1619.000 +0.19%  month 2025-08-11 1580.000 -2.23%  quarter 2025-10-13 1584.000 -1.98%
+diesel 2025-08-03 Sun oil down reaction 2025-08-04 key 2025-08-11 1580.000  week 2025-08-18 1557.000 -1.46%  month 2025-09-08 1576.000 -0.25%  quarter 2025-11-10 1636.000 +3.54%
+diesel 2025-09-07 Sun oil up   reaction 2025-09-08 key 2025-09-15 1583.000  week 2025-09-22 1584.000 +0.06%  month 2025-10-13 1584.000 +0.06%  quarter 2025-12-15 1590.000 +0.44%
+diesel 2025-10-05 Sun oil up   reaction 2025-10-06 key 2025-10-13 1584.000  week 2025-10-20 1548.000 -2.27%  month 2025-11-10 1636.000 +3.28%  quarter 2026-01-12 1682.000 +6.19% tax
+diesel 2025-11-02 Sun oil up   reaction 2025-11-03 key 2025-11-10 1636.000  week 2025-11-17 1638.000 +0.12%  month 2025-12-08 1612.000 -1.47%  quarter 2026-02-09 1714.000 +4.77% tax
+diesel 2025-12-01 Mon oil up   reaction 2025-12-01 key 2025-12-08 1612.000  week 2025-12-15 1590.000 -1.36%  month 2026-01-05 1675.000 +3.91% tax  quarter 2026-03-09 2163.000 +34.18% tax
+
+== 2. The table without taxes, not judged ==
+$ uv run fortuneteller follows --event opec --pump --country de --net
+follows: 169 OPEC announcements 1983-07-19 … 2025-12-01: 96 oil up, 73 oil down
+kind     span     market        n  up same down  out/hole  base up/same/down  answer          chance  placebo  walk-forward
+oil up   week     petrol        44  17   14   13     0/10  0.34/0.33/0.33     can't say       0.3399  -        0: 0 right, too few
+oil up   month    petrol        31  10   18    3     2/21  0.34/0.33/0.32     about the same  0.0041  -        3: 2 right, too few
+oil up   quarter  petrol        16   6    7    3    11/27  0.30/0.33/0.37     can't say       0.1590  -        0: 0 right, too few
+oil down week     petrol        35  12   10   13      0/3  0.34/0.33/0.33     can't say       0.4527  -        0: 0 right, too few
+oil down month    petrol        28   6   11   11      1/9  0.33/0.33/0.33     can't say       0.1662  -        0: 0 right, too few
+oil down quarter  petrol        15   3    6    6     6/17  0.29/0.33/0.38     can't say       0.3816  -        0: 0 right, too few
+oil up   week     diesel        44  17   17   10     0/10  0.33/0.33/0.34     can't say       0.1164  -        0: 0 right, too few
+oil up   month    diesel        31  15   12    4     2/21  0.35/0.33/0.31     can't say       0.0178  -        3: 0 right, too few
+oil up   quarter  diesel        16   8    6    2    11/27  0.35/0.33/0.32     can't say       0.0700  -        0: 0 right, too few
+oil down week     diesel        35   9    9   17      0/3  0.33/0.33/0.34     can't say       0.0940  -        0: 0 right, too few
+oil down month    diesel        28   7    9   12      1/9  0.35/0.33/0.32     can't say       0.1408  -        0: 0 right, too few
+oil down quarter  diesel        15   2    7    6     6/17  0.34/0.33/0.33     can't say       0.1317  -        0: 0 right, too few
+by chance: about 0.4 answers on all history, 0.0 holds walk-forward
+
+== 3. The recount, by separate code written from the specs alone ==
+$ python3 -I de_pump_recount.py   (writes each.txt)
+readings: 1095, 2005-01-03 .. 2026-11-30; announcements: 169
+
+== announcement days, reaction days, key readings ==
+oil up: reaction day on/after 2005-01-03 and a key reading: 54; with a key reading at all (incl. reaction before first): 96
+oil down: reaction day on/after 2005-01-03 and a key reading: 38; with a key reading at all (incl. reaction before first): 73
+announcement weekdays (all 169): Wednesday 44, Thursday 40, Tuesday 24, Friday 18, Sunday 15, Monday 15, Saturday 13
+left out before the series: 77; after its last reading (no key): 0
+
+== announcements where a market holiday could change the reaction close's day ==
+(only a Friday reaction day moving to Monday shifts the key reading a week; other weekdays listed for completeness)
+  2014-11-27 (Thu) oil down: reaction day 2014-11-27 (Thu) is Thanksgiving: no change to key reading
+  2020-04-12 (Sun) oil up: reaction day 2020-04-13 (Mon) is Easter Monday: no change to key reading
+  2021-07-05 (Mon) oil down: reaction day 2021-07-05 (Mon) is Independence Day (observed): no change to key reading
+  2022-09-05 (Mon) oil up: reaction day 2022-09-05 (Mon) is Labor Day: no change to key reading
+
+== spans holding a gap over 10 days, over all readings ==
+week 1: 37 of 1094 spans
+month 4: 148 of 1091 spans
+quarter 13: 464 of 1082 spans
+
+== cells ==
+columns: kind span fuel | n | up/same/down | out for overlap, holes, no end | base up/same/down (share) | cut | answer | chance
+oil up   week 1     petrol | n= 44 | 17/15/12 | overlap 0, holes 10, no end 0 | 355/351/346 of 1052 (0.337/0.334/0.329) | cut 0.5287 | can't say | likeliest up chance 0.2508 (up 0.2508, down 0.8521, same 0.5159)
+oil down week 1     petrol | n= 35 | 12/9/14 | overlap 0, holes 3, no end 0 | 344/340/337 of 1021 (0.337/0.333/0.330) | cut 0.5240 | can't say | likeliest down chance 0.4019 (up 0.7389, down 0.4019, same 0.8726)
+oil up   month 4    petrol | n= 31 | 9/17/5 | overlap 2, holes 21, no end 0 | 321/313/304 of 938 (0.342/0.334/0.324) | cut 1.2965 | can't say | likeliest about the same chance 0.0112 (up 0.2431, down 0.8924, same 0.0112)
+oil down month 4    petrol | n= 28 | 8/11/9 | overlap 1, holes 9, no end 0 | 304/303/303 of 910 (0.334/0.333/0.333) | cut 1.2753 | can't say | likeliest about the same chance 0.3126 (up 0.6879, down 0.4973, same 0.3126)
+oil up   quarter 13 petrol | n= 16 | 6/7/3 | overlap 11, holes 27, no end 0 | 193/202/212 of 607 (0.318/0.333/0.349) | cut 2.1247 | can't say | likeliest up chance 0.2100 (up 0.2100, down 0.9311, same 0.2610)
+oil down quarter 13 petrol | n= 15 | 5/5/5 | overlap 6, holes 17, no end 0 | 184/198/212 of 594 (0.310/0.333/0.357) | cut 2.1209 | can't say | likeliest up chance 0.5336 (up 0.5336, down 0.7064, same 0.5959)
+oil up   week 1     diesel | n= 44 | 20/14/10 | overlap 0, holes 10, no end 0 | 351/351/350 of 1052 (0.334/0.334/0.333) | cut 0.6043 | can't say | likeliest up chance 0.0502 (up 0.0502, down 0.9782, same 0.6411)
+oil down week 1     diesel | n= 35 | 9/9/17 | overlap 0, holes 3, no end 0 | 339/340/342 of 1021 (0.332/0.333/0.335) | cut 0.6024 | can't say | likeliest down chance 0.0879 (up 0.9604, down 0.0879, same 0.8726)
+oil up   month 4    diesel | n= 31 | 14/12/5 | overlap 2, holes 21, no end 0 | 328/313/297 of 938 (0.350/0.334/0.317) | cut 1.4051 | can't say | likeliest up chance 0.0505 (up 0.0505, down 0.9833, same 0.3240)
+oil down month 4    diesel | n= 28 | 7/10/11 | overlap 1, holes 9, no end 0 | 313/303/294 of 910 (0.344/0.333/0.323) | cut 1.4040 | can't say | likeliest down chance 0.2006 (up 0.9056, down 0.2006, same 0.4628)
+oil up   quarter 13 diesel | n= 16 | 7/6/3 | overlap 11, holes 27, no end 0 | 213/202/192 of 607 (0.351/0.333/0.316) | cut 2.9126 | can't say | likeliest up chance 0.2177 (up 0.2177, down 0.9246, same 0.4512)
+oil down quarter 13 diesel | n= 15 | 4/5/6 | overlap 6, holes 17, no end 0 | 204/198/192 of 594 (0.343/0.333/0.323) | cut 2.9360 | can't say | likeliest down chance 0.3403 (up 0.8519, down 0.3403, same 0.5959)
+
+cells: 12; answering: 0
+
+== v2 additions ==
+- Rule added: an announcement whose key reading follows a gap over 10 days is a hole in every span (counted under holes). Applied to announcements only; the base still holds every span with no gap inside it from its start.
+- each.txt: 338 lines (169 per fuel). A span with a gap inside is still printed with its values (as in the format's example, quarter 2008-05-12); holes and overlap are not marked there, only in the cell table.
+- Six announcements per fuel are in a hole by the new rule (key reading after a 14 or 21 day gap): 2008-12-17, 2009-12-22, 2020-04-09, 2020-04-12, 2021-01-05, 2021-04-01.
+
+$ diff <(follows --each lines) each.txt
+111c111
+< petrol 2014-11-27 Thu oil down reaction 2014-11-28 key 2014-12-01 1444.000  week 2014-12-08 1398.000 -3.19%  month 2015-01-12 1296.000 -10.25%  quarter 2015-03-16 1417.000 -1.87%
+---
+> petrol 2014-11-27 Thu oil down reaction 2014-11-27 key 2014-12-01 1444.000  week 2014-12-08 1398.000 -3.19%  month 2015-01-12 1296.000 -10.25%  quarter 2015-03-16 1417.000 -1.87%
+134c134
+< petrol 2021-07-05 Mon oil down reaction 2021-07-06 key 2021-07-12 1603.000  week 2021-07-19 1615.000 +0.75%  month 2021-08-09 1621.000 +1.12%  quarter 2021-10-11 1702.000 +6.18%
+---
+> petrol 2021-07-05 Mon oil down reaction 2021-07-05 key 2021-07-12 1603.000  week 2021-07-19 1615.000 +0.75%  month 2021-08-09 1621.000 +1.12%  quarter 2021-10-11 1702.000 +6.18%
+148c148
+< petrol 2022-09-05 Mon oil up   reaction 2022-09-06 key 2022-09-12 2017.000  week 2022-09-19 1985.000 -1.59%  month 2022-10-10 2005.000 -0.59%  quarter 2022-12-12 1716.000 -14.92%
+---
+> petrol 2022-09-05 Mon oil up   reaction 2022-09-05 key 2022-09-12 2017.000  week 2022-09-19 1985.000 -1.59%  month 2022-10-10 2005.000 -0.59%  quarter 2022-12-12 1716.000 -14.92%
+280c280
+< diesel 2014-11-27 Thu oil down reaction 2014-11-28 key 2014-12-01 1271.000  week 2014-12-08 1239.000 -2.52%  month 2015-01-12 1141.000 -10.23%  quarter 2015-03-16 1225.000 -3.62%
+---
+> diesel 2014-11-27 Thu oil down reaction 2014-11-27 key 2014-12-01 1271.000  week 2014-12-08 1239.000 -2.52%  month 2015-01-12 1141.000 -10.23%  quarter 2015-03-16 1225.000 -3.62%
+303c303
+< diesel 2021-07-05 Mon oil down reaction 2021-07-06 key 2021-07-12 1392.000  week 2021-07-19 1399.000 +0.50%  month 2021-08-09 1391.000 -0.07%  quarter 2021-10-11 1522.000 +9.34%
+---
+> diesel 2021-07-05 Mon oil down reaction 2021-07-05 key 2021-07-12 1392.000  week 2021-07-19 1399.000 +0.50%  month 2021-08-09 1391.000 -0.07%  quarter 2021-10-11 1522.000 +9.34%
+317c317
+< diesel 2022-09-05 Mon oil up   reaction 2022-09-06 key 2022-09-12 2135.000  week 2022-09-19 2034.000 -4.73%  month 2022-10-10 2141.000 +0.28%  quarter 2022-12-12 1775.000 -16.86%
+---
+> diesel 2022-09-05 Mon oil up   reaction 2022-09-05 key 2022-09-12 2135.000  week 2022-09-19 2034.000 -4.73%  month 2022-10-10 2141.000 +0.28%  quarter 2022-12-12 1775.000 -16.86%
+-- 12 announcement lines per fuel differ, all in the reaction day alone, on three US market holidays (2014-11-27, 2021-07-05, 2022-09-05): the code reads Brent's next close, the recount was told to take the weekday; every key reading, end reading and move is the same, 0 lines differ beyond the reaction day --
+-- the recount's first run (recount-v1), without the rule that an announcement whose key reading follows a gap over 10 days is a hole, kept six more (2008-12-17, 2009-12-22, 2020-04-09, 2020-04-12, 2021-01-05, 2021-04-01) and gave petrol's month after oil up 'about the same', chance 0.0098; with the rule, the code's, it gives can't say, 0.0112 --
+readings: 1095, 2005-01-03 .. 2026-11-30; announcements: 169
+
+== announcement days, reaction days, key readings ==
+oil up: reaction day on/after 2005-01-03 and a key reading: 54; with a key reading at all (incl. reaction before first): 96
+oil down: reaction day on/after 2005-01-03 and a key reading: 38; with a key reading at all (incl. reaction before first): 73
+announcement weekdays (all 169): Wednesday 44, Thursday 40, Tuesday 24, Friday 18, Sunday 15, Monday 15, Saturday 13
+left out before the series: 77; after its last reading (no key): 0
+
+== announcements where a market holiday could change the reaction close's day ==
+(only a Friday reaction day moving to Monday shifts the key reading a week; other weekdays listed for completeness)
+  2014-11-27 (Thu) oil down: reaction day 2014-11-27 (Thu) is Thanksgiving: no change to key reading
+  2020-04-12 (Sun) oil up: reaction day 2020-04-13 (Mon) is Easter Monday: no change to key reading
+  2021-07-05 (Mon) oil down: reaction day 2021-07-05 (Mon) is Independence Day (observed): no change to key reading
+  2022-09-05 (Mon) oil up: reaction day 2022-09-05 (Mon) is Labor Day: no change to key reading
+
+== spans holding a gap over 10 days, over all readings ==
+week 1: 37 of 1094 spans
+month 4: 148 of 1091 spans
+quarter 13: 464 of 1082 spans
+
+== cells ==
+columns: kind span fuel | n | up/same/down | out for overlap, holes, no end | base up/same/down (share) | cut | answer | chance
+oil up   week 1     petrol | n= 47 | 20/15/12 | overlap 1, holes 6, no end 0 | 355/351/346 of 1052 (0.337/0.334/0.329) | cut 0.5287 | can't say | likeliest up chance 0.1218 (up 0.1218, down 0.9363, same 0.6368)
+oil down week 1     petrol | n= 37 | 13/9/15 | overlap 0, holes 1, no end 0 | 344/340/337 of 1021 (0.337/0.333/0.330) | cut 0.5240 | can't say | likeliest down chance 0.4039 (up 0.7326, down 0.4039, same 0.9119)
+oil up   month 4    petrol | n= 33 | 10/18/5 | overlap 4, holes 17, no end 0 | 321/313/304 of 938 (0.342/0.334/0.324) | cut 1.2965 | about the same | likeliest about the same chance 0.0098 (up 0.1772, down 0.9273, same 0.0098)
+oil down month 4    petrol | n= 30 | 9/12/9 | overlap 1, holes 7, no end 0 | 304/303/303 of 910 (0.334/0.333/0.333) | cut 1.2753 | can't say | likeliest about the same chance 0.2747 (up 0.5955, down 0.5900, same 0.2747)
+oil up   quarter 13 petrol | n= 15 | 5/7/3 | overlap 14, holes 25, no end 0 | 193/202/212 of 607 (0.318/0.333/0.349) | cut 2.1247 | can't say | likeliest about the same chance 0.2017 (up 0.3133, down 0.8841, same 0.2017)
+oil down quarter 13 petrol | n= 17 | 8/4/5 | overlap 6, holes 15, no end 0 | 184/198/212 of 594 (0.310/0.333/0.357) | cut 2.1209 | can't say | likeliest up chance 0.2085 (up 0.2085, down 0.9145, same 0.8696)
+oil up   week 1     diesel | n= 47 | 22/15/10 | overlap 1, holes 6, no end 0 | 351/351/350 of 1052 (0.334/0.334/0.333) | cut 0.6043 | can't say | likeliest up chance 0.0255 (up 0.0255, down 0.9898, same 0.6368)
+oil down week 1     diesel | n= 37 | 10/9/18 | overlap 0, holes 1, no end 0 | 339/340/342 of 1021 (0.332/0.333/0.335) | cut 0.6024 | can't say | likeliest down chance 0.0964 (up 0.9542, down 0.0964, same 0.9119)
+oil up   month 4    diesel | n= 33 | 15/13/5 | overlap 4, holes 17, no end 0 | 328/313/297 of 938 (0.350/0.334/0.317) | cut 1.4051 | can't say | likeliest up chance 0.0344 (up 0.0344, down 0.9893, same 0.2867)
+oil down month 4    diesel | n= 30 | 8/10/12 | overlap 1, holes 7, no end 0 | 313/303/294 of 910 (0.344/0.333/0.323) | cut 1.4040 | can't say | likeliest down chance 0.2088 (up 0.8962, down 0.2088, same 0.5666)
+oil up   quarter 13 diesel | n= 15 | 6/6/3 | overlap 14, holes 25, no end 0 | 213/202/192 of 607 (0.351/0.333/0.316) | cut 2.9126 | can't say | likeliest up chance 0.3075 (up 0.3075, down 0.8819, same 0.3799)
+oil down quarter 13 diesel | n= 17 | 6/6/5 | overlap 6, holes 15, no end 0 | 204/198/192 of 594 (0.343/0.333/0.323) | cut 2.9360 | can't say | likeliest about the same chance 0.5223 (up 0.5410, down 0.6904, same 0.5223)
+
+cells: 12; answering: 1
+
+== choices where the specs were silent ==
+- An announcement is kept only if its reaction day is on or after the first reading's day (2005-01-03); 77 are left out before it.
+- Check order per fuel and span: no end reading, then a hole, then overlap; a hole span is not kept and does not move the last kept end.
+- Overlap: left out if the key reading's index is below the last kept span's end index; equal is kept; both kinds share one walk.
+- Cut: lower third of the base's absolute percent moves (inclusive quantiles); a move of zero or under the cut is the same.
+- Chance: exact binomial tail; the same on all n against the base's same share, up and down on the moved ones against the base's share of up among moved.
+- An answer needs the smallest chance under 0.01 with no tie, and at least 10 events.
+- Placebo and walk-forward are not recounted.
+- Variants tried (overlap before holes; holes also moving the last kept end): only the quarter's left-out split and n change (quarter oil down 16 in one); the answering cell (petrol, month, oil up, about the same) stays the only answer.
+# de_pump_recount.py
+import csv
+import sys
+from datetime import date, timedelta
+from math import comb
+from statistics import quantiles
+
+ROOT = "<worktree>/data/seed/"
+HERE = __file__.rsplit("/", 1)[0] + "/"
+SPANS = (("week 1", 1), ("month 4", 4), ("quarter 13", 13))
+FUELS = ("petrol", "diesel")
+KINDS = ("oil up", "oil down")
+GAP = 10
+BAR = 0.01
+MIN_EVENTS = 10
+# Choice: an announcement counts only if its reaction day is on or after the first reading's day.
+RULE_FIRST = "react_on_or_after_first"
+
+
+def load_pump():
+    rows = list(csv.DictReader(open(ROOT + "de_pump.csv")))
+    days = [date.fromisoformat(r["day"]) for r in rows]
+    return days, {f: [float(r[f]) for r in rows] for f in FUELS}
+
+
+def load_opec():
+    return [(date.fromisoformat(r["day"]), r["kind"]) for r in csv.DictReader(open(ROOT + "opec.csv"))]
+
+
+def reaction_day(d):
+    while d.weekday() >= 5:
+        d += timedelta(days=1)
+    return d
+
+
+def key_index(days, r):
+    for i, x in enumerate(days):
+        if x > r:
+            return i
+    return None
+
+
+def tail(k, n, p):
+    if k <= 0:
+        return 1.0
+    return sum(comb(n, j) * p**j * (1 - p) ** (n - j) for j in range(k, n + 1))
+
+
+def hole(days, a, b):
+    return any((days[i + 1] - days[i]).days > GAP for i in range(a, b))
+
+
+def stale(days, k):
+    return k >= 1 and (days[k] - days[k - 1]).days > GAP
+
+
+BASE_STALE = False
+TAX_DAYS = [date.fromisoformat(x) for x in (
+    "2007-01-01", "2020-07-01", "2021-01-01", "2022-01-01", "2022-06-01",
+    "2022-09-01", "2024-01-01", "2025-01-01", "2026-01-01")]
+
+
+def outcome(move, cut):
+    if move == 0 or abs(move) < cut:
+        return "same"
+    return "up" if move > 0 else "down"
+
+
+def easter(y):
+    a = y % 19
+    b, c = divmod(y, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mo, da = divmod(h + l - 7 * m + 114, 31)
+    return date(y, mo, da + 1)
+
+
+def holiday_name(d):
+    if d.month == 1 and d.day == 1:
+        return "New Year"
+    if d.month == 12 and d.day == 25:
+        return "Christmas"
+    e = easter(d.year)
+    if d == e - timedelta(days=2):
+        return "Good Friday"
+    if d == e + timedelta(days=1):
+        return "Easter Monday"
+    if d.month == 5 and d.weekday() == 0 and d.day > 24:
+        return "Memorial/Spring bank holiday"
+    if d.month == 8 and d.weekday() == 0 and d.day > 24:
+        return "Summer bank holiday"
+    if d.month == 9 and d.weekday() == 0 and d.day <= 7:
+        return "Labor Day"
+    if d.month == 11 and d.weekday() == 3 and 22 <= d.day <= 28:
+        return "Thanksgiving"
+    if d.month == 7 and (d.day == 4 or (d.weekday() == 4 and d.day == 3) or (d.weekday() == 0 and d.day == 5)):
+        return "Independence Day (observed)"
+    if d.month == 1 and d.weekday() == 0 and 15 <= d.day <= 21:
+        return "MLK"
+    if d.month == 2 and d.weekday() == 0 and 15 <= d.day <= 21:
+        return "Presidents Day"
+    if d.month == 12 and d.day == 26:
+        return "Boxing Day"
+    return None
+
+
+def main():
+    days, series = load_pump()
+    opec = load_opec()
+    out = []
+    p = out.append
+    p(f"readings: {len(days)}, {days[0]} .. {days[-1]}; announcements: {len(opec)}")
+    p("")
+
+    p("== announcement days, reaction days, key readings ==")
+    wd = {}
+    ann = []
+    for d, kind in opec:
+        r = reaction_day(d)
+        k = key_index(days, r)
+        wd[d.strftime("%A")] = wd.get(d.strftime("%A"), 0) + 1
+        ann.append((d, kind, r, k))
+    inside = [a for a in ann if a[3] is not None and a[2] >= days[0]]
+    inside_alt = [a for a in ann if a[3] is not None]
+    for kind in KINDS:
+        p(f"{kind}: reaction day on/after {days[0]} and a key reading: "
+          f"{sum(1 for a in inside if a[1] == kind)}; with a key reading at all (incl. reaction before first): "
+          f"{sum(1 for a in inside_alt if a[1] == kind)}")
+    p("announcement weekdays (all 169): " + ", ".join(f"{k} {v}" for k, v in sorted(wd.items(), key=lambda x: -x[1])))
+    before = [a for a in ann if a[2] < days[0]]
+    after = [a for a in ann if a[3] is None]
+    p(f"left out before the series: {len(before)}; after its last reading (no key): {len(after)}")
+    p("")
+
+    p("== announcements where a market holiday could change the reaction close's day ==")
+    p("(only a Friday reaction day moving to Monday shifts the key reading a week; other weekdays listed for completeness)")
+    for d, kind, r, k in ann:
+        if r < date(2007, 7, 30):
+            continue
+        h = holiday_name(r)
+        if h:
+            effect = "KEY WOULD SHIFT a week" if r.weekday() == 4 else "no change to key reading"
+            p(f"  {d} ({d.strftime('%a')}) {kind}: reaction day {r} ({r.strftime('%a')}) is {h}: {effect}")
+    p("")
+
+    p("== spans holding a gap over 10 days, over all readings ==")
+    for name, c in SPANS:
+        total = len(days) - c
+        held = sum(1 for k in range(total) if hole(days, k, k + c))
+        p(f"{name}: {held} of {total} spans")
+    p("")
+
+    p("== cells ==")
+    p("columns: kind span fuel | n | up/same/down | out for overlap, holes, no end | base up/same/down (share) | cut | answer | chance")
+    n_answers = 0
+    n_cells = 0
+    for fuel in FUELS:
+        px = series[fuel]
+        for name, c in SPANS:
+            def move(k):
+                return (px[k + c] - px[k]) / px[k] * 100
+            kept_idx = {}
+            leftout = {kd: [0, 0, 0] for kd in KINDS}
+            last_end = None
+            for d, kind, r, k in ann:
+                if k is None or r < days[0]:
+                    continue
+                if k + c >= len(days):
+                    leftout[kind][2] += 1
+                    continue
+                if stale(days, k) or hole(days, k, k + c):
+                    leftout[kind][1] += 1
+                    continue
+                if last_end is not None and k < last_end:
+                    leftout[kind][0] += 1
+                    continue
+                last_end = k + c
+                kept_idx.setdefault(kind, []).append((d, k))
+            for kind in KINDS:
+                ks = kept_idx.get(kind, [])
+                n = len(ks)
+                if n == 0:
+                    p(f"{kind:9s}{name:11s}{fuel:7s}| n=0")
+                    continue
+                first = ks[0][1]
+                base = [move(k) for k in range(first, len(days) - c) if not hole(days, k, k + c) and not (BASE_STALE and stale(days, k))]
+                cut = quantiles([abs(m) for m in base], n=3, method="inclusive")[0]
+                bc = {"up": 0, "same": 0, "down": 0}
+                for m in base:
+                    bc[outcome(m, cut)] += 1
+                ec = {"up": 0, "same": 0, "down": 0}
+                for d, k in ks:
+                    ec[outcome(move(k), cut)] += 1
+                nb = len(base)
+                same_rate = bc["same"] / nb
+                moved = bc["up"] + bc["down"]
+                up_share = bc["up"] / moved
+                m_ev = ec["up"] + ec["down"]
+                chances = {}
+                if 0 < same_rate < 1:
+                    chances["about the same"] = tail(ec["same"], n, same_rate)
+                if 0 < up_share < 1 and m_ev > 0:
+                    chances["up"] = tail(ec["up"], m_ev, up_share)
+                    chances["down"] = tail(ec["down"], m_ev, 1 - up_share)
+                best = min(chances, key=chances.get)
+                bp = chances[best]
+                ties = [o for o in chances if o != best and abs(chances[o] - bp) < 1e-12]
+                if n < MIN_EVENTS:
+                    ans = "too few"
+                elif bp < BAR and not ties:
+                    ans = best
+                else:
+                    ans = "can't say"
+                n_cells += 1
+                if ans in ("up", "down", "about the same"):
+                    n_answers += 1
+                lo = leftout[kind]
+                p(f"{kind:9s}{name:11s}{fuel:7s}| n={n:3d} | {ec['up']}/{ec['same']}/{ec['down']} | "
+                  f"overlap {lo[0]}, holes {lo[1]}, no end {lo[2]} | "
+                  f"{bc['up']}/{bc['same']}/{bc['down']} of {nb} ({bc['up']/nb:.3f}/{same_rate:.3f}/{bc['down']/nb:.3f}) | "
+                  f"cut {cut:.4f} | {ans} | likeliest {best} chance {bp:.4f}"
+                  + (f" (up {chances.get('up', float('nan')):.4f}, down {chances.get('down', float('nan')):.4f}, same {chances.get('about the same', float('nan')):.4f})"))
+    p("")
+    p(f"cells: {n_cells}; answering: {n_answers}")
+    lines = []
+    for fuel in FUELS:
+        px = series[fuel]
+        for d, kind, r, k in ann:
+            head = f"{fuel} {d} {d.strftime('%a')} {kind:8s} reaction {r}"
+            if r < days[0]:
+                lines.append(head + " before the series")
+                continue
+            if stale(days, k):
+                lines.append(head + " in a hole")
+                continue
+            parts = [f"{head} key {days[k]} {px[k]:.3f}"]
+            for name, c in SPANS:
+                label = name.split()[0]
+                if k + c >= len(days):
+                    parts.append(f"{label} open")
+                else:
+                    e = days[k + c]
+                    mv = (px[k + c] - px[k]) / px[k] * 100
+                    tax = any(days[k] < t <= e for t in TAX_DAYS)
+                    parts.append(f"{label} {e} {px[k + c]:.3f} {mv:+.2f}%" + (" tax" if tax else ""))
+            lines.append("  ".join(parts))
+    open(HERE + "each.txt", "w").write("\n".join(lines) + "\n")
+    text = "\n".join(out) + "\n"
+    sys.stdout.write(text)
+
+
+main()
+
+== 4. Five readings by hand off the workbook's Germany cells ==
+$ python -I hand.py wob.xlsx data/seed/de_pump.csv
+== Prices with taxes: DE petrol column BC (DE_price_with_tax_euro95), diesel BD (DE_price_with_tax_diesel)
+2005-01-03 Mon row 1098: petrol 1092.3 diesel 976 | seed 1092.3 976 | readings either side ['2005-01-10']
+2008-07-07 Mon row 926: petrol 1560.25 diesel 1516 | seed 1560.25 1516 | readings either side ['2008-06-30', '2008-07-14']
+2020-07-06 Mon row 333: petrol 1289 diesel 1093 | seed 1289 1093 | readings either side ['2020-06-29', '2020-07-13']
+2022-06-06 Mon row 238: petrol 1999 diesel 1980 | seed 1999 1980 | readings either side ['2022-05-30', '2022-06-13']
+2026-11-30 Mon row 4: petrol 1927 diesel 2105 | seed 1927 2105 | readings either side ['2026-11-23']
+== Prices wo taxes: DE petrol column BC (DE_price_wo_tax_euro95), diesel BD (DE_price_wo_tax_diesel)
+2005-01-03 Mon row 1098: petrol 287.1 diesel 371 | seed 287.1 371 | readings either side ['2005-01-10']
+2008-07-07 Mon row 926: petrol 656.63 diesel 803.55 | seed 656.63 803.55 | readings either side ['2008-06-30', '2008-07-14']
+2020-07-06 Mon row 333: petrol 456.71 diesel 471.84 | seed 456.71 471.84 | readings either side ['2020-06-29', '2020-07-13']
+2022-06-06 Mon row 238: petrol 1320.83 diesel 1333.87 | seed 1320.83 1333.87 | readings either side ['2022-05-30', '2022-06-13']
+2026-11-30 Mon row 4: petrol 957.0277310924371 diesel 1277.10756302521 | seed 957.028 1277.11 | readings either side ['2026-11-23']
+# hand.py
+"""Five Mondays read off the workbook's own Germany cells, by sheet, row and column letter, with
+the readings either side, beside the seed's row."""
+import csv, sys, openpyxl
+from openpyxl.utils import get_column_letter
+from datetime import date
+wb = openpyxl.load_workbook(sys.argv[1], read_only=True, data_only=True)
+seed = {r["day"]: r for r in csv.DictReader(open(sys.argv[2]))}
+for sheet in ("Prices with taxes", "Prices wo taxes"):
+    rows = list(wb[sheet].iter_rows(values_only=True))
+    head = rows[0]
+    pc = [i for i, h in enumerate(head) if h and str(h).startswith("DE_") and "euro95" in str(h)][0]
+    dc = [i for i, h in enumerate(head) if h and str(h).startswith("DE_") and "diesel" in str(h)][0]
+    print(f"== {sheet}: DE petrol column {get_column_letter(pc+1)} ({head[pc]}), diesel {get_column_letter(dc+1)} ({head[dc]})")
+    for d in ("2005-01-03", "2008-07-07", "2020-07-06", "2022-06-06", "2026-11-30"):
+        i = next(k for k, r in enumerate(rows) if hasattr(r[0], "date") and r[0].date() == date.fromisoformat(d))
+        near = [rows[j][0].date().isoformat() for j in (i + 1, i - 1) if 3 <= j < len(rows) and hasattr(rows[j][0], "date")]
+        s = seed[d]; sfx = "" if sheet.endswith("with taxes") else "_net"
+        print(f"{d} {rows[i][0]:%a} row {i+1}: petrol {rows[i][pc]} diesel {rows[i][dc]} | seed {s['petrol'+sfx]} {s['diesel'+sfx]} | readings either side {near}")
+
+== 5. The US pump output unchanged ==
+$ uv run fortuneteller follows --event opec --pump --each, at origin/main and at this branch, on the same store, compared with cmp
+byte for byte the same, 354 lines
+
+== 6. The seed and the dates seen before the rule ==
+workbook: Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx, fetched 2026-12-07 from energy.ec.europa.eu, 4518734 bytes, sha256 3317ecfa4eae706f5f5a078ee14edf841db26536df06b21a9edf3d7d49918c93
+$ uv run --with openpyxl python -I scripts/oil_bulletin.py wob.xlsx
+1095 Mondays, 2005-01-03 to 2026-11-30
+$ python -I arith.py wob.xlsx data/seed/opec.csv
+readings 1095 2005-01-03 2026-11-30 empty []
+week spans 1094 holes 37 share 0.03
+month spans 1091 holes 148 share 0.14
+quarter spans 1082 holes 464 share 0.43
+announcements with a key reading {'oil up': 52, 'oil down': 36}
+[('VAT cut to 16%', datetime.date(2020, 7, 1)), ('VAT back to 19%, CO2 price', datetime.date(2021, 1, 1)), ('fuel tax cut', datetime.date(2022, 6, 1)), ('fuel tax cut ends', datetime.date(2022, 9, 1))]
+-- arith.py's 52 and 36 count announcements whose key reading falls within 7 days of the reaction day, so leave out the six whose key reading follows a pause; the recount's 54 and 38 count them --
+# arith.py
+"""Dates only: the Bulletin's Monday dates and the OPEC+ days; no price is read."""
+import csv, sys, openpyxl
+from datetime import date, timedelta
+wb = openpyxl.load_workbook(sys.argv[1], read_only=True, data_only=True)
+rows = list(wb["Prices with taxes"].iter_rows(values_only=True))
+c = [i for i, h in enumerate(rows[0]) if h == "DE_price_with_tax_euro95"][0]
+days = sorted(r[0].date() for r in rows[3:] if hasattr(r[0], "date"))
+empty = [r[0].date() for r in rows[3:] if hasattr(r[0], "date") and (r[c] in (None, "") or r[c+1] in (None, ""))]
+print("readings", len(days), days[0], days[-1], "empty", empty)
+ok = [d for d in days if d not in empty]
+for name, k in (("week", 1), ("month", 4), ("quarter", 13)):
+    spans = [(ok[i], ok[i + k]) for i in range(len(ok) - k)]
+    hole = sum(any((b - a).days > 10 for a, b in zip(ok[i:i + k], ok[i + 1:i + k + 1])) for i in range(len(ok) - k))
+    print(name, "spans", len(spans), "holes", hole, "share %.2f" % (hole / len(spans)))
+ev = list(csv.DictReader(open(sys.argv[2])))
+def react(d):
+    while d.weekday() >= 5: d += timedelta(days=1)
+    return d
+n = {"oil up": 0, "oil down": 0}
+for e in ev:
+    r = react(date.fromisoformat(e["day"]))
+    key = next((d for d in ok if d > r), None)
+    if key and (key - r).days <= 7 and e["kind"] in n: n[e["kind"]] += 1
+print("announcements with a key reading", n)
+taxes = [("VAT cut to 16%", date(2020, 7, 1)), ("VAT back to 19%, CO2 price", date(2021, 1, 1)), ("fuel tax cut", date(2022, 6, 1)), ("fuel tax cut ends", date(2022, 9, 1))]
+print(taxes)
+
+Germany's notes (2018_germany_notes.pdf): "Date of data collection or reference period: Consumer prices on Monday"; "Price averages: Arithmetic average"; data from the Federal Cartel Office's Market Transparency Unit for Fuels.
