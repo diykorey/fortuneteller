@@ -1046,3 +1046,9 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Always up** — *added 2026-12-07* ([step 88](steps/shop-after-world.md); first used in
   [step 86](steps/ofgem-cap.md)): the comparison that guesses a price rises every time, right on
   every rise; a rule for a price that drifts up must beat it, not only a coin.
+- **Weekly Oil Bulletin** — *added 2026-12-07* ([step 91](steps/germany-pump-after-opec.md)): the
+  European Commission's weekly table of pump and heating-oil prices in each EU country, with
+  taxes and without, each a Monday's price, its history free since 2005.
+- **Tankerkönig** — *added 2026-12-07* ([step 91](steps/germany-pump-after-opec.md)): a free
+  service, with a key, giving German petrol stations' current prices from the Federal Cartel
+  Office's Market Transparency Unit, to which every station reports its prices.
