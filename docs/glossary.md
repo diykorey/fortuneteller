@@ -1034,6 +1034,15 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Per-contract prices** — *added 2026-12-07* ([step 89](steps/soft-seasons.md)): the daily
   prices of one futures contract, such as cocoa for March 1996, from its listing to its expiry;
   unlike a *front-month* series, no day's move spans two contracts.
+- **Roll day** — *added 2026-12-07* ([step 90](steps/softs-after-events.md)): the first trading
+  day after a futures contract's last one, when a *front-month* series moves to the next contract;
+  its move is partly the gap between the two.
+- **NASS** — *added 2026-12-07* ([step 90](steps/softs-after-events.md)): the US Department of
+  Agriculture's National Agricultural Statistics Service, which forecasts Florida's orange crop
+  each month from October to July.
+- **Storm Events database** — *added 2026-12-07* ([step 90](steps/softs-after-events.md)): NOAA's
+  free record of US storms and other weather events by county and day, frosts and freezes among
+  them.
 - **Always up** — *added 2026-12-07* ([step 88](steps/shop-after-world.md); first used in
   [step 86](steps/ofgem-cap.md)): the comparison that guesses a price rises every time, right on
   every rise; a rule for a price that drifts up must beat it, not only a coin.

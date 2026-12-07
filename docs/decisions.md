@@ -42,6 +42,16 @@ long scroll and the record is on a second page; a viewer could not see by countr
 glance how many guesses came true. **Retires:** the separate stats page, which links to the new
 tab. **Where:** [step 80](steps/new-page.md).
 
+## 2026-12-07: Softs after events from the front month, by the owner
+
+**What:** step 90, the cocoa, sugar and orange juice futures after crop reports and Florida's
+hurricanes and freezes, reads Yahoo's front-month series and leaves out every event whose span
+holds a roll day, as coffee's front month is read; its spans are the day and the week only.
+Chosen over closing step 90 on step 89's evidence. **Why:** step 89 found no free per-contract
+prices; a span of days can drop the few events a roll touches, where a month's season cannot.
+**Retires:** for step 90, the 2026-12-07 rule that a futures step stops without per-contract
+prices. **Where:** [the spec](steps/softs-after-events.md).
+
 ## 2026-12-07: Today as one list, and a Studies tab, by the owner
 
 **What:** Today shows one list of open forecasts, both our guesses and the usual way, each by the
