@@ -938,7 +938,7 @@ def describe_softs(
         counts = ", ".join(f"{kinds.count(k)} {k}" for k in study.SOFT_KINDS[future])
         lines.append(
             f"follows: {future}, {len(listed)} events {listed[0][0]:%Y-%m-%d} … "
-            f"{listed[-1][0]:%Y-%m-%d}: {counts}, {kinds.count(None)} unchanged"
+            f"{listed[-1][0]:%Y-%m-%d}: {counts}, {kinds.count(None)} with no kind"
         )
     width = max(len(cell.kind) for cell in cells)
     lines.append(
