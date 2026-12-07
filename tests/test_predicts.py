@@ -457,6 +457,27 @@ def test_today_shows_four_then_the_day_and_older_days_one_click_each(
 
 
 @pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+def test_a_region_change_starts_again_from_its_newest_day(tmp_path: Path) -> None:
+    # given step 87's fixture and a second Japan day
+    stated, front, ledger = _today_fixture()
+    ledger.append(_ledger("2098-11-30", "NKY", "up"))
+
+    # when Today under the US loads two older days, then the Japan chip is pressed
+    click = "document.getElementById('earlier').click();"
+    script = (
+        f"{click} setTimeout(() => {{ {click} setTimeout(() =>"
+        " document.querySelector('[data-region=japan]').click(), 150) }, 150);"
+    )
+    dom = _render(tmp_path, 390, stated, front, "#us-today", ledger=ledger, script=script)
+
+    # then Today shows Japan's newest day alone, its link naming Japan's next older day
+    today = _text(dom, 'id="today"', 'id="history"')
+    assert "Tue, Dec 2, 2098 : our picks of the day." in today
+    assert re.findall(r"\w{3}, \w{3} \d+, 2098", today) == ["Tue, Dec 2, 2098"]
+    assert "Show forecasts from Nov 30, 2098" in today and "US tech stocks" not in today
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
 def test_a_region_shows_only_its_own_and_an_empty_one_says_so(tmp_path: Path) -> None:
     # given approved guesses on Japan and the US
     front = [
