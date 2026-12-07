@@ -194,3 +194,4 @@ guesses' own words, which this step does not change.
   reads its computed style.
 - **Tests:** `uv run pytest -v tests/test_predicts.py tests/test_stated_forecasts.py`, 55 passed
   (section 3).
+- **The owner approved the words,** printed in full, on 2026-12-07.
