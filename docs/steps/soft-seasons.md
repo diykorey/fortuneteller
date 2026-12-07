@@ -127,21 +127,30 @@ Written 2026-12-07.
 ## Results
 
 Step 1 probed 2026-12-07 ([evidence](soft-seasons.txt): each source with the pages read and its
-four rules marked; the three searches; ICE's delivery months).
+four rules marked; the three searches; ICE's delivery months). The probe is pages read by hand,
+so no command prints its figures; each comes from the page the evidence names. In the evidence,
+a mark of *unknown*, *not examined* or *n/a* counts as not passing.
 
-**In plain words:** no free source gives each contract's own prices for cocoa, sugar or orange
-juice back to 1996. The step is **not buildable from free data** for all three futures and stops
+**In plain words:** no source we could read passes all four rules for cocoa, sugar or orange
+juice: free, each contract's own prices, back to 1996, under terms that allow this use. Four
+sources could not be read by an automated reader. The step is **not buildable from free data** for all three futures and stops
 here, as expected.
 
 - **Each source:** Yahoo has no expired contracts. ICE sells its history, and its terms bar
   derived works without written permission. Investing.com gives only a rolling series, and its
   terms bar using its data. CFTC publishes positions, not prices. Stooq, Barchart, MarketWatch and
-  Nasdaq Data Link could not be read by an automated reader. No per-contract history was found on
-  any of them, and none had a terms clause that could be read, so each fails rule 4. Barchart's
-  downloads also need a membership, one a day on its free tier. The three searches named four
-  more sources, and each failed: tradingcharts (charts, with no 1996 cocoa contract), TradingView
-  (current contracts only), CME (dates, not prices) and Portara/CQG (paid).
-- **Rule 2's further check** was not run: no source passed the 1996 look-up.
+  Nasdaq Data Link could not be read by an automated reader, and none had a terms clause that
+  could be read, so each fails rule 4 by the spec's rule, not on what its terms were shown to
+  say. Barchart is the nearest: search results show it has per-contract pages (one for July 1994
+  cocoa) and downloads by contract, behind a membership, one download a day on its free tier.
+  Whether it has March 1996 cocoa could not be confirmed. The three searches also named
+  tradingcharts (charts, with no 1996 cocoa contract), TradingView (current contracts only), CME
+  (dates, not prices), Portara/CQG (paid), and MRCI and RJO (no per-contract price history found);
+  each fails.
+- **Rule 2's look-up:** only cocoa's March 1996 contract was looked up by name; it was not
+  found on any page that could be read. Sugar's and orange juice's 1996 contracts were not looked
+  up by name, since no readable source had per-contract history at all. The further check was not
+  run.
 - **Delivery months,** from ICE's contract pages: cocoa March, May, July, September and December;
   sugar No. 11 March, May, July and October; orange juice January, March, May, July, September
   and November.
