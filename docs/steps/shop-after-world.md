@@ -131,6 +131,16 @@ Written 2026-12-07.
 
 ## Results
 
+Step 2, the page, done 2026-12-07: the Studies tab's section *Chocolate, sugar and orange
+juice*, a fixed text in `predicts.html` shown under the United States and All, beside the
+mortgage rate and pump prices. On the live data at 390, 720 and 1280 px, light and dark,
+`scrollWidth` equals `clientWidth` on Studies (`measure_today.py`, evidence section 5). Two fresh
+no-finance readers each answered for every pair as Results says: sugar and juice no link, chocolate
+too few years, and why; *always up* as the guess that prices rise every year. The first's gaps
+(US raw sugar beside world prices, "no" read as prices not rising, which year follows which, why
+30) and the second's (sugar's count beside *always up*'s, "rarer by luck", 30 of what) were fixed
+in the words; each reader's text is in section 5.
+
 Step 1 measured 2026-12-07 ([evidence](shop-after-world.txt): the table by `fortuneteller
 shop-after-world --replies` on FRED's replies saved that day, section 1; the recount by
 `shop_recount.py` and its empty diff, section 2; three years by hand off FRED's CSV download,

@@ -12,6 +12,12 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 88: chocolate, sugar and orange juice, shop prices after world prices**
+([the spec](steps/shop-after-world.md)), done 2026-12-07. A year's move in IMF's cocoa, US sugar
+and orange prices against the next year's US shop price: no pair holds, sugar right 17 of 31
+against *always up*'s 27, juice 21 of 33 (chance 0.081), chocolate too few (26). Shown on the
+Studies tab.
+
 **Step 87: Today as one list, and a Studies tab** ([the spec](steps/today-list.md)), done
 2026-12-07. Today shows the newest day's four picks, every guess of that day behind Show more,
 and older days one per click by "Show forecasts from *date*", each card naming where it came
@@ -158,11 +164,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 88: chocolate, sugar and orange juice, shop prices after world prices**
-  ([the spec](steps/shop-after-world.md)): IMF's cocoa, US sugar and orange prices against US
-  shop prices of candy, sugar and sweets, and frozen orange juice, year by year against *always
-  up*. Chosen 2026-12-07 by the owner. Step 1 done: no pair holds; sugar right 17 of 31 against
-  *always up*'s 27, juice 21 of 33 (chance 0.081), chocolate too few (26). Next: step 2, the page.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25

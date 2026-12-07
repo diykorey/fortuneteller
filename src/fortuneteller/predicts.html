@@ -300,6 +300,30 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
       check twelve, the odds that at least one looks that good by luck alone are nearly 1 in 2.
       So we only count a result that luck would give less than 1 time in 100.</li></ul>
     </section>
+    <section id="sweets" class="basket" hidden>
+      <h2>Chocolate, sugar and orange juice</h2>
+      <p class="hint">When cocoa, sugar or oranges cost more over a year, do chocolate and sweets,
+      sugar, or orange juice cost more in US shops over the year after? We checked every year since
+      the early 1990s, comparing the monthly prices of cocoa, raw sugar and oranges that the IMF
+      (the International Monetary Fund) publishes with the shop prices that the US government
+      collects. For sugar we used the price of raw sugar in the US, not the world price, because
+      the US limits sugar imports. Shop prices rise in most years anyway, so a link has to beat
+      both luck and the plain guess that shop prices always go up.</p>
+      <ul class="said">
+        <li><b>Sugar: no link found.</b> Sugar and sweets in shops got dearer in 27 of 31 years,
+        whatever raw sugar did. Guessing that the shop price goes, over the next year, the way raw sugar went
+        over the year before would have been right in only 17 of those 31 years, against 27 for
+        always guessing up.</li>
+        <li><b>Orange juice: no link found.</b> The shop price of frozen orange juice went the way the
+        price of oranges had gone the year before in 21 of 33 years, one more than always guessing
+        that it goes up (20). Luck alone would give 21 or more about 8 times in 100; a link on this page
+        must be one that luck would give less than 1 time in 100.</li>
+        <li><b>Chocolate: too few years to tell.</b> The shop prices of sweets and chocolate start
+        at the end of 1997, so only 26 years can be checked, under the 30 years we ask of every
+        link. So
+        far, guessing from cocoa was right 16 times; always guessing up, 22 times.</li>
+      </ul>
+    </section>
     <section id="ofgem" class="basket" hidden>
       <h2>The UK's energy price cap</h2>
       <p class="hint">Ofgem, Britain's energy regulator, limits what suppliers may charge most
@@ -962,10 +986,11 @@ const build = (p, tag) => {
     return !box.hidden;
   }
   // Step 84, the mortgage rate after the Fed's decisions: under the US and All.
-  // Step 85, US pump prices after OPEC+'s announcements: likewise.
+  // Step 85, US pump prices after OPEC+'s announcements, and step 88, chocolate, sugar and
+  // orange juice after world prices: likewise.
   function drawMortgage(region) {
     const shown = region === 'all' || region === 'us';
-    ['mortgage', 'pump'].forEach((id) => { document.getElementById(id).hidden = !shown; });
+    ['mortgage', 'pump', 'sweets'].forEach((id) => { document.getElementById(id).hidden = !shown; });
     return shown;
   }
   // Step 86, the UK's energy price cap and our guess of the next: under the UK and All.
