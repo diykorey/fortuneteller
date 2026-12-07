@@ -212,3 +212,53 @@ tests/test_shop_after_world.py::test_a_pair_holds_with_30_years_a_chance_under_0
 tests/test_shop_after_world.py::test_the_guess_for_the_year_ahead_reads_the_world_price_up_to_the_anchor PASSED [ 88%]
 tests/test_shop_after_world.py::test_a_series_that_is_not_the_one_named_stops_the_run PASSED [100%]
 ============================== 9 passed in 0.07s ===============================
+
+== 5. Step 2, the page: the branch's template rendered with the live data, Studies measured ==
+$ uv run python -I render_today.py docs/predicts/index.html <dir>; python3 -I measure_today.py <dir>  (the scripts in docs/steps/today-list.txt)
+width theme tab: scrollWidth | clientWidth | cards | past the edge | earlier link
+390 light today: 375 | 375 | 27 | 0 | Show forecasts from Dec 4
+390 light studies: 375 | 375 | 0 | 0 | Show forecasts from Dec 5
+390 dark today: 375 | 375 | 27 | 0 | Show forecasts from Dec 4
+390 dark studies: 375 | 375 | 0 | 0 | Show forecasts from Dec 5
+720 light today: 705 | 705 | 27 | 0 | Show forecasts from Dec 4
+720 light studies: 705 | 705 | 0 | 0 | Show forecasts from Dec 5
+720 dark today: 705 | 705 | 27 | 0 | Show forecasts from Dec 4
+720 dark studies: 705 | 705 | 0 | 0 | Show forecasts from Dec 5
+1280 light today: 1265 | 1265 | 27 | 0 | Show forecasts from Dec 4
+1280 light studies: 1265 | 1265 | 0 | 0 | Show forecasts from Dec 5
+1280 dark today: 1265 | 1265 | 27 | 0 | Show forecasts from Dec 4
+1280 dark studies: 1265 | 1265 | 0 | 0 | Show forecasts from Dec 5
+
+-- what the first reader was given --
+Chocolate, sugar and orange juice
+
+When cocoa, sugar or oranges cost more on the world market over a year, do
+chocolate and sweets, sugar, or orange juice cost more in US shops over the year after? We
+checked every year since the early 1990s, comparing the world prices that the IMF (the
+International Monetary Fund) publishes each month with the shop prices that the US
+government collects. Shop prices rise in most years anyway, so a link has to beat both luck
+and the plain guess that shop prices always go up.
+
+- Sugar: no. Sugar and sweets in shops got dearer in 27 of 31 years, whatever
+happened to the price of raw sugar in the US. Guessing from raw sugar would have been
+right only 17 times.
+
+- Orange juice: no. The shop price of frozen orange juice went the way the world
+price of oranges had gone in 21 of 33 years, one more than always guessing it goes up
+(20). Luck alone would give 21 or more about 8 times in 100; a link on this page must beat
+luck by more, under 1 time in 100.
+
+- Chocolate: too few years. The shop prices of sweets and chocolate start at the end of 1997,
+so only 26 years can be checked, under the 30 we need. Guessing from cocoa was right 16
+times; always guessing up, 22 times.
+
+-- what the second reader was given --
+Chocolate, sugar and orange juice
+
+When cocoa, sugar or oranges cost more over a year, do chocolate and sweets, sugar, or orange juice cost more in US shops over the year after? We checked every year since the early 1990s, comparing the monthly prices of cocoa, raw sugar and oranges that the IMF (the International Monetary Fund) publishes with the shop prices that the US government collects. For sugar we used the price of raw sugar in the US, not the world price, because the US limits sugar imports. Shop prices rise in most years anyway, so a link has to beat both luck and the plain guess that shop prices always go up.
+
+- Sugar: no link. Sugar and sweets in shops got dearer in 27 of 31 years, whatever raw sugar did. Guessing that the shop price goes the way raw sugar went the year before would have been right in only 17 of those 31 years.
+
+- Orange juice: no link. The shop price of frozen orange juice went the way the price of oranges had gone the year before in 21 of 33 years, one more than always guessing that it goes up (20). Luck alone would give 21 or more about 8 times in 100; a link on this page must be rarer by luck than 1 time in 100.
+
+- Chocolate: too few years to tell. The shop prices of sweets and chocolate start at the end of 1997, so only 26 years can be checked, under the 30 we ask of every link. So far, guessing from cocoa was right 16 times; always guessing up, 22 times.
