@@ -120,8 +120,9 @@ Written 2026-12-07.
   - No more answers across the cells than the chance line plus 2.
 - **Amended 2026-12-07, after step 1's probe and before any event or move was counted:**
   1. *Oranges:* NASS's forecasts became quarterly from the 2025-26 season (January, April, July
-     and October), and some reports are missing or give maturity only (October 2013, November
-     2023, October 2025). Each season's forecasts are those NASS published, so "the season's
+     and October), and some reports are missing or give maturity only (October 2013, October
+     2025; November 2024 maturity only, *corrected at step 2's review:* first written November 2023,
+     which has a forecast). Each season's forecasts are those NASS published, so "the season's
      previous one" is the previous published forecast, whatever its month. The arithmetic stays
      about 250 since 2000, an estimate from the archive's file lists, not a count. NASS's "12 noon" is read as 12:00 New York, before orange juice's
      14:00 close, so a forecast reacts on its own day.
@@ -130,6 +131,9 @@ Written 2026-12-07.
      10 or more of a kind. No release hour is printed; 12:00 New York, USDA's custom, is used.
      **Known miss:** a circular released after sugar's 13:00 close is read a day early. A
      circular moved from its due day (November 2025, to 2025-12-16) is dated by its release.
+     *Noted at step 2's review:* the files' upload times (about 14:00 to 15:10 New York) and the
+     one notice found (15:00) point after sugar's 13:00 close, so this miss may be the usual case;
+     section 13 prints the sugar cells with every circular at 15:00, not judged.
   3. *Freezes:* the database types *Frost/Freeze* from 1996; it spells DeSoto "DE SOTO". The five
      counties, from *Florida Citrus Statistics 2024-25*: Polk, Highlands, DeSoto, Hardee and
      Hendry. Storm Events records some freezes by forecast zone rather than county; a zone is
@@ -209,15 +213,16 @@ estimate), freezes in the citrus belt (recorded from 1996, not yet counted), the
 report (about 40 since 2007, an estimate) and the stored hurricane landfalls (15 in Florida since
 orange juice's series starts). Cocoa's forecasts are sold, so cocoa is left out. Yahoo's three
 series start in 2000 and 2001 and jump on the days ICE's rules give. Their close matches the end
-of ICE's session for sugar and orange juice, and for cocoa only on days when the two Yahoo feeds
-agree.
+of ICE's session for sugar and orange juice; for cocoa only on the days before 2026-11-13, when
+Yahoo's two feeds began to differ, for a cause not shown.
 
 - **The lists:** oranges, freezes and sugar are free, need no account and date every event; a
   kind can be read from their figures, checked on four orange reports and three sugar reports,
   the rest at copying. NASS's hour is "12 noon" with no zone printed, and sugar's is not printed;
   amendments 1 and 2 fix both. Cocoa fails free and no account. NASS's Quick Stats API needs a
   key; it is not needed, the free archive having the reports from October 1996, less those it
-  never published (October 2013, October 2025) or gave as maturity only (November 2023).
+  never published (October 2013, October 2025) or gave as maturity only (November 2024; first written November 2023, corrected at step 2's
+  review: November 2023 has a forecast).
 - **The hurricanes** (section 6, `florida_landfalls.py`): 25 of the weather flow's 79 landfalls
   lie in the Florida box, 15 since 2001-09-17; none within 0.5° of its northern edge, so none is
   checked by hand. 15 is under the 40 a walk-forward needs, and over the 10 an answer needs.
@@ -237,15 +242,18 @@ agree.
 Step 2 measured 2026-12-07 ([evidence](softs-after-events.txt): the table by `fortuneteller
 follows --event softs`, section 7; the recount by `softs_recount.py`, section 8; the hand checks,
 section 9; the freezes by `freeze_fetch.sh` and `freeze_events.py`, section 10; the copying
-notes, section 11; every other `follows` output byte for byte the same at main and here, for the
-Fed, OPEC+ and the landfalls, section 12).
+notes, section 11; `follows` byte for byte the same at main and here for three flows, the Fed,
+OPEC+ and the landfalls, section 12; every event, its kind and reaction day, section 13). The
+shared code changed is `follows`' row printer and a roll argument that is empty unless given, both
+the same for every flow; three flows were compared, not all.
 
 **In plain words:** after Florida's orange forecasts, the orange juice future shows no pattern on
 the day or the week, whether the forecast cut the crop or raised it; nor does sugar after the
 world sugar report, nor orange juice after a freeze. The one answer is orange juice in the week
 after a hurricane hits Florida: up 8 times, about the same 3, down none, in 11 storms. That is
-about what chance gives across 12 cells, too few storms to test going forward, and against what
-was expected.
+one answer where chance alone would give about 0.4 across the 12 cells, too few storms to test
+going forward, and not what was expected. Nor did the forecasts give the expected rise after a cut
+and fall after a raise. A roll left out about a third of the weeks after a forecast.
 
 | Kind | Span | Future | Events | Up / same / down | Left out (overlap / hole / roll) | Answer | Chance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -268,7 +276,8 @@ was expected.
   first close and with a span: the rest fall before 2001-09-17 (orange juice) or are left out.
 - **Verdicts against the rule:** an answer needs a chance under 0.01 and 10 events. Only
   *landfall* over the week has both (0.0054, 11); its placebo, 10 closes either side, does not
-  give it. Walk-forward, every cell grades 0, since no earlier answer is *up*, *down* or *about
+  give it (`follows` prints "-": neither moved run gives *up* under 0.01; the recount does not
+  repeat the placebo). Walk-forward, every cell grades 0, since no earlier answer is *up*, *down* or *about
   the same* with 10 events before it: nothing holds.
 - **Expected outcome:** right for the week after the forecasts (*can't say*), for freezes, for
   sugar (*can't say* in all four), for cocoa (no free report), for walk-forward (nothing holds)
@@ -278,8 +287,14 @@ was expected.
   *can't say* or *too few*: the week answers *up*.
 - **The rolls cost more than reckoned.** The spec put a week's chance of holding a roll at about
   12% for orange juice; after a forecast it is about a third (32 of 100 *fewer oranges* weeks,
-  30 of 62 *more oranges*). NASS releases near the 10th to 12th of a month, and orange juice's
-  contracts expire 14 business days before their month's end, near the same days.
+  30 of 62 *more oranges*, section 13). NASS's forecasts fall on a median 10th of the month and
+  orange juice's roll days on a median 11th (section 13).
+- **Sugar's hour** (amendment 2's note): with every circular read at 15:00, after the close, the
+  four sugar cells still answer *can't say* (section 13, not judged); the verdict does not hang on
+  the hour.
+- **Events reacting on a later day than their own** (section 13, marked LATER): 24, every one a
+  landfall or a freeze that came after orange juice's close or on a day with no trading; no report
+  does.
 - **The recount** (section 8) equals the code in every cell's counts, left-out counts and answer;
   four *can't say* cells differ in the chance's fourth decimal (0.2251 against 0.2245, the
   largest), from how each builds the base, none near 0.01.
@@ -289,9 +304,9 @@ was expected.
   its first Florida landfall, the Dry Tortugas, not Cayo Costa later that day; and the 7-day merge
   dates January 2010's great freeze by a Hendry County frost four days before it, and splits
   December 2010's cold spell of the 14th and 15th in two.
-- **Tests:** `tests/test_softs_after_events.py`, 8 tests: the roll days by ICE's rules, none in a
+- **Tests:** `uv run pytest tests/test_softs_after_events.py`, 8 passed: the roll days by ICE's rules, none in a
   month half seen, a roll day in the week left out and the day kept, an event after the close on
-  the next day, *fewer oranges* from two forecasts and an unchanged one with none, an October
-  against the July before, sugar's new year against the report before, the Florida box, and the
-  first forecast under a new definition with no kind.
+  the next day, *fewer oranges* from two forecasts, an unchanged one with none and an October
+  against the July before (one test), sugar's new year against the report before, the Florida
+  box, and the first forecast under a new definition with no kind.
 
