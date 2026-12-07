@@ -1,0 +1,243 @@
+Step 87, Today as one list, and a Studies tab: the evidence (docs/steps/today-list.md).
+Run 2026-12-07 on the branch today-page, the live data being docs/predicts/ as of 2026-12-06's evening.
+
+== 1. The live data's newest days ==
+$ python3 -I day_counts.py docs/predicts
+2026-12-06 9 ledger guesses {'news': 5, 'grounded': 2, 'oil': 2} | 5 picks, guessers ['news', 'news', 'news', 'news', 'news']
+2026-12-05 18 ledger guesses {'news': 14, 'grounded': 2, 'oil': 2} | 5 picks, guessers ['news', 'news', 'news', 'news', 'news']
+
+-- day_counts.py --
+"""Step 87: the live data's newest days: each day's ledger guesses by guesser, and its picks with
+the guesser of the ledger row each matches.
+python3 -I day_counts.py <docs/predicts>"""
+import collections, csv, json, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+front = list(csv.DictReader(open(d / "front.csv")))
+for day in ("2026-12-06", "2026-12-05"):
+    led = json.load(open(d / "days" / f"{day}.json"))
+    key = lambda r: (r["market"], r["direction"], r["last"])
+    by = {key(r): r["guesser"] for r in led}
+    picks = [r for r in front if r["stated"] == day]
+    print(day, len(led), "ledger guesses", dict(collections.Counter(r["guesser"] for r in led)),
+          "|", len(picks), "picks, guessers", [by.get(key(p), "none") for p in picks])
+
+== 2. The template rendered with the live data, and measured ==
+$ uv run python -I render_today.py docs/predicts/index.html <dir>
+[('SPY / ES', '2026-11-21'), ('US home prices', '2026-11-21')]
+$ python3 -I measure_today.py <dir>
+width theme tab: scrollWidth | clientWidth | cards | past the edge | earlier link
+390 light today: 375 | 375 | 27 | 0 | Show forecasts from Dec 4
+390 light studies: 375 | 375 | 0 | 0 | Show forecasts from Dec 5
+390 dark today: 375 | 375 | 27 | 0 | Show forecasts from Dec 4
+390 dark studies: 375 | 375 | 0 | 0 | Show forecasts from Dec 5
+720 light today: 705 | 705 | 27 | 0 | Show forecasts from Dec 4
+720 light studies: 705 | 705 | 0 | 0 | Show forecasts from Dec 5
+720 dark today: 705 | 705 | 27 | 0 | Show forecasts from Dec 4
+720 dark studies: 705 | 705 | 0 | 0 | Show forecasts from Dec 5
+1280 light today: 1265 | 1265 | 27 | 0 | Show forecasts from Dec 4
+1280 light studies: 1265 | 1265 | 0 | 0 | Show forecasts from Dec 5
+1280 dark today: 1265 | 1265 | 27 | 0 | Show forecasts from Dec 4
+1280 dark studies: 1265 | 1265 | 0 | 0 | Show forecasts from Dec 5
+(Today: 6 December's 9 and, after one click, 5 December's 18, every Show more open; the link then names Dec 4.)
+
+-- render_today.py --
+"""Step 87: the live page's data written into the branch's template, each stated forecast given
+its made day from its 'when' words (as the new code writes it), with front.csv and the day files.
+uv run --project <worktree> python -I render_today.py <live index.html> <out-dir>"""
+import json, re, shutil, sys
+from datetime import datetime
+from importlib.resources import files
+from pathlib import Path
+import fortuneteller.__main__ as cli
+pub, out = Path(sys.argv[1]), Path(sys.argv[2])
+raw = re.search(r'<script id="data" type="application/json">(.*?)</script>', pub.read_text(), re.S).group(1)
+data = json.loads(raw)
+for s in data["stated"]:
+    words = re.match(r"Stated \w+, (\w+ \d+, \d+)", s["when"]).group(1)
+    s["made"] = datetime.strptime(words, "%b %d, %Y").date().isoformat()
+page = files("fortuneteller").joinpath("predicts.html").read_text()
+(out / "index.html").write_text(page.replace(cli.PREDICTS_DATA_MARK, json.dumps(data).replace("<", "\\u003c")))
+(out / "front.csv").write_text((pub.parent / "front.csv").read_text())
+shutil.copytree(pub.parent / "days", out / "days", dirs_exist_ok=True)
+print([(s["market"], s["made"]) for s in data["stated"]])
+
+-- measure_today.py --
+"""Step 87: the rendered page measured in headless Chrome. Today under All with the next older day
+added and every Show more open, and Studies under All, at 390, 720 and 1280 px, light and dark:
+the page's scroll width, its client width, the tab's cards, the elements past the right edge,
+and the earlier link's text.
+python3 -I measure_today.py <rendered page dir>"""
+import functools, http.server, re, subprocess, sys, threading
+from pathlib import Path
+
+page = Path(sys.argv[1])
+t = re.sub(r'<script defer src="https://cloud\.umami\.is.*?</script>', "", (page / "index.html").read_text(), flags=re.S)
+probe = """<script>setTimeout(() => { if (location.hash.includes('today')) document.getElementById('earlier').click();
+setTimeout(() => { document.querySelectorAll('details.all').forEach((d) => { d.open = true; });
+setTimeout(() => { const d = document.documentElement; const tab = location.hash.split('-')[1];
+const cards = document.querySelectorAll('#' + tab + ' li.card').length;
+const wide = [...document.querySelectorAll('#' + tab + ' *')].filter((e) => e.getBoundingClientRect().right > d.clientWidth + 1).length;
+document.title = [d.scrollWidth, d.clientWidth, cards, wide, document.getElementById('earlier').textContent].join(' | ') }, 600) }, 800) }, 1500)</script></body>"""
+(page / "probe.html").write_text(t.replace("</body>", probe))
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(page)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
+print("width theme tab: scrollWidth | clientWidth | cards | past the edge | earlier link")
+try:
+    for w in (390, 720, 1280):
+        for dark in (False, True):
+            for tab in ("all-today", "all-studies"):
+                name = f"m-{w}-{int(dark)}-{tab}.html"
+                (page / name).write_text(
+                    f"<iframe id='f' src='probe.html#{tab}' style='width:{w}px;height:900px;border:0"
+                    f"{';color-scheme:dark' if dark else ''}'></iframe><script>setTimeout(() =>"
+                    " { document.title = document.getElementById('f').contentDocument.title }, 4500)</script>")
+                dom = subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox",
+                    "--virtual-time-budget=9000", "--window-size=1400,1000", "--dump-dom",
+                    f"http://127.0.0.1:{server.server_address[1]}/{name}"], capture_output=True, text=True, timeout=120).stdout
+                title = re.search(r"<title>([^<]*)</title>", dom)
+                print(w, "dark" if dark else "light", tab.split("-")[1] + ":", title.group(1) if title else "?")
+finally:
+    server.shutdown()
+
+== 3. The page tests, by name ==
+$ uv run pytest -v tests/test_predicts.py tests/test_stated_forecasts.py
+tests/test_predicts.py::test_one_forecast_per_area_that_holds_and_no_other PASSED [  1%]
+tests/test_predicts.py::test_each_market_is_in_the_region_the_spec_gives_it PASSED [  3%]
+tests/test_predicts.py::test_every_market_the_page_can_show_has_a_region PASSED [  5%]
+tests/test_predicts.py::test_the_days_with_a_forecast_in_the_region_newest_first PASSED [  7%]
+tests/test_predicts.py::test_a_day_shows_its_picks_then_stated_then_the_ledger_each_once PASSED [  9%]
+tests/test_predicts.py::test_the_address_keeps_the_region_and_tab_and_an_unknown_one_opens_all_today PASSED [ 10%]
+tests/test_predicts.py::test_the_food_basket_goes_to_its_countrys_region PASSED [ 12%]
+tests/test_predicts.py::test_today_shows_four_then_the_day_and_older_days_one_click_each[390-False] PASSED [ 14%]
+tests/test_predicts.py::test_today_shows_four_then_the_day_and_older_days_one_click_each[390-True] PASSED [ 16%]
+tests/test_predicts.py::test_today_shows_four_then_the_day_and_older_days_one_click_each[720-False] PASSED [ 18%]
+tests/test_predicts.py::test_today_shows_four_then_the_day_and_older_days_one_click_each[720-True] PASSED [ 20%]
+tests/test_predicts.py::test_today_shows_four_then_the_day_and_older_days_one_click_each[1280-False] PASSED [ 21%]
+tests/test_predicts.py::test_today_shows_four_then_the_day_and_older_days_one_click_each[1280-True] PASSED [ 23%]
+tests/test_predicts.py::test_a_region_change_starts_again_from_its_newest_day PASSED [ 25%]
+tests/test_predicts.py::test_a_region_shows_only_its_own_and_an_empty_one_says_so PASSED [ 27%]
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-False] PASSED [ 29%]
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-True] PASSED [ 30%]
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-False] PASSED [ 32%]
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-True] PASSED [ 34%]
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-False] PASSED [ 36%]
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-True] PASSED [ 38%]
+tests/test_predicts.py::test_a_day_file_holds_exactly_that_days_ledger_rows PASSED [ 40%]
+tests/test_predicts.py::test_a_days_heading_counts_add_up_by_region PASSED [ 41%]
+tests/test_predicts.py::test_a_thread_marks_said_held_and_changed_whatever_the_span PASSED [ 43%]
+tests/test_predicts.py::test_what_happened_is_worded_from_the_stored_closes PASSED [ 45%]
+tests/test_predicts.py::test_history_shows_a_wrong_guess_in_its_day_and_its_thread[390] PASSED [ 47%]
+tests/test_predicts.py::test_history_shows_a_wrong_guess_in_its_day_and_its_thread[1280] PASSED [ 49%]
+tests/test_predicts.py::test_a_kinds_four_counts_and_base_rate_sum_by_region PASSED [ 50%]
+tests/test_predicts.py::test_too_few_to_judge_under_30_checked PASSED [ 52%]
+tests/test_predicts.py::test_each_kind_keeps_its_own_rows_and_the_void_is_left_out PASSED [ 54%]
+tests/test_predicts.py::test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll[390-False] PASSED [ 56%]
+tests/test_predicts.py::test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll[390-True] PASSED [ 58%]
+tests/test_predicts.py::test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll[720-False] PASSED [ 60%]
+tests/test_predicts.py::test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll[720-True] PASSED [ 61%]
+tests/test_predicts.py::test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll[1280-False] PASSED [ 63%]
+tests/test_predicts.py::test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll[1280-True] PASSED [ 65%]
+tests/test_stated_forecasts.py::test_a_market_that_always_rises_holds_after_its_first_five_spans PASSED [ 67%]
+tests/test_stated_forecasts.py::test_spans_run_forward_from_the_first_close_and_leave_an_unfinished_one_out PASSED [ 69%]
+tests/test_stated_forecasts.py::test_a_coin_stays_a_coin PASSED [ 70%]
+tests/test_stated_forecasts.py::test_a_span_added_leaves_every_earlier_forecast_as_it_was PASSED [ 72%]
+tests/test_stated_forecasts.py::test_monthly_home_prices_count_years_in_months PASSED [ 74%]
+tests/test_stated_forecasts.py::test_a_holding_week_after_news_is_stated_to_its_last_day_and_not_after PASSED [ 76%]
+tests/test_stated_forecasts.py::test_a_day_cell_or_a_period_cell_is_never_stated PASSED [ 78%]
+tests/test_stated_forecasts.py::test_one_long_run_per_market_at_its_shortest_holding_span PASSED [ 80%]
+tests/test_stated_forecasts.py::test_the_file_keeps_one_long_run_until_its_span_ends PASSED [ 81%]
+tests/test_stated_forecasts.py::test_a_row_is_graded_when_its_last_close_is_in_and_not_before PASSED [ 83%]
+tests/test_stated_forecasts.py::test_the_page_states_a_forecast_first_with_its_record PASSED [ 85%]
+tests/test_stated_forecasts.py::test_a_page_written_on_a_saturday_counts_from_friday_s_close PASSED [ 87%]
+tests/test_stated_forecasts.py::test_a_food_span_missing_its_end_month_is_left_out_and_the_grid_stays PASSED [ 89%]
+tests/test_stated_forecasts.py::test_a_food_item_that_holds_is_kept_once_for_its_twelve_months PASSED [ 90%]
+tests/test_stated_forecasts.py::test_a_basket_line_says_its_price_and_its_forecast_or_why_none PASSED [ 92%]
+tests/test_stated_forecasts.py::test_a_us_cpi_line_says_the_years_change_not_its_index PASSED [ 94%]
+tests/test_stated_forecasts.py::test_a_years_change_skips_a_month_missing_a_year_before PASSED [ 96%]
+tests/test_stated_forecasts.py::test_a_line_whose_change_is_older_says_why PASSED [ 98%]
+tests/test_stated_forecasts.py::test_a_us_food_fred_does_not_answer_is_left_out_alone PASSED [100%]
+============================= 55 passed in 51.34s ==============================
+
+== 4. What the reader was given: the page's visible text at 390 px (innerText of the title, the tabs, Today, and Studies' first lines) ==
+Fortuneteller predicts:
+What markets usually do, and our guesses from today's news. Every one is checked when its time is up.
+
+Tabs: Today | History | Stats | Studies
+
+=== Today ===
+Sun, Dec 6, 2026: our picks of the day.
+
+🏛️
+💭 OUR GUESS FROM THE NEWS · MADE DEC 6
+US 2-year interest rate
+▼ Lower on Dec 31
+
+The interest the US government pays to borrow for 2 years.
+
+The interest the US government pays to borrow for 2 years will be lower on December 31, 2026 than at the December 4, 2026 close, near 4.8 in 100 a year.
+
+⏳ 24 days left
+A guess with no record yet: scored when its time is up
+
+Why: On Friday the US reported that the economy lost 6,000 jobs in November.
+
+Full reasoning
+The news
+🇨🇳
+💭 OUR GUESS FROM THE NEWS · MADE DEC 6
+The dollar in Chinese yuan
+▼ Lower on Feb 26, 2027
+
+How many Chinese yuan one US dollar buys.
+
+One US dollar will buy fewer Chinese yuan on February 26, 2027 than at the December 4, 2026 close.
+
+⏳ about 3 months left
+A guess with no record yet: scored when its time is up
+
+Why: Each day China's central bank sets a reference rate for the yuan.
+
+Full reasoning
+The news
+🛡️
+💭 OUR GUESS FROM THE NEWS · MADE DEC 6
+US defence stocks
+▲ Higher on Mar 31, 2027
+
+US defence company stocks (ITA fund) will close higher on March 31, 2027 than on December 4, 2026.
+
+⏳ about 4 months left
+A guess with no record yet: scored when its time is up
+
+Why: At this weekend's Reagan National Defense Forum, senators called for a defense spending deal above 1 trillion dollars.
+
+Full reasoning
+The news
+🇩🇪
+💭 OUR GUESS FROM THE NEWS · MADE DEC 6
+German stocks
+▲ Higher on Dec 18
+
+Germany's DAX stock index will close higher on December 18, 2026 than on December 4, 2026, when it closed near 25,917 points.
+
+⏳ 11 days left
+A guess with no record yet: scored when its time is up
+
+Why: On Friday the DAX rose about 0.4 in 100 to near 25,917 points, while US tech stocks fell more than 2 in 100 on Nvidia's late filing and reports that OpenAI is missing its revenue targets.
+
+Full reasoning
+The news
+Show more
+
+Show forecasts from Dec 5
+
+Earlier guesses, and how each one turned out, are under History.
+
+=== Studies (first lines) ===
+What our studies of the past found. Most give no forecast.
+
+Old market sayings
+
+Old sayings about the US stock market, checked against the S&P 500, an index of the shares of 500 large US companies, in every year since 1970. The S&P 500 rose in most years, so a saying that it will rise comes true in most years by luck alone. Each line says how often the saying came true, and how often it would have come true by chance alone, given how often the S&P 500 rose in those years (for Sell in May, which compares two halves of the year, half the years). A saying holds only where
