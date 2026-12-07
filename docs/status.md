@@ -12,6 +12,13 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 90: cocoa, sugar and orange juice futures after events**
+([the spec](steps/softs-after-events.md)), done 2026-12-07. The front month over the day and the
+week after Florida's orange forecasts, hurricanes and freezes and USDA's sugar reports, roll spans
+left out: no pattern but orange juice up in the week after a Florida landfall (8 of 11, chance
+0.0054), one answer where chance gives 0.4 and too few storms to test going forward; cocoa has no
+free reports. Shown on the Studies tab.
+
 **Step 89: cocoa, sugar and orange juice futures, their seasons**
 ([the spec](steps/soft-seasons.md)), stopped 2026-12-07: not buildable from free data. No free
 source gives each contract's own prices back to 1996 for any of the three futures; ICE sells its
@@ -169,14 +176,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 90: cocoa, sugar and orange juice futures after events**
-  ([the spec](steps/softs-after-events.md)): the front month over the day and the week after
-  Florida's orange forecasts, hurricanes and freezes and the world crop reports, each span holding
-  a roll left out. The way chosen 2026-12-07 by the owner. Step 1 done: oranges, freezes and
-  sugar's lists pass, cocoa's are sold; the three series roll on ICE's days. Step 2 done: no
-  pattern after the forecasts, freezes or the sugar report; orange juice up in the week after a
-  Florida landfall (8 of 11, chance 0.0054), about what chance gives in 12 cells. Next: step 3,
-  the page.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
@@ -302,8 +301,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Steps 89 and 90, cocoa, sugar and orange juice futures: their seasons, then after events ([why](decisions.md#2026-12-07-chocolate-sugar-and-orange-juice-three-ways-by-the-owner));
-German pump prices once Tankerkönig's key, requested 2026-12-07, arrives
+German pump prices from Tankerkönig, its key in hand since 2026-12-07
 ([why](decisions.md#2026-12-06-fuel-and-heating-in-three-steps-by-the-owner)); the remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
