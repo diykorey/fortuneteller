@@ -42,6 +42,18 @@ long scroll and the record is on a second page; a viewer could not see by countr
 glance how many guesses came true. **Retires:** the separate stats page, which links to the new
 tab. **Where:** [step 80](steps/new-page.md).
 
+## 2026-12-07: German pump prices from the EU's Oil Bulletin, by the owner
+
+**What:** German pump prices go as two steps: the history test after OPEC+ decisions from the
+European Commission's Weekly Oil Bulletin, Germany's weekly petrol and diesel since 2005 (step
+91), then today's prices near a few places from Tankerkönig's live API, a sample named as such
+(step 92). Chosen over Tankerkönig's archive alone, which needs a separate verified account, is
+licensed non-commercial only and runs to one file a day for every station since 2014. **Why:**
+the Bulletin is free, needs no account and is small, and has the US weekly series' shape, so
+step 85's rules carry over; Tankerkönig's key gives today's prices only. **Retires:** the
+2026-12-06 entry's Tankerkönig as the German history's source. **Where:**
+[step 91](steps/germany-pump-after-opec.md).
+
 ## 2026-12-07: Softs after events from the front month, by the owner
 
 **What:** step 90, the cocoa, sugar and orange juice futures after crop reports and Florida's
