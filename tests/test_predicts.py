@@ -61,6 +61,7 @@ def _render(
     ledger: list[dict[str, str]] | None = None,
     script: str = "",
     kinds: list[tuple[str, list[dict[str, str]]]] | None = None,
+    extra: dict[str, object] | None = None,
 ) -> str:
     """The page with ``stated`` and ``front.csv`` holding ``front``, served over a local server
     without the counter and rendered by headless Chrome in a frame ``width`` pixels wide; its
@@ -75,6 +76,7 @@ def _render(
         "days": cli.write_days(ledger or [], tmp_path / "days"),
         "kinds": cli.kind_rows(kinds or []),
         "charts": cli.day_section(kinds or []),
+        **(extra or {}),
     }
     template = (Path(cli.__file__).parent / "predicts.html").read_text()
     template = re.sub(
@@ -189,51 +191,85 @@ def _logic(call: str) -> object:
     return json.loads(out.stdout)
 
 
-def _row(stated: str, market: str, last: str = "2099-01-01", withdrawn: str = "") -> dict[str, str]:
-    return {"stated": stated, "market": market, "last": last, "withdrawn": withdrawn}
+def _pick(
+    stated: str, market: str, last: str = "2099-01-01", withdrawn: str = ""
+) -> dict[str, str]:
+    return {
+        "stated": stated,
+        "market": market,
+        "direction": "up",
+        "last": last,
+        "withdrawn": withdrawn,
+    }
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
-def test_today_picks_the_latest_days_open_cards_of_the_region_in_file_order() -> None:
-    # given six US guesses of the latest day, one taken back and one ended, a Japan one, and two
-    # earlier open ones
-    rows = [
-        _row("2026-12-03", "SPY / ES"),
-        _row("2026-12-04", "COMP"),
-        _row("2026-12-04", "VIX"),
-        _row("2026-12-04", "DXY", withdrawn="2026-12-04"),
-        _row("2026-12-04", "XLE"),
-        _row("2026-12-04", "USDJPY"),
-        _row("2026-12-04", "XLU"),
-        _row("2026-12-04", "ITA"),
-        _row("2026-12-04", "UGA", last="2026-12-03"),
-        _row("2026-12-04", "UNG"),
-        _row("2026-12-02", "VIX"),
-    ]
+def test_the_days_with_a_forecast_in_the_region_newest_first() -> None:
+    # given ledger days, picks and a stated forecast, one day with a Japan guess only
+    index = {
+        "2098-12-04": [["COMP", ""]],
+        "2098-12-03": [["USDJPY", ""]],
+        "2098-12-01": [["VIX", "did not"]],
+    }
+    front = [_pick("2098-12-04", "COMP"), _pick("2098-12-02", "XLE")]
+    stated = [{"market": "SPY / ES", "made": "2098-11-21"}]
     regions = json.dumps(cli.REGIONS)
 
-    # when the US, Japan, China and All are picked on 2026-12-04
-    def pick(region: str) -> dict[str, object]:
-        got = _logic(f"pickToday({json.dumps(rows)}, '{region}', {regions}, '2026-12-04')")
-        assert isinstance(got, dict)
-        return got
+    # when the days are listed under the US and under Japan
+    def days(region: str) -> object:
+        return _logic(
+            f"forecastDays({json.dumps(index)}, {json.dumps(front)}, {json.dumps(stated)},"
+            f" '{region}', {regions})"
+        )
 
-    us, japan, china, everything = pick("us"), pick("japan"), pick("china"), pick("all")
+    # then the US skips Japan's day, and Japan has its one
+    assert days("us") == ["2098-12-04", "2098-12-02", "2098-12-01", "2098-11-21"]
+    assert days("japan") == ["2098-12-03"]
 
-    # then the US has four cards in file order and two more, the taken-back and ended left out,
-    # and its earlier open guesses by day; Japan one; China none
-    def markets(rows: object) -> list[str]:
-        assert isinstance(rows, list)
-        return [r["market"] for r in rows]
 
-    assert us["day"] == "2026-12-04"
-    assert markets(us["cards"]) == ["COMP", "VIX", "XLE", "XLU"]
-    assert markets(us["rest"]) == ["ITA", "UNG"]
-    assert us["earlier"] == {"2026-12-03": [rows[0]], "2026-12-02": [rows[10]]}
-    assert markets(japan["cards"]) == ["USDJPY"] and markets(japan["rest"]) == []
-    assert china["cards"] == [] and china["day"] == "2026-12-04"
-    assert markets(everything["cards"]) == ["COMP", "VIX", "XLE", "USDJPY"]
-    assert markets(everything["rest"]) == ["XLU", "ITA", "UNG"]
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_a_day_shows_its_picks_then_stated_then_the_ledger_each_once() -> None:
+    # given five picks, one taken back, a pick of an older day, two stated forecasts and a ledger
+    # holding the picks, a second COMP guess with another last day, an older day's COMP guess and
+    # a Japan guess
+    day = "2098-12-04"
+    front = [_pick(day, m) for m in ("COMP", "VIX", "XLE", "XLU")]
+    front += [_pick(day, "ITA", withdrawn="2098-12-04"), _pick("2098-12-03", "UNG")]
+    stated = [
+        {"market": "SPY / ES", "made": day, "direction": "up", "last": "2099-01-05"},
+        {"market": "COMP", "made": "2098-11-21", "direction": "up", "last": "2099-01-05"},
+    ]
+    ledger = [_pick(day, m) for m in ("XLE", "COMP", "ITA", "VIX", "XLU", "USDJPY")]
+    ledger += [_pick(day, "COMP", last="2099-02-01"), _pick(day, "UNG")]
+    regions = json.dumps(cli.REGIONS)
+
+    # when the day is laid out under the US
+    got = _logic(
+        f"dayForecasts('{day}', {json.dumps(front)}, {json.dumps(stated)}, {json.dumps(ledger)},"
+        f" 'us', {regions})"
+    )
+    assert isinstance(got, dict)
+
+    # then four picks, then the day's stated forecast, then the ledger's others in its order, the
+    # taken-back pick as its ledger row with its date, no Japan guess and nothing twice
+    def shown(items: object) -> list[tuple[str, str, str]]:
+        assert isinstance(items, list)
+        return [(f["kind"], f["row"]["market"], f["row"]["last"]) for f in items]
+
+    assert shown(got["cards"]) == [
+        ("pick", "COMP", "2099-01-01"),
+        ("pick", "VIX", "2099-01-01"),
+        ("pick", "XLE", "2099-01-01"),
+        ("pick", "XLU", "2099-01-01"),
+    ]
+    assert shown(got["rest"]) == [
+        ("stated", "SPY / ES", "2099-01-05"),
+        ("ledger", "ITA", "2099-01-01"),
+        ("ledger", "COMP", "2099-02-01"),
+        ("ledger", "UNG", "2099-01-01"),
+    ]
+    assert got["rest"][1]["withdrawn"] == "2098-12-04"
+    assert all(f["ledger"] for f in got["cards"])
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
@@ -243,6 +279,7 @@ def test_the_address_keeps_the_region_and_tab_and_an_unknown_one_opens_all_today
         "#us-today",
         "#uk-history",
         "#japan-stats",
+        "#canada-studies",
         "#world-today",
         "",
         "#mars-today",
@@ -258,6 +295,7 @@ def test_the_address_keeps_the_region_and_tab_and_an_unknown_one_opens_all_today
         {"region": "us", "tab": "today"},
         {"region": "uk", "tab": "history"},
         {"region": "japan", "tab": "stats"},
+        {"region": "canada", "tab": "studies"},
         {"region": "world", "tab": "today"},
         *[{"region": "all", "tab": "today"}] * 4,
     ]
@@ -301,36 +339,121 @@ def _numbers(dom: str) -> tuple[int, int, int]:
     return scroll, inner, cards
 
 
+def _ledger(
+    stated: str, market: str, direction: str, grade: str = "", **more: str
+) -> dict[str, str]:
+    row = dict.fromkeys(cli.GUESS_FIELDS, "")
+    row |= {"stated": stated, "market": market, "direction": direction, "horizon": "month"}
+    row |= {
+        "last": "2099-01-30",
+        "statement": f"{market} {direction}, said {stated}.",
+        "guesser": "news",
+    }
+    return row | {"grade": grade} | more
+
+
+def _today_fixture() -> tuple[list[dict[str, object]], list[dict[str, str]], list[dict[str, str]]]:
+    """Step 87's fixture: the newest day with five picks and twelve ledger guesses, four the
+    picks; an older day with a graded pick, a pick taken back, a grounded and an oil guess; a day
+    of Japan only; the stated forecasts' day; and a day of ledger guesses only."""
+    new, older = "2098-12-04", "2098-12-03"
+    us = ("COMP", "VIX", "XLE", "XLU", "ITA", "DXY", "SPY / ES", "UST10Y / ZN", "UST2Y / ZT")
+    front = [_front(new, m) for m in us[:5]]
+    front[0]["statement"] = 'The tech stocks, we think, will be "lower" on Jan 5.'
+    ledger = [_ledger(new, m, "down", last="2099-11-25") for m in us[:4]]
+    ledger += [_ledger(new, m, "up") for m in (*us[5:], "XLE", "ITB", "UST5Y / ZF", "UGA")]
+    front += [
+        _front(older, "COMP", last="2001-01-05"),
+        _front(older, "VIX") | {"withdrawn": "2098-12-03"},
+    ]
+    ledger += [
+        _ledger(older, "COMP", "down", "came true", last="2001-01-05"),
+        _ledger(older, "VIX", "down", last="2099-11-25"),
+        _ledger(older, "XLU", "up", "did not", last="2001-01-05"),
+        _ledger(older, "UGA", "down", guesser="oil"),
+        _ledger(older, "XLE", "up", guesser="grounded"),
+        _ledger("2098-12-02", "USDJPY", "down"),
+        _ledger("2098-11-20", "UNG", "up"),
+        _ledger("2098-11-20", "ITA", "up"),
+    ]
+    stated: list[dict[str, object]] = [
+        {
+            "stated": True,
+            "market": "SPY / ES",
+            "made": "2098-11-21",
+            "until": "2099-01-05",
+            "direction": "up",
+            "outcome": "higher on Mon, Jan 5, 2099",
+            "right": 402,
+            "called": 666,
+            "unit": "past months",
+            "note": "It goes the way most past months went.",
+        },
+        {
+            "stated": True,
+            "market": "US home prices",
+            "made": "2098-11-21",
+            "until": "2099-08-01",
+            "direction": "up",
+            "outcome": "higher in August 2099",
+            "right": 29,
+            "called": 34,
+            "unit": "past years",
+            "note": "It goes the way most past years went.",
+        },
+    ]
+    return stated, front, ledger
+
+
+def _text(dom: str, start: str, end: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", dom[dom.index(start) : dom.index(end)]).split())
+
+
 @pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
 @pytest.mark.parametrize("dark", [False, True])
 @pytest.mark.parametrize("width", [390, 720, 1280])
-def test_today_shows_four_cards_and_this_year_without_a_sideways_scroll(
+def test_today_shows_four_then_the_day_and_older_days_one_click_each(
     tmp_path: Path, width: int, dark: bool
 ) -> None:
-    # given two stated forecasts and six approved guesses of the latest day, one worded with a
-    # comma and a quote, one ended, and one of an earlier day
-    told = cli.stated({"market_names": {}, "ask": [], "forecasts": _runs()}, date(2026, 11, 20))
-    stated = [{k: v for k, v in t.items() if k != "row"} for t in told]
-    front = [
-        _front("2098-12-04", m) for m in ("USDJPY", "BTC", "BRN", "KC", "UST5Y / ZF", "GC / XAU")
-    ]
-    front[0]["statement"] = 'The yen, we think, will be "lower" on Jan 5.'
-    front += [_front("2098-12-04", "DAX", last="2001-01-05"), _front("2098-12-03", "SMI")]
+    # given step 87's fixture
+    stated, front, ledger = _today_fixture()
 
-    # when Chrome renders Today under All at the width
-    dom = _render(tmp_path, width, stated, front, dark=dark)
+    # when Chrome renders Today under the US, then with Show more open and three clicks back
+    first = _render(tmp_path, width, stated, front, hash_="#us-today", dark=dark, ledger=ledger)
+    click = "document.getElementById('earlier').click();"
+    clicks = f"{click} setTimeout(() => {{ {click} setTimeout(() => {{ {click} }}, 150) }}, 150);"
+    every = _render(tmp_path, width, stated, front, "#us-today", True, dark, ledger, script=clicks)
 
-    # then four cards, "Show all 6", the date line, This year with both forecasts, the earlier
-    # day not on Today, and no sideways scroll
-    scroll, inner, cards = _numbers(dom)
+    # then four cards, Show more and the link to the next US day, Japan's day skipped
+    scroll, inner, cards = _numbers(first)
     assert cards == 4 and scroll <= inner
-    text = re.sub(r"<[^>]+>", "", dom)
-    assert "Thu, Dec 4, 2098: our picks of the day." in text
-    assert "Show 2 more" in text
-    assert 'The yen, we think, will be "lower" on Jan 5.' in text
-    today = dom[dom.index('id="today"') : dom.index('id="history"')]
-    assert "made 2098-12-03" not in today and "DAX" not in today
-    assert "This year" in today and today.count("The usual way") == 2
+    today = _text(first, 'id="today"', 'id="history"')
+    assert "Thu, Dec 4, 2098 : our picks of the day." in today
+    assert "Show more" in today and "Show forecasts from Dec 3, 2098" in today
+    assert 'The tech stocks, we think, will be "lower" on Jan 5.' in today
+    assert "This year" not in today and "Old market sayings" not in today
+    # and after the clicks: 13 on the newest day, four days, the link gone, no guess twice
+    scroll, inner, _ = _numbers(every)
+    assert scroll <= inner
+    today = _text(every, 'id="today"', 'id="history"')
+    days = re.split(r"(?=\w{3}, \w{3} \d+, 2098)", today)[1:]
+    assert [d[:16] for d in days] == [
+        "Thu, Dec 4, 2098",
+        "Wed, Dec 3, 2098",
+        "Fri, Nov 21, 209",
+        "Thu, Nov 20, 209",
+    ]
+    assert days[0].count("made Dec 4, 2098") == 13
+    assert days[0].count("XLE up, said") == 1 and "A guess on XLE" in days[0]
+    assert "Show forecasts from" not in today and "Japanese yen" not in today
+    # the older day: a pick takes its grade, a ledger guess shows its own, the taken-back pick
+    # once with its note, each guesser its own line
+    assert "✓ Came true" in days[1] and "✗ Did not" in days[1]
+    assert days[1].count("A guess on VIX") == 0 and days[1].count("VIX down, said") == 1
+    assert "We took this guess back on Dec 3, 2098" in days[1]
+    assert "💭 Predicted by our AI oil expert · made" in days[1]
+    assert "💭 Our guess from the news and past events · made" in days[1]
+    assert days[2].count("📊 The usual way, from the market's history · made Nov 21, 2098") == 2
 
 
 @pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
@@ -346,24 +469,69 @@ def test_a_region_shows_only_its_own_and_an_empty_one_says_so(tmp_path: Path) ->
     japan = _render(tmp_path, 390, [], front, hash_="#japan-today")
     china = _render(tmp_path, 390, [], front, hash_="#china-today")
 
-    # then Japan has its two cards and not the US one; China says it has none today
+    # then Japan has its two cards and not the US one; China says it has none
     assert _numbers(japan)[2] == 2 and "made 2098-12-04." in japan
     assert "A guess on COMP" not in japan
     assert _numbers(china)[2] == 0
-    assert "No new guess for China today." in re.sub(r"<[^>]+>", "", china)
+    assert "No forecast for China yet." in re.sub(r"<[^>]+>", "", china)
 
 
-def _ledger(
-    stated: str, market: str, direction: str, grade: str = "", **more: str
-) -> dict[str, str]:
-    row = dict.fromkeys(cli.GUESS_FIELDS, "")
-    row |= {"stated": stated, "market": market, "direction": direction, "horizon": "month"}
-    row |= {
-        "last": "2099-01-30",
-        "statement": f"{market} {direction}, said {stated}.",
-        "guesser": "news",
+STUDIES = {
+    "sayings": "Old market sayings",
+    "mortgage": "Mortgage rates after the Fed",
+    "pump": "Pump prices after OPEC+",
+    "ofgem": "The UK's energy price cap",
+    "basket": "The food basket",
+}
+
+
+def _shown(dom: str, section: str) -> bool:
+    tag = re.search(rf'<section id="{section}"[^>]*>', dom)
+    assert tag is not None
+    return "hidden" not in tag.group(0)
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("width", [390, 720, 1280])
+def test_the_studies_tab_holds_the_five_sections_under_their_regions(
+    tmp_path: Path, width: int, dark: bool
+) -> None:
+    # given a saying and US and UK food basket lines
+    extra: dict[str, object] = {
+        "sayings": [{"text": "Santa Claus rally: came true in 41 of 56 years."}],
+        "basket": [
+            {"market": "Eggs, a dozen", "text": "Eggs: up 3%.", "forecast": True},
+            {"market": "UK: Bread", "text": "Bread: up 2%.", "forecast": True},
+        ],
     }
-    return row | {"grade": grade} | more
+
+    # when Chrome renders Studies under All, the US, the UK and Japan
+    def page(region: str) -> str:
+        shown = (
+            "const n = document.getElementById('nostudies');"
+            " n.dataset.display = getComputedStyle(n).display;"
+        )
+        return _render(
+            tmp_path, width, [], [], f"#{region}-studies", dark=dark, extra=extra, script=shown
+        )
+
+    everything, us, uk, japan = page("all"), page("us"), page("uk"), page("japan")
+
+    # then All has the five, the US its four, the UK the cap and its basket, Japan none and says
+    # so; no Today holds one; and no sideways scroll
+    assert all(_shown(everything, s) for s in STUDIES)
+    assert [s for s in STUDIES if _shown(us, s)] == ["sayings", "mortgage", "pump", "basket"]
+    assert [s for s in STUDIES if _shown(uk, s)] == ["ofgem", "basket"]
+    assert not any(_shown(japan, s) for s in STUDIES)
+    assert "No studies for Japan yet." in _text(japan, 'id="studies"', 'id="stats"')
+    assert 'data-display="none"' in everything and 'data-display="block"' in japan
+    for dom in (everything, us, uk, japan):
+        today = dom[dom.index('id="today"') : dom.index('id="history"')]
+        assert not any(name in today for name in STUDIES.values())
+        assert dom.index('id="studies"') < dom.index('id="sayings"') < dom.index('id="stats"')
+        scroll, inner, _ = _numbers(dom)
+        assert scroll <= inner
 
 
 def test_a_day_file_holds_exactly_that_days_ledger_rows(tmp_path: Path) -> None:
