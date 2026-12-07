@@ -1018,3 +1018,16 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Studies** — *added 2026-12-07* ([step 87](steps/today-list.md)): the predictions page's
   fourth tab, holding the fixed sections from earlier steps (old sayings, mortgage rates, pump
   prices, the UK's energy cap, the food baskets), as against Today's forecasts.
+- **IMF commodity price** — *added 2026-12-07* ([step 88](steps/shop-after-world.md)): the
+  International Monetary Fund's monthly average world price of a raw material (cocoa, oranges,
+  sugar …) in US dollars, from its Primary Commodity Prices, republished on FRED (`PCOCOUSDM` …).
+- **Sugar No. 16** — *added 2026-12-07* ([step 88](steps/shop-after-world.md)): the price of raw
+  cane sugar delivered in the US, set behind import quotas; *Sugar No. 11* is the world price.
+  Named after their ICE futures contracts.
+- **BLS average price** — *added 2026-12-07* ([step 88](steps/shop-after-world.md)): the US Bureau
+  of Labor Statistics' monthly average shop price of one product in one size (a 12 oz can of
+  frozen orange juice concentrate …), from the prices it collects for the CPI; on FRED as
+  `APU…`.
+- **Always up** — *added 2026-12-07* ([step 88](steps/shop-after-world.md); first used in
+  [step 86](steps/ofgem-cap.md)): the comparison that guesses a price rises every time, right on
+  every rise; a rule for a price that drifts up must beat it, not only a coin.
