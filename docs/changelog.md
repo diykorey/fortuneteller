@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-07 | Step 90, step 3: orange juice and sugar after the news on the Studies tab, under the US and All | [#608](https://github.com/diykorey/fortuneteller/pull/608) |
 | 2026-12-07 | Step 90, step 2: `fortuneteller follows --event softs`, 12 cells; orange juice up in the week after a Florida landfall (8 of 11), nothing else answers or holds; recount equal | [#607](https://github.com/diykorey/fortuneteller/pull/607) |
 | 2026-12-07 | Step 90, step 1: the probe; Florida's orange forecasts, freezes and the sugar report pass, cocoa's forecasts are sold; Yahoo's three series roll on ICE's days | [#606](https://github.com/diykorey/fortuneteller/pull/606) |
 | 2026-12-07 | Step 90's spec: cocoa, sugar and orange juice futures after Florida's orange forecasts, hurricanes and freezes and the crop reports, from the front month with roll spans left out | [#605](https://github.com/diykorey/fortuneteller/pull/605) |
