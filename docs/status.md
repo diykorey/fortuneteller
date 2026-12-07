@@ -12,6 +12,12 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 87: Today as one list, and a Studies tab** ([the spec](steps/today-list.md)), done
+2026-12-07. Today shows the newest day's four picks, every guess of that day behind Show more,
+and older days one per click by "Show forecasts from *date*", each card naming where it came
+from; the fixed sections moved to a fourth tab, Studies. Every rule passes; a fresh reader read
+it right on all four questions.
+
 **Step 85: US pump prices after OPEC+ decisions** ([the spec](steps/pump-after-opec.md)),
 done 2026-12-06. EIA's weekly petrol and diesel prices after 147 and 134 OPEC+ announcements: no
 kind, span or fuel gives an answer, diesel's week after *oil up* closest (34 of 56 moves up,
@@ -152,10 +158,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 87: Today as one list, and a Studies tab** ([the spec](steps/today-list.md)): Today's
-  open forecasts of both kinds by the day made, four of the newest, "Show more" and "Show
-  forecasts from *date*"; the fixed sections on a new tab, *Studies*. Asked for 2026-12-07 by the
-  owner. Next: the spec's review, then the page.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25

@@ -149,4 +149,49 @@ Written 2026-12-07. The step measures nothing; these are what the page must pass
 
 ## Results
 
-Not yet built.
+Built 2026-12-07 ([evidence](today-list.txt): the live data's newest days by `day_counts.py`,
+section 1; the template rendered with the live data of 2026-12-06's evening by
+`render_today.py`, each stated forecast given its `made` day as the new code writes it, and
+measured in headless Chrome by `measure_today.py`, section 2; the page tests by name, section 3;
+the reader's text, section 4).
+
+*Amended 2026-12-07, after the build:* two departures from the rule as written, both before the
+owner's approval. The reader was given the page's visible text at 390 px, as Chrome reads it
+(`innerText`), not the page itself, since a reader subagent cannot open a browser; the text is in
+the evidence, section 4. A region with no forecast at all says "No forecast for *region* yet."
+(was "No new guess for *region* today."), words the spec did not give, since Today is no longer
+one day; they are among the words printed for the owner.
+
+**In plain words:** on the live data, Today opens on 6 December's four picks, all from the news
+guesser, with Show more for the rest of that day's nine guesses (the fifth pick, two grounded and
+two oil guesses) and a link to 5 December's; the old sayings, mortgage rates, pump prices, the
+energy cap and the food baskets are on Studies. Every rule passes on its test. A fresh reader with
+no finance background answered all four questions as the page says, and named gaps in the
+guesses' own words, which this step does not change.
+
+| Rule | Outcome |
+| --- | --- |
+| Four, then the rest | passes: 4 cards and Show more; open, 13 on the fixture's newest day, none twice (`test_today_shows_four_then_the_day_and_older_days_one_click_each`; the order and the pick matching in `test_a_day_shows_its_picks_then_stated_then_the_ledger_each_once`) |
+| The dated link steps back | passes: "Show forecasts from Dec 3, 2098", Japan's day skipped, three clicks to four days, then the link gone; the two stated forecasts on their own day with the usual-way line (`test_the_days_with_a_forecast_in_the_region_newest_first` and the first test above) |
+| A pick taken back | passes: on the older day, 2098-12-03, the pick's text shows 0 times and its ledger row once, with "We took this guess back on Dec 3, 2098" (the first test above; the layout in the second) |
+| Each guesser's label | passes: on 2098-12-03 the oil guess with "💭 Predicted by our AI oil expert · made" and the grounded one with "💭 Our guess from the news and past events · made" (the first test above) |
+| A grade shown | passes: on the older day, 2098-12-03, "✓ Came true" on a pick, from its ledger row, and "✗ Did not" on a ledger guess (the first test above) |
+| A region change resets | passes: after two older US days and the Japan chip, Today shows Japan's newest day alone and the link names Japan's next, "Show forecasts from Nov 30, 2098" (`test_a_region_change_starts_again_from_its_newest_day`) |
+| Nothing lost | passes: the five under All, four under the US, the cap and the basket under the UK, none under Japan, which says so; none on Today (`test_the_studies_tab_holds_the_five_sections_under_their_regions`) |
+| The words pass a reader | passes on the first round, as amended above: below |
+| Nothing is cut off | passes: on the live data, `scrollWidth` equals `clientWidth` in all 12 cases (390, 720 and 1280 px, light and dark, Today with 5 December added and every Show more open, 27 cards, and Studies), 0 elements past the right edge each (`measure_today.py`, section 2); the tests at the same widths on the fixtures |
+
+- **The reader:** the first card says the US 2-year interest rate will be lower on 31 December
+  than at the 4 December close; it is "our guess from the news", made 6 December, from the jobs
+  report; Show more shows more of the day's picks, and "Show forecasts from Dec 5" the forecasts
+  made on 5 December; Studies holds looks back at history, most with no forecast. All four match
+  the page. The gaps they named: in the guesses' own words, "4.8 in 100", "lower" for the yuan,
+  "ITA" unexplained, a *Why* that does not say why, "predicts" beside "guess"; in this step's,
+  that Show more gives no count, as the owner asked, and whether an older day's forecasts are
+  still open or scored, which the cards show once that day is added.
+- **Found in the check, fixed:** the line "No studies for *region* yet." showed under All too,
+  since the class it wears set `display: block` over `hidden`; it now hides, and the Studies test
+  reads its computed style.
+- **Tests:** `uv run pytest -v tests/test_predicts.py tests/test_stated_forecasts.py`, 55 passed
+  (section 3).
+- **The owner approved the words,** printed in full, on 2026-12-07.
