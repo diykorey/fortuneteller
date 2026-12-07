@@ -261,6 +261,7 @@ def parse_bundesbank_months(payload: bytes) -> list[DailyClosingPrice]:
 
 
 FRED_OBSERVATIONS_URL = "https://api.stlouisfed.org/fred/series/observations"
+FRED_SERIES_URL = "https://api.stlouisfed.org/fred/series"
 CPI_SERIES_ID = "CPIAUCSL"
 CORE_CPI_SERIES_ID = "CPILFESL"
 NFP_SERIES_ID = "PAYEMS"
@@ -291,12 +292,15 @@ class FredError(RuntimeError):
     pass
 
 
-def _fred_get(api_key: str, params: dict[str, str], timeout: float) -> bytes:
-    """One FRED observations request; any failure becomes a ``FredError`` with the key redacted."""
+def _fred_get(
+    api_key: str, params: dict[str, str], timeout: float, address: str = FRED_OBSERVATIONS_URL
+) -> bytes:
+    """One FRED request, observations unless another address is given; any failure becomes a
+    ``FredError`` with the key redacted."""
     if not api_key:
         raise FredError("the FRED API key is empty")
     query = {**params, "api_key": api_key, "file_type": "json"}
-    url = f"{FRED_OBSERVATIONS_URL}?{urllib.parse.urlencode(query)}"
+    url = f"{address}?{urllib.parse.urlencode(query)}"
     try:
         return _ask(url, timeout, "FRED")
     except urllib.error.HTTPError as exc:
@@ -790,6 +794,20 @@ def fetch_statement(day: date, url: str, cache_dir: Path) -> bytes:
 def fetch_series(api_key: str, series_id: str, timeout: float = 30.0) -> bytes:
     """Return the raw FRED response: a series' observations as they stand today."""
     return _fred_get(api_key, {"series_id": series_id}, timeout)
+
+
+def fetch_series_info(api_key: str, series_id: str, timeout: float = 30.0) -> bytes:
+    """Return the raw FRED response describing a series: its title, units and adjustment."""
+    return _fred_get(api_key, {"series_id": series_id}, timeout, FRED_SERIES_URL)
+
+
+def parse_series_info(payload: bytes) -> tuple[str, str, str]:
+    """A series' title, units and seasonal adjustment (``NSA``, ``SA`` …) from FRED's reply."""
+    try:
+        series = json.loads(payload)["seriess"][0]
+        return series["title"], series["units"], series["seasonal_adjustment_short"]
+    except MALFORMED_REPLY as exc:
+        raise FredError(f"FRED sent an unexpected reply: {exc!r}") from None
 
 
 def parse_series(payload: bytes) -> list[tuple[date, float]]:
