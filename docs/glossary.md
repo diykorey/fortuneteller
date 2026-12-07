@@ -1028,6 +1028,12 @@ Terms are grouped by what they are about, alphabetical within each group.
   of Labor Statistics' monthly average shop price of one product in one size (a 12 oz can of
   frozen orange juice concentrate …), from the prices it collects for the CPI; on FRED as
   `APU…`.
+- **ICE Futures US** — *added 2026-12-07* ([step 89](steps/soft-seasons.md)): the exchange in New
+  York where cocoa, sugar No. 11, orange juice and arabica coffee futures trade; the New York Board
+  of Trade until ICE bought it in 2007.
+- **Per-contract prices** — *added 2026-12-07* ([step 89](steps/soft-seasons.md)): the daily
+  prices of one futures contract, such as cocoa for March 1996, from its listing to its expiry;
+  unlike a *front-month* series, no day's move spans two contracts.
 - **Always up** — *added 2026-12-07* ([step 88](steps/shop-after-world.md); first used in
   [step 86](steps/ofgem-cap.md)): the comparison that guesses a price rises every time, right on
   every rise; a rule for a price that drifts up must beat it, not only a coin.
