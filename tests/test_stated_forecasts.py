@@ -263,8 +263,8 @@ def test_the_page_states_a_forecast_first_with_its_record(tmp_path: Path) -> Non
         check=True,
     ).stdout
 
-    # then the forecast is stated with its record under This year, and no if-arrow
-    start = dom.index('<ol id="stated"')
+    # then the forecast is stated with its record among Today's cards, and no if-arrow
+    start = dom.index('<ol id="predictions"')
     shown = dom[start : dom.index("</ol>", start)]
     assert (
         "US stock market" in shown
@@ -272,7 +272,7 @@ def test_the_page_states_a_forecast_first_with_its_record(tmp_path: Path) -> Non
         and "Usually higher on" in shown
     )
     assert "Went this way in 402 of 666 past years" in shown and " in 10" not in shown
-    assert "The usual way" in shown
+    assert "The usual way, from the market's history · made Nov 20" in shown
     assert "→" not in shown
 
 
