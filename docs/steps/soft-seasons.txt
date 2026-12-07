@@ -63,7 +63,7 @@ mark rests on the search result text or on the source's public pages named, and 
    (https://www.investing.com/about-us/terms-and-conditions, risk disclosure).
 
 6. MARKETWATCH
-   URL: https://www.marketwatch.com/investing/future/cc00  -> "Claude Code is unable to fetch from www.marketwatch.com".
+   URL: https://www.marketwatch.com/investing/future/cc00  -> the fetch was refused by the reader (www.marketwatch.com).
    Not readable. Its page code "cc00" suggests a continuous series, not read.
    R1 fail (nothing per-contract found). R2 fail. R3 unknown. R4 fail (no clause found).
 
