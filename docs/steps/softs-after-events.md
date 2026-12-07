@@ -239,6 +239,10 @@ Yahoo's two feeds began to differ, for a cause not shown.
   the 1% bar. Cocoa fails on the 20 latest days (2.16%) and passes on the 20 days to 2026-11-12
   (0.27%), amendment 5. Cocoa has no cells, so its close is not used.
 
+Step 3, 2026-12-07: the section *Orange juice and sugar after the news* on the Studies tab, under
+the United States and All, read right by a no-finance reader on its three questions and approved
+by the owner.
+
 Step 2 measured 2026-12-07 ([evidence](softs-after-events.txt): the table by `fortuneteller
 follows --event softs`, section 7; the recount by `softs_recount.py`, section 8; the hand checks,
 section 9; the freezes by `freeze_fetch.sh` and `freeze_events.py`, section 10; the copying
