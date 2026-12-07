@@ -1015,3 +1015,6 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **The reset** — 2026-08-05, when `main` was rolled back to the M0 spine because the
   implementation had become over-engineered for the stage. Recorded in [CLAUDE.md](../CLAUDE.md).
 - **The spine** — the M0 data layer: models, schema, store, seed loader, CLI. Shipped.
+- **Studies** — *added 2026-12-07* ([step 87](steps/today-list.md)): the predictions page's
+  fourth tab, holding the fixed sections from earlier steps (old sayings, mortgage rates, pump
+  prices, the UK's energy cap, the food baskets), as against Today's forecasts.

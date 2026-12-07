@@ -42,6 +42,31 @@ long scroll and the record is on a second page; a viewer could not see by countr
 glance how many guesses came true. **Retires:** the separate stats page, which links to the new
 tab. **Where:** [step 80](steps/new-page.md).
 
+## 2026-12-07: Today as one list, and a Studies tab, by the owner
+
+**What:** Today shows one list of open forecasts, both our guesses and the usual way, each by the
+day it was made: four cards of the newest day, "Show more" for the rest of it (every guess the
+evening's ledger kept, up to 50), and "Show forecasts from *date*" adding one older day per click,
+each with its four and its Show more; a forecast whose time is up shows its grade. Each card names where it came from. The fixed
+sections (old sayings, mortgage rates, pump prices, the UK's energy cap, the food baskets) move,
+unchanged, to a fourth tab, *Studies*; the heading *This year* goes. Chosen over keeping the two
+blocks apart, renaming them, or taking the sections off the page; the tab's name, the usual-way
+cards by their day and the dated link were the owner's picks. **Why:** the owner read *This year*
+as more of the day's forecasts, and the two blocks differ in origin, not span: our guesses run 12
+days to a year, as the usual way's do. **Retires:** step 80's *This year* on Today. **Where:**
+[step 87](steps/today-list.md).
+
+## 2026-12-07: Chocolate, sugar and orange juice three ways, by the owner
+
+**What:** the fourth domain of 2026-12-04 goes as three steps: shop prices after world prices
+(IMF's monthly cocoa, sugar and orange prices against US shop prices, no contract rolls), then
+the futures' own seasons, then the futures after dated events (crop reports, Florida hurricanes
+and freezes). Each futures step opens with a probe for free prices of each contract, and stops
+as *not buildable from free data* if there are none. They go before German pump prices while
+Tankerkönig's key, requested by the owner 2026-12-07, is awaited, and after step 87. Chosen over
+one of the three alone. **Why:** the owner asked for all three. **Retires:** 2026-12-04's "from
+futures" as the only way for this domain. **Where:** the steps' specs, when written.
+
 ## 2026-12-06: The Ofgem cap as a fact and a guess, by the owner
 
 **What:** step 86 shows the UK's Ofgem price cap on the page's UK part (the cap now and the one
