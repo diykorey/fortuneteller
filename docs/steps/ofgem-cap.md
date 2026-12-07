@@ -127,8 +127,14 @@ Written 2026-12-06.
 Step 1 measured 2026-12-06 ([evidence](ofgem-cap.txt): the table by `fortuneteller ofgem`, run
 on Yahoo's reply saved that day, and the caps by length, section 1; the recount by
 `ofgem_recount.py`, section 2; window means and two rows' changes by hand, section 3; the seed
-read twice, section 4; the tests, section 5). Step 2, the page, and step 3, the first live guess,
-are not done yet.
+read twice, section 4; the tests, section 5). Step 2, the page, done 2026-12-06: the UK part's section *The UK's energy
+price cap*, a fixed text in `predicts.html` shown under the United Kingdom and All: the cap now
+and next, the day our guess comes and what it is read from, and the past check as counts. At 390
+and 1280 px, light and dark, no overflow, hidden under the United States and Germany. Two fresh
+no-finance readers each said the guess is read from wholesale gas and is a guess, not a sure
+thing, and gave January's bill rightly; the gaps they named (direct debit, the two date ranges,
+*a tenth*, *inside knowledge*) were fixed in the words; the owner approved the words. Step 3, the
+first live guess, is not done yet.
 
 **In plain words:** the rule says the next cap goes up when Dutch wholesale gas cost more on
 average in the weeks before an announcement than in the weeks before the previous one, and down
