@@ -324,6 +324,34 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
         far, guessing from cocoa was right 16 times; always guessing up, 22 times.</li>
       </ul>
     </section>
+    <section id="softs" class="basket" hidden>
+      <h2>Orange juice and sugar after the news</h2>
+      <p class="hint">Traders buy and sell orange juice and raw sugar for delivery months ahead, and
+      the price they agree on moves every day. Does it move the same way after the same kind of
+      news? We looked at four kinds of news since 2001: the US government's monthly forecast of
+      Florida's orange crop, a hurricane coming ashore in Florida, a hard freeze in Florida's
+      orange groves, and the US government's twice-yearly forecast of the world's sugar harvest.
+      Split into a smaller or larger crop forecast, and looked at over the next day and the next
+      week, that makes 12 checks. Each time, the price rose, fell or stayed within a small band we
+      call about the same; on an ordinary day each happens about 1 time in 3. A pattern counts only
+      if luck would give one as strong less than 1 time in 100, over at least 10 events. We left
+      out cocoa: its crop forecasts are not free.</p>
+      <ul class="said">
+        <li><b>Orange crop forecasts: no pattern.</b> A smaller crop would be expected to push the
+        price up. On the day the forecast was cut, orange juice rose 40 times out of 87, more often
+        than 1 in 3; on the day it was raised, it fell 24 times out of 53. But a lean that strong
+        turns up by luck alone about 1 time in 10, too often to count.</li>
+        <li><b>Freezes: no pattern.</b> Over 30 freezes, orange juice rose on the day 11 times and
+        fell 11 times.</li>
+        <li><b>Sugar forecasts: no pattern,</b> on the day or the week, whether the world was
+        expected to grow more sugar or less.</li>
+        <li><b>Hurricanes: one pattern, too few to trust.</b> In the week after 11 hurricanes came
+        ashore in Florida, orange juice rose 8 times, stayed about the same 3 times and never fell.
+        Luck alone would give this about 5 times in 1,000. But among 12 checks one can look this
+        strong by chance, and 11 storms are too few to see whether it keeps working, so we do not
+        forecast from it.</li>
+      </ul>
+    </section>
     <section id="ofgem" class="basket" hidden>
       <h2>The UK's energy price cap</h2>
       <p class="hint">Ofgem, Britain's energy regulator, limits what suppliers may charge most
@@ -986,11 +1014,11 @@ const build = (p, tag) => {
     return !box.hidden;
   }
   // Step 84, the mortgage rate after the Fed's decisions: under the US and All.
-  // Step 85, US pump prices after OPEC+'s announcements, and step 88, chocolate, sugar and
-  // orange juice after world prices: likewise.
+  // Step 85, US pump prices after OPEC+'s announcements, step 88, chocolate, sugar and orange
+  // juice after world prices, and step 90, orange juice and sugar after the news: likewise.
   function drawMortgage(region) {
     const shown = region === 'all' || region === 'us';
-    ['mortgage', 'pump', 'sweets'].forEach((id) => { document.getElementById(id).hidden = !shown; });
+    ['mortgage', 'pump', 'sweets', 'softs'].forEach((id) => { document.getElementById(id).hidden = !shown; });
     return shown;
   }
   // Step 86, the UK's energy price cap and our guess of the next: under the UK and All.
