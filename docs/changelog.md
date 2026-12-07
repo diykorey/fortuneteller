@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-07 | Step 87: Today a day at a time (four picks, every guess of the day behind Show more, older days by "Show forecasts from *date*"), each card naming its origin; the fixed sections on a new Studies tab | [#599](https://github.com/diykorey/fortuneteller/pull/599) |
 | 2026-12-07 | Step 87's spec: Today as one list a day at a time (four picks, every ledger guess behind Show more, older days by a dated link), the fixed sections on a Studies tab; steps 88 to 90, chocolate, sugar and orange juice three ways, planned | [#598](https://github.com/diykorey/fortuneteller/pull/598) |
 | 2026-12-06 | Step 86, step 2: the UK's energy price cap on the page's UK part, now and next, and when our guess of the next comes | [#594](https://github.com/diykorey/fortuneteller/pull/594) |
 | 2026-12-06 | Step 86, step 1: the Ofgem cap's 26 periods in `data/seed/ofgem_cap.csv` and `fortuneteller ofgem`; the gas rule right on 22 of 25 announcements, *always up* 15; recount equal on 26 lines | [#593](https://github.com/diykorey/fortuneteller/pull/593) |

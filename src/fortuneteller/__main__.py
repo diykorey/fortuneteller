@@ -3265,6 +3265,7 @@ def stated(
                     "market": c["market"],
                     "day": None,
                     "until": until,
+                    "made": today.isoformat(),
                     "when": f"News of {_plain_day(latest['day'])}",
                     "event": label[0].upper() + label[1:],
                     "outcome": f"{what} higher on {_plain_day(until)} than before the news"
@@ -3346,6 +3347,7 @@ def stated(
                 "stated": True,
                 "market": r["market"],
                 "day": None,
+                "made": stated_on,
                 "until": last.isoformat(),
                 "when": when,
                 "event": title,

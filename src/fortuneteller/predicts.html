@@ -112,6 +112,7 @@ details.more summary { color: var(--accent); font-weight: 700; cursor: pointer; 
 .links a, footer a { color: var(--accent); font-weight: 700; }
 .links a { min-height: 40px; display: inline-flex; align-items: center; }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 20px; display: block; }
+.empty[hidden] { display: none; }
 section.basket h2 { margin: 32px 0 6px; font-size: 22px; }
 section.basket h3 { margin: 22px 0 4px; font-size: 19px; }
 section.basket h4 { margin: 18px 0 4px; font-size: 17px; }
@@ -132,7 +133,7 @@ main { max-width: 960px; }
 .chips button { flex: none; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; min-height: 44px; }
 @media (min-width: 700px) { .chips { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 4px 0 10px; } .chips::after { display: none; } }
 .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid var(--line); margin: 0 0 16px; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--line); margin: 0 0 16px; }
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 12px 4px; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--muted); cursor: pointer; min-height: 48px; }
 .tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
 .dateline { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
@@ -143,6 +144,9 @@ ol.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; gr
 details.all { margin-top: 14px; }
 details.all > summary { color: var(--accent); font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 details.all > ol { margin-top: 10px; }
+.older { margin: 14px 0 0; }
+.older a { color: var(--accent); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.day { margin-top: 28px; }
 h2.part { margin: 32px 0 6px; font-size: 22px; }
 details.day { border: 2px solid var(--line); border-radius: 14px; margin: 0 0 10px; background: var(--card); }
 details.day > summary { position: relative; cursor: pointer; padding: 12px 40px 12px 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; min-height: 48px; }
@@ -223,201 +227,14 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
     <button role="tab" id="tab-today" data-tab="today">Today</button>
     <button role="tab" id="tab-history" data-tab="history">History</button>
     <button role="tab" id="tab-stats" data-tab="stats">Stats</button>
+    <button role="tab" id="tab-studies" data-tab="studies">Studies</button>
   </div>
   <section id="today" role="tabpanel" aria-labelledby="tab-today">
     <p class="dateline" id="dateline"></p>
     <ol id="predictions" class="cards"></ol>
     <details class="all" hidden><summary></summary><ol id="rest" class="cards"></ol></details>
-    <section id="thisyear" hidden>
-      <h2 class="part">This year</h2>
-      <ol id="stated" class="cards"></ol>
-      <section id="sayings" class="basket" hidden>
-        <h2>Old market sayings</h2>
-        <p class="hint">Old sayings about the US stock market, checked against the S&amp;P 500, an
-        index of the shares of 500 large US companies, in every year since 1970. The S&amp;P 500 rose
-        in most years, so a saying that it will rise comes true in most years by luck alone. Each line
-        says how often the saying came true, and how often it would have come true by chance alone,
-        given how often the S&amp;P 500 rose in those years (for Sell in May, which compares two
-        halves of the year, half the years). A saying holds only where it came true in at least 30
-        years, in at least 60% of them, and so much more often than chance that luck would do as
-        well less than once in 100 tries.</p>
-        <ul class="said"></ul>
-      </section>
-      <section id="mortgage" class="basket" hidden>
-        <h2>Mortgage rates after the Fed</h2>
-        <p class="hint">The Federal Reserve, the US central bank, decides at its eight meetings a
-        year, and sometimes between them, whether to cut its interest rate, hold it or raise it.
-        Does that decision tell where the interest rate on a 30-year home loan goes next? We checked
-        every decision from 1994 to October 2026, 276 in all, against the average 30-year mortgage
-        rate that Freddie Mac, a company that buys US home loans, publishes every Thursday.</p>
-        <ul class="said"><li><b>No.</b> After cuts (40 of them), holds (184) and raises (52)
-        alike, the mortgage rate went up, barely moved or went down over the next week, month, three
-        months and year about as it does over any week, month, three months or year: no difference
-        was bigger than luck could give. The closest case: in the week after the Fed held its rate,
-        the mortgage rate fell 74 times, rose 41 times and barely moved 69 times. Of the weeks it
-        moved, it fell in 64 of 100, where over all weeks since 1994 it fell in about 55 of 100.
-        Luck alone would give that many falls about 2 times in 100; a link on this page must beat
-        luck by more, under 1 time in 100.</li></ul>
-      </section>
-      <section id="pump" class="basket" hidden>
-        <h2>Pump prices after OPEC+</h2>
-        <p class="hint">OPEC+, the group of oil-exporting countries (OPEC until Russia and others
-        joined it in 2016), announces several times a year how much oil its members will pump. On
-        the day, oil traders judge whether it means less oil for sale than they had expected (then
-        oil prices rise) or more (then they fall). Does that tell what petrol and diesel will cost at
-        US pumps? We checked the 147 announcements since 1990 for petrol, and the 134 since 1994
-        for diesel, when the US government's weekly average pump prices for each begin. For each,
-        we start from the first weekly pump price after oil traders had reacted, usually the next
-        Monday.</p>
-        <ul class="said"><li><b>No.</b> We checked twelve cases: two kinds of announcement (less oil,
-        more oil), two fuels, and three spans of time (the next week, month and three months). In
-        none did pump prices go up or down more often than they usually do over a span that long,
-        by more than luck could explain. The closest case: in the week after an announcement read
-        as less oil, diesel went up after 34 announcements, down after 22, and changed very little
-        (a change among the smallest third of all weekly changes) after 21. Leaving those little
-        changes out, diesel goes up in about 49 of 100 ordinary weeks; after these announcements
-        it went up in 34 of 56, or 61 in 100. Luck alone
-        would give a gap that big about 5 times in 100. But we checked twelve cases, and when you
-        check twelve, the odds that at least one looks that good by luck alone are nearly 1 in 2.
-        So we only count a result that luck would give less than 1 time in 100.</li></ul>
-      </section>
-      <section id="ofgem" class="basket" hidden>
-        <h2>The UK's energy price cap</h2>
-        <p class="hint">Ofgem, Britain's energy regulator, limits what suppliers may charge most
-        homes for gas and electricity. It sets this cap every three months and announces it about
-        five weeks before it starts. It is quoted as the yearly bill of a typical home that uses
-        both gas and electricity and pays by direct debit (a set amount taken from its bank account
-        each month).</p>
-        <ul class="said">
-          <li><b>Now,</b> October to December 2026: £1,723 a year, 4% more than the three months
-          before.</li>
-          <li><b>Next,</b> January to March 2027: £2,166 a year, 26% more. Ofgem announced it on
-          25 November 2026.</li>
-          <li><b>Our guess</b> for April to June 2027, which Ofgem announces on 23 February 2027,
-          comes on 16 February: will the cap go <i>up</i> or <i>down</i>? We will compare the
-          average price of gas in Europe's main wholesale market, where suppliers buy it in bulk,
-          between Ofgem's last announcement and a week before the next (26 November to 15
-          February) with its average between the two announcements before (27 August to 17
-          November). If gas cost more,
-          we guess up; if not, down. Ofgem builds the cap mostly from wholesale gas and electricity
-          prices, so this guess reads roughly what Ofgem reads; we do not see
-          Ofgem's own figures in advance. Tried
-          on Ofgem's 25 announcements from February 2019 to November 2026, the same rule was right
-          22 times; guessing that the cap goes up every time would have been right 15 times. Its
-          three misses all came when the gas price had changed by less than 10%.</li>
-        </ul>
-      </section>
-      <section id="basket" class="basket" hidden>
-        <h2>The food basket</h2>
-        <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
-        Will each cost more a year from now?</p>
-        <p class="hint">The test, for each item: in each past year, guess that it goes the way most
-        of the years before it went, then check. A forecast is made only where that guess was right
-        in at least 30 years, at least 60 times in 100, and far more often than tossing a coin would
-        be. An item's first five years only start the count, so fewer years are tested than have
-        prices.</p>
-        <div class="country" data-country="us" hidden>
-          <h3>United States</h3>
-          <p class="hint">US average prices, from the government's monthly price survey, and three
-          indexes from the Consumer Price Index (CPI) that follow food prices as a whole.</p>
-          <ul class="held"></ul>
-          <details class="more"><summary></summary><ul class="rest"></ul></details>
-          <div class="usda" hidden>
-            <h4>The USDA's own forecasts</h4>
-            <p class="hint">The US Department of Agriculture (USDA) forecasts each month how much the
-            prices of 22 food groups, such as eggs, beef or dairy, will change this year and next,
-            comparing a year's average price with the year before's. These are its forecasts, not ours.
-            We checked the ones it made a year ahead against what happened. Each forecast is a range; it
-            counts as right when the real change fell inside it. A wider range is easier to get right,
-            so it says less.</p>
-            <p class="hint">For 2004 to 2023, 20 years, the USDA published a narrow range. Across all 22
-            groups it was right about 1 time in 6. Its current method gives a wide range, aiming to be
-            right 95 times in 100. For 2003 to 2025, 23 years, it was in fact right about 9 times in 10,
-            but all of those years except 2025 were worked out afterwards, using only the figures known
-            at the time, not published then. The middle of the range is its best single guess, shown
-            first in each line below. That guess often said a group's prices would fall when most years
-            before had seen them rise: 128 times across the groups and years. It was wrong in 106 of
-            them; prices rose.</p>
-            <ul class="usda-top"></ul>
-            <details class="more"><summary></summary><ul class="usda-rest"></ul></details>
-          </div>
-        </div>
-        <div class="country" data-country="uk" hidden>
-          <h3>United Kingdom</h3>
-          <p class="hint">UK average shop prices, in pounds, from the Office for National Statistics
-          (ONS), the UK government's statistics office, and UK food prices as a whole from its Retail
-          Prices Index (RPI), its oldest measure of how prices change.</p>
-          <p class="hint">ONS stopped publishing item prices after January 2025. It still publishes an
-          index for each kind of food, a number that rises and falls with that food's price without
-          giving the price itself. Where the index went the same way as the item's own price in at
-          least 8 of the 10 years from 2015, and rose by about as much, a later price is worked out
-          from the January 2025 price and the index's rise since: an estimate, not a price anyone
-          recorded. Where not, the item gets no forecast.</p>
-          <ul class="held"></ul>
-          <details class="more"><summary></summary><ul class="rest"></ul></details>
-        </div>
-        <div class="country" data-country="canada" hidden>
-          <h3>Canada</h3>
-          <p class="hint">Prices in Canadian dollars, from Statistics Canada, the Canadian government's
-          statistics office. Its shop prices of single products only start in 2017, too few years to
-          test. So each forecast is for a kind of food, such as fresh milk or bread, and is tested on
-          Statistics Canada's price index for that food, part of its Consumer Price Index (CPI): a
-          number that rises and falls with what that kind of food costs across Canada's shops, kept
-          since 1985 or earlier. A product's latest
-          average price is shown beside it as an example; the forecast is not about that one product.
-          Where no product fits, the line gives the index's change over the last 12 months.</p>
-          <ul class="held"></ul>
-          <details class="more"><summary></summary><ul class="rest"></ul></details>
-        </div>
-        <div class="country" data-country="germany" hidden>
-          <h3>Germany</h3>
-          <p class="hint">Germany is the largest economy of the euro area, the countries that pay in
-          euros. It publishes no shop prices of single products. Food in German shops as a whole is
-          followed by its Consumer Price Index (CPI), a number that rises and falls with what food
-          costs. Until May 2018 the figures are the OECD's, a group of governments that gathers their
-          statistics, and they count soft drinks, coffee and tea with food; since then they are the
-          Bundesbank's, Germany's central bank, for food alone. The two rose or fell together in each
-          of the 10 years from 2008 to 2018.</p>
-          <p class="hint">Nine kinds of food, such as meat or vegetables, come from Eurostat, the
-          European Union's statistics office. Its figures start in 1996, too few years to test yet, so
-          each kind shows how much its prices changed over the last year, without a forecast.</p>
-          <ul class="held"></ul>
-          <details class="more"><summary></summary><ul class="rest"></ul></details>
-        </div>
-        <div class="country" data-country="switzerland" hidden>
-          <h3>Switzerland</h3>
-          <p class="hint">Switzerland pays in its own money, the Swiss franc, and is not in the
-          European Union. It publishes no free list of shop prices. Food and drinks in Swiss shops as a
-          whole are followed by their Consumer Price Index (CPI), a number that rises and falls with
-          what they cost; soft drinks, coffee and tea count with food. Until December 2025 the figures
-          are the OECD's, a group of governments that gathers their statistics; after that they are
-          Eurostat's, the European Union's statistics office, which counts Switzerland too. The OECD's
-          and Eurostat's figures rose or fell together in each of the 10 years from 2015 to 2025, so
-          Eurostat's can carry on where the OECD's stop.</p>
-          <p class="hint">Nine kinds of food, such as meat or vegetables, also come from Eurostat. Its
-          Swiss figures start at the end of 2004, too few years to test yet, so each kind shows how
-          much its prices changed over the last year, without a forecast.</p>
-          <ul class="held"></ul>
-          <details class="more"><summary></summary><ul class="rest"></ul></details>
-        </div>
-        <div class="country" data-country="china" hidden>
-          <h3>China</h3>
-          <p class="hint">There are no shop prices for China here. Food and drinks in Chinese shops as
-          a whole are followed by their Consumer Price Index (CPI), a number that rises and falls with
-          what they cost, from the OECD, a group of governments that gathers their statistics. Its
-          figures start in 1993. The first years only give the guess something to go on, and a year
-          when the past had as many rises as falls gives no guess, so fewer years can be tested than
-          there are: too few yet. Its line shows how much prices changed over the last year, without a
-          forecast.</p>
-          <p class="hint">Eleven kinds of food, such as grain, eggs or pork, come from China's
-          statistics office. It publishes how much each kind's prices changed, compared with the same
-          month a year before. Each kind's figures start between 1995 and 2021, too few years to test yet, so each
-          shows how much its prices changed over the last year, without a forecast.</p>
-          <ul class="held"></ul>
-          <details class="more"><summary></summary><ul class="rest"></ul></details>
-        </div>
-      </section>
-    </section>
+    <div id="older"></div>
+    <p class="older"><a href="#" id="earlier" hidden></a></p>
     <p class="hint" style="margin-top:24px">Earlier guesses, and how each one turned out, are under
     <a href="#" class="more-link" data-go="history">History</a>.</p>
   </section>
@@ -429,6 +246,196 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
     <p class="hint" id="view-note"></p>
     <div id="days"></div>
     <div id="markets" hidden></div>
+  </section>
+  <section id="studies" role="tabpanel" aria-labelledby="tab-studies" hidden>
+    <p class="hint">What our studies of the past found. Most give no forecast.</p>
+    <p class="empty" id="nostudies" hidden></p>
+    <section id="sayings" class="basket" hidden>
+      <h2>Old market sayings</h2>
+      <p class="hint">Old sayings about the US stock market, checked against the S&amp;P 500, an
+      index of the shares of 500 large US companies, in every year since 1970. The S&amp;P 500 rose
+      in most years, so a saying that it will rise comes true in most years by luck alone. Each line
+      says how often the saying came true, and how often it would have come true by chance alone,
+      given how often the S&amp;P 500 rose in those years (for Sell in May, which compares two
+      halves of the year, half the years). A saying holds only where it came true in at least 30
+      years, in at least 60% of them, and so much more often than chance that luck would do as
+      well less than once in 100 tries.</p>
+      <ul class="said"></ul>
+    </section>
+    <section id="mortgage" class="basket" hidden>
+      <h2>Mortgage rates after the Fed</h2>
+      <p class="hint">The Federal Reserve, the US central bank, decides at its eight meetings a
+      year, and sometimes between them, whether to cut its interest rate, hold it or raise it.
+      Does that decision tell where the interest rate on a 30-year home loan goes next? We checked
+      every decision from 1994 to October 2026, 276 in all, against the average 30-year mortgage
+      rate that Freddie Mac, a company that buys US home loans, publishes every Thursday.</p>
+      <ul class="said"><li><b>No.</b> After cuts (40 of them), holds (184) and raises (52)
+      alike, the mortgage rate went up, barely moved or went down over the next week, month, three
+      months and year about as it does over any week, month, three months or year: no difference
+      was bigger than luck could give. The closest case: in the week after the Fed held its rate,
+      the mortgage rate fell 74 times, rose 41 times and barely moved 69 times. Of the weeks it
+      moved, it fell in 64 of 100, where over all weeks since 1994 it fell in about 55 of 100.
+      Luck alone would give that many falls about 2 times in 100; a link on this page must beat
+      luck by more, under 1 time in 100.</li></ul>
+    </section>
+    <section id="pump" class="basket" hidden>
+      <h2>Pump prices after OPEC+</h2>
+      <p class="hint">OPEC+, the group of oil-exporting countries (OPEC until Russia and others
+      joined it in 2016), announces several times a year how much oil its members will pump. On
+      the day, oil traders judge whether it means less oil for sale than they had expected (then
+      oil prices rise) or more (then they fall). Does that tell what petrol and diesel will cost at
+      US pumps? We checked the 147 announcements since 1990 for petrol, and the 134 since 1994
+      for diesel, when the US government's weekly average pump prices for each begin. For each,
+      we start from the first weekly pump price after oil traders had reacted, usually the next
+      Monday.</p>
+      <ul class="said"><li><b>No.</b> We checked twelve cases: two kinds of announcement (less oil,
+      more oil), two fuels, and three spans of time (the next week, month and three months). In
+      none did pump prices go up or down more often than they usually do over a span that long,
+      by more than luck could explain. The closest case: in the week after an announcement read
+      as less oil, diesel went up after 34 announcements, down after 22, and changed very little
+      (a change among the smallest third of all weekly changes) after 21. Leaving those little
+      changes out, diesel goes up in about 49 of 100 ordinary weeks; after these announcements
+      it went up in 34 of 56, or 61 in 100. Luck alone
+      would give a gap that big about 5 times in 100. But we checked twelve cases, and when you
+      check twelve, the odds that at least one looks that good by luck alone are nearly 1 in 2.
+      So we only count a result that luck would give less than 1 time in 100.</li></ul>
+    </section>
+    <section id="ofgem" class="basket" hidden>
+      <h2>The UK's energy price cap</h2>
+      <p class="hint">Ofgem, Britain's energy regulator, limits what suppliers may charge most
+      homes for gas and electricity. It sets this cap every three months and announces it about
+      five weeks before it starts. It is quoted as the yearly bill of a typical home that uses
+      both gas and electricity and pays by direct debit (a set amount taken from its bank account
+      each month).</p>
+      <ul class="said">
+        <li><b>Now,</b> October to December 2026: £1,723 a year, 4% more than the three months
+        before.</li>
+        <li><b>Next,</b> January to March 2027: £2,166 a year, 26% more. Ofgem announced it on
+        25 November 2026.</li>
+        <li><b>Our guess</b> for April to June 2027, which Ofgem announces on 23 February 2027,
+        comes on 16 February: will the cap go <i>up</i> or <i>down</i>? We will compare the
+        average price of gas in Europe's main wholesale market, where suppliers buy it in bulk,
+        between Ofgem's last announcement and a week before the next (26 November to 15
+        February) with its average between the two announcements before (27 August to 17
+        November). If gas cost more,
+        we guess up; if not, down. Ofgem builds the cap mostly from wholesale gas and electricity
+        prices, so this guess reads roughly what Ofgem reads; we do not see
+        Ofgem's own figures in advance. Tried
+        on Ofgem's 25 announcements from February 2019 to November 2026, the same rule was right
+        22 times; guessing that the cap goes up every time would have been right 15 times. Its
+        three misses all came when the gas price had changed by less than 10%.</li>
+      </ul>
+    </section>
+    <section id="basket" class="basket" hidden>
+      <h2>The food basket</h2>
+      <p class="hint">What everyday foods cost in shops, item by item, and food prices as a whole.
+      Will each cost more a year from now?</p>
+      <p class="hint">The test, for each item: in each past year, guess that it goes the way most
+      of the years before it went, then check. A forecast is made only where that guess was right
+      in at least 30 years, at least 60 times in 100, and far more often than tossing a coin would
+      be. An item's first five years only start the count, so fewer years are tested than have
+      prices.</p>
+      <div class="country" data-country="us" hidden>
+        <h3>United States</h3>
+        <p class="hint">US average prices, from the government's monthly price survey, and three
+        indexes from the Consumer Price Index (CPI) that follow food prices as a whole.</p>
+        <ul class="held"></ul>
+        <details class="more"><summary></summary><ul class="rest"></ul></details>
+        <div class="usda" hidden>
+          <h4>The USDA's own forecasts</h4>
+          <p class="hint">The US Department of Agriculture (USDA) forecasts each month how much the
+          prices of 22 food groups, such as eggs, beef or dairy, will change this year and next,
+          comparing a year's average price with the year before's. These are its forecasts, not ours.
+          We checked the ones it made a year ahead against what happened. Each forecast is a range; it
+          counts as right when the real change fell inside it. A wider range is easier to get right,
+          so it says less.</p>
+          <p class="hint">For 2004 to 2023, 20 years, the USDA published a narrow range. Across all 22
+          groups it was right about 1 time in 6. Its current method gives a wide range, aiming to be
+          right 95 times in 100. For 2003 to 2025, 23 years, it was in fact right about 9 times in 10,
+          but all of those years except 2025 were worked out afterwards, using only the figures known
+          at the time, not published then. The middle of the range is its best single guess, shown
+          first in each line below. That guess often said a group's prices would fall when most years
+          before had seen them rise: 128 times across the groups and years. It was wrong in 106 of
+          them; prices rose.</p>
+          <ul class="usda-top"></ul>
+          <details class="more"><summary></summary><ul class="usda-rest"></ul></details>
+        </div>
+      </div>
+      <div class="country" data-country="uk" hidden>
+        <h3>United Kingdom</h3>
+        <p class="hint">UK average shop prices, in pounds, from the Office for National Statistics
+        (ONS), the UK government's statistics office, and UK food prices as a whole from its Retail
+        Prices Index (RPI), its oldest measure of how prices change.</p>
+        <p class="hint">ONS stopped publishing item prices after January 2025. It still publishes an
+        index for each kind of food, a number that rises and falls with that food's price without
+        giving the price itself. Where the index went the same way as the item's own price in at
+        least 8 of the 10 years from 2015, and rose by about as much, a later price is worked out
+        from the January 2025 price and the index's rise since: an estimate, not a price anyone
+        recorded. Where not, the item gets no forecast.</p>
+        <ul class="held"></ul>
+        <details class="more"><summary></summary><ul class="rest"></ul></details>
+      </div>
+      <div class="country" data-country="canada" hidden>
+        <h3>Canada</h3>
+        <p class="hint">Prices in Canadian dollars, from Statistics Canada, the Canadian government's
+        statistics office. Its shop prices of single products only start in 2017, too few years to
+        test. So each forecast is for a kind of food, such as fresh milk or bread, and is tested on
+        Statistics Canada's price index for that food, part of its Consumer Price Index (CPI): a
+        number that rises and falls with what that kind of food costs across Canada's shops, kept
+        since 1985 or earlier. A product's latest
+        average price is shown beside it as an example; the forecast is not about that one product.
+        Where no product fits, the line gives the index's change over the last 12 months.</p>
+        <ul class="held"></ul>
+        <details class="more"><summary></summary><ul class="rest"></ul></details>
+      </div>
+      <div class="country" data-country="germany" hidden>
+        <h3>Germany</h3>
+        <p class="hint">Germany is the largest economy of the euro area, the countries that pay in
+        euros. It publishes no shop prices of single products. Food in German shops as a whole is
+        followed by its Consumer Price Index (CPI), a number that rises and falls with what food
+        costs. Until May 2018 the figures are the OECD's, a group of governments that gathers their
+        statistics, and they count soft drinks, coffee and tea with food; since then they are the
+        Bundesbank's, Germany's central bank, for food alone. The two rose or fell together in each
+        of the 10 years from 2008 to 2018.</p>
+        <p class="hint">Nine kinds of food, such as meat or vegetables, come from Eurostat, the
+        European Union's statistics office. Its figures start in 1996, too few years to test yet, so
+        each kind shows how much its prices changed over the last year, without a forecast.</p>
+        <ul class="held"></ul>
+        <details class="more"><summary></summary><ul class="rest"></ul></details>
+      </div>
+      <div class="country" data-country="switzerland" hidden>
+        <h3>Switzerland</h3>
+        <p class="hint">Switzerland pays in its own money, the Swiss franc, and is not in the
+        European Union. It publishes no free list of shop prices. Food and drinks in Swiss shops as a
+        whole are followed by their Consumer Price Index (CPI), a number that rises and falls with
+        what they cost; soft drinks, coffee and tea count with food. Until December 2025 the figures
+        are the OECD's, a group of governments that gathers their statistics; after that they are
+        Eurostat's, the European Union's statistics office, which counts Switzerland too. The OECD's
+        and Eurostat's figures rose or fell together in each of the 10 years from 2015 to 2025, so
+        Eurostat's can carry on where the OECD's stop.</p>
+        <p class="hint">Nine kinds of food, such as meat or vegetables, also come from Eurostat. Its
+        Swiss figures start at the end of 2004, too few years to test yet, so each kind shows how
+        much its prices changed over the last year, without a forecast.</p>
+        <ul class="held"></ul>
+        <details class="more"><summary></summary><ul class="rest"></ul></details>
+      </div>
+      <div class="country" data-country="china" hidden>
+        <h3>China</h3>
+        <p class="hint">There are no shop prices for China here. Food and drinks in Chinese shops as
+        a whole are followed by their Consumer Price Index (CPI), a number that rises and falls with
+        what they cost, from the OECD, a group of governments that gathers their statistics. Its
+        figures start in 1993. The first years only give the guess something to go on, and a year
+        when the past had as many rises as falls gives no guess, so fewer years can be tested than
+        there are: too few yet. Its line shows how much prices changed over the last year, without a
+        forecast.</p>
+        <p class="hint">Eleven kinds of food, such as grain, eggs or pork, come from China's
+        statistics office. It publishes how much each kind's prices changed, compared with the same
+        month a year before. Each kind's figures start between 1995 and 2021, too few years to test yet, so each
+        shows how much its prices changed over the last year, without a forecast.</p>
+        <ul class="held"></ul>
+        <details class="more"><summary></summary><ul class="rest"></ul></details>
+      </div>
+    </section>
   </section>
   <section id="stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
     <p class="hint">Each kind is scored separately. A hunch from the news and a tested forecast are
@@ -454,7 +461,7 @@ const REGION_LIST = [
   ['uk', 'United Kingdom'], ['germany', 'Germany'], ['canada', 'Canada'],
   ['switzerland', 'Switzerland'], ['china', 'China'], ['japan', 'Japan'],
 ];
-const TABS = ['today', 'history', 'stats'];
+const TABS = ['today', 'history', 'stats', 'studies'];
 const BASKET_PREFIX = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ', china: 'China: ' };
 function parseHash(hash) {
   const [region, tab] = String(hash || '').replace(/^#/, '').split('-');
@@ -467,16 +474,43 @@ function inRegion(market, region, regions) {
 function basketRegion(market) {
   return Object.keys(BASKET_PREFIX).find((c) => market.startsWith(BASKET_PREFIX[c])) || 'us';
 }
-// Today: front.csv's rows stated on its latest day with an open span, not taken back, in the
-// region, in file order; four cards, the rest counted. Earlier open rows go to History by day.
-function pickToday(rows, region, regions, today) {
-  const open = rows.filter((r) => !r.withdrawn && (!r.last || r.last >= today));
-  const day = open.reduce((m, r) => (r.stated > m ? r.stated : m), '');
-  const mine = open.filter((r) => inRegion(r.market, region, regions));
-  const latest = mine.filter((r) => r.stated === day);
-  const earlier = {};
-  mine.filter((r) => r.stated !== day).forEach((r) => { (earlier[r.stated] = earlier[r.stated] || []).push(r); });
-  return { day, cards: latest.slice(0, 4), rest: latest.slice(4), earlier };
+// Step 87 (docs/steps/today-list.md): Today, a day at a time. The days with a forecast in the
+// region, newest first: ledger days from the page's index, approved picks, stated forecasts.
+function forecastDays(index, front, stated, region, regions) {
+  const days = new Set();
+  Object.keys(index || {}).forEach((d) => {
+    if (index[d].some((pair) => inRegion(pair[0], region, regions))) days.add(d);
+  });
+  front.forEach((r) => { if (inRegion(r.market, region, regions)) days.add(r.stated); });
+  stated.forEach((s) => { if (inRegion(s.market, region, regions)) days.add(s.made); });
+  return [...days].filter(Boolean).sort().reverse();
+}
+// One day's forecasts in the region: its picks in front.csv's order, its stated forecasts, then
+// its other ledger guesses in the file's order; four cards and the rest. A pick is the ledger row
+// of the same day, market, direction and last day, shown once; a pick taken back shows as its
+// ledger row, with the note.
+function dayForecasts(day, front, stated, ledger, region, regions) {
+  const mine = (r) => inRegion(r.market, region, regions);
+  const key = (r) => [r.market, r.direction, r.last].join('|');
+  const rows = ledger.filter(mine);
+  const picks = front.filter((r) => r.stated === day && mine(r));
+  const used = new Set();
+  const match = (p) => rows.find((l) => !used.has(l) && key(l) === key(p));
+  const out = [];
+  picks.filter((p) => !p.withdrawn).forEach((p) => {
+    const l = match(p);
+    if (l) used.add(l);
+    out.push({ kind: 'pick', row: p, ledger: l || null });
+  });
+  stated.filter((s) => s.made === day && mine(s)).forEach((s) => out.push({ kind: 'stated', row: s }));
+  const back = picks.filter((p) => p.withdrawn);
+  rows.filter((l) => !used.has(l)).forEach((l) => {
+    const w = back.find((p) => key(p) === key(l));
+    if (w) back.splice(back.indexOf(w), 1);
+    out.push({ kind: 'ledger', row: l, withdrawn: w ? w.withdrawn : '' });
+  });
+  back.forEach((p) => out.push({ kind: 'pick', row: p, ledger: null }));
+  return { cards: out.slice(0, 4), rest: out.slice(4) };
 }
 const SPANS = ['week', 'month', 'quarter', 'year'];
 // History by day: a day's heading counts, from the index of its markets and grades.
@@ -609,13 +643,17 @@ function kindCounts(rows, region, regions, basket) {
     direction: r.direction, event: r.statement, why: r.why, source: r.source, withdrawn: r.withdrawn });
   const open = (p) => !p.until || p.until >= today;
   const long = (iso) => at(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const GUESS_LABELS = { news: 'Our guess from the news', grounded: 'Our guess from the news and past events',
+  oil: 'Predicted by our AI oil expert' };
+const GRADES = { 'came true': '✓ Came true', 'did not': '✗ Did not' };
 const build = (p, tag) => {
   const [icon, name] = MARKETS[p.market] || ['🔮', p.event];
   const monthly = p.market === 'US home prices';
   const card = el(tag, null, 'card ' + (p.guess ? 'guess' : p.direction + ' stated'));
   card.appendChild(el('div', icon, 'icon'));
   card.lastChild.setAttribute('aria-hidden', 'true');
-  card.appendChild(el('div', p.guess ? '💭 Our guess · made ' + short(p.made) : 'The usual way', 'kind'));
+  card.appendChild(el('div', p.guess ? '💭 ' + (GUESS_LABELS[p.guesser] || 'Our guess') + ' · made ' + short(p.made)
+    : "📊 The usual way, from the market's history" + (p.made ? ' · made ' + short(p.made) : ''), 'kind'));
   const top = el('div', null, 'top');
   top.appendChild(el('h2', name, 'market'));
   if (p.until) {
@@ -628,7 +666,8 @@ const build = (p, tag) => {
   const meta = el('div', null, 'meta');
   if (p.until) {
     const when = el('span', '⏳ ');
-    when.appendChild(el('b', monthly ? 'checked when the ' + short(p.until, true) + ' figure comes out' : left(p.until)));
+    when.appendChild(el('b', monthly ? 'checked when the ' + short(p.until, true) + ' figure comes out'
+      : p.until < today ? GRADES[p.grade] || (p.grade ? 'Not scored' : 'checked tonight') : left(p.until)));
     meta.appendChild(when);
   }
   meta.appendChild(el('span', p.guess ? 'A guess with no record yet: scored when its time is up'
@@ -669,7 +708,54 @@ const build = (p, tag) => {
   if (links.childNodes.length) card.appendChild(links);
   return card;
 };
-  const state = Object.assign(parseHash(location.hash), { view: 'day' });
+  const state = Object.assign(parseHash(location.hash), { view: 'day', shown: 1 });
+  // Today: the region's newest day, and as many older days as the link has added; each day's
+  // ledger file loaded as History loads it, a later draw replacing an earlier one still loading.
+  const toCard = (f, day) => {
+    if (f.kind === 'stated') return f.row;
+    if (f.kind === 'pick') {
+      return Object.assign(asCard(f.row), f.ledger ? { guesser: f.ledger.guesser, grade: f.ledger.grade } : {});
+    }
+    const r = f.row;
+    return { guess: true, market: r.market, made: day, until: r.last, direction: r.direction,
+      event: r.statement, why: r.reasoning, guesser: r.guesser, grade: r.grade, withdrawn: f.withdrawn };
+  };
+  let todayRun = 0;
+  const drawToday = (front, name) => {
+    const run = ++todayRun;
+    const stated = (data.stated || []).filter(open);
+    const days = forecastDays(data.days, front, stated, state.region, regions);
+    const want = days.slice(0, state.shown);
+    Promise.all(want.map((d) => (data.days && data.days[d] ? loadDay(d) : Promise.resolve([])))).then((ledgers) => {
+      if (run !== todayRun) return;
+      const picked = want.map((d, i) => dayForecasts(d, front, stated, ledgers[i], state.region, regions));
+      const line = document.getElementById('dateline');
+      if (want.length) line.replaceChildren(el('b', long(want[0])), ': our picks of the day.');
+      else line.textContent = 'No forecast for ' + (state.region === 'all' ? 'any market' : name) + ' yet.';
+      const fill = (list, all, rest, pick, day) => {
+        list.replaceChildren(...pick.cards.map((f) => build(toCard(f, day), 'li')));
+        all.hidden = !pick.rest.length;
+        all.querySelector('summary').textContent = 'Show more';
+        rest.replaceChildren(...pick.rest.map((f) => build(toCard(f, day), 'li')));
+      };
+      const first = picked[0] || { cards: [], rest: [] };
+      fill(document.getElementById('predictions'), document.querySelector('#today > details.all'),
+        document.getElementById('rest'), first, want[0]);
+      document.getElementById('older').replaceChildren(...want.slice(1).map((d, i) => {
+        const box = el('section', null, 'day');
+        box.appendChild(el('p', null, 'dateline')).appendChild(el('b', long(d)));
+        const list = box.appendChild(el('ol', null, 'cards'));
+        const all = box.appendChild(el('details', null, 'all'));
+        all.appendChild(el('summary'));
+        const rest = all.appendChild(el('ol', null, 'cards'));
+        fill(list, all, rest, picked[i + 1], d);
+        return box;
+      }));
+      const link = document.getElementById('earlier');
+      link.hidden = days.length <= want.length;
+      link.textContent = link.hidden ? '' : 'Show forecasts from ' + short(days[want.length]);
+    });
+  };
   const draw = (front) => {
     document.getElementById('regions').replaceChildren(...REGION_LIST.map(([key, name]) => {
       const b = el('button', name);
@@ -687,29 +773,12 @@ const build = (p, tag) => {
       document.getElementById(t).hidden = t !== state.tab;
     });
     const name = REGION_LIST.find((r) => r[0] === state.region)[1];
-    const pick = pickToday(front, state.region, regions, today);
-    const list = document.getElementById('predictions');
-    list.replaceChildren(...pick.cards.map((p) => build(asCard(p), 'li')));
-    const line = document.getElementById('dateline');
-    if (pick.cards.length) {
-      const total = (data.days && data.days[pick.day] || []).filter((x) => inRegion(x[0], state.region, regions)).length;
-      line.replaceChildren(el('b', long(pick.day)), ': our picks of the day.'
-        + (total > pick.cards.length + pick.rest.length ? ' All ' + total + ' guesses are under History.' : ''));
-    } else {
-      line.textContent = 'No new guess for ' + (state.region === 'all' ? 'any market' : name) + ' today.';
-    }
-    const all = document.querySelector('details.all');
-    all.hidden = !pick.rest.length;
-    all.querySelector('summary').textContent = 'Show ' + pick.rest.length + ' more';
-    document.getElementById('rest').replaceChildren(...pick.rest.map((p) => build(asCard(p), 'li')));
-    const stated = (data.stated || []).filter((p) => open(p) && inRegion(p.market, state.region, regions));
-    document.getElementById('stated').replaceChildren(...stated.map((p) => build(p, 'li')));
-    const basketShown = drawBasket(state.region);
-    const sayingsShown = drawSayings(state.region);
-    const mortgageShown = drawMortgage(state.region);
-    const ofgemShown = drawOfgem(state.region);
-    document.getElementById('thisyear').hidden = !stated.length && !basketShown && !sayingsShown && !mortgageShown
-      && !ofgemShown;
+    drawToday(front, name);
+    const shown = [drawSayings(state.region), drawMortgage(state.region), drawOfgem(state.region),
+      drawBasket(state.region)].some(Boolean);
+    const none = document.getElementById('nostudies');
+    none.hidden = shown;
+    none.textContent = 'No studies for ' + name + ' yet.';
     drawHistory(name);
     drawStats(name);
   };
@@ -832,13 +901,24 @@ const build = (p, tag) => {
     const g = e.target.closest('[data-go]');
     const v = e.target.closest('[data-view]');
     if (v) { state.view = v.dataset.view; drawHistory(REGION_LIST.find((x) => x[0] === state.region)[1]); return; }
-    if (r) state.region = r.dataset.region;
+    if (e.target.closest('#earlier')) {
+      e.preventDefault();
+      state.shown++;
+      drawToday(front, REGION_LIST.find((x) => x[0] === state.region)[1]);
+      return;
+    }
+    if (r) { state.region = r.dataset.region; state.shown = 1; }
     else if (t) state.tab = t.dataset.tab;
     else if (g) { e.preventDefault(); state.tab = g.dataset.go; window.scrollTo(0, 0); }
     else return;
     go();
   });
-  window.addEventListener('hashchange', () => { Object.assign(state, parseHash(location.hash)); draw(front); });
+  window.addEventListener('hashchange', () => {
+    const was = state.region;
+    Object.assign(state, parseHash(location.hash));
+    if (state.region !== was) state.shown = 1;
+    draw(front);
+  });
   fetch('front.csv', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.text() : ''))
     .then((text) => { front = parseCsv(text); go(); }, () => go());
