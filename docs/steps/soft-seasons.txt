@@ -1,0 +1,123 @@
+STEP 89, STEP 1: THE PROBE (evidence)
+Date read: 2026-12-07 (all pages below). Read-only: web search and page fetches; no account opened, nothing downloaded, no prices recorded.
+
+Rules: R1 per-contract daily settlement/close, named by code and delivery month, expired included, all three futures.
+       R2 every month 1996-2025 covered (1996 look-up first; then 1996/2008/2020 check).
+       R3 free.   R4 terms allow reading prices and publishing records worked out from them.
+Note on method: Stooq, Barchart, MarketWatch and Nasdaq Data Link refused or did not render for automated fetches
+(JavaScript or bot challenge, or fetch refused). No challenge was bypassed. Where a page could not be read, the
+mark rests on the search result text or on the source's public pages named, and says so. A clause not found = R4 fail.
+
+=== SOURCES ===
+
+1. YAHOO (CC=F, SB=F, OJ=F)
+   Read: docs/steps/coffee.md line 26 of the spec worktree ("Yahoo serves no prices for expired contracts either").
+   Cited, not re-checked, as the spec says.
+   R1 fail (front-month only). R2 fail (no expired contracts). R3 pass. R4 not examined.
+
+2. ICE (ice.com) own data
+   URLs: https://www.ice.com/marketdata/reports/10 ; https://www.ice.com/report-center/data-subscription ;
+         https://www.ice.com/privacy-security-center/terms-of-use ; https://www.ice.com/products/7/Cocoa-Futures/data
+   Report Center: lists "Daily futures and options reports from each exchange"; says end-of-day report packages in
+   .csv are sold on a subscription basis. Data-subscription page: historical End of Day packages are for "one-off
+   purchase" or annual subscription, priced in a fee schedule; access needs an Access ID. Depth of history not stated.
+   (The Data tab of the cocoa product page did not render; what it holds could not be read.)
+   R1 needs an account (EOD reports per exchange; the public pages do not show per-contract history).
+   R2 fail/unknown (depth not stated; purchase needed).
+   R3 fail (historical EOD is paid).
+   R4 fail. Terms of Use clauses: "only for your own personal, non-commercial use"; "compile or create derivative
+   works from any content" barred without written permission; "data mining, robots" excluded.
+   URL: https://www.ice.com/privacy-security-center/terms-of-use
+
+3. STOOQ
+   URLs tried: https://stooq.com/ , https://stooq.com/q/?s=cch96.f (and /q/d/l/, /q/d/?s=cc.f)
+   Every request returned a JavaScript proof-of-work challenge page, no content. Not bypassed. A search for its
+   cc.f/sb.f/oj.f codes found no Stooq documentation; a WealthLab forum thread (https://wealth-lab.com/Discussion/EOD-data-for-futures-from-Stooq-9923)
+   says Stooq does not let users download its futures data (undated).
+   R1 fail (no per-contract page found; ".f" series are not shown to carry contract codes). R2 fail (CCH96 not found).
+   R3 unknown. R4 fail (no terms clause could be read).
+
+4. BARCHART
+   URLs tried: https://www.barchart.com/futures/quotes/CCH96 (and /price-history/historical),
+   /CCN94/overview, /CCZ6/historical-download, https://www.barchart.com/terms, https://www.barchart.com/legal/exchange-agreement
+   Direct fetches returned HTTP 202 / empty (bot protection); not bypassed. From search results (cite as search text, not read pages):
+   per-contract pages exist, including an old one (https://www.barchart.com/futures/quotes/CCN94/overview, July 1994);
+   a download page says "futures data is available by contract, or choose Nearby"; download limits: Free site
+   membership 1 download per day, Plus 10, Premier 250 (page https://www.barchart.com/futures/quotes/OJN25/price-history/download
+   result text); a 20,000-record cap is named on https://www.barchart.com/membership-comparison.
+   R1 needs an account (downloads need a membership, free tier 1 per day). The existence of a 1996 contract page
+   (CCH96) could not be confirmed, so the 1996/2008/2020 check could not be done.
+   R2 needs an account / not verified.
+   R3 needs an account (free tier at best; deeper tiers paid).
+   R4 fail: no clause allowing publication of derived records could be read. Search result text for older terms says
+   "only for personal, non-commercial purposes" and bars derivative works; the current Terms (July 2025) allow
+   personal-use downloads. Neither clause was read on the page itself.
+
+5. INVESTING.COM
+   URLs: https://www.investing.com/commodities/us-cocoa-historical-data ; https://www.investing.com/about-us/terms-and-conditions
+   The history table is labelled "CCc2" (a rolling series), no contract-month selector, a link to a separate
+   Contracts page; range shown 2026-11-09 to 2026-12-07; a Download button with "Sign In / Free Sign Up".
+   R1 fail (continuous/rolling series CCc2, which the spec fails). R2 fail (no 1996 contract; no March 1996 option).
+   R3 needs an account (download/sign-up; whether required not stated).
+   R4 fail. Clause: "prohibited to use, store, reproduce, display, modify, transmit or distribute the data"
+   (https://www.investing.com/about-us/terms-and-conditions, risk disclosure).
+
+6. MARKETWATCH
+   URL: https://www.marketwatch.com/investing/future/cc00  -> "Claude Code is unable to fetch from www.marketwatch.com".
+   Not readable. Its page code "cc00" suggests a continuous series, not read.
+   R1 fail (nothing per-contract found). R2 fail. R3 unknown. R4 fail (no clause found).
+
+7. NASDAQ DATA LINK
+   URLs: https://data.nasdaq.com/search?query=ICE%20futures ; https://data.nasdaq.com/data/CHRIS-wiki-continuous-futures
+   Catalogue is a JavaScript app; no dataset list rendered (HTTP 404 for the CHRIS slug through the fetch tool; the
+   API URL for ICE_CC1 was behind a bot wall). A search for its listed ICE futures datasets found none.
+   R1 fail (nothing listing per-contract ICE softs datasets could be found; the CHRIS name is "continuous futures").
+   R2 fail. R3 unknown / needs an account (the site is account-based). R4 fail (no clause found).
+
+8. CFTC
+   URL: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm ; search result pages
+   https://www.cftc.gov/sites/default/files/OCE/WEB/Report%20Data/futures_Cocoa.html
+   Page describes open interest and positions; "not market prices".
+   R1 fail (positions, no prices). R2 fail. R3 pass. R4 n/a (fails R1).
+
+=== THE THREE SEARCHES (first-page results, free sources probed) ===
+
+S1 "cocoa futures historical data by contract": CFTC (futures_Cocoa, combined_Cocoa; source 8), Investing.com (source 5),
+   CME calendar (https://cmegroup.com/markets/agriculture/lumber-and-softs/cocoa.calendar.html: contract codes and
+   first/last trade dates, no prices), TradingView contracts (https://www.tradingview.com/symbols/ICEUS-CC1!/contracts:
+   lists CCZ2026 to CCU2028 only, no expired, no history or download; fails R1/R2), tradingcharts
+   (https://futures.tradingcharts.com/hist_CC.html: charts, see below), MRCI (https://www.mrci.com/client/futures/hilite/aug23.php:
+   profile page, a commercial site; not a price archive), Barchart (source 4).
+   Extra source probed: TRADINGCHARTS. Page says it holds "thousands of single-contract historical price charts"
+   with "Life of contract" charts by year; the 1996 page (https://futures.tradingcharts.com/hist_CC.html?year=1996) says
+   "No historical contract charts exist for the symbol for this year." Charts, not daily price tables; no download stated.
+   R1 fail (charts, not price tables). R2 fail (no 1996 cocoa contract). R3 unknown (login/Premium offered). R4 fail (no clause read).
+S2 "sugar 11 expired contracts settlement history": ICE expiry page (https://www.ice.com/products/23/Sugar-No-11-Futures/expiry;
+   expiry dates), ICE options expiry, Barchart quote pages (SBH25, SBK25, SBN24, SBH24; expiry dates, not settlement
+   histories; source 4), CFTC rulebook PDF (https://www.cftc.gov/sites/default/files/files/submissions/dcodcm/dcmnybotbbsugar11.pdf;
+   contract terms, not prices). No new free source.
+S3 "orange juice futures contract history download": Investing.com (source 5), Barchart per-contract download pages
+   (OJN25, OJF26, OJN29; source 4), Portara/CQG (https://portaracqg.com/futures/day/oj; a paid, custom dataset: fails R3),
+   tradingcharts (https://futures.tradingcharts.com/hist_OJ.html; charts, same as above), RJO (broker market page, no history).
+
+=== ICE DELIVERY MONTHS (from ICE's own contract pages, read 2026-12-07) ===
+Cocoa (CC):  "March, May, July, September, December"   https://www.ice.com/products/7/Cocoa-Futures  (title "Cocoa Futures")
+Sugar No. 11 (SB): "March, May, July and October"      https://www.ice.com/products/23/Sugar-No-11-Futures
+FCOJ-A (OJ): "January, March, May, July, September, November."   https://www.ice.com/products/30/FCOJ-A-Futures
+
+=== 1996 / 2008 / 2020 CHECK ===
+Not run for any source: no source passed the 1996 look-up. CCH96 (cocoa) was not found at tradingcharts, Investing.com
+or Stooq; at Barchart it could not be read (bot wall), so it is neither confirmed nor refuted. Barchart fails R4 and
+needs an account in any case, so the further check would not change the verdict. The 1996 contracts named for sugar
+and orange juice were likewise not found at any readable source.
+
+=== VERDICT (spec's rule: passes for a future only if one source passes all four rules for it) ===
+Cocoa (CC):              FAIL, no source passes all four.
+Sugar No. 11 (SB):       FAIL.
+FCOJ-A (OJ):             FAIL.
+Probe passes for none: the step stops as "not buildable from free data". Matches the expected outcome.
+Caveats: Stooq, Barchart, MarketWatch and Nasdaq Data Link could not be read directly; their marks rest on search text,
+the absence of a quotable terms clause (which is a fail under the spec) and the account needed. The two clean
+terms clauses: ICE ("compile or create derivative works from any content") and Investing.com ("prohibited to use,
+store, reproduce, display, modify, transmit or distribute the data"). ICE's EOD history is paid. If the owner wants
+to settle the four unreadable sources, each would need a browser session by the owner (Barchart would need a free account).
