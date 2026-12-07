@@ -589,6 +589,21 @@ def _raw_move(args: argparse.Namespace) -> int:
     return 0
 
 
+def follow_row(
+    kind: str, span: str, market: str, f: study.Follow, width: int, span_width: int
+) -> str:
+    """One cell of ``follows``' table, up to its walk-forward record."""
+    n = sum(f.counts.values())
+    base = "/".join(f"{f.base.rates[o]:.2f}" for o in study.OUTCOMES) if f.base else "—"
+    chance = f"{f.chance:.4f}" if not math.isnan(f.chance) else "—"
+    placebo = "period" if f.period else "-"
+    return (
+        f"{kind:<{width}} {span:<{span_width}} {market:<12} {n:>3} {f.counts[study.UP]:>3} "
+        f"{f.counts[study.SAME]:>4} {f.counts[study.DOWN]:>4} {f'{f.overlapped}/{f.holes}':>8}  "
+        f"{base:<18} {f.answer:<15} {chance:<7} {placebo:<8} "
+    )
+
+
 def describe_follows(
     events: Sequence[EventInstance],
     kinds: Mapping[int, str],
@@ -629,20 +644,12 @@ def describe_follows(
         + "walk-forward",
     ]
     for kind, span, market, f in cells:
-        n = sum(f.counts.values())
-        base = "/".join(f"{f.base.rates[o]:.2f}" for o in study.OUTCOMES) if f.base else "—"
-        chance = f"{f.chance:.4f}" if not math.isnan(f.chance) else "—"
-        placebo = "period" if f.period else "-"
         walk = f"{f.graded}: {f.right} right, {f.verdict}"
         if long and f.by_cycle is not None:
             walk = f"{f'{f.by_cycle[0]}: {f.by_cycle[1]}':<18} {walk}"
         if not judged:
             walk += "  (not judged)"
-        lines.append(
-            f"{kind:<{width}} {span:<{span_width}} {market:<12} {n:>3} {f.counts[study.UP]:>3} "
-            f"{f.counts[study.SAME]:>4} {f.counts[study.DOWN]:>4} {f'{f.overlapped}/{f.holes}':>8}  "
-            f"{base:<18} {f.answer:<15} {chance:<7} {placebo:<8} {walk}"
-        )
+        lines.append(follow_row(kind, span, market, f, width, span_width) + walk)
     if not judged:
         lines.append(
             "not judged: each span starts before Brent's reaction close, which reads the kind"
@@ -901,6 +908,56 @@ def pump_follows(
     return FollowCells(events, kinds, order, cells, FOLLOWS_NOUNS["opec"]), readings, brent
 
 
+def softs_follows(
+    fetch: Callable[[str], bytes] = sources.fetch_daily_bars,
+) -> tuple[dict[str, list[tuple[datetime, str | None, str]]], list[study.SoftCell]]:
+    """Step 90 (docs/steps/softs-after-events.md): the events by future and each cell, the three
+    front months fetched from Yahoo; raises ``FollowsUnavailable`` with the reason."""
+    events = study.soft_events(settings.seed_dir)
+    try:
+        closes = {
+            future: sources.parse_daily_bars(fetch(series.ticker))
+            for future, series in study.SOFT_SERIES.items()
+        }
+    except (sources.YahooError, ValueError) as exc:
+        raise FollowsUnavailable(str(exc)) from exc
+    if not all(closes.values()):
+        raise FollowsUnavailable("Yahoo gave no closes for a future")
+    return events, study.follow_softs(events, closes)
+
+
+def describe_softs(
+    events: Mapping[str, Sequence[tuple[datetime, str | None, str]]],
+    cells: Sequence[study.SoftCell],
+) -> list[str]:
+    """``follows --event softs``' table: each future's events by kind, a row per kind, span and
+    future, the events a roll left out, and what chance alone would give."""
+    lines = []
+    for future, listed in events.items():
+        kinds = [kind for _, kind, _ in listed]
+        counts = ", ".join(f"{kinds.count(k)} {k}" for k in study.SOFT_KINDS[future])
+        lines.append(
+            f"follows: {future}, {len(listed)} events {listed[0][0]:%Y-%m-%d} … "
+            f"{listed[-1][0]:%Y-%m-%d}: {counts}, {kinds.count(None)} with no kind"
+        )
+    width = max(len(cell.kind) for cell in cells)
+    lines.append(
+        f"{'kind':<{width}} {'span':<6} market        n  up same down  out/hole  base up/same/down  "
+        "answer          chance  placebo  roll  walk-forward"
+    )
+    for cell in cells:
+        f = cell.follow
+        row = follow_row(cell.kind, cell.span, cell.future, f, width, 6)
+        lines.append(f"{row}{cell.rolled:>4}  {f.graded}: {f.right} right, {f.verdict}")
+    answered = sum(cell.follow.answer != study.TOO_FEW for cell in cells)
+    walked = sum(cell.follow.graded >= study.MIN_PREDICTIONS for cell in cells)
+    lines.append(
+        f"by chance: about {answered * len(study.OUTCOMES) * study.FOLLOW_P_BAR:.1f} answers on "
+        f"all history, {walked * study.FOLLOW_P_BAR:.1f} holds walk-forward"
+    )
+    return [line.rstrip() for line in lines]
+
+
 OFGEM_GUESS_COLUMNS = (
     "stated",
     "announced",
@@ -1119,6 +1176,18 @@ def mortgage_each(
 
 
 def _follows(args: argparse.Namespace) -> int:
+    if args.event == "softs":
+        if args.long or args.after_the_day or args.mortgage or args.pump or args.each:
+            print("follows: the softs are measured from the close before alone", file=sys.stderr)
+            return 1
+        try:
+            events, cells = softs_follows()
+        except FollowsUnavailable as exc:
+            print(f"follows: {exc}", file=sys.stderr)
+            return 1
+        for line in describe_softs(events, cells):
+            print(line)
+        return 0
     if args.mortgage and (args.event != "fomc" or args.long or args.after_the_day):
         print(
             "follows: the mortgage rate is measured on the Fed's decisions alone, without"
@@ -5869,7 +5938,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="what each market did over a day, a week and a month after each kind of event",
     )
     p_follows.add_argument(
-        "--event", choices=list(FOLLOWS_NOUNS), default="fomc", help="the events (default: fomc)"
+        "--event",
+        choices=[*FOLLOWS_NOUNS, "softs"],
+        default="fomc",
+        help="the events (default: fomc); softs: step 90, Florida's orange forecasts, hurricanes "
+        "and freezes and the world sugar report, against Yahoo's soft futures",
     )
     p_follows.add_argument(
         "--after-the-day",

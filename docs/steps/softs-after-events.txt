@@ -373,3 +373,898 @@ print(f"in the box since 1970: {len(box)}; since OJ=F's first close (2001-09-17)
 for r in box:
     edge = " (within 0.5 deg of 31.0N: check by hand)" if float(r["lat"]) >= 30.5 else ""
     print(f"  {r['day']} {r['time']} {r['storm']} {r['lat']}N {r['lon']}{edge}")
+
+== 7. Step 2, the table, on the closes saved 2026-12-07 (the same as a live run that day) ==
+$ uv run fortuneteller follows --event softs
+follows: OJ, 317 events 1972-06-19 … 2026-10-09: 103 fewer oranges, 64 more oranges, 25 landfall, 41 freeze, 84 with no kind
+follows: SB, 37 events 2007-11-19 … 2026-11-17: 17 less sugar, 20 more sugar, 0 with no kind
+kind          span   market        n  up same down  out/hole  base up/same/down  answer          chance  placebo  roll  walk-forward
+fewer oranges day    OJ            87  40   20   27      1/0  0.34/0.33/0.33     can't say       0.1003  -          12  0: 0 right, too few
+more oranges  day    OJ            53  16   13   24      0/0  0.34/0.33/0.33     can't say       0.1059  -           9  0: 0 right, too few
+landfall      day    OJ            14   8    2    4      0/0  0.34/0.33/0.32     can't say       0.2261  -           1  0: 0 right, too few
+freeze        day    OJ            30  11    8   11      0/0  0.34/0.33/0.33     can't say       0.5432  -           0  0: 0 right, too few
+fewer oranges week   OJ            64  24   11   29      4/0  0.34/0.33/0.32     can't say       0.2251  -          32  0: 0 right, too few
+more oranges  week   OJ            29  10    9   10      2/1  0.34/0.33/0.32     can't say       0.5373  -          30  0: 0 right, too few
+landfall      week   OJ            11   8    3    0      0/0  0.35/0.33/0.32     up              0.0054  -           4  0: 0 right, too few
+freeze        week   OJ            24  11    6    7      2/1  0.34/0.33/0.32     can't say       0.2782  -           3  0: 0 right, too few
+less sugar    day    SB            17   3    7    7      0/0  0.33/0.33/0.34     can't say       0.1913  -           0  0: 0 right, too few
+more sugar    day    SB            20   4    8    8      0/0  0.33/0.33/0.34     can't say       0.2135  -           0  0: 0 right, too few
+less sugar    week   SB            17   2    5   10      0/0  0.32/0.33/0.34     can't say       0.0257  -           0  0: 0 right, too few
+more sugar    week   SB            19   4    7    8      0/1  0.32/0.33/0.35     can't say       0.2332  -           0  0: 0 right, too few
+by chance: about 0.4 answers on all history, 0.0 holds walk-forward
+
+== 8. The recount, by separate code written from the spec alone ==
+$ python -I softs_recount.py
+# OJ: 6329 closes 2001-09-17..2026-12-04, 151 roll days
+# SB: 6714 closes 2000-03-01..2026-12-04, 107 roll days
+kind | span | future | n | up/same/down | overlap | roll | base up/same/down | answer | chance | (holes)
+fewer oranges | day | OJ | 87 | 40/20/27 | 1 | 12 | 0.34/0.33/0.33 | can't say | 0.1003 | 0
+more oranges | day | OJ | 53 | 16/13/24 | 0 | 9 | 0.34/0.33/0.33 | can't say | 0.1059 | 0
+landfall | day | OJ | 14 | 8/2/4 | 0 | 1 | 0.34/0.33/0.32 | can't say | 0.2261 | 0
+freeze | day | OJ | 30 | 11/8/11 | 0 | 0 | 0.34/0.33/0.33 | can't say | 0.5432 | 0
+fewer oranges | week | OJ | 64 | 24/11/29 | 4 | 32 | 0.34/0.33/0.32 | can't say | 0.2245 | 0
+more oranges | week | OJ | 29 | 10/9/10 | 2 | 30 | 0.34/0.33/0.32 | can't say | 0.5368 | 1
+landfall | week | OJ | 11 | 8/3/0 | 0 | 4 | 0.35/0.33/0.32 | up | 0.0054 | 0
+freeze | week | OJ | 24 | 11/6/7 | 2 | 3 | 0.34/0.33/0.32 | can't say | 0.2782 | 1
+less sugar | day | SB | 17 | 3/7/7 | 0 | 0 | 0.33/0.33/0.34 | can't say | 0.1916 | 0
+more sugar | day | SB | 20 | 4/8/8 | 0 | 0 | 0.33/0.33/0.34 | can't say | 0.2135 | 0
+less sugar | week | SB | 17 | 2/5/10 | 0 | 0 | 0.32/0.33/0.34 | can't say | 0.0257 | 0
+more sugar | week | SB | 19 | 4/7/8 | 0 | 0 | 0.32/0.33/0.35 | can't say | 0.2328 | 1
+
+-- the recount against the code: counts, left out and answers equal in all 12 cells; the chance differs in the 4th decimal in four can't-say cells (fewer oranges week 0.2251/0.2245, more oranges week 0.5373/0.5368, less sugar day 0.1913/0.1916, more sugar week 0.2332/0.2328) --
+# softs_recount.py
+import csv, json, math, statistics
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+
+S = "<scratchpad>/"  # the saved replies in softs/raw/, the worktree in se-wt/
+RAW = S + "softs/raw/"
+SEED = S + "se-wt/data/seed/"
+NY = ZoneInfo("America/New_York")
+UTC = ZoneInfo("UTC")
+CUTOFF = date(2026, 12, 7)
+MAXGAP = 4
+SPANS = {"day": 1, "week": 5}
+CLOSE_T = {"CC": time(13, 30), "SB": time(13, 0), "OJ": time(14, 0)}
+MONTHS = {"CC": [3, 5, 7, 9, 12], "SB": [3, 5, 7, 10], "OJ": [1, 3, 5, 7, 9, 11]}
+BEFORE = {"CC": 11, "OJ": 14}
+
+
+def load(sym):
+    r = json.load(open(RAW + sym + "=F.json"))["chart"]["result"][0]
+    tz = ZoneInfo(r["meta"]["exchangeTimezoneName"])
+    cl = r["indicators"]["quote"][0]["close"]
+    out = {}
+    for t, c in zip(r["timestamp"], cl):
+        if c is None:
+            continue
+        d = datetime.fromtimestamp(t, tz).date()
+        if d.weekday() >= 5 or d >= CUTOFF:
+            continue
+        out[d] = c
+    ds = sorted(out)
+    return ds, [out[d] for d in ds]
+
+
+def roll_days(sym, ds):
+    last = ds[-1]
+    rolls = set()
+    for y in range(ds[0].year - 1, ds[-1].year + 2):
+        for m in MONTHS[sym]:
+            ms = date(y, m, 1)
+            me = date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
+            if sym == "SB":
+                if not any(d.year == y and d.month == m for d in ds):
+                    continue
+                pm = ms - timedelta(days=1)
+                prev = [i for i, d in enumerate(ds) if d.year == pm.year and d.month == pm.month]
+                if not prev:
+                    continue
+                ltd = prev[-1]
+            else:
+                if last <= me or ds[0] > ms:
+                    continue
+                inm = [i for i, d in enumerate(ds) if d.year == y and d.month == m]
+                if not inm:
+                    continue
+                ltd = inm[-1] - BEFORE[sym]
+                if ltd < 0:
+                    continue
+            if ltd + 1 < len(ds):
+                rolls.add(ds[ltd + 1])
+    return rolls
+
+
+def events():
+    ev = {"OJ": [], "SB": []}
+    prev = None
+    for r in csv.DictReader(open(SEED + "florida_oranges.csv")):
+        f = float(r["forecast_mboxes"])
+        kind = None
+        if prev is not None and prev[1] == r["definition"]:
+            kind = "fewer oranges" if f < prev[0] else "more oranges" if f > prev[0] else None
+        prev = (f, r["definition"])
+        if kind:
+            ev["OJ"].append((datetime.combine(date.fromisoformat(r["day"]), time(12, 0)), kind))
+    for r in csv.DictReader(open(SEED + "florida_freezes.csv")):
+        h, m = map(int, r["time"].split(":"))
+        ev["OJ"].append((datetime.combine(date.fromisoformat(r["day"]), time(h, m)), "freeze"))
+    for r in csv.DictReader(open(SEED + "hurricanes.csv")):
+        if float(r["lat"]) < 31.0 and float(r["lon"]) > -87.63:
+            h, m = map(int, r["time"].split(":"))
+            u = datetime.combine(date.fromisoformat(r["day"]), time(h, m), tzinfo=UTC)
+            ev["OJ"].append((u.astimezone(NY).replace(tzinfo=None), "landfall"))
+    rows = {}
+    order = []
+    for r in csv.DictReader(open(SEED + "sugar_reports.csv")):
+        if r["day"] not in rows:
+            rows[r["day"]] = {}
+            order.append(r["day"])
+        rows[r["day"]][r["marketing_year"]] = float(r["production_mmt"])
+    order.sort()
+    for a, b in zip(order, order[1:]):
+        cur = rows[b]
+        y = max(cur)
+        old = rows[a]
+        o = old[y] if y in old else old[max(old)]
+        kind = "less sugar" if cur[y] < o else "more sugar" if cur[y] > o else None
+        if kind:
+            ev["SB"].append((datetime.combine(date.fromisoformat(b), time(12, 0)), kind))
+    for k in ev:
+        ev[k].sort()
+    return ev
+
+
+def tail(k, n, p):
+    return sum(math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k, n + 1))
+
+
+def spans(ds, cs, rolls, c, k):
+    """span keyed on close index k: returns ('ok', end, move) | ('roll',) | ('hole',) | None"""
+    if k < 1 or k + c - 1 >= len(ds):
+        return None
+    seg = range(k - 1, k + c)
+    roll = any(ds[i] in rolls for i in range(k, k + c))
+    hole = any((ds[i + 1] - ds[i]).days > MAXGAP for i in range(k - 1, k + c - 1))
+    if roll:
+        return ("roll",)
+    if hole:
+        return ("hole",)
+    return ("ok", k + c - 1, (cs[k + c - 1] / cs[k - 1] - 1) * 100)
+
+
+def react(ds, e, sym):
+    d = e.date()
+    import bisect
+    i = bisect.bisect_left(ds, d)
+    if i < len(ds) and ds[i] == d and e.time() < CLOSE_T[sym]:
+        return i
+    j = bisect.bisect_right(ds, d)
+    return j if j < len(ds) else None
+
+
+def main():
+    ev = events()
+    cells = []
+    kinds = {"OJ": ["fewer oranges", "more oranges", "landfall", "freeze"], "SB": ["less sugar", "more sugar"]}
+    for sym in ("OJ", "SB"):
+        ds, cs = load(sym)
+        rolls = roll_days(sym, ds)
+        print(f"# {sym}: {len(ds)} closes {ds[0]}..{ds[-1]}, {len(rolls)} roll days")
+        for sn, c in SPANS.items():
+            L = []
+            leftroll = {k: 0 for k in kinds[sym]}
+            lefthole = {k: 0 for k in kinds[sym]}
+            for e, kind in ev[sym]:
+                i = react(ds, e, sym)
+                if i is None:
+                    continue
+                sp = spans(ds, cs, rolls, c, i)
+                if sp is None:
+                    continue
+                if sp[0] == "roll":
+                    leftroll[kind] += 1
+                elif sp[0] == "hole":
+                    lefthole[kind] += 1
+                else:
+                    L.append((kind, i, sp[1], sp[2]))
+            kept = []
+            overlap = {k: 0 for k in kinds[sym]}
+            lastend = None
+            for kind, i, end, mv in L:
+                if lastend is not None and i - 1 < lastend:
+                    overlap[kind] += 1
+                    continue
+                kept.append((kind, i, mv))
+                lastend = end
+            allsp = {}
+            for k in range(len(ds)):
+                s = spans(ds, cs, rolls, c, k)
+                if s and s[0] == "ok":
+                    allsp[k] = s[2]
+            for kind in kinds[sym]:
+                mine = [(i, mv) for kd, i, mv in kept if kd == kind]
+                n = len(mine)
+                if n == 0:
+                    cells.append((kind, sn, sym, 0, 0, 0, 0, overlap[kind], leftroll[kind], None, None, "too few", None))
+                    continue
+                first = min(i for i, _ in mine)
+                base = [m for k, m in allsp.items() if k >= first]
+                cut = statistics.quantiles([abs(m) for m in base], n=3, method="inclusive")[0]
+                cls = lambda m: "same" if m == 0 or abs(m) < cut else ("up" if m > 0 else "down")
+                bc = {"up": 0, "same": 0, "down": 0}
+                for m in base:
+                    bc[cls(m)] += 1
+                bn = len(base)
+                ec = {"up": 0, "same": 0, "down": 0}
+                for _, m in mine:
+                    ec[cls(m)] += 1
+                m_ = ec["up"] + ec["down"]
+                bm = bc["up"] + bc["down"]
+                chances = {}
+                rs = bc["same"] / bn
+                if 0 < rs < 1:
+                    chances["same"] = tail(ec["same"], n, rs)
+                if bm:
+                    ru = bc["up"] / bm
+                    if 0 < ru < 1 and m_:
+                        chances["up"] = tail(ec["up"], m_, ru)
+                        chances["down"] = tail(ec["down"], m_, 1 - ru)
+                best = min(chances, key=chances.get) if chances else None
+                if n < 10:
+                    ans = "too few"
+                elif best and chances[best] < 0.01 and not any(
+                    o != best and chances[o] <= chances[best] * (1 + 1e-9) for o in chances
+                ):
+                    ans = best
+                else:
+                    ans = "can't say"
+                ch = chances[best] if best else None
+                cells.append((kind, sn, sym, n, ec["up"], ec["same"], ec["down"], overlap[kind], leftroll[kind],
+                              (bc["up"] / bn, bc["same"] / bn, bc["down"] / bn), ch, ans, lefthole[kind]))
+    print("kind | span | future | n | up/same/down | overlap | roll | base up/same/down | answer | chance | (holes)")
+    for c in cells:
+        kind, sn, sym, n, u, s, d, ov, rl, b, ch, ans, ho = c
+        bs = "-" if b is None else "%.2f/%.2f/%.2f" % b
+        chs = "-" if ch is None else "%.4f" % ch
+        print(f"{kind} | {sn} | {sym} | {n} | {u}/{s}/{d} | {ov} | {rl} | {bs} | {ans} | {chs} | {ho}")
+
+
+main()
+
+== 9. Hand checks ==
+Orange forecasts, each against its release's own text (NASS citrus forecast PDFs, text layer):
+  2004-10-12  176.0  "ALL ORANGES 176.0 MILLION BOXES"; July before 242.0 -> fewer oranges (an October)
+  2010-01-12  135.0  "All Oranges Unchanged at 135.0 Million Boxes" -> no kind
+  2016-10-12   70.0  "All Oranges 70.0 Million Boxes"; first without Temples -> no kind
+  2020-03-10   71.0  "Down 1 Percent from the February Forecast" (72.0) -> fewer oranges
+  2026-10-09   10.0  "All Oranges 10.0 Million Boxes"; July before 12.92 -> fewer oranges
+Landfalls, each against HURDAT2 (hurdat2-1851-2025-092326.txt, its rows marked L), the seed equal to the minute and 0.1 deg:
+  Charley 2004-08-13 19:45 26.6N 82.2W; Frances 2004-09-05 04:30 27.2N 80.2W; Wilma 2005-10-24 10:30 25.9N 81.7W;
+  Michael 2018-10-10 17:30 30.0N 85.5W; Ian 2022-09-28 02:00 24.6N 82.9W (the Dry Tortugas; its Cayo Costa landfall,
+  19:05 UTC, after orange juice's close, would react a day later: the weather spec's known miss, a first landfall not the worst).
+Freeze events, each against its Storm Events rows (section 10's rows.csv):
+  2008-01-02 23:00  Polk 23:00, Hardee, DeSoto, Hendry, Highlands to 04:00 on the 3rd -> one event
+  2010-01-06 00:00  Hendry on the 6th; Polk, DeSoto, Hardee, Highlands on the 10th-11th join it (4 days on)
+  2010-12-07 04:00  Hendry on the 7th; Hardee, DeSoto and Hendry on the 14th join it (7 days on)
+  2010-12-15 01:00  Polk and Highlands on the 15th: 8 days on, a new event, though the same cold spell
+  2018-01-18 00:00  DeSoto, Hardee, Highlands, Polk at 00:00, Hendry 03:00 -> one event
+The NHC's storm reports refused an automated reader (HTTP 403); none of the 15 landfalls lies near the box's edge.
+
+== 10. The freezes, from NOAA's Storm Events files, 1996 to 2026 ==
+$ bash freeze_fetch.sh; python -I freeze_events.py rows.csv > data/seed/florida_freezes.csv
+1996 StormEvents_details-ftp_v1.0_d1996_c20260323.csv.gz 8
+1997 StormEvents_details-ftp_v1.0_d1997_c20260323.csv.gz 4
+1998 StormEvents_details-ftp_v1.0_d1998_c20260323.csv.gz 0
+1999 StormEvents_details-ftp_v1.0_d1999_c20260323.csv.gz 4
+2000 StormEvents_details-ftp_v1.0_d2000_c20260323.csv.gz 20
+2001 StormEvents_details-ftp_v1.0_d2001_c20260323.csv.gz 23
+2002 StormEvents_details-ftp_v1.0_d2002_c20260323.csv.gz 12
+2003 StormEvents_details-ftp_v1.0_d2003_c20260323.csv.gz 15
+2004 StormEvents_details-ftp_v1.0_d2004_c20260323.csv.gz 1
+2005 StormEvents_details-ftp_v1.0_d2005_c20260323.csv.gz 4
+2006 StormEvents_details-ftp_v1.0_d2006_c20261119.csv.gz 2
+2007 StormEvents_details-ftp_v1.0_d2007_c20261119.csv.gz 2
+2008 StormEvents_details-ftp_v1.0_d2008_c20260323.csv.gz 7
+2009 StormEvents_details-ftp_v1.0_d2009_c20261119.csv.gz 23
+2010 StormEvents_details-ftp_v1.0_d2010_c20261119.csv.gz 17
+2011 StormEvents_details-ftp_v1.0_d2011_c20261119.csv.gz 0
+2012 StormEvents_details-ftp_v1.0_d2012_c20261119.csv.gz 20
+2013 StormEvents_details-ftp_v1.0_d2013_c20260323.csv.gz 3
+2014 StormEvents_details-ftp_v1.0_d2014_c20260323.csv.gz 0
+2015 StormEvents_details-ftp_v1.0_d2015_c20260323.csv.gz 0
+2016 StormEvents_details-ftp_v1.0_d2016_c20261119.csv.gz 0
+2017 StormEvents_details-ftp_v1.0_d2017_c20261119.csv.gz 0
+2018 StormEvents_details-ftp_v1.0_d2018_c20261119.csv.gz 5
+2019 StormEvents_details-ftp_v1.0_d2019_c20261119.csv.gz 0
+2020 StormEvents_details-ftp_v1.0_d2020_c20261119.csv.gz 0
+2021 StormEvents_details-ftp_v1.0_d2021_c20261119.csv.gz 1
+2022 StormEvents_details-ftp_v1.0_d2022_c20261119.csv.gz 2
+2023 StormEvents_details-ftp_v1.0_d2023_c20261119.csv.gz 0
+2024 StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz 0
+2025 StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz 0
+2026 StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz 2
+rows kept: 175; events: 41
+# freeze_rows.py
+"""Step 90, step 2: Storm Events' Frost/Freeze rows in Florida's five orange counties, from stdin."""
+import csv, sys
+COUNTIES = {"POLK", "HIGHLANDS", "DE SOTO", "DESOTO", "HARDEE", "HENDRY"}
+w = csv.writer(sys.stdout)
+for r in csv.DictReader(sys.stdin):
+    if r["STATE"] == "FLORIDA" and r["EVENT_TYPE"] == "Frost/Freeze" and r["CZ_NAME"].upper() in COUNTIES:
+        w.writerow([r["BEGIN_YEARMONTH"], r["BEGIN_DAY"], r["BEGIN_TIME"], r["CZ_TIMEZONE"], r["CZ_TYPE"], r["CZ_NAME"],
+                    r["EPISODE_ID"], r["EVENT_ID"], r["END_YEARMONTH"], r["END_DAY"]])
+# freeze_fetch.sh
+#!/bin/bash
+# Step 90, step 2: stream each year's Storm Events details file (latest version) through freeze_rows.py.
+SP="$1"; BASE=https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/
+OUT="$SP/softs/freeze/rows.csv"
+echo "begin_yearmonth,begin_day,begin_time,zone,cz_type,cz_name,episode_id,event_id,end_yearmonth,end_day" > "$OUT"
+curl -s -A "Mozilla/5.0" "$BASE" | grep -o 'StormEvents_details-ftp_v1.0_d[0-9]*_c[0-9]*.csv.gz' | sort -u > "$SP/softs/freeze/files.txt"
+for y in $(seq 1996 2026); do
+  f=$(grep "_d${y}_" "$SP/softs/freeze/files.txt" | sort | tail -1)
+  [ -z "$f" ] && { echo "$y none" >&2; continue; }
+  n=$(curl -s -A "Mozilla/5.0" "$BASE$f" | gunzip -c | python3 -I "$SP/softs/scripts/freeze_rows.py" | tee -a "$OUT" | wc -l)
+  echo "$y $f $n" >&2
+  sleep 1
+done
+# freeze_events.py
+"""Step 90, step 2: freeze rows merged into events: a row beginning within 7 days of the event's first day joins it."""
+import csv, sys
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
+NY = ZoneInfo("America/New_York")
+ZONES = {"EST-5": ZoneInfo("Etc/GMT+5"), "EST": ZoneInfo("Etc/GMT+5"), "CST-6": ZoneInfo("Etc/GMT+6")}
+rows = []
+for r in csv.DictReader(open(sys.argv[1])):
+    ym = r["begin_yearmonth"]; t = int(r["begin_time"])
+    local = datetime(int(ym[:4]), int(ym[4:]), int(r["begin_day"]), t // 100, t % 100, tzinfo=ZONES[r["zone"]])
+    rows.append((local.astimezone(NY), r))
+rows.sort(key=lambda x: x[0])
+events = []
+for when, r in rows:
+    if events and (when.date() - events[-1][0].date()).days <= 7:
+        events[-1][1].append(r["cz_name"]); continue
+    events.append((when, [r["cz_name"]]))
+print("day,time,kind,counties")
+for when, names in events:
+    print(f"{when:%Y-%m-%d},{when:%H:%M},freeze,{' '.join(sorted(set(names)))}")
+since = sum(w.date() >= date(2001, 9, 17) for w, _ in events)
+print(f"# {len(events)} events from {len(rows)} rows; {since} since 2001-09-17", file=sys.stderr)
+
+== 11. The copying notes ==
+-- oranges (data/seed/florida_oranges.csv) --
+Florida ALL-ORANGE production forecasts, NASS monthly citrus forecast PDFs
+Source: https://www.nass.usda.gov/statistics-by-state/florida/publications/citrus/citrus-forecast/history (file list) and the current-season page (2026-27 October file).
+Files: https://www.nass.usda.gov/sites/default/files/Statistics_by_State/Florida/Publications/Citrus/Citrus_Forecast/<season>/<file>
+Rows: 253 (1999-00 July, then every release 2000-10-12 .. 2026-10-09). Text extracted with pdftotext -layout; PDFs deleted afterwards; .txt kept in oranges-dl/.
+
+VALUE RULE
+The value is the Florida "All Oranges" forecast of the release in million boxes. Where the table (1,000 boxes) carries a half-hundred
+(e.g. 44,950) while the headline/first paragraph states a one-decimal figure (45.0), the CSV uses the stated one-decimal figure.
+The table figure for those 15 releases:
+  2017-18 cit0518 44.95 (text 45.0); cit0618 44.95 (45.0)
+  2019-20 cit0520 69.65 (69.7); cit0620 67.65 (67.7); cit0720 67.65 (67.7)
+  2021-22 cit0722 40.95 (41.0)
+  2022-23 cit0523 15.65 (15.7); cit0623 15.75 (15.8); cit0723 15.85 (15.9)
+  2023-24 cit0624 17.86 (17.9); cit0724 17.96 (18.0)
+  2024-25 cit0525 11.63 (11.6); cit0725 12.15 (12.2)
+  2025-26 cit0726 12.92 (12.9)
+  2017-18 cit0718 44.95 (45.0)
+
+DEFINITION CHANGES (Temples)
+- Releases up to and including 2005-06 (and the 2000-01 forecasts etc.): "all oranges" = early-midseason-Navel + Valencia, EXCLUDING Temples, which NASS reports as a separate line ("Temples: Florida").
+  Oct 2000 text: "orange forecast (excluding Temples)"; Oct 2008 text: "Temples not included" for 1997-98.
+- From the 2006-07 season: the table footnote says "Includes Temples beginning in 2006-07" (Oct 2006 text: "early-midseason-Navel forecast of 72.0 million boxes, including Temples"). Through 2015-16 the non-Valencia group is "early, midseason, Navel, and Temple varieties" and all oranges includes Temples.
+  Prior-season columns in these tables were restated to include Temples (e.g. 2005-06 shows 149.8 in 2006-07 files versus 149.6 in the Oct 2005 file).
+- From 2016-17: Temples reclassified as Royal tangerines ("Beginning in 2016-2017, Temples have been reclassified as Royal tangerines"); all oranges = early/midseason/Navel + Valencia only.
+- Tiny restatements of prior seasons occur in later tables; this CSV uses only each release's own current-season figure.
+- 2026-27 text: non-Valencia is "(early, mid-season, and Navel varieties)".
+
+FILES READ (all downloaded, text extracted) - 253 releases listed in florida_oranges.csv under column "file" (path = <season>/<file>), i.e.
+  1999-00/cit0700.pdf (only file taken from 1999-00),
+  every cit*.pdf of 2000-01 .. 2025-26 on the history page that carries an all-orange forecast (including 2011-12/cit0112rev.pdf, 2018-19/citFEB19.pdf),
+  and 2026-27/"26 Oct 09 Forecast.pdf" from the current page.
+  The other 1999-00 files (Oct 1999 - Jun 2000) were not downloaded; only July was requested.
+
+FILES SKIPPED
+Maturity-test only (September, carry no forecast; first forecast of season is October):
+  2000-01/mat0900 2001-02/mat0901 2002-03/mat0902 2003-04/mat0903 2004-05/mat0904 2005-06/mat0905 2006-07/mat0906 2007-08/mat0907
+  2008-09/mat0908 2009-10/mat0909 2010-11/mat0910 2011-12/mat0911 2012-13/mat0912 2013-14/mat0913 2014-15/mat0914 2015-16/mat0915
+  2016-17/mat0916 2017-18/mat0917 2018-19/mat0918 2019-20/mat0919 2020-21/mat0920 2021-22/mat0921 2022-23/mat0922a 2023-24/mat0923 2024-25/mat0924
+Freeze-damage / maturity reports without an all-orange forecast figure: 2008-09/frz0209 (Feb 20 2009), 2009-10/frz0210 (Feb 19 2010), 2010-11/frz0111 (Jan 18 2011).
+Maturity results only: 2024-25/cit1124 (Nov 8 2024, "Citrus Maturity Test Results", no forecast table) - skipped.
+1999-00 files other than cit0700: not downloaded (out of scope).
+
+RELEASES NOT PUBLISHED / ABSENT (no file exists to read)
+- 2013-14 October 2013: no October file on the history page (first forecast of 2013-14 is November 8, 2013; its headline compares with last season).
+- 2025-26 October 2025: the history page lists only cit0126, cit0426, cit0726 for 2025-26; cit1025/cit1125/cit1225 return 404. A web search says NASS did not publish an
+  October 9, 2025 Florida citrus forecast because of the lapse in federal funding. The first 2025-26 forecast in the CSV is January 12, 2026.
+- 2025-26 and later are quarterly (Jan, Apr, Jul, Oct); 2024-25 has no November forecast row (its Nov 2024 file is maturity-only).
+
+UNCERTAIN / NOTES ON SPECIFIC RELEASES
+- 2018-19/cit0119.pdf (the January 2019 forecast) prints the release date February 8, 2019 (delayed), the same day as 2018-19/citFEB19.pdf. Two rows share day 2019-02-08 (both 77.0).
+- 2011-12/cit0112rev.pdf: the January 2012 forecast, a revised file dated January 17, 2012 (calendar listed January 12). Day taken as printed (2012-01-17).
+- 2010-11 (all ten files), 2011-12 (cit1011 .. cit0512) and 2012-13 / 2013-14 files except a few (cit0113, cit0313..cit0713, cit1112, cit1212, cit0114, cit0214, cit0314, cit1113, cit1213):
+  their headers and/or All Orange tables are graphics in the PDF, so pdftotext does not return the release date or the Florida table row. For 31 of those files I
+  rendered page 1 and read the printed date and the Florida All Oranges forecast (cross-checked against the body-text "all orange forecast ... is X million boxes" sentence, which was available for most).
+  Jan 2011 (cit0111) and Dec 2010 table rows were cut off in the crop; values 140.0 and 143.0 come from the body-text sentence and equal non-Valencia + Valencia columns.
+  Apr 2012 (cit0412) 145.0 and May 2012 (cit0512) 145.2 read from the rendered table row.
+- 2000-01/cit0401 (April 2001): table parser failed; value 224.0 from the headline "ALL ORANGES AT 224.0 MILLION BOXES" (sum 128.0 + 96.0).
+- 2022-23/cit0723: table 15,850 versus text 15.9 (CSV 15.9); see value rule. Same for the other half-hundred cases above.
+- 2000-01/cit1000 and later October files before 2009-10 call the number "ORANGES"/"ALL ORANGES" X MILLION BOXES in the headline; dates are the printed header date.
+- Release dates are the date printed at the top of each PDF; files cit0111 (2010-11) etc. were matched to the printed month name.
+- July releases are the last forecast of the season and are labelled "final/forecast components"; the 1999-00 July 2000 figure is 231.0 (table 231,000; headline "ORANGES NOW 231.0 MILLION BOXES").
+- 2026-27 file name has spaces: "26 Oct 09 Forecast.pdf" (October 9, 2026, 10.0 million boxes).
+
+-- sugar (data/seed/sugar_reports.csv) --
+Sugar: World Markets and Trade (USDA FAS), world centrifugal sugar PRODUCTION, million metric tons, raw value
+Built 2026-12-07. 38 issues, 76 rows. Extracted text kept in sugar-dl/ (PDFs deleted after extraction).
+
+SOURCES
+- May 2007 to May 2025: Cornell/ESMIS archive (esmis.nal.usda.gov), file names es_YYYY-MM-DD.txt (date = ESMIS listing date).
+- Three issues not in ESMIS taken from https://apps.fas.usda.gov/psdonline/circulars/YYYY/MM/sugar.pdf (pattern confirmed): 2024/05, 2026/05, 2026/11 (files ps_*.txt).
+
+WHICH FIGURES
+- Per issue two rows: the new marketing year's forecast and the previous year's revised estimate.
+- 2011-11 onward (and 2008-11 to 2011-05 via the World block of the PS&D table): value read from the world production Total row of the issue's "World Centrifugal Sugar: Production and Consumption" table, in thousand tons, divided by 1000 (3 decimals).
+- In November issues the table also carries the May forecast of the new year; that column is skipped, the November column is used.
+- 2007-05, 2007-11 and 2008-05 have no table in the archive file; figures come from the overview text and have one decimal (163.3, 161.3, 167.1, 164.1, 161.7, 165.4). Precision therefore differs before and after 2008-11.
+- Text statements ("Global production ... 175 million") were spot-checked against the table in several issues and agree.
+
+RELEASE DATES
+- Dates are the ESMIS listing dates, except as below. No issue prints a release hour or time of day. The only time stamps in the files are PS&D database print stamps (for example 5/24/2012 1:19:32 PM), which are not release times.
+- 2007-11: ESMIS lists two entries, 2007-11-15 and 2007-11-19, with byte-identical PDFs (13,748 bytes). The PDF creation date is 19 Nov 2007 22:36 EET, so it cannot have been out on the 15th. Used 2007-11-19 as the actual day; 2007-11-15 is probably the scheduled day. One set of rows only.
+- 2024-05, 2026-05, 2026-11: no ESMIS entry, and the issue prints no day. Day taken from the HTTP Last-Modified header of the psdonline PDF: Thu 2024-05-23 18:58 GMT, Thu 2026-05-28 19:01 GMT, Tue 2026-11-17 19:46 GMT. This is the upload time, not a stated release time, and the actual release day could differ by a day. The May 2024 issue's predecessor states the next release for May 2024 without a day. Last-Modified for 2024-11 and 2025-05 (2024-11-21 19:21 GMT, 2025-05-22 19:10 GMT) match the ESMIS dates, which supports this method.
+
+MISSING ISSUES
+- November 2010: not in the ESMIS listing (it jumps from 2010-05-21 to 2011-05-23). psdonline /2010/11/ serves the May 2010 issue (identical text to es_2010-05-21), so no November 2010 issue was found.
+- November 2025: not in ESMIS (listing ends at 2025-05-22). psdonline /2025/11/sugar.pdf is a byte-identical copy of the May 2025 issue (the May 2025 issue says the next release was scheduled for November 20, 2025). No November 2025 issue was found; the May 2026 issue refers to "the November 2025 Forecast", so a forecast existed in the database but no circular was located. Nothing was invented for it.
+- May 2024: not in ESMIS; taken from psdonline (above).
+- psdonline mislabels some older months (2009/11 serves May 2009, 2010/05 serves November 2009, 2010/11 serves May 2010); for 2007 to 2025 only the ESMIS copies were used, so this does not affect the CSV.
+- A psdonline 2007/11 file is a database print (11/21/2007) with 2007/08 = 167.116 and 2006/07 = 164.066; it agrees with the text figures used. Not used in the CSV.
+
+ISSUES READ (file, day)
+es_2007-05-15 2007-05-15 | es_2007-11-19 2007-11-19 (es_2007-11-15 identical) | es_2008-05-15 | es_2008-11-17 | es_2009-05-21 | es_2009-11-19 | es_2010-05-21 | es_2011-05-23 | es_2011-11-17 | es_2012-05-24 | es_2012-11-20 | es_2013-05-23 | es_2013-11-21 | es_2014-05-22 | es_2014-11-20 | es_2015-05-21 | es_2015-11-19 | es_2016-05-19 | es_2016-11-17 | es_2017-05-18 | es_2017-11-17 | es_2018-05-24 | es_2018-11-20 | es_2019-05-23 | es_2019-11-21 | es_2020-05-21 | es_2020-11-24 | es_2021-05-25 | es_2021-11-18 | es_2022-05-26 | es_2022-11-22 | es_2023-05-25 | es_2023-11-21 | ps_2024-05 (day 2024-05-23) | es_2024-11-21 | es_2025-05-22 | ps_2026-05 (day 2026-05-28) | ps_2026-11 (day 2026-11-17)
+
+UNSURE FIGURES / CAVEATS
+- The first-estimate precision difference noted above (2007 to 2008-05 at one decimal).
+- The tables in 2011-11 to 2012-11 print several "Total" rows (regions); the world one was chosen as the first Total above 100,000 and cross-checked against the text and the PS&D World block (2012-05, 2012-11 match exactly).
+- 2008-11 to 2011-05 values come from the PS&D World block (second numeric column = production); 2008-11, 2009-05, 2009-11, 2010-05 match the overview text to the rounded figure; 2011-05 has no overview text match, but its 2011/12 value 168.482 equals the May column of the November 2011 table.
+
+== 12. Every other follows output unchanged ==
+$ uv run fortuneteller follows --event E, at origin/main and at this branch, on the same store (FT_DB_PATH), compared with cmp
+fomc: byte for byte the same, 345 lines
+opec: byte for byte the same, 463 lines
+weather: byte for byte the same, 117 lines
+
+== 13. Every event's kind beside its numbers, its reaction day, the sugar cells read after the close, the roll shares ==
+$ uv run python -I softs_lists.py data/seed <raw>
+-- every event: moment (New York), kind, source, numbers; reaction day; LATER when after its own day --
+OJ 1972-06-19 17:00 landfall | Agnes  | reacts 2001-09-17  (outside the series)
+OJ 1975-09-23 08:15 landfall | Eloise  | reacts 2001-09-17  (outside the series)
+OJ 1985-11-21 17:30 landfall | Kate  | reacts 2001-09-17  (outside the series)
+OJ 1987-10-12 17:00 landfall | Floyd  | reacts 2001-09-17  (outside the series)
+OJ 1992-08-24 04:40 landfall | Andrew  | reacts 2001-09-17  (outside the series)
+OJ 1995-08-02 02:15 landfall | Erin  | reacts 2001-09-17  (outside the series)
+OJ 1995-10-04 18:00 landfall | Opal  | reacts 2001-09-17  (outside the series)
+OJ 1996-01-09 01:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2001-09-17  (outside the series)
+OJ 1996-02-05 01:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2001-09-17  (outside the series)
+OJ 1997-01-19 02:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2001-09-17  (outside the series)
+OJ 1998-09-03 02:00 landfall | Earl  | reacts 2001-09-17  (outside the series)
+OJ 1998-09-25 11:30 landfall | Georges  | reacts 2001-09-17  (outside the series)
+OJ 1999-01-05 21:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2001-09-17  (outside the series)
+OJ 1999-10-15 09:00 landfall | Irene  | reacts 2001-09-17  (outside the series)
+OJ 2000-01-27 04:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2001-09-17  (outside the series)
+OJ 2000-02-06 01:00 freeze | DE SOTO HARDEE POLK  | reacts 2001-09-17  (outside the series)
+OJ 2000-10-12 12:00 more oranges | NASS forecast 240.0 vs before None | reacts 2001-09-17  (outside the series)
+OJ 2000-11-09 12:00 no kind | NASS forecast 240.0 vs before 240.0 | reacts 2001-09-17  (outside the series)
+OJ 2000-11-22 06:00 freeze | DE SOTO HARDEE POLK  | reacts 2001-09-17  (outside the series)
+OJ 2000-12-12 12:00 fewer oranges | NASS forecast 229.0 vs before 240.0 | reacts 2001-09-17  (outside the series)
+OJ 2000-12-20 06:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2001-09-17  (outside the series)
+OJ 2000-12-31 01:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2001-09-17  (outside the series)
+OJ 2001-01-10 04:00 freeze | DE SOTO HARDEE POLK  | reacts 2001-09-17  (outside the series)
+OJ 2001-01-10 12:00 no kind | NASS forecast 229.0 vs before 229.0 | reacts 2001-09-17  (outside the series)
+OJ 2001-01-21 06:00 freeze | DE SOTO HARDEE POLK  | reacts 2001-09-17  (outside the series)
+OJ 2001-02-08 12:00 fewer oranges | NASS forecast 223.0 vs before 229.0 | reacts 2001-09-17  (outside the series)
+OJ 2001-03-08 12:00 no kind | NASS forecast 223.0 vs before 223.0 | reacts 2001-09-17  (outside the series)
+OJ 2001-04-10 12:00 more oranges | NASS forecast 224.0 vs before 223.0 | reacts 2001-09-17  (outside the series)
+OJ 2001-05-10 12:00 no kind | NASS forecast 224.0 vs before 224.0 | reacts 2001-09-17  (outside the series)
+OJ 2001-06-12 12:00 no kind | NASS forecast 224.0 vs before 224.0 | reacts 2001-09-17  (outside the series)
+OJ 2001-07-11 12:00 fewer oranges | NASS forecast 223.0 vs before 224.0 | reacts 2001-09-17  (outside the series)
+OJ 2001-10-12 12:00 more oranges | NASS forecast 231.0 vs before 223.0 | reacts 2001-10-12
+OJ 2001-11-09 12:00 no kind | NASS forecast 231.0 vs before 231.0 | reacts 2001-11-09
+OJ 2001-12-11 12:00 no kind | NASS forecast 231.0 vs before 231.0 | reacts 2001-12-11
+OJ 2002-01-04 07:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2002-01-04
+OJ 2002-01-11 12:00 no kind | NASS forecast 231.0 vs before 231.0 | reacts 2002-01-11
+OJ 2002-02-08 12:00 fewer oranges | NASS forecast 228.0 vs before 231.0 | reacts 2002-02-08
+OJ 2002-02-28 04:00 freeze | POLK  | reacts 2002-02-28
+OJ 2002-03-08 12:00 no kind | NASS forecast 228.0 vs before 228.0 | reacts 2002-03-08
+OJ 2002-04-10 12:00 no kind | NASS forecast 228.0 vs before 228.0 | reacts 2002-04-10
+OJ 2002-05-10 12:00 fewer oranges | NASS forecast 226.0 vs before 228.0 | reacts 2002-05-10
+OJ 2002-06-12 12:00 more oranges | NASS forecast 228.0 vs before 226.0 | reacts 2002-06-12
+OJ 2002-07-11 12:00 more oranges | NASS forecast 229.0 vs before 228.0 | reacts 2002-07-11
+OJ 2002-10-11 12:00 fewer oranges | NASS forecast 197.0 vs before 229.0 | reacts 2002-10-11
+OJ 2002-11-12 12:00 no kind | NASS forecast 197.0 vs before 197.0 | reacts 2002-11-12
+OJ 2002-12-10 12:00 no kind | NASS forecast 197.0 vs before 197.0 | reacts 2002-12-10
+OJ 2003-01-08 04:00 freeze | HARDEE HIGHLANDS POLK  | reacts 2003-01-08
+OJ 2003-01-10 12:00 no kind | NASS forecast 197.0 vs before 197.0 | reacts 2003-01-10
+OJ 2003-01-18 05:00 freeze | DE SOTO HARDEE HENDRY HIGHLANDS POLK  | reacts 2003-01-21  LATER
+OJ 2003-02-11 12:00 more oranges | NASS forecast 199.0 vs before 197.0 | reacts 2003-02-11
+OJ 2003-03-11 12:00 no kind | NASS forecast 199.0 vs before 199.0 | reacts 2003-03-11
+OJ 2003-04-10 12:00 fewer oranges | NASS forecast 198.0 vs before 199.0 | reacts 2003-04-10
+OJ 2003-05-12 12:00 more oranges | NASS forecast 200.0 vs before 198.0 | reacts 2003-05-12
+OJ 2003-06-11 12:00 more oranges | NASS forecast 201.0 vs before 200.0 | reacts 2003-06-11
+OJ 2003-07-11 12:00 more oranges | NASS forecast 202.7 vs before 201.0 | reacts 2003-07-11
+OJ 2003-10-10 12:00 more oranges | NASS forecast 252.0 vs before 202.7 | reacts 2003-10-10
+OJ 2003-11-12 12:00 no kind | NASS forecast 252.0 vs before 252.0 | reacts 2003-11-12
+OJ 2003-12-11 12:00 no kind | NASS forecast 252.0 vs before 252.0 | reacts 2003-12-11
+OJ 2003-12-21 03:00 freeze | HENDRY POLK  | reacts 2003-12-22  LATER
+OJ 2004-01-12 12:00 fewer oranges | NASS forecast 250.0 vs before 252.0 | reacts 2004-01-12
+OJ 2004-02-10 12:00 fewer oranges | NASS forecast 246.0 vs before 250.0 | reacts 2004-02-10
+OJ 2004-03-10 12:00 no kind | NASS forecast 246.0 vs before 246.0 | reacts 2004-03-10
+OJ 2004-04-08 12:00 fewer oranges | NASS forecast 245.0 vs before 246.0 | reacts 2004-04-08
+OJ 2004-05-12 12:00 no kind | NASS forecast 245.0 vs before 245.0 | reacts 2004-05-12
+OJ 2004-06-10 12:00 no kind | NASS forecast 245.0 vs before 245.0 | reacts 2004-06-10
+OJ 2004-07-12 12:00 fewer oranges | NASS forecast 242.0 vs before 245.0 | reacts 2004-07-12
+OJ 2004-08-13 15:45 landfall | Charley  | reacts 2004-08-16  LATER
+OJ 2004-09-05 00:30 landfall | Frances  | reacts 2004-09-07  LATER
+OJ 2004-09-26 00:00 landfall | Jeanne  | reacts 2004-09-27  LATER
+OJ 2004-10-12 12:00 fewer oranges | NASS forecast 176.0 vs before 242.0 | reacts 2004-10-12
+OJ 2004-11-12 12:00 no kind | NASS forecast 176.0 vs before 176.0 | reacts 2004-11-12
+OJ 2004-12-10 12:00 fewer oranges | NASS forecast 168.0 vs before 176.0 | reacts 2004-12-10
+OJ 2004-12-15 01:00 freeze | POLK  | reacts 2004-12-15
+OJ 2005-01-12 12:00 fewer oranges | NASS forecast 162.0 vs before 168.0 | reacts 2005-01-12
+OJ 2005-01-23 22:00 freeze | HARDEE HENDRY POLK  | reacts 2005-01-24  LATER
+OJ 2005-02-09 12:00 no kind | NASS forecast 162.0 vs before 162.0 | reacts 2005-02-09
+OJ 2005-02-12 06:00 freeze | HENDRY  | reacts 2005-02-14  LATER
+OJ 2005-03-10 12:00 fewer oranges | NASS forecast 153.0 vs before 162.0 | reacts 2005-03-10
+OJ 2005-04-08 12:00 fewer oranges | NASS forecast 151.2 vs before 153.0 | reacts 2005-04-08
+OJ 2005-05-12 12:00 no kind | NASS forecast 151.2 vs before 151.2 | reacts 2005-05-12
+OJ 2005-06-10 12:00 no kind | NASS forecast 151.2 vs before 151.2 | reacts 2005-06-10
+OJ 2005-07-10 15:30 landfall | Dennis  | reacts 2005-07-11  LATER
+OJ 2005-07-12 12:00 fewer oranges | NASS forecast 149.6 vs before 151.2 | reacts 2005-07-12
+OJ 2005-08-25 18:30 landfall | Katrina  | reacts 2005-08-26  LATER
+OJ 2005-10-12 12:00 more oranges | NASS forecast 190.0 vs before 149.6 | reacts 2005-10-12
+OJ 2005-10-24 06:30 landfall | Wilma  | reacts 2005-10-24
+OJ 2005-11-10 12:00 no kind | NASS forecast 190.0 vs before 190.0 | reacts 2005-11-10
+OJ 2005-12-09 12:00 fewer oranges | NASS forecast 162.0 vs before 190.0 | reacts 2005-12-09
+OJ 2006-01-08 04:00 freeze | HENDRY  | reacts 2006-01-09  LATER
+OJ 2006-01-12 12:00 fewer oranges | NASS forecast 158.0 vs before 162.0 | reacts 2006-01-12
+OJ 2006-02-09 12:00 no kind | NASS forecast 158.0 vs before 158.0 | reacts 2006-02-09
+OJ 2006-02-14 03:15 freeze | HENDRY  | reacts 2006-02-14
+OJ 2006-03-10 12:00 fewer oranges | NASS forecast 154.0 vs before 158.0 | reacts 2006-03-10
+OJ 2006-04-10 12:00 fewer oranges | NASS forecast 153.0 vs before 154.0 | reacts 2006-04-10
+OJ 2006-05-12 12:00 no kind | NASS forecast 153.0 vs before 153.0 | reacts 2006-05-12
+OJ 2006-06-09 12:00 no kind | NASS forecast 153.0 vs before 153.0 | reacts 2006-06-09
+OJ 2006-07-12 12:00 fewer oranges | NASS forecast 151.0 vs before 153.0 | reacts 2006-07-12
+OJ 2006-10-12 12:00 no kind | NASS forecast 135.0 vs before 151.0 | reacts 2006-10-12
+OJ 2006-11-09 12:00 no kind | NASS forecast 135.0 vs before 135.0 | reacts 2006-11-09
+OJ 2006-12-11 12:00 more oranges | NASS forecast 140.0 vs before 135.0 | reacts 2006-12-11
+OJ 2007-01-12 12:00 no kind | NASS forecast 140.0 vs before 140.0 | reacts 2007-01-12
+OJ 2007-02-09 12:00 no kind | NASS forecast 140.0 vs before 140.0 | reacts 2007-02-09
+OJ 2007-02-17 05:45 freeze | HENDRY  | reacts 2007-02-20  LATER
+OJ 2007-03-09 12:00 fewer oranges | NASS forecast 132.0 vs before 140.0 | reacts 2007-03-09
+OJ 2007-04-10 12:00 fewer oranges | NASS forecast 130.7 vs before 132.0 | reacts 2007-04-10
+OJ 2007-05-11 12:00 fewer oranges | NASS forecast 130.6 vs before 130.7 | reacts 2007-05-11
+OJ 2007-06-11 12:00 no kind | NASS forecast 130.6 vs before 130.6 | reacts 2007-06-11
+OJ 2007-07-12 12:00 fewer oranges | NASS forecast 128.9 vs before 130.6 | reacts 2007-07-12
+OJ 2007-10-12 12:00 more oranges | NASS forecast 168.0 vs before 128.9 | reacts 2007-10-12
+OJ 2007-11-09 12:00 no kind | NASS forecast 168.0 vs before 168.0 | reacts 2007-11-09
+OJ 2007-12-11 12:00 no kind | NASS forecast 168.0 vs before 168.0 | reacts 2007-12-11
+OJ 2008-01-02 23:00 freeze | DE SOTO HARDEE HENDRY HIGHLANDS POLK  | reacts 2008-01-03  LATER
+OJ 2008-01-11 12:00 no kind | NASS forecast 168.0 vs before 168.0 | reacts 2008-01-11
+OJ 2008-02-08 12:00 fewer oranges | NASS forecast 166.0 vs before 168.0 | reacts 2008-02-08
+OJ 2008-03-11 12:00 more oranges | NASS forecast 167.0 vs before 166.0 | reacts 2008-03-11
+OJ 2008-04-09 12:00 more oranges | NASS forecast 168.5 vs before 167.0 | reacts 2008-04-09
+OJ 2008-05-09 12:00 no kind | NASS forecast 168.5 vs before 168.5 | reacts 2008-05-09
+OJ 2008-06-10 12:00 no kind | NASS forecast 168.5 vs before 168.5 | reacts 2008-06-10
+OJ 2008-07-11 12:00 more oranges | NASS forecast 169.7 vs before 168.5 | reacts 2008-07-11
+OJ 2008-10-10 12:00 fewer oranges | NASS forecast 166.0 vs before 169.7 | reacts 2008-10-10
+OJ 2008-11-10 12:00 no kind | NASS forecast 166.0 vs before 166.0 | reacts 2008-11-10
+OJ 2008-11-19 08:00 freeze | HIGHLANDS  | reacts 2008-11-19
+OJ 2008-12-11 12:00 fewer oranges | NASS forecast 165.0 vs before 166.0 | reacts 2008-12-11
+OJ 2009-01-12 12:00 fewer oranges | NASS forecast 162.0 vs before 165.0 | reacts 2009-01-12
+OJ 2009-01-21 03:00 freeze | DE SOTO HARDEE HENDRY HIGHLANDS POLK  | reacts 2009-01-21
+OJ 2009-02-05 01:00 freeze | DE SOTO HARDEE HENDRY HIGHLANDS POLK  | reacts 2009-02-05
+OJ 2009-02-10 12:00 fewer oranges | NASS forecast 158.0 vs before 162.0 | reacts 2009-02-10
+OJ 2009-02-21 04:00 freeze | HARDEE HIGHLANDS  | reacts 2009-02-23  LATER
+OJ 2009-03-11 12:00 no kind | NASS forecast 158.0 vs before 158.0 | reacts 2009-03-11
+OJ 2009-04-09 12:00 fewer oranges | NASS forecast 157.6 vs before 158.0 | reacts 2009-04-09
+OJ 2009-05-12 12:00 no kind | NASS forecast 157.6 vs before 157.6 | reacts 2009-05-12
+OJ 2009-06-10 12:00 more oranges | NASS forecast 159.6 vs before 157.6 | reacts 2009-06-10
+OJ 2009-07-10 12:00 more oranges | NASS forecast 162.1 vs before 159.6 | reacts 2009-07-10
+OJ 2009-10-09 12:00 fewer oranges | NASS forecast 136.0 vs before 162.1 | reacts 2009-10-09
+OJ 2009-11-10 12:00 no kind | NASS forecast 136.0 vs before 136.0 | reacts 2009-11-10
+OJ 2009-12-10 12:00 fewer oranges | NASS forecast 135.0 vs before 136.0 | reacts 2009-12-10
+OJ 2010-01-06 00:00 freeze | DE SOTO HARDEE HENDRY HIGHLANDS POLK  | reacts 2010-01-06
+OJ 2010-01-12 12:00 no kind | NASS forecast 135.0 vs before 135.0 | reacts 2010-01-12
+OJ 2010-02-09 12:00 fewer oranges | NASS forecast 129.0 vs before 135.0 | reacts 2010-02-09
+OJ 2010-02-26 02:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2010-02-26
+OJ 2010-03-10 12:00 more oranges | NASS forecast 131.0 vs before 129.0 | reacts 2010-03-10
+OJ 2010-04-09 12:00 more oranges | NASS forecast 131.6 vs before 131.0 | reacts 2010-04-09
+OJ 2010-05-11 12:00 no kind | NASS forecast 131.6 vs before 131.6 | reacts 2010-05-11
+OJ 2010-06-10 12:00 more oranges | NASS forecast 133.6 vs before 131.6 | reacts 2010-06-10
+OJ 2010-07-09 12:00 no kind | NASS forecast 133.6 vs before 133.6 | reacts 2010-07-09
+OJ 2010-10-08 12:00 more oranges | NASS forecast 146.0 vs before 133.6 | reacts 2010-10-08
+OJ 2010-11-09 12:00 no kind | NASS forecast 146.0 vs before 146.0 | reacts 2010-11-09
+OJ 2010-12-07 04:00 freeze | DE SOTO HARDEE HENDRY  | reacts 2010-12-07
+OJ 2010-12-10 12:00 fewer oranges | NASS forecast 143.0 vs before 146.0 | reacts 2010-12-10
+OJ 2010-12-15 01:00 freeze | HIGHLANDS POLK  | reacts 2010-12-15
+OJ 2010-12-27 04:45 freeze | HENDRY  | reacts 2010-12-27
+OJ 2011-01-12 12:00 fewer oranges | NASS forecast 140.0 vs before 143.0 | reacts 2011-01-12
+OJ 2011-02-09 12:00 fewer oranges | NASS forecast 138.0 vs before 140.0 | reacts 2011-02-09
+OJ 2011-03-10 12:00 more oranges | NASS forecast 142.0 vs before 138.0 | reacts 2011-03-10
+OJ 2011-04-08 12:00 no kind | NASS forecast 142.0 vs before 142.0 | reacts 2011-04-08
+OJ 2011-05-11 12:00 fewer oranges | NASS forecast 140.0 vs before 142.0 | reacts 2011-05-11
+OJ 2011-06-09 12:00 no kind | NASS forecast 140.0 vs before 140.0 | reacts 2011-06-09
+OJ 2011-07-12 12:00 fewer oranges | NASS forecast 139.0 vs before 140.0 | reacts 2011-07-12
+OJ 2011-10-12 12:00 more oranges | NASS forecast 147.0 vs before 139.0 | reacts 2011-10-12
+OJ 2011-11-09 12:00 no kind | NASS forecast 147.0 vs before 147.0 | reacts 2011-11-09
+OJ 2011-12-09 12:00 more oranges | NASS forecast 150.0 vs before 147.0 | reacts 2011-12-09
+OJ 2012-01-03 22:45 freeze | DE SOTO HARDEE HENDRY HIGHLANDS POLK  | reacts 2012-01-04  LATER
+OJ 2012-01-15 01:00 freeze | DE SOTO HARDEE HIGHLANDS POLK  | reacts 2012-01-17  LATER
+OJ 2012-01-17 12:00 fewer oranges | NASS forecast 147.0 vs before 150.0 | reacts 2012-01-17
+OJ 2012-02-09 12:00 fewer oranges | NASS forecast 146.0 vs before 147.0 | reacts 2012-02-09
+OJ 2012-02-12 08:00 freeze | DE SOTO HARDEE POLK  | reacts 2012-02-13  LATER
+OJ 2012-03-09 12:00 more oranges | NASS forecast 147.0 vs before 146.0 | reacts 2012-03-09
+OJ 2012-04-10 12:00 fewer oranges | NASS forecast 145.0 vs before 147.0 | reacts 2012-04-10
+OJ 2012-05-10 12:00 more oranges | NASS forecast 145.2 vs before 145.0 | reacts 2012-05-10
+OJ 2012-06-12 12:00 more oranges | NASS forecast 146.2 vs before 145.2 | reacts 2012-06-12
+OJ 2012-07-11 12:00 more oranges | NASS forecast 146.5 vs before 146.2 | reacts 2012-07-11
+OJ 2012-10-11 12:00 more oranges | NASS forecast 154.0 vs before 146.5 | reacts 2012-10-11
+OJ 2012-11-09 12:00 no kind | NASS forecast 154.0 vs before 154.0 | reacts 2012-11-09
+OJ 2012-12-11 12:00 fewer oranges | NASS forecast 146.0 vs before 154.0 | reacts 2012-12-11
+OJ 2012-12-23 04:30 freeze | HARDEE HIGHLANDS POLK  | reacts 2012-12-24  LATER
+OJ 2013-01-11 12:00 fewer oranges | NASS forecast 142.0 vs before 146.0 | reacts 2013-01-11
+OJ 2013-02-08 12:00 fewer oranges | NASS forecast 141.0 vs before 142.0 | reacts 2013-02-08
+OJ 2013-02-18 04:00 freeze | HARDEE HIGHLANDS POLK  | reacts 2013-02-19  LATER
+OJ 2013-03-08 12:00 fewer oranges | NASS forecast 139.0 vs before 141.0 | reacts 2013-03-08
+OJ 2013-04-10 12:00 fewer oranges | NASS forecast 138.0 vs before 139.0 | reacts 2013-04-10
+OJ 2013-05-10 12:00 no kind | NASS forecast 138.0 vs before 138.0 | reacts 2013-05-10
+OJ 2013-06-12 12:00 fewer oranges | NASS forecast 134.0 vs before 138.0 | reacts 2013-06-12
+OJ 2013-07-11 12:00 fewer oranges | NASS forecast 133.4 vs before 134.0 | reacts 2013-07-11
+OJ 2013-11-08 12:00 fewer oranges | NASS forecast 125.0 vs before 133.4 | reacts 2013-11-08
+OJ 2013-12-10 12:00 fewer oranges | NASS forecast 121.0 vs before 125.0 | reacts 2013-12-10
+OJ 2014-01-10 12:00 fewer oranges | NASS forecast 115.0 vs before 121.0 | reacts 2014-01-10
+OJ 2014-02-10 12:00 no kind | NASS forecast 115.0 vs before 115.0 | reacts 2014-02-10
+OJ 2014-03-10 12:00 fewer oranges | NASS forecast 114.0 vs before 115.0 | reacts 2014-03-10
+OJ 2014-04-09 12:00 fewer oranges | NASS forecast 110.0 vs before 114.0 | reacts 2014-04-09
+OJ 2014-05-09 12:00 more oranges | NASS forecast 110.3 vs before 110.0 | reacts 2014-05-09
+OJ 2014-06-11 12:00 fewer oranges | NASS forecast 104.3 vs before 110.3 | reacts 2014-06-11
+OJ 2014-07-11 12:00 more oranges | NASS forecast 104.4 vs before 104.3 | reacts 2014-07-11
+OJ 2014-10-10 12:00 more oranges | NASS forecast 108.0 vs before 104.4 | reacts 2014-10-10
+OJ 2014-11-10 12:00 no kind | NASS forecast 108.0 vs before 108.0 | reacts 2014-11-10
+OJ 2014-12-10 12:00 no kind | NASS forecast 108.0 vs before 108.0 | reacts 2014-12-10
+OJ 2015-01-12 12:00 fewer oranges | NASS forecast 103.0 vs before 108.0 | reacts 2015-01-12
+OJ 2015-02-10 12:00 no kind | NASS forecast 103.0 vs before 103.0 | reacts 2015-02-10
+OJ 2015-03-10 12:00 fewer oranges | NASS forecast 102.0 vs before 103.0 | reacts 2015-03-10
+OJ 2015-04-09 12:00 no kind | NASS forecast 102.0 vs before 102.0 | reacts 2015-04-09
+OJ 2015-05-12 12:00 fewer oranges | NASS forecast 96.4 vs before 102.0 | reacts 2015-05-12
+OJ 2015-06-10 12:00 no kind | NASS forecast 96.4 vs before 96.4 | reacts 2015-06-10
+OJ 2015-07-10 12:00 more oranges | NASS forecast 96.7 vs before 96.4 | reacts 2015-07-10
+OJ 2015-10-09 12:00 fewer oranges | NASS forecast 80.0 vs before 96.7 | reacts 2015-10-09
+OJ 2015-11-10 12:00 fewer oranges | NASS forecast 74.0 vs before 80.0 | reacts 2015-11-10
+OJ 2015-12-09 12:00 fewer oranges | NASS forecast 69.0 vs before 74.0 | reacts 2015-12-09
+OJ 2016-01-12 12:00 no kind | NASS forecast 69.0 vs before 69.0 | reacts 2016-01-12
+OJ 2016-02-09 12:00 no kind | NASS forecast 69.0 vs before 69.0 | reacts 2016-02-09
+OJ 2016-03-09 12:00 more oranges | NASS forecast 71.0 vs before 69.0 | reacts 2016-03-09
+OJ 2016-04-12 12:00 more oranges | NASS forecast 76.0 vs before 71.0 | reacts 2016-04-12
+OJ 2016-05-10 12:00 more oranges | NASS forecast 81.1 vs before 76.0 | reacts 2016-05-10
+OJ 2016-06-10 12:00 more oranges | NASS forecast 81.4 vs before 81.1 | reacts 2016-06-10
+OJ 2016-07-12 12:00 more oranges | NASS forecast 81.5 vs before 81.4 | reacts 2016-07-12
+OJ 2016-09-02 01:30 landfall | Hermine  | reacts 2016-09-02
+OJ 2016-10-12 12:00 no kind | NASS forecast 70.0 vs before 81.5 | reacts 2016-10-12
+OJ 2016-11-09 12:00 more oranges | NASS forecast 72.0 vs before 70.0 | reacts 2016-11-09
+OJ 2016-12-09 12:00 no kind | NASS forecast 72.0 vs before 72.0 | reacts 2016-12-09
+OJ 2017-01-12 12:00 fewer oranges | NASS forecast 71.0 vs before 72.0 | reacts 2017-01-12
+OJ 2017-02-09 12:00 fewer oranges | NASS forecast 70.0 vs before 71.0 | reacts 2017-02-09
+OJ 2017-03-09 12:00 fewer oranges | NASS forecast 67.0 vs before 70.0 | reacts 2017-03-09
+OJ 2017-04-11 12:00 no kind | NASS forecast 67.0 vs before 67.0 | reacts 2017-04-11
+OJ 2017-05-10 12:00 more oranges | NASS forecast 68.0 vs before 67.0 | reacts 2017-05-10
+OJ 2017-06-09 12:00 more oranges | NASS forecast 68.5 vs before 68.0 | reacts 2017-06-09
+OJ 2017-07-12 12:00 more oranges | NASS forecast 68.7 vs before 68.5 | reacts 2017-07-12
+OJ 2017-09-10 09:00 landfall | Irma  | reacts 2017-09-11  LATER
+OJ 2017-10-12 12:00 fewer oranges | NASS forecast 54.0 vs before 68.7 | reacts 2017-10-12
+OJ 2017-11-09 12:00 fewer oranges | NASS forecast 50.0 vs before 54.0 | reacts 2017-11-09
+OJ 2017-12-12 12:00 fewer oranges | NASS forecast 46.0 vs before 50.0 | reacts 2017-12-12
+OJ 2018-01-12 12:00 no kind | NASS forecast 46.0 vs before 46.0 | reacts 2018-01-12
+OJ 2018-01-18 00:00 freeze | DE SOTO HARDEE HENDRY HIGHLANDS POLK  | reacts 2018-01-18
+OJ 2018-02-08 12:00 fewer oranges | NASS forecast 45.0 vs before 46.0 | reacts 2018-02-08
+OJ 2018-03-08 12:00 no kind | NASS forecast 45.0 vs before 45.0 | reacts 2018-03-08
+OJ 2018-04-10 12:00 no kind | NASS forecast 45.0 vs before 45.0 | reacts 2018-04-10
+OJ 2018-05-10 12:00 fewer oranges | NASS forecast 44.95 vs before 45.0 | reacts 2018-05-10
+OJ 2018-06-12 12:00 no kind | NASS forecast 44.95 vs before 44.95 | reacts 2018-06-12
+OJ 2018-07-12 12:00 no kind | NASS forecast 44.95 vs before 44.95 | reacts 2018-07-12
+OJ 2018-10-10 13:30 landfall | Michael  | reacts 2018-10-10
+OJ 2018-10-11 12:00 more oranges | NASS forecast 79.0 vs before 44.95 | reacts 2018-10-11
+OJ 2018-11-08 12:00 fewer oranges | NASS forecast 77.0 vs before 79.0 | reacts 2018-11-08
+OJ 2018-12-11 12:00 no kind | NASS forecast 77.0 vs before 77.0 | reacts 2018-12-11
+OJ 2019-02-08 12:00 no kind | NASS forecast 77.0 vs before 77.0 | reacts 2019-02-08
+OJ 2019-03-08 12:00 no kind | NASS forecast 77.0 vs before 77.0 | reacts 2019-03-08
+OJ 2019-04-09 12:00 fewer oranges | NASS forecast 76.5 vs before 77.0 | reacts 2019-04-09
+OJ 2019-05-10 12:00 fewer oranges | NASS forecast 72.4 vs before 76.5 | reacts 2019-05-10
+OJ 2019-06-11 12:00 fewer oranges | NASS forecast 71.4 vs before 72.4 | reacts 2019-06-11
+OJ 2019-07-11 12:00 more oranges | NASS forecast 71.6 vs before 71.4 | reacts 2019-07-11
+OJ 2019-10-10 12:00 more oranges | NASS forecast 74.0 vs before 71.6 | reacts 2019-10-10
+OJ 2019-11-08 12:00 no kind | NASS forecast 74.0 vs before 74.0 | reacts 2019-11-08
+OJ 2019-12-10 12:00 no kind | NASS forecast 74.0 vs before 74.0 | reacts 2019-12-10
+OJ 2020-01-10 12:00 no kind | NASS forecast 74.0 vs before 74.0 | reacts 2020-01-10
+OJ 2020-02-11 12:00 fewer oranges | NASS forecast 72.0 vs before 74.0 | reacts 2020-02-11
+OJ 2020-03-10 12:00 fewer oranges | NASS forecast 71.0 vs before 72.0 | reacts 2020-03-10
+OJ 2020-04-09 12:00 fewer oranges | NASS forecast 70.0 vs before 71.0 | reacts 2020-04-09
+OJ 2020-05-12 12:00 fewer oranges | NASS forecast 69.65 vs before 70.0 | reacts 2020-05-12
+OJ 2020-06-11 12:00 fewer oranges | NASS forecast 67.65 vs before 69.65 | reacts 2020-06-11
+OJ 2020-07-10 12:00 no kind | NASS forecast 67.65 vs before 67.65 | reacts 2020-07-10
+OJ 2020-10-09 12:00 fewer oranges | NASS forecast 57.0 vs before 67.65 | reacts 2020-10-09
+OJ 2020-11-10 12:00 no kind | NASS forecast 57.0 vs before 57.0 | reacts 2020-11-10
+OJ 2020-12-10 12:00 fewer oranges | NASS forecast 56.0 vs before 57.0 | reacts 2020-12-10
+OJ 2021-01-12 12:00 fewer oranges | NASS forecast 54.0 vs before 56.0 | reacts 2021-01-12
+OJ 2021-02-04 04:00 freeze | HENDRY  | reacts 2021-02-04
+OJ 2021-02-09 12:00 more oranges | NASS forecast 56.0 vs before 54.0 | reacts 2021-02-09
+OJ 2021-03-09 12:00 fewer oranges | NASS forecast 55.5 vs before 56.0 | reacts 2021-03-09
+OJ 2021-04-09 12:00 fewer oranges | NASS forecast 51.7 vs before 55.5 | reacts 2021-04-09
+OJ 2021-05-12 12:00 no kind | NASS forecast 51.7 vs before 51.7 | reacts 2021-05-12
+OJ 2021-06-10 12:00 more oranges | NASS forecast 52.7 vs before 51.7 | reacts 2021-06-10
+OJ 2021-07-12 12:00 more oranges | NASS forecast 52.8 vs before 52.7 | reacts 2021-07-12
+OJ 2021-10-12 12:00 fewer oranges | NASS forecast 47.0 vs before 52.8 | reacts 2021-10-12
+OJ 2021-11-09 12:00 no kind | NASS forecast 47.0 vs before 47.0 | reacts 2021-11-09
+OJ 2021-12-09 12:00 fewer oranges | NASS forecast 46.0 vs before 47.0 | reacts 2021-12-09
+OJ 2022-01-12 12:00 fewer oranges | NASS forecast 44.5 vs before 46.0 | reacts 2022-01-12
+OJ 2022-01-30 02:00 freeze | HENDRY  | reacts 2022-01-31  LATER
+OJ 2022-02-09 12:00 fewer oranges | NASS forecast 43.5 vs before 44.5 | reacts 2022-02-09
+OJ 2022-03-09 12:00 fewer oranges | NASS forecast 41.2 vs before 43.5 | reacts 2022-03-09
+OJ 2022-04-08 12:00 fewer oranges | NASS forecast 38.2 vs before 41.2 | reacts 2022-04-08
+OJ 2022-05-12 12:00 more oranges | NASS forecast 40.2 vs before 38.2 | reacts 2022-05-12
+OJ 2022-06-10 12:00 more oranges | NASS forecast 40.7 vs before 40.2 | reacts 2022-06-10
+OJ 2022-07-12 12:00 more oranges | NASS forecast 40.95 vs before 40.7 | reacts 2022-07-12
+OJ 2022-09-27 22:00 landfall | Ian  | reacts 2022-09-28  LATER
+OJ 2022-10-12 12:00 fewer oranges | NASS forecast 28.0 vs before 40.95 | reacts 2022-10-12
+OJ 2022-11-09 12:00 no kind | NASS forecast 28.0 vs before 28.0 | reacts 2022-11-09
+OJ 2022-11-10 02:45 landfall | Nicole  | reacts 2022-11-10
+OJ 2022-12-09 12:00 fewer oranges | NASS forecast 20.0 vs before 28.0 | reacts 2022-12-09
+OJ 2023-01-12 12:00 fewer oranges | NASS forecast 18.0 vs before 20.0 | reacts 2023-01-12
+OJ 2023-02-08 12:00 fewer oranges | NASS forecast 16.0 vs before 18.0 | reacts 2023-02-08
+OJ 2023-03-08 12:00 more oranges | NASS forecast 16.1 vs before 16.0 | reacts 2023-03-08
+OJ 2023-04-11 12:00 no kind | NASS forecast 16.1 vs before 16.1 | reacts 2023-04-11
+OJ 2023-05-12 12:00 fewer oranges | NASS forecast 15.65 vs before 16.1 | reacts 2023-05-12
+OJ 2023-06-09 12:00 more oranges | NASS forecast 15.75 vs before 15.65 | reacts 2023-06-09
+OJ 2023-07-12 12:00 more oranges | NASS forecast 15.85 vs before 15.75 | reacts 2023-07-12
+OJ 2023-08-30 07:45 landfall | Idalia  | reacts 2023-08-30
+OJ 2023-10-12 12:00 more oranges | NASS forecast 20.5 vs before 15.85 | reacts 2023-10-12
+OJ 2023-11-09 12:00 no kind | NASS forecast 20.5 vs before 20.5 | reacts 2023-11-09
+OJ 2023-12-08 12:00 no kind | NASS forecast 20.5 vs before 20.5 | reacts 2023-12-08
+OJ 2024-01-12 12:00 no kind | NASS forecast 20.5 vs before 20.5 | reacts 2024-01-12
+OJ 2024-02-08 12:00 fewer oranges | NASS forecast 19.8 vs before 20.5 | reacts 2024-02-08
+OJ 2024-03-08 12:00 no kind | NASS forecast 19.8 vs before 19.8 | reacts 2024-03-08
+OJ 2024-04-11 12:00 fewer oranges | NASS forecast 18.8 vs before 19.8 | reacts 2024-04-11
+OJ 2024-05-10 12:00 fewer oranges | NASS forecast 17.8 vs before 18.8 | reacts 2024-05-10
+OJ 2024-06-12 12:00 more oranges | NASS forecast 17.86 vs before 17.8 | reacts 2024-06-12
+OJ 2024-07-12 12:00 more oranges | NASS forecast 17.96 vs before 17.86 | reacts 2024-07-12
+OJ 2024-08-05 07:00 landfall | Debby  | reacts 2024-08-05
+OJ 2024-09-26 23:10 landfall | Helene  | reacts 2024-09-27  LATER
+OJ 2024-10-09 20:30 landfall | Milton  | reacts 2024-10-10  LATER
+OJ 2024-10-11 12:00 fewer oranges | NASS forecast 15.0 vs before 17.96 | reacts 2024-10-11
+OJ 2024-12-10 12:00 fewer oranges | NASS forecast 12.0 vs before 15.0 | reacts 2024-12-10
+OJ 2025-01-10 12:00 no kind | NASS forecast 12.0 vs before 12.0 | reacts 2025-01-10
+OJ 2025-02-11 12:00 fewer oranges | NASS forecast 11.5 vs before 12.0 | reacts 2025-02-11
+OJ 2025-03-11 12:00 more oranges | NASS forecast 11.6 vs before 11.5 | reacts 2025-03-11
+OJ 2025-04-10 12:00 no kind | NASS forecast 11.6 vs before 11.6 | reacts 2025-04-10
+OJ 2025-05-12 12:00 more oranges | NASS forecast 11.63 vs before 11.6 | reacts 2025-05-12
+OJ 2025-06-12 12:00 more oranges | NASS forecast 12.0 vs before 11.63 | reacts 2025-06-12
+OJ 2025-07-11 12:00 more oranges | NASS forecast 12.15 vs before 12.0 | reacts 2025-07-11
+OJ 2026-01-12 12:00 fewer oranges | NASS forecast 12.0 vs before 12.15 | reacts 2026-01-12
+OJ 2026-02-01 00:00 freeze | HENDRY  | reacts 2026-02-02  LATER
+OJ 2026-04-09 12:00 more oranges | NASS forecast 12.2 vs before 12.0 | reacts 2026-04-09
+OJ 2026-07-10 12:00 more oranges | NASS forecast 12.92 vs before 12.2 | reacts 2026-07-10
+OJ 2026-10-09 12:00 fewer oranges | NASS forecast 10.0 vs before 12.92 | reacts 2026-10-09
+SB 2007-11-19 12:00 more sugar | USDA sugar report 167.100 vs before 163.300 | reacts 2007-11-19
+SB 2008-05-15 12:00 less sugar | USDA sugar report 161.700 vs before 167.100 | reacts 2008-05-15
+SB 2008-11-17 12:00 less sugar | USDA sugar report 158.781 vs before 161.700 | reacts 2008-11-17
+SB 2009-05-21 12:00 more sugar | USDA sugar report 159.924 vs before 158.781 | reacts 2009-05-21
+SB 2009-11-19 12:00 less sugar | USDA sugar report 153.527 vs before 159.924 | reacts 2009-11-19
+SB 2010-05-21 12:00 more sugar | USDA sugar report 163.836 vs before 153.527 | reacts 2010-05-21
+SB 2011-05-23 12:00 more sugar | USDA sugar report 168.482 vs before 163.836 | reacts 2011-05-23
+SB 2011-11-17 12:00 less sugar | USDA sugar report 168.247 vs before 168.482 | reacts 2011-11-17
+SB 2012-05-24 12:00 more sugar | USDA sugar report 174.453 vs before 168.247 | reacts 2012-05-24
+SB 2012-11-20 12:00 less sugar | USDA sugar report 172.310 vs before 174.453 | reacts 2012-11-20
+SB 2013-05-23 12:00 more sugar | USDA sugar report 174.853 vs before 172.310 | reacts 2013-05-23
+SB 2013-11-21 12:00 less sugar | USDA sugar report 174.826 vs before 174.853 | reacts 2013-11-21
+SB 2014-05-22 12:00 more sugar | USDA sugar report 175.589 vs before 174.826 | reacts 2014-05-22
+SB 2014-11-20 12:00 less sugar | USDA sugar report 172.458 vs before 175.589 | reacts 2014-11-20
+SB 2015-05-21 12:00 more sugar | USDA sugar report 173.405 vs before 172.458 | reacts 2015-05-21
+SB 2015-11-19 12:00 less sugar | USDA sugar report 172.146 vs before 173.405 | reacts 2015-11-19
+SB 2016-05-19 12:00 less sugar | USDA sugar report 169.331 vs before 172.146 | reacts 2016-05-19
+SB 2016-11-17 12:00 more sugar | USDA sugar report 170.941 vs before 169.331 | reacts 2016-11-17
+SB 2017-05-18 12:00 more sugar | USDA sugar report 179.636 vs before 170.941 | reacts 2017-05-18
+SB 2017-11-17 12:00 more sugar | USDA sugar report 184.949 vs before 179.636 | reacts 2017-11-17
+SB 2018-05-24 12:00 more sugar | USDA sugar report 188.251 vs before 184.949 | reacts 2018-05-24
+SB 2018-11-20 12:00 less sugar | USDA sugar report 185.886 vs before 188.251 | reacts 2018-11-20
+SB 2019-05-23 12:00 less sugar | USDA sugar report 180.734 vs before 185.886 | reacts 2019-05-23
+SB 2019-11-21 12:00 less sugar | USDA sugar report 174.140 vs before 180.734 | reacts 2019-11-21
+SB 2020-05-21 12:00 more sugar | USDA sugar report 188.077 vs before 174.140 | reacts 2020-05-21
+SB 2020-11-24 12:00 less sugar | USDA sugar report 181.866 vs before 188.077 | reacts 2020-11-24
+SB 2021-05-25 12:00 more sugar | USDA sugar report 185.537 vs before 181.866 | reacts 2021-05-25
+SB 2021-11-18 12:00 less sugar | USDA sugar report 181.082 vs before 185.537 | reacts 2021-11-18
+SB 2022-05-26 12:00 more sugar | USDA sugar report 182.891 vs before 181.082 | reacts 2022-05-26
+SB 2022-11-22 12:00 more sugar | USDA sugar report 183.150 vs before 182.891 | reacts 2022-11-22
+SB 2023-05-25 12:00 more sugar | USDA sugar report 187.881 vs before 183.150 | reacts 2023-05-25
+SB 2023-11-21 12:00 less sugar | USDA sugar report 183.461 vs before 187.881 | reacts 2023-11-21
+SB 2024-05-23 12:00 more sugar | USDA sugar report 186.024 vs before 183.461 | reacts 2024-05-23
+SB 2024-11-21 12:00 more sugar | USDA sugar report 186.619 vs before 186.024 | reacts 2024-11-21
+SB 2025-05-22 12:00 more sugar | USDA sugar report 189.318 vs before 186.619 | reacts 2025-05-22
+SB 2026-05-28 12:00 less sugar | USDA sugar report 184.854 vs before 189.318 | reacts 2026-05-28
+SB 2026-11-17 12:00 less sugar | USDA sugar report 178.083 vs before 184.854 | reacts 2026-11-17
+events reacting on a later day than their own, inside the series: 24
+
+-- not judged: the sugar cells with each circular at 15:00 New York, after sugar's 13:00 close --
+kind       span   market        n  up same down  out/hole  base up/same/down  answer          chance  placebo  roll  walk-forward
+less sugar day    SB            17   7    3    7      0/0  0.33/0.33/0.34     can't say       0.5709  -           0  0: 0 right, too few
+more sugar day    SB            20   4   11    5      0/0  0.33/0.33/0.34     can't say       0.0377  -           0  0: 0 right, too few
+less sugar week   SB            17   5    3    9      0/0  0.32/0.33/0.34     can't say       0.2520  -           0  0: 0 right, too few
+more sugar week   SB            19   2   11    6      0/1  0.32/0.33/0.35     can't say       0.0241  -           0  0: 0 right, too few
+by chance: about 0.1 answers on all history, 0.0 holds walk-forward
+
+-- the share of forecast weeks a roll leaves out (counted + overlap + hole + roll) --
+fewer oranges: 32 of 100
+more oranges: 30 of 62
+day of month: NASS forecasts median 10.0, orange juice roll days median 11
+# softs_lists.py
+"""Step 90, step 2: every event with its kind and source numbers and its reaction day; the sugar
+cells with the circulars read after the close, not judged; the roll shares and NASS's days."""
+import csv, sys
+from datetime import datetime, time
+from pathlib import Path
+from statistics import median
+from fortuneteller import sources, study
+from fortuneteller.__main__ import describe_softs
+
+seed, raw = Path(sys.argv[1]), sys.argv[2]
+closes = {f: sources.parse_daily_bars(open(f"{raw}/{s.ticker}.json", "rb").read()) for f, s in study.SOFT_SERIES.items()}
+events = study.soft_events(seed)
+oranges = {r["day"]: r for r in csv.DictReader(open(seed / study.ORANGE_FORECASTS))}
+sugar = {d.isoformat(): (now, then) for d, now, then in study.sugar_forecasts(
+    [(datetime.fromisoformat(r["day"]).date(), r["marketing_year"], float(r["production_mmt"]))
+     for r in csv.DictReader(open(seed / study.SUGAR_REPORTS))])}
+print("-- every event: moment (New York), kind, source, numbers; reaction day; LATER when after its own day --")
+later = 0
+for future, listed in events.items():
+    series = study.SOFT_SERIES[future]
+    days = {b.day for b in closes[future]}
+    prev = None
+    for at, kind, word in listed:
+        local = at.astimezone(study.NEW_YORK)
+        react = study.first_close_after(at, series)
+        while react not in days and react <= closes[future][-1].day:
+            react = react.fromordinal(react.toordinal() + 1)
+        key = local.date().isoformat()
+        nums = ""
+        if word == "NASS forecast":
+            nums = f"{oranges[key]['forecast_mboxes']} vs before {prev}"
+            prev = oranges[key]["forecast_mboxes"]
+        elif word == "USDA sugar report":
+            nums = "%.3f vs before %.3f" % sugar[key]
+        flag = ""
+        if react > closes[future][-1].day or local.date() < closes[future][0].day:
+            flag = "  (outside the series)"
+        elif react != local.date():
+            flag = "  LATER"; later += 1
+        print(f"{future} {local:%Y-%m-%d %H:%M} {kind or 'no kind'} | {word} {nums} | reacts {react}{flag}")
+print(f"events reacting on a later day than their own, inside the series: {later}")
+print()
+print("-- not judged: the sugar cells with each circular at 15:00 New York, after sugar's 13:00 close --")
+late = {"OJ": events["OJ"], "SB": [(datetime.combine(at.astimezone(study.NEW_YORK).date(), time(15, 0), study.NEW_YORK), k, w) for at, k, w in events["SB"]]}
+cells = [c for c in study.follow_softs(late, closes) if c.future == "SB"]
+print("\n".join(describe_softs({"SB": late["SB"]}, cells)[1:]))
+print()
+print("-- the share of forecast weeks a roll leaves out (counted + overlap + hole + roll) --")
+for c in study.follow_softs(events, closes):
+    if c.span == "week" and c.kind in (study.FEWER_ORANGES, study.MORE_ORANGES):
+        n = sum(c.follow.counts.values()) + c.follow.overlapped + c.follow.holes + c.rolled
+        print(f"{c.kind}: {c.rolled} of {n}")
+oj = [b.day for b in closes["OJ"]]
+rolls = sorted(study.roll_days("OJ", oj))
+nass = [datetime.fromisoformat(d).date() for d in oranges]
+print(f"day of month: NASS forecasts median {median(d.day for d in nass)}, orange juice roll days median {median(d.day for d in rolls)}")
+
+-- the orange seed: amendment 8's table figures replace the one-decimal headlines in the copying notes' first CSV (section 11), for the 15 releases listed there, e.g. 2026-07-10 12.92, not 12.9; the duplicate 2019-02-08 file (cit0119) is dropped --
