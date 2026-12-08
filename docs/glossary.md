@@ -1057,3 +1057,12 @@ Terms are grouped by what they are about, alphabetical within each group.
   with up to 10%, usually a few cents cheaper.
 - **CC BY 4.0** — *added 2026-12-08* ([step 92](steps/germany-pump-today.md)): a licence that lets
   anyone reuse data as long as the source is credited.
+- **Item 2.05** — *added 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)): the 8-K item
+  a US-listed company files within four business days of committing to an exit or disposal plan,
+  such as cutting jobs or closing a site, when it expects material costs; in use since 2004-08-23.
+- **Unemployment rate (`UNRATE`)** — *added 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)):
+  the share of the US labour force without a job and looking for one, from BLS's monthly survey of
+  households in the week holding the 12th, seasonally adjusted; FRED's `UNRATE`.
+- **More / usual / fewer (layoff filings)** — *added 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)):
+  a month's kind by its Item 2.05 8-Ks against the same month a year earlier: at least 1.25
+  times, at most 0.8 times, or between.
