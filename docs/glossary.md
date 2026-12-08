@@ -93,6 +93,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   on that market and counts it in its `out/hole` column ([what follows](steps/what-follows.md)).
   An event before a market's first close, or after its last, is in neither column: none of
   Alcoa's 16 reports before Howmet's closes start (2016-11-01) is counted (the owner, 2026-11-20).
+  *Amended 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)): on a monthly series, a
+  span over a month with no reading.
 - **Yearly test** — *added 2026-12-03* ([step 74](steps/china-food-basket.md)): step 65's test
   over the year ([the food basket](steps/food-basket.md)). Each span of the *yearly grid* is
   *called* up or down by the way more earlier spans went; a *tie* calls nothing, an *unchanged*
@@ -438,6 +440,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   move is measured: a day, a week (5 closes), a month (21), a quarter (63) or a year (252).
   *Amended 2026-12-05* ([step 84](steps/mortgage-after-fed.md)): on a weekly series, a week,
   month, quarter and year are 1, 4, 13 and 52 readings.
+  *Amended 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)): on a monthly series, a
+  month, quarter and year are 1, 3 and 12 readings.
 - **Average price (BLS)** — *added 2026-11-30* ([food basket](steps/food-basket.md)): the US
   city average price of one item in shops, such as a dozen eggs or a pound of white bread, that
   the Bureau of Labor Statistics publishes monthly with CPI; FRED's series `APU0000…`.
@@ -615,6 +619,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   10 later, or a span's length if longer), so an answer the period alone would give is caught
   ([what follows](steps/what-follows.md)). *Amended 2026-12-06*: on a weekly series, 2 readings
   ([step 84](steps/mortgage-after-fed.md), [step 85](steps/pump-after-opec.md)).
+  *Amended 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)): on a monthly series, 1
+  reading, or the span's length if longer, not skipped when it lands on another month's key.
 - **Open link** — in rung 2, an event × market link allowed to predict at a release because it
   passes the surprise test on earlier releases; a closed link stays silent.
 - **Payroll model** — the jobs report's free forecast, the `payroll_model` expectation source
@@ -1003,6 +1009,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   series, the first reading dated after an event's day; its spans run from it, as a daily
   market's run from its close before. *Amended 2026-12-06* ([step 85](steps/pump-after-opec.md)):
   for OPEC+, the first reading dated after Brent's reaction close's day, after the kind is known.
+  *Amended 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)): for layoff filings, the
+  rate for the month before the filings' month.
 - **Saying** — *added 2026-12-05* ([step 83](steps/market-sayings.md)): an old market saying
   graded on the S&P 500's closes each year: the *Santa Claus rally* (the last 5 trading days of
   December and the first 2 of January rise), the *January barometer* (February to December goes
