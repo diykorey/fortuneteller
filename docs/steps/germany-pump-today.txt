@@ -277,3 +277,54 @@ The words the owner approved, 2026-12-08, as filled with this morning's file:
   CC BY 4.0).
 With a fuel short of stations, its cell shows "—" and the read line adds "A dash means fewer than
 10 open stations sold that fuel."
+
+== 10. The job's first run, 2026-12-08 ==
+$ systemctl --user show fortuneteller-release-day.service -p ExecMainStartTimestamp -p ExecMainExitTimestamp -p Result -p ExecMainStatus
+ExecMainStartTimestamp=Tue 2026-12-08 15:30:05 EET
+ExecMainExitTimestamp=Tue 2026-12-08 16:17:20 EET
+Result=success
+ExecMainStatus=0
+No release was due on 2026-12-08 (the scoreboard's next is CPI and claims on 2026-12-10), so no
+call was logged; data/calls.csv has no row for the day.
+$ gh pr view 619 --json title,createdAt,mergedAt,files
+German pump prices on 2026-12-08; opened 13:58:39Z, merged by the job 14:17:16Z on passing
+checks; files docs/predicts/pump-today.csv, docs/predicts/index.html, docs/scoreboard/data.json,
+docs/scoreboard/index.html. No earlier pump-* pull request was open to close; the run succeeded, so no failure popup was due.
+$ cat docs/predicts/pump-today.csv   (main after #619)
+place,fuel,price,stations,read
+Berlin,e5,2.029,35,2026-12-08T14:30+01:00
+Berlin,e10,1.969,35,2026-12-08T14:30+01:00
+Berlin,diesel,2.099,35,2026-12-08T14:30+01:00
+Hamburg,e5,1.909,44,2026-12-08T14:31+01:00
+Hamburg,e10,1.869,41,2026-12-08T14:31+01:00
+Hamburg,diesel,1.959,44,2026-12-08T14:31+01:00
+Munich,e5,1.929,50,2026-12-08T14:32+01:00
+Munich,e10,1.864,46,2026-12-08T14:32+01:00
+Munich,diesel,2.174,50,2026-12-08T14:32+01:00
+Cologne,e5,2.049,41,2026-12-08T14:33+01:00
+Cologne,e10,1.989,40,2026-12-08T14:33+01:00
+Cologne,diesel,2.189,41,2026-12-08T14:33+01:00
+Frankfurt,e5,2.009,31,2026-12-08T14:34+01:00
+Frankfurt,e10,1.949,31,2026-12-08T14:34+01:00
+Frankfurt,diesel,2.209,31,2026-12-08T14:34+01:00
+
+Read one city a minute from 14:30 to 14:34 German time, the hour the owner chose. Against the
+morning read of section 2 and the Bulletin of 2026-11-30 (E5 1.927, diesel 2.105):
+  Berlin    e5     2.029  morning 1.779  +25.0 ct  against the Bulletin +10.2 ct
+  Berlin    e10    1.969  morning 1.719  +25.0 ct
+  Berlin    diesel 2.099  morning 1.999  +10.0 ct  against the Bulletin  -0.6 ct
+  Hamburg   e5     1.909  morning 1.879   +3.0 ct  against the Bulletin  -1.8 ct
+  Hamburg   e10    1.869  morning 1.819   +5.0 ct
+  Hamburg   diesel 1.959  morning 1.889   +7.0 ct  against the Bulletin -14.6 ct
+  Munich    e5     1.929  morning 1.809  +12.0 ct  against the Bulletin  +0.2 ct
+  Munich    e10    1.864  morning 1.749  +11.5 ct
+  Munich    diesel 2.174  morning 2.054  +12.0 ct  against the Bulletin  +6.9 ct
+  Cologne   e5     2.049  morning 1.829  +22.0 ct  against the Bulletin +12.2 ct
+  Cologne   e10    1.989  morning 1.769  +22.0 ct
+  Cologne   diesel 2.189  morning 1.989  +20.0 ct  against the Bulletin  +8.4 ct
+  Frankfurt e5     2.009  morning 1.809  +20.0 ct  against the Bulletin  +8.2 ct
+  Frankfurt e10    1.949  morning 1.749  +20.0 ct
+  Frankfurt diesel 2.209  morning 2.009  +20.0 ct  against the Bulletin +10.4 ct
+Every price is higher than at 09:17-09:21, by 3.0 to 25.0 cents; 1 of the 10 E5 and diesel
+medians sits over 10 cents below the Bulletin, against 6 of 10 in the morning. On this day the gap to
+the Bulletin in section 5 changed with the hour of the read, not only with the Bulletin's age.

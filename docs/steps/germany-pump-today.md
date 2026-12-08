@@ -163,5 +163,8 @@ section 9).
   sample of five city centres; its unclear points were fixed, and a second fresh reader, given
   the fixed words, answered the same four questions right.
 - **The owner: approved** the words, printed in full; they are in section 9.
-- **The first run by the job,** due at 08:30 New York today, is reported in section 10 before
-  this is merged.
+- **The first run by the job,** 2026-12-08 (section 10): it read the five places from 14:30 to
+  14:34 German time and opened and merged its own pull request, #619, on passing checks; no
+  release was due that day, so no call was logged. Every price was 3 to 25 cents above the
+  morning read, and 1 of 10 E5 and diesel medians sat over 10 cents below the Bulletin, against
+  6 of 10 in the morning: step 1's gap to the Bulletin changed with the hour of the read.
