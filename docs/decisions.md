@@ -11,6 +11,17 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-08: Big sports events, matches then hosting, by the owner
+
+**What:** the sixth domain goes as two steps, the matches first (step 94), then hosting the
+Olympics and the World Cup (step 95), chosen over either alone or skipping it. The matches are
+national teams' games in soccer (the World Cup and the European Championship), ice hockey,
+basketball and baseball, each against its country's main index the day after; American football,
+which has no national team, as the S&P 500 on the Monday after the Super Bowl and Canada's TSX
+after each game a Canadian team plays a US one in an NHL, NBA or MLB final, chosen over the Super
+Bowl alone or leaving it out. **Why:** the owner asked for the five sports. **Retires:** nothing.
+**Where:** [step 94](steps/sports-results.md).
+
 ## 2026-12-08: Layoff news from companies' own filings, by the owner
 
 **What:** the fifth domain, the unemployment rate after layoff news, reads layoff news as US
