@@ -1,0 +1,177 @@
+Step 92, German pump prices today, from Tankerkönig: evidence (docs/steps/germany-pump-today.md)
+
+== 1. The live run, 2026-12-08 ==
+$ uv run fortuneteller pump-today --save docs/steps/germany-pump-today-replies
+pump-today: Berlin e5 1.779 over 35 open stations
+pump-today: Berlin e10 1.719 over 35 open stations
+pump-today: Berlin diesel 1.999 over 35 open stations
+pump-today: Hamburg e5 1.879 over 45 open stations
+pump-today: Hamburg e10 1.819 over 42 open stations
+pump-today: Hamburg diesel 1.889 over 45 open stations
+pump-today: Munich e5 1.809 over 50 open stations
+pump-today: Munich e10 1.749 over 46 open stations
+pump-today: Munich diesel 2.054 over 50 open stations
+pump-today: Cologne e5 1.829 over 41 open stations
+pump-today: Cologne e10 1.769 over 40 open stations
+pump-today: Cologne diesel 1.989 over 41 open stations
+pump-today: Frankfurt e5 1.809 over 31 open stations
+pump-today: Frankfurt e10 1.749 over 31 open stations
+pump-today: Frankfurt diesel 2.009 over 31 open stations
+pump-today: written to docs/predicts/pump-today.csv
+Started 08:17:42Z, ended 08:21:49Z: five requests, 61 s apart, 09:17 to 09:21 German time.
+The saved replies are docs/steps/germany-pump-today-replies/<place>.json; none holds the key
+(grep -F for it over the five replies and the CSV finds no file).
+A first run at 08:13Z, before Berlin's and Hamburg's centres were corrected to OpenStreetMap's
+(section 4), gave the same fifteen medians but Berlin's station count, 39, not 35.
+
+== 2. The CSV ==
+$ cat docs/predicts/pump-today.csv
+place,fuel,price,stations,read
+Berlin,e5,1.779,35,2026-12-08T09:17+01:00
+Berlin,e10,1.719,35,2026-12-08T09:17+01:00
+Berlin,diesel,1.999,35,2026-12-08T09:17+01:00
+Hamburg,e5,1.879,45,2026-12-08T09:18+01:00
+Hamburg,e10,1.819,42,2026-12-08T09:18+01:00
+Hamburg,diesel,1.889,45,2026-12-08T09:18+01:00
+Munich,e5,1.809,50,2026-12-08T09:19+01:00
+Munich,e10,1.749,46,2026-12-08T09:19+01:00
+Munich,diesel,2.054,50,2026-12-08T09:19+01:00
+Cologne,e5,1.829,41,2026-12-08T09:20+01:00
+Cologne,e10,1.769,40,2026-12-08T09:20+01:00
+Cologne,diesel,1.989,41,2026-12-08T09:20+01:00
+Frankfurt,e5,1.809,31,2026-12-08T09:21+01:00
+Frankfurt,e10,1.749,31,2026-12-08T09:21+01:00
+Frankfurt,diesel,2.009,31,2026-12-08T09:21+01:00
+
+== 3. The recount, by its own code, from the saved replies ==
+$ python -I recount.py docs/steps/germany-pump-today-replies
+place,fuel,price,stations
+Berlin,e5,1.779,35
+Berlin,e10,1.719,35
+Berlin,diesel,1.999,35
+Hamburg,e5,1.879,45
+Hamburg,e10,1.819,42
+Hamburg,diesel,1.889,45
+Munich,e5,1.809,50
+Munich,e10,1.749,46
+Munich,diesel,2.054,50
+Cologne,e5,1.829,41
+Cologne,e10,1.769,40
+Cologne,diesel,1.989,41
+Frankfurt,e5,1.809,31
+Frankfurt,e10,1.749,31
+Frankfurt,diesel,2.009,31
+
+Berlin: E10 1.719 below E5 1.779: True; 35 stations, open 35, farthest 5 km; nearest 1.7 km in 'Berlin', its own city: True
+Hamburg: E10 1.819 below E5 1.879: True; 45 stations, open 45, farthest 4.9 km; nearest 0.8 km in 'Hamburg', its own city: True
+Munich: E10 1.749 below E5 1.809: True; 50 stations, open 50, farthest 4.9 km; nearest 0.6 km in 'München', its own city: True
+Cologne: E10 1.769 below E5 1.829: True; 41 stations, open 41, farthest 5 km; nearest 0.8 km in 'Koeln', its own city: True
+Frankfurt: E10 1.749 below E5 1.809: True; 31 stations, open 31, farthest 5 km; nearest 1.3 km in 'Frankfurt', its own city: True
+
+$ cut -d, -f1-4 docs/predicts/pump-today.csv | diff - <(the recount's first 16 lines)
+(nothing printed)
+
+The recount reads each price in tenths of a cent as a whole number, takes the middle one or the
+two middle ones, and halves their sum rounding half up; it shares no code with study.py. Its
+source:
+
+    """Step 92's recount: each place's medians from the saved replies, by its own code, in the
+    CSV's format but for the read time; then the checks of the reply itself.
+
+    Usage: python -I recount.py REPLIES_DIR
+    """
+
+    import json
+    import sys
+    from pathlib import Path
+
+    PLACES = {
+        "Berlin": "Berlin",
+        "Hamburg": "Hamburg",
+        "Munich": "München",
+        "Cologne": "Koeln",  # Tankerkönig spells it without the umlaut
+        "Frankfurt": "Frankfurt",
+    }
+    FUELS = ("e5", "e10", "diesel")
+
+
+    def milli(v: float) -> int:
+        return round(v * 1000)
+
+
+    def median_milli(values: list[int]) -> str:
+        s = sorted(values)
+        n = len(s)
+        if n < 10:
+            return ""
+        twice = s[(n - 1) // 2] + s[n // 2]  # twice the median, in tenths of a cent
+        m = twice // 2 + (twice % 2)  # half up
+        return f"{m // 1000}.{m % 1000:03d}"
+
+
+    def main(folder: Path) -> None:
+        print("place,fuel,price,stations")
+        checks = []
+        for place, local in PLACES.items():
+            reply = json.loads((folder / f"{place}.json").read_text())
+            stations = reply["stations"]
+            meds = {}
+            for fuel in FUELS:
+                vals = [
+                    milli(s[fuel])
+                    for s in stations
+                    if s["isOpen"] is True and type(s[fuel]) in (int, float) and s[fuel] > 0
+                ]
+                meds[fuel] = median_milli(vals)
+                print(f"{place},{fuel},{meds[fuel]},{len(vals)}")
+            far = max(s["dist"] for s in stations)
+            nearest = min(stations, key=lambda s: s["dist"])
+            checks.append(
+                f"{place}: E10 {meds['e10']} below E5 {meds['e5']}: "
+                f"{bool(meds['e10'] and meds['e5'] and meds['e10'] < meds['e5'])}; "
+                f"{len(stations)} stations, open {sum(s['isOpen'] is True for s in stations)}, "
+                f"farthest {far} km; nearest {nearest['dist']} km in {nearest['place']!r}, "
+                f"its own city: {local.lower() in str(nearest['place']).lower()}"
+            )
+        print()
+        print("\n".join(checks))
+
+
+    if __name__ == "__main__":
+        main(Path(sys.argv[1]))
+
+== 4. The checks of the reply itself ==
+E10 below E5 in every place, and every station within 5 km: section 3's last five lines. The nearest
+station lies in its own city in each (Tankerkönig spells Köln 'Koeln').
+
+The centres, from OpenStreetMap's Nominatim (search city=<name>, country=Germany), 2026-12-08:
+  Berlin             52.5173885, 13.3951309   relation 62422
+  Hamburg            53.5501721, 10.0013165   relation 62782
+  München            48.1371079, 11.5753822   relation 62428
+  Köln               50.9383610,  6.9599740   relation 62578
+  Frankfurt am Main  50.1106444,  8.6820917   relation 62400
+study.PUMP_PLACES holds these five pairs.
+
+One station a place, the nearest, against its page on tankerkoenig.de/tankstelle/<id>, read
+08:15Z to 08:24Z (E5 / E10 / diesel, euros a litre):
+  place      station                                         reply                page
+  Berlin     Shell, Oranienstr. 138, 10969 Berlin            1.789 / 1.729 / 1.989  1.789 / 1.729 / 1.989
+  Hamburg    star, Baumeisterstraße 4, 20099 Hamburg         1.809 / 1.749 / 1.879  1.809 / 1.749 / 1.879
+  Munich     BK, Baader Str. 6, 80469 München                1.799 / 1.739 / 2.069  1.799 / 1.739 / 2.069
+  Cologne    TotalEnergies, Holzmarkt 49, 50676 Köln         1.829 / 1.769 / 1.979  1.829 / 1.769 / 1.979
+  Frankfurt  Aral, Hanauer Landstraße 34-40, 60314 Frankfurt 1.809 / 1.749 / 2.009  1.809 / 1.749 / 2.009
+Each name, address and price matches; E5, E10 and diesel are read from the fields so named.
+
+== 5. Against the Bulletin ==
+The latest Monday in data/seed/de_pump.csv, 2026-11-30, with taxes: Euro-super 95 1,927 and diesel
+2,105 euros per 1,000 litres, so 1.927 and 2.105 a litre. Gap, in cents a litre (median minus
+Bulletin):
+  place      E5      diesel
+  Berlin     -14.8   -10.6
+  Hamburg     -4.8   -21.6
+  Munich     -11.8    -5.1
+  Cologne     -9.8   -11.6
+  Frankfurt  -11.8    -9.6
+Outside 10 cents: 6 of 10, Berlin e5, Berlin diesel, Hamburg diesel, Munich e5, Cologne diesel, Frankfurt e5.
+Every median is below the Bulletin. Tankerkönig's home page the same morning gave Germany's middle
+price as E5 1.839 and diesel 2.029 (data of 08.12. 05:01), each down 3 cents on the day before.
