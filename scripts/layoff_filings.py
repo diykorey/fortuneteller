@@ -93,7 +93,9 @@ def main(command: str, folder: Path) -> None:
         rows.extend(filings)
     if command == "seed":
         with SEED.open("w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=["accession", "file_date", "cik"])
+            writer = csv.DictWriter(
+                handle, fieldnames=["accession", "file_date", "cik"], lineterminator="\n"
+            )
             writer.writeheader()
             writer.writerows(sorted(rows, key=lambda r: (r["file_date"], r["accession"])))
         print(f"{len(rows)} filings written to {SEED}")
