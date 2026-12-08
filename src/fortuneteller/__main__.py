@@ -983,6 +983,53 @@ OFGEM_GUESS_COLUMNS = (
 )
 
 
+# Step 92 (docs/steps/germany-pump-today.md): today's pump prices near five German city centres.
+PUMP_TODAY_COLUMNS = ("place", "fuel", "price", "stations", "read")
+# Tankerkönig's terms allow about one request a minute.
+PUMP_WAIT_S = 61
+
+
+def _pump_today(args: argparse.Namespace) -> int:
+    """Asks Tankerkönig for the stations near each place, a minute apart, and writes each fuel's
+    median over the open ones to docs/predicts/pump-today.csv; --replies reads saved replies."""
+    key = os.environ.get("FT_TANKERKOENIG_API_KEY", "")
+    if args.replies is None and not key:
+        print("pump-today: FT_TANKERKOENIG_API_KEY is not set", file=sys.stderr)
+        return 1
+    rows = []
+    for i, (place, lat, lng) in enumerate(study.PUMP_PLACES):
+        if args.replies is not None:
+            body = (args.replies / f"{place}.json").read_bytes()
+        else:
+            if i:
+                _sleep(PUMP_WAIT_S)
+            try:
+                body = sources.fetch_tankerkoenig(lat, lng, study.PUMP_RADIUS_KM, key)
+            except sources.TankerkoenigError as exc:
+                print(f"pump-today: {place}: {exc}", file=sys.stderr)
+                return 1
+        read = _now().astimezone(sources.FRANKFURT).isoformat(timespec="minutes")
+        if args.save is not None:
+            args.save.mkdir(parents=True, exist_ok=True)
+            text = body.decode()
+            (args.save / f"{place}.json").write_text(text.replace(key, "<key>") if key else text)
+        try:
+            prices = study.place_prices(json.loads(body))
+        except (*sources.MALFORMED_REPLY, json.JSONDecodeError) as exc:
+            print(f"pump-today: {place}: {exc}", file=sys.stderr)
+            return 1
+        for fuel, (price, n) in prices.items():
+            shown = "" if price is None else str(price)
+            rows.append(
+                {"place": place, "fuel": fuel, "price": shown, "stations": str(n), "read": read}
+            )
+            print(f"pump-today: {place} {fuel} {shown or 'no price'} over {n} open stations")
+    path = settings.scoreboard_dir.parent / "predicts" / "pump-today.csv"
+    _write_rows(path, PUMP_TODAY_COLUMNS, rows)
+    print(f"pump-today: written to {path}")
+    return 0
+
+
 def _ofgem_ttf(reply: Path | None) -> list[sources.DailyClosingPrice]:
     payload = reply.read_bytes() if reply else sources.fetch_daily_bars(study.TTF_TICKER)
     return sources.parse_daily_bars(payload)
@@ -6108,6 +6155,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_ofgem.add_argument("--reply", type=Path, help="read a saved Yahoo reply for TTF=F")
     p_ofgem.set_defaults(func=_ofgem)
+
+    p_pump_today = sub.add_parser(
+        "pump-today",
+        help="today's pump prices near five German city centres, from Tankerkönig; step 92",
+    )
+    p_pump_today.add_argument(
+        "--replies", type=Path, help="read saved replies, <place>.json, instead of asking"
+    )
+    p_pump_today.add_argument(
+        "--save", type=Path, help="save each reply, the key removed, as <place>.json in this folder"
+    )
+    p_pump_today.set_defaults(func=_pump_today)
 
     p_shop = sub.add_parser(
         "shop-after-world",

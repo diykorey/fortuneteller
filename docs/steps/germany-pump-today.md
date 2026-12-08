@@ -105,3 +105,22 @@ Each step ends with Results, status, changelog and roadmap in the same change.
   `place_prices(reply)`. `__main__.py`: `pump-today`, and `scoreboard` reading the CSV.
   `predicts.html`: the table. `scripts/release-day.sh`: the live step's extra commands.
 - `tests/test_germany_pump_today.py`.
+
+## Results
+
+Step 1, 2026-12-08: `fortuneteller pump-today` run live from 09:17 to 09:21 German time, a morning
+read, not the job's 14:30 (evidence, `docs/steps/germany-pump-today.txt`, section 1).
+
+- **The bar for correctness: met.** The recount's fifteen medians equal the CSV's, `diff` empty
+  (section 3); only open stations with a price are counted.
+- **The checks of the reply itself: passed.** E10 below E5 in all five places; every station
+  within 5 km and the nearest in its own city; the nearest station of each place, its name,
+  address and three prices, the same on its Tankerkönig page (section 4). Berlin's and Hamburg's
+  centres were moved to OpenStreetMap's before the run the evidence keeps (0.4 km and 0.06 km).
+- **Expected outcome: stations met, the Bulletin's gap not.** Each place had 31 to 50 open
+  stations per fuel, at least 10. But 6 of the 10 E5 and diesel medians are more than 10 cents a
+  litre from the Bulletin's latest Monday, 2026-11-30: all below it, by 4.8 to 21.6 cents (section
+  5). The Bulletin is eight days older than the read, and Tankerkönig's own figure for all Germany
+  that morning, E5 1.839 and diesel 2.029, was 9 and 8 cents below it, down 3 cents on the day.
+  As the rule says, the prices are shown all the same; step 3 names the Bulletin's date beside
+  them.
