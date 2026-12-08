@@ -19,8 +19,9 @@ pump-today: Frankfurt e10 1.749 over 31 open stations
 pump-today: Frankfurt diesel 2.009 over 31 open stations
 pump-today: written to docs/predicts/pump-today.csv
 Started 08:17:42Z, ended 08:21:49Z: five requests, 61 s apart, 09:17 to 09:21 German time.
-The saved replies are docs/steps/germany-pump-today-replies/<place>.json; none holds the key
-(grep -F for it over the five replies and the CSV finds no file).
+The saved replies are docs/steps/germany-pump-today-replies/<place>.json. None holds the key:
+$ grep -l -F -e "$FT_TANKERKOENIG_API_KEY" docs/steps/germany-pump-today-replies/*.json docs/predicts/pump-today.csv; echo "grep exit $?"
+grep exit 1
 A first run at 08:13Z, before Berlin's and Hamburg's centres were corrected to OpenStreetMap's
 (section 4), gave the same fifteen medians but Berlin's station count, 39, not 35.
 
@@ -68,7 +69,7 @@ Munich: E10 1.749 below E5 1.809: True; 50 stations, open 50, farthest 4.9 km; n
 Cologne: E10 1.769 below E5 1.829: True; 41 stations, open 41, farthest 5 km; nearest 0.8 km in 'Koeln', its own city: True
 Frankfurt: E10 1.749 below E5 1.809: True; 31 stations, open 31, farthest 5 km; nearest 1.3 km in 'Frankfurt', its own city: True
 
-$ cut -d, -f1-4 docs/predicts/pump-today.csv | diff - <(the recount's first 16 lines)
+$ python -I recount.py docs/steps/germany-pump-today-replies | head -16 | diff <(cut -d, -f1-4 docs/predicts/pump-today.csv) -
 (nothing printed)
 
 The recount reads each price in tenths of a cent as a whole number, takes the middle one or the
@@ -150,7 +151,11 @@ The centres, from OpenStreetMap's Nominatim (search city=<name>, country=Germany
   München            48.1371079, 11.5753822   relation 62428
   Köln               50.9383610,  6.9599740   relation 62578
   Frankfurt am Main  50.1106444,  8.6820917   relation 62400
-study.PUMP_PLACES holds these five pairs.
+study.PUMP_PLACES holds these five pairs. Berlin's and Hamburg's had first been other points; moved
+to these before the run kept above, by:
+$ python -I -c '<haversine of the old and new pairs, Earth radius 6,371 km>'
+Berlin  0.43 km
+Hamburg 0.05 km
 
 One station a place, the nearest, against its page on tankerkoenig.de/tankstelle/<id>, read
 08:15Z to 08:24Z (E5 / E10 / diesel, euros a litre):
@@ -163,15 +168,24 @@ One station a place, the nearest, against its page on tankerkoenig.de/tankstelle
 Each name, address and price matches; E5, E10 and diesel are read from the fields so named.
 
 == 5. Against the Bulletin ==
-The latest Monday in data/seed/de_pump.csv, 2026-11-30, with taxes: Euro-super 95 1,927 and diesel
-2,105 euros per 1,000 litres, so 1.927 and 2.105 a litre. Gap, in cents a litre (median minus
-Bulletin):
-  place      E5      diesel
-  Berlin     -14.8   -10.6
-  Hamburg     -4.8   -21.6
-  Munich     -11.8    -5.1
-  Cologne     -9.8   -11.6
-  Frankfurt  -11.8    -9.6
-Outside 10 cents: 6 of 10, Berlin e5, Berlin diesel, Hamburg diesel, Munich e5, Cologne diesel, Frankfurt e5.
-Every median is below the Bulletin. Tankerkönig's home page the same morning gave Germany's middle
-price as E5 1.839 and diesel 2.029 (data of 08.12. 05:01), each down 3 cents on the day before.
+The latest Monday in data/seed/de_pump.csv, with taxes, in euros per 1,000 litres divided by 1,000,
+and each E5 and diesel median minus it, in cents a litre:
+$ python -I -c '<the seed's last row; each pump-today.csv row but E10, (price - Bulletin) x 100, "outside" past 10>' data/seed/de_pump.csv docs/predicts/pump-today.csv
+Bulletin 2026-11-30 E5 1.927 diesel 2.105
+Berlin     e5      -14.8  outside
+Berlin     diesel  -10.6  outside
+Hamburg    e5       -4.8
+Hamburg    diesel  -21.6  outside
+Munich     e5      -11.8  outside
+Munich     diesel   -5.1
+Cologne    e5       -9.8
+Cologne    diesel  -11.6  outside
+Frankfurt  e5      -11.8  outside
+Frankfurt  diesel   -9.6
+Outside 10 cents: 6 of 10, from 10.6 to 21.6 cents below; all ten below the Bulletin.
+For comparison only, read off tankerkoenig.de's home page the same morning (no command): Germany's
+middle price E5 1.839 and diesel 2.029, data of 08.12. 05:01, each 3 cents down on the day before.
+
+== 6. The tests ==
+$ uv run pytest -q tests/test_germany_pump_today.py
+7 passed in 0.05s
