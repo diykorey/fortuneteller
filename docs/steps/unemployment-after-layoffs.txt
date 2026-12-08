@@ -631,6 +631,9 @@ Intel (CIK 50863): 5 listed, 4 in the seed
 Meta (CIK 1326801): 0 listed, 0 in the seed
 all: 39 of 40 found, 97.5%
 Ford's 8-K of 2026-12-01 under the item falls after the seed's last month and is not counted.
+$ grep -l 0000050863-25-000070 DIR_OF_SAVED_PAGES/*.json | wc -l
+0
+(Intel's missed 8-K is in no page of hits the search returned, for any month.)
 
 == 6. Three months by hand ==
 EDGAR's full-text search page (sec.gov/edgar/search), "Item 2.05", form 8-K, the month's dates:
@@ -642,6 +645,8 @@ EDGAR's full-text search page (sec.gov/edgar/search), "Item 2.05", form 8-K, the
            8-Ks of 2023-01-23 two filings. 69, as the seed.
 FRED's table for UNRATE (fred.stlouisfed.org/data/UNRATE), the key and the month's end:
   2008-10 6.5, 2008-11 6.8; 2020-03 4.4, 2020-04 14.8; 2022-12 3.5, 2023-01 3.5. All as section 2.
+The search page shows no items; for 2020-04 and 2023-01 every remaining 8-K lists 2.05 in the
+search's own reply (the saved pages: 44 of 44 and 69 of 69).
 
 == 7. The kinds ==
 more months by calendar month: 01 5, 02 5, 03 5, 04 6, 05 9, 06 4, 07 4, 08 5, 09 6, 10 7, 11 7, 12 5
