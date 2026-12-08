@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-08 | Step 93, step 2: unemployment after layoff news on the Studies tab, under the US and All | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
 | 2026-12-08 | Step 93, step 1: `follows --event layoffs`, the unemployment rate after months of more Item 2.05 8-Ks than a year earlier, from a seed of 7,755 filings; no cell answers, recount equal | [#621](https://github.com/diykorey/fortuneteller/pull/621) |
 | 2026-12-08 | Step 92, step 3: German pump prices today on the Studies tab, under Germany and All | [#618](https://github.com/diykorey/fortuneteller/pull/618) |
 | 2026-12-08 | Step 92, step 2: the weekday release job reads German pump prices after the call, in a pull request of its own; its timeout 90 minutes | [#617](https://github.com/diykorey/fortuneteller/pull/617) |

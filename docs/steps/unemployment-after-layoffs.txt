@@ -664,3 +664,42 @@ tests/test_unemployment_after_layoffs.py::test_every_month_an_event_still_has_a_
 tests/test_unemployment_after_layoffs.py::test_follows_prints_the_table_and_a_line_a_month PASSED
 tests/test_unemployment_after_layoffs.py::test_layoffs_refuse_the_other_markets PASSED
 9 passed
+
+== 9. The page (step 2) ==
+$ FT_SEED_DIR=data/seed uv run pytest tests/test_predicts.py -k studies -v
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-False] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-True] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-False] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-True] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-False] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-True] PASSED
+6 passed
+The test renders the Studies tab in Chrome at 390, 720 and 1280 px, light and dark, under All, the
+United States, Germany, the UK and Japan: the section is shown under All and the United States
+only, and the page's scrollWidth is at most its clientWidth at every width.
+The reader: a fresh no-finance reader, given the words, answered that months of more layoff news
+did not tell what the rate did next, as nothing beat luck; it found the dates, the three groups,
+the year, "barely moved" and the last sentence hard. Those were rewritten, and a second fresh reader,
+given the new words, answered the same, rightly.
+The owner approved the words on 2026-12-08. In full:
+
+Unemployment after layoff news
+
+When a company on a US stock market decides to cut jobs or close a site, it must say so within four
+working days in a filing to the Securities and Exchange Commission, the US markets regulator, that
+anyone can read. Do months with many such filings tell where the US unemployment rate goes next? We
+counted 7,755 of these filings, from September 2004 to November 2026. We then sorted the 255 months
+from September 2005 on into three groups, each month against the same month a year before: more
+layoff news, at least a quarter more filings (68 months); less, at least a fifth fewer (93); and
+about the same (94). For each, we looked at the US unemployment rate, which the government
+publishes every month, over the next month, three months and year.
+
+No sign of it. After all three groups, over the next month and the next three months, the
+unemployment rate went up, barely moved (0.1 percentage point or less) or went down about as often
+as it does after any month; no difference was bigger than luck could give. The next year could not
+be checked: counted without overlaps, only 21 separate years were left, too few to split three
+ways. The closest case was the month after the 68 months of more layoff news. In 25 of them the
+rate moved by 0.2 percentage point or more (say from 4.1% to 4.3%): it rose 13 times and fell 12,
+about half and half, where after all months it rose in about 4 of 10 such moves. Luck alone gives a
+gap that big about 14 times in 100. This page shows a link only when luck would give it under 1
+time in 100, so that chance results are not passed off as forecasts; this one falls short.
