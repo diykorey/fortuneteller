@@ -230,18 +230,50 @@ src/fortuneteller/__main__.py: each place's prices and counts, the first and las
 Bulletin's latest Monday divided by 1,000); the Studies tab shows "German pump prices today" under
 Germany and All, first, while the last read is at most four days old.
 $ uv run pytest -q tests/test_predicts.py -k "pump or studies"
-8 passed, 30 deselected in 27.32s
+8 passed, 30 deselected in 27.75s
 They check: shown at three days old and hidden at five (the page's pumpFresh, in Node); the data
-read from a file with a fuel short of stations; the section under All and Germany alone, with a
-price shown to the cent half up (1.745 as €1.75), at 390, 720 and 1280 px, light and dark, the
-page no wider than its frame. Screenshots of this morning's file at 390 px light and dark and
-1280 px light were looked at: the table fits, nothing overlaps.
+read from a file with a fuel short of stations; the section under All and Germany alone, five
+places with a price shown to the cent half up (1.745 as €1.75), the table no wider than its
+section and the page no wider than its frame, at 390, 720 and 1280 px, light and dark.
+Screenshots of this morning's file at 390 px light and dark and 1280 px light were looked at: the
+table fits, nothing overlaps.
 
-The reader: a fresh reader with no finance background, given the section's text alone, said the
-table shows "the typical price of a litre of two kinds of petrol and of diesel at petrol stations
-near the centres of five German cities", that it is not the price across Germany ("a sample of
-five city centres"), read Munich's diesel as €2.05, and why the Commission's figure differs (older,
-the whole country). Its unclear points were fixed: the median, what E5 and E10 mean, which centre,
-one city a minute, who the Commission and the Market Transparency Unit are, the licence, no E10 in
-the Bulletin. Nothing read as a promise or an advert. The owner approved the words, printed in full,
-on 2026-12-08.
+The readers, each fresh, with no finance background, given the section's text alone:
+- The first, on the draft, said the table shows "the typical price of a litre of two kinds of
+  petrol and of diesel at petrol stations near the centres of five German cities", that it is not
+  the price across Germany ("a sample of five city centres"), read Munich's diesel as €2.05, and
+  why the Commission's figure differs (older, the whole country). Its unclear points were fixed:
+  the median, what E5 and E10 mean, which centre, one city a minute, who the Commission and the
+  Market Transparency Unit are, the licence, no E10 in the Bulletin.
+- The second, on the fixed words below, answered the same: "the middle price of a litre of petrol
+  (two kinds) and diesel at petrol stations near the centres of Germany's five biggest cities";
+  not the price across the country, quoting "five city centres at one moment"; Munich's diesel
+  €2.05; the Commission's older and nationwide. Its remaining points were small (which map, the
+  words "cartel" and "watchdog", the licence code) and left as approved.
+Neither found a promise or an advert.
+
+The words the owner approved, 2026-12-08, as filled with this morning's file:
+
+  German pump prices today
+  What a litre of petrol and of diesel cost at the petrol stations within 5 km of the centre of
+  Germany's five largest cities, each centre as the map marks it. Each price is the middle one
+  among the stations open when we looked: half charged more, half less. Germany sells two kinds
+  of petrol: Super E5 holds up to 5% ethanol, a fuel made from plants, and Super E10 up to 10%,
+  and is usually a few cents cheaper. We look once each weekday, one city a minute; these are
+  five city centres at one moment, not the price across the country.
+  Near the centre of | Super E5 | Super E10 | Diesel
+  Berlin    | €1.78 | €1.72 | €2.00
+  Hamburg   | €1.88 | €1.82 | €1.89
+  Munich    | €1.81 | €1.75 | €2.05
+  Cologne   | €1.83 | €1.77 | €1.99
+  Frankfurt | €1.81 | €1.75 | €2.01
+  Read on Tuesday 8 December, one city a minute from 09:17 to 09:21 German time.
+  For all of Germany: the European Commission, which runs the European Union day to day,
+  publishes each country's average price every week. Its latest, over every German station on
+  Monday 30 November: Super E5 €1.93, diesel €2.11 (it gives no figure for E10). It is older and
+  covers the whole country, so it can differ by several cents.
+  Prices: Tankerkönig, from the Federal Cartel Office, Germany's competition watchdog, to which
+  every petrol station must report each price change. Free to reuse with this credit (licence
+  CC BY 4.0).
+With a fuel short of stations, its cell shows "—" and the read line adds "A dash means fewer than
+10 open stations sold that fuel."

@@ -498,12 +498,14 @@ def test_a_region_shows_only_its_own_and_an_empty_one_says_so(tmp_path: Path) ->
 
 
 def _pump_today(read: datetime) -> dict[str, object]:
-    """Step 92's page data: Berlin read at ``read``, its E10 short of stations."""
+    """Step 92's page data: five places read at ``read``, Berlin's E10 short of stations."""
     at = read.isoformat(timespec="minutes")
+    others = ["Hamburg", "Munich", "Cologne", "Frankfurt"]
     return {
         "first": at,
         "last": at,
-        "places": [{"place": "Berlin", "e5": 1.745, "e10": None, "diesel": 1.999}],
+        "places": [{"place": "Berlin", "e5": 1.745, "e10": None, "diesel": 1.999}]
+        + [{"place": p, "e5": 1.879, "e10": 1.819, "diesel": 2.054} for p in others],
         "bulletin": {"day": "2026-11-30", "e5": 1.927, "diesel": 2.105},
     }
 
@@ -607,6 +609,8 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
         shown = (
             "const n = document.getElementById('nostudies');"
             " n.dataset.display = getComputedStyle(n).display;"
+            " const s = document.getElementById('depumptoday');"
+            " s.dataset.fits = String(s.querySelector('table').scrollWidth <= s.clientWidth);"
         )
         return _render(
             tmp_path, width, [], [], f"#{region}-studies", dark=dark, extra=extra, script=shown
@@ -628,7 +632,10 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
     ]
     assert [s for s in STUDIES if _shown(uk, s)] == ["ofgem", "basket"]
     assert [s for s in STUDIES if _shown(germany, s)] == ["depumptoday", "depump"]
-    assert "€1.75" in _text(germany, 'id="depumptoday"', 'id="depump"')
+    pump = _text(germany, 'id="depumptoday"', 'id="depump"')
+    assert "€1.75" in pump
+    assert all(p in pump for p in ("Berlin", "Hamburg", "Munich", "Cologne", "Frankfurt"))
+    assert all('data-fits="true"' in dom for dom in (everything, germany))
     assert not any(_shown(japan, s) for s in STUDIES)
     assert "No studies for Japan yet." in _text(japan, 'id="studies"', 'id="stats"')
     assert 'data-display="none"' in everything and 'data-display="block"' in japan
