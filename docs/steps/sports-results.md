@@ -5,7 +5,9 @@
 > its events chosen 2026-12-08 by the owner
 > ([why](../decisions.md#2026-12-08-big-sports-events-matches-then-hosting-by-the-owner)). Step 95,
 > hosting the Olympics and the World Cup, follows. Terms are in the [Glossary](../glossary.md):
-> *span*, *base rate*, *kind*, *placebo*, *holds*, *hole*, *chance line*, the four answers.
+> *span*, *base rate*, *kind*, *placebo*, *holds*, *hole*, *chance line*, *same-weekday base*,
+> *shootout*, the four answers. Part 1 is [what follows](what-follows.md), whose rules this step
+> keeps unless it says otherwise.
 
 ## The goal
 
@@ -15,8 +17,8 @@ Bowl, or the day after a Canadian team plays a US one in a North American final?
 says markets fall after a loss; this step tests it on free data, by the project's rules.
 
 At the end: `fortuneteller follows --event sports` prints one table, a row per set of matches and
-kind over the day, and the Studies tab, under All and the regions it touches, says in one section
-what followed.
+kind over the day, and the predictions page's Studies tab, under All (the region chip that shows
+every region) and the regions of the countries it measures, says in one section what followed.
 
 ## The way to reach it
 
@@ -35,7 +37,9 @@ what followed.
   - A soccer match level after extra time and decided on penalties is a win for the shootout's
     winner and a loss for the other (`shootouts.csv`); any other level match is a draw.
   - A game between two teams of one index (two Canadian teams in a final; England against
-    Scotland) is left out; England alone stands for the FTSE 100.
+    Scotland) is left out; England alone stands for the FTSE 100. In a game between a team with
+    an index and one without, only the first's event is kept. A game between two teams with
+    indexes is two events, a win in one cell and a loss in another, on two markets.
 - **The market: each team's country's main index** from Yahoo, fetched each run, not stored:
 
   | Team | Index | Team | Index | Team | Index |
@@ -52,16 +56,25 @@ what followed.
   without one is left out and counted. The names are the sources' own.
 - **The span: the day after.** The sources give dates, not kick-off times. An event's span is keyed
   on its market's first close on a day after the event's date and runs from the close before it,
-  as part 1's day; an event on or before its index's first close is left out and counted.
+  as part 1's day (*c* = 1 close); an event whose close before would fall before its index's
+  first close is left out and counted.
 - **Each event against its own market, pooled by set:** step 20's rule for companies
-  ([CEO scandals](ceo-scandals.md), `follow_scandals`): each event's outcome against its own
-  base, the answer from the sum of their chances (`stats.poisson_binomial_tail`), and its
-  walk-forward, on the index's own day moves, not in excess of another. One change: an event's
-  base is its index's day spans keyed on the **same weekday** in the `BASE_CLOSES` closes before,
-  since a weekend match is read on a Monday and Mondays differ; for the Super Bowl, always a
-  Monday, that is every Monday of the S&P 500 in that window. The placebo moves each key 5 closes,
-  one week, earlier and later, so it lands on the same weekday. Part 1's other rules hold: two
-  events on one market within a span, the later left out; the cut, the answer, the bars.
+  ([CEO scandals](ceo-scandals.md), `follow_scandals`): each event's outcome (up, about the same
+  or down, *about the same* under its base's cut, the lower third of the base's absolute moves)
+  against its own base's rates, and the chance of each outcome's count from those rates
+  together (`stats.poisson_binomial_tail`, the exact chance when each event has its own rate),
+  and its walk-forward, on the index's own day moves, not in excess of another. One change: an
+  event's base is its index's day spans keyed on the **same weekday** in the 504 closes
+  (`BASE_CLOSES`, about two years) before, since a weekend match is read on a Monday and Mondays
+  differ; for the Super Bowl, always a Monday, that is every Monday of the S&P 500 in that
+  window. The placebo moves each key 5 closes earlier and later, not part 1's 10, so it usually
+  lands on the same weekday; a placebo key on another weekday, on another event's key close or
+  on a hole is skipped. Part 1's other rules hold: two events on one market within a span, the
+  later left out; the answer; the bars.
+- **Events are not independent.** Both sides of a match, and a tournament's many games on days
+  when world markets move together, enter one set; the chances treat them as independent, so a
+  set's answer is weaker than its chance says, as part 1 says of a run of holds. Results prints
+  how many key closes carry more than one event.
 - **Unlike step 83's Super Bowl indicator,** which grades the year by who won, this reads the
   Monday after, whoever won.
 - **Seen before this rule was written:** the soccer seed's size (836 World Cup and 371 European
@@ -81,16 +94,21 @@ Written 2026-12-08.
 - **The bars,** part 1's, unchanged: an answer needs a chance under 0.01 and at least 10 events
   (else *too few*); a set and kind holds walk-forward with at least 30 graded, right on at least
   60% and 10 points above their mean base rate, and a chance under 0.01 of as many right. One span,
-  the day; 11 cells at most (soccer 3, four sets of 2, the Super Bowl 1). Chance line: 11 × 3 ×
-  0.01 = 0.33 answers on all history.
+  the day; 12 cells at most (soccer 3, four sets of 2, the Super Bowl 1). Chance line: 12 × 3 ×
+  0.01 = 0.36 answers on all history.
 - **Expected outcome.** Arithmetic first: soccer's cells have 457, 168 and 294 events before the
-  non-overlap rule; the Super Bowl about 56, one a year from 1971. The guesses, not arithmetic:
-  soccer losses do not answer *down* (the study's next-day fall is small against a day's spread,
-  and three outcomes thin it); no cell answers; none holds walk-forward; no more answers than the
-  chance line plus 2.
-- **Step 1 stops a set** that has no free source giving every game's date, teams and result over
-  at least ten tournaments, or a final's games for the Canadian set, checked against a second
-  source on three games each. The set is left out and Results says so; the rest go on.
+  non-overlap rule; the Super Bowl about 56, one a year from 1971, under 30 graded once the first
+  10 are spent, so it cannot hold; the Canadian finals about 100 games from 1980 (some 15 Stanley
+  Cup finals, the Raptors' 6 in 2019, the Blue Jays' 12 in 1992–93), split into wins and losses.
+  The other three sets' counts come with step 1. The guesses, not arithmetic: soccer losses do
+  not answer *down* (the study's next-day fall is small against a day's spread, and three
+  outcomes thin it); the Super Bowl Monday and the Canadian finals give no answer; no cell
+  answers; none holds walk-forward; no more answers than the chance line plus 2.
+- **Step 1 stops a set** that has no free source giving every game's date, teams and result for
+  every tournament the table names in its years (the Canadian set: every game of each final),
+  checked against a second source on three games each, the first, a middle and the last
+  tournament's final. The set is left out and Results says so; the rest go on. A set that
+  passes but is small is not stopped: the bars say *too few*.
 - **If the outcome differs,** Results says so plainly and the page states what the code gives.
 
 ## The steps
@@ -98,7 +116,7 @@ Written 2026-12-08.
 | # | Step | Done when |
 | --- | --- | --- |
 | 1 | The sources | For ice hockey, basketball, baseball, the Canadian finals and the Super Bowl: a source named with its licence and the years it covers; three games each read off it and off a second source, equal; the teams added to the index table where Yahoo has one, each index's first close printed. A set without one is stopped by the rule. In the evidence, `docs/steps/sports-results.txt`; the spec amended with a date for the sources found. |
-| 2 | The table | Tests with made-up results and closes: a shootout read as a win and a loss, a level match a draw, a two-of-one-index game left out, a Saturday match keyed on Monday's close against Mondays, an event before its index's first close left out, the placebo moved 5 closes. `sports_results.py` writes the seed; `follows --event sports` prints each set and kind's counts, answer, chance, placebo and walk-forward, the chance line, and `--each` a line per event (day, set, team, kind, index, close before, key close, move). A recount, `sports_recount.py`, reads the seed and the same Yahoo replies with its own code; `diff` against `--each` prints nothing. Three events read by hand off the source and Yahoo's page: Germany's loss of 2018-06-27, Canada's Stanley Cup game of 2011-06-15, the Super Bowl of 2020-02-02. Results, status, changelog and roadmap in the same change. |
+| 2 | The table | Tests with made-up results and closes: a shootout read as a win and a loss, a level match a draw, a two-of-one-index game left out, a Saturday match keyed on Monday's close against Mondays, an event before its index's first close left out, the placebo moved 5 closes, a match between two indexed teams entering the win and loss cells once each. `sports_results.py` writes the seed; `follows --event sports` prints each set and kind's counts, answer, chance, placebo and walk-forward, the chance line, and `--each` a line per event (day, set, team, kind, index, close before, key close, move). A recount, `sports_recount.py`, reads the seed and the same Yahoo replies with its own code; `diff` against `--each` prints nothing. Three events read by hand off the source and Yahoo's page: Germany's loss of 2018-06-27, Canada's Stanley Cup game of 2011-06-15, the Super Bowl of 2020-02-02. Results, status, changelog and roadmap in the same change. |
 | 3 | The page | The Studies tab gains a section saying, from Results, what holds or that nothing does, with its counts. At 390, 720 and 1280 px, light and dark, no sideways scroll; a fresh no-finance reader says whether wins and losses told what markets did and why, an answer right when it matches Results; the owner approves the words, printed in full. |
 
 ## How you know it is right
@@ -107,8 +125,9 @@ Written 2026-12-08.
   the Monday effect; the same-weekday base and the test of a Saturday match catch it.
 - **A shootout read as a draw.** Without `shootouts.csv`, every knockout decided on penalties would
   be a draw; the test feeds one.
-- **A team mapped to the wrong index.** The recount reads the same table; the hand check reads three
-  events' closes off Yahoo's page.
+- **A team mapped to the wrong index.** The recount reads the same table, so it cannot see one;
+  step 2 prints each ticker's name as Yahoo gives it beside the team, checked by hand against the
+  table, and the hand check reads three events' closes off Yahoo's page.
 - **A match read on its own day.** Matches in Asia or Qatar kick off during Europe's trading hours,
   so part of a European reaction falls on the match day and is missed; counted in Results, and
   noted in [precision](../precision.md).

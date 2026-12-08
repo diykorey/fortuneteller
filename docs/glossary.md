@@ -621,6 +621,8 @@ Terms are grouped by what they are about, alphabetical within each group.
   ([step 84](steps/mortgage-after-fed.md), [step 85](steps/pump-after-opec.md)).
   *Amended 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)): on a monthly series, 1
   reading, or the span's length if longer, not skipped when it lands on another month's key.
+  *Amended 2026-12-08* ([step 94](steps/sports-results.md)): against a same-weekday base, 5
+  closes, so the moved key keeps its weekday.
 - **Open link** — in rung 2, an event × market link allowed to predict at a release because it
   passes the surprise test on earlier releases; a closed link stays silent.
 - **Payroll model** — the jobs report's free forecast, the `payroll_model` expectation source
