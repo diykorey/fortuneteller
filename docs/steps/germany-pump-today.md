@@ -106,6 +106,14 @@ Each step ends with Results, status, changelog and roadmap in the same change.
   `predicts.html`: the table. `scripts/release-day.sh`: the live step's extra commands.
 - `tests/test_germany_pump_today.py`.
 
+*Amended 2026-12-08, before step 2 was built:* step 2's dry run is the real script run by
+`tests/test_evening_prs.py` against a local origin, with `fortuneteller`, `gh`, `git push` and the
+popup stood in for, so the order and the exit are asserted, not read off by eye. `job-start.sh`
+always runs `release-day.sh` as it is on `origin/main`, so the installed job names no script path
+to update: what is reloaded is the service, whose timeout goes from 45 to 90 minutes, and the new
+step is seen working in its first run after merging, which step 3's evidence reports. An earlier
+day's `pump-<day>` pull request still open is closed, so two never wait at once.
+
 ## Results
 
 Step 1, 2026-12-08: `fortuneteller pump-today` run live from 09:17 to 09:21 German time, a morning
@@ -127,3 +135,13 @@ read, not the job's 14:30 (evidence, `docs/steps/germany-pump-today.txt`, sectio
   it (section 5). Why is not measured: the Bulletin is eight days older than the read, a whole
   Monday over all Germany, and this a morning in five city centres. As the rule says, the prices
   are shown all the same; step 3 names the Bulletin's date beside them.
+
+Step 2, 2026-12-08: `scripts/release-day.sh live` reads the prices after the call, or after
+finding the runner logged it, then writes the page into a `pump-<day>` pull request it merges once
+its checks pass, closing an earlier day's still open. `bash -n` passes, and five tests run the
+real script with stand-ins: the call before the first request, the key given to `pump-today`
+alone, the page's pull request merged, a failing read leaving the run passing with no pull
+request, no key asking nothing, and yesterday's pull request closed (evidence, section 7). The
+merge is seen only against the stand-in `gh` so far; the first real run after merging is
+reported with step 3. The service's timeout raised from 45 to 90 minutes and the installed
+service reloaded (section 8).
