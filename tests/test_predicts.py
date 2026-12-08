@@ -575,6 +575,7 @@ STUDIES = {
     "pump": "Pump prices after OPEC+",
     "sweets": "Chocolate, sugar and orange juice",
     "softs": "Orange juice and sugar after the news",
+    "layoffs": "Unemployment after layoff news",
     "depumptoday": "German pump prices today",
     "depump": "German pump prices after OPEC+",
     "ofgem": "The UK's energy price cap",
@@ -619,7 +620,7 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
     everything, us, uk, japan = page("all"), page("us"), page("uk"), page("japan")
     germany = page("germany")
 
-    # then All has the eight, the US its six, Germany its pump prices, the UK the cap and its
+    # then All has the ten, the US its seven, Germany its pump prices, the UK the cap and its
     # basket, Japan none and says so; no Today holds one; and no sideways scroll
     assert all(_shown(everything, s) for s in STUDIES)
     assert [s for s in STUDIES if _shown(us, s)] == [
@@ -628,6 +629,7 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
         "pump",
         "sweets",
         "softs",
+        "layoffs",
         "basket",
     ]
     assert [s for s in STUDIES if _shown(uk, s)] == ["ofgem", "basket"]
