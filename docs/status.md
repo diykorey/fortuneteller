@@ -182,6 +182,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 92: German pump prices today, from Tankerkönig** ([the spec](steps/germany-pump-today.md)):
+  the median petrol and diesel price near the centres of Germany's five largest cities, read each
+  weekday at 14:30 German time and shown under Germany beside the Bulletin's national average.
+  The hour chosen 2026-12-08 by the owner. Next: step 1, the command and the page.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
@@ -307,8 +311,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 92, German pump prices today from Tankerkönig's live API
-([why](decisions.md#2026-12-07-german-pump-prices-from-the-eus-oil-bulletin-by-the-owner)); the remaining
+The remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
 ([why](decisions.md#2026-12-05-germanys-shop-price-after-chinas-kinds-of-food-by-the-owner));
