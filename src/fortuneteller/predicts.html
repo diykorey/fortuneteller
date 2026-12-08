@@ -357,6 +357,28 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
         forecast from it.</li>
       </ul>
     </section>
+    <section id="layoffs" class="basket" hidden>
+      <h2>Unemployment after layoff news</h2>
+      <p class="hint">When a company on a US stock market decides to cut jobs or close a site, it
+      must say so within four working days in a filing to the Securities and Exchange Commission,
+      the US markets regulator, that anyone can read. Do months with many such filings tell where
+      the US unemployment rate goes next? We counted 7,755 of these filings, from September 2004
+      to November 2026. We then sorted the 255 months from September 2005 on into three groups,
+      each month against the same month a year before: more layoff news, at least a quarter more
+      filings (68 months); less, at least a fifth fewer (93); and about the same (94). For each,
+      we looked at the US unemployment rate, which the government publishes every month, over the
+      next month, three months and year.</p>
+      <ul class="said"><li><b>No sign of it.</b> After all three groups, over the next month and
+      the next three months, the unemployment rate went up, barely moved (0.1 percentage point or
+      less) or went down about as often as it does after any month; no difference was bigger than
+      luck could give. The next year could not be checked: counted without overlaps, only 21
+      separate years were left, too few to split three ways. The closest case was the month after
+      the 68 months of more layoff news. In 25 of them the rate moved by 0.2 percentage point or
+      more (say from 4.1% to 4.3%): it rose 13 times and fell 12, about half and half, where after
+      all months it rose in about 4 of 10 such moves. Luck alone gives a gap that big about 14
+      times in 100. This page shows a link only when luck would give it under 1 time in 100, so
+      that chance results are not passed off as forecasts; this one falls short.</li></ul>
+    </section>
     <section id="depumptoday" class="basket" hidden>
       <h2>German pump prices today</h2>
       <p class="hint">What a litre of petrol and of diesel cost at the petrol stations within 5 km
@@ -1063,10 +1085,11 @@ const build = (p, tag) => {
   }
   // Step 84, the mortgage rate after the Fed's decisions: under the US and All.
   // Step 85, US pump prices after OPEC+'s announcements, step 88, chocolate, sugar and orange
-  // juice after world prices, and step 90, orange juice and sugar after the news: likewise.
+  // juice after world prices, step 90, orange juice and sugar after the news, and step 93, the
+  // unemployment rate after layoff filings: likewise.
   function drawMortgage(region) {
     const shown = region === 'all' || region === 'us';
-    ['mortgage', 'pump', 'sweets', 'softs'].forEach((id) => { document.getElementById(id).hidden = !shown; });
+    ['mortgage', 'pump', 'sweets', 'softs', 'layoffs'].forEach((id) => { document.getElementById(id).hidden = !shown; });
     return shown;
   }
   // Step 91, German pump prices after OPEC+: under Germany and All.

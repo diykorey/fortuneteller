@@ -203,3 +203,10 @@ answer needs.
   written, which did not change, with a test that a month's span holds the jump from the month
   before; the first run's table also had no answer.
 - **Tests:** `tests/test_unemployment_after_layoffs.py`, 9 tests, by name in section 8.
+
+Step 2, the page, done 2026-12-08 (section 9): the Studies tab's section *Unemployment after
+layoff news*, a fixed text in `predicts.html`, shown under the United States and All. At 390, 720
+and 1280 px, light and dark, the page's `scrollWidth` is at most its `clientWidth`. A fresh
+no-finance reader answered rightly that months of more layoff news did not tell what the rate did
+next; the points it found hard (the dates, the groups, the year, "barely moved", the bar) were
+rewritten, and a second fresh reader answered the same. The owner approved the words.
