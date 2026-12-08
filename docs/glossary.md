@@ -1063,6 +1063,8 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Unemployment rate (`UNRATE`)** — *added 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)):
   the share of the US labour force without a job and looking for one, from BLS's monthly survey of
   households in the week holding the 12th, seasonally adjusted; FRED's `UNRATE`.
-- **More / usual / fewer (layoff filings)** — *added 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)):
+- **More / as many / fewer (layoff filings)** — *added 2026-12-08* ([step 93](steps/unemployment-after-layoffs.md)):
   a month's kind by its Item 2.05 8-Ks against the same month a year earlier: at least 1.25
-  times, at most 0.8 times, or between.
+  times, at most 0.8 times, or between. On the monthly unemployment rate, a span is 1, 3 or 12
+  readings; the key reading is the rate for the month before; a hole is a span over a month with
+  no reading; the placebo moves the key 1 reading, or the span's length if longer.
