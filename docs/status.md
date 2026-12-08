@@ -12,6 +12,12 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 91: German pump prices after OPEC+ decisions**
+([the spec](steps/germany-pump-after-opec.md)), done 2026-12-08. The EU's Weekly Oil Bulletin,
+Germany's petrol and diesel each Monday since 2005, after 92 OPEC+ announcements: no cell
+answers, petrol's month after *oil up* closest (about the same 17 of 31, chance 0.011). Shown on
+the Studies tab under Germany.
+
 **Step 90: cocoa, sugar and orange juice futures after events**
 ([the spec](steps/softs-after-events.md)), done 2026-12-07. The front month over the day and the
 week after Florida's orange forecasts, hurricanes and freezes and USDA's sugar reports, roll spans
@@ -176,12 +182,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 91: German pump prices after OPEC+ decisions**
-  ([the spec](steps/germany-pump-after-opec.md)): the EU's Weekly Oil Bulletin, Germany's petrol
-  and diesel each Monday since 2005, by step 85's rules. Source chosen 2026-12-07 by the owner.
-  Step 1 done: no cell answers, diesel's week and month after *oil up* closest (chance 0.050);
-  without taxes, not judged, petrol's month after *oil up* about the same (chance 0.0041). Next:
-  step 2, the page.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
