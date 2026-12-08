@@ -11,6 +11,17 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-08: Layoff news from companies' own filings, by the owner
+
+**What:** the fifth domain, the unemployment rate after layoff news, reads layoff news as US
+companies' 8-K filings under Item 2.05 (committing to cut jobs or close sites) from EDGAR, counted
+by month and set against the same month a year earlier, the rate FRED's `UNRATE` over the next
+month, quarter and year by `follows`' rules counted in monthly readings. Chosen over Challenger,
+Gray & Christmas's monthly job-cut count (its free history unchecked), only the filings naming
+1,000 jobs or more (fewer events, each read from its text) and skipping to the sixth domain.
+**Why:** free, dated to the day since 2004 and filed by the companies themselves. **Retires:**
+nothing. **Where:** [step 93](steps/unemployment-after-layoffs.md).
+
 ## 2026-12-05: Sayings graded against their chance rate
 
 **What:** an old market saying is graded each year right or wrong, and *holds* by the glossary's
