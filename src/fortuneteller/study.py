@@ -4215,6 +4215,46 @@ def holds_tax_step(start: date, end: date) -> bool:
     return any(start < step <= end for step in TAX_STEPS)
 
 
+# Step 92 (docs/steps/germany-pump-today.md): today's pump prices near five city centres, from
+# Tankerkönig. Each centre is the city's own point on OpenStreetMap (Nominatim, 2026-12-08).
+PUMP_PLACES = (
+    ("Berlin", 52.5173885, 13.3951309),
+    ("Hamburg", 53.5501721, 10.0013165),
+    ("Munich", 48.1371079, 11.5753822),
+    ("Cologne", 50.9383610, 6.9599740),
+    ("Frankfurt", 50.1106444, 8.6820917),
+)
+PUMP_FUELS = ("e5", "e10", "diesel")
+PUMP_RADIUS_KM = 5
+PUMP_LEAST = 10
+
+
+def place_prices(reply: Mapping[str, object]) -> dict[str, tuple[Decimal | None, int]]:
+    """Each fuel's median over the reply's open stations reporting a price for it, to a tenth of
+    a cent (an even count's mean of the two middle prices, half up), and their count; no median
+    under PUMP_LEAST stations."""
+    stations = reply.get("stations")
+    if reply.get("ok") is not True or not isinstance(stations, list):
+        raise ValueError(f"not a station list: {reply.get('message', 'no message')}")
+    out: dict[str, tuple[Decimal | None, int]] = {}
+    for fuel in PUMP_FUELS:
+        prices = sorted(
+            Decimal(str(s[fuel]))
+            for s in stations
+            if s.get("isOpen") is True
+            and isinstance(s.get(fuel), (int, float))
+            and not isinstance(s.get(fuel), bool)
+            and s[fuel] > 0
+        )
+        n = len(prices)
+        if n < PUMP_LEAST:
+            out[fuel] = (None, n)
+            continue
+        middle = (prices[(n - 1) // 2] + prices[n // 2]) / 2
+        out[fuel] = (middle.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP), n)
+    return out
+
+
 # Step 86 (docs/steps/ofgem-cap.md): the Ofgem cap and our guess of its direction from TTF.
 OFGEM_CAPS = "ofgem_cap.csv"
 TTF_TICKER = "TTF=F"
