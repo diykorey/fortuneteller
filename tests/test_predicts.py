@@ -7,7 +7,7 @@ import re
 import shutil
 import subprocess
 import threading
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -497,12 +497,83 @@ def test_a_region_shows_only_its_own_and_an_empty_one_says_so(tmp_path: Path) ->
     assert "No forecast for China yet." in re.sub(r"<[^>]+>", "", china)
 
 
+def _pump_today(read: datetime) -> dict[str, object]:
+    """Step 92's page data: Berlin read at ``read``, its E10 short of stations."""
+    at = read.isoformat(timespec="minutes")
+    return {
+        "first": at,
+        "last": at,
+        "places": [{"place": "Berlin", "e5": 1.745, "e10": None, "diesel": 1.999}],
+        "bulletin": {"day": "2026-11-30", "e5": 1.927, "diesel": 2.105},
+    }
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_german_pump_prices_show_three_days_and_hide_at_five() -> None:
+    # given a read on 2026-12-04 at 14:31 German time
+    read = "2026-12-04T14:31+01:00"
+
+    # when the page asks whether it is fresh three days and five days later
+    three = _logic(f"pumpFresh('{read}', Date.parse('2026-12-07T14:31+01:00'))")
+    five = _logic(f"pumpFresh('{read}', Date.parse('2026-12-09T14:31+01:00'))")
+
+    # then it is shown at three and hidden at five
+    assert three is True
+    assert five is False
+
+
+def test_the_page_reads_today_s_pump_prices_and_the_bulletin(tmp_path: Path) -> None:
+    # given today's file with Hamburg short of E10 stations, and the Bulletin's seed
+    (tmp_path / "pump-today.csv").write_text(
+        "place,fuel,price,stations,read\n"
+        "Berlin,e5,1.779,35,2026-12-08T14:31+01:00\n"
+        "Berlin,e10,1.719,35,2026-12-08T14:31+01:00\n"
+        "Berlin,diesel,1.999,35,2026-12-08T14:31+01:00\n"
+        "Hamburg,e5,1.879,45,2026-12-08T14:32+01:00\n"
+        "Hamburg,e10,,9,2026-12-08T14:32+01:00\n"
+        "Hamburg,diesel,1.889,45,2026-12-08T14:32+01:00\n"
+    )
+
+    # when the page's data is made
+    shown = cli.pump_today_shown(tmp_path, REPO / "data" / "seed")
+
+    # then each place has its three prices and counts, the times read, and the Bulletin a litre
+    assert shown is not None
+    assert shown["first"] == "2026-12-08T14:31+01:00"
+    assert shown["last"] == "2026-12-08T14:32+01:00"
+    assert shown["places"] == [
+        {
+            "place": "Berlin",
+            "e5": 1.779,
+            "e5_n": 35,
+            "e10": 1.719,
+            "e10_n": 35,
+            "diesel": 1.999,
+            "diesel_n": 35,
+        },
+        {
+            "place": "Hamburg",
+            "e5": 1.879,
+            "e5_n": 45,
+            "e10": None,
+            "e10_n": 9,
+            "diesel": 1.889,
+            "diesel_n": 45,
+        },
+    ]
+    bulletin = shown["bulletin"]
+    assert isinstance(bulletin, dict)
+    assert bulletin["day"] >= "2026-11-30"
+    assert cli.pump_today_shown(tmp_path / "none", REPO / "data" / "seed") is None
+
+
 STUDIES = {
     "sayings": "Old market sayings",
     "mortgage": "Mortgage rates after the Fed",
     "pump": "Pump prices after OPEC+",
     "sweets": "Chocolate, sugar and orange juice",
     "softs": "Orange juice and sugar after the news",
+    "depumptoday": "German pump prices today",
     "depump": "German pump prices after OPEC+",
     "ofgem": "The UK's energy price cap",
     "basket": "The food basket",
@@ -528,6 +599,7 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
             {"market": "Eggs, a dozen", "text": "Eggs: up 3%.", "forecast": True},
             {"market": "UK: Bread", "text": "Bread: up 2%.", "forecast": True},
         ],
+        "pump_today": _pump_today(datetime.now(UTC) - timedelta(hours=1)),
     }
 
     # when Chrome renders Studies under All, the US, the UK and Japan
@@ -555,7 +627,8 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
         "basket",
     ]
     assert [s for s in STUDIES if _shown(uk, s)] == ["ofgem", "basket"]
-    assert "depump" in [s for s in STUDIES if _shown(germany, s)]
+    assert [s for s in STUDIES if _shown(germany, s)] == ["depumptoday", "depump"]
+    assert "€1.75" in _text(germany, 'id="depumptoday"', 'id="depump"')
     assert not any(_shown(japan, s) for s in STUDIES)
     assert "No studies for Japan yet." in _text(japan, 'id="studies"', 'id="stats"')
     assert 'data-display="none"' in everything and 'data-display="block"' in japan

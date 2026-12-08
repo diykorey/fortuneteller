@@ -145,3 +145,11 @@ request, no key asking nothing, and yesterday's pull request closed (evidence, s
 merge is seen only against the stand-in `gh` so far; the first real run after merging is
 reported with step 3. The service's timeout raised from 45 to 90 minutes and the installed
 service reloaded (section 8).
+
+Step 3, 2026-12-08: the section *German pump prices today*, first on the Studies tab under Germany
+and All: a table of the five places' E5, E10 and diesel to the cent, the time read, the
+Commission's latest Monday for all Germany with its date, and Tankerkönig's credit; hidden once
+the last read is more than four days old. Tests: shown at three days, hidden at five; at 390, 720
+and 1280 px, light and dark, no table wider than the page. A fresh no-finance reader said what the
+table shows and that it is a sample of five city centres; its unclear points fixed; the owner
+approved the words (evidence, section 9).
