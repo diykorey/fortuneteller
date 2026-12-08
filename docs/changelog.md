@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-08 | Step 92, step 2: the weekday release job reads German pump prices after the call, in a pull request of its own; its timeout 90 minutes | [#PRNUM](https://github.com/diykorey/fortuneteller/pull/PRNUM) |
 | 2026-12-08 | Step 92, step 1: `fortuneteller pump-today`, today's median petrol and diesel near five German city centres from Tankerkönig; recount equal, 6 of 10 medians over 10 cents below the week-old Bulletin | [#616](https://github.com/diykorey/fortuneteller/pull/616) |
 | 2026-12-08 | Step 91, step 2: German pump prices after OPEC+ on the Studies tab, under Germany and All | [#614](https://github.com/diykorey/fortuneteller/pull/614) |
 | 2026-12-07 | Step 91, step 1: `follows --event opec --pump --country de`, Germany's weekly pump prices from the EU's Oil Bulletin; no cell answers, recount equal | [#612](https://github.com/diykorey/fortuneteller/pull/612) |

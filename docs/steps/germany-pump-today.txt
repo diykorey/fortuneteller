@@ -189,3 +189,26 @@ middle price E5 1.839 and diesel 2.029, data of 08.12. 05:01, each 3 cents down 
 == 6. The tests ==
 $ uv run pytest -q tests/test_germany_pump_today.py
 7 passed in 0.05s
+
+== 7. The job (step 2) ==
+$ bash -n scripts/release-day.sh && echo syntax ok
+syntax ok
+
+The real script run against a local origin, with fortuneteller (uv), gh, git push, sleep and
+notify-send stood in for (tests/test_evening_prs.py, the four tests named for pump prices, a
+failed read, the runner's day and no key):
+$ uv run pytest -q tests/test_evening_prs.py -k "pump or runner_logged or no_key or failed_read"
+4 passed, 12 deselected in 1.61s
+They check: `live` runs before `pump-today`, and `pump-today` alone is given the key; the page
+goes in a `pump-<day>` pull request, merged; a failing `pump-today` pops up, opens no pull request
+and the run exits 0; a day the runner logged still reads the prices; no key in .env asks nothing.
+
+== 8. The installed job ==
+The service's TimeoutStartSec raised from 45 to 90 minutes: the call may wait 30 minutes for its
+actual, the prices take five, and the pump pull request's checks about sixteen.
+$ cp scripts/systemd/fortuneteller-release-day.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+$ systemctl --user cat fortuneteller-release-day.service | grep -E 'ExecStart|Timeout'
+ExecStart=%h/WorkVolume/work/projects/pet/fortuneteller/scripts/job-start.sh live
+TimeoutStartSec=90min
+job-start.sh runs scripts/release-day.sh as it stands on origin/main, so the pump step starts with
+the first run after this change is merged.

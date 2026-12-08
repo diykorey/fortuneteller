@@ -187,7 +187,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   weekday at 14:30 German time and shown under Germany beside the Bulletin's national average.
   The hour chosen 2026-12-08 by the owner. Step 1 done: `pump-today` read 31 to 50 open stations
   a place, its medians recounted equal; 6 of 10 sit over 10 cents below the Bulletin's week-old
-  figure. Next: step 2, the release job.
+  figure. Step 2 done: the weekday release job reads them after the call. Next: step 3, the
+  page.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25

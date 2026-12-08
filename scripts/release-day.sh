@@ -119,6 +119,56 @@ checks_pass() {
     return 1
 }
 
+# Today's German pump prices (docs/steps/germany-pump-today.md), read once the day's call is
+# logged so the call never waits on them: Tankerkönig asked for five places a minute apart, the
+# page rewritten and merged in a pull request of its own once its checks pass. A failure pops up
+# and never fails the call's run; the key is given to that one command alone.
+pump_today() {
+    local key pump="pump-$day" old merged=
+    key=$(sed -n 's/^FT_TANKERKOENIG_API_KEY=//p' "$main_checkout/.env" 2>/dev/null | head -1)
+    if [ -z "$key" ]; then
+        popup "German pump prices not read, $day" "No FT_TANKERKOENIG_API_KEY in .env."
+        return 0
+    fi
+    if ! { git -C "$main_checkout" fetch -q origin &&
+        git -C "$job_tree" switch -q --discard-changes --detach origin/main; } ||
+        ! FT_TANKERKOENIG_API_KEY=$key uv run --directory "$job_tree" fortuneteller pump-today ||
+        ! FT_CALLS_PATH=data/calls.csv uv run --directory "$job_tree" fortuneteller scoreboard; then
+        popup "German pump prices not read, $day" "The page stays as it was."
+        git -C "$job_tree" switch -q --discard-changes --detach origin/main
+        return 0
+    fi
+    [ -n "$(git -C "$job_tree" status --porcelain -- docs/predicts docs/scoreboard)" ] || return 0
+    # An earlier day's pump pull request, left open, holds only the job's commit: today's replaces it.
+    for old in $(gh pr list -R "$repo" --state open --json headRefName \
+        --jq '.[].headRefName | select(startswith("pump-"))'); do
+        gh pr close -R "$repo" --delete-branch "$old" || true
+    done
+    if git -C "$job_tree" switch -q -C "$pump" &&
+        git -C "$job_tree" add -- docs/predicts docs/scoreboard &&
+        git -C "$job_tree" commit -q -m "German pump prices on $day" -- docs/predicts docs/scoreboard &&
+        git -C "$job_tree" -c credential.helper= -c credential.helper='!gh auth git-credential' \
+            push -q "https://github.com/$repo.git" "$pump" &&
+        gh pr create -R "$repo" --base main --head "$pump" --title "German pump prices on $day" \
+            --body "Read from Tankerkönig by the release-day job at $(date -u +%H:%M:%SZ)." &&
+        checks_pass "$pump"; then
+        for _ in 1 2 3; do
+            if gh pr merge -R "$repo" --merge "$pump"; then
+                merged=1
+                break
+            fi
+            sleep 20
+        done
+    fi
+    if [ -n "$merged" ]; then
+        echo "pump: $pump merged"
+        git -C "$job_tree" -c credential.helper= -c credential.helper='!gh auth git-credential' \
+            push -q "https://github.com/$repo.git" --delete "$pump" || echo "the branch $pump stays on GitHub"
+    else
+        popup "German pump prices of $day not published" "$pump is left open for a person."
+    fi
+}
+
 if [ "$step" = live ]; then
     file=data/calls.csv
     files=$file
@@ -129,6 +179,7 @@ if [ "$step" = live ]; then
     if [ -n "$runner" ]; then
         echo "live: the runner logged $day's calls: $runner"
         popup "The runner logged $day's calls" "$runner"
+        pump_today
         exit 0
     fi
     FT_CALLS_PATH="$job_tree/$file" uv run --directory "$job_tree" fortuneteller live
@@ -154,6 +205,7 @@ $kept"
     # A statement later today pops up on its own, also on a day with no call (scheduled-statements.md).
     previews=$(grep '^preview: ' "$out" | sed 's/^preview: //')
     [ -z "$previews" ] || popup "A statement today, $day" "$previews"
+    pump_today
     [ "$live" -eq 0 ] || report "fortuneteller live exited $live"
     exit 0
 fi
