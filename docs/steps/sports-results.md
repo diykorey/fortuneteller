@@ -109,6 +109,11 @@ Written 2026-12-08.
   checked against a second source on three games each, the first, a middle and the last
   tournament's final. The set is left out and Results says so; the rest go on. A set that
   passes but is small is not stopped: the bars say *too few*.
+  *Amended 2026-12-08, before any game was counted:* a tournament's years, for ice hockey and
+  basketball, run from 1970, the first year an index on the table has closes (`^GSPC`
+  1970-01-02); baseball's from 2006 and the finals' from 1979, the TSX's first close. "Every
+  game" is checked by number: for each tournament, the games read with a date, both teams and a
+  result against the game count its source page gives; fewer read stops the set.
 - **If the outcome differs,** Results says so plainly and the page states what the code gives.
 
 ## The steps
