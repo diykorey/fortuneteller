@@ -127,3 +127,11 @@ read, not the job's 14:30 (evidence, `docs/steps/germany-pump-today.txt`, sectio
   it (section 5). Why is not measured: the Bulletin is eight days older than the read, a whole
   Monday over all Germany, and this a morning in five city centres. As the rule says, the prices
   are shown all the same; step 3 names the Bulletin's date beside them.
+
+Step 2, 2026-12-08: `scripts/release-day.sh live` reads the prices after the call, or after
+finding the runner logged it, then writes the page into a `pump-<day>` pull request merged once
+its checks pass; an earlier day's still open is closed. `bash -n` passes and four tests run the
+real script with stand-ins: the call before the first request, the key given to `pump-today`
+alone, a failing read leaving the run passing with no pull request, and no key asking nothing
+(evidence, section 7). The service's timeout raised from 45 to 90 minutes and the installed job
+reloaded (section 8).
