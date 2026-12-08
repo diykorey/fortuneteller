@@ -99,7 +99,7 @@ file,line,flow,day,kind,market,span,merged_at,answer,chance,up,same,down,cut,out
 2026-11-19-claims.csv,2,claims,2026-11-19,above,TSX,week,2026-11-19T15:44:22+00:00,can't say,0.5011204897700182,72,53,47,0.006200158707167762,up,
 2026-11-19-claims.csv,2,claims,2026-11-19,above,TSX,month,2026-11-19T15:44:22+00:00,left out,,,,,,,
 2026-11-19-claims.csv,2,claims,2026-11-19,above,USDCNY,day,2026-11-19T15:44:22+00:00,can't say,0.42444879657026735,76,59,71,0.00045849671880511994,up,
-2026-11-19-claims.csv,2,claims,2026-11-19,above,USDCNY,week,2026-11-19T15:44:22+00:00,can't say,0.2938802278408027,62,53,56,0.0013199535630794568,,
+2026-11-19-claims.csv,2,claims,2026-11-19,above,USDCNY,week,2026-11-19T15:44:22+00:00,can't say,0.2938802278408027,62,53,56,0.0013199535630794568,down,
 2026-11-19-claims.csv,2,claims,2026-11-19,above,USDCNY,month,2026-11-19T15:44:22+00:00,left out,,,,,,,
 2026-11-19-claims.csv,2,claims,2026-11-19,above,SHCOMP,day,2026-11-19T15:44:22+00:00,up,0.006648274434995658,92,45,53,0.003296027063580157,about the same,wrong
 2026-11-19-claims.csv,2,claims,2026-11-19,above,SHCOMP,week,2026-11-19T15:44:22+00:00,can't say,0.1757057544499371,47,59,53,0.008773417141670237,up,
