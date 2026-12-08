@@ -110,6 +110,11 @@ Written 2026-12-07.
 
 ## Results
 
+Step 2, 2026-12-08: the section *German pump prices after OPEC+* on the Studies tab, under Germany
+and All; at 390, 720 and 1280 px, light and dark, no overflow; a fresh no-finance reader answered
+that the announcements did not tell what German pump prices did next, its five unclear points
+fixed; the owner approved the words.
+
 Step 1 measured 2026-12-07 ([evidence](germany-pump-after-opec.txt): the table and each line by
 `follows --event opec --pump --country de --each`, section 1; without taxes by `--net`, section 2;
 the recount by `de_pump_recount.py` and its diff, section 3; five readings by hand by `hand.py`,
