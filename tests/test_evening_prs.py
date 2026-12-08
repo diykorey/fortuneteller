@@ -27,6 +27,7 @@ case "$1 $2" in
             *createdAt*) printf '%s' "${FRONT_LIST:-}" ;;
             *"--head front-"*) printf '%s' "${REMIND:-}" ;;
             *"--head calls-runner-"*) printf '%s' "${RUNNER:-}" ;;
+            *'startswith("pump-")'*) printf '%s' "${PUMP_OPEN:-}" ;;
             *front-*) printf '%s' "${FRONT_OPEN:-}" ;;
         esac ;;
     "pr view") echo "${OTHERS:-0}" ;;
@@ -374,3 +375,15 @@ def test_no_key_reads_nothing_and_says_so(tmp_path: Path) -> None:
     # then nothing is asked of Tankerkönig, and the popup names the missing key
     assert "uv pump-today" not in log
     assert "No FT_TANKERKOENIG_API_KEY in .env." in log
+
+
+def test_an_earlier_day_s_open_pump_pull_request_is_closed(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins, the key in .env, and yesterday's pump pull request open
+    job = _keyed(_job(tmp_path))
+
+    # when the release-day job runs
+    log = _run(job, "live", PUMP_OPEN="pump-2026-12-07")
+
+    # then yesterday's is closed and today's opened
+    assert "gh pr close -R diykorey/fortuneteller --delete-branch pump-2026-12-07" in log
+    assert "--head pump-" in log

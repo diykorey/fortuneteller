@@ -195,20 +195,27 @@ $ bash -n scripts/release-day.sh && echo syntax ok
 syntax ok
 
 The real script run against a local origin, with fortuneteller (uv), gh, git push, sleep and
-notify-send stood in for (tests/test_evening_prs.py, the four tests named for pump prices, a
-failed read, the runner's day and no key):
+notify-send stood in for (tests/test_evening_prs.py: the morning reading pump prices, a failed
+read, the runner's day, no key, and an earlier day's pump pull request):
 $ uv run pytest -q tests/test_evening_prs.py -k "pump or runner_logged or no_key or failed_read"
-4 passed, 12 deselected in 1.61s
+5 passed, 12 deselected in 2.17s
 They check: `live` runs before `pump-today`, and `pump-today` alone is given the key; the page
-goes in a `pump-<day>` pull request, merged; a failing `pump-today` pops up, opens no pull request
-and the run exits 0; a day the runner logged still reads the prices; no key in .env asks nothing.
+goes in a `pump-<day>` pull request and `gh pr merge` is called for it; a failing `pump-today` pops
+up, opens no pull request and the run exits 0; a day the runner logged still reads the prices; no
+key in .env asks nothing; yesterday's open pump pull request is closed.
 
 == 8. The installed job ==
-The service's TimeoutStartSec raised from 45 to 90 minutes: the call may wait 30 minutes for its
-actual, the prices take five, and the pump pull request's checks about sixteen.
+$ diff scripts/systemd/fortuneteller-release-day.service ~/.config/systemd/user/fortuneteller-release-day.service
+10c10
+< TimeoutStartSec=90min
+---
+> TimeoutStartSec=45min
 $ cp scripts/systemd/fortuneteller-release-day.service ~/.config/systemd/user/ && systemctl --user daemon-reload
 $ systemctl --user cat fortuneteller-release-day.service | grep -E 'ExecStart|Timeout'
 ExecStart=%h/WorkVolume/work/projects/pet/fortuneteller/scripts/job-start.sh live
 TimeoutStartSec=90min
+Why 90: the call may wait up to 30 minutes for its actual (FETCH_FOR in src/fortuneteller/__main__.py),
+the prices take about four (section 1: 08:17:42Z to 08:21:49Z), and this repository's `check` job
+ran 10m48s to 15m30s on pull requests #615 and #616 today (gh pr checks); the script allows more.
 job-start.sh runs scripts/release-day.sh as it stands on origin/main, so the pump step starts with
 the first run after this change is merged.
