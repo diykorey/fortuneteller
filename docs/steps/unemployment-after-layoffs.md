@@ -148,3 +148,52 @@ Written 2026-12-08.
   step 84's weekly ones. `__main__.py`: `follows --event layoffs`, its market the rate alone,
   refused with `--long`, `--mortgage` or `--pump`; `--each` adds a line per month.
 - Tests in `tests/test_unemployment_after_layoffs.py`.
+
+## Results
+
+Step 1 measured 2026-12-08 ([evidence](unemployment-after-layoffs.txt): the seed by
+`layoff_filings.py`, section 1; the table and each month's line by `follows --event layoffs
+--each`, section 2; the recount by `layoffs_recount.py`, section 3; the seed by year, section 4;
+the five companies by `company_check.py`, section 5; three months by hand, section 6; the kinds by
+calendar month and their runs, section 7; the tests, section 8).
+
+**In plain words:** in months when more US companies than a year before filed that they would cut
+jobs or close sites, the unemployment rate went up, stayed the same or went down over the next
+month, quarter and year in shares no test can tell from those of any month. No kind and no span
+gives an answer: every cell is *can't say* or *too few*. The closest, months of fewer filings over
+the month (91 months: 7 up, 64 the same, 20 down), has a chance of 0.11, far from the 0.01 an
+answer needs.
+
+| Kind (months) | Month | Quarter | Year |
+| --- | --- | --- | --- |
+| More (68) | can't say, 68 kept: 13 up, 43 same, 12 down | can't say, 20; 14 cycles, can't say | too few, 5 |
+| As many (94) | can't say, 94 | can't say, 33; 32 cycles, can't say | too few, 8 |
+| Fewer (93) | can't say, 91 | can't say, 31; 24 cycles, can't say | too few, 8 |
+
+- **Arithmetic, as written first:** 255 months, 2005-09 to 2026-11: 68 *more*, 94 *as many*, 93
+  *fewer*, none without a kind. On the month, 253 kept and two holes, October and November 2025.
+  Over the quarter 84 kept (20, 33, 31), over the year 21 (5, 8, 8): no cell reaches 30 graded,
+  and none is graded at all, as no answer as of any month passes 0.01. The holes column counts
+  every month whose span crosses October 2025, kept or not (4 over the quarter, 13 over the year),
+  so it does not show how many kept spans touch it; the claim of at most one each is not checked.
+- **The guesses:** *more* is 68 of 255 months, 27%, in 34 runs, within a fifth to a third and over
+  10 cycles, as expected. *More* does **not** answer *up* over the month or the quarter: 13 up of
+  68 (chance 0.14) and 4 of 20 (chance 0.23), *can't say*; the expected outcome was wrong there,
+  so no placebo was needed. No cell holds, as expected. Answers on all history: 0, against 0.2 by
+  chance, within the chance line plus 2.
+- **The season:** *more* months fall in every calendar month, 4 to 9 each (May the most, 9), not
+  bunched in January (section 7).
+- **The count is complete enough:** of the five companies' 40 Item 2.05 8-Ks from 2004-09 to
+  2026-11, 39 are in the seed, 97.5%, over the 95% bar; the one missed, Intel's of 2025-04-24, is
+  not among the search's hits for the phrase. Meta filed none under the item; Ford's of 2026-12-01
+  falls after the seed's last month. Years with none of their filings to check: 2011, 2014, 2022,
+  2023 and 2026. The seed's count by year runs from 111 (2021) to 690 (2008) (section 4).
+- **Every month's hits fetched equal** the total the search reported (section 1).
+- **The recount** equals the code's per-month lines for all 255 months (section 3); the three months
+  read by hand, counts and readings, equal them (section 6).
+- **Found in the build:** the table's spans first ran from the rate for the month itself, one
+  month late, while the per-month lines ran from the month before; the table's three holes on the
+  month, against the lines' two, showed it in the first run. The code was fixed to the rule as
+  written, which did not change, with a test that a month's span holds the jump from the month
+  before; the first run's table also had no answer.
+- **Tests:** `tests/test_unemployment_after_layoffs.py`, 9 tests, by name in section 8.
