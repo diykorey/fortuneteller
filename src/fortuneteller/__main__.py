@@ -1030,6 +1030,33 @@ def _pump_today(args: argparse.Namespace) -> int:
     return 0
 
 
+def pump_today_shown(predicts: Path, seed_dir: Path) -> dict[str, object] | None:
+    """Step 92: today's pump prices for the page, each place's three fuels and their station
+    counts, the first and last time read, and the Bulletin's latest Monday a litre; None
+    without a file."""
+    path = predicts / "pump-today.csv"
+    rows = _read_rows(path) if path.exists() else []
+    if not rows:
+        return None
+    places: dict[str, dict[str, object]] = {}
+    for r in rows:
+        place = places.setdefault(r["place"], {"place": r["place"]})
+        place[r["fuel"]] = float(r["price"]) if r["price"] else None
+        place[r["fuel"] + "_n"] = int(r["stations"])
+    reads = sorted(r["read"] for r in rows)
+    last = _read_rows(seed_dir / study.DE_PUMP)[-1]
+    return {
+        "first": reads[0],
+        "last": reads[-1],
+        "places": list(places.values()),
+        "bulletin": {
+            "day": last["day"],
+            "e5": float(last["petrol"]) / 1000,
+            "diesel": float(last["diesel"]) / 1000,
+        },
+    }
+
+
 def _ofgem_ttf(reply: Path | None) -> list[sources.DailyClosingPrice]:
     payload = reply.read_bytes() if reply else sources.fetch_daily_bars(study.TTF_TICKER)
     return sources.parse_daily_bars(payload)
@@ -5783,6 +5810,7 @@ def _scoreboard(_args: argparse.Namespace) -> int:
         print(f"scoreboard: no region for {', '.join(missing)}; add it to REGIONS", file=sys.stderr)
         return 1
     told["regions"] = REGIONS
+    told["pump_today"] = pump_today_shown(predicts, settings.seed_dir)
     shown = json.dumps(told, ensure_ascii=False).replace("<", "\\u003c")
     template = files("fortuneteller").joinpath("predicts.html").read_text()
     (predicts / "index.html").write_text(template.replace(PREDICTS_DATA_MARK, shown))

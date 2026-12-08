@@ -199,6 +199,11 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
 #charts .meta { font-size: 14px; color: var(--muted); }
 #charts .wide { overflow-x: auto; }
 #charts table { width: 100%; border-collapse: collapse; font-size: 14px; }
+#depumptoday table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 10px 0; }
+#depumptoday th, #depumptoday td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); color: var(--text); }
+#depumptoday th:first-child, #depumptoday td:first-child { text-align: left; }
+#depumptoday th { color: var(--ink); font-size: 14px; }
+#depumptoday a { color: var(--accent); }
 #charts th, #charts td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 #charts details summary { color: var(--accent); font-weight: 700; cursor: pointer; min-height: 40px; display: flex; align-items: center; }
 #charts .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
@@ -351,6 +356,25 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
         strong by chance, and 11 storms are too few to see whether it keeps working, so we do not
         forecast from it.</li>
       </ul>
+    </section>
+    <section id="depumptoday" class="basket" hidden>
+      <h2>German pump prices today</h2>
+      <p class="hint">What a litre of petrol and of diesel cost at the petrol stations within 5 km
+      of the centre of Germany's five largest cities, each centre as the map marks it. Each price
+      is the middle one among the stations open when we looked: half charged more, half less.
+      Germany sells two kinds of petrol: Super E5 holds up to 5% ethanol, a fuel made from plants,
+      and Super E10 up to 10%, and is usually a few cents cheaper. We look once each weekday, one
+      city a minute; these are five city centres at one moment, not the price across the
+      country.</p>
+      <table>
+        <thead><tr><th>Near the centre of</th><th>Super E5</th><th>Super E10</th><th>Diesel</th></tr></thead>
+        <tbody id="depumptoday-rows"></tbody>
+      </table>
+      <p class="hint" id="depumptoday-read"></p>
+      <p class="hint" id="depumptoday-bulletin"></p>
+      <p class="hint">Prices: <a href="https://www.tankerkoenig.de">Tankerkönig</a>, from the
+      Federal Cartel Office, Germany's competition watchdog, to which every petrol station must
+      report each price change. Free to reuse with this credit (licence CC BY 4.0).</p>
     </section>
     <section id="depump" class="basket" hidden>
       <h2>German pump prices after OPEC+</h2>
@@ -628,6 +652,8 @@ function kindCounts(rows, region, regions, basket) {
   const expected = rated ? Math.round(checked.reduce((s, r) => s + Number(r[2]), 0) * 10) / 10 : null;
   return { all: mine.length, open: mine.length - right - wrong, right, wrong, checked: checked.length, expected, tooFew: checked.length < 30 };
 }
+// Step 92: German pump prices today are shown while their latest read is at most four days old.
+const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
 // logic:end
 (function () {
   const data = JSON.parse(document.getElementById('data').textContent);
@@ -847,6 +873,7 @@ const build = (p, tag) => {
     const name = REGION_LIST.find((r) => r[0] === state.region)[1];
     drawToday(front, name);
     const shown = [drawSayings(state.region), drawMortgage(state.region), drawGermanyPump(state.region),
+      drawGermanyPumpToday(state.region),
       drawOfgem(state.region),
       drawBasket(state.region)].some(Boolean);
     const none = document.getElementById('nostudies');
@@ -1047,6 +1074,36 @@ const build = (p, tag) => {
     const shown = region === 'all' || region === 'germany';
     document.getElementById('depump').hidden = !shown;
     return shown;
+  }
+  // Step 92, German pump prices today: under Germany and All, while the read is fresh.
+  function drawGermanyPumpToday(region) {
+    const pump = data.pump_today;
+    const shown = (region === 'all' || region === 'germany') && !!pump && pumpFresh(pump.last, Date.now());
+    document.getElementById('depumptoday').hidden = !shown;
+    if (!shown) return false;
+    // To the cent, half up, from the tenth of a cent kept.
+    const euros = (v) => v == null ? '—' : '€' + (Math.round(Math.round(v * 1000) / 10) / 100).toFixed(2);
+    const cell = (text) => { const td = document.createElement('td'); td.textContent = text; return td; };
+    document.getElementById('depumptoday-rows').replaceChildren(...pump.places.map((p) => {
+      const tr = document.createElement('tr');
+      tr.append(cell(p.place), cell(euros(p.e5)), cell(euros(p.e10)), cell(euros(p.diesel)));
+      return tr;
+    }));
+    const berlin = { timeZone: 'Europe/Berlin' };
+    const day = new Date(pump.first).toLocaleDateString('en-GB', Object.assign({ weekday: 'long', day: 'numeric', month: 'long' }, berlin));
+    const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', Object.assign({ hour: '2-digit', minute: '2-digit' }, berlin));
+    document.getElementById('depumptoday-read').textContent = 'Read on ' + day + ', one city a minute from ' +
+      time(pump.first) + ' to ' + time(pump.last) + ' German time.' +
+      (pump.places.some((p) => p.e5 == null || p.e10 == null || p.diesel == null)
+        ? ' A dash means fewer than 10 open stations sold that fuel.' : '');
+    const b = pump.bulletin;
+    const monday = new Date(b.day + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    document.getElementById('depumptoday-bulletin').textContent = 'For all of Germany: the European' +
+      ' Commission, which runs the European Union day to day, publishes each country\'s average price every' +
+      ' week. Its latest, over every German station on Monday ' + monday + ': Super E5 ' + euros(b.e5) +
+      ', diesel ' + euros(b.diesel) + ' (it gives no figure for E10). It is older and covers the whole' +
+      ' country, so it can differ by several cents.';
+    return true;
   }
   // Step 86, the UK's energy price cap and our guess of the next: under the UK and All.
   function drawOfgem(region) {
