@@ -1,7 +1,8 @@
 """Step 57, R11 (docs/steps/technical-fixes.md): the evening's pages and the triggers' log go in
 pull requests of their own, the pages' merged, so the evening's guesses never wait with the log.
 Step 58 (docs/steps/publishing-schedule.md): the draft at 14:00 New York, the reminder at 16:00,
-and the evening publishing the day's front pull request. The real script runs against a local
+and the evening publishing the day's front pull request. Step 92 (docs/steps/germany-pump-today.md):
+the release-day job reading German pump prices after the day's call. The real script runs against a local
 origin, with gh, uv, git push and notify-send stood in for."""
 
 import os
@@ -25,6 +26,8 @@ case "$1 $2" in
             *'startswith("calls-")'*) printf '%s' "${OPEN:-[]}" | jq -r "${@: -1}" ;;
             *createdAt*) printf '%s' "${FRONT_LIST:-}" ;;
             *"--head front-"*) printf '%s' "${REMIND:-}" ;;
+            *"--head calls-runner-"*) printf '%s' "${RUNNER:-}" ;;
+            *'startswith("pump-")'*) printf '%s' "${PUMP_OPEN:-}" ;;
             *front-*) printf '%s' "${FRONT_OPEN:-}" ;;
         esac ;;
     "pr view") echo "${OTHERS:-0}" ;;
@@ -35,7 +38,12 @@ exit 0
 # Tonight's commands: the triggers' log and the pages both change, nothing is scored.
 UV = """#!/usr/bin/env bash
 dir=$3
+echo "uv $5 key=${FT_TANKERKOENIG_API_KEY:-none}" >> "$CALLS"
 case "$5" in
+    live) echo "2026-12-09,cpi,a call" >> "$dir/data/calls.csv" ;;
+    pump-today)
+        [ -z "${PUMP_FAILS:-}" ] || exit 1
+        echo "Berlin,e5,1.779" > "$dir/docs/predicts/pump-today.csv" ;;
     triggers) echo "2026-11-23,a trigger,graded" >> "$dir/data/trigger-log.csv" ;;
     scoreboard) echo '{"written": "tonight"}' > "$dir/docs/scoreboard/data.json" ;;
     score) echo "nothing to score" ;;
@@ -80,6 +88,7 @@ def _job(tmp_path: Path) -> Job:
     for path, text in {
         "data/trigger-log.csv": "day,trigger,grade\n",
         "data/score.txt": "nothing to score\n",
+        "data/calls.csv": "day,flow,call\n",
         "docs/scoreboard/data.json": '{"written": "yesterday"}\n',
         "docs/predicts/front.csv": "stated,market\n",
         "docs/predicts/front-next.csv": "stated,market\n",
@@ -298,3 +307,83 @@ def test_the_job_runs_its_own_tree_s_script_at_origin_main(tmp_path: Path) -> No
 
     # then origin/main's script ran, from the job's tree, not the checkout's beside the starter
     assert run.stdout == "tree score\n", run.stderr
+
+
+def _keyed(job: Job) -> Job:
+    """The job with a key in the main checkout's .env, as the owner's laptop has it."""
+    (Path(job.env["FT_MAIN_CHECKOUT"]) / ".env").write_text(
+        "FT_FRED_API_KEY=fred\nFT_TANKERKOENIG_API_KEY=tk-test\n"
+    )
+    env = {k: v for k, v in job.env.items() if k != "FT_TANKERKOENIG_API_KEY"}
+    return job._replace(env=env)
+
+
+def test_the_morning_reads_pump_prices_after_the_call_and_merges_their_page(
+    tmp_path: Path,
+) -> None:
+    # given the job's origin and stand-ins, and the key in .env
+    job = _keyed(_job(tmp_path))
+
+    # when the release-day job runs
+    log = _run(job, "live")
+
+    # then the call is logged first, without the key; the prices after it, with the key; and the
+    # page goes in a pump pull request of its own, merged, the call's left for a person
+    lines = log.splitlines()
+    live = lines.index("uv live key=none")
+    pump = lines.index("uv pump-today key=tk-test")
+    assert live < pump
+    assert "uv scoreboard key=none" in lines[pump + 1 :]
+    day = next(w for w in log.split() if w.startswith("pump-")).removeprefix("pump-")
+    shown = _git(job.job, "show", "--name-only", "--format=", "pump-" + day).split()
+    assert shown == ["docs/predicts/pump-today.csv", "docs/scoreboard/data.json"]
+    assert "--merge pump-" + day in log
+    assert "--merge calls-" not in log
+
+
+def test_a_failed_read_pops_up_and_leaves_the_call_s_run_passing(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins, the key in .env, and Tankerkönig failing
+    job = _keyed(_job(tmp_path))
+
+    # when the release-day job runs (_run asserts it exits 0)
+    log = _run(job, "live", PUMP_FAILS="1")
+
+    # then no pump pull request is opened and the failure pops up
+    assert "--head pump-" not in log
+    assert "notify -u critical -a FortuneTeller German pump prices not read" in log
+
+
+def test_a_day_the_runner_logged_still_reads_pump_prices(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins, the key in .env, and the runner's calls of the day
+    job = _keyed(_job(tmp_path))
+
+    # when the release-day job runs
+    log = _run(job, "live", RUNNER="https://github.com/o/r/pull/1")
+
+    # then it logs no call of its own but reads the prices
+    assert "uv live key=none" not in log
+    assert "uv pump-today key=tk-test" in log
+
+
+def test_no_key_reads_nothing_and_says_so(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins, and no key in .env
+    job = _job(tmp_path)
+
+    # when the release-day job runs
+    log = _run(job, "live")
+
+    # then nothing is asked of Tankerkönig, and the popup names the missing key
+    assert "uv pump-today" not in log
+    assert "No FT_TANKERKOENIG_API_KEY in .env." in log
+
+
+def test_an_earlier_day_s_open_pump_pull_request_is_closed(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins, the key in .env, and yesterday's pump pull request open
+    job = _keyed(_job(tmp_path))
+
+    # when the release-day job runs
+    log = _run(job, "live", PUMP_OPEN="pump-2026-12-07")
+
+    # then yesterday's is closed and today's opened
+    assert "gh pr close -R diykorey/fortuneteller --delete-branch pump-2026-12-07" in log
+    assert "--head pump-" in log
