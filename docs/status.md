@@ -185,7 +185,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 93: the unemployment rate after layoff filings**
   ([the spec](steps/unemployment-after-layoffs.md)): months of more Item 2.05 8-Ks than a year
   before, then the US unemployment rate over the month, quarter and year. The source chosen
-  2026-12-08 by the owner. Next: the spec's review, then step 1, the table.
+  2026-12-08 by the owner. Step 1 done: 7,755 filings since 2004-09; over 255 months no kind
+  answers on any span, *more* months' rate up 13 of 68 over the month (chance 0.14). Next: step 2,
+  the page.
 - **Step 92: German pump prices today, from Tankerkönig** ([the spec](steps/germany-pump-today.md)):
   the median petrol and diesel price near the centres of Germany's five largest cities, read each
   weekday at 14:30 German time and shown under Germany beside the Bulletin's national average.

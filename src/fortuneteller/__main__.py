@@ -1244,6 +1244,94 @@ def mortgage_each(
     return lines
 
 
+def layoffs_follows(
+    fetch: Callable[[str, str], bytes] | None = None,
+) -> tuple[
+    list[tuple[date, str | None]],
+    dict[date, int],
+    list[sources.DailyClosingPrice],
+    list[tuple[str, str, str, study.Follow]],
+]:
+    """Step 93 (docs/steps/unemployment-after-layoffs.md): each month's kind and count from the
+    seed, the unemployment rate's readings, and its record per kind and span; raises
+    ``FollowsUnavailable`` with the reason."""
+    counts = study.layoff_counts(settings.seed_dir)
+    kinds = study.layoff_kinds(counts)
+    try:
+        payload = (fetch or sources.fetch_series)(_fred_key("follows"), study.UNEMPLOYMENT_SERIES)
+        readings = [sources.DailyClosingPrice(d, v) for d, v in sources.parse_series(payload)]
+    except (sources.FredError, ValueError) as exc:
+        raise FollowsUnavailable(str(exc)) from exc
+    if not kinds or not readings:
+        raise FollowsUnavailable("no month with a kind, or no unemployment readings")
+    return kinds, counts, readings, study.follow_layoffs(kinds, readings)
+
+
+def describe_layoffs(
+    kinds: Sequence[tuple[date, str | None]],
+    cells: Sequence[tuple[str, str, str, study.Follow]],
+) -> list[str]:
+    """``follows --event layoffs``' table: the months by kind, a row per kind and span, each answer
+    over the quarter and the year also counting each run once, and what chance alone would give."""
+    named = [kind for _, kind in kinds]
+    counts = ", ".join(f"{named.count(k)} {k}" for k in study.LAYOFF_KINDS)
+    lines = [
+        f"follows: {len(kinds)} months {kinds[0][0]:%Y-%m} … {kinds[-1][0]:%Y-%m}: {counts}, "
+        f"{named.count(None)} with no kind",
+        f"{'kind':<7} {'span':<8} market        n  up same down  out/hole  base up/same/down  "
+        "answer          chance  placebo  cycles             walk-forward",
+    ]
+    for kind, span, market, f in cells:
+        walk = f"{f.graded}: {f.right} right, {f.verdict}"
+        cycles = f"{f.by_cycle[0]}: {f.by_cycle[1]}" if f.by_cycle is not None else "-"
+        lines.append(f"{follow_row(kind, span, market, f, 7, 8)}{cycles:<18} {walk}")
+    answered = sum(f.answer != study.TOO_FEW for *_, f in cells)
+    walked = sum(f.graded >= study.MIN_PREDICTIONS for *_, f in cells)
+    lines.append(
+        f"by chance: about {answered * len(study.OUTCOMES) * study.FOLLOW_P_BAR:.1f} answers on "
+        f"all history, {walked * study.FOLLOW_P_BAR:.1f} holds walk-forward"
+    )
+    return [line.rstrip() for line in lines]
+
+
+def layoffs_each(
+    kinds: Sequence[tuple[date, str | None]],
+    counts: Mapping[date, int],
+    readings: Sequence[sources.DailyClosingPrice],
+) -> list[str]:
+    """A line per month: its count against a year earlier, its kind, its key reading (the rate for
+    the month before) and each span's end reading and move in percentage points, or why none."""
+    index = {r.day: i for i, r in enumerate(readings)}
+    lines = []
+    for month, kind in kinds:
+        before = month.replace(year=month.year - 1)
+        head = f"{month:%Y-%m} {counts[month]:>4} against {counts[before]:>4} {kind or 'none':<7}"
+        start = month.replace(
+            year=month.year - (month.month == 1), month=(month.month - 2) % 12 + 1
+        )
+        k = index.get(start)
+        if k is None:
+            lines.append(f"{head} no key reading")
+            continue
+        parts = [f"from {start:%Y-%m} {readings[k].price:.1f}"]
+        for span, c in study.LAYOFF_SPANS.items():
+            end_month = start
+            for _ in range(c):
+                end_month = study._next_month(end_month)
+            e = index.get(end_month)
+            if e is None:
+                parts.append(f"{span} {'open' if end_month > readings[-1].day else 'hole'}")
+            elif any(
+                study._next_month(readings[i].day) != readings[i + 1].day for i in range(k, e)
+            ):
+                parts.append(f"{span} hole")
+            else:
+                move = study.release_move(readings[k], readings[e], "pp")
+                parts.append(f"{span} {end_month:%Y-%m} {readings[e].price:.1f} {move:+.1f}")
+        lines.append(f"{head} " + "  ".join(parts))
+    return lines
+
+
 def _follows(args: argparse.Namespace) -> int:
     if args.event == "softs":
         if (
@@ -1264,6 +1352,33 @@ def _follows(args: argparse.Namespace) -> int:
             return 1
         for line in describe_softs(events, cells):
             print(line)
+        return 0
+    if args.event == "layoffs":
+        if (
+            args.long
+            or args.after_the_day
+            or args.mortgage
+            or args.pump
+            or args.net
+            or args.country != "us"
+        ):
+            print(
+                "follows: layoffs are measured on the unemployment rate alone, without --long,"
+                " --after-the-day, --mortgage, --pump, --country or --net",
+                file=sys.stderr,
+            )
+            return 1
+        try:
+            months, counts, readings, rows = layoffs_follows()
+        except FollowsUnavailable as exc:
+            print(f"follows: {exc}", file=sys.stderr)
+            return 1
+        for line in describe_layoffs(months, rows):
+            print(line)
+        if args.each:
+            print()
+            for line in layoffs_each(months, counts, readings):
+                print(line)
         return 0
     if args.mortgage and (args.event != "fomc" or args.long or args.after_the_day):
         print(
@@ -6019,10 +6134,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_follows.add_argument(
         "--event",
-        choices=[*FOLLOWS_NOUNS, "softs"],
+        choices=[*FOLLOWS_NOUNS, "softs", "layoffs"],
         default="fomc",
         help="the events (default: fomc); softs: step 90, Florida's orange forecasts, hurricanes "
-        "and freezes and the world sugar report, against Yahoo's soft futures",
+        "and freezes and the world sugar report, against Yahoo's soft futures; layoffs: step 93, months of Item 2.05 "
+        "8-Ks against the unemployment rate",
     )
     p_follows.add_argument(
         "--after-the-day",
@@ -6042,7 +6158,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_follows.add_argument(
         "--each",
         action="store_true",
-        help="with --mortgage or --pump, a line per event: its key reading and each span's end",
+        help="with --mortgage, --pump or --event layoffs, a line per event: its key reading and "
+        "each span's end",
     )
     p_follows.add_argument(
         "--pump",
