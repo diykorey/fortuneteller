@@ -263,6 +263,7 @@ The 38 changed and the 7 removed on the copies:
 | S&P 500 | `^GSPC`, the index | `SPY` or `ES` itself, the instruments a user would trade | A user needs the traded instrument's number |
 | UST 10Y | `^TNX`, the 10-year yield; a median 0.2 bp from FRED's DGS10 | `ZN` futures, the traded instrument | Same as above |
 | Gap rule | A release is skipped if no close lies within 4 days on either side | Skip none: find each instrument's real trading calendar | Skips become more than a handful |
+| Unemployment rate | FRED's `UNRATE` as it is now ([step 93](steps/unemployment-after-layoffs.md)); BLS revises its seasonal factors for five years each January, so a month's rate can differ by a tenth from what was first published | Each month's first-published rate, from ALFRED, FRED's archive of earlier vintages | A month's move that a tenth would turn |
 
 ## Adding to this document
 

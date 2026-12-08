@@ -444,7 +444,9 @@ def release_move(before: DailyClosingPrice, after: DailyClosingPrice, unit: str)
         return round((after.price - before.price) * 100, 6)
     if unit == "pct":
         return after.price / before.price - 1
-    raise ValueError(f"unknown unit {unit!r}: expected 'pct' or 'bps'")
+    if unit == "pp":
+        return round(after.price - before.price, 6)
+    raise ValueError(f"unknown unit {unit!r}: expected 'pct', 'bps' or 'pp'")
 
 
 def first_close_after(at: datetime, series: PriceSeries) -> date:
@@ -2078,6 +2080,7 @@ def follow_market(
     gap: int = MAX_CLOSE_GAP_DAYS,
     shift: int = PLACEBO_SHIFT,
     rolls: frozenset[date] = frozenset(),
+    skip_events: bool = True,
 ) -> dict[str, Follow]:
     """Each kind's record on one market over spans of ``c`` closes; with ``cycles``, a cycle
     number per decision, also its answer counting each cycle once (``by_cycle``).
@@ -2086,6 +2089,8 @@ def follow_market(
     out if its span starts before the end of the last one kept, whatever its kind, or has a hole.
     With ``after``, a decision's span is keyed on the close after its reaction close, so it starts
     at that close (docs/steps/after-the-day.md). A decision whose span is still open is not counted. A span holding a day in ``rolls`` is skipped, as a hole is.
+    Without ``skip_events``, a placebo key landing on another decision's close is kept, for series
+    where every reading is an event's (step 93).
     """
     spans = span_moves(closes, unit, c, gap, rolls)
     index = {close.day: i for i, close in enumerate(closes)}
@@ -2113,7 +2118,7 @@ def follow_market(
             by_end,
             closes,
             index,
-            reacted,
+            reacted if skip_events else set(),
             overlapped[kind],
             holes[kind],
             max(shift, c + 1 if after else c),
@@ -4601,3 +4606,146 @@ def follow_softs(
                 f = by_kind[kind]
                 cells.append(SoftCell(kind, span, future, replace(f, holes=f.holes - left), left))
     return cells
+
+
+# Step 93 (docs/steps/unemployment-after-layoffs.md): the US unemployment rate after months of more
+# Item 2.05 8-Ks than a year earlier, by part 1's and part 2's rules counted in monthly readings.
+
+LAYOFF_FILINGS = "layoff_filings.csv"
+UNEMPLOYMENT_SERIES = "UNRATE"
+UNEMPLOYMENT = "unemployment"
+LAYOFF_SPANS = {"month": 1, "quarter": 3, "year": 12}
+LAYOFF_LONG = ("quarter", "year")
+MORE, AS_MANY, FEWER = "more", "as many", "fewer"
+LAYOFF_KINDS = (MORE, AS_MANY, FEWER)
+LAYOFF_MORE = Decimal("1.25")
+LAYOFF_FEWER = Decimal("0.8")
+LAYOFF_ITEM = "2.05"
+# Monthly readings are dated the 1st: two more than 31 days apart have a month missing between.
+MONTHLY_GAP_DAYS = 31
+MONTHLY_PLACEBO_SHIFT = 1
+
+
+def search_total(page: Mapping[str, object]) -> int:
+    """The number of hits EDGAR's full-text search reports for a query."""
+    hits = cast(Mapping[str, Mapping[str, int]], page["hits"])
+    return int(hits["total"]["value"])
+
+
+def search_hits(page: Mapping[str, object]) -> list[Mapping[str, object]]:
+    """The hits on one page of EDGAR's full-text search, each a document's ``_source``."""
+    hits = cast(Mapping[str, Sequence[Mapping[str, Mapping[str, object]]]], page["hits"])
+    return [hit["_source"] for hit in hits["hits"]]
+
+
+def layoff_filings(hits: Iterable[Mapping[str, object]]) -> list[dict[str, str]]:
+    """One row per 8-K (not 8-K/A) whose own items list 2.05, by accession number: a filing matches
+    through each of its documents."""
+    rows: dict[str, dict[str, str]] = {}
+    for hit in hits:
+        items = cast(Sequence[str], hit.get("items") or ())
+        if hit.get("form") != "8-K" or LAYOFF_ITEM not in items:
+            continue
+        accession = str(hit["adsh"])
+        ciks = cast(Sequence[str], hit.get("ciks") or ("",))
+        rows.setdefault(
+            accession,
+            {"accession": accession, "file_date": str(hit["file_date"]), "cik": str(int(ciks[0]))},
+        )
+    return list(rows.values())
+
+
+def _next_month(month: date) -> date:
+    return date(month.year + month.month // 12, month.month % 12 + 1, 1)
+
+
+def layoff_counts(seed_dir: Path) -> dict[date, int]:
+    """Each month's Item 2.05 8-Ks from the seed, by the 1st of the month filed, from the first
+    month to the last, a month with none counted 0."""
+    with (seed_dir / LAYOFF_FILINGS).open(newline="", encoding="utf-8") as handle:
+        days = [date.fromisoformat(row["file_date"]) for row in csv.DictReader(handle)]
+    if not days:
+        return {}
+    counts: dict[date, int] = {}
+    month, last = min(days).replace(day=1), max(days).replace(day=1)
+    while month <= last:
+        counts[month] = 0
+        month = _next_month(month)
+    for day in days:
+        counts[day.replace(day=1)] += 1
+    return counts
+
+
+def layoff_kind(count: int, year_before: int) -> str | None:
+    """*More* at 1.25 times the same month a year earlier or over, *fewer* at 0.8 times or under,
+    else *as many*; none against a month with no filing."""
+    if year_before == 0:
+        return None
+    if Decimal(count) >= LAYOFF_MORE * year_before:
+        return MORE
+    if Decimal(count) <= LAYOFF_FEWER * year_before:
+        return FEWER
+    return AS_MANY
+
+
+def layoff_kinds(counts: Mapping[date, int]) -> list[tuple[date, str | None]]:
+    """Each month with a month a year earlier in ``counts``, oldest first, and its kind."""
+    return [
+        (month, layoff_kind(n, counts[before]))
+        for month, n in sorted(counts.items())
+        if (before := month.replace(year=month.year - 1)) in counts
+    ]
+
+
+def kind_runs(kinds: Sequence[str]) -> list[int]:
+    """A cycle number per month: a run of consecutive months of one kind is one cycle."""
+    cycles: list[int] = []
+    for i, kind in enumerate(kinds):
+        cycles.append((cycles[-1] if cycles else -1) + (i == 0 or kind != kinds[i - 1]))
+    return cycles
+
+
+def follow_layoffs(
+    kinds: Sequence[tuple[date, str | None]], readings: Sequence[DailyClosingPrice]
+) -> list[tuple[str, str, str, Follow]]:
+    """A record per kind and span on the unemployment rate: month *M*'s spans run from the rate for
+    *M* − 1 to the rate 1, 3 or 12 readings later; over the quarter and the year each run of one
+    kind is also counted once; a month with no kind is left out."""
+    # follow_market reads a span from the reading before the day it is given to the reading c on
+    # from the first on or after it, so a month is given the day after its start's reading; with
+    # that reading missing, the next reading's own day, where follow_market finds the hole.
+    days = [r.day for r in readings]
+    decisions = []
+    for month, kind in kinds:
+        if kind is None:
+            continue
+        start = (month - timedelta(days=1)).replace(day=1)
+        if start < days[0]:
+            day = days[0]
+        elif start > days[-1]:
+            day = date.max
+        elif start in days:
+            day = start + timedelta(days=1)
+        else:
+            day = days[bisect_right(days, start)]
+        decisions.append((day, kind))
+    cycles = kind_runs([kind for _, kind in decisions])
+    by_span = {
+        span: follow_market(
+            decisions,
+            readings,
+            "pp",
+            c,
+            LAYOFF_KINDS,
+            cycles=cycles if span in LAYOFF_LONG else None,
+            gap=MONTHLY_GAP_DAYS,
+            shift=MONTHLY_PLACEBO_SHIFT,
+            skip_events=False,
+        )
+        for span, c in LAYOFF_SPANS.items()
+    }
+    return [
+        (kind, span, UNEMPLOYMENT, by_span[span][kind])
+        for kind in LAYOFF_KINDS
+        for span in LAYOFF_SPANS
+    ]
