@@ -211,6 +211,10 @@ $ diff scripts/systemd/fortuneteller-release-day.service ~/.config/systemd/user/
 ---
 > TimeoutStartSec=45min
 $ cp scripts/systemd/fortuneteller-release-day.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+(Corrected 2026-12-08, after merging: the installed unit is a link to the main checkout's
+scripts/systemd/fortuneteller-release-day.service, so the copy wrote the change into that checkout
+early; once #617 was merged the file was restored, main pulled into it, and daemon-reload run
+again, `systemctl --user cat` showing the same two lines.)
 $ systemctl --user cat fortuneteller-release-day.service | grep -E 'ExecStart|Timeout'
 ExecStart=%h/WorkVolume/work/projects/pet/fortuneteller/scripts/job-start.sh live
 TimeoutStartSec=90min
@@ -219,3 +223,108 @@ the prices take about four (section 1: 08:17:42Z to 08:21:49Z), and this reposit
 ran 10m48s to 15m30s on pull requests #615 and #616 today (gh pr checks); the script allows more.
 job-start.sh runs scripts/release-day.sh as it stands on origin/main, so the pump step starts with
 the first run after this change is merged.
+
+== 9. The page (step 3) ==
+`fortuneteller scoreboard` puts the file in the page's data (pump_today_shown in
+src/fortuneteller/__main__.py: each place's prices and counts, the first and last time read, the
+Bulletin's latest Monday divided by 1,000); the Studies tab shows "German pump prices today" under
+Germany and All, first, while the last read is at most four days old.
+$ uv run pytest -q tests/test_predicts.py -k "pump or studies"
+8 passed, 30 deselected in 27.75s
+They check: shown at three days old and hidden at five (the page's pumpFresh, in Node); the data
+read from a file with a fuel short of stations; the section under All and Germany alone, five
+places with a price shown to the cent half up (1.745 as €1.75), the table no wider than its
+section and the page no wider than its frame, at 390, 720 and 1280 px, light and dark.
+Screenshots of this morning's file at 390 px light and dark and 1280 px light were looked at: the
+table fits, nothing overlaps.
+
+The readers, each fresh, with no finance background, given the section's text alone:
+- The first, on the draft, said the table shows "the typical price of a litre of two kinds of
+  petrol and of diesel at petrol stations near the centres of five German cities", that it is not
+  the price across Germany ("a sample of five city centres"), read Munich's diesel as €2.05, and
+  why the Commission's figure differs (older, the whole country). Its unclear points were fixed:
+  the median, what E5 and E10 mean, which centre, one city a minute, who the Commission and the
+  Market Transparency Unit are, the licence, no E10 in the Bulletin.
+- The second, on the fixed words below, answered the same: "the middle price of a litre of petrol
+  (two kinds) and diesel at petrol stations near the centres of Germany's five biggest cities";
+  not the price across the country, quoting "five city centres at one moment"; Munich's diesel
+  €2.05; the Commission's older and nationwide. Its remaining points were small (which map, the
+  words "cartel" and "watchdog", the licence code) and left as approved.
+Neither found a promise or an advert.
+
+The words the owner approved, 2026-12-08, as filled with this morning's file:
+
+  German pump prices today
+  What a litre of petrol and of diesel cost at the petrol stations within 5 km of the centre of
+  Germany's five largest cities, each centre as the map marks it. Each price is the middle one
+  among the stations open when we looked: half charged more, half less. Germany sells two kinds
+  of petrol: Super E5 holds up to 5% ethanol, a fuel made from plants, and Super E10 up to 10%,
+  and is usually a few cents cheaper. We look once each weekday, one city a minute; these are
+  five city centres at one moment, not the price across the country.
+  Near the centre of | Super E5 | Super E10 | Diesel
+  Berlin    | €1.78 | €1.72 | €2.00
+  Hamburg   | €1.88 | €1.82 | €1.89
+  Munich    | €1.81 | €1.75 | €2.05
+  Cologne   | €1.83 | €1.77 | €1.99
+  Frankfurt | €1.81 | €1.75 | €2.01
+  Read on Tuesday 8 December, one city a minute from 09:17 to 09:21 German time.
+  For all of Germany: the European Commission, which runs the European Union day to day,
+  publishes each country's average price every week. Its latest, over every German station on
+  Monday 30 November: Super E5 €1.93, diesel €2.11 (it gives no figure for E10). It is older and
+  covers the whole country, so it can differ by several cents.
+  Prices: Tankerkönig, from the Federal Cartel Office, Germany's competition watchdog, to which
+  every petrol station must report each price change. Free to reuse with this credit (licence
+  CC BY 4.0).
+With a fuel short of stations, its cell shows "—" and the read line adds "A dash means fewer than
+10 open stations sold that fuel."
+
+== 10. The job's first run, 2026-12-08 ==
+$ systemctl --user show fortuneteller-release-day.service -p ExecMainStartTimestamp -p ExecMainExitTimestamp -p Result -p ExecMainStatus
+ExecMainStartTimestamp=Tue 2026-12-08 15:30:05 EET
+ExecMainExitTimestamp=Tue 2026-12-08 16:17:20 EET
+Result=success
+ExecMainStatus=0
+No release was due on 2026-12-08 (the scoreboard's next is CPI and claims on 2026-12-10), so no
+call was logged; data/calls.csv has no row for the day.
+$ gh pr view 619 --json title,createdAt,mergedAt,files
+German pump prices on 2026-12-08; opened 13:58:39Z, merged by the job 14:17:16Z on passing
+checks; files docs/predicts/pump-today.csv, docs/predicts/index.html, docs/scoreboard/data.json,
+docs/scoreboard/index.html. No earlier pump-* pull request was open to close; the run succeeded, so no failure popup was due.
+$ cat docs/predicts/pump-today.csv   (main after #619)
+place,fuel,price,stations,read
+Berlin,e5,2.029,35,2026-12-08T14:30+01:00
+Berlin,e10,1.969,35,2026-12-08T14:30+01:00
+Berlin,diesel,2.099,35,2026-12-08T14:30+01:00
+Hamburg,e5,1.909,44,2026-12-08T14:31+01:00
+Hamburg,e10,1.869,41,2026-12-08T14:31+01:00
+Hamburg,diesel,1.959,44,2026-12-08T14:31+01:00
+Munich,e5,1.929,50,2026-12-08T14:32+01:00
+Munich,e10,1.864,46,2026-12-08T14:32+01:00
+Munich,diesel,2.174,50,2026-12-08T14:32+01:00
+Cologne,e5,2.049,41,2026-12-08T14:33+01:00
+Cologne,e10,1.989,40,2026-12-08T14:33+01:00
+Cologne,diesel,2.189,41,2026-12-08T14:33+01:00
+Frankfurt,e5,2.009,31,2026-12-08T14:34+01:00
+Frankfurt,e10,1.949,31,2026-12-08T14:34+01:00
+Frankfurt,diesel,2.209,31,2026-12-08T14:34+01:00
+
+Read one city a minute from 14:30 to 14:34 German time, the hour the owner chose. Against the
+morning read of section 2 and the Bulletin of 2026-11-30 (E5 1.927, diesel 2.105):
+  Berlin    e5     2.029  morning 1.779  +25.0 ct  against the Bulletin +10.2 ct
+  Berlin    e10    1.969  morning 1.719  +25.0 ct
+  Berlin    diesel 2.099  morning 1.999  +10.0 ct  against the Bulletin  -0.6 ct
+  Hamburg   e5     1.909  morning 1.879   +3.0 ct  against the Bulletin  -1.8 ct
+  Hamburg   e10    1.869  morning 1.819   +5.0 ct
+  Hamburg   diesel 1.959  morning 1.889   +7.0 ct  against the Bulletin -14.6 ct
+  Munich    e5     1.929  morning 1.809  +12.0 ct  against the Bulletin  +0.2 ct
+  Munich    e10    1.864  morning 1.749  +11.5 ct
+  Munich    diesel 2.174  morning 2.054  +12.0 ct  against the Bulletin  +6.9 ct
+  Cologne   e5     2.049  morning 1.829  +22.0 ct  against the Bulletin +12.2 ct
+  Cologne   e10    1.989  morning 1.769  +22.0 ct
+  Cologne   diesel 2.189  morning 1.989  +20.0 ct  against the Bulletin  +8.4 ct
+  Frankfurt e5     2.009  morning 1.809  +20.0 ct  against the Bulletin  +8.2 ct
+  Frankfurt e10    1.949  morning 1.749  +20.0 ct
+  Frankfurt diesel 2.209  morning 2.009  +20.0 ct  against the Bulletin +10.4 ct
+Every price is higher than at 09:17-09:21, by 3.0 to 25.0 cents; 1 of the 10 E5 and diesel
+medians sits over 10 cents below the Bulletin, against 6 of 10 in the morning. On this day the gap to
+the Bulletin in section 5 changed with the hour of the read, not only with the Bulletin's age.
