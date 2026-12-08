@@ -1052,3 +1052,8 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Tankerkönig** — *added 2026-12-07* ([step 91](steps/germany-pump-after-opec.md)): a free
   service, with a key, giving German petrol stations' current prices from the Federal Cartel
   Office's Market Transparency Unit, to which every station reports its prices.
+- **E5, E10** — *added 2026-12-08* ([step 92](steps/germany-pump-today.md)): Germany's two
+  grades of petrol, Super E5 with up to 5% ethanol (the Bulletin's Euro-super 95) and Super E10
+  with up to 10%, usually a few cents cheaper.
+- **CC BY 4.0** — *added 2026-12-08* ([step 92](steps/germany-pump-today.md)): a licence that lets
+  anyone reuse data as long as the source is credited.

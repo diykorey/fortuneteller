@@ -13,56 +13,83 @@ week's national average from the EU's Bulletin.
 
 At the end: `fortuneteller pump-today` asks Tankerkönig for the stations near each place and writes
 `docs/predicts/pump-today.csv`; `fortuneteller scoreboard` puts it on the page, as it puts
-`front.csv`; the weekday release job runs both at 14:30 German time. No forecast: a fact, named
+`front.csv`; the weekday release job runs both at about 14:30 German time. No forecast: a fact, named
 as a sample.
 
 ## The way to reach it
 
-- **The source.** Tankerkönig's live API (`list.php`), with the owner's key from `.env`
-  (`FT_TANKERKOENIG_API_KEY`), never written to the page, the repository or the evidence. Its
-  prices are what every German station reports to the Federal Cartel Office's Market
-  Transparency Unit, CC BY 4.0.
+- **The source.** Tankerkönig's live API, its `list.php` (the stations within a radius of a
+  point), with the owner's key from the main checkout's `.env` (`FT_TANKERKOENIG_API_KEY`), never
+  written to the page, the repository or the evidence. Its prices are what every German station
+  reports to the Federal Cartel Office's Market Transparency Unit, under CC BY 4.0 (free to reuse
+  with the source credited). A reply lists stations, each with an id, name, address, `lat`, `lng`,
+  `dist`, `isOpen`, and `e5`, `e10` and `diesel` in euros a litre to three decimals (1.799), or
+  `null`/`false` for a fuel it does not sell; the tests' made-up replies have that shape.
+- **The fuels.** Super E5 is petrol with up to 5% ethanol, the Bulletin's Euro-super 95; Super E10
+  has up to 10%, usually a few cents cheaper; diesel is diesel.
 - **Within Tankerkönig's terms:** at most one request a minute, a radius of at most 25 km, no
   bulk use. Five requests a day, one per place, 61 seconds apart; a radius of 5 km.
-- **The places:** the centres of Berlin, Hamburg, Munich, Cologne and Frankfurt, their
-  coordinates fixed in `study.py`.
-- **A place's price:** the median over its open stations reporting a price, for Super E5, Super
-  E10 and diesel; with the count of stations and the time read. A place with fewer than 10 open
-  stations reporting a fuel shows no price for it.
-- **The hour: 14:30 German time on weekdays,** chosen 2026-12-08 by the owner: a daytime price,
-  neither the night's high nor the evening's low. The release job (`scripts/release-day.sh live`,
-  08:30 New York) runs `pump-today` after the day's call is logged, or after it finds the runner
-  logged it, so the call is never held up; then `scoreboard`, and the page goes in a pull request
-  of its own, `pump-<day>`, merged once its checks pass. A run that fails pops up and leaves the
+- **The places:** the centres of Berlin, Hamburg, Munich, Cologne and Frankfurt am Main, their
+  coordinates fixed in `study.py` and each checked by hand against the city's own entry on
+  OpenStreetMap. A 5 km circle holds a few dozen stations in each, so the figure is a sample of
+  the inner city, named so on the page, not the city's price.
+- **A place's price:** for each fuel on its own, the median over the open stations (`isOpen`
+  true) reporting a price for it; with an even count, the mean of the two middle prices. It is
+  kept to a tenth of a cent and shown to the cent, with the count of stations and the time read.
+  A place with fewer than 10 such stations for a fuel shows no price for that fuel; 10 is the
+  least that keeps one station from setting the figure.
+- **The hour: about 14:30 German time on weekdays,** chosen 2026-12-08 by the owner: a daytime
+  price, neither the night's high nor the evening's low. The laptop's release job
+  (`scripts/release-day.sh live`, 08:30 New York, so 13:30 German time in the few weeks of March
+  and autumn when the two clocks change on different dates) runs `pump-today` after the day's call
+  is logged, or after it finds the runner (the GitHub Actions copy of the morning,
+  [its spec](loop-off-the-laptop.md)) logged it, so the call is never held up; the five requests
+  end some five minutes later, and each place's time read is kept and shown. Then `scoreboard`;
+  the job puts the page in a pull request of its own, `pump-<day>`, and merges it itself once its
+  checks pass, as the evening does its page. A run that fails shows a desktop popup and leaves the
   page as it was; it never fails the call's run. The key is read from `.env` for that one command.
-- **On the page:** a table, one row a place, the day's time read in German time, and the line
+- **On the page:** under the Germany and All regions of the page, a table, one row a place, the day's time read in German time, and the line
   "Prices: Tankerkönig (CC BY 4.0), from the Market Transparency Unit for Fuels", linked to
-  tankerkoenig.de; beside it the latest Bulletin week's national average from `de_pump.csv`, named
-  as that, so a reader sees the sample and the whole country side by side. The page checks the
+  tankerkoenig.de; beside it the latest Monday's national average with taxes from `de_pump.csv`
+  (step 91's seed, in euros per 1,000 litres, divided by 1,000), dated and named as that, so a reader sees the sample and the whole country side by side. The page checks the
   time read when it is opened: older than four days, the table is not shown, so Friday's prices
-  stay up over the weekend, dated, and a week the laptop missed hides them.
+  stay up over the weekend (three days to Monday's read), dated, and prices the laptop stopped
+  reading for most of a week are hidden.
 
 ## The rule, fixed before anything is measured
 
 Written 2026-12-08. Nothing is graded: this step shows prices, it does not predict them.
 
-- **The bar for correctness:** each place's median equals, to the cent, the median computed by
-  hand from the same saved reply; every price shown is one a station reported.
-- **Expected outcome:** five places, each with at least 10 open stations per fuel at 14:30 German
-  time; the five medians within 10 cents a litre of the Bulletin's latest
-  national average for E5 and diesel (the Bulletin reads a whole Monday, so the gap is a check of
-  sense, not a test).
-- **If it differs,** the evidence says so, and a place short of stations is shown without a price.
+- **The bar for correctness:** each place's median per fuel equals, to the tenth of a cent, the
+  median recomputed by a separate script from the same saved reply; every price counted is one an
+  open station reported.
+- **Checks of the reply itself,** which a recount of the same reply cannot make: in every place
+  the E10 median is below the E5 median (E10 is the cheaper fuel); one station a place, its name,
+  address and three prices, is compared by hand with Tankerkönig's own station page read within
+  the hour; each place's stations lie within 5 km of its centre, the nearest in its own city.
+- **Expected outcome:** five places, each with at least 10 open stations per fuel at the live run;
+  each place's E5 and diesel median within 10 cents a litre of the latest Monday's Bulletin
+  average with taxes (the Bulletin averages a whole Monday over all Germany, so the gap is a check
+  of sense, not a test).
+- **If it differs,** the evidence names each place and fuel outside it and the page still shows
+  them; a place short of stations is shown without a price. A failed check of the reply itself
+  stops the step until it is understood.
 
 ## The steps
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The command and the page | Tests with a saved-shaped reply: the median over open stations, closed ones and missing prices left out; fewer than 10 gives no price; the requests 61 s apart (a fake clock); the key absent from every written file; the page's table under Germany and All, hidden when the time read is more than four days old, with the credit line. `fortuneteller pump-today` run once live: its saved replies (key removed), the CSV, and each median recomputed by hand from the replies in the evidence, `docs/steps/germany-pump-today.txt`. `scripts/release-day.sh live` runs it after the call, then `scoreboard`, in a `pump-<day>` pull request; `bash -n` and a dry run with a fake `fortuneteller` show the order and that a failing `pump-today` leaves the call's run passing. At 390, 720 and 1280 px, light and dark, no overflow; a fresh no-finance reader says what the table shows and that it is a sample; the owner approves the words. Status, changelog and roadmap in the same change; the installed job reloaded after merging. |
+| 1 | The command | `tests/test_germany_pump_today.py` passes, with made-up replies: the median over open stations, closed ones and `null`/`false` prices left out; an even count's mean; 9 stations for a fuel give no price and 10 give one, each fuel apart; the requests 61 s apart under a fake clock (one the test advances itself); the key absent from every written file. `fortuneteller pump-today` run once live: the five saved replies with the key removed, the CSV, the recount script's medians and `diff` against the CSV printing nothing, and the checks of the reply itself, in the evidence, `docs/steps/germany-pump-today.txt`. |
+| 2 | The job | `scripts/release-day.sh live` runs `pump-today` after the call, then `scoreboard`, in a `pump-<day>` pull request merged on passing checks. `bash -n` passes; a dry run with a stand-in `fortuneteller` and `gh` prints the order (the call logged before the first request), and with a failing `pump-today` the run still exits 0 and opens no pull request. The installed job reloaded after merging, and `systemctl --user cat` showing the new script's path in the evidence. |
+| 3 | The page | The table under Germany and All only, with the credit line and the Bulletin's figure; tests: shown at three days old, hidden at five. At 390, 720 and 1280 px, light and dark, no table wider than the page. A fresh reader with no finance background, given only the section, says in one sentence what the table shows and that it is a sample of five city centres; the owner approves the words, printed in full. |
+
+Each step ends with Results, status, changelog and roadmap in the same change.
 
 ## How you know it is right
 
-- **A closed station's old price.** The test with a closed station, and the hand median.
+- **A closed station's old price.** The test with a closed station, and the recount.
+- **E5 and E10 swapped, or a place's centre wrong.** E10 below E5 in every place; the station
+  checked against Tankerkönig's page; the centres checked against OpenStreetMap.
 - **The key leaked.** The test greps every written file for the key.
 - **A stale table.** The test with a time read five days old, and one three days old still shown.
 - **The call held up.** The dry run's order: the call logged before the first request.
