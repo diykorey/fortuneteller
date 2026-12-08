@@ -211,6 +211,10 @@ $ diff scripts/systemd/fortuneteller-release-day.service ~/.config/systemd/user/
 ---
 > TimeoutStartSec=45min
 $ cp scripts/systemd/fortuneteller-release-day.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+(Corrected 2026-12-08, after merging: the installed unit is a link to the main checkout's
+scripts/systemd/fortuneteller-release-day.service, so the copy wrote the change into that checkout
+early; once #617 was merged the file was restored, main pulled into it, and daemon-reload run
+again, `systemctl --user cat` showing the same two lines.)
 $ systemctl --user cat fortuneteller-release-day.service | grep -E 'ExecStart|Timeout'
 ExecStart=%h/WorkVolume/work/projects/pet/fortuneteller/scripts/job-start.sh live
 TimeoutStartSec=90min
@@ -219,3 +223,25 @@ the prices take about four (section 1: 08:17:42Z to 08:21:49Z), and this reposit
 ran 10m48s to 15m30s on pull requests #615 and #616 today (gh pr checks); the script allows more.
 job-start.sh runs scripts/release-day.sh as it stands on origin/main, so the pump step starts with
 the first run after this change is merged.
+
+== 9. The page (step 3) ==
+`fortuneteller scoreboard` puts the file in the page's data (pump_today_shown in
+src/fortuneteller/__main__.py: each place's prices and counts, the first and last time read, the
+Bulletin's latest Monday divided by 1,000); the Studies tab shows "German pump prices today" under
+Germany and All, first, while the last read is at most four days old.
+$ uv run pytest -q tests/test_predicts.py -k "pump or studies"
+8 passed, 30 deselected in 27.32s
+They check: shown at three days old and hidden at five (the page's pumpFresh, in Node); the data
+read from a file with a fuel short of stations; the section under All and Germany alone, with a
+price shown to the cent half up (1.745 as €1.75), at 390, 720 and 1280 px, light and dark, the
+page no wider than its frame. Screenshots of this morning's file at 390 px light and dark and
+1280 px light were looked at: the table fits, nothing overlaps.
+
+The reader: a fresh reader with no finance background, given the section's text alone, said the
+table shows "the typical price of a litre of two kinds of petrol and of diesel at petrol stations
+near the centres of five German cities", that it is not the price across Germany ("a sample of
+five city centres"), read Munich's diesel as €2.05, and why the Commission's figure differs (older,
+the whole country). Its unclear points were fixed: the median, what E5 and E10 mean, which centre,
+one city a minute, who the Commission and the Market Transparency Unit are, the licence, no E10 in
+the Bulletin. Nothing read as a promise or an advert. The owner approved the words, printed in full,
+on 2026-12-08.
