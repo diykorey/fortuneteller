@@ -7,6 +7,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 | Date | What | Where |
 | --- | --- | --- |
 | 2026-12-08 | Step 93, step 1: `follows --event layoffs`, the unemployment rate after months of more Item 2.05 8-Ks than a year earlier, from a seed of 7,755 filings; no cell answers, recount equal | [#621](https://github.com/diykorey/fortuneteller/pull/621) |
+| 2026-12-08 | Step 92, step 3: German pump prices today on the Studies tab, under Germany and All | [#618](https://github.com/diykorey/fortuneteller/pull/618) |
 | 2026-12-08 | Step 92, step 2: the weekday release job reads German pump prices after the call, in a pull request of its own; its timeout 90 minutes | [#617](https://github.com/diykorey/fortuneteller/pull/617) |
 | 2026-12-08 | Step 92, step 1: `fortuneteller pump-today`, today's median petrol and diesel near five German city centres from Tankerkönig; recount equal, 6 of 10 medians over 10 cents below the week-old Bulletin | [#616](https://github.com/diykorey/fortuneteller/pull/616) |
 | 2026-12-08 | Step 91, step 2: German pump prices after OPEC+ on the Studies tab, under Germany and All | [#614](https://github.com/diykorey/fortuneteller/pull/614) |
