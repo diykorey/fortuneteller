@@ -169,6 +169,29 @@ def parse_statcan_vectors(payload: bytes) -> dict[str, list[DailyClosingPrice]]:
     return out
 
 
+# Tankerkönig (step 92, docs/steps/germany-pump-today.md)
+
+TANKERKOENIG_LIST_URL = "https://creativecommons.tankerkoenig.de/json/list.php"
+
+
+class TankerkoenigError(RuntimeError):
+    """Tankerkönig gave no reply; the message never holds the key."""
+
+
+def fetch_tankerkoenig(lat: float, lng: float, rad: int, key: str, timeout: float = 30.0) -> bytes:
+    """The stations within ``rad`` km of a point, with their prices, as Tankerkönig's JSON."""
+    query = urllib.parse.urlencode(
+        {"lat": lat, "lng": lng, "rad": rad, "sort": "dist", "type": "all", "apikey": key}
+    )
+    request = urllib.request.Request(
+        f"{TANKERKOENIG_LIST_URL}?{query}", headers={"User-Agent": "fortuneteller"}
+    )
+    try:
+        return _ask(request, timeout, "Tankerkönig")
+    except NETWORK_FAILURE as exc:
+        raise TankerkoenigError(f"Tankerkönig: {type(exc).__name__}") from None
+
+
 # The OECD (step 69, docs/steps/germany-food-basket.md)
 
 
