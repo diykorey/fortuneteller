@@ -95,7 +95,7 @@ walk-forward (replay)
 instrument   expected  from     predicted  right  hit rate  p       always expected  verdict
 UST10Y / ZN  up        2010-09  102        67     66%       0.0010  61%              holds
 DXY          up        2014-06  83         57     69%       0.0004  47%              holds
-EURUSD       down      2014-06  82         57     70%       0.0003  56%              holds
+EURUSD       down      2014-06  83         58     70%       0.0002  55%              holds
 UST5Y / ZF   up        2010-09  103        73     71%       0.0000  56%              holds
 XLU          down      —        0          0      —         —       —                too few
 UST2Y / ZT   up        2010-07  106        70     66%       0.0006  49%              holds
