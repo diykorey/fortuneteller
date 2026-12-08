@@ -114,6 +114,10 @@ to update: what is reloaded is the service, whose timeout goes from 45 to 90 min
 step is seen working in its first run after merging, which step 3's evidence reports. An earlier
 day's `pump-<day>` pull request still open is closed, so two never wait at once.
 
+*Amended 2026-12-08, before step 3 was built:* each place's time read is kept in the CSV; the page
+shows them as one range, the first to the last, "one city a minute", since the five fall within
+five minutes.
+
 ## Results
 
 Step 1, 2026-12-08: `fortuneteller pump-today` run live from 09:17 to 09:21 German time, a morning
@@ -145,3 +149,22 @@ request, no key asking nothing, and yesterday's pull request closed (evidence, s
 merge is seen only against the stand-in `gh` so far; the first real run after merging is
 reported with step 3. The service's timeout raised from 45 to 90 minutes and the installed
 service reloaded (section 8).
+
+Step 3, 2026-12-08: the section *German pump prices today*, first on the Studies tab under Germany
+and All: a table of the five places' E5, E10 and diesel to the cent, the times read as a range,
+the Commission's latest Monday for all Germany with its date, and Tankerkönig's credit (evidence,
+section 9).
+
+- **The tests: pass,** 8 of 8 (`uv run pytest -q tests/test_predicts.py -k "pump or studies"`):
+  shown at three days old and hidden at five; under Germany and All only; with five places, the
+  table no wider than its section and the page no wider than its frame at 390, 720 and 1280 px,
+  light and dark.
+- **The reader: met.** A fresh no-finance reader said what the table shows and that it is a
+  sample of five city centres; its unclear points were fixed, and a second fresh reader, given
+  the fixed words, answered the same four questions right.
+- **The owner: approved** the words, printed in full; they are in section 9.
+- **The first run by the job,** 2026-12-08 (section 10): it read the five places from 14:30 to
+  14:34 German time and opened and merged its own pull request, #619, on passing checks; no
+  release was due that day, so no call was logged. Every price was 3 to 25 cents above the
+  morning read, and 1 of 10 E5 and diesel medians sat over 10 cents below the Bulletin, against
+  6 of 10 in the morning: step 1's gap to the Bulletin changed with the hour of the read.
