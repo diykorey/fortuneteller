@@ -5,22 +5,21 @@
 > "define native language(s) for each country we support, create localization", "everything
 > should be covered", "each time we publish new prediction it should be in all languages", and
 > "I would prefer you made prediction in each language instead translating". Terms are in the
-> [Glossary](../glossary.md): *language*, *fact sheet*, *native write-up*, *fact check*, *our
-> guess*, *front pull request*, *region*, *tested forecast*. The page's parts (its tabs, chips,
-> cards, day files and stats sub-page) are as [step 80](new-page.md) built them; a no-finance
-> reader is a fresh subagent told it knows nothing of markets.
+> [Glossary](../glossary.md): *language*, *fact sheet*, *native write-up*, *fact check*, *label*,
+> *hedge*, *our guess*, *stated forecast* (shown on the page as a tested forecast), *front pull
+> request*, *region*, *Subscription LLM*. The page's parts (tabs, chips, cards, day files, the
+> stats sub-page) are as [step 80](new-page.md) built them. Rows 1 to 4 below are this step's
+> parts, each its own pull request.
 
 ## The goal
 
 **In plain words:** a reader of the predictions page picks a language, or gets their browser's,
 and reads everything in it: the frame, the studies, the charts and every forecast. No text is a
 translation of the English: each language's words are written in that language from the same
-facts, and checked against them. A forecast is published in every language at once, or not at all.
+facts, and checked against them. A guess is shown in every language at once, or in none.
 
-At the end: the page offers nine languages: the native languages of the countries its regions
-and studies cover, and Ukrainian, for Ukraine, which the owner added to the countries the page
-serves on 2026-12-09 before any Ukrainian market is on it. Every reader-visible string exists in
-each.
+At the end the page and its stats sub-page offer nine languages, every reader-visible string
+exists in each, and a region or study added later arrives with its strings in all nine.
 
 | Language | Code | For |
 | --- | --- | --- |
@@ -32,100 +31,149 @@ each.
 | Dutch | `nl` | the euro area |
 | Chinese, simplified | `zh-Hans` | China |
 | Japanese | `ja` | Japan |
-| Ukrainian | `uk` | Ukraine, added by the owner 2026-12-09 (no market yet) |
+| Ukrainian | `uk` | Ukraine (no market yet) |
 
-The euro area's other languages (Portuguese, Greek, Finnish and the rest) wait for a region or a
-study of their own; Romansh is left out as Switzerland's sites leave it out.
+The list is the one put to the owner on 2026-12-09, Ukraine added by them that day: each
+region's main languages, the euro area's by its five largest economies. The euro area's other
+languages wait for the owner's word (Results records it); Romansh is left out.
 
 ## The way to reach it
 
-- **One page, nine languages.** A row of language chips above the regions; the first visit takes
-  the browser's first language on the list, else English; the choice is kept in the address
-  (`?lang=de`), so a link shares it, and in `localStorage` as a convenience. `<html lang>` follows.
-- **Facts apart from words.** Every text the page shows comes from facts the code fixes
-  (markets, directions, numbers, dates as ISO, counts) and words per language. Numbers and dates
-  are formatted by the reader's language (`Intl` in the page, Babel in Python): 4,3 % in German,
-  4.3% in English, 2026年12月9日 in Japanese. Plurals follow each language's rules (Ukrainian has
-  three forms; Chinese and Japanese none).
-- **Words kept in one place per language:** `src/fortuneteller/words/<code>.json`, a catalog of
-  the page's strings, the sentence templates the Python fills, and the study sections. A key
-  missing in any language fails the tests.
-- **Written natively, not translated.** Each language's catalog, study sections and forecast
-  words are written by the Subscription LLM in that language from the fact sheet alone, in that
-  language's usual phrasing and with its markets' usual names. The fact sheet holds the facts
-  and the points a text makes, in order, as neutral notes (`direction: up; label: our guess;
-  hedge: a hunch, not a tested link`), never the English's sentences. An owner's rewording of
-  the English changes the points only if it changes what is said, and then on the sheet.
-- **The fact check, on every text in every language, before it is published:**
-  1. code: every number and date in the text, read with that language's formats, is on the fact
-     sheet, and every number the fact sheet requires is in the text;
-  2. a fresh reader subagent, given only the text, fills a fixed form in JSON: market,
-     direction, end date, every count with what it counts, the label (a tested forecast or our
-     guess) and the hedge (how sure the text says it is, from a fixed list); code compares each
-     field with the fact sheet. Any difference blocks it.
-- **New forecasts:** the evening's guess run writes each guess's fact sheet, then its statement
-  and reasoning in each language; the words go to `docs/predicts/words/<day>.json`, the ledger
-  keeps its English columns unchanged. The front pull request shows every language; the owner
-  rewords the English as now, and a rewording is rewritten natively in the other eight from the
-  same fact sheet before the merge, by `fortuneteller words` run on the pull request; its CI
-  check fails while any language is older than the English. A guess whose fact check fails in
-  any language is not published that evening, and the job says which.
-- **Past guesses:** the 248 already in the ledger are written in the eight languages once, from
-  their fact sheets, by step 4.
-- **Study sections** change only with all nine versions in the same change; their numbers are
-  checked against the English's.
+The hard part: a model writing natively can change a number, turn a claim round or drop the
+"our guess" label, and no native speaker reads eight of the nine. Every check below aims at that.
+
+- **One page, nine languages.** A row of chips, each language in its own name, above the regions,
+  shown only once row 4 lands, so no page ever offers a language its guesses lack; rows 1 to 3
+  are built behind them and tested with `?lang=`.
+  The first visit takes the first of the browser's languages the page offers, matched on the base
+  language (`de-CH` → `de`, any `zh-*` → `zh-Hans`), else English. `?lang=de` in the address
+  wins over the choice kept in `localStorage`; `<html lang>` follows.
+- **Facts apart from words.** The Python stops writing finished English into the page's data: it
+  writes facts (stable keys for markets, kinds and basket countries; numbers; ISO dates; counts)
+  and the page renders every string from the chosen language's catalog with `Intl` (numbers,
+  dates, plurals by `Intl.PluralRules`). One template syntax, ICU MessageFormat's plural and
+  select, in all nine catalogs. The stats sub-page, static, is written once per language
+  (`stats/<code>/`) by Python with Babel from the same catalogs; a test renders every template
+  with the same facts in both and requires equal text.
+- **Catalogs:** `src/fortuneteller/catalog/<code>.json`, one per language, the same keys in
+  each: plain strings (`"tab.today": "Heute"`), templates (`"card.record": "{n, plural, one {#
+  Mal} other {# Mal}} von {total}"`) and the study sections as HTML strings
+  (`"study.ofgem": "<p>…</p>"`). All nine go into the page's data block.
+- **Written natively.** Catalog sentences, study sections and guesses are written by the
+  Subscription LLM in each language from a fact sheet alone, with no tools, in that language's
+  usual phrasing and its markets' usual names, numbers in digits, never sentence by sentence from
+  the English. Buttons and labels, with no facts, are written directly per language.
+- **The fact sheet** (JSON): `market` (a code from `market_list()`), `direction`, `last` (end
+  date), `counts` (`[{"what": <fixed name>, "n": …}]`), `label` (`tested forecast` or `our
+  guess`), `hedge` (the guess's `confidence`: `low`, `medium`, `high`; *a tested link* for a
+  stated forecast) and `points` (each point the text makes, in order, as a neutral note with its
+  direction). For a guess, code fills every field but `points` from the ledger; the Subscription
+  LLM extracts `points` from the English shown (the owner's reworded words in `front.csv`, the
+  front page's approved guesses of [step 51](front-staging.md), if any, else the ledger's
+  statement and reasoning).
+- **The fact check, before anything is shown,** on each text in each language, English included:
+  1. code: every number and date in the text, read with that language's formats, is on the sheet,
+     and every count on the sheet is in the text; a number word or a CJK numeral from the
+     language's list (`check.number_words` in its catalog) fails; no URL;
+  2. a fresh reader, given only the text, fills a form in JSON, answered in English with
+     `market_list()` codes and the fixed count names: the sheet's fields, each point with its
+     direction, and `extra` (does it say anything not in the points); code compares each field
+     with the sheet, and `extra: true` fails.
+  3. for a string with no number or claim (a tab, a button, a chart label): a fresh reader states
+     what it means in English, and a second, given that and the English string, answers whether
+     they mean the same; a *no* fails.
+  Writer, extractor and readers are separate fresh runs of the same model, so an error they
+  share can pass all three; the check proves the nine agree with the English's facts, not that
+  the forecast is right, which the ledger's grading judges.
+- **Guesses, each day,** after the 14:00 job's `guess` (`scripts/release-day.sh draft`,
+  [step 58](publishing-schedule.md)): `fortuneteller
+  languages` builds the day's sheets, checks the English against them (part 2; a sheet that fails
+  is an extraction error, retried once), writes the eight others, one Subscription LLM call per
+  language for all the day's guesses, and checks all nine, one reader call per language: 18 calls
+  a day (1 extraction, 8 writes, 9 checks), 36 if every one is retried, through `_run_model(web=False)`, run on the owner's laptop. The texts and
+  sheets go to `docs/predicts/langs/<day>.json`, keyed as the page keys guesses
+  (`market|direction|last`), each with `en_hash`, the SHA-256 of the English it came from. It is
+  committed to the front pull request's branch by the job, after the pull request opens and
+  before the 18:00 merge. A text failing either part is rewritten once; failing again, its guess
+  is **held back**: the job prints `held: <market> <last> <lang> <reason>`, the ledger keeps the
+  row and scores it as always, and the page shows a guess only when all nine of its texts are in
+  the file.
+- **Rewordings:** after the owner rewords `front.csv`, they run `fortuneteller languages --day
+  <day>`, which redoes every record whose `en_hash` no longer matches the English; a test fails
+  while any does, so the 18:00 merge waits. CI runs no model; it only compares hashes.
+- **Gradings:** the `review` written when a guess is graded goes through the same steps, so the
+  stats sub-page shows it in nine.
+- **Past guesses:** every row of the ledger (`docs/predicts/our-guesses.csv`) when row 4 runs,
+  written once by day, 18 calls a ledger day: about 320 calls for the 17 days so far, run over
+  a week's sessions.
+- **Study sections** are edited only with all nine in the same pull request, each from a sheet of
+  the section's numbers and findings; numbers the code refreshes (pump, basket) are template
+  fields, not rewrites.
 
 ## The bars, fixed before anything is built
 
-Written 2026-12-09. There is nothing to measure; each step passes or not on these:
+Written 2026-12-09, amended the same day after a review by the egm plugin's reviewers, before
+anything was built. The step measures nothing; each row passes or not on these:
 
-- every reader-visible string, on the page, its stats sub-page and the day files, exists in all
-  nine languages: a test walks the catalog, the data and each day file, and a key or a text
-  missing in any language fails;
-- the English page is unchanged by steps 1 to 3, word for word: the tests that pin English text
-  pass untouched;
-- every text with numbers or a claim (a card, a study, a built sentence) passes the fact check,
-  both parts, in every language; a label or button passes part 1 only;
-- at 390, 720 and 1280 px, light and dark, in every language: the page's `scrollWidth` at most
-  its `clientWidth`, and no element's `scrollWidth` over its `clientWidth` (a cut text);
-- a fresh no-finance reader per language, given that language's page text, answers in English
-  what the page says happens next and how sure it is; all nine must give the English reader's
-  answer, market, direction and label alike, or the step fails;
-- the owner approves the English words; the other languages pass on the checks above, as no
-  native speaker reads them (said in Results).
+- **The key test** (`tests/test_languages.py`): every key in all nine catalogs; every guess shown
+  has nine texts with a current `en_hash`. Each row walks what it has built: row 1 the page's
+  strings, row 2 the built texts and the stats sub-page, row 3 the studies, row 4 the guesses.
+- **English unchanged** but for the chips: the tests that pin English text pass, their helpers
+  defaulting to English when no language is given; `en` keeps today's locales, and the ISO date
+  call (`en-CA`) stays.
+- **The fact check,** parts 1 and 2 on every text with a number or a claim, part 3 on every
+  other string, in every language, each row on what it built; its results in the row's evidence
+  (`docs/steps/languages-step<N>.txt`), the model runs stubbed in pytest.
+- **The width check** (`tests/test_predicts.py`'s headless Chrome, with CJK fonts installed): at
+  390, 720 and 1280 px, light and dark, in every language, the page's `scrollWidth` at most its
+  `clientWidth`, and no block element outside a scroller (`overflow-x` auto or scroll) wider than
+  its box by more than 1 px.
+- **The nine readers** (rows 3 and 4): a fresh no-finance reader per language reads that
+  language's Today tab and fills part 2's form for each card; the eight others match the English
+  reader on market, direction, label and hedge, card by card, or the row fails.
+- **Calls:** a day's guesses take at most 36 calls, retries included, and land before 18:00.
+- The owner approves the English; the other languages pass on the checks alone, and Results says
+  no native speaker reviewed them.
+- **Expected outcome:** every bar passes; at most one round of rewrites per language per row; no
+  guess held back on the two evenings of row 4.
 
 ## The steps
 
-| # | Step | Done when |
+| # | Row | Done when |
 | --- | --- | --- |
-| 1 | The frame | The language chips, `?lang=`, `<html lang>`, number and date formats by language; every string the page's script builds (the region and market names, hints, card labels, the History and Stats tabs' headings and sentences), listed in the evidence with its count, in the nine catalogs. The key test, part 1 of the fact check, the width checks; English unchanged. |
-| 2 | The built texts | Every sentence the Python builds, listed in the evidence: the tested forecasts' cards, the food basket and USDA lines, the sayings' lines, the kinds' names, the charts' headings and tooltips, and the stats sub-page; from facts and per-language templates with plurals. The key test, both parts of the fact check on each template filled with today's data, the width checks; English unchanged. |
-| 3 | The studies | The study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages, each from a fact sheet of its numbers and findings. The key test, both parts of the fact check per section, the width checks, the nine readers; the owner approves the English, unchanged. |
-| 4 | The forecasts | The evening job writes and checks every new guess in nine languages; the front pull request shows each, and `fortuneteller words` rewrites them after a rewording, its CI check failing while one is older; a failed check holds the guess back, tested with a planted wrong number and a planted lost label; the 248 past guesses written once. Two evenings run end to end, their pull requests linked. The key test over every day file, the width checks, the nine readers. |
+| 1 | The frame | Chips (hidden), language matching, `?lang=`; every string in `predicts.html`, static and built in its script, in nine catalogs, and a test that finds no letters left in the page's markup or script outside the catalogs; every `toLocale…`/`Intl` display call takes the chosen language. Key test, parts 1 and 3, width check, English unchanged. |
+| 2 | The built texts | The Python writes facts and keys, and a test finds no English sentence in the data block; the page renders them; the stats sub-page per language. Key test, all three parts on each template filled with today's data, the Intl–Babel test, width check, English unchanged. |
+| 3 | The studies | The ten study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages. Key test, both parts per section, width check, the nine readers; the owner approves the English, which does not change. |
+| 4 | The guesses | `fortuneteller languages` in the 14:00 job and by hand after a rewording; held back tested with a planted wrong number, a planted lost label and a planted extra line; the past guesses written; two evenings run end to end, their pull requests linked. Key test over every day, the calls bar, the nine readers. |
 
-Each step is its own pull request, reviewed by the goldfish before it is built.
+The inventories (every string, every template, every section) go in each row's evidence.
 
 ## How you know it is right
 
-- **A number changed in writing.** Part 1 of the fact check reads every number in each language.
-- **A claim turned round** ("higher" written as "lower", a market named wrong), **counts
-  swapped** (wins as the total), **a label or hedge lost** (a guess reading as a tested
-  forecast). Part 2's form asks for each count with what it counts, the label and the hedge.
-- **A language left behind.** A missing key fails the tests; a guess missing a language is held.
-- **A page that breaks in one language.** The width checks run in each.
+- **A number changed:** part 1 matches every number and date both ways.
+- **A claim turned, counts swapped, a label or hedge lost, a line added:** part 2's form.
+- **A bad sheet:** the English is checked against its own sheet first.
+- **A language left behind or stale:** the key test and `en_hash`.
+- **A page that breaks in one language:** the width check runs in each.
 
-## What this step does not do
+## What step 96 does not do
 
 - No new markets, regions or forecasts; Ukraine as a market waits on its own step.
-- Source links stay in their own language (English news articles stay English).
-- The docs, specs and the scoreboard stay in English.
-- No native speaker's review: the eight other languages' fluency is not measured, and Results
-  says so; if the owner finds a reviewer, a later step adds one.
+- Source links point to the source in its own language; the scoreboard and `lessons.md` stay
+  English, as do the docs and specs.
+- No native speaker's review: the eight languages' fluency is not measured; a later step adds a
+  reviewer if the owner finds one.
+- How guesses are made does not change: the guessers still write English, and the sheets are
+  taken from it.
 
 ## Technical details
 
-- `src/fortuneteller/words/*.json` (data, not a package); `predicts.html` reads the chosen
-  language's catalog from the data block.
-- Babel added for Python's number and date formats.
-- Glossary: *language*, *fact sheet*, *native write-up*, *fact check*. `docs/schema.md`: the
-  words files. Tests: `tests/test_languages.py`.
+- Create: `src/fortuneteller/catalog/<code>.json` (nine; data, not a package);
+  `src/fortuneteller/words_prompt.txt`, `reader_prompt.txt`, `points_prompt.txt`;
+  `docs/predicts/langs/<day>.json`; `docs/predicts/stats/<code>/`; `tests/test_languages.py`.
+- Modify: `predicts.html` (render from catalogs; the bold before `:` taken from data, not the
+  text); `stats.html`; `__main__.py` (`stated`, `basket_words`, `usda_lines`, `saying_lines`,
+  `kind_rows`, `day_charts`, `write_days`, `write_stats` write facts and keys; new
+  `languages` command; `_guess`'s review); `scripts/release-day.sh` (draft and score);
+  `tests/test_predicts.py`; `pyproject.toml` and `uv.lock` (Babel, pinned); `docs/schema.md`
+  (the catalogs and `langs/` files); the glossary.
