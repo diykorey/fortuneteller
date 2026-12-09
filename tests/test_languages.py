@@ -1,0 +1,217 @@
+"""Step 96 (docs/steps/languages.md): the page's nine catalogs."""
+
+import json
+import re
+import shutil
+import subprocess
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+
+import fortuneteller.__main__ as cli
+
+PAGE = Path(cli.__file__).parent / "predicts.html"
+# Values the script compares with data, never shows: grades and marks from the ledger, market and
+# kind keys, time zones, link and CSS words. The basket prefixes and the kind's name are data the
+# Python still writes in English (row 2).
+NOT_SHOWN = {
+    "came true",
+    "did not",
+    "changed to",
+    "US home prices",
+    "America/New_York",
+    "Europe/Berlin",
+    "noopener nofollow",
+    "entries thread",
+    ".switch button",
+    "Food prices",
+    "Canada: ",
+    "Germany: ",
+    "Switzerland: ",
+    "China: ",
+}
+
+# Strings whose English gives a fixed count of the page's own parts in words ("the two kinds"), not
+# a fact from data, so its versions may too.
+IN_WORDS = {"how.scored"}
+
+
+def _arguments(message: str) -> list[str]:
+    """The ICU MessageFormat arguments a message uses, each select with its options' keys and each
+    plural with "other", in the order met; the words inside options are not arguments."""
+    found: list[str] = []
+    at = 0
+
+    def body() -> None:
+        nonlocal at
+        while at < len(message) and message[at] != "}":
+            if message[at] != "{":
+                at += 1
+                continue
+            at += 1
+            name = re.match(r"\s*(\w+)\s*", message[at:])
+            assert name is not None, message
+            at += name.end()
+            if message[at] == "}":
+                found.append(name.group(1))
+                at += 1
+                continue
+            kind = re.match(r",\s*(\w+)\s*,", message[at:])
+            assert kind is not None, message
+            at += kind.end()
+            keys = []
+            while True:
+                key = re.match(r"\s*([=\w]+)\s*\{", message[at:])
+                if key is None:
+                    break
+                keys.append(key.group(1))
+                at += key.end()
+                body()
+                at += 1
+            at += re.match(r"\s*\}", message[at:]).end()  # type: ignore[union-attr]
+            shown = sorted(keys) if kind.group(1) == "select" else ["other" in keys]
+            found.append(f"{name.group(1)} {kind.group(1)} {shown}")
+
+    body()
+    return sorted(found)
+
+
+def _number_words(message: str, words: list[str]) -> list[str]:
+    """The language's number words in a message, as whole words, or anywhere for a CJK numeral."""
+    plain = re.sub(r"\{\s*\w+\s*\}", " ", message)
+    return [
+        w
+        for w in words
+        if (
+            w in plain
+            if re.match(r"[\u3000-\u9fff]", w)
+            else re.search(rf"(?<!\w){w}(?!\w)", plain, re.I)
+        )
+    ]
+
+
+def _tags(message: str) -> list[str]:
+    return sorted(re.findall(r"<[^>]+>", message))
+
+
+def _digits(message: str) -> list[str]:
+    return sorted(re.findall(r"\d+", re.sub(r"<[^>]+>|\{[^{}]*\}", "", message)))
+
+
+def test_every_language_has_every_key_with_the_same_placeholders_tags_and_digits() -> None:
+    # given the nine catalogs
+    catalogs = cli.catalogs()
+    english = catalogs["en"]
+
+    # when each is compared with the English, key by key (part 1 of the fact check)
+    problems = [
+        f"{code} {key}: {what}"
+        for code, catalog in catalogs.items()
+        for key in sorted(english.keys() | catalog.keys())
+        if key not in ("lang.name", "check.number_words")
+        for words in [[] if key in IN_WORDS else catalog["check.number_words"]]
+        for what, a, b in (
+            ("key", key in catalog, key in english),
+            ("arguments", _arguments(str(catalog.get(key))), _arguments(str(english.get(key)))),
+            ("number words", _number_words(str(catalog.get(key)), words), []),
+            ("tags", _tags(str(catalog.get(key))), _tags(str(english.get(key)))),
+            ("digits", _digits(str(catalog.get(key))), _digits(str(english.get(key)))),
+            ("links", str(catalog.get(key)).count("://"), str(english.get(key)).count("://")),
+        )
+        if a != b
+    ]
+
+    # then all nine are there and none differs
+    assert list(catalogs) == list(cli.LANGUAGES)
+    assert all(isinstance(c["check.number_words"], list) for c in catalogs.values())
+    assert all(c["lang.name"] for c in catalogs.values())
+    assert problems == []
+
+
+class _Text(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.found: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        if re.search(r"[^\W\d_]{2}", data):
+            self.found.append(data.strip())
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for name, value in attrs:
+            if name in ("aria-label", "title", "alt", "placeholder") and value:
+                self.found.append(value)
+
+
+def test_no_words_are_left_in_the_page_outside_the_catalogs() -> None:
+    # given the page, its study sections set aside (row 3)
+    page = PAGE.read_text()
+    start = page.index('<section id="sayings"')
+    end = page.index("</section>\n  </section>", start)
+    markup = page[: page.index('<script id="data"')]
+    markup = re.sub(r"<style>.*?</style>", "", markup[:start] + markup[end:], flags=re.S)
+    script = page[page.index("<script>\n", page.index('<script id="data"')) :]
+    script = re.sub(r"(^|\s)//.*$", "", script, flags=re.M)
+
+    # when its text and the script's string literals that read as words are listed
+    text = _Text()
+    text.feed(markup)
+    literals = [
+        next(g for g in m.groups() if g is not None)
+        for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"", script)
+    ]
+    words = [
+        s
+        for s in literals
+        if (re.search(r"[A-Za-z]{3,}\s+[A-Za-z]{2,}", s) or re.match(r"[A-Z][a-z]+", s))
+        and s not in NOT_SHOWN
+    ]
+
+    # then there are none
+    assert text.found == []
+    assert words == []
+
+
+def _logic(call: str) -> object:
+    page = PAGE.read_text()
+    block = page[page.index("// logic:start") : page.index("// logic:end")]
+    words = f"globalThis.CATALOGS = {json.dumps(cli.catalogs())};\n"
+    script = words + block + f"\nprocess.stdout.write(JSON.stringify({call}));"
+    out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_the_language_is_the_address_then_the_kept_then_the_browsers_then_english() -> None:
+    # given an address, a kept choice and a browser's languages in turn
+    cases = [
+        ["de", "fr", ["ja"]],
+        [None, "fr", ["ja"]],
+        [None, None, ["de-CH", "fr"]],
+        [None, None, ["zh-TW"]],
+        [None, None, ["pt-BR", "uk-UA"]],
+        ["xx", None, ["pt"]],
+        [None, None, []],
+    ]
+
+    # when the page picks one for each
+    got = _logic(f"{json.dumps(cases)}.map((c) => pickLanguage(...c))")
+
+    # then the first it offers wins, on the base language, and English when none is offered
+    assert got == ["de", "fr", "de", "zh-Hans", "uk", "en", "en"]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_what_happened_takes_the_chosen_languages_numbers() -> None:
+    # given a checked guess
+    row = {"grade": "did not", "direction": "down", "move": "24089.6 to 24129.5"}
+
+    # when it is worded in English and in German
+    got = _logic(
+        f"['en', 'de'].map((l) => {{ LANG = l; return whatHappened({json.dumps(row)}); }})"
+    )
+
+    # then each writes the closes and the change in its own way
+    assert got[0] == "We said down; it went up 0.2%, from 24,089.6 to 24,129.5."
+    assert "24.089,6" in got[1] and "24.129,5" in got[1] and "0,2" in got[1]

@@ -239,7 +239,7 @@ def test_the_page_states_a_forecast_first_with_its_record(tmp_path: Path) -> Non
         "kept_since": "2026-11-20",
         "predictions": [],
     }
-    template = (Path(cli.__file__).parent / "predicts.html").read_text()
+    template = cli.predicts_template()
     template = re.sub(
         r'<script defer src="https://cloud\.umami\.is.*?</script>', "", template, flags=re.S
     )

@@ -19,7 +19,8 @@ Japanese and Ukrainian (Ukraine added by the owner the same day). Every new fore
 in all of them at once. Each language's words are written in that language from the same facts,
 not translated from the English, and pass a fact check before publishing. Chosen over the page's
 frame alone or a few languages first, and over translation. **Why:** the owner's ask, word for
-word in [step 96](steps/languages.md). **Retires:** the page's English-only rule, implicit until
+word in [step 96](steps/languages.md); the euro area's languages kept to its five largest
+economies', the owner's answer the same day. **Retires:** the page's English-only rule, implicit until
 now. **Where:** [step 96](steps/languages.md).
 
 ## 2026-12-08: Big sports events, matches then hosting, by the owner
