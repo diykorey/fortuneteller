@@ -1,0 +1,557 @@
+Step 96, row 1, the frame: evidence (docs/steps/languages.md). Run 2026-12-09.
+Every model call below is the Subscription LLM through _run_model(web=False): no tools,
+an empty folder, a fresh session each time. No native speaker read any of the eight.
+
+==============================================================================
+1. The inventory: every string of predicts.html outside the studies (row 3)
+==============================================================================
+
+160 strings in src/fortuneteller/catalog/en.json, besides lang.name and
+check.number_words. The test that finds no other words in the page's markup or script is
+tests/test_languages.py::test_no_words_are_left_in_the_page_outside_the_catalogs.
+
+page.title: FortuneTeller predicts
+page.description: What the fortune teller says about the week ahead: what followed past events of the same kind, counted.
+page.og_description: What followed past events of the same kind, counted. An entertainment tool, not financial advice.
+head.h1: Fortuneteller <span>predicts:</span>
+head.sub: What markets usually do, and our guesses from today's news. Every one is checked when its time is up.
+how.summary: How it works
+how.usual: <b>The usual way:</b> the way a market has gone most of the time over a stretch this long, in its whole history. Markets like stocks and homes rise more often than they fall, so this is what they normally do, whatever the news: not a forecast from news.
+how.guess: <b>💭 Our guess:</b> a hunch from today's news, with no record behind it yet.
+how.scored: Each says which way, not by how much. Every one is kept and checked when its time is up, and the two kinds are scored apart. For fun, not financial advice.
+aria.region: Region
+aria.view: View
+aria.language: Language
+aria.history_by: History by
+tab.today: Today
+tab.history: History
+tab.stats: Stats
+tab.studies: Studies
+region.all: All
+region.world: World markets
+region.us: United States
+region.euro: Euro area
+region.uk: United Kingdom
+region.germany: Germany
+region.canada: Canada
+region.switzerland: Switzerland
+region.china: China
+region.japan: Japan
+today.earlier_hint: Earlier guesses, and how each one turned out, are under <a href="#" class="more-link" data-go="history">History</a>.
+today.picks: {day}: our picks of the day.
+today.none_any: No forecast for any market yet.
+today.none: No forecast for {region} yet.
+today.show_more: Show more
+today.show_from: Show forecasts from {day}
+history.by_day: By day
+history.by_market: By market
+history.note_day: Every guess we made, by the day we made it. Open a day to see its guesses and how each turned out.
+history.note_market: Each market's guesses in the order we made them: where we held our view and where we changed it.
+history.guesses: {n, plural, one {# guess} other {# guesses}}
+history.came_true: {n} came true
+history.did_not: {n} did not
+history.open: {n} still open
+history.unscored: {n} not scored
+history.none_any: No guess yet.
+history.none: No guess yet for {region}.
+history.changed_higher: Changed to higher
+history.changed_lower: Changed to lower
+history.held: Held
+history.first: First said
+history.made: Made {day} · {guesser}
+history.still_open: ⏳ Still open, checked after {day}
+history.why: Why we guessed it
+happened: We said {said, select, up {up} other {down}}; it went {way, select, up {up} down {down} other {nowhere}}{size, select, none {} small { less than {p}} other { {p}}}, from {a} to {b}.
+studies.hint: What our studies of the past found. Most give no forecast.
+studies.none: No studies for {region} yet.
+stats.hint: Each kind is scored separately. A hunch from the news and a tested forecast are never mixed.
+stats.links: <a class="more-link" href="stats/">Every guess with its reasoning</a> · <a class="more-link" href="../scoreboard/">Every number behind the tested forecasts</a>
+stats.none_any: None yet.
+stats.none: None yet for {region}.
+stats.in_all: In all
+stats.still_open: Still open
+stats.came_true: Came true
+stats.did_not: Did not
+stats.against_usual: Of the {checked} we could check, we got {right} right. Always guessing the market's usual way would have got about {expected} right.
+stats.too_early: Too early to tell: {checked} checked, 30 needed.
+stats.charts_hint: The charts count every region.
+card.made:  · made {day}
+card.usual_kind: 📊 The usual way, from the market's history
+card.our_guess: Our guess
+guess.news: Our guess from the news
+guess.grounded: Our guess from the news and past events
+guess.oil: Predicted by our AI oil expert
+guesser.news: From the news
+guesser.grounded: From the news and past events
+card.higher: ▲ Higher
+card.lower: ▼ Lower
+card.usually_higher: ▲ Usually higher
+card.usually_lower: ▼ Usually lower
+card.way_on: {way} on {day}
+card.way_in: {way} in {month}
+card.usually: Usually {outcome}.
+card.monthly_check: checked when the {month} figure comes out
+card.came_true: ✓ Came true
+card.did_not: ✗ Did not
+card.not_scored: Not scored
+card.tonight: checked tonight
+card.day_left: 1 day left
+card.days_left: {n} days left
+card.months_left: about {n} months left
+card.no_record: A guess with no record yet: scored when its time is up
+card.went_this_way: 📊 Went this way in {right} of {called} {unit}
+card.withdrawn: We took this guess back on {day}. It stays here and is still scored.
+card.why: Why: {why}
+card.full_reasoning: Full reasoning
+card.news: The news
+card.every_case: See every past case
+market.SPY / ES: US stock market
+market.COMP: US tech stocks
+market.US home prices: US home prices
+market.GC / XAU: Gold
+market.BRN: Oil
+market.UGA: US gasoline
+market.UNG: US natural gas
+market.DXY: US dollar
+market.EURUSD: Euro vs dollar
+market.GBPUSD: British pound vs dollar
+market.USDJPY: The dollar in Japanese yen
+market.UST10Y / ZN: US 10-year interest rate
+market.UST5Y / ZF: US 5-year interest rate
+market.UST2Y / ZT: US 2-year interest rate
+market.T5YIE: Expected US inflation
+market.VIX: Market fear gauge
+market.XLE: US energy stocks
+market.XLU: US power and water stocks
+market.ITB: US homebuilder stocks
+market.ITA: US defence stocks
+market.BTC: Bitcoin
+market.ETH: Ether
+market.COIN: Coinbase shares
+market.NKY: Japanese stocks
+market.DAX: German stocks
+market.UKX: British stocks
+market.SX5E: European stocks
+market.SXXP: European stocks
+market.CORN: Corn
+market.WEAT: Wheat
+market.SOYB: Soybeans
+market.KC: Coffee
+market.ALL: Allstate shares
+market.USDCAD: The dollar in Canadian dollars
+market.TSX: Canadian stocks
+market.USDCNY: The dollar in Chinese yuan
+market.SHCOMP: Chinese stocks
+market.USDCHF: The dollar in Swiss francs
+market.SMI: Swiss stocks
+hint.VIX: A number that rises when investors are scared and falls when they calm down.
+hint.USDJPY: How many Japanese yen one US dollar buys.
+hint.USDCAD: How many Canadian dollars one US dollar buys.
+hint.TSX: Toronto's S&P/TSX: Canada's biggest companies.
+hint.USDCNY: How many Chinese yuan one US dollar buys.
+hint.SHCOMP: The Shanghai Composite: every company listed in Shanghai.
+hint.USDCHF: How many Swiss francs one US dollar buys.
+hint.SMI: Zurich's Swiss Market Index: Switzerland's biggest companies.
+hint.EURUSD: How many US dollars one euro buys.
+hint.GBPUSD: How many US dollars one pound buys.
+hint.DXY: The US dollar against other big currencies.
+hint.UST10Y / ZN: The interest the US government pays to borrow for 10 years.
+hint.UST5Y / ZF: The interest the US government pays to borrow for 5 years.
+hint.UST2Y / ZT: The interest the US government pays to borrow for 2 years.
+hint.T5YIE: How fast investors expect prices in shops to rise over the next 5 years.
+hint.COMP: The Nasdaq: big US technology companies.
+hint.SPY / ES: The S&P 500: the 500 biggest US companies.
+hint.US home prices: Typical US home prices across the whole country.
+basket.others: The other {n}, with no forecast and why
+usda.others: The other {n} food groups
+pump.read: Read on {day}, one city a minute from {from} to {to} German time.
+pump.dash:  A dash means fewer than 10 open stations sold that fuel.
+pump.bulletin: For all of Germany: the European Commission, which runs the European Union day to day, publishes each country's average price every week. Its latest, over every German station on Monday {monday}: Super E5 {e5}, diesel {diesel} (it gives no figure for E10). It is older and covers the whole country, so it can differ by several cents.
+footer.updated: Updated {day}. New guesses each weekday evening.
+footer.fun: For fun, not financial advice. The maker has no money in any market shown.
+footer.made_by: Made by <a href="https://www.linkedin.com/in/andriyandrunevchyn/">Andriy Andrunevchyn</a>, CTO and co-founder of <a href="https://soft-innovation.ch/">SSI</a>
+
+==============================================================================
+2. How the eight were written: the script, as run
+==============================================================================
+
+Steps, in order: `sheets` (1 call: a fact sheet per string, notes in English, never the
+sentence); `write` (1 call per language, from the sheets alone); `check` (part 3: one
+reader states each string's meaning in English, a second compares it with the English
+string); `rewrite` (1 call per language per round, only the flagged keys, from their
+sheets and the reason). The meaning reader's sentence on HTML tags was added before the
+second check pass, after the first described two correct Japanese links instead of
+keeping them (section 5).
+
+"""Step 96, row 1: the page's catalog in eight more languages, written natively from fact sheets,
+then checked (part 1 by code, part 3 by two fresh readers). Usage:
+  write_catalogs.py sheets OUT            one call: a fact sheet per English string
+  write_catalogs.py write OUT LANG...     one call per language: its catalog from the sheets
+  write_catalogs.py check OUT LANG...     part 1, then part 3's two calls per language
+Every model answer is saved in OUT; nothing is written into the repository."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import fortuneteller.__main__ as cli
+
+EN = json.loads((Path(cli.__file__).parent / "catalog" / "en.json").read_text())
+NAMES = {
+    "fr": ("French", "Français"),
+    "de": ("German", "Deutsch"),
+    "it": ("Italian", "Italiano"),
+    "es": ("Spanish", "Español"),
+    "nl": ("Dutch", "Nederlands"),
+    "zh-Hans": ("Simplified Chinese", "简体中文"),
+    "ja": ("Japanese", "日本語"),
+    "uk": ("Ukrainian", "Українська"),
+}
+SKIP = {"lang.name", "check.number_words"}
+PAGE = (
+    "The strings belong to a free public web page, FortuneTeller predicts, for readers with no "
+    "financial education. It shows which way markets usually go and the makers' own guesses from "
+    "the news, each checked when its time is up; it is for fun, not financial advice. Its parts: "
+    "a header; region chips; four tabs (Today, History, Stats, Studies); forecast cards (a "
+    "market's name, a badge saying higher or lower by a date, a countdown, the record behind "
+    "it); a history of every guess by day or by market; the stats of each kind of forecast."
+)
+WRITE = """You write the {name} version of a web page's interface, as a native {name} product
+writer would, for {name}-speaking readers. {page}
+
+You get, for each string, a fact sheet: the points it must make, its placeholders and its markup.
+You do not get the English, and you must not try to reconstruct it: write each string the way a
+{name} page would naturally say it, short and plain, in the {name} usual for such pages.
+
+Rules:
+- Keep every placeholder exactly: {{day}}, {{n}}, ICU MessageFormat plural and select blocks with
+  their keywords and selector values unchanged ("{{n, plural, ...}}", "{{said, select, up {{...}}
+  other {{...}}}}"); write the words inside each option in {name}. For plurals use the plural
+  categories {name} needs (CLDR: {cats}), always with "other"; "#" stands for the number.
+- Keep every HTML tag and attribute exactly as listed, around the {name} words it marks.
+- Keep emoji and symbols (▲ ▼ ✓ ✗ ⏳ 📊 💭 ·) where the sheet places them.
+- Numbers stay in digits. Proper names stay as the sheet gives them (S&P 500, Nasdaq, DAX, SSI,
+  Andriy Andrunevchyn); use the {name} name a {name} reader knows for a market or country.
+- Address the reader as a {name} consumer website would.
+
+Answer with one JSON object and nothing else: {{"key": "string", ...}}, every key below.
+
+Fact sheets:
+{sheets}
+"""
+SHEETS = """For each string of a web page's interface below, write its fact sheet: what it must say,
+as neutral notes in English, never the sentence itself, so a writer in another language can write
+it without seeing it. {page}
+
+For each key give: "points" (the meaning, as short notes, in order; say what kind of thing the
+string is: a button, a tab, a heading, a sentence, a badge), "placeholders" (each {{name}} or ICU
+block, copied exactly, with what it holds), "markup" (each HTML tag with its attributes, copied
+exactly, and which words it wraps, described not quoted). Answer with one JSON object and nothing
+else: {{"key": {{"points": [...], "placeholders": [...], "markup": [...]}}, ...}}.
+
+Strings:
+{strings}
+"""
+MEANING = """Each string below is from a {name} web page's interface. {page} For each key, say in
+plain English what the string means, as a reader would understand it, in a short sentence.
+Placeholders in braces stay as they are, and so does every HTML tag: copy each link's tag with
+its address and give its words' meaning inside it. Answer with one JSON object and nothing else:
+{{"key": "meaning", ...}}.
+
+Strings:
+{strings}
+"""
+SAME = """For each key below you get two English descriptions: A, the English string a web page
+uses, and B, someone's reading of what another language's version of that string means. Answer
+whether B means the same as A for a reader of the page: the same facts, direction, numbers and
+placeholders, the same kind of thing (button, heading, sentence); different wording is fine, a
+missing or added point is not. Answer with one JSON object and nothing else:
+{{"key": {{"same": true or false, "why": "a few words when false"}}, ...}}.
+
+{pairs}
+"""
+CATS = {
+    "fr": "one, many, other",
+    "de": "one, other",
+    "it": "one, many, other",
+    "es": "one, many, other",
+    "nl": "one, other",
+    "zh-Hans": "other only",
+    "ja": "other only",
+    "uk": "one, few, many, other",
+}
+
+
+def answer_json(text: str) -> dict[str, object]:
+    start = text.index("{")
+    return json.JSONDecoder().raw_decode(text[start:])[0]
+
+
+def keys() -> list[str]:
+    return [k for k in EN if k not in SKIP]
+
+
+
+def tags(msg: str) -> list[str]:
+    return sorted(re.findall(r"<[^>]+>", msg))
+
+
+def digits(msg: str) -> list[str]:
+    return sorted(re.findall(r"\d+", re.sub(r"<[^>]+>|\{[^{}]*\}", "", msg)))
+
+
+def names(msg: str) -> list[str]:
+    return sorted(set(re.findall(r"\{\s*([A-Za-z_]+)\s*[,}]", msg)))
+
+
+def part1(lang: str, cat: dict[str, object]) -> list[str]:
+    """Part 1 for interface strings: every key; the same placeholders, tags and digits as the
+    English; ICU blocks keep their selector values; no URL beyond the English's."""
+    bad = []
+    for k in keys():
+        if k not in cat or not isinstance(cat[k], str) or not cat[k].strip():
+            bad.append(f"{lang} {k}: missing")
+            continue
+        msg, en = str(cat[k]), str(EN[k])
+        if names(msg) != names(en):
+            bad.append(f"{lang} {k}: placeholders {names(msg)} not {names(en)}")
+        if tags(msg) != tags(en):
+            bad.append(f"{lang} {k}: tags differ")
+        if digits(msg) != digits(en):
+            bad.append(f"{lang} {k}: digits {digits(msg)} not {digits(en)}")
+        for word in ("plural", "select"):
+            if msg.count(word) != en.count(word):
+                bad.append(f"{lang} {k}: {word} blocks differ")
+        for value in ("up {", "down {", "none {", "small {"):
+            if (value in en) != (value in msg):
+                bad.append(f"{lang} {k}: selector {value[:-2]} differs")
+        if len(re.findall(r"https?://", msg)) != len(re.findall(r"https?://", en)):
+            bad.append(f"{lang} {k}: links differ")
+    extra = set(cat) - set(keys())
+    if extra:
+        bad.append(f"{lang}: keys not in English {sorted(extra)}")
+    return bad
+
+
+def main() -> None:
+    step, out = sys.argv[1], Path(sys.argv[2])
+    out.mkdir(parents=True, exist_ok=True)
+    if step == "sheets":
+        strings = json.dumps({k: EN[k] for k in keys()}, ensure_ascii=False, indent=1)
+        text = cli._run_model(SHEETS.format(page=PAGE, strings=strings), web=False)
+        (out / "sheets.raw.txt").write_text(text)
+        sheets = answer_json(text)
+        missing = [k for k in keys() if k not in sheets]
+        (out / "sheets.json").write_text(json.dumps(sheets, ensure_ascii=False, indent=1))
+        print(f"sheets: {len(sheets)} written, missing {missing}")
+        return
+    sheets = json.loads((out / "sheets.json").read_text())
+    for lang in sys.argv[3:]:
+        name, own = NAMES[lang]
+        if step == "write":
+            prompt = WRITE.format(
+                name=name, page=PAGE, cats=CATS[lang],
+                sheets=json.dumps(sheets, ensure_ascii=False, indent=1),
+            )
+            text = cli._run_model(prompt, web=False)
+            (out / f"{lang}.raw.txt").write_text(text)
+            cat = {"lang.name": own, **answer_json(text), "check.number_words": []}
+            (out / f"{lang}.json").write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n")
+            print(f"{lang}: written, part 1 {len(part1(lang, cat))} problems")
+        elif step == "rewrite":
+            # One round: only the keys part 1 flagged, from their sheets and the reason, merged in.
+            keys_now = sys.argv[4:]
+            own = out / f"rewrite-notes-{lang}.json"
+            notes = json.loads((own if own.exists() else out / "rewrite-notes.json").read_text())
+            asked = {k: {**sheets[k], "note": notes.get(k, "")} for k in keys_now}
+            prompt = WRITE.format(
+                name=name, page=PAGE, cats=CATS[lang],
+                sheets=json.dumps(asked, ensure_ascii=False, indent=1),
+            )
+            text = cli._run_model(prompt, web=False)
+            (out / f"{lang}.rewrite.raw.txt").write_text(text)
+            cat = json.loads((out / f"{lang}.json").read_text())
+            got = answer_json(text)
+            cat.update({k: got[k] for k in keys_now})
+            (out / f"{lang}.json").write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n")
+            print(f"{lang}: rewrote {keys_now}; part 1 {part1(lang, cat)}")
+            break
+        elif step == "check":
+            cat = json.loads((out / f"{lang}.json").read_text())
+            bad = part1(lang, cat)
+            meaning = answer_json(cli._run_model(MEANING.format(
+                name=name, page=PAGE,
+                strings=json.dumps({k: cat[k] for k in keys()}, ensure_ascii=False, indent=1),
+            ), web=False))
+            pairs = "\n".join(
+                f"{k}:\n  A: {EN[k]}\n  B: {meaning.get(k, '(no reading)')}" for k in keys()
+            )
+            same = answer_json(cli._run_model(SAME.format(pairs=pairs), web=False))
+            (out / f"{lang}.check.json").write_text(json.dumps(
+                {"part1": bad, "meaning": meaning, "same": same}, ensure_ascii=False, indent=1))
+            nos = [k for k in keys() if not (same.get(k) or {}).get("same")]
+            print(f"{lang}: part 1 {len(bad)} problems; part 3 {len(keys()) - len(nos)} of "
+                  f"{len(keys())} the same; not: {nos}")
+            for b in bad:
+                print("   ", b)
+            for k in nos:
+                print(f"    {k}: {(same.get(k) or {}).get('why', '')}")
+
+
+main()
+
+==============================================================================
+3. Calls
+==============================================================================
+
+   1  fact sheets
+   8  first writes
+   7  part 1 rewrites (section 4)
+  52  part 3 checks, 2 calls a language a pass: 8 + 8 + 8 + 2 languages
+  18  part 3 rewrites: 8 + 8 + 2 languages
+  86  in all
+
+==============================================================================
+4. Part 1, in code
+==============================================================================
+
+tests/test_languages.py::test_every_language_has_every_key_with_the_same_placeholders_tags_and_digits:
+every key in all nine; per string the same ICU arguments (each select with its keys, each
+plural with `other`), the same HTML tags, the same digits and links as the English, and none
+of the language's number words (check.number_words in its catalog; whole words, or anywhere
+for a CJK numeral). `how.scored` is exempt from the number words: its English itself says
+"the two kinds", a fixed count of the page's parts.
+
+After the first writes it failed on:
+- six exchange-rate hints in fr, it, nl, zh-Hans, ja, uk wrote "1 dollar" where the English
+  says "one" (not on the English list, being as often a pronoun); rewritten per dollar;
+- fr market.SPY / ES added "(S&P 500)"; zh-Hans hint.SPY / ES gave 500 three times;
+  ja pump.read wrote the pace as "1 city each 1 minute";
+- zh-Hans head.sub added a count (两样东西) the English does not make.
+All rewritten once (rewrite-notes in section 2's script, 7 calls); the test then passed.
+
+==============================================================================
+5. Part 3, by pass
+==============================================================================
+
+Pass 1:
+  fr: 157 of 160 the same
+    page.description: adds 'real, not made-up' claim
+    card.way_on: 'by' the date, not 'on' it
+    market.ITB: homebuilders, not their stocks
+  de: 158 of 160 the same
+    page.description: adds 'rather than making things up'
+    pump.bulletin: drops what the Commission is, 'Monday' and 'every German station'
+  it: 156 of 160 the same
+    page.description: adds 'nothing made up'
+    today.picks: says 'for today' instead of the given {day}
+    card.every_case: drops 'past'
+    pump.bulletin: omits what the Commission is
+  es: 156 of 160 the same
+    page.description: adds 'rather than made up'
+    market.US home prices: 'housing' drops 'prices'
+    footer.updated: afternoon instead of evening
+    footer.made_by: 'founding team member' not co-founder
+  nl: 156 of 160 the same
+    page.description: adds 'with nothing made up'
+    page.og_description: adds 'carefully' counted
+    head.sub: adds 'with no exceptions'
+    today.picks: singular 'pick' vs plural 'picks'
+  zh-Hans: 159 of 160 the same
+    card.way_on: 'by {day}' (deadline) instead of 'on {day}'
+  ja: 157 of 160 the same
+    stats.links: the two links (anchor markup) are missing; it describes them instead  [reader: the links were described, not kept; the text is right. Reader prompt amended.]
+    footer.fun: 'the makers' plural vs one maker  [fair: 制作者 leaves the number open; rewritten after pass 1, kept after pass 2, rewritten in the first person singular after pass 3.]
+    footer.made_by: both links (LinkedIn, SSI) are missing  [reader: as above.]
+  uk: 158 of 160 the same
+    page.description: adds 'instead of making them up'
+    stats.links: 'tested forecasts' became 'checked forecasts'
+
+Pass 2:
+  fr: 154 of 160 the same
+    history.made: drops 'Made'
+    card.every_case: drops 'past'
+    market.XLE: drops 'stocks'
+    market.XLU: reads as utility prices, not stocks
+    market.ITA: drops 'stocks'
+    pump.bulletin: drops 'Monday'; 'for comparison' replaces 'for all of Germany'
+  de: 158 of 160 the same
+    history.made: drops 'Made'; day no longer marked as creation date
+    stats.links: 'tested' forecasts became 'checked' forecasts
+  it: 157 of 160 the same
+    history.made: drops 'Made'
+    market.XLE: drops 'stocks'; reads as energy generally
+    market.ITA: drops 'stocks'; reads as defence generally
+  es: 160 of 160 the same
+  nl: 158 of 160 the same
+    history.made: 'Made' label missing
+    pump.bulletin: drops that {monday} is a Monday
+  zh-Hans: 158 of 160 the same
+    page.description: adds 'markets' focus and 'not made up' claim
+    history.made: drops 'Made', date's meaning unclear
+  ja: 153 of 160 the same
+    today.none_any: 'forecast for any market' became 'guesses'
+    today.none: 'forecast' became 'guesses'
+    today.show_from: 'forecasts' became 'guesses'
+    history.made: 'Made' dropped
+    card.way_on: 'on {day}' (target date) became 'as of {day}'
+    basket.others: 'no forecast' became 'no guess'
+    footer.fun: one maker became 'makers' (plural)
+  uk: 159 of 160 the same
+    history.made: drops 'Made' before the date
+
+Pass 3:
+  fr: 160 of 160 the same
+  de: 159 of 160 the same
+    page.og_description: adds 'careful' count claim
+  it: 160 of 160 the same
+  es: 160 of 160 the same
+  nl: 160 of 160 the same
+  zh-Hans: 160 of 160 the same
+  ja: 157 of 160 the same
+    how.usual: drops 'in its whole history'
+    history.still_open: 'on or after' vs 'after' the day
+    footer.fun: 'the makers' plural vs one maker
+  uk: 160 of 160 the same
+
+Pass 4:
+  de: 160 of 160 the same
+  ja: 160 of 160 the same
+
+Between passes, each flagged string was rewritten once from its sheet with the reader's
+reason as a note, but for the two Japanese links (reader error) and, after pass 2, two
+Japanese strings judged right as written: footer.fun (rewritten after pass 3 all the same)
+and card.way_on, whose 時点 ("as of") is the usual way to say a level on a date; pass 3
+passed it unchanged. Three flags were the
+sheets' own errors, fixed in the sheet and the string rewritten in every language that had
+followed it:
+- page.description: the sheet added "not invented"; seven languages wrote it in.
+- card.way_on: "on that date" sharpened to the level on that very day, not by it.
+- history.made: the sheet dropped the word "made"; all eight dropped it.
+Strings unchanged between passes were flagged in one pass and not another (ja
+today.none_any passed pass 1, failed pass 2 with the Japanese term problem below): the reader
+pair is not deterministic, so a pass can miss what another finds. Pass 2 found that
+Japanese used 予想 for both a guess and a forecast; every Japanese string whose English
+says forecast was rewritten with 予測 for a forecast, 予想 for our guess.
+
+Final: all 160 the same in all eight languages (fr, it, es, nl, uk, zh-Hans at pass 3; de,
+ja at pass 4). Rewrite rounds per language, part 1's included: fr 3, it 3, nl 3, uk 3,
+zh-Hans 3, ja 4, de 3, es 2.
+
+==============================================================================
+6. The tests
+==============================================================================
+
+$ uv run pytest tests/test_languages.py -v
+  tests/test_languages.py::test_every_language_has_every_key_with_the_same_placeholders_tags_and_digits PASSED [ 25%]
+  tests/test_languages.py::test_no_words_are_left_in_the_page_outside_the_catalogs PASSED [ 50%]
+  tests/test_languages.py::test_the_language_is_the_address_then_the_kept_then_the_browsers_then_english PASSED [ 75%]
+  tests/test_languages.py::test_what_happened_takes_the_chosen_languages_numbers PASSED [100%]
+============================== 4 passed in 0.29s ===============================
+
+$ uv run pytest tests/test_predicts.py -k each_language   (9 languages x 3 tabs x 3 widths x light, dark)
+  162 passed
+
+$ just check   (ruff, mypy, the whole suite)
+  1373 passed, 2 skipped

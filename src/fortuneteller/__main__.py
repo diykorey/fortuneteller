@@ -3949,6 +3949,28 @@ def week_watch(today: date, cache_dir: Path) -> list[dict[str, object]]:
 
 SCOREBOARD_DATA_MARK = "__SCOREBOARD_DATA__"
 PREDICTS_DATA_MARK = "__PREDICTS_DATA__"
+CATALOGS_MARK = "__CATALOGS__"
+# Step 96 (docs/steps/languages.md): the page's languages, each a catalog of its words.
+LANGUAGES = ("en", "fr", "de", "it", "es", "nl", "zh-Hans", "ja", "uk")
+
+
+def catalogs() -> dict[str, dict[str, object]]:
+    """Every language's catalog, from ``catalog/<code>.json``; a language with none is left out."""
+    folder = files("fortuneteller").joinpath("catalog")
+    return {
+        code: json.loads(folder.joinpath(f"{code}.json").read_text())
+        for code in LANGUAGES
+        if folder.joinpath(f"{code}.json").is_file()
+    }
+
+
+def predicts_template() -> str:
+    """The page's template with every catalog filled in, its data still to come."""
+    words = json.dumps(catalogs(), ensure_ascii=False).replace("<", "\\u003c")
+    return (
+        files("fortuneteller").joinpath("predicts.html").read_text().replace(CATALOGS_MARK, words)
+    )
+
 
 # Step 80 (docs/steps/new-page.md): each market's region, the page's top row of chips. A market
 # missing here stops the page from being written, so none falls into a region by default.
@@ -5812,8 +5834,7 @@ def _scoreboard(_args: argparse.Namespace) -> int:
     told["regions"] = REGIONS
     told["pump_today"] = pump_today_shown(predicts, settings.seed_dir)
     shown = json.dumps(told, ensure_ascii=False).replace("<", "\\u003c")
-    template = files("fortuneteller").joinpath("predicts.html").read_text()
-    (predicts / "index.html").write_text(template.replace(PREDICTS_DATA_MARK, shown))
+    (predicts / "index.html").write_text(predicts_template().replace(PREDICTS_DATA_MARK, shown))
     events = data["events"]
     assert isinstance(events, list)
     print(
