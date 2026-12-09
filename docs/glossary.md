@@ -1088,10 +1088,16 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Language** — *added 2026-12-09* ([step 96](steps/languages.md)): one of the nine the page is
   written in, each with a code (`en`, `fr`, `de`, `it`, `es`, `nl`, `zh-Hans`, `ja`, `uk`).
 - **Fact sheet** — *added 2026-12-09* ([step 96](steps/languages.md)): a text's facts apart from
-  its words: markets, directions, numbers, dates and counts, from which each language's words are
-  written and against which they are checked.
+  its words, as JSON: market, direction, end date, counts, *label*, *hedge*, and the points the
+  text makes, in order, as neutral notes; each language's words are written from it and checked
+  against it.
 - **Native write-up** — *added 2026-12-09* ([step 96](steps/languages.md)): a text written in a
   language from its fact sheet, in that language's usual phrasing, not translated from another.
-- **Fact check** — *added 2026-12-09* ([step 96](steps/languages.md)): code finds every number
-  and date of a text on its fact sheet, and a fresh reader's English account of the text's claim
-  matches the sheet; either failing holds the text back.
+- **Fact check** — *added 2026-12-09* ([step 96](steps/languages.md)): part 1, code finds every
+  number and date of a text on its fact sheet and every count of the sheet in the text; part 2, a
+  fresh reader given only the text fills a fixed JSON form, which code compares with the sheet
+  field by field. A text failing twice is *held back*: its guess is shown in no language.
+- **Label** — *added 2026-12-09* ([step 96](steps/languages.md)): what kind of forecast a text
+  says it is: a *tested forecast* (a stated forecast, as the page names it) or *our guess*.
+- **Hedge** — *added 2026-12-09* ([step 96](steps/languages.md)): how sure a text says it is: a
+  guess's confidence (`low`, `medium`, `high`), or *a tested link* for a stated forecast.
