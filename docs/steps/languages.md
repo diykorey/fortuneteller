@@ -230,3 +230,29 @@ speaker read them.
   and the smaller phone size applies to the other languages only.
 - Each catalog's number words are in its `check.number_words`; the guesses' numbers (row 4) are
   what they guard.
+
+### Row 2a, the cards, kinds and charts (2026-12-09)
+
+**In plain words:** the stated forecasts' cards, the Stats tab's kinds and the day-by-day charts
+are now written by the Python as facts and keys and worded by the page in the reader's language;
+the English reads exactly as before. 71 strings in eight more languages, each read back by fresh
+readers: all agree with the English but for five flags kept with a reason, after one to three
+rounds of rewrites. No native speaker read them; the stats sub-page (2b), the studies with the
+basket, USDA and sayings lines (row 3) and the guesses (row 4) are still English.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| No English sentence in the data block's cards, kinds and charts | Passes; the market key `US home prices` and the grades are codes the page compares | `uv run pytest tests/test_languages.py` |
+| Key test | Passes: 232 keys in all nine, part 1 included | same |
+| Part 2, the templates filled | 12 of 12 read as filled in all nine, after the form accepted *cases* for a chart's count of forecasts (amended after the run) and one Japanese rewrite | `uv run python scripts/write_catalogs.py filled OUT <lang>`, [evidence](languages-step2a.txt) section 5 |
+| Part 3, the strings | 71 of 71 the same in de and ja; in fr, it, es, nl, uk and zh-Hans after rewrites, but for five flags standing with their reason (evidence section 6) | `… check OUT <lang>` |
+| Width check | Passes: 216 renders, Stats now with every kind's charts | `uv run pytest tests/test_predicts.py -k each_language` |
+| English unchanged | The page's English text on Today, History and Stats, every kind's charts shown, the same before and after: 669 lines, no difference | evidence section 2 |
+
+- **What the checks changed:** the key test counts an argument once though a language repeats it
+  in each option (Japanese gives each span its own counter word), and two strings that count the
+  page's own charts may do it in words, as `how.scored` does; the width probe skips SVG, whose
+  axis labels read wider than their boxes (both amended 2026-12-09, after the first run).
+- **A note of mine caused a miss:** the rewrite note for `chart.intro` gave an example date, and
+  four languages copied its digits; rewritten without it. 81 calls in all, five of them run by
+  mistake with no key, changing nothing (evidence section 3).

@@ -602,3 +602,16 @@ values as `effect_size_seed.direction` and `effect_size_seed.reaction_half_life`
 - Every other key: a reader-visible string, plain or an ICU MessageFormat template (`{name}`,
   `{n, plural, …}`, `{x, select, …}`), named by the part of the page it belongs to (`tab.`,
   `card.`, `history.`, `stats.`, `market.<symbol>`, `hint.<symbol>`, `region.<key>` …).
+  *Amended 2026-12-09* (row 2a): `plain.<symbol>`, a market in a sentence, the same in English as
+  `PLAIN_MARKETS`; `stated.`, a stated forecast's outcome and note; `kind.<key>` and
+  `kind.<key>.words`, the Stats tab's kinds by their keys in `KINDS` (`news`, `grounded`,
+  `long_run`, `food`, `report_day`); `chart.`, the day-by-day charts.
+
+**The page's data block, row 2a's parts** (*added 2026-12-09*): facts and keys, never a sentence.
+A stated forecast carries `shape` (`news`, after news; `run`, a market's next span; `home`, home
+prices' next 12 months), `market`, `direction`, `made`, `until`, `base` (the day or month it is
+measured from; none for `news`, measured from the close before the news), `right`, `called` and
+`unit` (`cases`, or the span: `tomorrow`, `week`, `month`, `year`). A kind carries `kind` (its key)
+and `rows`. The charts are markup whose words are catalog keys in `data-t`, `data-t-html` and
+`data-t-aria` attributes, their arguments in `data-t-args` (and `data-t-html-args`,
+`data-t-aria-args`) as JSON; a `kind` argument is a kind's key, named by the page.

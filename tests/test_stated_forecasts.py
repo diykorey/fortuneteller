@@ -136,8 +136,8 @@ def test_a_holding_week_after_news_is_stated_to_its_last_day_and_not_after() -> 
     after = cli.stated(data, date(2026, 11, 18))
 
     # then it is stated on the last day, outright, and not after
-    assert [t["outcome"] for t in on] == [
-        "US gasoline prices higher on Tue, Nov 17, 2026 than before the news"
+    assert [(t["shape"], t["market"], t["direction"], t["until"]) for t in on] == [
+        ("news", "UGA", "up", "2026-11-17")
     ]
     assert after == []
 
@@ -170,20 +170,11 @@ def test_one_long_run_per_market_at_its_shortest_holding_span() -> None:
     told = cli.stated(_data([], runs), date(2026, 11, 20))
 
     # then the stock market's month and home prices' year are stated
-    assert [(t["event"], t["outcome"]) for t in told] == [
-        (
-            "The US stock market, over the next month",
-            "higher on Mon, Dec 21, 2026 than on Fri, Nov 20, 2026",
-        ),
-        (
-            "US home prices, in the 12 months after September 2026",
-            "higher in September 2027 than in September 2026",
-        ),
+    assert [(t["shape"], t["market"], t["unit"], t["base"], t["until"]) for t in told] == [
+        ("run", "SPY / ES", "month", "2026-11-20", "2026-12-21"),
+        ("home", cli.HOME, "year", "2026-09-01", "2027-09-01"),
     ]
-    assert (
-        told[0]["record"]
-        == "Tested on 666 past months, one at a time, this held 402 times and failed 264 times."
-    )
+    assert (told[0]["right"], told[0]["called"]) == (402, 666)
 
 
 def test_the_file_keeps_one_long_run_until_its_span_ends() -> None:
@@ -284,9 +275,10 @@ def test_a_page_written_on_a_saturday_counts_from_friday_s_close() -> None:
     told = cli.stated(data, date(2026, 11, 21))
 
     # then it runs from Monday and is measured against Friday's close
-    assert told[0]["outcome"] == "higher on Mon, Dec 21, 2026 than on Fri, Nov 20, 2026"
-    assert (
-        told[0]["when"] == "Stated Sat, Nov 21, 2026 · checked after the close on Mon, Dec 21, 2026"
+    assert (told[0]["base"], told[0]["until"], told[0]["made"]) == (
+        "2026-11-20",
+        "2026-12-21",
+        "2026-11-21",
     )
 
 

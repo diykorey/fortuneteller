@@ -208,7 +208,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   model calls a day; the language chips hidden until the guesses' row lands. Row 1, the frame,
   done 2026-12-09: every page string outside the studies and guesses in nine catalogs, the eight
   others agreeing with the English on all 160 after two to four rounds of rewrites (one
-  expected). Next: row 2, the built texts.
+  expected). Row 2 split in two (2026-12-09): 2a, the cards, kinds and charts, done the same day,
+  the English unchanged and 71 strings in eight more languages; next, 2b, the stats sub-page per
+  language with Babel.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen
