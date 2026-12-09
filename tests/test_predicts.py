@@ -1,6 +1,7 @@
 """Step 47, the predictions page (docs/steps/predicts.md): stated forecasts only, since 2026-11-22."""
 
 import functools
+import html
 import http.server
 import json
 import re
@@ -62,6 +63,7 @@ def _render(
     script: str = "",
     kinds: list[tuple[str, list[dict[str, str]]]] | None = None,
     extra: dict[str, object] | None = None,
+    query: str = "",
 ) -> str:
     """The page with ``stated`` and ``front.csv`` holding ``front``, served over a local server
     without the counter and rendered by headless Chrome in a frame ``width`` pixels wide; its
@@ -78,7 +80,7 @@ def _render(
         "charts": cli.day_section(kinds or []),
         **(extra or {}),
     }
-    template = (Path(cli.__file__).parent / "predicts.html").read_text()
+    template = cli.predicts_template()
     template = re.sub(
         r'<script defer src="https://cloud\.umami\.is.*?</script>', "", template, flags=re.S
     )
@@ -99,7 +101,7 @@ def _render(
     )
     # Chrome's window is 500 pixels wide at least, so a phone's width is a frame of that width
     (tmp_path / "frame.html").write_text(
-        f"<iframe id='f' src='index.html{hash_}' style='width:{width}px;height:900px;border:0'></iframe>"
+        f"<iframe id='f' src='index.html{query}{hash_}' style='width:{width}px;height:900px;border:0'></iframe>"
         "<script>setTimeout(() => { const page = document.getElementById('f').contentDocument;"
         " document.title = page.title; document.body.innerHTML = page.body.innerHTML }, 4000)"
         "</script>"
@@ -186,8 +188,9 @@ def _logic(call: str) -> object:
     """Runs the page's logic block (between its logic markers) in Node and returns ``call``'s value."""
     page = (Path(cli.__file__).parent / "predicts.html").read_text()
     block = page[page.index("// logic:start") : page.index("// logic:end")]
-    script = block + f"\nprocess.stdout.write(JSON.stringify({call}));"
-    out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    words = f"globalThis.CATALOGS = {json.dumps(cli.catalogs())};\n"
+    script = words + block + f"\nprocess.stdout.write(JSON.stringify({call}));"
+    out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
 
 
@@ -973,3 +976,56 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
     assert dom.count("<svg") == 4
     scroll, inner, _ = _numbers(dom)
     assert scroll <= inner
+
+
+# Step 96 (docs/steps/languages.md): every block wider than its box by more than a pixel, outside a
+# scroller, written into the page for the test to read.
+WIDE_PROBE = (
+    "setTimeout(() => { const wide = [...document.querySelectorAll('body *')].filter((n) => {"
+    " const s = getComputedStyle(n); if (s.display === 'inline' || s.display === 'none') return false;"
+    " for (let p = n; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX;"
+    " if (o === 'auto' || o === 'scroll') return false; }"
+    " return n.scrollWidth > n.clientWidth + 1 && n.clientWidth > 0; })"
+    ".map((n) => n.tagName + '.' + n.className + ' ' + n.textContent.slice(0, 40) + ' ' + n.scrollWidth + '>' + n.clientWidth);"
+    " const out = document.createElement('pre'); out.id = 'wide'; out.hidden = true; out.textContent = JSON.stringify(wide);"
+    " out.dataset.langs = getComputedStyle(document.getElementById('langs')).display;"
+    " document.body.appendChild(out); }, 900);"
+)
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("width", [390, 720, 1280])
+@pytest.mark.parametrize("view", ["", "#all-history", "#all-stats", "#all-studies"])
+@pytest.mark.parametrize("lang", cli.LANGUAGES)
+def test_each_language_fits_the_width_and_shows_its_own_words(
+    tmp_path: Path, lang: str, view: str, width: int, dark: bool
+) -> None:
+    # given step 87's day of picks and guesses, every section open, on each tab
+    stated, front, ledger = _today_fixture()
+    words = cli.catalogs()[lang]
+
+    # when Chrome renders it with the language in the address
+    dom = _render(
+        tmp_path,
+        width,
+        stated,
+        front,
+        open_days=True,
+        dark=dark,
+        ledger=ledger,
+        hash_=view,
+        script=WIDE_PROBE,
+        query=f"?lang={lang}",
+    )
+
+    # then the page is in that language, its chips hidden, and nothing is wider than its box
+    scroll, inner, cards = _numbers(dom)
+    assert cards > 0 or view
+    assert scroll <= inner
+    wide = re.search(r'<pre id="wide" hidden="" data-langs="(\w+)">(.*?)</pre>', dom)
+    assert wide is not None
+    assert json.loads(html.unescape(wide.group(2))) == [], lang
+    assert wide.group(1) == "none"
+    tab = re.search(r'id="tab-today"[^>]*>([^<]*)<', dom)
+    assert tab is not None and html.unescape(tab.group(1)) == words["tab.today"]

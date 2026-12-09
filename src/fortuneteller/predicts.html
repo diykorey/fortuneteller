@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FortuneTeller predicts</title>
-<meta name="description" content="What the fortune teller says about the week ahead: what followed past events of the same kind, counted.">
-<meta property="og:title" content="FortuneTeller predicts">
-<meta property="og:description" content="What followed past events of the same kind, counted. An entertainment tool, not financial advice.">
+<title></title>
+<meta name="description" content="" data-t-content="page.description">
+<meta property="og:title" content="" data-t-content="page.title">
+<meta property="og:description" content="" data-t-content="page.og_description">
 <meta property="og:url" content="https://diykorey.github.io/fortuneteller/predicts/">
 <meta property="og:image" content="https://diykorey.github.io/fortuneteller/scoreboard/preview.png">
 <link rel="canonical" href="https://diykorey.github.io/fortuneteller/predicts/">
@@ -129,6 +129,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
 main { max-width: 960px; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 10px; margin: 0 -16px; }
 .chips::after { content: ''; flex: none; width: 8px; }
+.chips[hidden] { display: none; }
 @media (max-width: 699px) { .chips { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); } }
 .chips button { flex: none; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; min-height: 44px; }
 @media (min-width: 700px) { .chips { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 4px 0 10px; } .chips::after { display: none; } }
@@ -136,6 +137,10 @@ main { max-width: 960px; }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--line); margin: 0 0 16px; }
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 12px 4px; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--muted); cursor: pointer; min-height: 48px; }
 .tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+/* Step 96: a tab is at least its word, and on a phone the other languages' longer words are
+   set smaller, so the four always fit; English keeps its size. */
+.tabs { grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
+@media (max-width: 480px) { html:not([lang="en"]) .tabs button { font-size: 13px; padding: 12px 1px; } }
 .dateline { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
 .dateline b { color: var(--ink); }
 ol.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
@@ -216,23 +221,21 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
 </head>
 <body>
 <main>
-  <h1>Fortuneteller <span>predicts:</span></h1>
-  <p class="sub">What markets usually do, and our guesses from today's news. Every one is checked when its time is up.</p>
+  <nav class="chips" id="langs" data-t-aria="aria.language" hidden></nav>
+  <h1 data-t-html="head.h1"></h1>
+  <p class="sub" data-t="head.sub"></p>
   <details class="how">
-    <summary>How it works</summary>
-    <p><b>The usual way:</b> the way a market has gone most of the time over a stretch this long,
-    in its whole history. Markets like stocks and homes rise more often than they fall, so this is
-    what they normally do, whatever the news: not a forecast from news.</p>
-    <p><b>💭 Our guess:</b> a hunch from today's news, with no record behind it yet.</p>
-    <p>Each says which way, not by how much. Every one is kept and checked when its time is up,
-    and the two kinds are scored apart. For fun, not financial advice.</p>
+    <summary data-t="how.summary"></summary>
+    <p data-t-html="how.usual"></p>
+    <p data-t-html="how.guess"></p>
+    <p data-t="how.scored"></p>
   </details>
-  <nav class="chips" id="regions" aria-label="Region"></nav>
-  <div class="tabs" role="tablist" aria-label="View">
-    <button role="tab" id="tab-today" data-tab="today">Today</button>
-    <button role="tab" id="tab-history" data-tab="history">History</button>
-    <button role="tab" id="tab-stats" data-tab="stats">Stats</button>
-    <button role="tab" id="tab-studies" data-tab="studies">Studies</button>
+  <nav class="chips" id="regions" data-t-aria="aria.region"></nav>
+  <div class="tabs" role="tablist" data-t-aria="aria.view">
+    <button role="tab" id="tab-today" data-tab="today" data-t="tab.today"></button>
+    <button role="tab" id="tab-history" data-tab="history" data-t="tab.history"></button>
+    <button role="tab" id="tab-stats" data-tab="stats" data-t="tab.stats"></button>
+    <button role="tab" id="tab-studies" data-tab="studies" data-t="tab.studies"></button>
   </div>
   <section id="today" role="tabpanel" aria-labelledby="tab-today">
     <p class="dateline" id="dateline"></p>
@@ -240,20 +243,19 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
     <details class="all" hidden><summary></summary><ol id="rest" class="cards"></ol></details>
     <div id="older"></div>
     <p class="older"><a href="#" id="earlier" hidden></a></p>
-    <p class="hint" style="margin-top:24px">Earlier guesses, and how each one turned out, are under
-    <a href="#" class="more-link" data-go="history">History</a>.</p>
+    <p class="hint" style="margin-top:24px" data-t-html="today.earlier_hint"></p>
   </section>
   <section id="history" role="tabpanel" aria-labelledby="tab-history" hidden>
-    <div class="views" role="group" aria-label="History by">
-      <button type="button" data-view="day" aria-pressed="true">By day</button>
-      <button type="button" data-view="market" aria-pressed="false">By market</button>
+    <div class="views" role="group" data-t-aria="aria.history_by">
+      <button type="button" data-view="day" aria-pressed="true" data-t="history.by_day"></button>
+      <button type="button" data-view="market" aria-pressed="false" data-t="history.by_market"></button>
     </div>
     <p class="hint" id="view-note"></p>
     <div id="days"></div>
     <div id="markets" hidden></div>
   </section>
   <section id="studies" role="tabpanel" aria-labelledby="tab-studies" hidden>
-    <p class="hint">What our studies of the past found. Most give no forecast.</p>
+    <p class="hint" data-t="studies.hint"></p>
     <p class="empty" id="nostudies" hidden></p>
     <section id="sayings" class="basket" hidden>
       <h2>Old market sayings</h2>
@@ -556,34 +558,97 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
     </section>
   </section>
   <section id="stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
-    <p class="hint">Each kind is scored separately. A hunch from the news and a tested forecast are
-    never mixed.</p>
+    <p class="hint" data-t="stats.hint"></p>
     <div id="kinds" class="kinds"></div>
     <div id="charts"></div>
-    <p class="hint"><a class="more-link" href="stats/">Every guess with its reasoning</a> ·
-    <a class="more-link" href="../scoreboard/">Every number behind the tested forecasts</a></p>
+    <p class="hint" data-t-html="stats.links"></p>
   </section>
   <footer>
     <span id="written"></span>
-    <span>For fun, not financial advice. The maker has no money in any market shown.</span>
-    <span>Made by <a href="https://www.linkedin.com/in/andriyandrunevchyn/">Andriy Andrunevchyn</a>, CTO and co-founder of <a href="https://soft-innovation.ch/">SSI</a></span>
+    <span data-t="footer.fun"></span>
+    <span data-t-html="footer.made_by"></span>
   </footer>
 </main>
 <script id="data" type="application/json">__PREDICTS_DATA__</script>
+<script>globalThis.CATALOGS = __CATALOGS__;</script>
 <script>
 // logic:start
 // Step 80 (docs/steps/new-page.md): the regions, the address and Today's pick, kept free of the
 // page so tests can run them alone.
-const REGION_LIST = [
-  ['all', 'All'], ['world', 'World markets'], ['us', 'United States'], ['euro', 'Euro area'],
-  ['uk', 'United Kingdom'], ['germany', 'Germany'], ['canada', 'Canada'],
-  ['switzerland', 'Switzerland'], ['china', 'China'], ['japan', 'Japan'],
-];
+const REGION_LIST = ['all', 'world', 'us', 'euro', 'uk', 'germany', 'canada', 'switzerland', 'china', 'japan'];
+// Step 96 (docs/steps/languages.md): the page's languages, the one chosen, and its words. The
+// chips stay hidden until the guesses are written in every language (row 4).
+const LANGS = ['en', 'fr', 'de', 'it', 'es', 'nl', 'zh-Hans', 'ja', 'uk'];
+const LANGUAGES_SHOWN = false;
+let LANG = 'en';
+// The address's choice, else the kept one, else the first of the browser's the page offers,
+// matched on the base language (any Chinese is simplified Chinese), else English.
+function pickLanguage(asked, kept, browser) {
+  const known = (c) => {
+    const l = String(c || '').toLowerCase();
+    if (l.startsWith('zh')) return 'zh-Hans';
+    const base = l.split('-')[0];
+    return LANGS.includes(base) ? base : null;
+  };
+  return known(asked) || known(kept) || (browser || []).map(known).find(Boolean) || 'en';
+}
+// English keeps the locales the page used before step 96.
+const locale = (kind) => (LANG === 'en' ? (kind === 'pump' ? 'en-GB' : 'en-US') : LANG);
+const num = (n, digits) => new Intl.NumberFormat(locale(), digits === undefined ? {}
+  : { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+// A catalog message with ICU MessageFormat's {name}, plural (with #) and select.
+function format(msg, args) {
+  let i = 0;
+  const value = (v) => (typeof v === 'number' ? num(v) : v === undefined || v === null ? '' : String(v));
+  const parse = (hash) => {
+    let out = '';
+    while (i < msg.length) {
+      const c = msg[i];
+      if (c === '}') return out;
+      if (c === '#' && hash !== undefined) { out += hash; i++; continue; }
+      if (c !== '{') { out += c; i++; continue; }
+      i++;
+      let name = '';
+      while (msg[i] !== ',' && msg[i] !== '}') name += msg[i++];
+      name = name.trim();
+      if (msg[i] === '}') { i++; out += value(args[name]); continue; }
+      i++;
+      let type = '';
+      while (msg[i] !== ',') type += msg[i++];
+      type = type.trim();
+      i++;
+      const v = args[name];
+      const options = {};
+      for (;;) {
+        while (msg[i] === ' ') i++;
+        if (msg[i] === '}') { i++; break; }
+        let key = '';
+        while (msg[i] !== '{' && msg[i] !== ' ') key += msg[i++];
+        while (msg[i] === ' ') i++;
+        i++;
+        options[key] = parse(type === 'plural' ? num(v) : hash);
+        i++;
+      }
+      const pick = type === 'plural'
+        ? (options['=' + v] ?? options[new Intl.PluralRules(locale()).select(v)] ?? options.other)
+        : (options[v] ?? options.other);
+      out += pick ?? '';
+    }
+    return out;
+  };
+  return parse(undefined);
+}
+function say(key, args) {
+  const all = globalThis.CATALOGS || {};
+  const words = all[LANG] || {};
+  const msg = key in words ? words[key] : (all.en || {})[key];
+  return msg === undefined ? key : format(msg, args || {});
+}
 const TABS = ['today', 'history', 'stats', 'studies'];
 const BASKET_PREFIX = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ', china: 'China: ' };
 function parseHash(hash) {
   const [region, tab] = String(hash || '').replace(/^#/, '').split('-');
-  const known = REGION_LIST.some((r) => r[0] === region) && TABS.includes(tab);
+  const known = REGION_LIST.includes(region) && TABS.includes(tab);
   return known ? { region, tab } : { region: 'all', tab: 'today' };
 }
 function inRegion(market, region, regions) {
@@ -656,12 +721,13 @@ function whatHappened(r) {
   const m = /^(-?[\d.]+) to (-?[\d.]+)$/.exec(r.move || '');
   if (!r.grade || !m) return null;
   const [a, b] = [Number(m[1]), Number(m[2])];
-  const fmt = (s) => Number(s).toLocaleString('en-US', {
-    minimumFractionDigits: (s.split('.')[1] || '').length, maximumFractionDigits: (s.split('.')[1] || '').length });
-  const pct = Math.abs((b - a) / a * 100);
+  const fmt = (s) => num(Number(s), (s.split('.')[1] || '').length);
+  const pct = Math.abs((b - a) / a);
   const way = b > a ? 'up' : b < a ? 'down' : 'nowhere';
-  const size = way === 'nowhere' ? '' : pct < 0.05 ? ' less than 0.1%' : ' ' + pct.toFixed(1) + '%';
-  return 'We said ' + r.direction + '; it went ' + way + size + ', from ' + fmt(m[1]) + ' to ' + fmt(m[2]) + '.';
+  const p = new Intl.NumberFormat(locale(), { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    .format(way !== 'nowhere' && pct < 0.0005 ? 0.001 : pct);
+  const size = way === 'nowhere' ? 'none' : pct < 0.0005 ? 'small' : 'some';
+  return say('happened', { said: r.direction, way, size, p, a: fmt(m[1]), b: fmt(m[2]) });
 }
 // Stats: one kind's four counts in a region, and its base-rate sum over the checked where it has
 // base rates (the guesses); a kind is too few to judge under 30 checked.
@@ -686,56 +752,84 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
     if (cls) node.className = cls;
     return node;
   };
-  const MARKETS = {
-    'SPY / ES': ['📈', 'US stock market'], 'COMP': ['💻', 'US tech stocks'],
-    'US home prices': ['🏠', 'US home prices'], 'GC / XAU': ['🥇', 'Gold'], 'BRN': ['🛢️', 'Oil'],
-    'UGA': ['⛽', 'US gasoline'], 'UNG': ['🔥', 'US natural gas'], 'DXY': ['💵', 'US dollar'],
-    'EURUSD': ['💶', 'Euro vs dollar'], 'GBPUSD': ['💷', 'British pound vs dollar'],
-    'USDJPY': ['💴', 'The dollar in Japanese yen'], 'UST10Y / ZN': ['🏛️', 'US 10-year interest rate'],
-    'UST5Y / ZF': ['🏛️', 'US 5-year interest rate'], 'UST2Y / ZT': ['🏛️', 'US 2-year interest rate'],
-    'T5YIE': ['🛒', 'Expected US inflation'],
-    'VIX': ['😨', 'Market fear gauge'], 'XLE': ['⚡', 'US energy stocks'],
-    'XLU': ['💡', 'US power and water stocks'], 'ITB': ['🏗️', 'US homebuilder stocks'],
-    'ITA': ['🛡️', 'US defence stocks'], 'BTC': ['₿', 'Bitcoin'], 'ETH': ['💎', 'Ether'],
-    'COIN': ['🪙', 'Coinbase shares'], 'NKY': ['🗾', 'Japanese stocks'], 'DAX': ['🇩🇪', 'German stocks'],
-    'UKX': ['🇬🇧', 'British stocks'], 'SX5E': ['🇪🇺', 'European stocks'], 'SXXP': ['🇪🇺', 'European stocks'],
-    'CORN': ['🌽', 'Corn'], 'WEAT': ['🌾', 'Wheat'], 'SOYB': ['🫘', 'Soybeans'], 'KC': ['☕', 'Coffee'],
-    'ALL': ['🏢', 'Allstate shares'], 'USDCAD': ['🍁', 'The dollar in Canadian dollars'],
-    'TSX': ['🍁', 'Canadian stocks'], 'USDCNY': ['🇨🇳', 'The dollar in Chinese yuan'],
-    'SHCOMP': ['🇨🇳', 'Chinese stocks'], 'USDCHF': ['🇨🇭', 'The dollar in Swiss francs'],
-    'SMI': ['🇨🇭', 'Swiss stocks'],
+  const ICONS = {
+    'SPY / ES': '📈',
+    'COMP': '💻',
+    'US home prices': '🏠',
+    'GC / XAU': '🥇',
+    'BRN': '🛢️',
+    'UGA': '⛽',
+    'UNG': '🔥',
+    'DXY': '💵',
+    'EURUSD': '💶',
+    'GBPUSD': '💷',
+    'USDJPY': '💴',
+    'UST10Y / ZN': '🏛️',
+    'UST5Y / ZF': '🏛️',
+    'UST2Y / ZT': '🏛️',
+    'T5YIE': '🛒',
+    'VIX': '😨',
+    'XLE': '⚡',
+    'XLU': '💡',
+    'ITB': '🏗️',
+    'ITA': '🛡️',
+    'BTC': '₿',
+    'ETH': '💎',
+    'COIN': '🪙',
+    'NKY': '🗾',
+    'DAX': '🇩🇪',
+    'UKX': '🇬🇧',
+    'SX5E': '🇪🇺',
+    'SXXP': '🇪🇺',
+    'CORN': '🌽',
+    'WEAT': '🌾',
+    'SOYB': '🫘',
+    'KC': '☕',
+    'ALL': '🏢',
+    'USDCAD': '🍁',
+    'TSX': '🍁',
+    'USDCNY': '🇨🇳',
+    'SHCOMP': '🇨🇳',
+    'USDCHF': '🇨🇭',
+    'SMI': '🇨🇭',
   };
-  const HINTS = {
-    'VIX': 'A number that rises when investors are scared and falls when they calm down.',
-    'USDJPY': 'How many Japanese yen one US dollar buys.',
-    'USDCAD': 'How many Canadian dollars one US dollar buys.',
-    'TSX': "Toronto's S&P/TSX: Canada's biggest companies.",
-    'USDCNY': 'How many Chinese yuan one US dollar buys.',
-    'SHCOMP': "The Shanghai Composite: every company listed in Shanghai.",
-    'USDCHF': 'How many Swiss francs one US dollar buys.',
-    'SMI': "Zurich's Swiss Market Index: Switzerland's biggest companies.",
-    'EURUSD': 'How many US dollars one euro buys.', 'GBPUSD': 'How many US dollars one pound buys.',
-    'DXY': 'The US dollar against other big currencies.',
-    'UST10Y / ZN': 'The interest the US government pays to borrow for 10 years.',
-    'UST5Y / ZF': 'The interest the US government pays to borrow for 5 years.',
-    'UST2Y / ZT': 'The interest the US government pays to borrow for 2 years.',
-    'T5YIE': 'How fast investors expect prices in shops to rise over the next 5 years.',
-    'COMP': 'The Nasdaq: big US technology companies.', 'SPY / ES': 'The S&P 500: the 500 biggest US companies.',
-    'US home prices': 'Typical US home prices across the whole country.',
-  };
+  // A market's name in the chosen language, or the text given where the page has none.
+  const marketName = (m, fallback) => (m in ICONS ? say('market.' + m) : fallback);
+  const HINTED = ['VIX', 'USDJPY', 'USDCAD', 'TSX', 'USDCNY', 'SHCOMP', 'USDCHF', 'SMI', 'EURUSD', 'GBPUSD', 'DXY', 'UST10Y / ZN', 'UST5Y / ZF', 'UST2Y / ZT', 'T5YIE', 'COMP', 'SPY / ES', 'US home prices'];
+  let kept = null;
+  try { kept = localStorage.getItem('lang'); } catch (e) { kept = null; }
+  const asked = new URLSearchParams(location.search).get('lang');
+  LANG = pickLanguage(asked, kept, navigator.languages);
+  if (asked) { try { localStorage.setItem('lang', LANG); } catch (e) { /* kept for this visit only */ } }
+  document.documentElement.lang = LANG;
+  document.title = say('page.title');
+  document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = say(n.dataset.t); });
+  document.querySelectorAll('[data-t-html]').forEach((n) => { n.innerHTML = say(n.dataset.tHtml); });
+  document.querySelectorAll('[data-t-aria]').forEach((n) => { n.setAttribute('aria-label', say(n.dataset.tAria)); });
+  document.querySelectorAll('[data-t-content]').forEach((n) => { n.setAttribute('content', say(n.dataset.tContent)); });
+  const langs = document.getElementById('langs');
+  langs.hidden = !LANGUAGES_SHOWN;
+  langs.replaceChildren(...LANGS.map((code) => {
+    const a = document.createElement('a');
+    a.textContent = (globalThis.CATALOGS[code] || {})['lang.name'] || code;
+    a.href = '?lang=' + code + location.hash;
+    a.lang = code;
+    if (code === LANG) a.setAttribute('aria-current', 'true');
+    return a;
+  }));
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   const thisYear = today.slice(0, 4);
   const at = (iso) => new Date(iso + 'T12:00:00Z');
-  const short = (iso, monthOnly) => at(iso).toLocaleDateString('en-US', Object.assign(
+  const short = (iso, monthOnly) => at(iso).toLocaleDateString(locale(), Object.assign(
     { month: 'short', timeZone: 'UTC' },
     monthOnly ? { year: 'numeric' } : { day: 'numeric' },
     !monthOnly && iso.slice(0, 4) !== thisYear ? { year: 'numeric' } : {}));
   const left = (iso) => {
     const days = Math.round((at(iso) - at(today)) / 86400000);
-    if (days <= 0) return 'checked tonight';
-    if (days === 1) return '1 day left';
-    if (days < 60) return days + ' days left';
-    return 'about ' + Math.round(days / 30.4) + ' months left';
+    if (days <= 0) return say('card.tonight');
+    if (days === 1) return say('card.day_left');
+    if (days < 60) return say('card.days_left', { n: days });
+    return say('card.months_left', { n: Math.round(days / 30.4) });
   };
   const cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
   // The approved guesses (docs/steps/front-staging.md), read from front.csv: quoted fields may hold
@@ -762,51 +856,52 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
   const asCard = (r) => ({ guess: true, market: r.market, made: r.stated, until: r.last,
     direction: r.direction, event: r.statement, why: r.why, source: r.source, withdrawn: r.withdrawn });
   const open = (p) => !p.until || p.until >= today;
-  const long = (iso) => at(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const GUESS_LABELS = { news: 'Our guess from the news', grounded: 'Our guess from the news and past events',
-  oil: 'Predicted by our AI oil expert' };
-const GRADES = { 'came true': '✓ Came true', 'did not': '✗ Did not' };
+  const long = (iso) => at(iso).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const GUESSERS_KNOWN = ['news', 'grounded', 'oil'];
+const GRADES = { 'came true': 'card.came_true', 'did not': 'card.did_not' };
 const build = (p, tag) => {
-  const [icon, name] = MARKETS[p.market] || ['🔮', p.event];
+  const icon = ICONS[p.market] || '🔮';
+  const name = marketName(p.market, p.event);
   const monthly = p.market === 'US home prices';
   const card = el(tag, null, 'card ' + (p.guess ? 'guess' : p.direction + ' stated'));
   card.appendChild(el('div', icon, 'icon'));
   card.lastChild.setAttribute('aria-hidden', 'true');
-  card.appendChild(el('div', p.guess ? '💭 ' + (GUESS_LABELS[p.guesser] || 'Our guess') + ' · made ' + short(p.made)
-    : "📊 The usual way, from the market's history" + (p.made ? ' · made ' + short(p.made) : ''), 'kind'));
+  card.appendChild(el('div', p.guess
+    ? '💭 ' + (GUESSERS_KNOWN.includes(p.guesser) ? say('guess.' + p.guesser) : say('card.our_guess')) + say('card.made', { day: short(p.made) })
+    : say('card.usual_kind') + (p.made ? say('card.made', { day: short(p.made) }) : ''), 'kind'));
   const top = el('div', null, 'top');
   top.appendChild(el('h2', name, 'market'));
   if (p.until) {
-    const way = p.direction === 'up' ? (p.guess ? '▲ Higher' : '▲ Usually higher') : (p.guess ? '▼ Lower' : '▼ Usually lower');
-    top.appendChild(el('span', way + (monthly ? ' in ' : ' on ') + short(p.until, monthly), 'badge'));
+    const way = say(p.direction === 'up' ? (p.guess ? 'card.higher' : 'card.usually_higher') : (p.guess ? 'card.lower' : 'card.usually_lower'));
+    top.appendChild(el('span', monthly ? say('card.way_in', { way, month: short(p.until, true) })
+      : say('card.way_on', { way, day: short(p.until) }), 'badge'));
   }
   card.appendChild(top);
-  if (HINTS[p.market]) card.appendChild(el('p', HINTS[p.market], 'hint'));
-  card.appendChild(el('p', p.guess ? p.event : 'Usually ' + p.outcome + '.', 'say'));
+  if (HINTED.includes(p.market)) card.appendChild(el('p', say('hint.' + p.market), 'hint'));
+  card.appendChild(el('p', p.guess ? p.event : say('card.usually', { outcome: p.outcome }), 'say'));
   const meta = el('div', null, 'meta');
   if (p.until) {
     const when = el('span', '⏳ ');
-    when.appendChild(el('b', monthly ? 'checked when the ' + short(p.until, true) + ' figure comes out'
-      : p.until < today ? GRADES[p.grade] || (p.grade ? 'Not scored' : 'checked tonight') : left(p.until)));
+    when.appendChild(el('b', monthly ? say('card.monthly_check', { month: short(p.until, true) })
+      : p.until < today ? (GRADES[p.grade] ? say(GRADES[p.grade]) : say(p.grade ? 'card.not_scored' : 'card.tonight')) : left(p.until)));
     meta.appendChild(when);
   }
-  meta.appendChild(el('span', p.guess ? 'A guess with no record yet: scored when its time is up'
-    : p.called ? '📊 Went this way in ' + p.right.toLocaleString('en-US') + ' of '
-      + p.called.toLocaleString('en-US') + ' ' + p.unit : '📊 ' + p.record));
+  meta.appendChild(el('span', p.guess ? say('card.no_record')
+    : p.called ? say('card.went_this_way', { right: p.right, called: p.called, unit: p.unit }) : '📊 ' + p.record));
   card.appendChild(meta);
   if (p.withdrawn) {
     card.classList.add('withdrawn');
-    card.appendChild(el('p', 'We took this guess back on ' + short(p.withdrawn) + '. It stays here and is still scored.', 'withdrawn-note'));
+    card.appendChild(el('p', say('card.withdrawn', { day: short(p.withdrawn) }), 'withdrawn-note'));
   }
   if (p.guess) {
     const why = p.why || '';
     const cut = why.search(/[.!?](\s|$)/);
     const first = cut >= 0 ? why.slice(0, cut + 1) : why;
-    card.appendChild(el('p', 'Why: ' + first, 'why'));
+    card.appendChild(el('p', say('card.why', { why: first }), 'why'));
     const rest = why.slice(first.length).trim();
     if (rest) {
       const more = el('details', null, 'more');
-      more.appendChild(el('summary', 'Full reasoning'));
+      more.appendChild(el('summary', say('card.full_reasoning')));
       more.appendChild(el('p', rest));
       card.appendChild(more);
     }
@@ -815,13 +910,13 @@ const build = (p, tag) => {
   }
   const links = el('div', null, 'links');
   if (p.source && p.source.startsWith('https://')) {
-    const news = el('a', 'The news');
+    const news = el('a', say('card.news'));
     news.href = p.source;
     news.rel = 'noopener nofollow';
     links.appendChild(news);
   }
   if (p.link) {
-    const link = el('a', 'See every past case');
+    const link = el('a', say('card.every_case'));
     link.href = '../scoreboard/' + p.link;
     links.appendChild(link);
   }
@@ -850,12 +945,14 @@ const build = (p, tag) => {
       if (run !== todayRun) return;
       const picked = want.map((d, i) => dayForecasts(d, front, stated, ledgers[i], state.region, regions));
       const line = document.getElementById('dateline');
-      if (want.length) line.replaceChildren(el('b', long(want[0])), ': our picks of the day.');
-      else line.textContent = 'No forecast for ' + (state.region === 'all' ? 'any market' : name) + ' yet.';
+      if (want.length) {
+        const [before, after] = say('today.picks', { day: '\u0000' }).split('\u0000');
+        line.replaceChildren(before, el('b', long(want[0])), after);
+      } else line.textContent = state.region === 'all' ? say('today.none_any') : say('today.none', { region: name });
       const fill = (list, all, rest, pick, day) => {
         list.replaceChildren(...pick.cards.map((f) => build(toCard(f, day), 'li')));
         all.hidden = !pick.rest.length;
-        all.querySelector('summary').textContent = 'Show more';
+        all.querySelector('summary').textContent = say('today.show_more');
         rest.replaceChildren(...pick.rest.map((f) => build(toCard(f, day), 'li')));
       };
       const first = picked[0] || { cards: [], rest: [] };
@@ -873,12 +970,12 @@ const build = (p, tag) => {
       }));
       const link = document.getElementById('earlier');
       link.hidden = days.length <= want.length;
-      link.textContent = link.hidden ? '' : 'Show forecasts from ' + short(days[want.length]);
+      link.textContent = link.hidden ? '' : say('today.show_from', { day: short(days[want.length]) });
     });
   };
   const draw = (front) => {
-    document.getElementById('regions').replaceChildren(...REGION_LIST.map(([key, name]) => {
-      const b = el('button', name);
+    document.getElementById('regions').replaceChildren(...REGION_LIST.map((key) => {
+      const b = el('button', say('region.' + key));
       b.type = 'button';
       b.dataset.region = key;
       b.setAttribute('aria-pressed', String(key === state.region));
@@ -892,7 +989,7 @@ const build = (p, tag) => {
       document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === state.tab));
       document.getElementById(t).hidden = t !== state.tab;
     });
-    const name = REGION_LIST.find((r) => r[0] === state.region)[1];
+    const name = say('region.' + state.region);
     drawToday(front, name);
     const shown = [drawSayings(state.region), drawMortgage(state.region), drawGermanyPump(state.region),
       drawGermanyPumpToday(state.region),
@@ -900,7 +997,7 @@ const build = (p, tag) => {
       drawBasket(state.region)].some(Boolean);
     const none = document.getElementById('nostudies');
     none.hidden = shown;
-    none.textContent = 'No studies for ' + name + ' yet.';
+    none.textContent = say('studies.none', { region: name });
     drawHistory(name);
     drawStats(name);
   };
@@ -912,23 +1009,22 @@ const build = (p, tag) => {
       card.appendChild(el('h3', k.name));
       if (k.words) card.appendChild(el('p', k.words));
       if (!c.all) {
-        card.appendChild(el('p', 'None yet' + (state.region === 'all' ? '.' : ' for ' + name + '.')));
+        card.appendChild(el('p', state.region === 'all' ? say('stats.none_any') : say('stats.none', { region: name })));
         return card;
       }
       const counts = el('div', null, 'counts');
-      [['In all', c.all, ''], ['Still open', c.open, ''], ['Came true', c.right, 'right'], ['Did not', c.wrong, 'wrong']]
+      [['stats.in_all', c.all, ''], ['stats.still_open', c.open, ''], ['stats.came_true', c.right, 'right'], ['stats.did_not', c.wrong, 'wrong']]
         .forEach(([label, n, cls]) => {
           const tile = el('div', null, cls);
-          tile.appendChild(el('b', n.toLocaleString('en-US')));
-          tile.appendChild(el('span', label));
+          tile.appendChild(el('b', num(n)));
+          tile.appendChild(el('span', say(label)));
           counts.appendChild(tile);
         });
       card.appendChild(counts);
       if (c.expected !== null) {
-        card.appendChild(el('p', 'Of the ' + c.checked + ' we could check, we got ' + c.right + ' right. Always guessing the'
-          + " market's usual way would have got about " + c.expected.toFixed(1) + ' right.'));
+        card.appendChild(el('p', say('stats.against_usual', { checked: c.checked, right: c.right, expected: num(c.expected, 1) })));
       }
-      if (c.tooFew) card.appendChild(el('p', 'Too early to tell: ' + c.checked + ' checked, 30 needed.', 'verdict'));
+      if (c.tooFew) card.appendChild(el('p', say('stats.too_early', { checked: c.checked }), 'verdict'));
       return card;
     }));
   };
@@ -937,24 +1033,24 @@ const build = (p, tag) => {
   const loaded = {};
   const loadDay = (d) => loaded[d] || (loaded[d] = fetch('days/' + d + '.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : [])).then((rows) => rows.map((r) => Object.assign({ stated: d }, r)), () => []));
-  const GUESSERS = { news: 'From the news', grounded: 'From the news and past events' };
-  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const entry = (r) => {
     const li = el('li', null, 'entry');
-    if (r.mark) li.appendChild(el('span', r.mark === 'changed to' ? 'Changed to ' + (r.direction === 'up' ? 'higher' : 'lower') : r.mark === 'held' ? 'Held' : 'First said', 'mark'));
-    const head = el('h3', (MARKETS[r.market] || ['', r.market])[1]);
-    head.appendChild(el('small', (r.direction === 'up' ? '▲ Higher' : '▼ Lower') + ' on ' + short(r.last)));
+    if (r.mark) li.appendChild(el('span', say(r.mark === 'changed to' ? (r.direction === 'up' ? 'history.changed_higher' : 'history.changed_lower')
+      : r.mark === 'held' ? 'history.held' : 'history.first'), 'mark'));
+    const head = el('h3', marketName(r.market, r.market));
+    head.appendChild(el('small', say('card.way_on', { way: say(r.direction === 'up' ? 'card.higher' : 'card.lower'), day: short(r.last) })));
     li.appendChild(head);
-    li.appendChild(el('p', 'Made ' + short(r.stated) + ' · ' + (GUESSERS[r.guesser] || r.guesser || 'Our guess'), 'meta'));
+    const guesser = ['news', 'grounded'].includes(r.guesser) ? say('guesser.' + r.guesser) : r.guesser || say('card.our_guess');
+    li.appendChild(el('p', say('history.made', { day: short(r.stated), guesser }), 'meta'));
     if (r.statement) li.appendChild(el('p', r.statement));
     const g = r.grade;
-    li.appendChild(el('span', g === 'came true' ? '✓ Came true' : g === 'did not' ? '✗ Did not' : g ? 'Not scored' : '⏳ Still open, checked after ' + short(r.last),
+    li.appendChild(el('span', say(g === 'came true' ? 'card.came_true' : g === 'did not' ? 'card.did_not' : g ? 'card.not_scored' : 'history.still_open', { day: short(r.last) }),
       'grade' + (g === 'came true' ? ' right' : g === 'did not' ? ' wrong' : '')));
     const happened = whatHappened(r);
     if (happened) li.appendChild(el('p', happened));
     if (r.reasoning) {
       const why = el('details', null, 'more');
-      why.appendChild(el('summary', 'Why we guessed it'));
+      why.appendChild(el('summary', say('history.why')));
       why.appendChild(el('p', r.reasoning));
       li.appendChild(why);
     }
@@ -965,9 +1061,7 @@ const build = (p, tag) => {
     const byDay = state.view === 'day';
     document.getElementById('days').hidden = !byDay;
     document.getElementById('markets').hidden = byDay;
-    document.getElementById('view-note').textContent = byDay
-      ? 'Every guess we made, by the day we made it. Open a day to see its guesses and how each turned out.'
-      : "Each market's guesses in the order we made them: where we held our view and where we changed it.";
+    document.getElementById('view-note').textContent = say(byDay ? 'history.note_day' : 'history.note_market');
     const index = data.days || {};
     const days = document.getElementById('days');
     const dates = Object.keys(index).sort().reverse().filter((d) => dayCounts(index[d], state.region, regions).n);
@@ -976,8 +1070,8 @@ const build = (p, tag) => {
       const box = el('details', null, 'day');
       const head = el('summary');
       head.appendChild(el('b', long(d)));
-      head.appendChild(el('span', [plural(c.n, 'guess', 'guesses'), c.right + ' came true', c.wrong + ' did not', c.open + ' still open']
-        .concat(c.unscored ? [c.unscored + ' not scored'] : []).join(' · ')));
+      head.appendChild(el('span', [say('history.guesses', { n: c.n }), say('history.came_true', { n: c.right }), say('history.did_not', { n: c.wrong }),
+        say('history.open', { n: c.open })].concat(c.unscored ? [say('history.unscored', { n: c.unscored })] : []).join(' · ')));
       box.appendChild(head);
       const inner = el('ol', null, 'entries');
       box.appendChild(inner);
@@ -987,28 +1081,28 @@ const build = (p, tag) => {
       });
       return box;
     }));
-    if (!dates.length) days.appendChild(el('p', 'No guess yet' + (state.region === 'all' ? '.' : ' for ' + name + '.'), 'empty'));
+    if (!dates.length) days.appendChild(el('p', state.region === 'all' ? say('history.none_any') : say('history.none', { region: name }), 'empty'));
     const markets = document.getElementById('markets');
     markets.replaceChildren();
     if (byDay) return;
     Promise.all(Object.keys(index).map(loadDay)).then((all) => {
       const by = {};
       all.flat().filter((r) => inRegion(r.market, state.region, regions)).forEach((r) => { (by[r.market] = by[r.market] || []).push(r); });
-      const names = Object.keys(by).sort((a, b) => ((MARKETS[a] || ['', a])[1]).localeCompare((MARKETS[b] || ['', b])[1]));
+      const names = Object.keys(by).sort((a, b) => marketName(a, a).localeCompare(marketName(b, b), locale()));
       markets.replaceChildren(...names.map((m) => {
         const rows = thread(by[m]);
         const box = el('details', null, 'day');
         const head = el('summary');
-        head.appendChild(el('b', (MARKETS[m] || ['', m])[1]));
+        head.appendChild(el('b', marketName(m, m)));
         const right = rows.filter((r) => r.grade === 'came true').length, wrong = rows.filter((r) => r.grade === 'did not').length;
-        head.appendChild(el('span', [plural(rows.length, 'guess', 'guesses'), right + ' came true', wrong + ' did not'].join(' · ')));
+        head.appendChild(el('span', [say('history.guesses', { n: rows.length }), say('history.came_true', { n: right }), say('history.did_not', { n: wrong })].join(' · ')));
         box.appendChild(head);
         const inner = el('ol', null, 'entries thread');
         rows.forEach((r) => inner.appendChild(entry(r)));
         box.appendChild(inner);
         return box;
       }));
-      if (!names.length) markets.appendChild(el('p', 'No guess yet' + (state.region === 'all' ? '.' : ' for ' + name + '.'), 'empty'));
+      if (!names.length) markets.appendChild(el('p', state.region === 'all' ? say('history.none_any') : say('history.none', { region: name }), 'empty'));
     });
   };
   let front = [];
@@ -1022,11 +1116,11 @@ const build = (p, tag) => {
     const t = e.target.closest('[data-tab]');
     const g = e.target.closest('[data-go]');
     const v = e.target.closest('[data-view]');
-    if (v) { state.view = v.dataset.view; drawHistory(REGION_LIST.find((x) => x[0] === state.region)[1]); return; }
+    if (v) { state.view = v.dataset.view; drawHistory(say('region.' + state.region)); return; }
     if (e.target.closest('#earlier')) {
       e.preventDefault();
       state.shown++;
-      drawToday(front, REGION_LIST.find((x) => x[0] === state.region)[1]);
+      drawToday(front, say('region.' + state.region));
       return;
     }
     if (r) { state.region = r.dataset.region; state.shown = 1; }
@@ -1044,8 +1138,8 @@ const build = (p, tag) => {
   fetch('front.csv', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.text() : ''))
     .then((text) => { front = parseCsv(text); go(); }, () => go());
-  document.getElementById('written').textContent = 'Updated ' + at(data.written).toLocaleDateString('en-US',
-    { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + '. New guesses each weekday evening.';
+  document.getElementById('written').textContent = say('footer.updated', { day: at(data.written).toLocaleDateString(locale(),
+    { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) });
   const basket = data.basket || [];
   const usda = data.usda || [];
   const item = (b) => {
@@ -1062,7 +1156,7 @@ const build = (p, tag) => {
     // A country with no forecast at all shows its lines as they are, with no fold.
     (told.length ? told : mine).forEach((b) => part.querySelector('.held').appendChild(item(b)));
     if (told.length) mine.filter((b) => !b.forecast).forEach((b) => part.querySelector('.rest').appendChild(item(b)));
-    part.querySelector('summary').textContent = 'The other ' + (mine.length - told.length) + ', with no forecast and why';
+    part.querySelector('summary').textContent = say('basket.others', { n: mine.length - told.length });
     part.querySelector('details.more').hidden = !told.length || mine.length === told.length;
     if (mine.length) filled.add(part.dataset.country);
   });
@@ -1070,7 +1164,7 @@ const build = (p, tag) => {
     const box = document.querySelector('#basket .usda');
     box.querySelector('.usda-top').appendChild(item(usda[0]));
     usda.slice(1).forEach((u) => box.querySelector('.usda-rest').appendChild(item(u)));
-    box.querySelector('summary').textContent = 'The other ' + (usda.length - 1) + ' food groups';
+    box.querySelector('summary').textContent = say('usda.others', { n: usda.length - 1 });
     box.querySelector('details').hidden = usda.length < 2;
     box.hidden = false;
     filled.add('us');
@@ -1105,7 +1199,9 @@ const build = (p, tag) => {
     document.getElementById('depumptoday').hidden = !shown;
     if (!shown) return false;
     // To the cent, half up, from the tenth of a cent kept.
-    const euros = (v) => v == null ? '—' : '€' + (Math.round(Math.round(v * 1000) / 10) / 100).toFixed(2);
+    const cents = (v) => Math.round(Math.round(v * 1000) / 10) / 100;
+    const euros = (v) => v == null ? '—' : LANG === 'en' ? '€' + cents(v).toFixed(2)
+      : new Intl.NumberFormat(locale(), { style: 'currency', currency: 'EUR' }).format(cents(v));
     const cell = (text) => { const td = document.createElement('td'); td.textContent = text; return td; };
     document.getElementById('depumptoday-rows').replaceChildren(...pump.places.map((p) => {
       const tr = document.createElement('tr');
@@ -1113,19 +1209,13 @@ const build = (p, tag) => {
       return tr;
     }));
     const berlin = { timeZone: 'Europe/Berlin' };
-    const day = new Date(pump.first).toLocaleDateString('en-GB', Object.assign({ weekday: 'long', day: 'numeric', month: 'long' }, berlin));
-    const time = (iso) => new Date(iso).toLocaleTimeString('en-GB', Object.assign({ hour: '2-digit', minute: '2-digit' }, berlin));
-    document.getElementById('depumptoday-read').textContent = 'Read on ' + day + ', one city a minute from ' +
-      time(pump.first) + ' to ' + time(pump.last) + ' German time.' +
-      (pump.places.some((p) => p.e5 == null || p.e10 == null || p.diesel == null)
-        ? ' A dash means fewer than 10 open stations sold that fuel.' : '');
+    const day = new Date(pump.first).toLocaleDateString(locale('pump'), Object.assign({ weekday: 'long', day: 'numeric', month: 'long' }, berlin));
+    const time = (iso) => new Date(iso).toLocaleTimeString(locale('pump'), Object.assign({ hour: '2-digit', minute: '2-digit' }, berlin));
+    document.getElementById('depumptoday-read').textContent = say('pump.read', { day, from: time(pump.first), to: time(pump.last) }) +
+      (pump.places.some((p) => p.e5 == null || p.e10 == null || p.diesel == null) ? say('pump.dash') : '');
     const b = pump.bulletin;
-    const monday = new Date(b.day + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-    document.getElementById('depumptoday-bulletin').textContent = 'For all of Germany: the European' +
-      ' Commission, which runs the European Union day to day, publishes each country\'s average price every' +
-      ' week. Its latest, over every German station on Monday ' + monday + ': Super E5 ' + euros(b.e5) +
-      ', diesel ' + euros(b.diesel) + ' (it gives no figure for E10). It is older and covers the whole' +
-      ' country, so it can differ by several cents.';
+    const monday = new Date(b.day + 'T12:00:00Z').toLocaleDateString(locale('pump'), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    document.getElementById('depumptoday-bulletin').textContent = say('pump.bulletin', { monday, e5: euros(b.e5), diesel: euros(b.diesel) });
     return true;
   }
   // Step 86, the UK's energy price cap and our guess of the next: under the UK and All.
@@ -1154,7 +1244,7 @@ const build = (p, tag) => {
   };
   kindButtons.forEach((b) => b.addEventListener('click', () => showKind(b.dataset.kind)));
   if (kindButtons.length) showKind(kindButtons[0].dataset.kind);
-  if (charts.firstChild) charts.insertBefore(el('p', 'The charts count every region.', 'hint'), charts.children[1] || null);
+  if (charts.firstChild) charts.insertBefore(el('p', say('stats.charts_hint'), 'hint'), charts.children[1] || null);
 })();
 </script>
 </body>
