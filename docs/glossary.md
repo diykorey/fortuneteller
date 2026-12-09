@@ -1087,6 +1087,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   side because the other did not play, recorded 2–0 in basketball; not played, so left out.
 - **Language** — *added 2026-12-09* ([step 96](steps/languages.md)): one of the nine the page is
   written in, each with a code (`en`, `fr`, `de`, `it`, `es`, `nl`, `zh-Hans`, `ja`, `uk`).
+- **Catalog** — *added 2026-12-09* ([step 96](steps/languages.md)): one language's words for the
+  page, a JSON file of keys and strings in `src/fortuneteller/catalog/`; the page shows the chosen
+  language's.
 - **Fact sheet** — *added 2026-12-09* ([step 96](steps/languages.md)): a text's facts apart from
   its words, as JSON: market, direction, end date, counts, *label*, *hedge*, and the points the
   text makes, in order, as neutral notes; each language's words are written from it and checked

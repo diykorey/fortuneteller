@@ -588,3 +588,17 @@ Nothing fills this table yet. When something does, `direction` and `median_half_
 values as `effect_size_seed.direction` and `effect_size_seed.reaction_half_life` above, and
 `surprise_dep` the same `yes` / `no` as `effect_size_seed.surprise_dependent`.
 
+
+## The page's catalogs
+
+*Added 2026-12-09* ([step 96](steps/languages.md)). Not a table: one JSON file per language in
+`src/fortuneteller/catalog/<code>.json`, the codes in `LANGUAGES` (`en`, `fr`, `de`, `it`, `es`,
+`nl`, `zh-Hans`, `ja`, `uk`), all with the same keys, filled into `predicts.html` at its
+`__CATALOGS__` mark.
+
+- `lang.name`: the language in its own name, for its chip.
+- `check.number_words`: the language's number words (a list), which a text in it may not use:
+  numbers are written in digits.
+- Every other key: a reader-visible string, plain or an ICU MessageFormat template (`{name}`,
+  `{n, plural, …}`, `{x, select, …}`), named by the part of the page it belongs to (`tab.`,
+  `card.`, `history.`, `stats.`, `market.<symbol>`, `hint.<symbol>`, `region.<key>` …).

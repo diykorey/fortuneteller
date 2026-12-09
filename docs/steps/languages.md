@@ -34,8 +34,9 @@ exists in each, and a region or study added later arrives with its strings in al
 | Ukrainian | `uk` | Ukraine (no market yet) |
 
 The list is the one put to the owner on 2026-12-09, Ukraine added by them that day: each
-region's main languages, the euro area's by its five largest economies. The euro area's other
-languages wait for the owner's word (Results records it); Romansh is left out.
+region's main languages, the euro area's by its five largest economies. *Amended 2026-12-09, by
+the owner,* asked whether to add the euro area's other languages (Portuguese and Greek, or all
+of them): "1", keep the five. Romansh is left out.
 
 ## The way to reach it
 
@@ -177,3 +178,36 @@ The inventories (every string, every template, every section) go in each row's e
   `languages` command; `_guess`'s review); `scripts/release-day.sh` (draft and score);
   `tests/test_predicts.py`; `pyproject.toml` and `uv.lock` (Babel, pinned); `docs/schema.md`
   (the catalogs and `langs/` files); the glossary.
+
+## Results
+
+### Row 1, the frame (2026-12-09)
+
+**In plain words:** every word of the predictions page outside its studies and its guesses can
+now be read in nine languages; `?lang=de` shows it in German, and the language chips stay hidden
+until row 4. A reader of each of the eight other languages' strings agreed with the English on
+all 160 after up to three rounds of rewrites; no native speaker read them.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Key test | Passes: 160 strings and `lang.name`, `check.number_words` in all nine | `uv run pytest tests/test_languages.py` |
+| No words outside the catalogs | Passes, the studies (row 3) set aside; the values the script compares, not shows, are listed in the test | same |
+| Part 1 | Passes in all nine after one round on 7 strings (section 4 of the [evidence](languages-step1.txt)) | same |
+| Part 3 | 160 of 160 the same in all eight, at the third pass (fr, it, es, nl, uk, zh-Hans) or the fourth (de, ja) | `write_catalogs.py check`, evidence section 5 |
+| Width check | Passes: 9 languages × 3 tabs × 390, 720, 1280 px × light and dark, 162 renders | `uv run pytest tests/test_predicts.py -k each_language` |
+| English unchanged | The tests that pin English pass as they were; their helpers fill the catalogs | `uv run pytest tests/test_predicts.py` |
+| Expected: at most one round of rewrites a language | **Missed:** two to four rounds (es 2; fr, it, nl, uk, zh-Hans, de 3; ja 4) | evidence section 5 |
+
+- **Why more rounds:** three of the misses were the fact sheets' own (one added "not invented",
+  one dropped "made"); the part 3 readers are not deterministic, flagging in one pass a string
+  they passed in another; and Japanese first used one word (予想) for both a guess and a
+  forecast, fixed to 予測 for a forecast in every Japanese string. 86 calls in all (section 3).
+- **What the checks found besides:** at 390 px the four tabs overflowed in five languages
+  ("Geschiedenis", "Estadísticas"); a tab is now at least its word wide and, on a phone, the
+  other languages' tabs are set at 15 px, English keeping 17. The chips' `hidden` attribute was
+  overridden by their CSS; the width test now reads what is shown.
+- **One rule bent, named:** `how.scored`'s English says "the two kinds", a count of the page's own
+  parts, so that string may give it in words; English "one" is not on its number-word list,
+  being as often a pronoun ("every one").
+- Each catalog's number words are in its `check.number_words`; the guesses' numbers (row 4) are
+  what they guard.
