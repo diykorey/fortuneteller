@@ -637,7 +637,7 @@ def hockey_code(value: str) -> str | None:
 def hockey_date(text: str, year: int) -> str | None:
     text = strip_refs(text)
     m = re.search(
-        r"\{\{\s*(?:dts|[Ss]tart date)\s*\|(?:[^|}]*=[^|}]*\|)*(\d{4})\|(\d{1,2})\|(\d{1,2})", text
+        r"\{\{\s*(?:dts|[Ss]tart date)\s*\|(?:[^|}=]*=[^|}]*\|)*(\d{4})\|(\d{1,2})\|(\d{1,2})", text
     )
     if m:
         return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
