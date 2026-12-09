@@ -1,0 +1,140 @@
+# The predictions page restyled for reading
+
+> Step 97 of the [Roadmap](../roadmap.md). Asked for 2026-12-09 by the owner
+> ([why](../decisions.md#2026-12-09-the-page-restyled-for-reading-by-the-owner)): "restyle page,
+> make it closer to https://www.nytimes.com/ clean fonts, high contrast perfect readability". The
+> owner chose the three recommended options the same day: fonts kept in the repository, black on
+> white with one small accent, and this spec now with the build after
+> [step 96](languages.md)'s next pull request (its cards and charts). Terms are in the
+> [Glossary](../glossary.md): *our guess*, *stated forecast*, *language*. The page's parts are
+> as [step 80](new-page.md) built them: the *chips* are the row of round buttons that pick a
+> region; the four *tabs* are Today, History, Stats and Studies; the *stats sub-page* is the
+> separate page `predicts/stats/`, every guess with its reasoning, linked from the Stats tab.
+
+## The goal
+
+**In plain words:** the predictions page reads like a good newspaper: serif headlines, plain
+black text on white, thin rules between items instead of tinted boxes and shadows, nothing set
+small, and every word dark enough against its background to read easily, in all nine languages,
+light and dark.
+
+At the end the page and its stats sub-page use two free typefaces served from the site itself,
+and every text colour meets the contrast bar below, checked by a test, not by eye.
+
+## The way to reach it
+
+The hard parts: a newspaper's look rests on its typefaces, and the New York Times' are licensed,
+so the look is taken from its principles, not copied; a font that fails to load falls back
+silently to the system's, and every other check still passes; and a restyle can quietly break one
+of nine languages or the dark theme, which no one looks at every day.
+
+- **The type.** Adobe's Source Serif 4 for the page's title, section headings, card names and the
+  forecast's sentence; Source Sans 3 for everything else (labels, chips, tabs, meta lines). Both
+  free under the SIL Open Font License. Four files: each family's variable font (weights 400 to
+  700 in one file), upright only, in two subsets, Latin (which holds French, German, Italian,
+  Spanish and Dutch letters, œ and € included) and Cyrillic (Ukrainian's ґ, є, і, ї included).
+  No italic file: the page's two italic spots (the taken-back note, two words in the Ofgem study)
+  become upright. Chinese and Japanese use the reader's system fonts: no free web font covers
+  them at a size a page can carry.
+- **Served from the site:** the files sit in `predicts/fonts/` beside the page, so a visit asks no
+  other host for fonts.
+- **The colour.** Text near black on white (`#121212`), grey only where it passes the bar; one
+  accent, a dark blue, for links and the selected tab; *up* and *down* keep green and red,
+  darkened to pass. In dark mode, light grey on near black, each colour tested again.
+- **The boxes.** Cards lose their tint, rounded corners and shadow and are set apart by a thin rule
+  above each; *our guess* is marked by its label (and a dashed rule), not a pink card, so a guess
+  and a tested forecast differ in words, not colour alone.
+- **The tabs on a phone:** at 15 px the four tabs' words do not fit 390 px in every language
+  (step 96 set them at 13 px for that). From this step they stay at 15 px or more and the tab row
+  scrolls sideways when its words are wider than the screen, as the chips already do.
+- **The mark:** the owner's, chosen 2026-12-09 from four drafts: an abstract hint of the Eye of
+  Providence, a triangle's right side and base, open at the left, round an eyelid's arc and a
+  pupil, in the text colour; beside the page's title and as the browser tab's icon (heavier lines,
+  light on a dark browser). An original drawing of a centuries-old public-domain symbol.
+- **Nothing here copies the New York Times:** no name, logo, typeface or layout of theirs; only the
+  principles above.
+
+## The rule, fixed before measuring
+
+Written 2026-12-09, before anything is built, and revised the same day after the goldfish review.
+The step measures the page, not the markets. Today's numbers, for comparison: body 18 px on a 1.5
+line height in the system font; seven font sizes under 16 px, the smallest 13 px; contrast of body
+text 10.3:1, grey text 7.6:1, the accent 5.7:1, the pink guess label 4.2:1 (below WCAG's 4.5).
+
+Every bar is a test in `tests/test_predicts.py`, run by headless Chrome on the page and on the stats
+sub-page, in all nine languages, light and dark, with every `<details>` open and each tab shown in
+turn; hover and focus are not tested.
+
+- **The fonts load:** after the page settles, `document.fonts` holds Source Serif 4 and Source
+  Sans 3 with status `loaded`, and a card's name and a tab report them as their rendered font
+  (`document.fonts.check`), in English and in Ukrainian (the Cyrillic files).
+- **No other host:** the page and the stats sub-page load no font, stylesheet or script from
+  another host but the visit counter (Umami, `cloud.umami.is`), which they load today; links a
+  reader clicks are not loads and are allowed.
+- **Contrast:** for every element that holds text directly, its colour against its background: the
+  nearest ancestor's background colour, each translucent one laid over those beneath it to the
+  page's. At least **7:1** (WCAG AAA); at least **4.5:1** for text 24 px or more, or 19 px bold,
+  and for the charts' axis labels. The page uses no background image or gradient behind text (the
+  chips' fade is a mask, not a background); a test fails if one appears.
+- **Size:** no text under **15 px** but the charts' axis labels (13 px in a 480 px drawing).
+- **Line:** body text at least 18 px on a line height of at least **1.5**; at 1280 px, no paragraph
+  wider than **75 `ch`** (75 times the width of the digit 0 in its own font), so a Latin or Cyrillic
+  line holds about 75 characters; the bar is not read for Chinese or Japanese lines.
+- **Font weight:** the four files **400 KB** or less in all, each with `font-display: swap`.
+- **Width check** (step 96's): passes in all nine languages, four tabs, three widths, light and
+  dark.
+- **English unchanged:** the tests that pin the page's words pass as they are.
+- **Read by people:** a fresh no-finance reader subagent, given unlabelled screenshots of the page
+  before and after at 390 and 1280 px in random order, picks the easier one to read at each width
+  and says why. It must pick the after at both; if it picks the before at either, its reasons are
+  acted on and it is asked once more, and a second *before* fails the bar. The owner approves the
+  after screenshots before the pull request merges.
+- **Expected outcome:** the contrast test fails on today's page on at least the guess label, the
+  accent and the up and down badges, and passes after; the fonts land at 250 to 400 KB; one CI
+  round trip for fonts (CI's fonts are wider than the laptop's: step 96's Ukrainian tabs fitted on
+  the laptop and not on CI); the reader picks the after at both widths at the first asking.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The fonts | The four files in `src/fortuneteller/fonts/` with their licence; written beside the page; the fonts-load and no-other-host tests pass. |
+| 2 | The look | The colour tokens, type, rules and the mark in `predicts.html` and `stats.html`; the contrast, size, line, weight, width and English tests pass, and the contrast test is shown failing on today's page. |
+| 3 | The people | Before and after screenshots and the reader's answers in `docs/steps/page-restyle.txt`; the reader's bar met; the owner's approval in the pull request. |
+
+One pull request for the three: a restyle is one change to one page, and merging part of it would
+leave the page half in one style.
+
+## How you know it is right
+
+- **A font that silently fails to load:** the fonts-load test, in English and Ukrainian.
+- **A colour that fails in one theme only, or over a tinted box:** the contrast test runs in both
+  themes and lays translucent backgrounds over the page's.
+- **A guess that loses its mark without colour:** *our guess* keeps its label words, and the test
+  that the two kinds of card carry different label text stays.
+- **A language the new type breaks:** the width check, in all nine, on CI's fonts.
+- **A font fetched from elsewhere:** the no-other-host test.
+- **A mark lost in dark mode:** it takes the text colour, so the contrast test covers it; the tab
+  icon is in the before and after screenshots.
+- **Looks better to its author only:** the blind reader and the owner.
+
+## What this step does not do
+
+- No change of words, layout order, tabs or what the page shows; the scoreboard page
+  (`scoreboard/`) and the guessers' lessons file (`docs/predicts/lessons.md`) keep their look.
+- No web font for Chinese or Japanese; no paid or licensed fonts; no italic.
+- No logo or brand of the New York Times or anyone else.
+
+## Technical details
+
+- Create: `src/fortuneteller/fonts/` (`source-serif-4-latin.woff2`, `…-cyrillic.woff2`,
+  `source-sans-3-latin.woff2`, `…-cyrillic.woff2`, from the `@fontsource-variable/source-serif-4`
+  and `@fontsource-variable/source-sans-3` npm packages, version pinned in the evidence, and
+  `OFL.txt`); `src/fortuneteller/logo.svg` and `favicon.svg` (the mark, inline SVG, `currentColor`
+  in the page); `docs/steps/page-restyle.txt` (the evidence).
+- Modify: `predicts.html` (the colour tokens, `@font-face` with each subset's `unicode-range`, type
+  scale, cards, rules, the tab row); `stats.html` (the same tokens and fonts, `../fonts/`);
+  `__main__.py` (copies `fonts/` into `docs/predicts/fonts/` when it writes the page);
+  `tests/test_predicts.py` (the fonts-load, no-other-host, contrast, size, line and weight tests,
+  on the page and the stats sub-page); step 96's 13 px phone-tab rule replaced by the scrolling
+  tab row.

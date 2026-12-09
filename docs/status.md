@@ -194,6 +194,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 97: the page restyled for reading** ([the spec](steps/page-restyle.md)): serif
+  headlines, black on white, thin rules, nothing under 15 px, every text colour at 7:1, two free
+  typefaces served from the site. Asked 2026-12-09 by the owner. The spec in review; built after
+  step 96's next pull request.
 - **Step 96: the page in nine languages** ([the spec](steps/languages.md)): everything on the
   predictions page, every new forecast included, written natively in English, French, German,
   Italian, Spanish, Dutch, Chinese, Japanese and Ukrainian, each fact-checked. Asked 2026-12-09
