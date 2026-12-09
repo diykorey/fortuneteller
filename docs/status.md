@@ -194,6 +194,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 96: the page in nine languages** ([the spec](steps/languages.md)): everything on the
+  predictions page, every new forecast included, written natively in English, French, German,
+  Italian, Spanish, Dutch, Chinese, Japanese and Ukrainian, each fact-checked. Asked 2026-12-09
+  by the owner, ahead of step 94's step 2. Next: the spec's review, then step 1, the frame.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen

@@ -11,6 +11,17 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-09: The page in nine languages, each written natively, by the owner
+
+**What:** the predictions page, everything on it, in the native languages of the countries its
+regions and studies cover: English, French, German, Italian, Spanish, Dutch, simplified Chinese,
+Japanese and Ukrainian (Ukraine added by the owner the same day). Every new forecast is published
+in all of them at once. Each language's words are written in that language from the same facts,
+not translated from the English, and pass a fact check before publishing. Chosen over the page's
+frame alone or a few languages first, and over translation. **Why:** the owner's ask, word for
+word in [step 96](steps/languages.md). **Retires:** the page's English-only rule, implicit until
+now. **Where:** [step 96](steps/languages.md).
+
 ## 2026-12-08: Big sports events, matches then hosting, by the owner
 
 **What:** the sixth domain goes as two steps, the matches first (step 94), then hosting the
