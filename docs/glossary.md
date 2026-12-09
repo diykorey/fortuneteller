@@ -980,6 +980,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   LLM's guess from the day's news, one market up or down over a week or a month, kept in
   `docs/predicts/our-guesses.csv` before its span starts and graded with its own tally. Not a
   *guess* (below), which is a person's call on a release.
+- **Study guess** — *added 2026-12-09* ([step 98](steps/study-guesses.md)): *our guess from our
+  studies*, a study's answer copied into the guess ledger by code on its event's day, guesser
+  `study`; shown with the study's count and that it did not hold walk-forward, never as a forecast.
 - **Guesser** — *added 2026-12-03* ([step 76](steps/oil-expert.md)): one of the evening's model
   runs that write *our guesses*, each with its own prompt, lessons and record: *news* (from the
   day's news), *grounded* (given the base rates and tested forecasts, the control) and *oil*

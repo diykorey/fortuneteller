@@ -194,6 +194,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
+  Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
+  2026-12-09 by the owner. The spec in review; built by 2027-04-30.
 - **Step 97: the page restyled for reading** ([the spec](steps/page-restyle.md)): serif
   headlines, black on white, thin rules, nothing under 15 px, every text colour at 7:1, two free
   typefaces served from the site. Asked 2026-12-09 by the owner. The spec in review; built after
