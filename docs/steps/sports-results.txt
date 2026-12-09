@@ -659,7 +659,7 @@ Source, then Yahoo's history page (finance.yahoo.com/quote/<ticker>/history), th
 
 All three equal, to the cent.
 
-== 6. The indexes' histories on Yahoo, by density.py over the saved replies, 2026-12-09 ==
+== 6. The indexes' histories on Yahoo, by density.py (below) over the saved replies, 2026-12-09 ==
 
 First close, closes, gaps over 4 days, closes in 2022, 2010 and 2000:
 
@@ -684,20 +684,99 @@ XU100.IS    1997-07-01   7353 closes, gaps>4d   58, 2022:252 2010:250 2000:246
 ^KS11       1996-12-11   7382 closes, gaps>4d   66, 2022:244 2010:251 2000:241
 ^MXX        1991-11-08   8786 closes, gaps>4d   42, 2022:252 2010:249 2000:250
 ^N225       1970-01-05  13997 closes, gaps>4d  104, 2022:244 2010:243 2000:248
-^NZ50       2003-01-03   5909 closes, gaps>4d   77, 2022:248 2010:251 2000:0
+^NZ50       2003-01-03   5910 closes, gaps>4d   77, 2022:248 2010:251 2000:0
 ^OMX        2008-11-20   4528 closes, gaps>4d   34, 2022:253 2010:253 2000:0
 ^OMXC25     2016-12-19   2426 closes, gaps>4d   27, 2022:245 2010:0 2000:0
-^OMXHPI     1990-08-17   6252 closes, gaps>4d   18, 2022:0 2010:252 2000:260
+^OMXHPI     1990-08-17   6252 closes, gaps>4d   18, 2022:0 2010:252 2000:260  (history ends 2015-12-18)
 ^SSMI       1990-11-09   9061 closes, gaps>4d   76, 2022:254 2010:254 2000:251
 ^TWII       1997-07-02   7213 closes, gaps>4d   75, 2022:246 2010:250 2000:245
 
-^OMXHPI (Finland) ends on 2015-12-18 and has no closes from 2014-05-19 to 2015-06-05: every
-Finnish game after its last close, or in the gap, is no_close_nearby, a hole (174 lines).
+^OMXHPI (Finland) has no closes from 2014-05-19 to 2015-06-05 and none after 2015-12-18 but the
+day's own bar, which the parser drops as unfinished. Section 1's "2026-12-08, 9281" counted every
+bar of step 1's reply: 9,281 bars, 3,028 of them with no close, and the last with a close but
+2015-12-18 being 2026-12-08's quote alone. Every Finnish game in the gap or after 2015-12-18 is
+no_close_nearby, a hole: 174 lines, of the 176 no_close_nearby lines of section 3's tally
+(hockey 135, basketball 37, soccer 4).
 
-== 7. How many events share a key day; matches played in Asia ==
+density.py:
 
-hockey win: 1013 lines with a move on 445 key days; 572 of them on days with 3 or more
-hockey loss: 1045 lines with a move on 435 key days; 628 of them on days with 3 or more
-hockey lines with a move by month of the game: 02 349 04 367 05 1427 06 11
-soccer lines with a move: 964; of them at the 2002 World Cup (Korea and Japan) 65, at the 2022
-World Cup (Qatar) 66, games played while Europe's markets were open.
+import sys
+from pathlib import Path
+from collections import Counter
+from fortuneteller import sources, study
+d = Path(sys.argv[1])
+for f in sorted(d.glob("*.json")):
+    t = f.stem
+    c = sources.parse_daily_bars(f.read_bytes(), weekends=t in study.SPORT_WEEKENDS)
+    years = Counter(x.day.year for x in c)
+    gaps = sum(1 for a, b in zip(c, c[1:]) if (b.day - a.day).days > 4)
+    print(f"{t:<11} {c[0].day} {len(c):>6} closes, gaps>4d {gaps:>4}, 2022:{years[2022]} 2010:{years[2010]} 2000:{years[2000]}")
+
+== 7. Lines sharing a key close; matches in Asia: sports_cluster.py (below) over the --each lines, 2026-12-09 ==
+
+python3 -I sports_cluster.py <the 15,213 lines of section 3's --each>:
+
+lines with a move: 6015; key closes (index and day): 4954
+key closes carrying more than one line: 972, holding 2033 lines
+baseball   loss    161 lines on   60 key days;  109 on days with 3 or more
+baseball   win     151 lines on   55 key days;  107 on days with 3 or more
+basketball loss    816 lines on  288 key days;  614 on days with 3 or more
+basketball win    1026 lines on  321 key days;  787 on days with 3 or more
+canada     loss     57 lines on   56 key days;    0 on days with 3 or more
+canada     win      58 lines on   57 key days;    0 on days with 3 or more
+hockey     loss   1320 lines on  530 key days;  813 on days with 3 or more
+hockey     tie     135 lines on   90 key days;   34 on days with 3 or more
+hockey     win    1270 lines on  498 key days;  818 on days with 3 or more
+soccer     draw    176 lines on   95 key days;   84 on days with 3 or more
+soccer     loss    319 lines on  207 key days;   82 on days with 3 or more
+soccer     win     469 lines on  249 key days;  206 on days with 3 or more
+superbowl  game     57 lines on   57 key days;    0 on days with 3 or more
+hockey lines by month of the game: 02 450 03 9 04 540 05 1710 06 16
+soccer lines with a move: 964; 2002 World Cup 65; 2022 World Cup 66
+
+A line with a move is kept unless an earlier event of its index overlaps it (overlapped) or
+its index has too few same-weekday spans before it for a base (a hole, as is no_close_nearby);
+so the lines here outnumber the table's kept events. Ties are in no cell.
+
+sports_cluster.py:
+
+"""Step 94: how many lines of `follows --event sports --each` share a key close, by set and kind,
+and how many soccer lines come from the 2002 and 2022 World Cups. Usage: sports_cluster.py EACH"""
+
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+MOVE = re.compile(r"^[+-]\d+\.\d{6}$")
+moves = []
+for line in Path(sys.argv[1]).read_text().splitlines():
+    t = line.split()
+    if t and MOVE.match(t[-1]):
+        moves.append({"day": t[0], "set": t[1], "kind": t[-7], "ticker": t[-6], "key": t[-3]})
+
+keys = Counter((m["ticker"], m["key"]) for m in moves)
+shared = sum(1 for n in keys.values() if n > 1)
+print(f"lines with a move: {len(moves)}; key closes (index and day): {len(keys)}")
+print(f"key closes carrying more than one line: {shared}, holding {sum(n for n in keys.values() if n > 1)} lines")
+for s, k in sorted({(m["set"], m["kind"]) for m in moves}):
+    mine = [m for m in moves if (m["set"], m["kind"]) == (s, k)]
+    days = Counter(m["key"] for m in mine)
+    crowd = sum(n for n in days.values() if n >= 3)
+    print(f"{s:<10} {k:<5} {len(mine):>5} lines on {len(days):>4} key days; {crowd:>4} on days with 3 or more")
+months = Counter(m["day"][5:7] for m in moves if m["set"] == "hockey")
+print("hockey lines by month of the game:", " ".join(f"{m} {n}" for m, n in sorted(months.items())))
+soccer = [m for m in moves if m["set"] == "soccer"]
+in2002 = sum("2002-05-31" <= m["day"] <= "2002-06-30" for m in soccer)
+in2022 = sum("2022-11-20" <= m["day"] <= "2022-12-18" for m in soccer)
+print(f"soccer lines with a move: {len(soccer)}; 2002 World Cup {in2002}; 2022 World Cup {in2022}")
+
+== 8. The tests, by uv run pytest -v tests/test_sports_results.py, 2026-12-09 ==
+
+tests/test_sports_results.py::test_a_saturday_game_is_keyed_on_monday_against_mondays PASSED
+tests/test_sports_results.py::test_a_game_between_two_teams_of_one_index_is_left_out PASSED
+tests/test_sports_results.py::test_a_game_before_its_index_s_history_is_left_out_and_counted PASSED
+tests/test_sports_results.py::test_a_weekday_pattern_alone_gives_no_answer_and_the_placebo_keeps_the_weekday PASSED
+tests/test_sports_results.py::test_a_game_between_two_indexed_teams_enters_the_win_and_loss_cells_once_each PASSED
+tests/test_sports_results.py::test_a_shootout_is_a_win_and_a_loss_and_a_level_match_a_draw PASSED
+============================== 6 passed in 0.48s ===============================

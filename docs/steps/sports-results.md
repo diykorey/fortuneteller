@@ -176,13 +176,16 @@ section 2; the table and each game's line by `follows --event sports --each`, se
 recount by `sports_recount.py`, section 4; three events by hand, section 5; the indexes' histories,
 section 6; events sharing a key day and the matches in Asia, section 7).
 
-**In plain words:** on the day after a national team won, drew or lost, its country's stock
-market rose, held or fell in shares no different from that market's usual same weekday, for
-soccer, basketball, baseball, the Canadian finals and the Super Bowl. Ice hockey is the
-exception: after a loss the market rose more often than usual (410 of 1,033 days, 40%, against a
-usual 35%), and after a win held more often; but neither held when tested forward, and most of
-those games fall on a few spring weeks when many teams play at once, so they count the same
-market days many times over. Nothing here tells what a market will do after a game.
+**In plain words:** for soccer, basketball, baseball, the Canadian finals and the Super Bowl, the
+counts of days a team's country's market rose, held or fell after a win, a draw or a loss were
+never far enough from that market's usual same weekday to say anything; the nearest, soccer
+losses, leaned towards falls, as a 2007 study found, but not far enough (chance 0.015, the bar
+0.01), and baseball, the finals and the Super Bowl had too few to test forward. Ice hockey alone
+answered: after a loss its countries' markets rose on 410 of the 669 days that moved, 61%,
+against a usual 53% on those weekdays; after a win they barely moved more often than usual. Neither
+held when tested forward, and most of those games are played in a few weeks of spring, many on
+the same day, so they count the same market days many times over. Nothing here tells what a
+market will do after a game.
 
 | Set | Win | Draw | Loss |
 | --- | --- | --- | --- |
@@ -195,27 +198,38 @@ market days many times over. Nothing here tells what a market will do after a ga
 
 Each cell: the answer, the events kept, the chance in brackets.
 
-- **Against the guesses, written first:** soccer losses do not answer *down* (111 down of 310,
-  chance 0.015, over the 0.01 bar), as expected; the Super Bowl and the Canadian finals give no
-  answer, as expected; *no cell answers* was wrong: two do, both ice hockey; none holds
-  walk-forward, as expected (hockey losses 229 right of 583 graded, 39%, under the 60% bar);
-  answers on all history 2, against 0.36 by chance, within the chance line plus 2.
-- **The two answers are weaker than their chances say,** as the rule warned: the 1,045 hockey
-  losses with a move fall on 435 key days, 628 of them on days carrying three or more; 1,427 of
-  the 2,154 hockey games with a move were played in May (section 7). Neither answer's placebo,
-  5 closes either way onto the same weekday, gave the same answer ("-" in the table).
+- **Against the guesses, written first:** soccer losses do not answer *down* (111 down against
+  90 up, chance 0.015, over the 0.01 bar), as expected; the Super Bowl and the Canadian finals
+  give no answer, as expected; *no cell answers* was wrong: two do, both ice hockey; none holds
+  walk-forward, as expected, both failing on the 60% bar alone (hockey wins 43 right of 111
+  graded, 39%; losses 229 of 583, 39%); answers on all history 2, against 0.36 by chance, within
+  the chance line plus 2.
+- **What the hockey answers tested** (part 1's rule, `rates_answer`): *up* on the events that
+  moved, against each one's up share among its base's moves: losses 410 up of 669 that moved,
+  the bases' mean up share 0.53 (0.35 up to 0.31 down); wins *about the same* on all 1,031, 387,
+  against each base's rate, a mean 0.34.
+- **The two answers are weaker than their chances say,** as the rule warned: 972 key closes (an
+  index and a day) carry more than one line, holding 2,033 of the 6,015 lines with a move; hockey
+  losses' 1,320 lines fall on 530 key days, 813 of them on days with three or more, and 1,710 of
+  the 2,725 hockey lines with a move are games of May (section 7). Neither answer's placebo, 5
+  closes either way onto the same weekday, gave the same answer ("-" in the table).
 - **Arithmetic:** 15,213 rows, one per team per game (soccer 2,414, hockey 6,244 with 370 ties,
-  basketball 5,878, baseball 502, Canadian finals 115, Super Bowl 60). With a move 6,015; no index
-  6,262; before the index's first close 2,760; no close near 176, 135 of them Finland's, whose
-  Yahoo history ends 2015-12-18 with no closes from 2014-05-19 to 2015-06-05 (section 6); one
-  index 0. Games sharing a day with another of their set on an index: 8,605.
-- **Matches in Asia:** of the 964 soccer games with a move, 65 were at the 2002 World Cup and 66
+  basketball 5,878, baseball 502, Canadian finals 115, Super Bowl 60). With a move 6,015; no
+  index 6,262; before the index's first close 2,760; no close near 176, 174 of them Finland's
+  (section 3's tally); one index 0. A line with a move is kept unless overlapped or its index has
+  too short a history for a base, a hole (section 7). Finland's Yahoo history has no closes from
+  2014-05-19 to 2015-06-05 and none after 2015-12-18 (section 6); step 1's "to 2026-12-08"
+  counted bars with no close and the day's quote.
+- **Matches in Asia:** of the 964 soccer lines with a move, 65 were at the 2002 World Cup and 66
   at the 2022 one, played while Europe's markets were open (section 7; [precision](../precision.md)).
 - **Each index's name as Yahoo gives it** is printed beside its team (section 3) and matches the
   table: the FTSE 100 for England and Great Britain, the DAX for Germany and West Germany.
 - **The recount** equals `--each` on all 15,213 lines (section 4); the three events read by hand,
   off the source and Yahoo's page, equal it to the cent (section 5).
-- **Tests:** `tests/test_sports_results.py`, 6 tests: a Saturday game keyed on Monday against
+- **The World Series boxes left out** in 1992, 1993 and 2025 (section 2) are each page's
+  *Composite box*, the series' totals, not a game; every game of those series is read with its
+  date.
+- **Tests:** `tests/test_sports_results.py`, 6 tests, passing (section 8): a Saturday game keyed on Monday against
   Mondays; a game between two teams of one index left out; a game before its index's history
   left out and counted; a weekday pattern alone giving no answer, the placebo keeping the
   weekday; a game between two indexed teams in the win and loss cells once each; a shootout a win
