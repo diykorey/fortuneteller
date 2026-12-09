@@ -235,24 +235,37 @@ speaker read them.
 
 **In plain words:** the stated forecasts' cards, the Stats tab's kinds and the day-by-day charts
 are now written by the Python as facts and keys and worded by the page in the reader's language;
-the English reads exactly as before. 71 strings in eight more languages, each read back by fresh
-readers: all agree with the English but for five flags kept with a reason, after one to three
-rounds of rewrites. No native speaker read them; the stats sub-page (2b), the studies with the
-basket, USDA and sayings lines (row 3) and the guesses (row 4) are still English.
+on the facts checked, the English reads as before, word for word. 71 strings in eight more
+languages, each read back by fresh readers: part 3's bar is **missed**, nine flags on four strings
+standing (the evidence gives each one's reason, and the owner may overrule any), and the rewrites
+took up to three rounds where one was expected. No native speaker read them; the stats sub-page
+(2b), the studies with the basket, USDA and sayings lines (row 3) and the guesses (row 4) are
+still English.
 
 | Bar | Result | Command |
 | --- | --- | --- |
 | No English sentence in the data block's cards, kinds and charts | Passes; the market key `US home prices` and the grades are codes the page compares | `uv run pytest tests/test_languages.py` |
 | Key test | Passes: 232 keys in all nine, part 1 included | same |
-| Part 2, the templates filled | 12 of 12 read as filled in all nine, after the form accepted *cases* for a chart's count of forecasts (amended after the run) and one Japanese rewrite | `uv run python scripts/write_catalogs.py filled OUT <lang>`, [evidence](languages-step2a.txt) section 5 |
-| Part 3, the strings | 71 of 71 the same in de and ja; in fr, it, es, nl, uk and zh-Hans after rewrites, but for five flags standing with their reason (evidence section 6) | `… check OUT <lang>` |
+| Part 2, the templates filled | 12 of 12 read as filled in all nine, but **with the form loosened after a failed run** (see the amendment below); before it, de and zh-Hans 8 of 12, ja 7. Filled with sample facts, one of each shape, not the day's data: the day's page states no forecast after news | `uv run python scripts/write_catalogs.py filled OUT <lang>`, [evidence](languages-step2a.txt) section 5 |
+| Part 3, the strings | **Missed:** after the last pass, 9 *no*s stand on 4 strings: `stated.outcome_home` (fr, de, it, zh-Hans), `plain.T5YIE` (fr, nl, ja), `kind.report_day` (uk), `kind.news.words` (es); every other string the same in all eight | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 6 |
 | Width check | Passes: 216 renders, Stats now with every kind's charts | `uv run pytest tests/test_predicts.py -k each_language` |
-| English unchanged | The page's English text on Today, History and Stats, every kind's charts shown, the same before and after: 669 lines, no difference | evidence section 2 |
+| English unchanged | The tests that pin English pass: the full suite, 1,435 passed. Besides: the page's English on Today, History and Stats, every kind's charts shown, the same before and after, 669 lines, on one set of facts (evidence section 2) | `uv run pytest`; `uv run python scripts/english_dump.py REPO OUT en`, once per code, then `diff` |
+| Expected: at most one round of rewrites a language | **Missed:** de none; fr one; es, it, zh-Hans, uk, ja two; nl three (evidence sections 4 to 6) | evidence sections 4 and 6 |
 
-- **What the checks changed:** the key test counts an argument once though a language repeats it
-  in each option (Japanese gives each span its own counter word), and two strings that count the
-  page's own charts may do it in words, as `how.scored` does; the width probe skips SVG, whose
-  axis labels read wider than their boxes (both amended 2026-12-09, after the first run).
+- **Why the nine stand, not rewritten again:** each says something true the English leaves to the
+  card around it: home prices' outcome names its subject, prices; the inflation investors expect
+  is the US's; the reports on report days are economic statistics; *cada tarde* is Spanish for the
+  early evening the job runs in. The bar counts them as fails, and so does this row.
+- *Amended 2026-12-09, after the first run, to part 2's form:* a chart tooltip's count of forecasts
+  may be read as a count of *cases*; the form had expected *none*. Every number, date and way was
+  read right in the first run; only that field differed.
+- *Amended 2026-12-09, after the first run:* the key test counts an argument once though a
+  language repeats it in each option (Japanese gives each span its own counter word); two strings
+  that count the page's own charts may do it in words, as `how.scored` does; the width probe skips
+  SVG, whose axis labels read wider than their boxes.
+- **One English change, never shown:** a long run over one day, stated never so far
+  (`docs/predicts/forecasts.csv` holds months and a year), would read "past days" where the code
+  wrote "past tomorrows".
 - **A note of mine caused a miss:** the rewrite note for `chart.intro` gave an example date, and
   four languages copied its digits; rewritten without it. 81 calls in all, five of them run by
-  mistake with no key, changing nothing (evidence section 3).
+  mistake with no key, changing nothing (evidence section 3, counted from the saved answers).
