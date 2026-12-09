@@ -147,6 +147,15 @@ anything was built. The step measures nothing; each row passes or not on these:
 | 3 | The studies | The ten study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages. Key test, both parts per section, width check, the nine readers; the owner approves the English, which does not change. |
 | 4 | The guesses | `fortuneteller languages` in the 14:00 job and by hand after a rewording; held back tested with a planted wrong number, a planted lost label and a planted extra line; the past guesses written; two evenings run end to end, their pull requests linked. Key test over every day, the calls bar, the nine readers. |
 
+*Amended 2026-12-09, before row 2 was built* ([why](../decisions.md#2026-12-09-step-96s-row-2-split-in-two)):
+row 2 is two pull requests. **2a**, the cards, kinds and charts: the stated forecasts' cards, the
+Stats tab's kinds and the day-by-day charts written as facts and keys, worded by the page, with
+the key test, part 2 on each new template filled with the day's data, part 3 on each new string
+without a number, the width check and English unchanged (the page's English text, every view,
+the same before and after). **2b**, the stats sub-page per language with Babel and the Intl–Babel
+test. The food basket, the USDA lines and the sayings, written in the data block today, move to
+row 3 with the study sections they sit in.
+
 The inventories (every string, every template, every section) go in each row's evidence.
 
 ## How you know it is right
