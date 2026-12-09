@@ -17,7 +17,7 @@ owner* marks a choice the owner made over another on the table.
 serif headlines, near-black text on white, thin rules instead of tinted cards and shadows, no text
 under 15 px, every text colour at 7:1 contrast or better. Two free typefaces (Source Serif 4,
 Source Sans 3) kept in the repository and served with the page; one dark-blue accent; built after
-step 96's row 2a. The owner chose these three over Google Fonts or system fonts, keeping the
+step 96's next pull request. The owner chose these three over Google Fonts or system fonts, keeping the
 purple and pink, and restyling first. **Why:** the owner's ask: "make it closer to
 https://www.nytimes.com/ clean fonts, high contrast perfect readability"; the principles, not
 that paper's licensed typefaces or look. **Retires:** the purple accent and the pink guess card.
