@@ -1083,3 +1083,5 @@ Terms are grouped by what they are about, alphabetical within each group.
   Monday after a weekend game is set against Mondays.
 - **Shootout** — *added 2026-12-08* ([step 94](steps/sports-results.md)): penalty kicks that decide
   a knockout soccer match still level after extra time; its winner goes through.
+- **Walkover** — *added 2026-12-09* ([step 94](steps/sports-results.md)): a game awarded to one
+  side because the other did not play, recorded 2–0 in basketball; not played, so left out.
