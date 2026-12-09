@@ -208,7 +208,7 @@ speaker read them.
   forecast, fixed to 予測 for a forecast in every Japanese string. 86 calls in all (section 3). Some of the second round's rewrites came from reading the flagged strings across all eight languages, not from a reader's flag (es and uk `card.every_case`, `history.made` everywhere); evidence section 5 names them.
 - **What the checks found besides:** at 390 px the four tabs overflowed in five languages
   ("Geschiedenis", "Estadísticas"); a tab is now at least its word wide and, on a phone, the
-  other languages' tabs are set at 15 px, English keeping 17. The chips' `hidden` attribute was
+  other languages' tabs are set at 13 px, English keeping 17 (15 px fitted on this laptop's fonts but not on CI's, Ukrainian 365 px of 343). The chips' `hidden` attribute was
   overridden by their CSS; the width test now reads what is shown.
 - *Amended 2026-12-09, after measuring, to part 1's number words:* `how.scored`'s English says
   "the two kinds", a count of the page's own parts, so that string may give it in words; English
