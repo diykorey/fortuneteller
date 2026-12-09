@@ -156,6 +156,21 @@ the same before and after). **2b**, the stats sub-page per language with Babel a
 test. The food basket, the USDA lines and the sayings, written in the data block today, move to
 row 3 with the study sections they sit in.
 
+*Amended 2026-12-09, before row 2b was built:* the stats sub-page stays at `stats/` in English,
+where links already point, and is written for each other language at `stats/<code>/`, its links
+two levels up carrying `?lang=`, the main page linking the reader's own. Each guess's statement,
+reasoning and look back stay English there until row 4 writes them; every other word is a key,
+the closed lists included (tags from `GUESS_TAGS`, confidence, horizon, grades, verdicts, the
+guessers' names). Python words the sub-page with a port of the page's `format()`, Babel giving
+each language's plural rules and number formats. **The Intl–Babel test** formats every key of all
+nine catalogs both ways (each select's options; plurals at 0, 1, 2, 5, 21 and 1.5; numbers with
+and without fixed digits, signed and on rounding ties) and requires equal text, every space
+character compared as one: the parity probe of 2026-12-09 found Babel's Ukrainian month in
+`грудень 2026 р.` with a narrow no-break space where Intl has a plain one. **One English change,
+planned:** a graded guess's move, today printed raw (`24089.6 to 24129.5`), is formatted as the
+main page formats it (`24,089.6 to 24,129.5`); the rest of the English sub-page stays word for
+word, checked by diffing it written from the ledger before and after.
+
 The inventories (every string, every template, every section) go in each row's evidence.
 
 ## How you know it is right
