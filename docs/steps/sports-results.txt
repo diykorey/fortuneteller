@@ -1,0 +1,266 @@
+Step 94, a country's stock market after its team wins or loses: the evidence.
+Sections are added as the steps go; each says what printed it.
+
+== 1. The sources (step 1), read 2026-12-08 and 2026-12-09 ==
+Pages were fetched from English Wikipedia's API (wikitext, CC BY-SA 4.0), politely, into a local
+cache; FIBA's history pages (fiba.basketball/en/history/208-fiba-eurobasket/<id>/games), the NHL's
+schedule API (api-web.nhle.com) and MLB's (statsapi.mlb.com) were read for checks and the gaps
+named below. The readers are kept for step 2's scripts/sports_results.py.
+
+-- 1a. Super Bowl: Wikipedia, "List of Super Bowl champions" --
+60 games played, numbered I to LX, each on a Sunday, 1967-01-15 to 2026-02-08; 57 after the
+S&P 500's first close (1970-01-02). Three more listed are not yet played and are left out.
+Second source: Super Bowl I 1967-01-15 Packers 35 Chiefs 10 (NFL.com, history.com); XXX
+1996-01-28 Cowboys 27 Steelers 17 (pro-football-reference, dallascowboys.com); LX 2026-02-08
+Seahawks 29 Patriots 13 (AP, Al Jazeera): equal to Wikipedia.
+
+-- 1b. Canadian finals: Wikipedia, each "<year> Stanley Cup Final", "NBA Finals", "World Series" --
+All 144 pages 1979 to 2026 read; a final counts when its two teams are a Canadian and a US team.
+1986 and 1989 (Montreal against Calgary) are both Canadian and left out; 1979 is before the TSX's
+first close (1979-06-29). The 1988 game suspended at 3-3 (power failure) has no winner and is left out.
+Each final's games against its series wins (the infobox):
+    no winner: 1988-05-24 3–3
+  series wins in the infobox: [4, 1]
+1979_Stanley_Cup_Final     Montreal Canadiens   5 games, 4 won, 0 after the TSX's first close; vs New York Rangers
+  series wins in the infobox: [4, 0]
+1982_Stanley_Cup_Final     Vancouver Canucks    4 games, 0 won, 4 after the TSX's first close; vs New York Islanders
+  series wins in the infobox: [4, 0]
+1983_Stanley_Cup_Final     Edmonton Oilers      4 games, 0 won, 4 after the TSX's first close; vs New York Islanders
+  series wins in the infobox: [4, 1]
+1984_Stanley_Cup_Final     Edmonton Oilers      5 games, 4 won, 5 after the TSX's first close; vs New York Islanders
+  series wins in the infobox: [4, 1]
+1985_Stanley_Cup_Final     Edmonton Oilers      5 games, 4 won, 5 after the TSX's first close; vs Philadelphia Flyers
+  series wins in the infobox: [4, 3]
+1987_Stanley_Cup_Final     Edmonton Oilers      7 games, 4 won, 7 after the TSX's first close; vs Philadelphia Flyers
+  series wins in the infobox: [4, 0]
+1988_Stanley_Cup_Final     Edmonton Oilers      4 games, 4 won, 4 after the TSX's first close; vs Boston Bruins
+  series wins in the infobox: [4, 1]
+1990_Stanley_Cup_Final     Edmonton Oilers      5 games, 4 won, 5 after the TSX's first close; vs Boston Bruins
+  series wins in the infobox: [96, 98, 4, 2]
+1992_World_Series          Toronto Blue Jays    6 games, 4 won, 6 after the TSX's first close; vs Atlanta Braves
+  series wins in the infobox: [1, 4]
+1993_Stanley_Cup_Final     Montreal Canadiens   5 games, 4 won, 5 after the TSX's first close; vs Los Angeles Kings
+  series wins in the infobox: [4, 2]
+1993_World_Series          Toronto Blue Jays    6 games, 4 won, 6 after the TSX's first close; vs Philadelphia Phillies
+  series wins in the infobox: [4, 3]
+1994_Stanley_Cup_Final     Vancouver Canucks    7 games, 3 won, 7 after the TSX's first close; vs New York Rangers
+  series wins in the infobox: [4, 3]
+2004_Stanley_Cup_Final     Calgary Flames       7 games, 3 won, 7 after the TSX's first close; vs Tampa Bay Lightning
+  series wins in the infobox: [4, 3]
+2006_Stanley_Cup_Final     Edmonton Oilers      7 games, 3 won, 7 after the TSX's first close; vs Carolina Hurricanes
+  series wins in the infobox: [4, 1]
+2007_Stanley_Cup_Final     Ottawa Senators      5 games, 1 won, 5 after the TSX's first close; vs Anaheim Ducks
+  series wins in the infobox: [4, 3]
+2011_Stanley_Cup_Final     Vancouver Canucks    7 games, 3 won, 7 after the TSX's first close; vs Boston Bruins
+  series wins in the infobox: [4, 2]
+2019_NBA_Finals            Toronto Raptors      6 games, 4 won, 6 after the TSX's first close; vs Golden State Warriors
+  series wins in the infobox: [1, 4]
+2021_Stanley_Cup_Final     Montreal Canadiens   5 games, 1 won, 5 after the TSX's first close; vs Tampa Bay Lightning
+  series wins in the infobox: [3, 4]
+2024_Stanley_Cup_Final     Edmonton Oilers      7 games, 3 won, 7 after the TSX's first close; vs Florida Panthers
+  series wins in the infobox: [4, 2]
+2025_Stanley_Cup_Final     Edmonton Oilers      6 games, 2 won, 6 after the TSX's first close; vs Florida Panthers
+  series wins in the infobox: [4, 3]
+2025_World_Series          Toronto Blue Jays    7 games, 3 won, 7 after the TSX's first close; vs Los Angeles Dodgers
+games kept: 115
+Every NHL and MLB game against the league's own record (NHL club schedules, MLB's schedule):
+1982_Stanley_Cup_Final wiki [] league [('1982-05-11', 'loss')]
+games compared: 109 finals that differ: 1
+  The one difference: Wikipedia dates 1982's game 2 May 8; the NHL's record and the page's own
+  recap link (www.nhl.com/gamecenter/van-vs-nyi/1982/05/11/...) give May 11. The seed takes May 11.
+The 2019 NBA Finals: games 1 (May 30, win), 2 (June 2, loss) and 6 (June 13, win) read off
+StatMuse, CBS Sports and Bleacher Report: equal.
+
+-- 1c. World Baseball Classic: Wikipedia, each edition's pool, round and final pages --
+Games read (dated linescores, deduplicated by day, teams and score) against the main page's
+`games`:
+2006 read 39 of 39 games; 0 without a team or score; {}
+2009 read 39 of 39 games; 0 without a team or score; {}
+2013 read 39 of 39 games; 0 without a team or score; {}
+2017 read 40 of 40 games; 0 without a team or score; {}
+2023 read 47 of 47 games; 0 without a team or score; {}
+2026 read 47 of 47 games; 0 without a team or score; {}
+Second source, MLB's schedule (sportId 51): 2006-03-03 KOR 2 at TPE 0; 2017-03-15 VEN 2 at USA 4;
+2026-03-17 final VEN 3 at USA 2: equal.
+
+-- 1d. Ice hockey: Wikipedia, each World Championship's top division and Olympic men's tournament --
+68 tournaments held 1970 to 2026 (no World Championship in 1980, 1984, 1988, 2020), 3,122 games;
+each tournament's games read with a date, both teams and a score against the infobox `games`,
+which counts the top division only:
+WC1970	read=30	stated=30 (infobox games='30' in 1970_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS plain-text game lines; Group A section only
+WC1971	read=30	stated=30 (infobox games='30' in 1971_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS plain-text game lines; Group A section only; 1971 qualifying round FRG-POL excluded
+WC1972	read=30	stated=30 (infobox games='30' in 1972_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1973	read=30	stated=30 (infobox games='30' in 1973_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1974	read=30	stated=30 (infobox games='30' in 1974_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1975	read=30	stated=30 (infobox games='30' in 1975_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1976	read=40	stated=40 (infobox games='40' in 1976_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1977	read=40	stated=40 (infobox games='40' in 1977_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1978	read=40	stated=40 (infobox games='40' in 1978_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1979	read=32	stated=32 (infobox games='32' in 1979_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1980	read=0	stated=n/a	NOT HELD: no World Championship held (Olympic year)
+WC1981	read=32	stated=32 (infobox games='32' in 1981_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1982	read=34	stated=34 (infobox games='34' in 1982_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1983	read=40	stated=40 (infobox games='40' in 1983_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1984	read=0	stated=n/a	NOT HELD: no World Championship held (Olympic year)
+WC1985	read=40	stated=40 (infobox games='40' in 1985_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1986	read=40	stated=40 (infobox games='40' in 1986_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1987	read=40	stated=40 (infobox games='40' in 1987_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1988	read=0	stated=n/a	NOT HELD: no World Championship held (Olympic year)
+WC1989	read=40	stated=40 (infobox games='40' in 1989_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1990	read=40	stated=40 (infobox games='40' in 1990_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1991	read=40	stated=40 (infobox games='40' in 1991_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1992	read=39	stated=39 (infobox games='39' in 1992_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1993	read=41	stated=41 (infobox games='41' in 1993_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1994	read=39	stated=39 (infobox games='39' in 1994_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1995	read=40	stated=40 (infobox games='40' in 1995_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1996	read=40	stated=40 (infobox games='40' in 1996_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1997	read=52	stated=52 (infobox games='52' in 1997_Men_s_World_Ice_Hockey_Championships.txt)	dups_removed=0	PASS Group A section only
+WC1998	read=49	stated=49 (infobox games='49' in 1998_IIHF_World_Championship.txt)	dups_removed=0	PASS qualifying round (Group B level) excluded
+WC1999	read=49	stated=49 (infobox games='49' in 1999_IIHF_World_Championship.txt)	dups_removed=0	PASS qualifying round (Group 1/2/Far East, Group B level) excluded
+WC2000	read=56	stated=56 (infobox games='56' in 2000_IIHF_World_Championship.txt)	dups_removed=0	PASS qualification tournament excluded; carried-over games repeated on the page de-duplicated
+WC2001	read=56	stated=56 (infobox games='56' in 2001_IIHF_World_Championship.txt)	dups_removed=12	PASS qualification tournament excluded; carried-over games repeated on the page de-duplicated
+WC2002	read=56	stated=56 (infobox games='56' in 2002_IIHF_World_Championship.txt)	dups_removed=12	PASS qualification tournament excluded; carried-over games repeated on the page de-duplicated
+WC2003	read=56	stated=56 (infobox games='56' in 2003_IIHF_World_Championship.txt)	dups_removed=12	PASS qualification tournament excluded; carried-over games repeated on the page de-duplicated
+WC2004	read=56	stated=56 (infobox games='56' in 2004_IIHF_World_Championship.txt)	dups_removed=0	PASS qualification tournament excluded; carried-over games repeated on the page de-duplicated
+WC2005	read=56	stated=56 (infobox games='56' in 2005_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2006	read=56	stated=56 (infobox games='56' in 2006_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2007	read=56	stated=56 (infobox games='56' in 2007_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2008	read=54	stated=54 (infobox games='54' in 2008_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2009	read=56	stated=56 (infobox games='56' in 2009_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2010	read=56	stated=56 (infobox games='56' in 2010_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2011	read=56	stated=56 (infobox games='56' in 2011_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2012	read=64	stated=64 (infobox games='64' in 2012_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2013	read=64	stated=64 (infobox games='64' in 2013_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2014	read=64	stated=64 (infobox games='64' in 2014_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2015	read=64	stated=64 (infobox games='64' in 2015_IIHF_World_Championship.txt)	dups_removed=0	PASS 
+WC2016	read=64	stated=64 (infobox games='64' in 2016_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2017	read=64	stated=64 (infobox games='64' in 2017_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2018	read=64	stated=64 (infobox games='64' in 2018_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2019	read=64	stated=64 (infobox games='64' in 2019_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2020	read=0	stated=n/a	NOT HELD: cancelled (COVID-19), no games played
+WC2021	read=64	stated=64 (infobox games='64' in 2021_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2022	read=64	stated=64 (infobox games='64' in 2022_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2023	read=64	stated=64 (infobox games='64' in 2023_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2024	read=64	stated=64 (infobox games='64' in 2024_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2025	read=64	stated=64 (infobox games='64' in 2025_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+WC2026	read=64	stated=64 (infobox games='64' in 2026_IIHF_World_Championship.txt)	dups_removed=0	PASS groups A and B are both top-division preliminary groups
+OG1972	read=30	stated=30 (infobox games='30' in Ice_hockey_at_the_1972_Winter_Olympics.txt)	dups_removed=0	PASS bullet-list format; team names mapped to codes
+OG1976	read=36	stated=36 (infobox games='36' in Ice_hockey_at_the_1976_Winter_Olympics.txt)	dups_removed=0	PASS bullet-list format; team names mapped to codes
+OG1980	read=35	stated=35 (infobox games='35' in Ice_hockey_at_the_1980_Winter_Olympics.txt)	dups_removed=0	PASS 
+OG1984	read=36	stated=36 (infobox games='36' in Ice_hockey_at_the_1984_Winter_Olympics.txt)	dups_removed=0	PASS 
+OG1988	read=42	stated=42 (infobox games='42' in Ice_hockey_at_the_1988_Winter_Olympics.txt)	dups_removed=0	PASS 
+OG1992	read=46	stated=46 (infobox games='46' in Ice_hockey_at_the_1992_Winter_Olympics.txt)	dups_removed=0	PASS 
+OG1994	read=46	stated=46 (infobox games='46' in Ice_hockey_at_the_1994_Winter_Olympics.txt)	dups_removed=0	PASS 
+OG1998	read=35	stated=35 (infobox games='35' in Ice_hockey_at_the_1998_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+OG2002	read=35	stated=35 (infobox games='35' in Ice_hockey_at_the_2002_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+OG2006	read=38	stated=38 (infobox games='38' in Ice_hockey_at_the_2006_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+OG2010	read=30	stated=30 (infobox games='30' in Ice_hockey_at_the_2010_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+OG2014	read=30	stated=30 (infobox games='30' in Ice_hockey_at_the_2014_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+OG2018	read=30	stated=30 (infobox games='30' in Ice_hockey_at_the_2018_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+OG2022	read=30	stated=30 (infobox games='30' in Ice_hockey_at_the_2022_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+OG2026	read=30	stated=30 (infobox games='30' in Ice_hockey_at_the_2026_Winter_Olympics___Men_s_tournament.txt)	dups_removed=0	PASS 
+185 games ended level (ties, before shootouts); 121 were decided by a shootout, whose winner the
+page's score already carries. Second source: WC1970's first game, 1970-03-14 TCH 6 POL 3 (the
+Swedish federation's results); OG1998 semifinal 1998-02-20 CZE beat CAN in a shootout after 1-1
+(Olympedia, Hockey Canada); WC2026 final 2026-05-31 FIN 1 SUI 0 in overtime (IIHF): equal.
+
+-- 1e. Basketball: Wikipedia, each Olympic men's tournament, FIBA World Cup and EuroBasket --
+54 tournaments 1970 to 2025, 2,677 games read with dates from Wikipedia, plus FIBA's record:
+OG1972	read=70	stated=72	(derived from format: 2 groups of 8 round-robin 2*28=56, plus four 4-team brackets (medal, 5-8, 9-12, 13-16) of 4 games each=16)	PASS	pages=1
+OG1976	read=36	stated=42	(derived from format: 2 groups of 6 round-robin 2*15=30, plus three 4-team brackets (medal, 5-8, 9-12) of 4 games each=12)	PASS	pages=1
+OG1980	read=44	stated=44	(derived from format: 3 groups of 4 = 18; final-round and classification groups of 6 teams, 15 pairs minus 3 carried-over pairs = 12 each, 24; plus gold and bronze games 2)	PASS	pages=1
+OG1984	read=46	stated=46	(derived from format: 2 groups of 6 = 30; QF 4, SF 2, gold+bronze 2; 5-8 bracket 4; 9-12 bracket 4)	PASS	pages=1
+OG1988	read=46	stated=46	(page infobox)	PASS	pages=1
+OG1992	read=46	stated=46	(page infobox)	PASS	pages=1
+OG1996	read=46	stated=46	(page infobox)	PASS	pages=1
+OG2000	read=42	stated=42	(page infobox)	PASS	pages=1
+OG2004	read=42	stated=42	(page infobox)	PASS	pages=1
+OG2008	read=38	stated=38	(page infobox)	PASS	pages=1
+OG2012	read=38	stated=38	(page infobox)	PASS	pages=1
+OG2016	read=38	stated=38	(page infobox)	PASS	pages=1
+OG2020	read=26	stated=26	(page infobox)	PASS	pages=1
+OG2024	read=26	stated=26	(page infobox)	PASS	pages=1
+WC1970	read=54	stated=54	(page infobox)	PASS	pages=1
+WC1974	read=55	stated=55	(page infobox)	PASS	pages=1
+WC1978	read=59	stated=59	(page infobox)	PASS	pages=1
+WC1982	read=50	stated=50	(page infobox)	PASS	pages=1
+WC1986	read=90	stated=90	(page infobox)	PASS	pages=1
+WC1990	read=64	stated=64	(page infobox)	PASS	pages=1
+WC1994	read=64	stated=64	(page infobox)	PASS	pages=1
+WC1998	read=62	stated=62	(page infobox)	PASS	pages=1
+WC2002	read=62	stated=62	(page infobox)	PASS	pages=2
+WC2006	read=80	stated=80	(page infobox)	PASS	pages=2
+WC2010	read=80	stated=80	(page infobox)	PASS	pages=7
+WC2014	read=76	stated=76	(page infobox)	PASS	pages=28	NOTE: 2014-09-04 ['DOM', 'TUR']: sources disagree on the score [[('DOM', 64), ('TUR', 77)], [('DOM', 61), ('TUR', 75)]]; kept the one equal to the period-score sum
+WC2019	read=92	stated=92	(page infobox)	PASS	pages=21
+WC2023	read=92	stated=92	(page infobox)	PASS	pages=21
+EB1971	read=0	stated=None	(no stated count and no derivation)	FAIL: page has no per-game dates (or no games found); tournament not read	pages=1
+EB1973	read=0	stated=None	(no stated count and no derivation)	FAIL: page has no per-game dates (or no games found); tournament not read	pages=1
+EB1975	read=0	stated=None	(no stated count and no derivation)	FAIL: page has no per-game dates (or no games found); tournament not read	pages=1
+EB1977	read=0	stated=None	(no stated count and no derivation)	FAIL: page has no per-game dates (or no games found); tournament not read	pages=1
+EB1979	read=0	stated=None	(no stated count and no derivation)	FAIL: page has no per-game dates (or no games found); tournament not read	pages=1
+EB1981	read=0	stated=None	(no stated count and no derivation)	FAIL: page has no per-game dates (or no games found); tournament not read	pages=1
+EB1983	read=42	stated=42	(page infobox)	PASS	pages=1
+EB1985	read=46	stated=46	(page infobox)	PASS	pages=1	NOTE: 1985-06-15 ['FRA', 'FRG']: sources disagree on the score [[('FRA', 81), ('FRG', 100)], [('FRA', 81), ('FRG', 101)]]; kept the one equal to the period-score sum
+EB1987	read=46	stated=46	(page infobox)	PASS	pages=1
+EB1989	read=20	stated=20	(page infobox)	PASS	pages=1
+EB1991	read=20	stated=20	(derived from format: 2 groups of 4 = 12; semis 2, third place 1, final 1; 5-8 bracket 4)	PASS	pages=1
+EB1993	read=54	stated=54	(derived from format: 4 groups of 4 = 24; second round 2 groups of 6, 15 pairs minus 6 carried-over = 9 each = 18; QF 4, SF 2, third 1, final 1; 5-8 bracket 4)	PASS	pages=1
+EB1995	read=54	stated=54	(derived from format: 2 groups of 7 = 42; QF 4, SF 2, third 1, final 1; 5-8 bracket 4)	PASS	pages=1
+EB1997	read=62	stated=62	(derived from format: 4 groups of 4 = 24; second stage 2 groups of 6, 9 new games each = 18; QF 4, SF 2, third 1, final 1; 5-8, 9-12 and 13-16 brackets 4 each = 12)	FAIL: DATE/SCORE CONFLICT ['ESP', 'TUR']: box says 1997-07-06 86-81, summary says 1997-07-05 86-71; kept the box	pages=1
+EB1999	read=54	stated=54	(page infobox)	PASS	pages=1
+EB2001	read=40	stated=40	(page infobox)	PASS	pages=1
+EB2003	read=40	stated=40	(page infobox)	PASS	pages=1
+EB2005	read=40	stated=40	(page infobox)	PASS	pages=1
+EB2007	read=54	stated=54	(page infobox)	FAIL: DATE/SCORE CONFLICT ['CRO', 'FRA']: box says 2007-09-14 69-86, summary says 2007-09-15 69-86; kept the box	pages=1
+EB2009	read=54	stated=54	(page infobox)	PASS	pages=1
+EB2011	read=90	stated=90	(page infobox)	PASS	pages=9	NOTE: 2011-09-03 ['CRO', 'MNE']: sources disagree on the score [[('CRO', 97), ('MNE', 81)], [('CRO', 87), ('MNE', 81)]]; kept the one equal to the period-score sum
+EB2013	read=90	stated=90	(page infobox)	FAIL: DATE/SCORE CONFLICT ['BIH', 'MKD']: box says 2013-09-07 62-54, summary says 2013-09-08 62-54; kept the box; DATE/SCORE CONFLICT ['LAT', 'SRB']: box says 2013-09-07 74-69, summary says 2013-09-08 80-71; kept the box; DATE/SCORE CONFLICT ['LTU', 'MNE']: box says 2013-09-07 77-70, summary says 2013-09-08 77-70; kept the box	pages=13
+EB2015	read=79	stated=79	(page infobox)	PASS	pages=7
+EB2017	read=76	stated=76	(page infobox)	PASS	pages=7
+EB2022	read=76	stated=76	(page infobox)	PASS	pages=12
+EB2025	read=76	stated=76	(page infobox)	PASS	pages=7	NOTE: 2025-08-30 ['FIN', 'MNE']: sources disagree on the score [[('FIN', 85), ('MNE', 66)], [('FIN', 85), ('MNE', 65)]]; kept the one equal to the period-score sum
+EuroBasket 1971 to 1981: Wikipedia gives no game dates (the FAIL lines above), so FIBA's history
+pages are read for them, every game with its date and score. Counts by the format each Wikipedia
+page states: 1971, 1973, 1977 two groups of six (30) and 12 placement games, 42; 1975 three groups
+of four (18) and two groups of six with the first round's games carried (12 + 12), 42; 1979 three
+groups of four (18), two groups of six with carried games (12 + 12) and 2 finals, 44; 1981 two
+groups of six (30), two of six with carried games (9 + 9) and 2 finals, 50. FIBA's games against
+the game rows Wikipedia lists without dates, by score:
+1971 FIBA 42 games, Wikipedia rows 42 | scores only in FIBA [] only in Wikipedia [] | days 1971-09-10 to 1971-09-19
+1973 FIBA 42 games, Wikipedia rows 30 | scores only in FIBA [(58, 90), (62, 67), (64, 65), (67, 76), (67, 78), (69, 72), (71, 80), (71, 96), (73, 94), (76, 80), (78, 89), (78, 96)] only in Wikipedia [] | days 1973-09-27 to 1973-10-06
+1975 FIBA 42 games, Wikipedia rows 42 | scores only in FIBA [] only in Wikipedia [] | days 1975-06-07 to 1975-06-15
+1977 FIBA 42 games, Wikipedia rows 30 | scores only in FIBA [(61, 74), (69, 88), (71, 89), (72, 73), (74, 81), (76, 91), (78, 88), (81, 91), (84, 88), (85, 108), (89, 104), (89, 106), (98, 107)] only in Wikipedia [(81, 81)] | days 1977-09-15 to 1977-09-24
+1979 FIBA 44 games, Wikipedia rows 0 | scores only in FIBA [(52, 81), (65, 80), (66, 71), (67, 74), (67, 80), (68, 74), (68, 92), (69, 90), (71, 92), (71, 104), (73, 77), (74, 76), (75, 79), (76, 77), (76, 85), (76, 86), (76, 98), (77, 80), (77, 96), (78, 85), (78, 86), (78, 90), (78, 94), (79, 97), (80, 81), (80, 95), (81, 85), (82, 87), (83, 92), (83, 105), (84, 88), (84, 90), (84, 92), (84, 110), (85, 100), (85, 115), (90, 101), (92, 99), (93, 94), (95, 102), (98, 111), (98, 114), (100, 107), (100, 108)] only in Wikipedia [] | days 1979-06-09 to 1979-06-19
+1981 FIBA 50 games, Wikipedia rows 20 | scores only in FIBA [(47, 78), (51, 66), (54, 86), (57, 79), (62, 64), (62, 71), (66, 78), (67, 97), (68, 112), (69, 72), (69, 72), (70, 95), (71, 81), (71, 82), (72, 111), (73, 94), (74, 82), (75, 89), (76, 88), (79, 97), (81, 86), (81, 89), (81, 90), (85, 86), (86, 98), (88, 99), (88, 108), (89, 92), (89, 101), (93, 102)] only in Wikipedia [] | days 1981-05-26 to 1981-06-05
+  (1977's one 81-81 row is a level score, which basketball has none of: a Wikipedia slip.)
+The FAIL lines for 1997, 2007 and 2013 have every game read but a date or score differing within
+Wikipedia; FIBA's record settles them: 1997 ESP 86 TUR 81 on 07-05; 2007 FRA 69 CRO 86 on 09-15;
+2013 BIH 62 MKD 54, SRB 80 LAT 71 and LTU 77 MNE 70, all on 09-08. The seed takes FIBA's.
+Walkovers (8 games, OG1972 2, OG1976 6) were not played and are left out.
+Second source: OG1972's first game 1972-08-27 CUB 105 EGY 64 (Olympedia); OG1996 final 1996-08-03
+USA 95 YUG 69 (Olympedia, FIBA); EuroBasket 2025 final 2025-09-14 GER 88 TUR 83 (FIBA, AP): equal.
+
+-- 1f. Indexes for the new teams: Yahoo, first close, last day, rows, name --
+000001.SS    1997-07-02 2026-12-08   7303 SSE Composite Index
+BUX          none
+CASE30       2026-12-08 2026-12-08      1 EGX 30 Price Return Index
+FPXAA.PR     2026-12-08 2026-12-08      1 PX
+GD.AT        1997-07-01 2026-12-08   7451 COMPOSITE INDEX
+IMOEX.ME     none
+MERV         2026-10-16 2026-10-16      1 MERVAL
+NZ50         2003-01-02 2026-12-08   6031 S&P/NZX 50 INDEX GROSS ( GROSS
+OMXHPI       1990-08-17 2026-12-08   9281 OMX Helsinki_PI
+OMXR         2026-12-08 2026-12-08      1 OMX Riga_GI
+OMXV         2026-12-08 2026-12-08      1 OMX Vilnius_GI
+OSEBX.OL     2013-03-05 2026-12-08   3454 Oslo Børs Benchmark Index_GI
+PSEI.PS      2026-12-07 2026-12-07      1 PSEi INDEX
+PX           none
+TA35.TA      1992-10-08 2026-12-08   8658 TA-35
+TWII         1997-07-02 2026-12-08   7355 TSEC CAPITALIZATION WEIGHTED ST
+WIG.WA       2019-07-26 2026-12-08   1859 WIG D.WIND PLN
+Added (main index with history): Finland ^OMXHPI, Norway OSEBX.OL, Greece GD.AT, Israel TA35.TA,
+Taiwan ^TWII, China 000001.SS, New Zealand ^NZ50. Left out (no history on Yahoo): Russia,
+Argentina, Poland, Czechia, Slovakia, Hungary, Latvia, Lithuania, Estonia, the Philippines,
+Egypt, and every team of a country no longer in being (the Soviet Union, Czechoslovakia,
+Yugoslavia, East Germany, the Unified Team) save West Germany, which is Germany's ^GDAXI.

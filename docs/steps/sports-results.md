@@ -54,6 +54,13 @@ every region) and the regions of the countries it measures, says in one section 
 
   Step 1 adds the other sports' teams to this table only where Yahoo has a main index; a team
   without one is left out and counted. The names are the sources' own.
+  *Amended 2026-12-09, step 1:* added Finland `^OMXHPI` (1990-08-17), Norway `OSEBX.OL`
+  (2013-03-05), Greece `GD.AT` (1997-07-01), Israel `TA35.TA` (1992-10-08), Taiwan `^TWII`
+  (1997-07-02), China `000001.SS` (1997-07-02) and New Zealand `^NZ50` (2003-01-02). The table
+  maps a country, so each holds for every set, soccer too. West Germany is Germany's `^GDAXI`;
+  Great Britain, in sports other than soccer, the `^FTSE`. Russia, Argentina, Poland, Czechia,
+  Slovakia, Hungary and the Baltic states have no history on Yahoo and are left out, as are
+  countries no longer in being (the Soviet Union, Czechoslovakia, Yugoslavia, East Germany).
 - **The span: the day after.** The sources give dates, not kick-off times. An event's span is keyed
   on its market's first close on a day after the event's date and runs from the close before it,
   as part 1's day (*c* = 1 close); an event whose close before would fall before its index's
@@ -109,6 +116,20 @@ Written 2026-12-08.
   checked against a second source on three games each, the first, a middle and the last
   tournament's final. The set is left out and Results says so; the rest go on. A set that
   passes but is small is not stopped: the bars say *too few*.
+  *Amended 2026-12-09, step 1's finds* ([evidence](sports-results.txt), section 1): every set
+  passes. The sources: the Super Bowl, ice hockey, baseball and the Canadian finals from
+  Wikipedia (CC BY-SA 4.0); basketball from Wikipedia from 1983 and FIBA's history pages for
+  EuroBasket 1971 to 1981, whose Wikipedia pages carry no dates. Where a check found a source
+  wrong, the seed takes the other: the 1982 Stanley Cup's game 2 on May 11 (the NHL), five
+  EuroBasket games' dates or scores (FIBA). A hockey game that ended level (185 ties, before
+  shootouts) has neither kind and is left out and counted; a shootout's winner wins, as in
+  soccer. A game not played (8 basketball walkovers) or not finished (1988's suspended Stanley
+  Cup game) is left out. The Canadian finals hold 115 games in 20 finals, not about 100.
+  *Amended 2026-12-08, before any game was counted:* a tournament's years, for ice hockey and
+  basketball, run from 1970, the first year an index on the table has closes (`^GSPC`
+  1970-01-02); baseball's from 2006 and the finals' from 1979, the TSX's first close. "Every
+  game" is checked by number: for each tournament, the games read with a date, both teams and a
+  result against the game count its source page gives; fewer read stops the set.
 - **If the outcome differs,** Results says so plainly and the page states what the code gives.
 
 ## The steps
