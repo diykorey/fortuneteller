@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-09 | Step 94, step 2: the table, 15,213 team-games against their index the day after; no cell holds, ice hockey's two answer | [#629](https://github.com/diykorey/fortuneteller/pull/629) |
 | 2026-12-09 | Step 96's spec: the page in nine languages, each written natively and fact-checked; revised after the egm review | [#628](https://github.com/diykorey/fortuneteller/pull/628), [#630](https://github.com/diykorey/fortuneteller/pull/630) |
 | 2026-12-09 | Step 94, step 1: the sources, every set's games read in full against its stated count, checked by hand and against the NHL, MLB and FIBA | [#627](https://github.com/diykorey/fortuneteller/pull/627) |
 | 2026-12-08 | Step 94's spec: a country's stock market after its team wins or loses | [#625](https://github.com/diykorey/fortuneteller/pull/625) |

@@ -2597,6 +2597,19 @@ def follow_scandals(
     """The record of ``events``, (first reaction day, ticker) oldest first, on each company's
     excess spans of ``c`` closes, each against its own base, as ``kept_scandals`` keeps them."""
     kept, overlapped, holes = kept_scandals(events, closes, index, c, after)
+    return follow_kept(kept, overlapped, holes, max(PLACEBO_SHIFT, c + 1 if after else c))
+
+
+def follow_kept(
+    kept: Sequence[Scandal],
+    overlapped: int,
+    holes: int,
+    reach: int,
+    weekday: bool = False,
+) -> Follow:
+    """The record of ``kept``, each event against its own base: the answer, the placebo moving
+    each key ``reach`` closes either way (with ``weekday``, only onto a close of its own weekday),
+    and the walk-forward."""
     if not kept:
         empty = {o: 0 for o in OUTCOMES}
         return Follow(
@@ -2605,7 +2618,6 @@ def follow_scandals(
     answer, chance, counts = rates_answer([s.outcome for s in kept], [s.base for s in kept])
     period = False
     if answer in OUTCOMES:
-        reach = max(PLACEBO_SHIFT, c + 1 if after else c)
         for shift in (-reach, reach):
             moved = [
                 s._replace(k=i)
@@ -2613,6 +2625,7 @@ def follow_scandals(
                 if 0 <= (i := s.k + shift) < len(s.closes)
                 and (day := s.closes[i].day) in s.spans
                 and day not in s.reacted
+                and (not weekday or day.weekday() == s.closes[s.k].day.weekday())
             ]
             if rates_answer([s.outcome for s in moved], [s.base for s in moved])[0] == answer:
                 period = True
@@ -4749,3 +4762,153 @@ def follow_layoffs(
         for kind in LAYOFF_KINDS
         for span in LAYOFF_SPANS
     ]
+
+
+# Step 94 (docs/steps/sports-results.md): a country's main index the day after its team plays.
+SPORTS = "sports.csv"
+WIN, DRAW, LOSS, TIE, GAME = "win", "draw", "loss", "tie", "game"
+SPORT_KINDS = {
+    "soccer": (WIN, DRAW, LOSS),
+    "hockey": (WIN, LOSS),
+    "basketball": (WIN, LOSS),
+    "baseball": (WIN, LOSS),
+    "canada": (WIN, LOSS),
+    "superbowl": (GAME,),
+}
+# Each country's main index on Yahoo, with its history; England alone stands for the FTSE 100 in
+# soccer, Great Britain in the other sports, West Germany for Germany.
+SPORT_INDEXES = {
+    "Germany": "^GDAXI",
+    "West Germany": "^GDAXI",
+    "France": "^FCHI",
+    "Spain": "^IBEX",
+    "Italy": "FTSEMIB.MI",
+    "Netherlands": "^AEX",
+    "England": "^FTSE",
+    "Great Britain": "^FTSE",
+    "Brazil": "^BVSP",
+    "Portugal": "PSI20.LS",
+    "Belgium": "^BFX",
+    "Sweden": "^OMX",
+    "Denmark": "^OMXC25",
+    "Switzerland": "^SSMI",
+    "Mexico": "^MXX",
+    "Canada": "^GSPTSE",
+    "South Korea": "^KS11",
+    "Austria": "^ATX",
+    "United States": "^GSPC",
+    "Turkey": "XU100.IS",
+    "Japan": "^N225",
+    "Australia": "^AXJO",
+    "Finland": "^OMXHPI",
+    "Norway": "OSEBX.OL",
+    "Greece": "GD.AT",
+    "Israel": "TA35.TA",
+    "Taiwan": "^TWII",
+    "China": "000001.SS",
+    "New Zealand": "^NZ50",
+}
+# Tel Aviv traded Sunday to Thursday: its Sunday closes are real.
+SPORT_WEEKENDS = frozenset({"TA35.TA"})
+SPORTS_PLACEBO_SHIFT = 5
+
+
+class SportEvent(NamedTuple):
+    day: date
+    set: str
+    team: str
+    against: str
+    kind: str
+
+
+def sport_events(seed_dir: Path) -> list[SportEvent]:
+    """The seed's rows, oldest first."""
+    with (seed_dir / SPORTS).open(newline="", encoding="utf-8") as handle:
+        rows = [
+            SportEvent(date.fromisoformat(r["day"]), r["set"], r["team"], r["against"], r["kind"])
+            for r in csv.DictReader(handle)
+        ]
+    return sorted(rows)
+
+
+def weekday_base(
+    spans: Mapping[date, Span], closes: Sequence[DailyClosingPrice], r: int
+) -> Base | None:
+    """The base of an event whose key close is ``closes[r]``: its index's day spans keyed on the
+    same weekday in the ``BASE_CLOSES`` closes up to the one before; none with fewer closes."""
+    if r < BASE_CLOSES:
+        return None
+    first, last = closes[r - BASE_CLOSES].day, closes[r - 1].day
+    weekday = closes[r].day.weekday()
+    return base_of(
+        [
+            s.move
+            for key, s in spans.items()
+            if s.start >= first and s.end <= last and key.weekday() == weekday
+        ]
+    )
+
+
+@dataclass(frozen=True)
+class SportCell:
+    """One set and kind's record, with the events no market could take: a team without an index,
+    a game between two teams of one index, an event before its index's history."""
+
+    follow: Follow
+    no_index: int
+    one_index: int
+    before: int
+
+
+def sport_keys(
+    events: Sequence[SportEvent], closes: Mapping[str, Sequence[DailyClosingPrice]]
+) -> tuple[list[Scandal], int, int, int, int, int]:
+    """``events`` kept on their teams' indexes, each keyed on the first close on a day after its
+    own, as ``kept_scandals`` keeps them, with its same-weekday base; and the counts left out:
+    overlapped, holes, no index, one index, before the index's history."""
+    by_ticker: dict[str, list[date]] = {}
+    no_index = one_index = 0
+    for e in events:
+        ticker = SPORT_INDEXES.get(e.team)
+        if ticker is None:
+            no_index += 1
+        elif SPORT_INDEXES.get(e.against) == ticker:
+            one_index += 1
+        else:
+            by_ticker.setdefault(ticker, []).append(e.day + timedelta(days=1))
+    kept: list[Scandal] = []
+    overlapped = holes = before = 0
+    for ticker, days in by_ticker.items():
+        index = closes[ticker]
+        spans = span_moves(index, "pct", 1)
+        walk, reacted = kept_keys([(day, SCANDAL) for day in sorted(days)], index, spans, 1)
+        for day, each in zip(sorted(days), walk, strict=True):
+            if each.status == NO_CLOSE:
+                before += day <= index[0].day
+            elif each.status == HOLE:
+                holes += 1
+            elif each.open or each.reaction is None:
+                continue
+            elif each.status == LEFT_OUT:
+                overlapped += 1
+            elif (base := weekday_base(spans, index, each.reaction)) is None:
+                holes += 1
+            else:
+                kept.append(Scandal(index, spans, reacted, each.reaction, base))
+    kept.sort(key=lambda s: s.span.start)
+    return kept, overlapped, holes, no_index, one_index, before
+
+
+def follow_sports(
+    events: Sequence[SportEvent], closes: Mapping[str, Sequence[DailyClosingPrice]]
+) -> list[tuple[str, str, SportCell]]:
+    """Each set and kind's record over the day after, each event on its team's index against that
+    index's same weekday; the placebo 5 closes either way, onto the same weekday only."""
+    cells = []
+    for name, kinds in SPORT_KINDS.items():
+        for kind in kinds:
+            mine = [e for e in events if e.set == name and e.kind == kind]
+            kept, overlapped, holes, no_index, one_index, before = sport_keys(mine, closes)
+            follow = follow_kept(kept, overlapped, holes, SPORTS_PLACEBO_SHIFT, weekday=True)
+            cells.append((name, kind, SportCell(follow, no_index, one_index, before)))
+    return cells
