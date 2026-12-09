@@ -47,6 +47,10 @@ of nine languages or the dark theme, which no one looks at every day.
 - **The tabs on a phone:** at 15 px the four tabs' words do not fit 390 px in every language
   (step 96 set them at 13 px for that). From this step they stay at 15 px or more and the tab row
   scrolls sideways when its words are wider than the screen, as the chips already do.
+- **The mark:** the owner's, chosen 2026-12-09 from four drafts: an abstract hint of the Eye of
+  Providence, a triangle's right side and base, open at the left, round an eyelid's arc and a
+  pupil, in the text colour; beside the page's title and as the browser tab's icon (heavier lines,
+  light on a dark browser). An original drawing of a centuries-old public-domain symbol.
 - **Nothing here copies the New York Times:** no name, logo, typeface or layout of theirs; only the
   principles above.
 
@@ -95,7 +99,7 @@ turn; hover and focus are not tested.
 | # | Step | Done when |
 | --- | --- | --- |
 | 1 | The fonts | The four files in `src/fortuneteller/fonts/` with their licence; written beside the page; the fonts-load and no-other-host tests pass. |
-| 2 | The look | The colour tokens, type and rules in `predicts.html` and `stats.html`; the contrast, size, line, weight, width and English tests pass, and the contrast test is shown failing on today's page. |
+| 2 | The look | The colour tokens, type, rules and the mark in `predicts.html` and `stats.html`; the contrast, size, line, weight, width and English tests pass, and the contrast test is shown failing on today's page. |
 | 3 | The people | Before and after screenshots and the reader's answers in `docs/steps/page-restyle.txt`; the reader's bar met; the owner's approval in the pull request. |
 
 One pull request for the three: a restyle is one change to one page, and merging part of it would
@@ -110,6 +114,8 @@ leave the page half in one style.
   that the two kinds of card carry different label text stays.
 - **A language the new type breaks:** the width check, in all nine, on CI's fonts.
 - **A font fetched from elsewhere:** the no-other-host test.
+- **A mark lost in dark mode:** it takes the text colour, so the contrast test covers it; the tab
+  icon is in the before and after screenshots.
 - **Looks better to its author only:** the blind reader and the owner.
 
 ## What this step does not do
@@ -124,7 +130,8 @@ leave the page half in one style.
 - Create: `src/fortuneteller/fonts/` (`source-serif-4-latin.woff2`, `…-cyrillic.woff2`,
   `source-sans-3-latin.woff2`, `…-cyrillic.woff2`, from the `@fontsource-variable/source-serif-4`
   and `@fontsource-variable/source-sans-3` npm packages, version pinned in the evidence, and
-  `OFL.txt`); `docs/steps/page-restyle.txt` (the evidence).
+  `OFL.txt`); `src/fortuneteller/logo.svg` and `favicon.svg` (the mark, inline SVG, `currentColor`
+  in the page); `docs/steps/page-restyle.txt` (the evidence).
 - Modify: `predicts.html` (the colour tokens, `@font-face` with each subset's `unicode-range`, type
   scale, cards, rules, the tab row); `stats.html` (the same tokens and fonts, `../fonts/`);
   `__main__.py` (copies `fonts/` into `docs/predicts/fonts/` when it writes the page);
