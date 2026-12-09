@@ -1,0 +1,1004 @@
+Step 96, row 2a, the cards, kinds and charts: evidence (docs/steps/languages.md). Run
+2026-12-09. Every model call below is the Subscription LLM through _run_model(web=False): no
+tools, an empty folder, a fresh session each time. No native speaker read any of the eight.
+
+==============================================================================
+1. The inventory: 71 strings, 70 new and one changed
+==============================================================================
+
+The Python stopped writing these texts in English; it writes facts and keys (docs/schema.md,
+"The page's data block, row 2a's parts"), and the page words them from the catalogs. The
+test that finds no English sentence in them is tests/test_languages.py::
+test_the_cards_kinds_and_charts_carry_no_english_sentence. card.went_this_way changed: its
+unit became a select by span, so each language inflects it in place. A long run over a day,
+never stated so far (docs/predicts/forecasts.csv holds months and a year), now reads "past
+days" where the code would have written "past tomorrows". Removed from the Python:
+PLAIN_KINDS, KIND_WORDS, LONG_RUN_WORDS, _plain_day, _plain_record (no other caller).
+
+stated.outcome_news: {what} {way, select, up {higher} other {lower}} on {until} than before the news
+stated.outcome_run: {way, select, up {higher} other {lower}} on {until} than on {base}
+stated.outcome_home: {way, select, up {higher} other {lower}} in {until} than in {base}
+stated.note_news: Some of these days may already have passed; it is counted from the close before the news.
+stated.note_run: It goes the way most {unit, select, tomorrow {past days} week {past weeks} month {past months} other {past years}} went. It says nothing about how far.
+plain.SPY / ES: the US stock market
+plain.COMP: US tech stocks
+plain.GC / XAU: the price of gold
+plain.BRN: the price of oil
+plain.UGA: US gasoline prices
+plain.UNG: US natural gas prices
+plain.DXY: the US dollar
+plain.EURUSD: the euro against the dollar
+plain.GBPUSD: the British pound against the dollar
+plain.USDJPY: the dollar against the Japanese yen
+plain.USDCAD: the dollar against the Canadian dollar
+plain.USDCNY: the dollar against the Chinese yuan
+plain.USDCHF: the dollar against the Swiss franc
+plain.UST10Y / ZN: the interest the US government pays to borrow money for 10 years
+plain.UST5Y / ZF: the interest the US government pays to borrow money for 5 years
+plain.UST2Y / ZT: the interest the US government pays to borrow money for 2 years
+plain.T5YIE: the inflation investors expect over the next 5 years
+plain.VIX: the stock market's fear gauge
+plain.XLE: US energy company stocks
+plain.XLU: US power and water company stocks
+plain.ITB: US homebuilder stocks
+plain.ITA: US defence company stocks
+plain.TSX: the Canadian stock market
+plain.SHCOMP: the Chinese stock market
+plain.SMI: the Swiss stock market
+plain.BTC: the price of bitcoin
+plain.ETH: the price of ether
+kind.news: Quick guesses from the news
+kind.news.words: Guesses drawn each evening from the day's news, for fun.
+kind.grounded: Guesses checked against the past
+kind.grounded.words: Guesses from the same news that also look at how markets moved after past events of the kind.
+kind.long_run: Long-run forecasts
+kind.long_run.words: Long-run forecasts that held on years of past data before they were stated.
+kind.food: Food prices
+kind.food.words: Food prices a year ahead, for the foods whose past held up.
+kind.report_day: Report-day calls
+kind.report_day.words: Calls on a market, made on the day a scheduled report such as inflation or jobs comes out, and judged at that day's close, so both charts show the same days.
+chart.head: Day by day
+chart.intro: How each kind of prediction is doing, day by day. The first chart sorts a kind's predictions by the day they were made; the second sorts the same predictions by the day their outcome was known. Kinds are never added together: guesses are scored apart from tested forecasts. Dates are month-day; the numbers are in the table under each chart.
+chart.switch: Kind of prediction
+chart.none_yet: None yet.
+chart.by_made: By the day each was made.
+chart.came_true: came true
+chart.did_not: did not
+chart.waiting: still waiting
+chart.aria_made: {kind} by the day made
+chart.aria_known: {kind} by the day decided
+chart.bar_tip: {day}: {right} came true, {wrong} did not, {waiting} still waiting
+chart.voided: {n, plural, one {# could not be judged fairly and is not counted.} other {# could not be judged fairly and are not counted.}}
+chart.table: Show the numbers in a table
+chart.made: Made
+chart.came_true_head: Came true
+chart.did_not_head: Did not
+chart.waiting_head: Still waiting
+chart.known_none: <b>By the day the outcome was known:</b> none known yet.
+chart.by_known: <b>By the day the outcome was known:</b> the share that came true.
+chart.share_day: share right that day
+chart.share_so_far: share right, all days so far
+chart.percent: {v}%
+chart.dot_tip: {day}: {right} of {decided} came true that day; {so_far} of {total} so far
+chart.few: Few are checked yet, so this chart is mostly empty.
+chart.of: {right} of {total}
+chart.known: Outcome known
+chart.right_day: Right that day
+chart.right_so_far: Right so far
+card.went_this_way: 📊 Went this way in {right} of {called} {unit, select, cases {past cases} tomorrow {past days} week {past weeks} month {past months} other {past years}}
+
+==============================================================================
+2. English unchanged
+==============================================================================
+
+scripts in the scratchpad, english_dump.py: the page's text (innerText with every <details>
+open and every kind's charts shown, every aria-label and SVG title) on Today, History and
+Stats, built from one set of facts (a stated forecast of each shape, the ledger,
+forecasts.csv, basket.csv and the scoreboard's calls as on main 9de0a8d) by the code
+before (main 9de0a8d) and after. 669 lines each; diff: none.
+
+==============================================================================
+3. Calls
+==============================================================================
+
+81 in all: 1 sheets; 8 writes; 1 part 2 on the English; 8 part 2; 16 part 3 (two readers a
+language); rewrites: 2 (nl, ja, part 1), 7 (after part 3), 5 (after the re-read), and 5 more
+run by mistake with no key (the script's edit had not applied; they changed nothing);
+re-reads: 14 part 3 (7 languages), 10 part 3 (5 languages), 1 part 2 (ja), 3 part 2 (de,
+zh-Hans, ja).
+
+==============================================================================
+4. Part 1, in code (tests/test_languages.py, every key, every language)
+==============================================================================
+
+After writing: nl wrote the bond terms' years in words (plain.UST10Y / ZN, UST5Y / ZF,
+UST2Y / ZT, T5YIE), ja wrote digits where the English has none (plain.BTC, plain.ETH,
+kind.food.words, kind.report_day.words, chart.intro); both rewritten once. The script's own
+placeholder check reads a select option's words ({higher}) as names; the test's parser does
+not, and passes them.
+Amended in the test, 2026-12-09, after the first run: an argument repeated in each option of
+a select counts once (ja card.went_this_way gives each span its own counter word, so
+{called} and {right} appear in all five options, valid ICU); kind.report_day.words and
+chart.intro join how.scored as strings that may count the page's own parts in words ("the
+two charts", "the second": fr deux, it due, es dos, zh-Hans 两 二).
+
+==============================================================================
+5. Part 2: the templates filled, read back (scripts/write_catalogs.py filled)
+==============================================================================
+
+Each template with numbers filled by the page's own formatter in node with sample facts, a
+fresh reader filling a form (numbers, dates, way, span) from the text alone:
+
+en: 12 of 12 read as filled (last run)
+fr: 12 of 12 read as filled (last run)
+de: 12 of 12 read as filled (last run)
+it: 12 of 12 read as filled (last run)
+es: 12 of 12 read as filled (last run)
+nl: 12 of 12 read as filled (last run)
+zh-Hans: 12 of 12 read as filled (last run)
+ja: 12 of 12 read as filled (last run)
+uk: 12 of 12 read as filled (last run)
+
+First run: de, zh-Hans 8 of 12, ja 7: the four chart tooltips' counts of forecasts were read
+as counts of cases, the numbers, dates and way all right; the form now accepts cases for a
+chart's count (amended 2026-12-09, after the run). ja stated.note_run named no span and was
+rewritten to name the weeks. The filled texts, last run:
+
+fr:
+  le prix de l'essence aux États-Unis : en hausse au mar. 15 déc. 2026, par rapport à son niveau juste avant l'info
+  en baisse le jeu. 7 janv. 2027 par rapport au mer. 9 déc. 2026
+  prix en hausse en septembre 2027 par rapport à septembre 2026
+  📊 Allé dans ce sens 402 fois sur 666 (mois passés)
+  📊 Allé dans ce sens 20 fois sur 31 (cas passés)
+  Cette prévision suit simplement le sens pris par le marché la plupart du temps sur les semaines passées. Elle n'indique que le sens, pas l'ampleur du mouvement.
+  2026-11-23 · réalisés : 3 · ratés : 2 · en attente : 1
+  2026-11-30 · ce jour-là : 1 réalisés sur 2 · cumul : 4 sur 7
+  1 pronostic n'a pas pu être jugé équitablement et n'est pas compté.
+  3 pronostics n'ont pas pu être jugés équitablement et ne sont pas comptés.
+  2 sur 5
+  50 %
+
+de:
+  der Benzinpreis in den USA am Di., 15. Dez. 2026 höher als kurz vor der Meldung
+  am Do., 7. Jan. 2027 tiefer als am Mi., 9. Dez. 2026
+  September 2027 teurer als September 2026
+  📊 In 402 von 666 vergangenen Monaten ging es in diese Richtung
+  📊 In 20 von 31 früheren Fällen ging es in diese Richtung
+  Die Prognose folgt einfach der Richtung, die der Markt in den meisten vergangenen Wochen eingeschlagen hat. Sie sagt nur die Richtung voraus, nicht wie stark sich der Kurs bewegt.
+  2026-11-23: 3 eingetroffen, 2 nicht eingetroffen, 1 noch offen
+  2026-11-30: 1 von 2 eingetroffen; bisher insgesamt 4 von 7
+  1 Prognose ließ sich nicht fair bewerten und wird nicht mitgezählt.
+  3 Prognosen ließen sich nicht fair bewerten und werden nicht mitgezählt.
+  2 von 5
+  50 %
+
+it:
+  il prezzo della benzina negli Stati Uniti salirà entro il mar 15 dic 2026 rispetto al livello di poco prima della notizia
+  in ribasso il gio 7 gen 2027 rispetto al mer 9 dic 2026
+  prezzo in aumento nel settembre 2027 rispetto al settembre 2026
+  📊 Stessa direzione in 402 su 666 mesi passati
+  📊 Stessa direzione in 20 su 31 casi passati
+  Questa previsione segue semplicemente la direzione presa dal mercato nella maggior parte delle settimane passate, periodi della stessa durata. Indica solo la direzione, non di quanto si muoverà.
+  2026-11-23: 3 azzeccate, 2 sbagliate, 1 in attesa
+  2026-11-30: 1 azzeccate su 2; finora 4 su 7
+  1 previsione non si è potuta valutare in modo equo e non viene conteggiata.
+  3 previsioni non si sono potute valutare in modo equo e non vengono conteggiate.
+  2 su 5
+  50%
+
+es:
+  el precio de la gasolina en EE. UU. estará el mar, 15 dic 2026 por encima del nivel que tenía justo antes de la noticia
+  cerrará el jue, 7 ene 2027 por debajo de su nivel del mié, 9 dic 2026
+  precio más alto en septiembre de 2027 que en septiembre de 2026
+  📊 Se movió en esta dirección en 402 de 666 meses anteriores
+  📊 Se movió en esta dirección en 20 de 31 casos anteriores
+  Este pronóstico simplemente sigue la dirección que tomó el mercado en la mayoría de las semanas anteriores. Solo indica si subirá o bajará, no cuánto.
+  2026-11-23: 3 acertadas, 2 falladas, 1 pendientes
+  2026-11-30: 1 de 2 acertadas ese día; en total, 4 de 7
+  1 predicción no se pudo valorar de forma justa y no se cuenta.
+  3 predicciones no se pudieron valorar de forma justa y no se cuentan.
+  2 de 5
+  50 %
+
+nl:
+  de benzineprijs in de VS op di 15 dec 2026 hoger dan vlak voordat het nieuws uitkwam
+  op do 7 jan 2027 lager dan op wo 9 dec 2026
+  in september 2027 hoger dan in september 2026
+  📊 In 402 van de 666 eerdere maanden ging de markt deze kant op
+  📊 In 20 van de 31 vergelijkbare gevallen ging de markt deze kant op
+  Deze voorspelling volgt gewoon de richting die de markt in de meeste eerdere weken op. Ze voorspelt alleen de richting, niet hoe groot de beweging is.
+  2026-11-23: 3 uitgekomen, 2 niet uitgekomen, 1 nog open
+  2026-11-30: 1 van 2 uitgekomen; tot nu toe 4 van 7
+  1 voorspelling kon niet eerlijk worden beoordeeld en telt niet mee.
+  3 voorspellingen konden niet eerlijk worden beoordeeld en tellen niet mee.
+  2 van 5
+  50%
+
+zh-Hans:
+  到2026年12月15日周二时，美国汽油价格会比新闻发布前更高
+  到2027年1月7日周四时会比2026年12月9日周三更低
+  2027年9月的价格会比2026年9月更高
+  📊 过去的月份中，666 次里有 402 次按这个方向走
+  📊 过去类似事件中，31 次里有 20 次按这个方向走
+  这项预测只是沿用过去多数周的涨跌方向，只预测方向，不预测涨跌幅度。
+  2026-11-23：猜中 3 条，未中 2 条，待揭晓 1 条
+  2026-11-30：当日揭晓 2 条，猜中 1 条；累计揭晓 7 条，猜中 4 条
+  另有 1 条预测无法公平评判，未计入统计。
+  另有 3 条预测无法公平评判，未计入统计。
+  2/5
+  50%
+
+ja:
+  米国のガソリン価格は2026年12月15日(火)までに、ニュースが出る直前の水準より高くなる
+  2027年1月7日(木)には2026年12月9日(水)より低くなる
+  2027年9月には2026年9月より高くなる
+  📊 過去666か月中402か月でこの方向に動きました
+  📊 過去の似た事例31件中20件でこの方向に動きました
+  この予想は、過去の多くの週と同じ方向に動くと見込んだものです。上がるか下がるかだけを予想しており、どれくらい動くかは予想していません。
+  2026-11-23：当たり 3件、外れ 2件、結果待ち 1件
+  2026-11-30：この日は2件中1件が的中（累計 7件中4件）
+  1件は公平に判定できないため、集計に含めていません。
+  3件は公平に判定できないため、集計に含めていません。
+  2/5
+  50%
+
+uk:
+  ціна бензину в США зросте до вт, 15 груд. 2026 р. порівняно з рівнем перед новиною
+  знизиться до чт, 7 січ. 2027 р. порівняно з рівнем на ср, 9 груд. 2026 р.
+  зросте станом на вересень 2027 р. порівняно з рівнем на вересень 2026 р.
+  📊 Ринок рухався в цей бік у 402 з 666 минулих місяців
+  📊 Ринок рухався в цей бік у 20 з 31 схожих випадків у минулому
+  Прогноз просто повторює напрямок, у якому ринок рухався в більшості минулих тижнів. Він передбачає лише напрямок, а не розмір зміни.
+  2026-11-23: справдилися — 3, не справдилися — 2, чекають — 1
+  2026-11-30: справдилися 1 з 2; загалом 4 з 7
+  1 прогноз не вдалося справедливо оцінити, тому його не враховано.
+  3 прогнози не вдалося справедливо оцінити, тому їх не враховано.
+  2 з 5
+  50 %
+
+==============================================================================
+6. Part 3, by pass
+==============================================================================
+
+First pass, 71 strings: fr 67, de 70, it 65, es 69, nl 65, zh-Hans 68, ja 71, uk 69 the same.
+Rewritten (one note each): kind names that dropped "from the news" or named the days, not
+the calls (fr, it, es, nl, uk); plain.T5YIE without the investors (fr, nl); kind.grounded
+calling guesses forecasts (nl, zh-Hans); kind.long_run without forecasts (nl); chart.intro
+calling the dates day-month (it, nl), narrowing guesses to quick ones (zh-Hans), dropping
+that guesses are scored apart (uk); chart.share_* without "share" (it); es
+kind.news.words's tarde.
+Standing, with the reason: stated.outcome_home naming its subject, prices (fr, de, it,
+zh-Hans): the card is about home prices; de's teurer/billiger for higher/lower is the same
+for prices; plain.T5YIE adding "in the US" (fr, nl, ja): true of that market.
+Second pass, the 10 rewritten: the note for chart.intro had given an example date, and four
+languages copied its digits; rewritten without it, with it kind.news (forecasts for
+guesses), uk kind.report_day (added companies) and es kind.news.words (apuestas, bets).
+Third pass, those: it, nl, zh-Hans 4 of 4; uk 3 of 4, es 3 of 4. Standing, with the reason:
+uk kind.report_day, "Прогнози в дні економічної статистики", names what the reports are
+(inflation, jobs), true, the reader's flag being its length; es kind.news.words's "cada
+tarde" is Spanish for the early evening the job runs in (18:00 New York), read as
+afternoon.
+
+==============================================================================
+7. The strings, as merged
+==============================================================================
+
+
+stated.outcome_news
+  fr: {what} : {way, select, up {en hausse} other {en baisse}} au {until}, par rapport à son niveau juste avant l'info
+  de: {what} am {until} {way, select, up {höher} other {tiefer}} als kurz vor der Meldung
+  it: {what} {way, select, up {salirà} other {scenderà}} entro il {until} rispetto al livello di poco prima della notizia
+  es: {what} estará el {until} {way, select, up {por encima} other {por debajo}} del nivel que tenía justo antes de la noticia
+  nl: {what} op {until} {way, select, up {hoger} other {lager}} dan vlak voordat het nieuws uitkwam
+  zh-Hans: 到{until}时，{what}会比新闻发布前{way, select, up {更高} other {更低}}
+  ja: {what}は{until}までに、ニュースが出る直前の水準より{way, select, up {高く} other {低く}}なる
+  uk: {what} {way, select, up {зросте} other {знизиться}} до {until} порівняно з рівнем перед новиною
+
+stated.outcome_run
+  fr: {way, select, up {en hausse} other {en baisse}} le {until} par rapport au {base}
+  de: am {until} {way, select, up {höher} other {tiefer}} als am {base}
+  it: {way, select, up {in rialzo} other {in ribasso}} il {until} rispetto al {base}
+  es: cerrará el {until} {way, select, up {por encima} other {por debajo}} de su nivel del {base}
+  nl: op {until} {way, select, up {hoger} other {lager}} dan op {base}
+  zh-Hans: 到{until}时会比{base}{way, select, up {更高} other {更低}}
+  ja: {until}には{base}より{way, select, up {高く} other {低く}}なる
+  uk: {way, select, up {зросте} other {знизиться}} до {until} порівняно з рівнем на {base}
+
+stated.outcome_home
+  fr: prix {way, select, up {en hausse} other {en baisse}} en {until} par rapport à {base}
+  de: {until} {way, select, up {teurer} other {günstiger}} als {base}
+  it: prezzo {way, select, up {in aumento} other {in calo}} nel {until} rispetto al {base}
+  es: precio {way, select, up {más alto} other {más bajo}} en {until} que en {base}
+  nl: in {until} {way, select, up {hoger} other {lager}} dan in {base}
+  zh-Hans: {until}的价格会比{base}{way, select, up {更高} other {更低}}
+  ja: {until}には{base}より{way, select, up {高く} other {低く}}なる
+  uk: {way, select, up {зросте} other {знизиться}} станом на {until} порівняно з рівнем на {base}
+
+stated.note_news
+  fr: Une partie de la période peut déjà être écoulée au moment où vous lisez ceci. La variation se mesure à partir du dernier cours de clôture avant l'info.
+  de: Ein Teil des Zeitraums kann schon vorbei sein, wenn Sie dies lesen. Gemessen wird ab dem letzten Schlusskurs vor der Meldung.
+  it: Quando la leggi, parte del periodo della previsione potrebbe essere già passata. La variazione si misura dall'ultima chiusura del mercato prima della notizia.
+  es: Puede que parte del plazo ya haya pasado cuando lo veas. El cambio se mide desde el último cierre del mercado antes de la noticia.
+  nl: Een deel van deze periode kan al voorbij zijn als je dit leest. De verandering telt vanaf de laatste slotstand vóór het nieuws.
+  zh-Hans: 你看到这条预测时，预测时段可能已经过去一部分。涨跌从新闻发布前最后一次收盘价算起。
+  ja: ご覧になった時点で、予想期間の一部がすでに過ぎていることがあります。変化は、ニュースが出る前の最後の終値から測っています。
+  uk: Частина строку прогнозу могла вже минути, поки ви це читаєте. Зміну рахуємо від останнього закриття ринку перед новиною.
+
+stated.note_run
+  fr: Cette prévision suit simplement le sens pris par le marché la plupart du temps sur les {unit, select, tomorrow {jours passés} week {semaines passées} month {mois passés} other {années passées}}. Elle n'indique que le sens, pas l'ampleur du mouvement.
+  de: Die Prognose folgt einfach der Richtung, die der Markt in den meisten {unit, select, tomorrow {vergangenen Tagen} week {vergangenen Wochen} month {vergangenen Monaten} other {vergangenen Jahren}} eingeschlagen hat. Sie sagt nur die Richtung voraus, nicht wie stark sich der Kurs bewegt.
+  it: Questa previsione segue semplicemente la direzione presa dal mercato nella maggior parte {unit, select, tomorrow {dei giorni passati} week {delle settimane passate} month {dei mesi passati} other {degli anni passati}}, periodi della stessa durata. Indica solo la direzione, non di quanto si muoverà.
+  es: Este pronóstico simplemente sigue la dirección que tomó el mercado en la mayoría de {unit, select, tomorrow {los días anteriores} week {las semanas anteriores} month {los meses anteriores} other {los años anteriores}}. Solo indica si subirá o bajará, no cuánto.
+  nl: Deze voorspelling volgt gewoon de richting die de markt in de meeste {unit, select, tomorrow {eerdere dagen} week {eerdere weken} month {eerdere maanden} other {eerdere jaren}} op. Ze voorspelt alleen de richting, niet hoe groot de beweging is.
+  zh-Hans: 这项预测只是沿用过去多数{unit, select, tomorrow {交易日} week {周} month {月份} other {年份}}的涨跌方向，只预测方向，不预测涨跌幅度。
+  ja: この予想は、過去の多くの{unit, select, tomorrow {日} week {週} month {月} other {年}}と同じ方向に動くと見込んだものです。上がるか下がるかだけを予想しており、どれくらい動くかは予想していません。
+  uk: Прогноз просто повторює напрямок, у якому ринок рухався в більшості {unit, select, tomorrow {минулих днів} week {минулих тижнів} month {минулих місяців} other {минулих років}}. Він передбачає лише напрямок, а не розмір зміни.
+
+plain.SPY / ES
+  fr: la Bourse américaine
+  de: der US-Aktienmarkt
+  it: la Borsa americana nel suo complesso
+  es: la bolsa de EE. UU. en su conjunto
+  nl: de Amerikaanse aandelenmarkt
+  zh-Hans: 美国股市整体
+  ja: 米国株全体
+  uk: фондовий ринок США загалом
+
+plain.COMP
+  fr: les valeurs tech américaines
+  de: die Aktien von US-Technologiekonzernen
+  it: le azioni delle aziende tecnologiche americane
+  es: las acciones tecnológicas de EE. UU.
+  nl: aandelen van Amerikaanse techbedrijven
+  zh-Hans: 美国科技股
+  ja: 米国のハイテク株
+  uk: вартість акцій технологічних компаній США
+
+plain.GC / XAU
+  fr: le prix de l'or
+  de: der Goldpreis
+  it: il prezzo dell'oro
+  es: el precio del oro
+  nl: de goudprijs
+  zh-Hans: 金价
+  ja: 金の値段
+  uk: ціна золота
+
+plain.BRN
+  fr: le prix du pétrole
+  de: der Ölpreis
+  it: il prezzo del petrolio
+  es: el precio del petróleo
+  nl: de olieprijs
+  zh-Hans: 油价
+  ja: 原油の値段
+  uk: ціна нафти
+
+plain.UGA
+  fr: le prix de l'essence aux États-Unis
+  de: der Benzinpreis in den USA
+  it: il prezzo della benzina negli Stati Uniti
+  es: el precio de la gasolina en EE. UU.
+  nl: de benzineprijs in de VS
+  zh-Hans: 美国汽油价格
+  ja: 米国のガソリン価格
+  uk: ціна бензину в США
+
+plain.UNG
+  fr: le prix du gaz naturel aux États-Unis
+  de: der Erdgaspreis in den USA
+  it: il prezzo del gas naturale negli Stati Uniti
+  es: el precio del gas natural en EE. UU.
+  nl: de gasprijs in de VS
+  zh-Hans: 美国天然气价格
+  ja: 米国の天然ガス価格
+  uk: ціна природного газу в США
+
+plain.DXY
+  fr: le dollar face aux grandes devises
+  de: der US-Dollar gegenüber anderen wichtigen Währungen
+  it: il valore del dollaro rispetto alle altre grandi valute
+  es: el valor del dólar frente a las grandes monedas
+  nl: de waarde van de dollar tegenover andere grote munten
+  zh-Hans: 美元对主要货币的强弱
+  ja: 主要通貨に対する米ドルの価値
+  uk: курс долара США до інших основних валют
+
+plain.EURUSD
+  fr: l'euro en dollars
+  de: der Euro in US-Dollar
+  it: il valore dell'euro in dollari
+  es: el valor del euro en dólares
+  nl: de koers van de euro in dollars
+  zh-Hans: 欧元兑美元汇率
+  ja: 米ドルで見たユーロの価値
+  uk: курс євро в доларах США
+
+plain.GBPUSD
+  fr: la livre sterling en dollars
+  de: das britische Pfund in US-Dollar
+  it: il valore della sterlina in dollari
+  es: el valor de la libra esterlina en dólares
+  nl: de koers van het Britse pond in dollars
+  zh-Hans: 英镑兑美元汇率
+  ja: 米ドルで見た英ポンドの価値
+  uk: курс британського фунта в доларах США
+
+plain.USDJPY
+  fr: le dollar en yens
+  de: der US-Dollar in japanischen Yen
+  it: il valore del dollaro in yen
+  es: el valor del dólar en yenes
+  nl: de koers van de dollar in Japanse yen
+  zh-Hans: 美元兑日元汇率
+  ja: 円で見た米ドルの価値
+  uk: курс долара США в японських єнах
+
+plain.USDCAD
+  fr: le dollar américain en dollars canadiens
+  de: der US-Dollar in kanadischen Dollar
+  it: il valore del dollaro americano in dollari canadesi
+  es: el valor del dólar estadounidense en dólares canadienses
+  nl: de koers van de dollar in Canadese dollars
+  zh-Hans: 美元兑加元汇率
+  ja: カナダドルで見た米ドルの価値
+  uk: курс долара США в канадських доларах
+
+plain.USDCNY
+  fr: le dollar en yuans
+  de: der US-Dollar in chinesischen Yuan
+  it: il valore del dollaro in yuan
+  es: el valor del dólar en yuanes
+  nl: de koers van de dollar in Chinese yuan
+  zh-Hans: 美元兑人民币汇率
+  ja: 人民元で見た米ドルの価値
+  uk: курс долара США в китайських юанях
+
+plain.USDCHF
+  fr: le dollar en francs suisses
+  de: der US-Dollar in Schweizer Franken
+  it: il valore del dollaro in franchi svizzeri
+  es: el valor del dólar en francos suizos
+  nl: de koers van de dollar in Zwitserse franken
+  zh-Hans: 美元兑瑞士法郎汇率
+  ja: スイスフランで見た米ドルの価値
+  uk: курс долара США у швейцарських франках
+
+plain.UST10Y / ZN
+  fr: le taux auquel l'État américain emprunte à 10 ans
+  de: der Zins für 10-jährige US-Staatsanleihen
+  it: il tasso che gli Stati Uniti pagano per farsi prestare soldi a 10 anni
+  es: el interés que paga el Gobierno de EE. UU. al pedir prestado a 10 años
+  nl: Amerikaanse rente op 10 jaar
+  zh-Hans: 美国政府10年期借款利率
+  ja: 米国政府が10年間お金を借りるときの金利
+  uk: ставка, під яку уряд США позичає гроші на 10 років
+
+plain.UST5Y / ZF
+  fr: le taux auquel l'État américain emprunte à 5 ans
+  de: der Zins für 5-jährige US-Staatsanleihen
+  it: il tasso che gli Stati Uniti pagano per farsi prestare soldi a 5 anni
+  es: el interés que paga el Gobierno de EE. UU. al pedir prestado a 5 años
+  nl: Amerikaanse rente op 5 jaar
+  zh-Hans: 美国政府5年期借款利率
+  ja: 米国政府が5年間お金を借りるときの金利
+  uk: ставка, під яку уряд США позичає гроші на 5 років
+
+plain.UST2Y / ZT
+  fr: le taux auquel l'État américain emprunte à 2 ans
+  de: der Zins für 2-jährige US-Staatsanleihen
+  it: il tasso che gli Stati Uniti pagano per farsi prestare soldi a 2 anni
+  es: el interés que paga el Gobierno de EE. UU. al pedir prestado a 2 años
+  nl: Amerikaanse rente op 2 jaar
+  zh-Hans: 美国政府2年期借款利率
+  ja: 米国政府が2年間お金を借りるときの金利
+  uk: ставка, під яку уряд США позичає гроші на 2 роки
+
+plain.T5YIE
+  fr: Inflation attendue sur 5 ans aux États-Unis
+  de: die erwartete US-Inflation für die nächsten 5 Jahre
+  it: l'inflazione che gli investitori si aspettano nei prossimi 5 anni
+  es: la inflación que esperan los inversores para los próximos 5 años
+  nl: Inflatie in de VS die beleggers de komende 5 jaar verwachten
+  zh-Hans: 投资者对未来5年通胀的预期
+  ja: 投資家が見込む今後5年間の米国のインフレ率
+  uk: інфляція, яку інвестори очікують на найближчі 5 років
+
+plain.VIX
+  fr: l'« indice de la peur » de Wall Street
+  de: das „Angstbarometer“ der US-Börse
+  it: l'indice della paura di Wall Street
+  es: el «índice del miedo» de la bolsa de EE. UU.
+  nl: de angstmeter van de Amerikaanse beurs
+  zh-Hans: 美股恐慌指数
+  ja: 米国株の「恐怖指数」（市場の不安度）
+  uk: «індекс страху» фондового ринку
+
+plain.XLE
+  fr: les valeurs américaines de l'énergie
+  de: die Aktien von US-Energiekonzernen
+  it: le azioni delle aziende energetiche americane
+  es: las acciones de las energéticas de EE. UU.
+  nl: aandelen van Amerikaanse energiebedrijven
+  zh-Hans: 美国能源公司股票
+  ja: 米国のエネルギー企業の株
+  uk: вартість акцій енергетичних компаній США
+
+plain.XLU
+  fr: les valeurs américaines de l'électricité et de l'eau
+  de: die Aktien von US-Strom- und Wasserversorgern
+  it: le azioni delle aziende americane di luce e acqua
+  es: las acciones de las compañías de luz y agua de EE. UU.
+  nl: aandelen van Amerikaanse stroom- en waterbedrijven
+  zh-Hans: 美国水电公用事业股票
+  ja: 米国の電力・水道会社の株
+  uk: вартість акцій компаній США, що постачають електроенергію та воду
+
+plain.ITB
+  fr: les constructeurs de maisons américains en Bourse
+  de: die Aktien von US-Hausbaufirmen
+  it: le azioni dei costruttori di case americani
+  es: las acciones de las constructoras de viviendas de EE. UU.
+  nl: aandelen van Amerikaanse huizenbouwers
+  zh-Hans: 美国房屋建筑公司股票
+  ja: 米国の住宅メーカーの株
+  uk: вартість акцій компаній США, що будують житло
+
+plain.ITA
+  fr: les valeurs américaines de la défense
+  de: die Aktien von US-Rüstungskonzernen
+  it: le azioni delle aziende americane della difesa
+  es: las acciones de las empresas de defensa de EE. UU.
+  nl: aandelen van Amerikaanse defensiebedrijven
+  zh-Hans: 美国国防军工股票
+  ja: 米国の防衛関連企業の株
+  uk: вартість акцій оборонних компаній США
+
+plain.TSX
+  fr: la Bourse canadienne
+  de: der kanadische Aktienmarkt
+  it: la Borsa canadese nel suo complesso
+  es: la bolsa de Canadá en su conjunto
+  nl: de Canadese aandelenmarkt
+  zh-Hans: 加拿大股市整体
+  ja: カナダ株全体
+  uk: фондовий ринок Канади загалом
+
+plain.SHCOMP
+  fr: la Bourse chinoise
+  de: der chinesische Aktienmarkt
+  it: la Borsa cinese nel suo complesso
+  es: la bolsa china en su conjunto
+  nl: de Chinese aandelenmarkt
+  zh-Hans: 中国股市整体
+  ja: 中国株全体
+  uk: фондовий ринок Китаю загалом
+
+plain.SMI
+  fr: la Bourse suisse
+  de: der Schweizer Aktienmarkt
+  it: la Borsa svizzera nel suo complesso
+  es: la bolsa suiza en su conjunto
+  nl: de Zwitserse aandelenmarkt
+  zh-Hans: 瑞士股市整体
+  ja: スイス株全体
+  uk: фондовий ринок Швейцарії загалом
+
+plain.BTC
+  fr: le prix du bitcoin
+  de: der Preis für einen Bitcoin
+  it: il prezzo di un bitcoin
+  es: el precio de un bitcoin
+  nl: de prijs van een bitcoin
+  zh-Hans: 比特币价格
+  ja: ビットコイン（ビットコインの値段）
+  uk: ціна одного біткоїна
+
+plain.ETH
+  fr: le prix de l'ether
+  de: der Preis für einen Ether
+  it: il prezzo di un ether, la moneta di Ethereum
+  es: el precio de un ether (la moneda de Ethereum)
+  nl: de prijs van een ether (de munt van Ethereum)
+  zh-Hans: 以太币价格
+  ja: イーサリアム（イーサの値段）
+  uk: ціна одного ефіру (монети Ethereum)
+
+kind.news
+  fr: Paris rapides sur l'actu
+  de: Schnelle Tipps aus den Nachrichten
+  it: Ipotesi a caldo dalle notizie
+  es: Corazonadas de las noticias
+  nl: Snelle gokjes uit het nieuws
+  zh-Hans: 新闻快猜
+  ja: ニュースから気軽に予想
+  uk: Швидкі здогадки з новин
+
+kind.news.words
+  fr: Des pronostics faits chaque soir à partir de l'actu du jour, juste pour le plaisir.
+  de: Jeden Abend aus den Nachrichten des Tages getippt – ganz einfach zum Spaß.
+  it: Ipotesi fatte ogni sera in base alle notizie del giorno, solo per divertimento.
+  es: Cada tarde hacemos nuestras conjeturas a partir de las noticias del día, solo por diversión.
+  nl: Elke avond doen we een gok op basis van het nieuws van die dag, puur voor de lol.
+  zh-Hans: 每晚根据当天新闻做出的猜测，纯属娱乐。
+  ja: 毎晩その日のニュースをもとに出す、あくまでお楽しみの予想です。
+  uk: Здогадки, які ми робимо щовечора за новинами дня, — суто для розваги.
+
+kind.grounded
+  fr: Pronostics confrontés au passé
+  de: Mit der Vergangenheit abgeglichene Tipps
+  it: Ipotesi verificate sul passato
+  es: Corazonadas contrastadas con el pasado
+  nl: Gokjes getoetst aan het verleden
+  zh-Hans: 经历史验证的猜测
+  ja: 過去と照らし合わせた予想
+  uk: Здогадки, звірені з минулим
+
+kind.grounded.words
+  fr: Basés sur la même actu que les coups de flair, ils tiennent compte en plus de la réaction des marchés après des événements semblables par le passé.
+  de: Beruhen auf denselben Nachrichten wie die schnellen Tipps, berücksichtigen aber zusätzlich, wie sich die Märkte nach ähnlichen Ereignissen früher entwickelt haben.
+  it: Partono dalle stesse notizie delle ipotesi veloci, ma tengono conto anche di come si sono mossi i mercati dopo eventi simili in passato.
+  es: Parten de las mismas noticias que las corazonadas, pero además tienen en cuenta cómo se movieron los mercados tras hechos parecidos en el pasado.
+  nl: Hetzelfde nieuws als bij de snelle gokjes, maar nu kijken we ook hoe markten na vergelijkbare gebeurtenissen bewogen.
+  zh-Hans: 依据与快猜相同的新闻，并参考过去类似事件发生后市场的走势。
+  ja: 気軽な予想と同じニュースをもとに、過去に似た出来事のあと市場がどう動いたかも踏まえた予想です。
+  uk: Спираються на ті самі новини, що й швидкі здогадки, але враховують, як ринки рухалися після схожих подій у минулому.
+
+kind.long_run
+  fr: Prévisions à long terme
+  de: Langfristige Prognosen
+  it: Previsioni a lungo termine
+  es: Pronósticos a largo plazo
+  nl: Voorspellingen voor de lange termijn
+  zh-Hans: 长期预测
+  ja: 長期の予想
+  uk: Довгострокові прогнози
+
+kind.long_run.words
+  fr: Testées sur de nombreuses années de données avant d'être publiées, ces prévisions ont tenu la route.
+  de: Diese Prognosen wurden vor ihrer Veröffentlichung an Daten aus vielen Jahren getestet und haben sich bewährt.
+  it: Previsioni messe alla prova su molti anni di dati passati prima di essere pubblicate, e che hanno superato la prova.
+  es: Antes de publicarlos, los pusimos a prueba con muchos años de datos pasados y aguantaron bien.
+  nl: Deze voorspellingen zijn vóór publicatie getest op vele jaren aan oude gegevens, en ze hielden stand.
+  zh-Hans: 这些预测在发布前已用多年历史数据检验过，结果站得住。
+  ja: 公開する前に何年分もの過去データで試し、通用すると確かめた予想です。
+  uk: Ці прогнози ще до публікації перевірили на даних за багато років — і вони себе виправдали.
+
+kind.food
+  fr: Prix de l'alimentation
+  de: Lebensmittelpreise
+  it: Prezzi del cibo
+  es: Precios de los alimentos
+  nl: Voedselprijzen
+  zh-Hans: 食品价格预测
+  ja: 食品価格の予想
+  uk: Ціни на продукти
+
+kind.food.words
+  fr: Les prix alimentaires prévus à un an, uniquement pour les produits dont l'évolution passée s'est révélée fiable.
+  de: Prognosen für Lebensmittelpreise ein Jahr im Voraus – nur für Lebensmittel, deren Preise sich in der Vergangenheit als verlässlich vorhersagbar erwiesen haben.
+  it: Previsioni sui prezzi degli alimenti a un anno, solo per quelli il cui andamento passato si è dimostrato affidabile.
+  es: Pronósticos del precio de los alimentos a un año vista, solo para aquellos cuyos precios han seguido pautas fiables en el pasado.
+  nl: Voorspellingen van voedselprijzen een jaar vooruit, alleen voor producten waarvan de prijs in het verleden een betrouwbaar patroon liet zien.
+  zh-Hans: 预测一年后的食品价格，只针对过去价格规律可靠的食品。
+  ja: 過去の値動きのパターンが信頼できると確かめられた食品に限り、翌年の価格を予想します。
+  uk: Прогнози цін на продукти на рік уперед — лише для тих продуктів, ціни яких у минулому змінювалися передбачувано.
+
+kind.report_day
+  fr: Pronostics des jours de publication
+  de: Prognosen an Berichtstagen
+  it: Previsioni nei giorni dei dati ufficiali
+  es: Predicciones en días de informe
+  nl: Voorspellingen op rapportdagen
+  zh-Hans: 报告日预测
+  ja: 発表日の予想
+  uk: Прогнози в дні економічної статистики
+
+kind.report_day.words
+  fr: Des pronostics sur un marché faits le jour où paraît un rapport annoncé à l'avance (inflation, emploi…) et vérifiés à la clôture le soir même : les deux graphiques montrent donc les mêmes jours.
+  de: Prognosen zu einem Markt am Tag eines angekündigten Berichts, etwa zu Inflation oder Arbeitsmarkt; jede wird zum Börsenschluss desselben Tages überprüft, deshalb zeigen beide Diagramme hier dieselben Tage.
+  it: Previsioni su un mercato fatte il giorno in cui esce un dato annunciato in anticipo (per esempio inflazione o occupazione) e verificate alla chiusura di quello stesso giorno: per questo i due grafici mostrano gli stessi giorni.
+  es: Predicciones sobre un mercado hechas el día en que sale un informe anunciado de antemano (como los datos de inflación o de empleo) y comprobadas al cierre de ese mismo día; por eso los dos gráficos de este tipo muestran los mismos días.
+  nl: Voorspellingen over een markt op de dag dat vooraf aangekondigde cijfers uitkomen (zoals inflatie- of banencijfers), gecontroleerd bij het slot van diezelfde dag; daarom tonen beide grafieken voor deze soort precies dezelfde dagen.
+  zh-Hans: 在通胀、就业等提前公布日程的报告发布当天对市场做出的预测，并在当天收盘时核对，因此这一类的两张图日期完全相同。
+  ja: 物価や雇用統計など、発表日が前もって決まっている指標の発表当日に出す相場の予想で、その日の取引終了時に答え合わせをするため、この種類の両方のグラフには同じ日付が並びます。
+  uk: Прогнози для ринку, зроблені в день виходу заздалегідь оголошеного звіту (наприклад, про інфляцію чи зайнятість); кожен перевіряють на закритті торгів того ж дня, тому обидва графіки цього типу показують однакові дні.
+
+chart.head
+  fr: Jour après jour
+  de: Tag für Tag
+  it: Giorno per giorno
+  es: Día a día
+  nl: Dag voor dag
+  zh-Hans: 每日结果
+  ja: 日ごとの結果
+  uk: День за днем
+
+chart.intro
+  fr: Ces graphiques montrent, jour par jour, comment s'en sort chaque type de pronostic. Le premier les classe selon le jour où ils ont été faits, le second selon le jour où leur résultat a été connu. Les types ne sont jamais mélangés : les coups de flair sont comptés à part des prévisions testées. Les dates n'indiquent que le jour et le mois. Les chiffres exacts figurent dans un tableau sous chaque graphique.
+  de: Hier sehen Sie Tag für Tag, wie gut jede Art von Prognose abschneidet. Das erste Diagramm ordnet die Prognosen einer Art nach dem Tag, an dem sie abgegeben wurden. Das zweite ordnet dieselben Prognosen nach dem Tag, an dem ihr Ergebnis feststand. Verschiedene Arten werden nie zusammengerechnet: Spontane Tipps werden getrennt von geprüften Prognosen bewertet. Die Diagramme zeigen nur Tag und Monat. Die genauen Zahlen finden Sie jeweils in einer Tabelle unter dem Diagramm.
+  it: Questi grafici mostrano, giorno per giorno, come stanno andando i pronostici di ciascun tipo. Il primo grafico raggruppa i pronostici di un tipo in base al giorno in cui sono stati fatti; il secondo raggruppa gli stessi pronostici in base al giorno in cui se ne è saputo l'esito. I tipi diversi non vengono mai sommati: le ipotesi a caldo hanno un punteggio a parte rispetto alle previsioni messe alla prova. Nei grafici le date riportano solo mese e giorno, con il mese indicato prima del giorno. I valori esatti si trovano nella tabella sotto ogni grafico.
+  es: Estos gráficos muestran, día a día, cómo le va a cada tipo de predicción. El primero agrupa las predicciones de un tipo según el día en que se hicieron; el segundo agrupa esas mismas predicciones según el día en que se supo el resultado. Nunca mezclamos tipos distintos: las corazonadas se puntúan aparte de los pronósticos contrastados. Las fechas aparecen solo con día y mes. Debajo de cada gráfico tienes una tabla con las cifras exactas.
+  nl: Deze grafieken laten per dag zien hoe elk soort voorspelling het doet. De eerste grafiek deelt de voorspellingen in op de dag waarop ze zijn gedaan. De tweede toont dezelfde voorspellingen, maar dan ingedeeld op de dag waarop de uitkomst bekend werd. Verschillende soorten worden nooit bij elkaar opgeteld: losse gokjes krijgen een eigen score, los van de geteste voorspellingen. Bij de datums in de grafieken staan alleen de maand en de dag, met de maand voorop. De precieze cijfers vind je in de tabel onder elke grafiek.
+  zh-Hans: 下面的图表按天展示每类预测的表现。第一张图把同一类预测按做出预测的日期归组，第二张图则把这些预测按结果揭晓的日期归组。不同类别的预测从不合并计算：随口的猜测和经过检验的预测分开计分。图表上的日期只显示月和日，月份在前，日子在后。每张图下方的表格列出了具体数字。
+  ja: これらのグラフでは、予想の種類ごとに日々の成績をご覧いただけます。最初のグラフは予想を出した日ごとに、もう一方のグラフは同じ予想を結果が分かった日ごとにまとめています。異なる種類の予想を合算することはなく、気軽な予想は検証を重ねた予測とは別に採点しています。グラフの日付は月と日のみで表示しています。正確な数値は各グラフの下の表でご確認ください。
+  uk: Графіки показують, як справджується кожен вид прогнозів день за днем. На першому графіку прогнози одного виду згруповано за днем, коли їх зробили, а на другому ті самі прогнози згруповано за днем, коли став відомий результат. Різні види ніколи не змішуються: прості здогадки оцінюються окремо від перевірених прогнозів. Дати на графіках подано без року: спершу місяць, потім день. Точні цифри є в таблиці під кожним графіком.
+
+chart.switch
+  fr: Type de pronostic
+  de: Art der Prognose
+  it: Tipo di previsione
+  es: Tipo de predicción
+  nl: Soort voorspelling
+  zh-Hans: 预测类型
+  ja: 予想の種類
+  uk: Тип прогнозу
+
+chart.none_yet
+  fr: Aucun pour l'instant.
+  de: Bisher gibt es hier noch keine Prognosen.
+  it: Per ora non ce ne sono.
+  es: Todavía no hay ninguna.
+  nl: Nog geen voorspellingen.
+  zh-Hans: 暂无预测。
+  ja: まだ予想はありません。
+  uk: Поки що прогнозів немає.
+
+chart.by_made
+  fr: Selon le jour où le pronostic a été fait
+  de: Nach dem Tag, an dem die Prognose abgegeben wurde
+  it: Per giorno in cui sono state fatte
+  es: Predicciones agrupadas por el día en que se hicieron
+  nl: Per dag waarop de voorspellingen zijn gedaan
+  zh-Hans: 按预测做出的日期分组
+  ja: 予想を出した日ごと
+  uk: За датою, коли прогноз зробили
+
+chart.came_true
+  fr: réalisés
+  de: eingetroffen
+  it: azzeccate
+  es: acertadas
+  nl: uitgekomen
+  zh-Hans: 猜中
+  ja: 当たり
+  uk: справдилися
+
+chart.did_not
+  fr: ratés
+  de: nicht eingetroffen
+  it: sbagliate
+  es: falladas
+  nl: niet uitgekomen
+  zh-Hans: 未中
+  ja: 外れ
+  uk: не справдилися
+
+chart.waiting
+  fr: en attente
+  de: Ergebnis steht noch aus
+  it: in attesa
+  es: pendientes
+  nl: nog open
+  zh-Hans: 待揭晓
+  ja: 結果待ち
+  uk: чекають на результат
+
+chart.aria_made
+  fr: {kind}, classés selon le jour où ils ont été faits
+  de: {kind}, nach Tag der Abgabe geordnet
+  it: {kind}: previsioni raggruppate per giorno in cui sono state fatte
+  es: {kind}: predicciones agrupadas por el día en que se hicieron
+  nl: {kind}: voorspellingen per dag waarop ze zijn gedaan
+  zh-Hans: {kind}：按预测做出的日期分组
+  ja: {kind}：予想を出した日ごとのグラフ
+  uk: {kind}: прогнози за датою, коли їх зробили
+
+chart.aria_known
+  fr: {kind}, classés selon le jour où leur résultat a été connu
+  de: {kind}, nach Tag des Ergebnisses geordnet
+  it: {kind}: previsioni raggruppate per giorno in cui si è saputo l'esito
+  es: {kind}: predicciones agrupadas por el día en que se supo el resultado
+  nl: {kind}: voorspellingen per dag waarop de uitkomst bekend werd
+  zh-Hans: {kind}：按结果揭晓的日期分组
+  ja: {kind}：結果が出た日ごとのグラフ
+  uk: {kind}: прогнози за датою, коли став відомий результат
+
+chart.bar_tip
+  fr: {day} · réalisés : {right} · ratés : {wrong} · en attente : {waiting}
+  de: {day}: {right} eingetroffen, {wrong} nicht eingetroffen, {waiting} noch offen
+  it: {day}: {right} azzeccate, {wrong} sbagliate, {waiting} in attesa
+  es: {day}: {right} acertadas, {wrong} falladas, {waiting} pendientes
+  nl: {day}: {right} uitgekomen, {wrong} niet uitgekomen, {waiting} nog open
+  zh-Hans: {day}：猜中 {right} 条，未中 {wrong} 条，待揭晓 {waiting} 条
+  ja: {day}：当たり {right}件、外れ {wrong}件、結果待ち {waiting}件
+  uk: {day}: справдилися — {right}, не справдилися — {wrong}, чекають — {waiting}
+
+chart.voided
+  fr: {n, plural, one {# pronostic n'a pas pu être jugé équitablement et n'est pas compté.} many {# pronostics n'ont pas pu être jugés équitablement et ne sont pas comptés.} other {# pronostics n'ont pas pu être jugés équitablement et ne sont pas comptés.}}
+  de: {n, plural, one {# Prognose ließ sich nicht fair bewerten und wird nicht mitgezählt.} other {# Prognosen ließen sich nicht fair bewerten und werden nicht mitgezählt.}}
+  it: {n, plural, one {# previsione non si è potuta valutare in modo equo e non viene conteggiata.} many {# previsioni non si sono potute valutare in modo equo e non vengono conteggiate.} other {# previsioni non si sono potute valutare in modo equo e non vengono conteggiate.}}
+  es: {n, plural, one {# predicción no se pudo valorar de forma justa y no se cuenta.} many {# de predicciones no se pudieron valorar de forma justa y no se cuentan.} other {# predicciones no se pudieron valorar de forma justa y no se cuentan.}}
+  nl: {n, plural, one {# voorspelling kon niet eerlijk worden beoordeeld en telt niet mee.} other {# voorspellingen konden niet eerlijk worden beoordeeld en tellen niet mee.}}
+  zh-Hans: {n, plural, other {另有 # 条预测无法公平评判，未计入统计。}}
+  ja: {n, plural, other {#件は公平に判定できないため、集計に含めていません。}}
+  uk: {n, plural, one {# прогноз не вдалося справедливо оцінити, тому його не враховано.} few {# прогнози не вдалося справедливо оцінити, тому їх не враховано.} many {# прогнозів не вдалося справедливо оцінити, тому їх не враховано.} other {# прогнозу не вдалося справедливо оцінити, тому їх не враховано.}}
+
+chart.table
+  fr: Voir les chiffres
+  de: Zahlen als Tabelle anzeigen
+  it: Mostra i dati in tabella
+  es: Ver en tabla
+  nl: Bekijk de cijfers in een tabel
+  zh-Hans: 查看数据表
+  ja: 表で見る
+  uk: Показати цифри таблицею
+
+chart.made
+  fr: Fait le
+  de: Abgegeben am
+  it: Fatte il
+  es: Fecha de la predicción
+  nl: Gedaan op
+  zh-Hans: 预测日期
+  ja: 予想した日
+  uk: Дата прогнозу
+
+chart.came_true_head
+  fr: Réalisés
+  de: Eingetroffen
+  it: Azzeccate
+  es: Acertadas
+  nl: Uitgekomen
+  zh-Hans: 猜中
+  ja: 当たり
+  uk: Справдилися
+
+chart.did_not_head
+  fr: Ratés
+  de: Nicht eingetroffen
+  it: Sbagliate
+  es: Falladas
+  nl: Niet uitgekomen
+  zh-Hans: 未中
+  ja: 外れ
+  uk: Не справдилися
+
+chart.waiting_head
+  fr: En attente
+  de: Noch offen
+  it: In attesa
+  es: Pendientes
+  nl: Nog open
+  zh-Hans: 待揭晓
+  ja: 結果待ち
+  uk: Чекають
+
+chart.known_none
+  fr: <b>Selon le jour du résultat :</b> aucun résultat connu pour l'instant.
+  de: <b>Nach dem Tag des Ergebnisses:</b> Bisher steht noch kein Ergebnis fest.
+  it: <b>Per giorno dell'esito:</b> ancora nessun esito.
+  es: <b>Por día del resultado:</b> todavía no se conoce ningún resultado.
+  nl: <b>Per dag waarop de uitkomst bekend werd:</b> nog geen uitkomsten bekend.
+  zh-Hans: <b>按结果揭晓日期：</b>目前还没有揭晓的结果。
+  ja: <b>結果が出た日ごと：</b>まだ結果は出ていません。
+  uk: <b>За датою, коли став відомий результат:</b> поки що результатів немає.
+
+chart.by_known
+  fr: <b>Selon le jour du résultat :</b> part des pronostics réalisés.
+  de: <b>Nach dem Tag des Ergebnisses:</b> Das Diagramm zeigt, welcher Anteil eingetroffen ist.
+  it: <b>Per giorno dell'esito:</b> quota di previsioni azzeccate.
+  es: <b>Por día del resultado:</b> qué parte de las predicciones acertó.
+  nl: <b>Per dag waarop de uitkomst bekend werd:</b> welk deel is uitgekomen.
+  zh-Hans: <b>按结果揭晓日期：</b>图中显示猜中的比例。
+  ja: <b>結果が出た日ごと：</b>当たった割合を表示しています。
+  uk: <b>За датою, коли став відомий результат:</b> яка частка прогнозів справдилася.
+
+chart.share_day
+  fr: réussite du jour
+  de: Anteil richtig an diesem Tag
+  it: quota di previsioni giuste quel giorno
+  es: aciertos del día
+  nl: deel goed op die dag
+  zh-Hans: 当日猜中率
+  ja: その日の的中率
+  uk: частка вдалих за день
+
+chart.share_so_far
+  fr: réussite cumulée
+  de: Anteil richtig bis heute
+  it: quota di previsioni giuste finora
+  es: aciertos acumulados
+  nl: deel goed tot nu toe
+  zh-Hans: 累计猜中率
+  ja: 累計の的中率
+  uk: частка вдалих за весь час до цього дня
+
+chart.percent
+  fr: {v} %
+  de: {v} %
+  it: {v}%
+  es: {v} %
+  nl: {v}%
+  zh-Hans: {v}%
+  ja: {v}%
+  uk: {v} %
+
+chart.dot_tip
+  fr: {day} · ce jour-là : {right} réalisés sur {decided} · cumul : {so_far} sur {total}
+  de: {day}: {right} von {decided} eingetroffen; bisher insgesamt {so_far} von {total}
+  it: {day}: {right} azzeccate su {decided}; finora {so_far} su {total}
+  es: {day}: {right} de {decided} acertadas ese día; en total, {so_far} de {total}
+  nl: {day}: {right} van {decided} uitgekomen; tot nu toe {so_far} van {total}
+  zh-Hans: {day}：当日揭晓 {decided} 条，猜中 {right} 条；累计揭晓 {total} 条，猜中 {so_far} 条
+  ja: {day}：この日は{decided}件中{right}件が的中（累計 {total}件中{so_far}件）
+  uk: {day}: справдилися {right} з {decided}; загалом {so_far} з {total}
+
+chart.few
+  fr: Peu de pronostics ont été vérifiés jusqu'ici, le graphique est donc encore bien vide.
+  de: Bisher wurden erst wenige Prognosen überprüft, deshalb zeigt das Diagramm noch nicht viel.
+  it: Finora sono state verificate poche previsioni, quindi il grafico è ancora quasi vuoto.
+  es: Por ahora se han comprobado pocas predicciones, así que el gráfico aún muestra poco.
+  nl: Er zijn pas weinig voorspellingen gecontroleerd, dus er staat nog weinig in deze grafiek.
+  zh-Hans: 目前核对过的预测还很少，所以图表内容不多。
+  ja: 答え合わせが済んだ予想はまだ少ないため、グラフにはあまり表示されていません。
+  uk: Поки що перевірено лише кілька прогнозів, тому на графіку мало даних.
+
+chart.of
+  fr: {right} sur {total}
+  de: {right} von {total}
+  it: {right} su {total}
+  es: {right} de {total}
+  nl: {right} van {total}
+  zh-Hans: {right}/{total}
+  ja: {right}/{total}
+  uk: {right} з {total}
+
+chart.known
+  fr: Connu le
+  de: Ergebnis am
+  it: Esito il
+  es: Fecha del resultado
+  nl: Bekend op
+  zh-Hans: 揭晓日期
+  ja: 結果が出た日
+  uk: Дата результату
+
+chart.right_day
+  fr: Réalisés ce jour
+  de: Richtig an diesem Tag
+  it: Azzeccate nel giorno
+  es: Aciertos del día
+  nl: Goed die dag
+  zh-Hans: 当日猜中
+  ja: その日の当たり
+  uk: Вдалих за день
+
+chart.right_so_far
+  fr: Réalisés au total
+  de: Richtig bis dahin
+  it: Azzeccate finora
+  es: Aciertos acumulados
+  nl: Goed tot nu toe
+  zh-Hans: 累计猜中
+  ja: 累計の当たり
+  uk: Вдалих загалом
+
+card.went_this_way
+  fr: 📊 Allé dans ce sens {right} fois sur {called} ({unit, select, cases {cas passés} tomorrow {jours passés} week {semaines passées} month {mois passés} other {années passées}})
+  de: 📊 In {right} von {called} {unit, select, cases {früheren Fällen} tomorrow {vergangenen Tagen} week {vergangenen Wochen} month {vergangenen Monaten} other {vergangenen Jahren}} ging es in diese Richtung
+  it: 📊 Stessa direzione in {right} su {called} {unit, select, cases {casi passati} tomorrow {giorni passati} week {settimane passate} month {mesi passati} other {anni passati}}
+  es: 📊 Se movió en esta dirección en {right} de {called} {unit, select, cases {casos anteriores} tomorrow {días anteriores} week {semanas anteriores} month {meses anteriores} other {años anteriores}}
+  nl: 📊 In {right} van de {called} {unit, select, cases {vergelijkbare gevallen} tomorrow {eerdere dagen} week {eerdere weken} month {eerdere maanden} other {eerdere jaren}} ging de markt deze kant op
+  zh-Hans: 📊 {unit, select, cases {过去类似事件} tomorrow {过去的交易日} week {过去的周} month {过去的月份} other {过去的年份}}中，{called} 次里有 {right} 次按这个方向走
+  ja: 📊 {unit, select, cases {過去の似た事例{called}件中{right}件} tomorrow {過去{called}日中{right}日} week {過去{called}週中{right}週} month {過去{called}か月中{right}か月} other {過去{called}年中{right}年}}でこの方向に動きました
+  uk: 📊 Ринок рухався в цей бік у {right} з {called} {unit, select, cases {схожих випадків у минулому} tomorrow {минулих днів} week {минулих тижнів} month {минулих місяців} other {минулих років}}
+
+==============================================================================
+8. The tests
+==============================================================================
+
+uv run pytest: see the pull request's CI; locally the full suite, ruff and mypy pass.
+The width check (tests/test_predicts.py -k each_language) now renders every kind's charts
+on Stats; its probe skips SVG, which scales with its drawing (the axis labels' text boxes
+read wider than their boxes).

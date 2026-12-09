@@ -3,7 +3,11 @@ then checked (part 1 by code, part 3 by two fresh readers). Usage:
   write_catalogs.py sheets OUT            one call: a fact sheet per English string
   write_catalogs.py write OUT LANG...     one call per language: its catalog from the sheets
   write_catalogs.py check OUT LANG...     part 1, then part 3's two calls per language
-Every model answer is saved in OUT; nothing is written into the repository."""
+  write_catalogs.py filled OUT LANG...    part 2: each template filled with sample facts, one
+                                          reader call per language, its form compared
+Every model answer is saved in OUT; nothing is written into the repository. Row 2a: with
+OUT/keys.json (a list of keys), only those keys are sheeted, written and read, and each
+language's file in OUT is its catalog in the repository with them merged in."""
 
 import json
 import re
@@ -24,13 +28,15 @@ NAMES = {
     "uk": ("Ukrainian", "Українська"),
 }
 SKIP = {"lang.name", "check.number_words"}
+SUBSET: list[str] = []
 PAGE = (
     "The strings belong to a free public web page, FortuneTeller predicts, for readers with no "
     "financial education. It shows which way markets usually go and the makers' own guesses from "
     "the news, each checked when its time is up; it is for fun, not financial advice. Its parts: "
     "a header; region chips; four tabs (Today, History, Stats, Studies); forecast cards (a "
     "market's name, a badge saying higher or lower by a date, a countdown, the record behind "
-    "it); a history of every guess by day or by market; the stats of each kind of forecast."
+    "it); a history of every guess by day or by market; the stats of each kind of forecast, "
+    "with two day-by-day charts per kind, their tooltips and tables."
 )
 WRITE = """You write the {name} version of a web page's interface, as a native {name} product
 writer would, for {name}-speaking readers. {page}
@@ -86,6 +92,89 @@ missing or added point is not. Answer with one JSON object and nothing else:
 
 {pairs}
 """
+# Row 2a's part 2: each template with numbers, filled as the page fills it, and the facts a reader
+# must find in it: the numbers, the dates (a day or a month), the way and the kind of span; a chart's
+# count of forecasts may be read as one of cases.
+FILLS = [
+    (
+        "stated.outcome_news",
+        {"way": "up", "until": "@day 2026-12-15", "what": "@plain.UGA"},
+        {"numbers": [], "dates": ["2026-12-15"], "way": "up", "span": "none"},
+    ),
+    (
+        "stated.outcome_run",
+        {"way": "down", "until": "@day 2027-01-07", "base": "@day 2026-12-09"},
+        {"numbers": [], "dates": ["2026-12-09", "2027-01-07"], "way": "down", "span": "none"},
+    ),
+    (
+        "stated.outcome_home",
+        {"way": "up", "until": "@month 2027-09-01", "base": "@month 2026-09-01"},
+        {"numbers": [], "dates": ["2026-09", "2027-09"], "way": "up", "span": "none"},
+    ),
+    (
+        "card.went_this_way",
+        {"right": 402, "called": 666, "unit": "month"},
+        {"numbers": [402, 666], "dates": [], "way": "none", "span": "months"},
+    ),
+    (
+        "card.went_this_way",
+        {"right": 20, "called": 31, "unit": "cases"},
+        {"numbers": [20, 31], "dates": [], "way": "none", "span": "cases"},
+    ),
+    (
+        "stated.note_run",
+        {"unit": "week"},
+        {"numbers": [], "dates": [], "way": "none", "span": "weeks"},
+    ),
+    (
+        "chart.bar_tip",
+        {"day": "2026-11-23", "right": 3, "wrong": 2, "waiting": 1},
+        {"numbers": [1, 2, 3], "dates": ["2026-11-23"], "way": "none", "span": "none"},
+    ),
+    (
+        "chart.dot_tip",
+        {"day": "2026-11-30", "right": 1, "decided": 2, "so_far": 4, "total": 7},
+        {"numbers": [1, 2, 4, 7], "dates": ["2026-11-30"], "way": "none", "span": "none"},
+    ),
+    ("chart.voided", {"n": 1}, {"numbers": [1], "dates": [], "way": "none", "span": "none"}),
+    ("chart.voided", {"n": 3}, {"numbers": [3], "dates": [], "way": "none", "span": "none"}),
+    (
+        "chart.of",
+        {"right": 2, "total": 5},
+        {"numbers": [2, 5], "dates": [], "way": "none", "span": "none"},
+    ),
+    ("chart.percent", {"v": 50}, {"numbers": [50], "dates": [], "way": "none", "span": "none"}),
+]
+FORM = """Each text below is a line from a {name} web page about markets. For each id, fill a form
+from the text alone, in English: "numbers", every number written in it (as numbers, a date's
+parts not included); "dates", every date in it as YYYY-MM-DD, or YYYY-MM when it names only a
+month; "way", "up" if it says something is or goes higher, "down" if lower, else "none"; "span",
+what its count is of: "cases", "days", "weeks", "months", "years", or "none". Answer with one JSON
+object and nothing else: {{"id": {{"numbers": [...], "dates": [...], "way": "...", "span": "..."}}, ...}}.
+
+{texts}
+"""
+
+
+def filled(lang: str, cat: dict[str, object]) -> list[str]:
+    """The FILLS templates in ``lang``, filled by the page's own formatter in node."""
+    import subprocess
+
+    page = (Path(cli.__file__).parent / "predicts.html").read_text()
+    logic = page[page.index("// logic:start") : page.index("// logic:end")]
+    script = (
+        f"globalThis.CATALOGS = {json.dumps({'en': EN, lang: cat})};\n{logic}\nLANG = {json.dumps(lang)};\n"
+        "const at = (iso) => new Date(iso + 'T00:00:00Z');\n"
+        "const day = (iso) => at(iso).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });\n"
+        "const month = (iso) => at(iso).toLocaleDateString(locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });\n"
+        "const arg = (v) => typeof v !== 'string' || !v.startsWith('@') ? v : v.startsWith('@day ') ? day(v.slice(5)) : v.startsWith('@month ') ? month(v.slice(7)) : say(v.slice(1));\n"
+        f"const fills = {json.dumps([[k, a] for k, a, _ in FILLS])};\n"
+        "process.stdout.write(JSON.stringify(fills.map(([k, a]) => say(k, Object.fromEntries(Object.entries(a).map(([n, v]) => [n, arg(v)]))))));"
+    )
+    done = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, check=True)
+    return json.loads(done.stdout)
+
+
 CATS = {
     "fr": "one, many, other",
     "de": "one, other",
@@ -104,7 +193,7 @@ def answer_json(text: str) -> dict[str, object]:
 
 
 def keys() -> list[str]:
-    return [k for k in EN if k not in SKIP]
+    return SUBSET or [k for k in EN if k not in SKIP]
 
 
 def tags(msg: str) -> list[str]:
@@ -142,7 +231,7 @@ def part1(lang: str, cat: dict[str, object]) -> list[str]:
                 bad.append(f"{lang} {k}: selector {value[:-2]} differs")
         if len(re.findall(r"https?://", msg)) != len(re.findall(r"https?://", en)):
             bad.append(f"{lang} {k}: links differ")
-    extra = set(cat) - set(keys())
+    extra = set() if SUBSET else set(cat) - set(keys())
     if extra:
         bad.append(f"{lang}: keys not in English {sorted(extra)}")
     return bad
@@ -151,6 +240,8 @@ def part1(lang: str, cat: dict[str, object]) -> list[str]:
 def main() -> None:
     step, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
+    if (out / "keys.json").exists():
+        SUBSET.extend(json.loads((out / "keys.json").read_text()))
     if step == "sheets":
         strings = json.dumps({k: EN[k] for k in keys()}, ensure_ascii=False, indent=1)
         text = cli._run_model(SHEETS.format(page=PAGE, strings=strings), web=False)
@@ -162,7 +253,7 @@ def main() -> None:
         return
     sheets = json.loads((out / "sheets.json").read_text())
     for lang in sys.argv[3:]:
-        name, own = NAMES[lang]
+        name, own = NAMES.get(lang, ("English", "English"))
         if step == "write":
             prompt = WRITE.format(
                 name=name,
@@ -172,7 +263,14 @@ def main() -> None:
             )
             text = cli._run_model(prompt, web=False)
             (out / f"{lang}.raw.txt").write_text(text)
-            cat = {"lang.name": own, **answer_json(text), "check.number_words": []}
+            if SUBSET:
+                cat = json.loads(
+                    (Path(cli.__file__).parent / "catalog" / f"{lang}.json").read_text()
+                )
+                got = answer_json(text)
+                cat.update({k: got[k] for k in SUBSET if k in got})
+            else:
+                cat = {"lang.name": own, **answer_json(text), "check.number_words": []}
             (out / f"{lang}.json").write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n")
             print(f"{lang}: written, part 1 {len(part1(lang, cat))} problems")
         elif step == "rewrite":
@@ -195,6 +293,37 @@ def main() -> None:
             (out / f"{lang}.json").write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n")
             print(f"{lang}: rewrote {keys_now}; part 1 {part1(lang, cat)}")
             break
+        elif step == "filled":
+            cat = json.loads((out / f"{lang}.json").read_text())
+            texts = filled(lang, cat)
+            form = answer_json(
+                cli._run_model(
+                    FORM.format(
+                        name=name,
+                        texts="\n".join(f"{i}: {text}" for i, text in enumerate(texts)),
+                    ),
+                    web=False,
+                )
+            )
+            bad = []
+            for i, ((key, _, want), text) in enumerate(zip(FILLS, texts)):
+                got = form.get(str(i)) or {}
+                seen = {
+                    "numbers": sorted(int(float(n)) for n in got.get("numbers", [])),
+                    "dates": sorted(got.get("dates", [])),
+                    "way": got.get("way"),
+                    "span": got.get("span"),
+                }
+                spans = [want["span"], "cases"] if key.startswith("chart.") else [want["span"]]
+                sure = {**want, "numbers": sorted(want["numbers"]), "dates": sorted(want["dates"])}
+                if {**seen, "span": ""} != {**sure, "span": ""} or seen["span"] not in spans:
+                    bad.append(f"{key} {i}: {text!r} read as {seen}")
+            (out / f"{lang}.filled.json").write_text(
+                json.dumps({"texts": texts, "form": form, "bad": bad}, ensure_ascii=False, indent=1)
+            )
+            print(f"{lang}: part 2 {len(FILLS) - len(bad)} of {len(FILLS)} read as filled")
+            for b in bad:
+                print("   ", b)
         elif step == "check":
             cat = json.loads((out / f"{lang}.json").read_text())
             bad = part1(lang, cat)
