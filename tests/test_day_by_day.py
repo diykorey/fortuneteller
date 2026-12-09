@@ -1,5 +1,7 @@
 """Step 66, day by day (docs/steps/day-by-day.md): each kind counted by the day made and decided."""
 
+from html import escape
+
 import fortuneteller.__main__ as cli
 
 
@@ -39,19 +41,19 @@ def test_each_day_s_bar_and_points_count_that_day_s_rows() -> None:
 
 def test_a_kind_with_no_rows_says_none_yet_and_draws_no_chart() -> None:
     # given a kind with no rows, and one with rows but none decided
-    empty = cli.day_charts("Food basket", [])
-    waiting = cli.day_charts("Stated forecasts", [_row("2026-11-23", "2026-12-23", "")])
+    empty = cli.day_charts("food", [])
+    waiting = cli.day_charts("long_run", [_row("2026-11-23", "2026-12-23", "")])
 
     # then the first says so with no chart, and the second draws only its bars
-    assert "None yet." in empty and "<svg" not in empty
-    assert waiting.count("<svg") == 1 and "none known yet" in waiting
+    assert "data-t='chart.none_yet'" in empty and "<svg" not in empty
+    assert waiting.count("<svg") == 1 and "data-t-html='chart.known_none'" in waiting
 
 
 def test_the_section_has_a_switch_button_and_charts_per_kind() -> None:
     # given two kinds with a decided row each
     kinds = [
-        ("News guesses", [_row("2026-11-23", "2026-11-30", "came true")]),
-        ("Live calls", [_row("2026-10-15", "2026-10-15", "did not")]),
+        ("news", [_row("2026-11-23", "2026-11-30", "came true")]),
+        ("report_day", [_row("2026-10-15", "2026-10-15", "did not")]),
     ]
 
     # when the section is written
@@ -59,4 +61,5 @@ def test_the_section_has_a_switch_button_and_charts_per_kind() -> None:
 
     # then each kind has a button and two charts, and the point's counts are on hover
     assert html.count("<button") == 2 and html.count("<svg") == 4
-    assert "1 of 1 came true that day; 1 of 1 so far" in html
+    tip = '{"day": "2026-11-30", "right": 1, "decided": 1, "so_far": 1, "total": 1}'
+    assert f"data-t='chart.dot_tip' data-t-args='{escape(tip)}'" in html

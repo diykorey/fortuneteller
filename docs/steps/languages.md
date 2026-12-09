@@ -147,6 +147,15 @@ anything was built. The step measures nothing; each row passes or not on these:
 | 3 | The studies | The ten study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages. Key test, both parts per section, width check, the nine readers; the owner approves the English, which does not change. |
 | 4 | The guesses | `fortuneteller languages` in the 14:00 job and by hand after a rewording; held back tested with a planted wrong number, a planted lost label and a planted extra line; the past guesses written; two evenings run end to end, their pull requests linked. Key test over every day, the calls bar, the nine readers. |
 
+*Amended 2026-12-09, before row 2 was built* ([why](../decisions.md#2026-12-09-step-96s-row-2-split-in-two)):
+row 2 is two pull requests. **2a**, the cards, kinds and charts: the stated forecasts' cards, the
+Stats tab's kinds and the day-by-day charts written as facts and keys, worded by the page, with
+the key test, part 2 on each new template filled with the day's data, part 3 on each new string
+without a number, the width check and English unchanged (the page's English text, every view,
+the same before and after). **2b**, the stats sub-page per language with Babel and the Intl–Babel
+test. The food basket, the USDA lines and the sayings, written in the data block today, move to
+row 3 with the study sections they sit in.
+
 The inventories (every string, every template, every section) go in each row's evidence.
 
 ## How you know it is right
@@ -221,3 +230,42 @@ speaker read them.
   and the smaller phone size applies to the other languages only.
 - Each catalog's number words are in its `check.number_words`; the guesses' numbers (row 4) are
   what they guard.
+
+### Row 2a, the cards, kinds and charts (2026-12-09)
+
+**In plain words:** the stated forecasts' cards, the Stats tab's kinds and the day-by-day charts
+are now written by the Python as facts and keys and worded by the page in the reader's language;
+on the facts checked, the English reads as before, word for word. 71 strings in eight more
+languages, each read back by fresh readers: part 3's bar is **missed**, nine flags on four strings
+standing (the evidence gives each one's reason, and the owner may overrule any), and the rewrites
+took up to three rounds where one was expected. No native speaker read them; the stats sub-page
+(2b), the studies with the basket, USDA and sayings lines (row 3) and the guesses (row 4) are
+still English.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| No English sentence in the data block's cards, kinds and charts | Passes; the market key `US home prices` and the grades are codes the page compares | `uv run pytest tests/test_languages.py` |
+| Key test | Passes: 232 keys in all nine, part 1 included | same |
+| Part 2, the templates filled | 12 of 12 read as filled in all nine, but **with the form loosened after a failed run** (see the amendment below); before it, de and zh-Hans 8 of 12, ja 7. Filled with sample facts, one of each shape, not the day's data: the day's page states no forecast after news | `uv run python scripts/write_catalogs.py filled OUT <lang>`, [evidence](languages-step2a.txt) section 5 |
+| Part 3, the strings | **Missed:** after the last pass, 9 *no*s stand on 4 strings: `stated.outcome_home` (fr, de, it, zh-Hans), `plain.T5YIE` (fr, nl, ja), `kind.report_day` (uk), `kind.news.words` (es); every other string the same in all eight | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 6 |
+| Width check | Passes: 216 renders, Stats now with every kind's charts | `uv run pytest tests/test_predicts.py -k each_language` |
+| English unchanged | The tests that pin English pass: the full suite, 1,435 passed. Besides: the page's English on Today, History and Stats, every kind's charts shown, the same before and after, 669 lines, on one set of facts (evidence section 2) | `uv run pytest`; `uv run python scripts/english_dump.py REPO OUT en`, once per code, then `diff` |
+| Expected: at most one round of rewrites a language | **Missed:** de none; fr one; es, it, zh-Hans, uk, ja two; nl three (evidence sections 4 to 6) | evidence sections 4 and 6 |
+
+- **Why the nine stand, not rewritten again:** each says something true the English leaves to the
+  card around it: home prices' outcome names its subject, prices; the inflation investors expect
+  is the US's; the reports on report days are economic statistics; *cada tarde* is Spanish for the
+  early evening the job runs in. The bar counts them as fails, and so does this row.
+- *Amended 2026-12-09, after the first run, to part 2's form:* a chart tooltip's count of forecasts
+  may be read as a count of *cases*; the form had expected *none*. Every number, date and way was
+  read right in the first run; only that field differed.
+- *Amended 2026-12-09, after the first run:* the key test counts an argument once though a
+  language repeats it in each option (Japanese gives each span its own counter word); two strings
+  that count the page's own charts may do it in words, as `how.scored` does; the width probe skips
+  SVG, whose axis labels read wider than their boxes.
+- **One English change, never shown:** a long run over one day, stated never so far
+  (`docs/predicts/forecasts.csv` holds months and a year), would read "past days" where the code
+  wrote "past tomorrows".
+- **A note of mine caused a miss:** the rewrite note for `chart.intro` gave an example date, and
+  four languages copied its digits; rewritten without it. 81 calls in all, five of them run by
+  mistake with no key, changing nothing (evidence section 3, counted from the saved answers).

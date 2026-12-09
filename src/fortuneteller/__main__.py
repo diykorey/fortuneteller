@@ -3616,30 +3616,6 @@ PLAIN_MARKETS = {
     "BTC": "the price of bitcoin",
     "ETH": "the price of ether",
 }
-PLAIN_KINDS = {
-    ("nfp", "above"): "The US jobs report shows more new jobs than economists expected",
-    ("nfp", "below"): "The US jobs report shows fewer new jobs than economists expected",
-    ("cpi", "above"): "US prices rise faster than economists expected",
-    ("cpi", "below"): "US prices rise slower than economists expected",
-    ("opec", "oil up"): "The big oil-producing countries (OPEC+) make a decision that lifts oil",
-    ("opec", "oil down"): "The big oil-producing countries (OPEC+) make a decision that drops oil",
-    ("earnings", "above"): "One of the 30 Dow companies earns more than experts expected",
-    ("earnings", "as expected"): "One of the 30 Dow companies earns what experts expected",
-    ("earnings", "below"): "One of the 30 Dow companies earns less than experts expected",
-    ("earnings500", "above"): "A big US company earns more than experts expected",
-    ("earnings500", "as expected"): "A big US company earns what experts expected",
-    ("earnings500", "below"): "A big US company earns less than experts expected",
-    ("splits", "alone"): "A big US company announces a stock split",
-    ("additions", "added"): "A company is announced as joining the 500 biggest US companies",
-}
-
-
-def _plain_record(right: int, graded: int, cases: str) -> str:
-    """The replay's record in words, as counts: "In 58 past jobs reports, this held 39 times and
-    failed 19 times." """
-    return f"{cases}, this held {right:,} times and failed {graded - right:,} times."
-
-
 # Step 48, stated forecasts (docs/steps/stated-forecasts.md): what will happen, from a market's
 # own long run where it holds, and after news that has landed where its cell holds; each kept once
 # in forecasts.csv and graded when its span ends.
@@ -3690,11 +3666,6 @@ FORECAST_FIELDS = (
     "event",
     "grade",
 )
-LONG_RUN_WORDS = {"tomorrow": "tomorrow", "week": "week", "month": "month", "year": "year"}
-
-
-def _plain_day(iso: str) -> str:
-    return date.fromisoformat(iso).strftime("%a, %b %-d, %Y")
 
 
 def _plain_month(iso: str) -> str:
@@ -3713,8 +3684,6 @@ def stated(
     run per market at its shortest span that holds; ``STATED_MAX`` at most. Each carries the row
     ``forecasts.csv`` would keep for it under ``row``; a long run still open in ``kept`` is shown
     as it was kept."""
-    names = data.get("market_names") or {}
-    assert isinstance(names, dict)
     out: list[dict[str, object]] = []
     ask = data.get("ask") or []
     assert isinstance(ask, list)
@@ -3724,29 +3693,18 @@ def stated(
             until = c.get("open_until")
             if until is None or c["span"] == "day" or until < today.isoformat():
                 continue
-            what = PLAIN_MARKETS.get(c["market"], c["market_name"])
-            label = PLAIN_KINDS.get((f["name"], c["kind"]), c["kind"])
             out.append(
                 {
                     "stated": True,
+                    "shape": "news",
                     "market": c["market"],
                     "day": None,
                     "until": until,
                     "made": today.isoformat(),
-                    "when": f"News of {_plain_day(latest['day'])}",
-                    "event": label[0].upper() + label[1:],
-                    "outcome": f"{what} higher on {_plain_day(until)} than before the news"
-                    if c["answer"] == "up"
-                    else f"{what} lower on {_plain_day(until)} than before the news",
                     "direction": c["answer"],
-                    "record": _plain_record(
-                        c["right"], c["graded"], f"In {c['graded']:,} past cases"
-                    ),
                     "right": c["right"],
                     "called": c["graded"],
-                    "unit": "past cases",
-                    "note": "Some of these days may already have passed; it is counted from the"
-                    " close before the news.",
+                    "unit": "cases",
                     "link": f"#ask/{f['name']}/{c['kind']}",
                     "row": {
                         "kind": "after news",
@@ -3773,21 +3731,13 @@ def stated(
             and k["last"] >= today.isoformat()
         ]
         direction = held[-1]["direction"] if held else str(r["now"])
-        rising = direction == "up"
         if r["market"] == HOME:
             home_latest = date.fromisoformat(str(r["latest"]))
             first, last = _months_after(home_latest, 1), _months_after(home_latest, 12)
             if held:
                 last = date.fromisoformat(held[-1]["last"])
                 first, home_latest = date.fromisoformat(held[-1]["first"]), _months_after(last, -12)
-            title = (
-                f"US home prices, in the 12 months after {_plain_month(home_latest.isoformat())}"
-            )
-            outcome = (
-                f"{'higher' if rising else 'lower'} in {_plain_month(last.isoformat())}"
-                f" than in {_plain_month(home_latest.isoformat())}"
-            )
-            when = f"Checked when {_plain_month(last.isoformat())}'s figure is out"
+            shape, base = "home", home_latest
         else:
             length = study.LONG_RUN_SPANS[r["span"]]
             first, last = _weekdays_after(today, 1), _weekdays_after(today, length)
@@ -3799,34 +3749,21 @@ def stated(
             base = first - timedelta(days=1)
             while base.weekday() >= 5:
                 base -= timedelta(days=1)
-            what = PLAIN_MARKETS.get(r["market"], names.get(r["market"], r["market"]))
-            title = f"{what[0].upper()}{what[1:]}, over the next {LONG_RUN_WORDS[r['span']]}"
-            outcome = (
-                f"{'higher' if rising else 'lower'} on {_plain_day(last.isoformat())}"
-                f" than on {_plain_day(base.isoformat())}"
-            )
-            when = f"Checked after the close on {_plain_day(last.isoformat())}"
+            shape = "run"
         stated_on = held[-1]["stated"] if held else today.isoformat()
-        when = f"Stated {_plain_day(stated_on)} · {when[0].lower()}{when[1:]}"
-        unit = "years" if r["span"] == "year" else f"{r['span']}s"
         out.append(
             {
                 "stated": True,
+                "shape": shape,
                 "market": r["market"],
                 "day": None,
                 "made": stated_on,
                 "until": last.isoformat(),
-                "when": when,
-                "event": title,
-                "outcome": outcome,
+                "base": base.isoformat(),
                 "direction": direction,
-                "record": _plain_record(
-                    r["right"], r["called"], f"Tested on {r['called']:,} past {unit}, one at a time"
-                ),
                 "right": r["right"],
                 "called": r["called"],
-                "unit": f"past {unit}",
-                "note": f"It goes the way most past {unit} went. It says nothing about how far.",
+                "unit": r["span"],
                 "link": "",
                 "row": {
                     "kind": "long run",
@@ -5352,16 +5289,17 @@ STATS_KEYS = (
 # Step 66, day by day (docs/steps/day-by-day.md): each kind of prediction counted by the day it
 # was made and the day it was decided, never added to another kind.
 CAME_TRUE, DID_NOT = "came true", "did not"
-KIND_WORDS = {
-    "Quick guesses from the news": "Guesses drawn each evening from the day's news, for fun.",
-    "Guesses checked against the past": "Guesses from the same news that also look at how markets moved after"
-    " past events of the kind.",
-    "Long-run forecasts": "Long-run forecasts that held on years of past data before they were"
-    " stated.",
-    "Food prices": "Food prices a year ahead, for the foods whose past held up.",
-    "Report-day calls": "Calls on a market, made on the day a scheduled report such as inflation or"
-    " jobs comes out, and judged at that day's close, so both charts show the same days.",
-}
+# Step 96's row 2a (docs/steps/languages.md): the Stats tab's kinds, by key; the page names each
+# from its catalog (``kind.<key>`` and ``kind.<key>.words``).
+KINDS = ("news", "grounded", "long_run", "food", "report_day")
+
+
+def _t(key: str, attr: str = "t", **args: object) -> str:
+    """The attributes by which the page words an element: its catalog key and its arguments."""
+    from html import escape
+
+    shown = f" data-{attr}='{key}'"
+    return shown + (f" data-{attr}-args='{escape(json.dumps(args))}'" if args else "")
 
 
 def day_by_day(
@@ -5389,17 +5327,16 @@ def day_by_day(
     return bars, points, len(rows) - len(kept)
 
 
-def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
-    """One kind's two charts as inline SVG, with their numbers in a table beneath."""
-    from html import escape
-
+def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
+    """One kind's two charts as inline SVG, with their numbers in a table beneath; every word is a
+    catalog key the page fills in its language."""
     bars, points, void = day_by_day(rows)
-    words = KIND_WORDS.get(name, "")
-    head = f"<section class='kind' data-kind='{escape(name)}'><h3>{escape(name)}</h3>" + (
-        f"<p class='meta'>{escape(words)}</p>" if words else ""
+    head = (
+        f"<section class='kind' data-kind='{kind}'><h3{_t('kind.' + kind)}></h3>"
+        f"<p class='meta'{_t('kind.' + kind + '.words')}></p>"
     )
     if not bars:
-        return head + "<p>None yet.</p></section>"
+        return head + f"<p{_t('chart.none_yet')}></p></section>"
     w, h, left, bottom, top = 480, 220, 38, 28, 12
     most = max(a + b + c for _, a, b, c in bars)
     step = (w - left - 8) / len(bars)
@@ -5418,13 +5355,13 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
     for i, (day, a, b, c) in enumerate(bars):
         x = left + i * step + (step - width) / 2
         base = 0
-        tip = f"{day}: {a} came true, {b} did not, {c} still waiting"
+        tip = _t("chart.bar_tip", day=day, right=a, wrong=b, waiting=c)
         for count, cls in ((a, "true"), (b, "false"), (c, "wait")):
             if count:
                 y0, y1 = y(base, most), y(base + count, most)
                 marks.append(
                     f"<rect class='{cls}' x='{x:.1f}' y='{y1 + 1:.1f}' width='{width:.1f}'"
-                    f" height='{max(y0 - y1 - 2, 1):.1f}' rx='2'><title>{escape(tip)}</title></rect>"
+                    f" height='{max(y0 - y1 - 2, 1):.1f}' rx='2'><title{tip}></title></rect>"
                 )
                 base += count
         if i == len(bars) - 1 or (i % every == 0 and len(bars) - 1 - i >= max(2, every)):
@@ -5432,41 +5369,44 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
                 f"<text class='tick' x='{x + width / 2:.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
             )
     chart1 = (
-        f"<svg viewBox='0 0 {w} {h}' role='img' aria-label='{escape(name)} by the day made'>"
+        f"<svg viewBox='0 0 {w} {h}' role='img'{_t('chart.aria_made', 't-aria', kind=kind)}>"
         + grid
         + "".join(marks)
         + "".join(labels)
         + "</svg>"
     )
     legend1 = (
-        "<p class='legend'><span class='key true'></span>came true <span class='key false'></span>did not"
-        " <span class='key wait'></span>still waiting</p>"
+        f"<p class='legend'><span class='key true'></span><span{_t('chart.came_true')}></span>"
+        f" <span class='key false'></span><span{_t('chart.did_not')}></span>"
+        f" <span class='key wait'></span><span{_t('chart.waiting')}></span></p>"
     )
     rows1 = "".join(
         f"<tr><td>{day}</td><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for day, a, b, c in bars
     )
-    voided = (
-        f"<p class='meta'>{void} could not be judged fairly and {'is' if void == 1 else 'are'}"
-        " not counted.</p>"
-        if void
-        else ""
-    )
+    voided = f"<p class='meta'{_t('chart.voided', n=void)}></p>" if void else ""
+    table = f"<details><summary{_t('chart.table')}></summary><div class='wide'><table><tr>"
     out = (
         head
-        + "<p class='meta'><b>By the day each was made.</b></p>"
+        + f"<p class='meta'><b{_t('chart.by_made')}></b></p>"
         + legend1
         + chart1
         + voided
-        + "<details><summary>Show the numbers in a table</summary><div class='wide'><table><tr><th>Made</th>"
-        "<th>Came true</th><th>Did not</th><th>Still waiting</th></tr>"
+        + table
+        + "".join(
+            f"<th{_t(k)}></th>"
+            for k in (
+                "chart.made",
+                "chart.came_true_head",
+                "chart.did_not_head",
+                "chart.waiting_head",
+            )
+        )
+        + "</tr>"
         + rows1
         + "</table></div></details>"
     )
     if not points:
-        return (
-            out
-            + "<p class='meta'><b>By the day the outcome was known:</b> none known yet.</p></section>"
-        )
+        return out + f"<p class='meta'{_t('chart.known_none', 't-html')}></p></section>"
     step2 = (w - left - 24) / max(len(points) - 1, 1)
 
     def px(i: int) -> float:
@@ -5474,7 +5414,8 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
 
     grid2 = "".join(
         f"<line class='grid' x1='{left}' x2='{w - 8}' y1='{y(v, 100):.1f}' y2='{y(v, 100):.1f}'/>"
-        f"<text class='tick' x='{left - 6}' y='{y(v, 100) + 4:.1f}' text-anchor='end'>{v}%</text>"
+        f"<text class='tick' x='{left - 6}' y='{y(v, 100) + 4:.1f}' text-anchor='end'"
+        f"{_t('chart.percent', v=v)}></text>"
         for v in (0, 50, 100)
     )
     line = " ".join(
@@ -5483,16 +5424,16 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
     dots, labels2 = [], []
     every2 = max(1, len(points) // 6)
     for i, (day, rd, nd, r, n) in enumerate(points):
-        tip = f"{day}: {rd} of {nd} came true that day; {r} of {n} so far"
+        tip = _t("chart.dot_tip", day=day, right=rd, decided=nd, so_far=r, total=n)
         dots.append(
-            f"<circle class='day' cx='{px(i):.1f}' cy='{y(100 * rd / nd, 100):.1f}' r='4'><title>{escape(tip)}</title></circle>"
+            f"<circle class='day' cx='{px(i):.1f}' cy='{y(100 * rd / nd, 100):.1f}' r='4'><title{tip}></title></circle>"
         )
         if i == len(points) - 1 or (i % every2 == 0 and len(points) - 1 - i >= max(2, every2)):
             labels2.append(
                 f"<text class='tick' x='{px(i):.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
             )
     chart2 = (
-        f"<svg viewBox='0 0 {w} {h}' role='img' aria-label='{escape(name)} by the day decided'>"
+        f"<svg viewBox='0 0 {w} {h}' role='img'{_t('chart.aria_known', 't-aria', kind=kind)}>"
         + grid2
         + f"<polyline class='so-far' points='{line}'/>"
         + "".join(dots)
@@ -5500,50 +5441,42 @@ def day_charts(name: str, rows: Sequence[Mapping[str, str]]) -> str:
         + "</svg>"
     )
     rows2 = "".join(
-        f"<tr><td>{day}</td><td>{rd} of {nd}</td><td>{r} of {n}</td></tr>"
+        f"<tr><td>{day}</td><td{_t('chart.of', right=rd, total=nd)}></td>"
+        f"<td{_t('chart.of', right=r, total=n)}></td></tr>"
         for day, rd, nd, r, n in points
     )
     return (
-        out
-        + "<p class='meta'><b>By the day the outcome was known:</b> the share that came true.</p>"
-        "<p class='legend'><span class='key dot'></span>share right that day"
-        " <span class='key line'></span>share right, all days so far</p>"
+        out + f"<p class='meta'{_t('chart.by_known', 't-html')}></p>"
+        f"<p class='legend'><span class='key dot'></span><span{_t('chart.share_day')}></span>"
+        f" <span class='key line'></span><span{_t('chart.share_so_far')}></span></p>"
         + chart2
         + (
-            "<p class='meta'>Few are checked yet, so this chart is mostly empty.</p>"
+            f"<p class='meta'{_t('chart.few')}></p>"
             if sum(a + b for _, a, b, _ in bars) < 30
             else ""
         )
-        + "<details><summary>Show the numbers in a table</summary><div class='wide'><table><tr><th>Outcome known</th>"
-        "<th>Right that day</th><th>Right so far</th></tr>"
+        + table
+        + "".join(
+            f"<th{_t(k)}></th>" for k in ("chart.known", "chart.right_day", "chart.right_so_far")
+        )
+        + "</tr>"
         + rows2
         + "</table></div></details></section>"
     )
 
 
 def day_section(kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]]) -> str:
-    """The *Day by day* section: a switch between the kinds and each kind's charts."""
-    from html import escape
-
+    """The *Day by day* section: a switch between the kinds and each kind's charts; the page wires
+    the switch and words every element."""
     if not kinds:
         return ""
     switch = "".join(
-        f"<button type='button' data-kind='{escape(n)}'>{escape(n)}</button>" for n, _ in kinds
+        f"<button type='button' data-kind='{k}'{_t('kind.' + k)}></button>" for k, _ in kinds
     )
     return (
-        "<h2>Day by day</h2><p>How each kind of prediction is doing, day by day. The first chart"
-        " sorts a kind's predictions by the day they were made; the second sorts the same"
-        " predictions by the day their outcome was known. Kinds are never added together: guesses"
-        " are scored apart from tested forecasts. Dates are month-day; the numbers are in the"
-        " table under each chart.</p>"
-        f"<div class='switch' role='group' aria-label='Kind of prediction'>{switch}</div>"
-        + "".join(day_charts(n, rows) for n, rows in kinds)
-        + "<script>(() => { const b = [...document.querySelectorAll('.switch button')];"
-        " const s = [...document.querySelectorAll('section.kind')];"
-        " const show = k => { s.forEach(x => x.hidden = x.dataset.kind !== k);"
-        " b.forEach(x => x.setAttribute('aria-pressed', x.dataset.kind === k)); };"
-        " b.forEach(x => x.addEventListener('click', () => show(x.dataset.kind)));"
-        " if (b.length) show(b[0].dataset.kind); })();</script>"
+        f"<h2{_t('chart.head')}></h2><p{_t('chart.intro')}></p>"
+        f"<div class='switch' role='group'{_t('chart.switch', 't-aria')}>{switch}</div>"
+        + "".join(day_charts(k, rows) for k, rows in kinds)
     )
 
 
@@ -5554,15 +5487,14 @@ def kind_rows(
     rate], the void left out, for the page to count by region; kinds are never added together."""
     return [
         {
-            "name": name,
-            "words": KIND_WORDS.get(name, ""),
+            "kind": kind,
             "rows": [
                 [r.get("market", ""), r.get("grade", ""), r.get("base_rate", "")]
                 for r in rows
                 if r.get("grade") != "void"
             ],
         }
-        for name, rows in kinds
+        for kind, rows in kinds
     ]
 
 
@@ -5711,13 +5643,12 @@ def stated_forecasts(
         for c in calls
         if c.get("direction")
     ]
-    kinds = [
-        ("Quick guesses from the news", guesses),
-        ("Guesses checked against the past", [g for g in ledger if g["guesser"] == "grounded"]),
-        ("Long-run forecasts", rows),
-        ("Food prices", kept),
-        ("Report-day calls", live),
-    ]
+    kinds = list(
+        zip(
+            KINDS,
+            (guesses, [g for g in ledger if g["guesser"] == "grounded"], rows, kept, live),
+        )
+    )
     write_stats(
         kept_path.parent / "stats" / "index.html",
         guesses,

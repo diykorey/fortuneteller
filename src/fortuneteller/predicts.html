@@ -803,10 +803,19 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
   if (asked) { try { localStorage.setItem('lang', LANG); } catch (e) { /* kept for this visit only */ } }
   document.documentElement.lang = LANG;
   document.title = say('page.title');
-  document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = say(n.dataset.t); });
-  document.querySelectorAll('[data-t-html]').forEach((n) => { n.innerHTML = say(n.dataset.tHtml); });
-  document.querySelectorAll('[data-t-aria]').forEach((n) => { n.setAttribute('aria-label', say(n.dataset.tAria)); });
-  document.querySelectorAll('[data-t-content]').forEach((n) => { n.setAttribute('content', say(n.dataset.tContent)); });
+  // Words every element marked with a catalog key, its arguments beside it; a kind's key names it.
+  const translate = (root) => {
+    const args = (raw) => {
+      const a = raw ? JSON.parse(raw) : {};
+      if (a.kind) a.kind = say('kind.' + a.kind);
+      return a;
+    };
+    root.querySelectorAll('[data-t]').forEach((n) => { n.textContent = say(n.dataset.t, args(n.dataset.tArgs)); });
+    root.querySelectorAll('[data-t-html]').forEach((n) => { n.innerHTML = say(n.dataset.tHtml, args(n.dataset.tHtmlArgs)); });
+    root.querySelectorAll('[data-t-aria]').forEach((n) => { n.setAttribute('aria-label', say(n.dataset.tAria, args(n.dataset.tAriaArgs))); });
+    root.querySelectorAll('[data-t-content]').forEach((n) => { n.setAttribute('content', say(n.dataset.tContent)); });
+  };
+  translate(document);
   const langs = document.getElementById('langs');
   langs.hidden = !LANGUAGES_SHOWN;
   langs.replaceChildren(...LANGS.map((code) => {
@@ -857,8 +866,19 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
     direction: r.direction, event: r.statement, why: r.why, source: r.source, withdrawn: r.withdrawn });
   const open = (p) => !p.until || p.until >= today;
   const long = (iso) => at(iso).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const monthName = (iso) => at(iso).toLocaleDateString(locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const GUESSERS_KNOWN = ['news', 'grounded', 'oil'];
 const GRADES = { 'came true': 'card.came_true', 'did not': 'card.did_not' };
+// A stated forecast's outcome in words: after news, over a market's next span, or a month's index.
+const outcome = (p) => {
+  const way = p.direction;
+  if (p.shape === 'news') {
+    const what = 'plain.' + p.market in (globalThis.CATALOGS.en || {}) ? say('plain.' + p.market) : marketName(p.market, p.market);
+    return say('stated.outcome_news', { what, way, until: long(p.until) });
+  }
+  if (p.shape === 'home') return say('stated.outcome_home', { way, until: monthName(p.until), base: monthName(p.base) });
+  return say('stated.outcome_run', { way, until: long(p.until), base: long(p.base) });
+};
 const build = (p, tag) => {
   const icon = ICONS[p.market] || '🔮';
   const name = marketName(p.market, p.event);
@@ -878,7 +898,7 @@ const build = (p, tag) => {
   }
   card.appendChild(top);
   if (HINTED.includes(p.market)) card.appendChild(el('p', say('hint.' + p.market), 'hint'));
-  card.appendChild(el('p', p.guess ? p.event : say('card.usually', { outcome: p.outcome }), 'say'));
+  card.appendChild(el('p', p.guess ? p.event : say('card.usually', { outcome: outcome(p) }), 'say'));
   const meta = el('div', null, 'meta');
   if (p.until) {
     const when = el('span', '⏳ ');
@@ -887,7 +907,7 @@ const build = (p, tag) => {
     meta.appendChild(when);
   }
   meta.appendChild(el('span', p.guess ? say('card.no_record')
-    : p.called ? say('card.went_this_way', { right: p.right, called: p.called, unit: p.unit }) : '📊 ' + p.record));
+    : say('card.went_this_way', { right: p.right, called: p.called, unit: p.unit })));
   card.appendChild(meta);
   if (p.withdrawn) {
     card.classList.add('withdrawn');
@@ -905,8 +925,8 @@ const build = (p, tag) => {
       more.appendChild(el('p', rest));
       card.appendChild(more);
     }
-  } else if (p.note) {
-    card.appendChild(el('p', p.note, 'why'));
+  } else {
+    card.appendChild(el('p', p.shape === 'news' ? say('stated.note_news') : say('stated.note_run', { unit: p.unit }), 'why'));
   }
   const links = el('div', null, 'links');
   if (p.source && p.source.startsWith('https://')) {
@@ -1004,10 +1024,10 @@ const build = (p, tag) => {
   const drawStats = (name) => {
     const box = document.getElementById('kinds');
     box.replaceChildren(...(data.kinds || []).map((k) => {
-      const c = kindCounts(k.rows, state.region, regions, k.name === 'Food prices');
+      const c = kindCounts(k.rows, state.region, regions, k.kind === 'food');
       const card = el('div', null, 'kindcard');
-      card.appendChild(el('h3', k.name));
-      if (k.words) card.appendChild(el('p', k.words));
+      card.appendChild(el('h3', say('kind.' + k.kind)));
+      card.appendChild(el('p', say('kind.' + k.kind + '.words')));
       if (!c.all) {
         card.appendChild(el('p', state.region === 'all' ? say('stats.none_any') : say('stats.none', { region: name })));
         return card;
@@ -1237,6 +1257,7 @@ const build = (p, tag) => {
   // The day-by-day charts, written by the evening job for every region; their switch is wired here.
   const charts = document.getElementById('charts');
   charts.innerHTML = data.charts || '';
+  translate(charts);
   const kindButtons = [...charts.querySelectorAll('.switch button')];
   const showKind = (k) => {
     charts.querySelectorAll('section.kind').forEach((s) => { s.hidden = s.dataset.kind !== k; });

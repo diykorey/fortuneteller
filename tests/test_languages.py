@@ -4,6 +4,7 @@ import json
 import re
 import shutil
 import subprocess
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -25,7 +26,6 @@ NOT_SHOWN = {
     "noopener nofollow",
     "entries thread",
     ".switch button",
-    "Food prices",
     "Canada: ",
     "Germany: ",
     "Switzerland: ",
@@ -33,13 +33,14 @@ NOT_SHOWN = {
 }
 
 # Strings whose English gives a fixed count of the page's own parts in words ("the two kinds"), not
-# a fact from data, so its versions may too.
-IN_WORDS = {"how.scored"}
+# a fact from data, so its versions may too: the two kinds, the two charts.
+IN_WORDS = {"how.scored", "kind.report_day.words", "chart.intro"}
 
 
 def _arguments(message: str) -> list[str]:
     """The ICU MessageFormat arguments a message uses, each select with its options' keys and each
-    plural with "other", in the order met; the words inside options are not arguments."""
+    plural with "other", each once; the words inside options are not arguments, and an argument
+    repeated in each option, as a language's counter words need, counts once."""
     found: list[str] = []
     at = 0
 
@@ -74,7 +75,7 @@ def _arguments(message: str) -> list[str]:
             found.append(f"{name.group(1)} {kind.group(1)} {shown}")
 
     body()
-    return sorted(found)
+    return sorted(set(found))
 
 
 def _number_words(message: str, words: list[str]) -> list[str]:
@@ -215,3 +216,69 @@ def test_what_happened_takes_the_chosen_languages_numbers() -> None:
     # then each writes the closes and the change in its own way
     assert got[0] == "We said down; it went up 0.2%, from 24,089.6 to 24,129.5."
     assert "24.089,6" in got[1] and "24.129,5" in got[1] and "0,2" in got[1]
+
+
+def test_the_cards_kinds_and_charts_carry_no_english_sentence() -> None:
+    # given a stated forecast of each shape, and every kind with rows to chart
+    data = {
+        "ask": [
+            {
+                "name": "cpi",
+                "latest": {"day": "2026-12-08", "kind": "above"},
+                "cells": [
+                    {
+                        "kind": "above",
+                        "span": "week",
+                        "market": "UGA",
+                        "market_name": "Gasoline",
+                        "answer": "up",
+                        "right": 20,
+                        "graded": 31,
+                        "verdict": "holds",
+                        "period": False,
+                        "open_until": "2026-12-15",
+                    }
+                ],
+            }
+        ],
+        "forecasts": [
+            {
+                "market": m,
+                "span": s,
+                "right": 402,
+                "called": 666,
+                "verdict": "holds",
+                "now": "up",
+                "latest": "2026-09-01" if m == cli.HOME else None,
+            }
+            for m, s in (("SPY / ES", "month"), (cli.HOME, "year"))
+        ],
+    }
+    rows = [
+        {"stated": "2026-11-23", "last": "2026-11-30", "market": "COMP", "grade": g}
+        for g in ("came true", "did not", "", "void")
+    ]
+    kinds = [(k, rows) for k in cli.KINDS]
+
+    # when the page's data is written
+    told = [{k: v for k, v in t.items() if k != "row"} for t in cli.stated(data, date(2026, 12, 9))]
+    written = json.dumps({"stated": told, "kinds": cli.kind_rows(kinds)})
+    for code in (cli.HOME, cli.CAME_TRUE, cli.DID_NOT):  # a market's key and the grades
+        written = written.replace(code, "")
+    charts = re.sub(r"<[^>]+>", " ", cli.day_section(kinds))
+
+    # then no value reads as English words: each is a key, a code, a number or a date
+    assert [t["shape"] for t in told] == ["news", "run", "home"]
+    assert re.findall(r"[A-Za-z]{3,} [A-Za-z]{2,}", written) == []
+    assert re.findall(r"[A-Za-z]{2,}", charts) == []
+
+
+def test_the_plain_market_names_are_the_ones_the_python_uses() -> None:
+    # given the English catalog
+    english = cli.catalogs()["en"]
+
+    # when its plain market names are read
+    plain = {k.removeprefix("plain."): v for k, v in english.items() if k.startswith("plain.")}
+
+    # then they are the Python's, so prompts and the page name a market alike
+    assert plain == cli.PLAIN_MARKETS

@@ -44,9 +44,9 @@ def test_one_forecast_per_area_that_holds_and_no_other() -> None:
 
     # then each area's first market at its shortest span that holds is stated, the tech stocks
     # left out as a second card on stocks, with no if and no percentage
-    assert [t["event"] for t in told] == [
-        "The US stock market, over the next month",
-        "US home prices, in the 12 months after August 2026",
+    assert [(t["shape"], t["market"], t["unit"]) for t in told] == [
+        ("run", "SPY / ES", "month"),
+        ("home", "US home prices", "year"),
     ]
     assert all("condition" not in t and "%" not in json.dumps(t) for t in told)
 
@@ -386,11 +386,11 @@ def _today_fixture() -> tuple[list[dict[str, object]], list[dict[str, str]], lis
             "made": "2098-11-21",
             "until": "2099-01-05",
             "direction": "up",
-            "outcome": "higher on Mon, Jan 5, 2099",
+            "shape": "run",
+            "base": "2098-11-20",
             "right": 402,
             "called": 666,
-            "unit": "past months",
-            "note": "It goes the way most past months went.",
+            "unit": "month",
         },
         {
             "stated": True,
@@ -398,11 +398,11 @@ def _today_fixture() -> tuple[list[dict[str, object]], list[dict[str, str]], lis
             "made": "2098-11-21",
             "until": "2099-08-01",
             "direction": "up",
-            "outcome": "higher in August 2099",
+            "shape": "home",
+            "base": "2098-08-01",
             "right": 29,
             "called": 34,
-            "unit": "past years",
-            "note": "It goes the way most past years went.",
+            "unit": "year",
         },
     ]
     return stated, front, ledger
@@ -439,7 +439,8 @@ def test_today_shows_four_then_the_day_and_older_days_one_click_each(
     scroll, inner, _ = _numbers(every)
     assert scroll <= inner
     today = _text(every, 'id="today"', 'id="history"')
-    days = re.split(r"(?=\w{3}, \w{3} \d+, 2098)", today)[1:]
+    # a day's heading, not a date inside a card's sentence ("than on Thu, Nov 20, 2098")
+    days = re.split(r"(?<!on )(?=\w{3}, \w{3} \d+, 2098)", today)[1:]
     assert [d[:16] for d in days] == [
         "Thu, Dec 4, 2098",
         "Wed, Dec 3, 2098",
@@ -885,20 +886,20 @@ def test_each_kind_keeps_its_own_rows_and_the_void_is_left_out() -> None:
     # given two kinds, one with a voided row
     kinds = [
         (
-            "News guesses",
+            "news",
             [
                 {"market": "COMP", "grade": "came true", "base_rate": "0.6"},
                 {"market": "VIX", "grade": "void"},
             ],
         ),
-        ("Live calls", [{"market": "SPY / ES", "grade": "did not"}]),
+        ("report_day", [{"market": "SPY / ES", "grade": "did not"}]),
     ]
 
     # when written for the page
     got = cli.kind_rows(kinds)
 
     # then each kind has only its own rows, no kind sums another, and the void is gone
-    assert [k["name"] for k in got] == ["News guesses", "Live calls"]
+    assert [k["kind"] for k in got] == ["news", "report_day"]
     assert got[0]["rows"] == [["COMP", "came true", "0.6"]]
     assert got[1]["rows"] == [["SPY / ES", "did not", ""]]
 
@@ -912,7 +913,7 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
     # given news guesses (one right, one wrong, one open) and live calls (two right)
     kinds = [
         (
-            "Quick guesses from the news",
+            "news",
             [
                 _ledger(
                     "2026-11-22",
@@ -936,7 +937,7 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
             ],
         ),
         (
-            "Report-day calls",
+            "report_day",
             [
                 {
                     "stated": "2026-10-14",
@@ -982,6 +983,7 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
 # scroller, written into the page for the test to read.
 WIDE_PROBE = (
     "setTimeout(() => { const wide = [...document.querySelectorAll('body *')].filter((n) => {"
+    " if (n.closest('svg')) return false;"  # a chart scales with its drawing
     " const s = getComputedStyle(n); if (s.display === 'inline' || s.display === 'none') return false;"
     " for (let p = n; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX;"
     " if (o === 'auto' || o === 'scroll') return false; }"
@@ -1017,6 +1019,7 @@ def test_each_language_fits_the_width_and_shows_its_own_words(
         hash_=view,
         script=WIDE_PROBE,
         query=f"?lang={lang}",
+        kinds=[(k, ledger) for k in cli.KINDS],
     )
 
     # then the page is in that language, its chips hidden, and nothing is wider than its box
