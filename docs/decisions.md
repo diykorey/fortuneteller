@@ -11,6 +11,18 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-09: The page restyled for reading, by the owner
+
+**What:** the predictions page and its stats sub-page restyled after a newspaper's principles:
+serif headlines, near-black text on white, thin rules instead of tinted cards and shadows, no text
+under 15 px, every text colour at 7:1 contrast or better. Two free typefaces (Source Serif 4,
+Source Sans 3) kept in the repository and served with the page; one dark-blue accent; built after
+step 96's row 2a. The owner chose these three over Google Fonts or system fonts, keeping the
+purple and pink, and restyling first. **Why:** the owner's ask: "make it closer to
+https://www.nytimes.com/ clean fonts, high contrast perfect readability"; the principles, not
+that paper's licensed typefaces or look. **Retires:** the purple accent and the pink guess card.
+**Where:** [step 97](steps/page-restyle.md).
+
 ## 2026-12-09: The page in nine languages, each written natively, by the owner
 
 **What:** the predictions page, everything on it, in the native languages of the countries its
