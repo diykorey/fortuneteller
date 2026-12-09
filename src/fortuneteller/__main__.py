@@ -1321,6 +1321,100 @@ def describe_layoffs(
     return [line.rstrip() for line in lines]
 
 
+def sports_follows(
+    fetch: Callable[[str], bytes] | None = None,
+) -> tuple[
+    list[study.SportEvent],
+    dict[str, list[sources.DailyClosingPrice]],
+    dict[str, str],
+    list[tuple[str, str, study.SportCell]],
+]:
+    """Step 94 (docs/steps/sports-results.md): the seed's games, each index's closes and Yahoo's
+    name for it, and the record per set and kind; raises ``FollowsUnavailable`` with the reason."""
+    events = study.sport_events(settings.seed_dir)
+    closes: dict[str, list[sources.DailyClosingPrice]] = {}
+    names: dict[str, str] = {}
+    for ticker in sorted(set(study.SPORT_INDEXES.values())):
+        try:
+            payload = (fetch or sources.fetch_daily_bars)(ticker)
+            closes[ticker] = sources.parse_daily_bars(
+                payload, weekends=ticker in study.SPORT_WEEKENDS
+            )
+            meta = json.loads(payload)["chart"]["result"][0]["meta"]
+            names[ticker] = meta.get("longName") or meta.get("shortName") or ""
+        except (sources.YahooError, ValueError, KeyError) as exc:
+            raise FollowsUnavailable(f"{ticker}: {exc}") from exc
+        if not closes[ticker]:
+            raise FollowsUnavailable(f"{ticker}: no closes")
+    return events, closes, names, study.follow_sports(events, closes)
+
+
+def describe_sports(
+    events: Sequence[study.SportEvent],
+    names: Mapping[str, str],
+    cells: Sequence[tuple[str, str, study.SportCell]],
+) -> list[str]:
+    """``follows --event sports``' table: each team's index as Yahoo names it, a row per set and
+    kind over the day after, the events no index could take, the key closes carrying more than one
+    event, and what chance alone would give."""
+    teams = sorted(
+        {(e.team, study.SPORT_INDEXES[e.team]) for e in events if e.team in study.SPORT_INDEXES}
+    )
+    lines = [f"follows: {len(events)} games {events[0].day} … {events[-1].day}; indexes:"]
+    lines += [f"  {team:<14} {ticker:<11} {names.get(ticker, '')}" for team, ticker in teams]
+    lines.append(
+        f"{'set':<10} {'kind':<5} market        n  up same down  out/hole  base up/same/down  "
+        "answer          chance  placebo  no index/one/before  walk-forward"
+    )
+    for name, kind, cell in cells:
+        f = cell.follow
+        walk = f"{f.graded}: {f.right} right, {f.verdict}"
+        left = f"{cell.no_index}/{cell.one_index}/{cell.before}"
+        lines.append(f"{name:<10} {follow_row(kind, 'day', 'own index', f, 5, 3)}{left:<20} {walk}")
+    keyed: dict[tuple[str, date], int] = {}
+    for e in events:
+        ticker = study.SPORT_INDEXES.get(e.team)
+        if ticker is not None and study.SPORT_INDEXES.get(e.against) != ticker:
+            keyed[(e.set, e.day)] = keyed.get((e.set, e.day), 0) + 1
+    shared = sum(n for n in keyed.values() if n > 1)
+    lines.append(f"games sharing a day with another of their set on an index: {shared}")
+    answered = sum(c.follow.answer != study.TOO_FEW for *_, c in cells)
+    walked = sum(c.follow.graded >= study.MIN_PREDICTIONS for *_, c in cells)
+    lines.append(
+        f"by chance: about {answered * len(study.OUTCOMES) * study.FOLLOW_P_BAR:.2f} answers on "
+        f"all history, {walked * study.FOLLOW_P_BAR:.2f} holds walk-forward"
+    )
+    return [line.rstrip() for line in lines]
+
+
+def sports_each(
+    events: Sequence[study.SportEvent], closes: Mapping[str, Sequence[sources.DailyClosingPrice]]
+) -> list[str]:
+    """A line per game: its day, set, team and kind, its index, the close before and the key close
+    with the move between, or why it has none."""
+    lines = []
+    for e in events:
+        head = f"{e.day} {e.set:<10} {e.team:<14} {e.kind:<5}"
+        ticker = study.SPORT_INDEXES.get(e.team)
+        if ticker is None:
+            lines.append(f"{head} no index")
+            continue
+        if study.SPORT_INDEXES.get(e.against) == ticker:
+            lines.append(f"{head} {ticker:<11} one index with {e.against}")
+            continue
+        pair = study.closing_price_before_after(closes[ticker], e.day + timedelta(days=1))
+        if isinstance(pair, str):
+            lines.append(f"{head} {ticker:<11} {pair}")
+            continue
+        before, after = pair
+        move = study.release_move(before, after, "pct")
+        lines.append(
+            f"{head} {ticker:<11} {before.day} {before.price:.4f} {after.day} {after.price:.4f}"
+            f" {move:+.6f}"
+        )
+    return lines
+
+
 def layoffs_each(
     kinds: Sequence[tuple[date, str | None]],
     counts: Mapping[date, int],
@@ -1379,6 +1473,33 @@ def _follows(args: argparse.Namespace) -> int:
             return 1
         for line in describe_softs(events, cells):
             print(line)
+        return 0
+    if args.event == "sports":
+        if (
+            args.long
+            or args.after_the_day
+            or args.mortgage
+            or args.pump
+            or args.net
+            or args.country != "us"
+        ):
+            print(
+                "follows: sports are measured on each team's own index over the day after, without"
+                " --long, --after-the-day, --mortgage, --pump, --country or --net",
+                file=sys.stderr,
+            )
+            return 1
+        try:
+            sport, closes, names, sport_cells = sports_follows()
+        except FollowsUnavailable as exc:
+            print(f"follows: {exc}", file=sys.stderr)
+            return 1
+        for line in describe_sports(sport, names, sport_cells):
+            print(line)
+        if args.each:
+            print()
+            for line in sports_each(sport, closes):
+                print(line)
         return 0
     if args.event == "layoffs":
         if (
@@ -6162,7 +6283,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_follows.add_argument(
         "--event",
-        choices=[*FOLLOWS_NOUNS, "softs", "layoffs"],
+        choices=[*FOLLOWS_NOUNS, "softs", "layoffs", "sports"],
         default="fomc",
         help="the events (default: fomc); softs: step 90, Florida's orange forecasts, hurricanes "
         "and freezes and the world sugar report, against Yahoo's soft futures; layoffs: step 93, months of Item 2.05 "
