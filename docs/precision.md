@@ -264,6 +264,8 @@ The 38 changed and the 7 removed on the copies:
 | UST 10Y | `^TNX`, the 10-year yield; a median 0.2 bp from FRED's DGS10 | `ZN` futures, the traded instrument | Same as above |
 | Gap rule | A release is skipped if no close lies within 4 days on either side | Skip none: find each instrument's real trading calendar | Skips become more than a handful |
 | Unemployment rate | FRED's `UNRATE` as it is now ([step 93](steps/unemployment-after-layoffs.md)); BLS revises its seasonal factors for five years each January, so a month's rate can differ by a tenth from what was first published | Each month's first-published rate, from ALFRED, FRED's archive of earlier vintages | A month's move that a tenth would turn |
+| A game's day | A national team's game is read on its index's first close on a day after the game's date ([step 94](steps/sports-results.md)); 131 of 964 soccer games with a move were played in Korea, Japan or Qatar while Europe's markets were open, so part of a European reaction falls on the game day and is missed | Kick-off times, each game read on the first close after its end | A sports cell answers and holds |
+| Finland's index | `^OMXHPI`, whose Yahoo history ends 2015-12-18 with no closes from 2014-05-19 to 2015-06-05; later Finnish games are holes ([step 94](steps/sports-results.md)) | A Finnish index with history to date from a second source | Finland's games are needed for a cell that answers |
 
 ## Adding to this document
 
