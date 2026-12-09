@@ -11,6 +11,15 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-09: Step 96's row 2 split in two
+
+**What:** [step 96](steps/languages.md)'s row 2 becomes 2a (the forecast cards, the Stats tab's
+kinds, the day-by-day charts) and 2b (the stats sub-page per language, with Babel); the food
+basket, USDA and sayings lines go to row 3. **Why:** one change was too big to review and test at
+once; the cards are what [step 97](steps/page-restyle.md)'s restyle waits on; and the basket,
+USDA and sayings lines are read inside their study sections, which row 3 writes. **Where:**
+[step 96](steps/languages.md), *The steps*.
+
 ## 2026-12-09: Guesses from our studies, by the owner
 
 **What:** two studies' *up* answers made into guesses on their events' days, by code, labelled
