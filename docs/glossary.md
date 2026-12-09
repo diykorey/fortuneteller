@@ -1085,3 +1085,13 @@ Terms are grouped by what they are about, alphabetical within each group.
   a knockout soccer match still level after extra time; its winner goes through.
 - **Walkover** — *added 2026-12-09* ([step 94](steps/sports-results.md)): a game awarded to one
   side because the other did not play, recorded 2–0 in basketball; not played, so left out.
+- **Language** — *added 2026-12-09* ([step 96](steps/languages.md)): one of the nine the page is
+  written in, each with a code (`en`, `fr`, `de`, `it`, `es`, `nl`, `zh-Hans`, `ja`, `uk`).
+- **Fact sheet** — *added 2026-12-09* ([step 96](steps/languages.md)): a text's facts apart from
+  its words: markets, directions, numbers, dates and counts, from which each language's words are
+  written and against which they are checked.
+- **Native write-up** — *added 2026-12-09* ([step 96](steps/languages.md)): a text written in a
+  language from its fact sheet, in that language's usual phrasing, not translated from another.
+- **Fact check** — *added 2026-12-09* ([step 96](steps/languages.md)): code finds every number
+  and date of a text on its fact sheet, and a fresh reader's English account of the text's claim
+  matches the sheet; either failing holds the text back.
