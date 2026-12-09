@@ -183,31 +183,41 @@ The inventories (every string, every template, every section) go in each row's e
 
 ### Row 1, the frame (2026-12-09)
 
-**In plain words:** every word of the predictions page outside its studies and its guesses can
-now be read in nine languages; `?lang=de` shows it in German, and the language chips stay hidden
-until row 4. A reader of each of the eight other languages' strings agreed with the English on
-all 160 after up to three rounds of rewrites; no native speaker read them.
+**In plain words:** every string written in `predicts.html` itself, outside its studies, can now
+be read in nine languages; `?lang=de` shows it in German, and the language chips stay hidden until
+row 4. The texts the Python builds (the forecasts' wording, the basket lines, the charts, the
+stats sub-page) are row 2 and still English, as are the guesses (row 4). A pair of readers of each
+of the eight other languages agreed with the English on all 160 strings after two to four rounds
+of rewrites; the pair is not deterministic, so a pass can miss what another finds, and no native
+speaker read them.
 
 | Bar | Result | Command |
 | --- | --- | --- |
 | Key test | Passes: 160 strings and `lang.name`, `check.number_words` in all nine | `uv run pytest tests/test_languages.py` |
 | No words outside the catalogs | Passes, the studies (row 3) set aside; the values the script compares, not shows, are listed in the test | same |
-| Part 1 | Passes in all nine after one round on 7 strings (section 4 of the [evidence](languages-step1.txt)) | same |
-| Part 3 | 160 of 160 the same in all eight, at the third pass (fr, it, es, nl, uk, zh-Hans) or the fourth (de, ja) | `write_catalogs.py check`, evidence section 5 |
-| Width check | Passes: 9 languages × 3 tabs × 390, 720, 1280 px × light and dark, 162 renders | `uv run pytest tests/test_predicts.py -k each_language` |
+| Part 1 | Passes in all nine after one round: 40 strings in 6 languages, 7 calls (section 4 of the [evidence](languages-step1.txt)) | same |
+| Part 2 | Not run in row 1: its strings carry no data; the templates are checked filled with the day's data in row 2, as its row says | — |
+| Part 3 | 160 of 160 the same in all eight, at the third pass (fr, it, es, nl, uk, zh-Hans) or the fourth (de, ja) | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
+| Width check | Passes: 9 languages × 4 tabs × 390, 720, 1280 px × light and dark, 216 renders | `uv run pytest tests/test_predicts.py -k each_language` |
 | English unchanged | The tests that pin English pass as they were; their helpers fill the catalogs | `uv run pytest tests/test_predicts.py` |
 | Expected: at most one round of rewrites a language | **Missed:** two to four rounds (es 2; fr, it, nl, uk, zh-Hans, de 3; ja 4) | evidence section 5 |
 
 - **Why more rounds:** three of the misses were the fact sheets' own (one added "not invented",
   one dropped "made"); the part 3 readers are not deterministic, flagging in one pass a string
   they passed in another; and Japanese first used one word (予想) for both a guess and a
-  forecast, fixed to 予測 for a forecast in every Japanese string. 86 calls in all (section 3).
+  forecast, fixed to 予測 for a forecast in every Japanese string. 86 calls in all (section 3). Some of the second round's rewrites came from reading the flagged strings across all eight languages, not from a reader's flag (es and uk `card.every_case`, `history.made` everywhere); evidence section 5 names them.
 - **What the checks found besides:** at 390 px the four tabs overflowed in five languages
   ("Geschiedenis", "Estadísticas"); a tab is now at least its word wide and, on a phone, the
   other languages' tabs are set at 15 px, English keeping 17. The chips' `hidden` attribute was
   overridden by their CSS; the width test now reads what is shown.
-- **One rule bent, named:** `how.scored`'s English says "the two kinds", a count of the page's own
-  parts, so that string may give it in words; English "one" is not on its number-word list,
-  being as often a pronoun ("every one").
+- *Amended 2026-12-09, after measuring, to part 1's number words:* `how.scored`'s English says
+  "the two kinds", a count of the page's own parts, so that string may give it in words; English
+  "one" is not on its number-word list, being as often a pronoun ("every one"). The other
+  languages' "1" for the English "one" was rewritten out (evidence section 4).
+- *How part 1 was built for row 1:* the page's strings have no fact sheet with numbers, so each is
+  compared with its English: the same arguments, tags, digits and links. Against a sheet's facts
+  it runs in rows 2 and 4.
+- **English and the tabs:** a tab is at least its word wide; English's four fit equally as before,
+  and the smaller phone size applies to the other languages only.
 - Each catalog's number words are in its `check.number_words`; the guesses' numbers (row 4) are
   what they guard.

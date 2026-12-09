@@ -175,7 +175,8 @@ footer.made_by: Made by <a href="https://www.linkedin.com/in/andriyandrunevchyn/
 2. How the eight were written: the script, as run
 ==============================================================================
 
-Steps, in order: `sheets` (1 call: a fact sheet per string, notes in English, never the
+The script is scripts/write_catalogs.py, run as `uv run python scripts/write_catalogs.py <step>
+OUT <lang>...`, OUT a folder outside the repository. Steps, in order: `sheets` (1 call: a fact sheet per string, notes in English, never the
 sentence); `write` (1 call per language, from the sheets alone); `check` (part 3: one
 reader states each string's meaning in English, a second compares it with the English
 string); `rewrite` (1 call per language per round, only the flagged keys, from their
@@ -429,7 +430,8 @@ After the first writes it failed on:
 - fr market.SPY / ES added "(S&P 500)"; zh-Hans hint.SPY / ES gave 500 three times;
   ja pump.read wrote the pace as "1 city each 1 minute";
 - zh-Hans head.sub added a count (两样东西) the English does not make.
-All rewritten once (rewrite-notes in section 2's script, 7 calls); the test then passed.
+All rewritten once: 40 strings in fr, it, nl, zh-Hans, ja, uk, 7 calls (zh-Hans's head.sub in its own);
+the test then passed. de and es needed no part 1 rewrite.
 
 ==============================================================================
 5. Part 3, by pass
@@ -529,6 +531,10 @@ followed it:
 - page.description: the sheet added "not invented"; seven languages wrote it in.
 - card.way_on: "on that date" sharpened to the level on that very day, not by it.
 - history.made: the sheet dropped the word "made"; all eight dropped it.
+After pass 2 some rewrites came from reading each flagged string across all eight languages,
+not from that language's reader: es and uk card.every_case ("every case", dropping "past" as fr
+had been flagged for) and history.made in every language, the sheet's own error. So es, clean at
+pass 2, was rewritten and checked again at pass 3; that pass is its final.
 Strings unchanged between passes were flagged in one pass and not another (ja
 today.none_any passed pass 1, failed pass 2 with the Japanese term problem below): the reader
 pair is not deterministic, so a pass can miss what another finds. Pass 2 found that
@@ -550,8 +556,8 @@ $ uv run pytest tests/test_languages.py -v
   tests/test_languages.py::test_what_happened_takes_the_chosen_languages_numbers PASSED [100%]
 ============================== 4 passed in 0.29s ===============================
 
-$ uv run pytest tests/test_predicts.py -k each_language   (9 languages x 3 tabs x 3 widths x light, dark)
-  162 passed
+$ uv run pytest tests/test_predicts.py -k each_language   (9 languages x 4 tabs x 3 widths x light, dark)
+  216 passed
 
 $ just check   (ruff, mypy, the whole suite)
   1373 passed, 2 skipped

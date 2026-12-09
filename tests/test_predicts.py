@@ -996,7 +996,7 @@ WIDE_PROBE = (
 @pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
 @pytest.mark.parametrize("dark", [False, True])
 @pytest.mark.parametrize("width", [390, 720, 1280])
-@pytest.mark.parametrize("view", ["", "#all-history", "#all-stats"])
+@pytest.mark.parametrize("view", ["", "#all-history", "#all-stats", "#all-studies"])
 @pytest.mark.parametrize("lang", cli.LANGUAGES)
 def test_each_language_fits_the_width_and_shows_its_own_words(
     tmp_path: Path, lang: str, view: str, width: int, dark: bool
