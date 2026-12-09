@@ -36,7 +36,8 @@ PAGE = (
     "a header; region chips; four tabs (Today, History, Stats, Studies); forecast cards (a "
     "market's name, a badge saying higher or lower by a date, a countdown, the record behind "
     "it); a history of every guess by day or by market; the stats of each kind of forecast, "
-    "with two day-by-day charts per kind, their tooltips and tables."
+    "with two day-by-day charts per kind, their tooltips and tables; and a separate page listing "
+    "every guess with its reasoning, its grade and the record by kind of reasoning, with tables."
 )
 WRITE = """You write the {name} version of a web page's interface, as a native {name} product
 writer would, for {name}-speaking readers. {page}
@@ -144,6 +145,34 @@ FILLS = [
         {"numbers": [2, 5], "dates": [], "way": "none", "span": "none"},
     ),
     ("chart.percent", {"v": 50}, {"numbers": [50], "dates": [], "way": "none", "span": "none"}),
+    # Row 2b, the stats sub-page: a count's kind (evenings, guesses) may be read as any.
+    (
+        "sub.lede",
+        {"right": 3, "wrong": 2, "open": 7},
+        {"numbers": [1, 2, 3, 7, 30, 60, 100, 100], "dates": [], "way": "none", "span": "*"},
+    ),
+    (
+        "sub.move",
+        {"a": 24089.6, "b": 24129.5},
+        {"numbers": [24089, 24129], "dates": [], "way": "*", "span": "none"},
+    ),
+    (
+        "sub.meta",
+        {
+            "first": "2026-11-23",
+            "last": "2026-12-21",
+            "market": "@plain.SPY / ES",
+            "way": "down",
+            "tag": "@sub.none",
+            "c": "low",
+        },
+        {"numbers": [], "dates": ["2026-11-23", "2026-12-21"], "way": "down", "span": "none"},
+    ),
+    (
+        "chart.of",
+        {"right": 41, "total": 77},
+        {"numbers": [41, 77], "dates": [], "way": "none", "span": "none"},
+    ),
 ]
 FORM = """Each text below is a line from a {name} web page about markets. For each id, fill a form
 from the text alone, in English: "numbers", every number written in it (as numbers, a date's
@@ -316,7 +345,11 @@ def main() -> None:
                 }
                 spans = [want["span"], "cases"] if key.startswith("chart.") else [want["span"]]
                 sure = {**want, "numbers": sorted(want["numbers"]), "dates": sorted(want["dates"])}
-                if {**seen, "span": ""} != {**sure, "span": ""} or seen["span"] not in spans:
+                if want["way"] == "*":  # a move from one number to a higher one reads as up
+                    sure["way"] = seen["way"]
+                if {**seen, "span": ""} != {**sure, "span": ""} or (
+                    seen["span"] not in spans and "*" not in spans
+                ):
                     bad.append(f"{key} {i}: {text!r} read as {seen}")
             (out / f"{lang}.filled.json").write_text(
                 json.dumps({"texts": texts, "form": form, "bad": bad}, ensure_ascii=False, indent=1)

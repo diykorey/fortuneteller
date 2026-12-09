@@ -806,7 +806,8 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
   // Words every element marked with a catalog key, its arguments beside it; a kind's key names it.
   const translate = (root) => {
     const args = (raw) => {
-      const a = raw ? JSON.parse(raw) : {};
+      // the stats sub-page is in English at stats/, in each other language at stats/<code>/
+      const a = Object.assign({ stats: LANG === 'en' ? 'stats/' : 'stats/' + LANG + '/' }, raw ? JSON.parse(raw) : {});
       if (a.kind) a.kind = say('kind.' + a.kind);
       return a;
     };

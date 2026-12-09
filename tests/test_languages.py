@@ -282,3 +282,220 @@ def test_the_plain_market_names_are_the_ones_the_python_uses() -> None:
 
     # then they are the Python's, so prompts and the page name a market alike
     assert plain == cli.PLAIN_MARKETS
+
+
+def _cases(message: str) -> list[dict[str, object]]:
+    """Arguments to fill ``message`` with: each select's every option, each plural at 0, 1, 2, 5,
+    21 and 1.5, and each plain argument as a number, then as a word."""
+    found = _arguments(message)
+    base: dict[str, object] = {}
+    varied: list[tuple[str, list[object]]] = []
+    for a in found:
+        name, *rest = a.split(" ", 1)
+        if rest and rest[0].startswith("select"):
+            keys = [k for k in re.findall(r"'([^']+)'", rest[0])]
+            base[name] = keys[0]
+            varied.append((name, keys))
+        elif rest:
+            base[name] = 2
+            varied.append((name, [0, 1, 2, 5, 21, 1.5]))
+        else:
+            base[name] = 1234.5
+            varied.append((name, ["Xy"]))
+    return [base] + [{**base, name: v} for name, values in varied for v in values]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_python_words_every_message_as_the_page_does() -> None:
+    # given every key of all nine catalogs, with arguments for each option, plural and number
+    catalogs = cli.catalogs()
+    jobs = [
+        (lang, key, args)
+        for lang, catalog in catalogs.items()
+        for key, message in catalog.items()
+        if isinstance(message, str)
+        for args in _cases(message)
+    ]
+    numbers = [
+        (lang, n, d)
+        for lang in catalogs
+        for n in (0, 0.25, 1.005, -0.35, 2.5, 24089.6, 12345.678, 1234567)
+        for d in (None, 1, 2)
+    ]
+
+    # when the page's script and the Python each word them
+    page = _logic(
+        f"(() => {{ const out = {json.dumps(jobs)}.map(([l, k, a]) => {{ LANG = l; return say(k, a); }});"
+        f" return out.concat({json.dumps(numbers)}.map(([l, n, d]) => {{ LANG = l;"
+        " return num(n, d === null ? undefined : d); })); })()"
+    )
+    python = [cli.say(lang, key, **args) for lang, key, args in jobs] + [
+        cli.num(lang, n, d) for lang, n, d in numbers
+    ]
+
+    # then every text is the same, any space character counting as one
+    def same(s: str) -> str:
+        return re.sub(r"\s", " ", s)
+
+    differ = [
+        (job, a, b)
+        for job, a, b in zip([*jobs, *numbers], page, python)  # type: ignore[list-item]
+        if same(str(a)) != same(b)
+    ]
+    assert len(page) == len(python) > 3000
+    assert differ == []
+
+
+def _guess(market: str, tag: str, grade: str, **more: str) -> dict[str, str]:
+    row = dict.fromkeys(cli.GUESS_FIELDS, "")
+    row.update(
+        stated="2026-11-23",
+        market=market,
+        horizon="month",
+        direction="up",
+        first="2026-11-24",
+        last="2026-12-21",
+        statement="§",
+        reasoning="§§",
+        tag=tag,
+        confidence="low",
+        source="https://example.com/news",
+        guesser="news",
+        grade=grade,
+        base_rate="0.5",
+        lessons="0",
+    )
+    row.update(more)
+    return row
+
+
+def _write_stats(tmp_path: Path) -> Path:
+    ledger = [
+        _guess("SPY / ES", "interest rates", "came true", move="24089.6 to 24129.5", review="§§§"),
+        _guess("KC", "other", "did not", move="3639.6 to 3783.3"),
+        _guess("GC / XAU", "", ""),
+        _guess("UGA", "oil supply", "", guesser="grounded", confidence="medium"),
+    ]
+    path = tmp_path / "stats" / "index.html"
+    cli.write_stats(path, [g for g in ledger if g["guesser"] == "news"], {"other"}, ledger)
+    return path
+
+
+def test_the_stats_page_is_written_in_each_language_at_its_own_address(tmp_path: Path) -> None:
+    # given a small ledger
+    # when the stats page is written
+    path = _write_stats(tmp_path)
+
+    # then English keeps its address and each other language has its own, linking back to the
+    # main page in that language
+    english = path.read_text()
+    german = (path.parent / "de" / "index.html").read_text()
+    assert '<html lang="en">' in english and "href='../'" in english
+    assert "<title>Our guesses: the record</title>" in english
+    assert all((path.parent / code / "index.html").is_file() for code in cli.LANGUAGES[1:])
+    assert '<html lang="de">' in german and "href='../../?lang=de'" in german
+    assert "href='../../?lang=de#all-stats'" in german
+    assert "(24.089,6 " in german and "(24,089.6 to 24,129.5)" in english
+
+
+def test_every_value_of_a_closed_list_has_its_words() -> None:
+    # given the closed lists the stats page shows
+    lists = {
+        "sub.tag": [*cli.GUESS_TAGS, ""],
+        "sub.confidence_value": list(cli.GUESS_CONFIDENCE),
+        "sub.horizon": [h for h, _ in cli.HORIZONS],
+        "sub.verdict": [
+            "too few",
+            "holds",
+            "doesn't hold",
+            "beats its base rate",
+            "does not beat its base rate",
+        ],
+        "sub.grade": ["open", "came true", "did not", "void"],
+    }
+
+    # when each value is worded as the page words it
+    selector = {"sub.tag": "tag", "sub.confidence_value": "c", "sub.horizon": "h"}
+    worded = {
+        key: [cli.say("en", key, **{selector.get(key, key[4]): cli._slug(v)}) for v in values]
+        for key, values in lists.items()
+    }
+
+    # then each reads as its value, so a new value cannot fall through to another's words
+    assert worded == {key: [v for v in values] for key, values in lists.items()}
+
+
+def test_a_stats_page_in_another_language_holds_no_english_word(tmp_path: Path) -> None:
+    # given the stats page written from a ledger whose own texts carry no letters
+    path = _write_stats(tmp_path)
+
+    # when each other language's text is read, the codes it shows set aside
+    english = set(re.findall(r"[a-z]{4,}", re.sub(r"<[^>]+>", " ", path.read_text()).lower())) - {
+        "news",
+        "https",
+        "example",
+    }
+    found = {}
+    for code in cli.LANGUAGES[1:]:
+        page = (path.parent / code / "index.html").read_text()
+        body = re.sub(r"<style>.*?</style>|<script.*?</script>|<[^>]+>", " ", page, flags=re.S)
+        # a word the language's own catalog uses is its own (Dutch "week", the page's name)
+        own = set(
+            re.findall(r"[a-z]{4,}", json.dumps(cli.catalogs()[code], ensure_ascii=False).lower())
+        )
+        found[code] = sorted(english & set(re.findall(r"[a-z]{4,}", body.lower())) - own)
+
+    # then no English word is left in any that the language does not use itself
+    assert found == {code: [] for code in cli.LANGUAGES[1:]}
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("width", [390, 1280])
+def test_each_stats_page_fits_the_width(tmp_path: Path, width: int) -> None:
+    # given the stats page in every language, each in a frame of the width
+    import functools
+    import http.server
+    import threading
+
+    path = _write_stats(tmp_path)
+    frames = "".join(
+        f"<iframe src='stats/{'' if code == 'en' else code + '/'}index.html'"
+        f" style='width:{width}px;height:600px;border:0'></iframe>"
+        for code in cli.LANGUAGES
+    )
+    (tmp_path / "frames.html").write_text(
+        frames + "<script>setTimeout(() => { document.title = [...document.querySelectorAll"
+        "('iframe')].map((f) => f.contentDocument.documentElement.scrollWidth + '/'"
+        " + f.contentDocument.documentElement.clientWidth).join(' '); }, 1500)</script>"
+    )
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(tmp_path))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    # when Chrome renders them
+    try:
+        dom = subprocess.run(
+            [
+                "google-chrome",
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--virtual-time-budget=5000",
+                "--window-size=1400,1000",
+                "--dump-dom",
+                f"http://127.0.0.1:{server.server_address[1]}/frames.html",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=True,
+        ).stdout
+    finally:
+        server.shutdown()
+
+    # then none scrolls sideways
+    title = re.search(r"<title>([^<]*)</title>", dom)
+    assert path.is_file() and title is not None
+    pairs = [p.split("/") for p in title.group(1).split()]
+    assert len(pairs) == len(cli.LANGUAGES)
+    assert [code for code, (s, c) in zip(cli.LANGUAGES, pairs) if int(s) > int(c)] == []

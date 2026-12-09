@@ -1,0 +1,538 @@
+Step 96, row 2b, the stats sub-page: evidence (docs/steps/languages.md). Run 2026-12-09.
+Every model call below is the Subscription LLM through _run_model(web=False): no tools, an empty
+folder, a fresh session each time. No native speaker read any of the eight.
+
+==============================================================================
+1. The inventory: 34 strings, and one link changed
+==============================================================================
+
+The sub-page's words, `sub.*`, written by Python with `say` (a port of the page's `format`)
+and `num` (Babel's number formats); `stats.links` in all nine now links `{stats}`, which the
+page fills with the reader's own sub-page. The guesses' own statement, reasoning and look back
+stay as written (row 4). Closed lists are selects on their values: `sub.tag` (every
+`GUESS_TAGS` value and `none`), `sub.confidence_value`, `sub.horizon`, `sub.verdict`,
+`sub.grade`, `sub.guesser`; tests/test_languages.py::test_every_value_of_a_closed_list_has_its_words
+words every value. The tag `other` is ICU's own fallback option, so it is that option's word.
+
+sub.title: Our guesses: the record
+sub.description: Every guess the fortune teller made, with its reasoning, its grade and its look back.
+sub.lede: Every guess the fortune teller has made, with its reasoning, its grade once its end date passed, and its own look back. {right} came true, {wrong} did not, {open} still open. Guesses made on one evening move together, so a kind of reasoning is judged by its evenings: an evening counts once, right if most of its guesses came true. A kind is promoted when it has 30 evenings, at least 60 in 100 mostly right, and a chance of under 1 in 100 that a coin would do as well. For fun, not financial advice.
+sub.back: Back to Fortuneteller predicts
+sub.lessons: The lessons
+sub.charts: The day-by-day charts and each kind's counts are on the main page's <a href='{stats}'>Stats</a>.
+sub.base_head: Against the base rate
+sub.base_text: A guess that a market keeps its usual drift comes true often without skill, so each guess is set against its base rate: how often its market moved its way over a span of the same length before. Counted once per market and week.
+sub.guesser_head: Guesser
+sub.base_came_true: Came true
+sub.expected: Expected
+sub.excess: Excess
+sub.verdict_head: Verdict
+sub.guesser: {g, select, news {news} grounded {grounded} other {{g}}}
+sub.signed: {sign, select, minus {-{n}} other {+{n}}}
+sub.verdict: {v, select, too_few {too few} holds {holds} doesn_t_hold {doesn't hold} beats_its_base_rate {beats its base rate} does_not_beat_its_base_rate {does not beat its base rate} other {}}
+sub.by_tag: Kind of reasoning
+sub.by_confidence: Confidence
+sub.by_horizon: Horizon
+sub.by_lessons: Lessons version
+sub.came_true_head: Guesses that came true
+sub.evenings_head: Evenings mostly right
+sub.none: (none)
+sub.promoted:  (promoted)
+sub.tag: {tag, select, momentum {momentum} reversal {reversal} interest_rates {interest rates} inflation {inflation} jobs {jobs} earnings {earnings} oil_supply {oil supply} geopolitics {geopolitics} policy {policy} sentiment {sentiment} season {season} none {} other {other}}
+sub.confidence_value: {c, select, low {low} medium {medium} high {high} other {}}
+sub.horizon: {h, select, week {week} month {month} quarter {quarter} year {year} other {}}
+sub.every: Every guess, newest first
+sub.meta: {first} to {last} · {market} {way, select, up {up} down {down} other {}} · {tag} · {c, select, low {low confidence} medium {medium confidence} high {high confidence} other { confidence}}
+sub.grade: {g, select, open {open} came_true {came true} did_not {did not} void {void} other {}}
+sub.move: {a} to {b}
+sub.reasoning: <b>Reasoning:</b> {text}
+sub.review: <b>Looking back:</b> {text}
+sub.news: The news
+
+==============================================================================
+2. The Intl–Babel test
+==============================================================================
+
+tests/test_languages.py::test_python_words_every_message_as_the_page_does: every key of all
+nine catalogs, each select's options, plurals at 0, 1, 2, 5, 21 and 1.5, a plain argument as a
+number and as a word: 3,168 messages; numbers 0, 0.25, 1.005, -0.35, 2.5, 24089.6, 12345.678,
+1234567 with no fixed digits, one and two, in all nine: 216. Differences: none.
+Found on the way and fixed: Babel caches a locale's number pattern, and setting its fixed
+digits on the cached object changed every later number (copied now); Babel lacks CLDR's
+minimum grouping digits, so Spanish and Italian grouped 1.234,5 where Intl writes 1234,5
+(MIN_GROUPING gives them); ties round away from zero as Intl does (ROUND_HALF_UP on the
+number's shortest decimal form). The space rule fixed before building was not needed by any
+message or number tested; it stays for dates, which the sub-page does not format.
+
+==============================================================================
+3. English unchanged
+==============================================================================
+
+scripts/stats_dump.py REPO OUT, with the code before (main bd2d513) and after, from main's
+ledger (248 rows; the page lists its 167 news guesses); the English page's text, 1,100 lines each, differs in three, the
+planned change: a graded guess's move, (24089.6 to 24129.5) now (24,089.6 to 24,129.5), as
+the main page writes it. The markup, its text set aside, is identical.
+
+==============================================================================
+4. Calls
+==============================================================================
+
+The runs, in order (scripts/write_catalogs.py): sheets, once; write, the eight languages;
+rewrite for part 1: sub.lede in fr, de, es, nl, zh-Hans, uk and sub.lede, sub.base_text in ja,
+then sub.lede in fr twice more; filled, nine languages, then the eight again after the form's
+amendment; check, the eight, then fr, de, nl, ja on the rewritten keys twice; rewrite for part 3,
+fr, de, nl, ja twice. No total is given: the script prints results, not its call count.
+
+==============================================================================
+5. Part 1, in code
+==============================================================================
+
+After writing: the sheet for sub.lede said "all three conditions", and six languages
+counted them in words (fr trois, de drei, es tres, nl drie, zh-Hans 三, uk три); Japanese
+added digits to sub.lede and sub.base_text. Rewritten with notes holding no digit or example.
+French then wrote "dans le mille" (a bullseye, an idiom with a number word), and, rewritten
+for promu, counted the conditions again; a third French rewrite holds neither. Passes now in
+all nine (the key test).
+
+==============================================================================
+6. Part 2, the templates filled
+==============================================================================
+
+en: 16 of 16 read as filled (last run)
+fr: 16 of 16 read as filled (last run)
+de: 16 of 16 read as filled (last run)
+it: 16 of 16 read as filled (last run)
+es: 16 of 16 read as filled (last run)
+nl: 16 of 16 read as filled (last run)
+zh-Hans: 16 of 16 read as filled (last run)
+ja: 16 of 16 read as filled (last run)
+uk: 16 of 16 read as filled (last run)
+
+First run: 15 of 16 in all eight others: sub.move, written with an arrow (24.089,6 →
+24.129,5), was read as up, which the numbers are; the English "to" read as none. Amended
+2026-12-09, after the run: the move's way may be read either way.
+The filled texts, last run:
+
+fr:
+  Voici toutes les prévisions de FortuneTeller, chacune avec son raisonnement, sa note (attribuée dès que sa date d'échéance est passée) et notre propre retour sur ce qui s'est passé. Pour l'instant, 3 se sont réalisées, 2 ne se sont pas réalisées et 7 sont encore en attente. Les prévisions faites le même soir ont tendance à aller dans le même sens : elles ne sont pas indépendantes. C'est pourquoi chaque type de raisonnement est jugé soirée par soirée, et non prévision par prévision. Chaque soirée pèse autant que les autres, quel que soit le nombre de prévisions faites ce soir-là, et elle est jugée réussie si la plupart de ses prévisions se sont réalisées. Un type de raisonnement est promu lorsqu'il remplit toutes ces conditions : il compte 30 soirées, au moins 60 de ces soirées sur 100 ont été majoritairement réussies, et la probabilité qu'un simple lancer de pièce obtienne un aussi bon résultat est inférieure à 1 sur 100. Ce site est fait pour s'amuser : il ne s'agit pas d'un conseil financier.
+  24 089,6 → 24 129,5
+  Du 2026-11-23 au 2026-12-21 · la Bourse américaine en baisse · (aucun) · confiance faible
+  41 sur 77
+
+de:
+  Hier steht jeder Tipp, den der Wahrsager je abgegeben hat – mit Begründung, mit Bewertung (sobald das Enddatum vorbei ist) und mit seinem eigenen Rückblick darauf. Bisher: 3 eingetroffen, 2 nicht eingetroffen, 7 noch offen. Tipps vom selben Abend gehen oft gemeinsam in dieselbe Richtung, sie sind also nicht unabhängig voneinander. Deshalb wird jede Art von Begründung nach Abenden bewertet, nicht nach Tipps: Jeder Abend zählt nur als Ganzes und gilt als richtig, wenn die meisten Tipps dieses Abends eingetroffen sind. Begründungsarten gelten erst als bewährt, wenn sie 30 Abende gesammelt haben, von je 100 dieser Abende mindestens 60 überwiegend richtig waren und die Chance, per Münzwurf genauso gut abzuschneiden, unter 1 zu 100 liegt. Das Ganze ist nur zum Spaß gedacht und keine Finanzberatung.
+  24.089,6 → 24.129,5
+  2026-11-23 – 2026-12-21 · der US-Aktienmarkt fällt · (keine) · niedrige Sicherheit
+  41 von 77
+
+it:
+  Qui trovi tutte le previsioni fatte dall'indovino, ognuna con il suo ragionamento, il suo esito (assegnato quando la previsione arriva a scadenza) e il commento dell'indovino a posteriori. Finora: 3 avverate, 2 non avverate, 7 ancora aperte. Le previsioni fatte nella stessa sera tendono ad andare di pari passo, quindi ogni tipo di ragionamento viene giudicato sera per sera, non previsione per previsione. Ogni sera conta una volta sola, e conta come giusta se la maggior parte delle sue previsioni si è avverata. Un tipo di ragionamento viene promosso solo se ha alle spalle 30 sere, se almeno 60 sere su 100 sono state per lo più giuste e se la probabilità di fare altrettanto bene lanciando una moneta è inferiore a 1 su 100. È solo un gioco, non una consulenza finanziaria.
+  da 24.089,6 a 24.129,5
+  2026-11-23 – 2026-12-21 · la Borsa americana nel suo complesso in ribasso · (niente) · fiducia bassa
+  41 su 77
+
+es:
+  Aquí verás todas las predicciones que ha hecho el adivino, cada una con su razonamiento, su calificación (que se pone cuando pasa su fecha límite) y lo que el propio adivino opina al repasarla. Hasta ahora: 3 acertadas, 2 falladas y 7 todavía pendientes. Las predicciones hechas la misma noche suelen moverse juntas, así que cada tipo de razonamiento se juzga por noches y no por predicciones sueltas. Cada noche cuenta lo mismo, tenga las predicciones que tenga, y se da por acertada si la mayoría de sus predicciones se cumplieron. Cada tipo de razonamiento sube de nivel solo si cumple todo esto: suma 30 noches; al menos 60 de cada 100 de esas noches fueron acertadas en su mayoría; y la probabilidad de que tirar la moneda al aire diera un resultado igual de bueno es menor de 1 entre 100. Es solo para divertirse, no es asesoramiento financiero.
+  24.089,6 → 24.129,5
+  2026-11-23 – 2026-12-21 · la bolsa de EE. UU. en su conjunto a la baja · (nada) · confianza baja
+  41 de 77
+
+nl:
+  Hier zie je elke voorspelling die de waarzegger heeft gedaan, met de redenering erachter, het oordeel (zodra de einddatum voorbij is) en de eigen terugblik van de waarzegger. Tot nu toe: 3 uitgekomen, 2 niet uitgekomen en 7 nog open. Voorspellingen van dezelfde avond hangen vaak samen, dus we beoordelen elke soort redenering per avond en niet per voorspelling. Elke avond telt als geheel mee en geldt als goed als de meeste voorspellingen van die avond zijn uitgekomen. Elke soort redenering promoveert pas als die 30 avonden heeft, als minstens 60 op de 100 van die avonden grotendeels goed waren, en als de kans kleiner is dan 1 op 100 dat je met kop of munt net zo goed zou scoren. Dit is voor de lol en geen financieel advies.
+  van 24.089,6 naar 24.129,5
+  2026-11-23 – 2026-12-21 · de Amerikaanse aandelenmarkt omlaag · (geen) · lage zekerheid
+  41 van 77
+
+zh-Hans:
+  这里列出算命师做过的所有预测，每条都附有理由、评分（预测到期后才会评分），以及算命师自己的回顾。目前共有 3 个已应验、2 个未应验、7 个尚未评分（还没到期）。同个晚上做出的预测往往涨跌相随，并不各自独立，所以每类理由按晚上来评判，而不是逐个预测来算。同个晚上的预测合并计算：当晚多数预测应验，这个晚上就算猜对。某类理由要晋级，必须同时满足：已累计 30 个晚上；每 100 个晚上中至少有 60 个晚上多数猜对；靠抛硬币取得同样成绩的可能性低于 100 次里 1 次。本页面仅供娱乐，不构成投资建议。
+  24,089.6 → 24,129.5
+  2026-11-23 – 2026-12-21 · 美国股市整体下跌 · （无） · 把握低
+  41/77
+
+ja:
+  このページでは、占い師がこれまでに出したすべての予想を、その理由、判定（期限を過ぎたあとに付けます）、占い師自身の振り返りとあわせて掲載しています。現在、3件が的中、2件が外れ、7件が判定待ちです。同じ晩に出した予想は似た動きをしやすく、それぞれ無関係とはいえません。そのため、理由の種類ごとの成績は、予想ごとではなく晩ごとに数えます。各晩はまとめて一度だけ数え、その晩の予想の大半が当たっていれば「当たりの晩」とします。ある種類の理由が格上げされるのは、次の条件をすべて満たしたときです。記録が30晩分あること。そのうち100晩あたり60晩以上が「当たりの晩」であること。コインを投げて決めた場合に同じくらいの成績が出る確率が、100回に1回未満であること。このページはあくまでお楽しみ用で、投資の助言ではありません。
+  24,089.6 → 24,129.5
+  2026-11-23〜2026-12-21 · 米国株全体 下落 · （なし） · 自信度：低
+  41/77
+
+uk:
+  Тут зібрано всі прогнози віщуна: до кожного є пояснення, оцінка (її ставимо, коли минає кінцева дата прогнозу) і власний погляд віщуна на те, що вийшло. Наразі 3 — справдилися, 2 — ні, 7 — ще чекають на перевірку. Прогнози, зроблені того самого вечора, зазвичай справджуються або не справджуються разом, тому кожен тип пояснення ми оцінюємо за вечорами, а не за окремими прогнозами. Кожен вечір рахується лише раз і вважається вдалим, якщо більшість його прогнозів справдилися. Тип пояснення вважаємо перевіреним, лише коли за ним набралося 30 вечорів, щонайменше 60 зі 100 із них були здебільшого вдалими, а шанс досягти такого самого результату, просто підкидаючи монетку, менший за 1 зі 100. Усе це — для розваги, а не фінансова порада.
+  24 089,6 → 24 129,5
+  2026-11-23 – 2026-12-21 · фондовий ринок США загалом вниз · (немає) · низька впевненість
+  41 з 77
+
+==============================================================================
+7. Part 3, by pass
+==============================================================================
+
+First pass, 34 strings: fr 30, de 32, it 34, es 33, nl 31, zh-Hans 34, ja 32, uk 33 the same.
+sub.guesser in fr, de, es, nl, ja, uk: the code `grounded` worded by its meaning (based on
+history), the English showing the code itself; standing: the main page names that kind
+"Guesses checked against the past", which these match.
+Rewritten: fr sub.description (our look back), sub.lede and sub.promoted (kept for promoted);
+de sub.tag (a word where none is empty); nl sub.evenings_head (read as a greeting), sub.news
+(a claim added); ja sub.guesser_head (a kind of guess for the guesser).
+Second pass, those seven keys in fr, de, nl, ja: fr 5 of 7, de 6, nl 6, ja 5; flagged: fr
+sub.tag (explanations added), sub.news; de sub.guesser_head (Quelle, a source); nl
+sub.evenings_head; ja sub.evenings_head, sub.news. Rewritten once more.
+Third pass, four keys: nl 4 of 4; fr 3 (sub.evenings_head), de 2 (sub.news,
+sub.evenings_head), ja 3 (sub.news). Standing, with the reason: ja 参考ニュース and de
+Nachrichten dazu are plain link labels (reference news, news about it); de Abende überwiegend
+richtig is the English word for word; fr Soirs réussis leaves "mostly" to the lede, which
+defines a successful evening as one where most guesses came true. The readers flagged in a
+pass strings they had passed in an earlier one.
+
+==============================================================================
+8. The strings, as merged
+==============================================================================
+
+
+sub.title
+  fr: Nos prévisions : le bilan
+  de: Unsere Prognosen – die Bilanz
+  it: Le nostre previsioni e come sono andate
+  es: Las predicciones del adivino y su historial
+  nl: Onze eigen voorspellingen en hun staat van dienst
+  zh-Hans: 我们自己的预测成绩单
+  ja: 占い師の予想と成績
+  uk: Наші прогнози та їхні результати
+
+sub.description
+  fr: Découvrez toutes les prédictions de la voyante, chacune accompagnée de son raisonnement, de son verdict et de son propre retour sur ce qui s'est passé ensuite.
+  de: Alle Prognosen von FortuneTeller, jeweils mit Begründung, Bewertung (eingetroffen oder nicht) und einem Rückblick.
+  it: Qui trovi tutte le previsioni dell'indovino, ognuna con il ragionamento che c'è dietro, l'esito e uno sguardo a posteriori.
+  es: Todas las predicciones del adivino, cada una con su razonamiento, su nota (si se cumplió o no) y un repaso posterior.
+  nl: Bekijk alle voorspellingen van de waarzegger, elk met de redenering erachter, het oordeel (is hij uitgekomen?) en een terugblik achteraf.
+  zh-Hans: 这里列出了算命先生做过的每一条预测，每条都附有预测理由、是否应验的评分，以及事后的回顾。
+  ja: 占い師がこれまでに出した予想をすべて掲載しています。予想ごとに、その理由、当たったかどうかの判定、あとからの振り返りをまとめています。
+  uk: Усі наші прогнози: для кожного є міркування, на яких він ґрунтувався, оцінка (справдився він чи ні) і наш погляд на нього згодом.
+
+sub.lede
+  fr: Voici toutes les prévisions de FortuneTeller, chacune avec son raisonnement, sa note (attribuée dès que sa date d'échéance est passée) et notre propre retour sur ce qui s'est passé. Pour l'instant, {right} se sont réalisées, {wrong} ne se sont pas réalisées et {open} sont encore en attente. Les prévisions faites le même soir ont tendance à aller dans le même sens : elles ne sont pas indépendantes. C'est pourquoi chaque type de raisonnement est jugé soirée par soirée, et non prévision par prévision. Chaque soirée pèse autant que les autres, quel que soit le nombre de prévisions faites ce soir-là, et elle est jugée réussie si la plupart de ses prévisions se sont réalisées. Un type de raisonnement est promu lorsqu'il remplit toutes ces conditions : il compte 30 soirées, au moins 60 de ces soirées sur 100 ont été majoritairement réussies, et la probabilité qu'un simple lancer de pièce obtienne un aussi bon résultat est inférieure à 1 sur 100. Ce site est fait pour s'amuser : il ne s'agit pas d'un conseil financier.
+  de: Hier steht jeder Tipp, den der Wahrsager je abgegeben hat – mit Begründung, mit Bewertung (sobald das Enddatum vorbei ist) und mit seinem eigenen Rückblick darauf. Bisher: {right} eingetroffen, {wrong} nicht eingetroffen, {open} noch offen. Tipps vom selben Abend gehen oft gemeinsam in dieselbe Richtung, sie sind also nicht unabhängig voneinander. Deshalb wird jede Art von Begründung nach Abenden bewertet, nicht nach Tipps: Jeder Abend zählt nur als Ganzes und gilt als richtig, wenn die meisten Tipps dieses Abends eingetroffen sind. Begründungsarten gelten erst als bewährt, wenn sie 30 Abende gesammelt haben, von je 100 dieser Abende mindestens 60 überwiegend richtig waren und die Chance, per Münzwurf genauso gut abzuschneiden, unter 1 zu 100 liegt. Das Ganze ist nur zum Spaß gedacht und keine Finanzberatung.
+  it: Qui trovi tutte le previsioni fatte dall'indovino, ognuna con il suo ragionamento, il suo esito (assegnato quando la previsione arriva a scadenza) e il commento dell'indovino a posteriori. Finora: {right} avverate, {wrong} non avverate, {open} ancora aperte. Le previsioni fatte nella stessa sera tendono ad andare di pari passo, quindi ogni tipo di ragionamento viene giudicato sera per sera, non previsione per previsione. Ogni sera conta una volta sola, e conta come giusta se la maggior parte delle sue previsioni si è avverata. Un tipo di ragionamento viene promosso solo se ha alle spalle 30 sere, se almeno 60 sere su 100 sono state per lo più giuste e se la probabilità di fare altrettanto bene lanciando una moneta è inferiore a 1 su 100. È solo un gioco, non una consulenza finanziaria.
+  es: Aquí verás todas las predicciones que ha hecho el adivino, cada una con su razonamiento, su calificación (que se pone cuando pasa su fecha límite) y lo que el propio adivino opina al repasarla. Hasta ahora: {right} acertadas, {wrong} falladas y {open} todavía pendientes. Las predicciones hechas la misma noche suelen moverse juntas, así que cada tipo de razonamiento se juzga por noches y no por predicciones sueltas. Cada noche cuenta lo mismo, tenga las predicciones que tenga, y se da por acertada si la mayoría de sus predicciones se cumplieron. Cada tipo de razonamiento sube de nivel solo si cumple todo esto: suma 30 noches; al menos 60 de cada 100 de esas noches fueron acertadas en su mayoría; y la probabilidad de que tirar la moneda al aire diera un resultado igual de bueno es menor de 1 entre 100. Es solo para divertirse, no es asesoramiento financiero.
+  nl: Hier zie je elke voorspelling die de waarzegger heeft gedaan, met de redenering erachter, het oordeel (zodra de einddatum voorbij is) en de eigen terugblik van de waarzegger. Tot nu toe: {right} uitgekomen, {wrong} niet uitgekomen en {open} nog open. Voorspellingen van dezelfde avond hangen vaak samen, dus we beoordelen elke soort redenering per avond en niet per voorspelling. Elke avond telt als geheel mee en geldt als goed als de meeste voorspellingen van die avond zijn uitgekomen. Elke soort redenering promoveert pas als die 30 avonden heeft, als minstens 60 op de 100 van die avonden grotendeels goed waren, en als de kans kleiner is dan 1 op 100 dat je met kop of munt net zo goed zou scoren. Dit is voor de lol en geen financieel advies.
+  zh-Hans: 这里列出算命师做过的所有预测，每条都附有理由、评分（预测到期后才会评分），以及算命师自己的回顾。目前共有 {right} 个已应验、{wrong} 个未应验、{open} 个尚未评分（还没到期）。同个晚上做出的预测往往涨跌相随，并不各自独立，所以每类理由按晚上来评判，而不是逐个预测来算。同个晚上的预测合并计算：当晚多数预测应验，这个晚上就算猜对。某类理由要晋级，必须同时满足：已累计 30 个晚上；每 100 个晚上中至少有 60 个晚上多数猜对；靠抛硬币取得同样成绩的可能性低于 100 次里 1 次。本页面仅供娱乐，不构成投资建议。
+  ja: このページでは、占い師がこれまでに出したすべての予想を、その理由、判定（期限を過ぎたあとに付けます）、占い師自身の振り返りとあわせて掲載しています。現在、{right}件が的中、{wrong}件が外れ、{open}件が判定待ちです。同じ晩に出した予想は似た動きをしやすく、それぞれ無関係とはいえません。そのため、理由の種類ごとの成績は、予想ごとではなく晩ごとに数えます。各晩はまとめて一度だけ数え、その晩の予想の大半が当たっていれば「当たりの晩」とします。ある種類の理由が格上げされるのは、次の条件をすべて満たしたときです。記録が30晩分あること。そのうち100晩あたり60晩以上が「当たりの晩」であること。コインを投げて決めた場合に同じくらいの成績が出る確率が、100回に1回未満であること。このページはあくまでお楽しみ用で、投資の助言ではありません。
+  uk: Тут зібрано всі прогнози віщуна: до кожного є пояснення, оцінка (її ставимо, коли минає кінцева дата прогнозу) і власний погляд віщуна на те, що вийшло. Наразі {right} — справдилися, {wrong} — ні, {open} — ще чекають на перевірку. Прогнози, зроблені того самого вечора, зазвичай справджуються або не справджуються разом, тому кожен тип пояснення ми оцінюємо за вечорами, а не за окремими прогнозами. Кожен вечір рахується лише раз і вважається вдалим, якщо більшість його прогнозів справдилися. Тип пояснення вважаємо перевіреним, лише коли за ним набралося 30 вечорів, щонайменше 60 зі 100 із них були здебільшого вдалими, а шанс досягти такого самого результату, просто підкидаючи монетку, менший за 1 зі 100. Усе це — для розваги, а не фінансова порада.
+
+sub.back
+  fr: Retour à Fortuneteller predicts
+  de: Zurück zu Fortuneteller predicts
+  it: Torna a Fortuneteller predicts
+  es: Volver a Fortuneteller predicts
+  nl: Terug naar Fortuneteller predicts
+  zh-Hans: 返回 Fortuneteller predicts
+  ja: Fortuneteller predicts に戻る
+  uk: Повернутися на Fortuneteller predicts
+
+sub.lessons
+  fr: Ce que nous en avons appris
+  de: Was wir daraus gelernt haben
+  it: Cosa ha imparato l'indovino
+  es: Lo que ha aprendido el adivino
+  nl: Wat de waarzegger heeft geleerd
+  zh-Hans: 从过往预测中学到的经验
+  ja: 占い師が学んだ教訓
+  uk: Чого нас навчили минулі прогнози
+
+sub.charts
+  fr: Les graphiques jour par jour et les chiffres de chaque type de prévision se trouvent sur la page principale, dans l’onglet <a href='{stats}'>Statistiques</a>.
+  de: Die Tagesverläufe und Zahlen zu jeder Prognoseart stehen nicht hier, sondern auf der Startseite unter <a href='{stats}'>Statistik</a>.
+  it: I grafici giorno per giorno e i conteggi per ogni tipo di previsione si trovano nella scheda <a href='{stats}'>Statistiche</a> della pagina principale.
+  es: Los gráficos día a día y los recuentos de cada tipo de predicción no están aquí: los encontrarás en la pestaña <a href='{stats}'>Estadísticas</a> de la página principal.
+  nl: De grafieken per dag en de aantallen per soort voorspelling vind je niet hier, maar op de hoofdpagina onder <a href='{stats}'>Statistieken</a>.
+  zh-Hans: 各类预测的每日走势图和统计数字不在本页，请到首页的<a href='{stats}'>统计</a>页查看。
+  ja: 種類別の日ごとのグラフや件数は、このページではなく、メインページの<a href='{stats}'>統計</a>タブでご覧いただけます。
+  uk: Щоденні графіки й підсумки за кожним видом прогнозів є на головній сторінці, у вкладці <a href='{stats}'>Статистика</a>.
+
+sub.base_head
+  fr: Nos prévisions face au taux de base
+  de: Im Vergleich zur Basisrate
+  it: Il confronto con la frequenza di base
+  es: Comparación con la tasa base
+  nl: Vergeleken met de basiskans
+  zh-Hans: 与基准概率对比
+  ja: ベースレート（もともとの当たりやすさ）との比較
+  uk: Порівняння з базовим рівнем
+
+sub.base_text
+  fr: Parier qu’un marché va continuer dans son sens habituel réussit souvent, sans aucun talent. Nous comparons donc chaque prévision à son taux de base : la fréquence à laquelle ce marché a évolué dans le sens prévu sur des périodes passées de même durée. Chaque marché est compté une fois par semaine.
+  de: Wer darauf tippt, dass sich ein Markt weiter in seine übliche Richtung bewegt, liegt oft richtig – ganz ohne Können. Deshalb vergleichen wir jede Prognose mit ihrer Basisrate. Die Basisrate gibt an, wie oft sich dieser Markt in früheren Zeiträumen gleicher Länge in die vorhergesagte Richtung bewegt hat. Jeder Markt zählt dabei einmal pro Woche.
+  it: Prevedere che un mercato continui ad andare nella direzione in cui va di solito spesso funziona anche senza alcuna abilità. Per questo ogni previsione viene confrontata con la sua frequenza di base: quante volte quel mercato si è mosso nella direzione prevista in periodi passati della stessa durata. Ogni mercato viene contato una volta a settimana.
+  es: Predecir que un mercado seguirá moviéndose hacia donde suele ir acierta a menudo sin ningún mérito. Por eso comparamos cada predicción con su tasa base: cuántas veces ese mercado se movió en la dirección prevista en periodos anteriores de la misma duración. Cada mercado cuenta una vez por semana.
+  nl: Wie voorspelt dat een markt de kant op blijft gaan die hij meestal op gaat, heeft vaak gelijk zonder dat daar enige kunde voor nodig is. Daarom vergelijken we elke voorspelling met haar basiskans: hoe vaak die markt in eerdere periodes van dezelfde lengte de voorspelde kant op ging. Elke markt telt één keer per week mee.
+  zh-Hans: 如果只是预测某个市场会继续朝它平常的方向走，即使毫无本事，也常常能猜中。所以我们把每条预测都和它的基准概率作对比。基准概率指的是：在过去与这条预测时长相同的各个时段里，这个市场朝预测方向变动的比例。计算时，每个市场每周只算一次。
+  ja: 市場がふだん動きやすい方向にそのまま進む、という予想は、特別な腕がなくてもよく当たります。そこで各予想を、そのベースレートと比べています。ベースレートとは、その市場が過去に、予想と同じ長さの期間で、予想した方向に動いた割合のことです。各市場は毎週一度だけ数えます。
+  uk: Прогноз, що ринок і далі рухатиметься туди, куди зазвичай іде, часто справджується й без жодного вміння. Тому кожен прогноз ми порівнюємо з базовим рівнем. Базовий рівень показує, як часто цей ринок рухався в передбаченому напрямку за попередні періоди такої самої тривалості. Кожен ринок рахуємо один раз на тиждень.
+
+sub.guesser_head
+  fr: Source
+  de: Prognostiker
+  it: Chi ha previsto
+  es: Autor
+  nl: Voorspeller
+  zh-Hans: 预测来源
+  ja: 予想の担い手
+  uk: Хто прогнозував
+
+sub.base_came_true
+  fr: Réalisées
+  de: Eingetroffen
+  it: Avverate
+  es: Acertadas
+  nl: Uitgekomen
+  zh-Hans: 实际应验
+  ja: 的中
+  uk: Справдилися
+
+sub.expected
+  fr: Attendues
+  de: Erwartet
+  it: Attese
+  es: Esperadas
+  nl: Verwacht
+  zh-Hans: 预期应验
+  ja: ベースレートでの見込み
+  uk: Очікувано
+
+sub.excess
+  fr: Écart
+  de: Differenz
+  it: Scarto
+  es: Diferencia
+  nl: Verschil
+  zh-Hans: 超出基准
+  ja: 差
+  uk: Різниця
+
+sub.verdict_head
+  fr: Verdict
+  de: Urteil
+  it: Verdetto
+  es: Veredicto
+  nl: Oordeel
+  zh-Hans: 结论
+  ja: 結論
+  uk: Висновок
+
+sub.guesser
+  fr: {g, select, news {actualités} grounded {historique} other {{g}}}
+  de: {g, select, news {Nachrichten} grounded {historisch} other {{g}}}
+  it: {g, select, news {notizie} grounded {storico} other {{g}}}
+  es: {g, select, news {noticias} grounded {histórico} other {{g}}}
+  nl: {g, select, news {nieuws} grounded {historie} other {{g}}}
+  zh-Hans: {g, select, news {看新闻} grounded {看规律} other {{g}}}
+  ja: {g, select, news {ニュース} grounded {過去の傾向} other {{g}}}
+  uk: {g, select, news {новини} grounded {історія ринків} other {{g}}}
+
+sub.signed
+  fr: {sign, select, minus {-{n}} other {+{n}}}
+  de: {sign, select, minus {-{n}} other {+{n}}}
+  it: {sign, select, minus {-{n}} other {+{n}}}
+  es: {sign, select, minus {-{n}} other {+{n}}}
+  nl: {sign, select, minus {-{n}} other {+{n}}}
+  zh-Hans: {sign, select, minus {-{n}} other {+{n}}}
+  ja: {sign, select, minus {-{n}} other {+{n}}}
+  uk: {sign, select, minus {−{n}} other {+{n}}}
+
+sub.verdict
+  fr: {v, select, too_few {pas assez de données} holds {tient la route} doesn_t_hold {ne tient pas} beats_its_base_rate {fait mieux que son taux de base} does_not_beat_its_base_rate {ne fait pas mieux que son taux de base} other {}}
+  de: {v, select, too_few {zu wenige Daten} holds {trägt} doesn_t_hold {trägt nicht} beats_its_base_rate {schlägt die Basisrate} does_not_beat_its_base_rate {schlägt die Basisrate nicht} other {}}
+  it: {v, select, too_few {dati insufficienti} holds {funziona} doesn_t_hold {non funziona} beats_its_base_rate {batte la frequenza di base} does_not_beat_its_base_rate {non batte la frequenza di base} other {}}
+  es: {v, select, too_few {pocos datos} holds {funciona} doesn_t_hold {no funciona} beats_its_base_rate {supera su tasa base} does_not_beat_its_base_rate {no supera su tasa base} other {}}
+  nl: {v, select, too_few {te weinig gegevens} holds {houdt stand} doesn_t_hold {houdt geen stand} beats_its_base_rate {beter dan de basiskans} does_not_beat_its_base_rate {niet beter dan de basiskans} other {}}
+  zh-Hans: {v, select, too_few {数据不足} holds {有效} doesn_t_hold {无效} beats_its_base_rate {胜过基准} does_not_beat_its_base_rate {未胜过基准} other {}}
+  ja: {v, select, too_few {データ不足} holds {有効} doesn_t_hold {有効でない} beats_its_base_rate {ベースレートを上回る} does_not_beat_its_base_rate {ベースレートを上回らない} other {}}
+  uk: {v, select, too_few {замало даних} holds {працює} doesn_t_hold {не працює} beats_its_base_rate {краще за базовий рівень} does_not_beat_its_base_rate {не краще за базовий рівень} other {}}
+
+sub.by_tag
+  fr: Par type de raisonnement
+  de: Nach Art der Begründung
+  it: Per tipo di ragionamento
+  es: Por tipo de razonamiento
+  nl: Per soort redenering
+  zh-Hans: 按理由类型
+  ja: 理由の種類別
+  uk: За видом міркувань
+
+sub.by_confidence
+  fr: Par niveau de confiance
+  de: Nach Sicherheit
+  it: Per livello di fiducia
+  es: Por nivel de confianza
+  nl: Per mate van zekerheid
+  zh-Hans: 按把握程度
+  ja: 自信度別
+  uk: За впевненістю
+
+sub.by_horizon
+  fr: Par durée
+  de: Nach Zeitraum
+  it: Per durata
+  es: Por plazo
+  nl: Per termijn
+  zh-Hans: 按预测时长
+  ja: 期間別
+  uk: За терміном
+
+sub.by_lessons
+  fr: Par version des leçons
+  de: Nach Stand der Lektionen
+  it: Per versione delle lezioni
+  es: Por versión de las lecciones
+  nl: Per versie van de lessen
+  zh-Hans: 按经验清单版本
+  ja: 教訓リストの版別
+  uk: За версією уроків
+
+sub.came_true_head
+  fr: Réalisées
+  de: Eingetroffen
+  it: Avverate
+  es: Acertadas
+  nl: Uitgekomen
+  zh-Hans: 应验条数
+  ja: 的中数
+  uk: Справдилися
+
+sub.evenings_head
+  fr: Soirs réussis
+  de: Abende überwiegend richtig
+  it: Sere per lo più giuste
+  es: Noches con mayoría de aciertos
+  nl: Avonden met meerderheid goed
+  zh-Hans: 猜对的晚上
+  ja: 過半数が的中した夜
+  uk: Вдалі вечори
+
+sub.none
+  fr: (aucun)
+  de: (keine)
+  it: (niente)
+  es: (nada)
+  nl: (geen)
+  zh-Hans: （无）
+  ja: （なし）
+  uk: (немає)
+
+sub.promoted
+  fr:  (promu)
+  de:  (bewährt)
+  it:  (promosso)
+  es:  (ascendido)
+  nl:  (gepromoveerd)
+  zh-Hans:  （已采纳）
+  ja:  （採用）
+  uk:  (схвалено)
+
+sub.tag
+  fr: {tag, select, momentum {tendance} reversal {retournement} interest_rates {taux d'intérêt} inflation {inflation} jobs {emploi} earnings {résultats des entreprises} oil_supply {offre de pétrole} geopolitics {géopolitique} policy {politique économique} sentiment {moral des investisseurs} season {saisonnalité} none {} other {autre}}
+  de: {tag, select, momentum {Trend} reversal {Trendwende} interest_rates {Zinsen} inflation {Inflation} jobs {Arbeitsmarkt} earnings {Firmengewinne} oil_supply {Ölangebot} geopolitics {Geopolitik} policy {Wirtschaftspolitik} sentiment {Anlegerstimmung} season {Jahreszeit} none {} other {Sonstiges}}
+  it: {tag, select, momentum {slancio} reversal {inversione} interest_rates {tassi d'interesse} inflation {inflazione} jobs {lavoro} earnings {utili aziendali} oil_supply {offerta di petrolio} geopolitics {geopolitica} policy {politica economica} sentiment {umore degli investitori} season {stagionalità} none {} other {altro}}
+  es: {tag, select, momentum {inercia} reversal {giro} interest_rates {tipos de interés} inflation {inflación} jobs {empleo} earnings {resultados empresariales} oil_supply {oferta de petróleo} geopolitics {geopolítica} policy {política económica} sentiment {ánimo inversor} season {estacionalidad} none {} other {otro}}
+  nl: {tag, select, momentum {momentum} reversal {ommekeer} interest_rates {rente} inflation {inflatie} jobs {banen} earnings {winstcijfers} oil_supply {olieaanbod} geopolitics {geopolitiek} policy {beleid} sentiment {sentiment} season {seizoen} none {} other {overig}}
+  zh-Hans: {tag, select, momentum {顺势} reversal {反转} interest_rates {利率} inflation {通胀} jobs {就业} earnings {财报} oil_supply {石油供应} geopolitics {地缘政治} policy {政策} sentiment {市场情绪} season {季节规律} none {} other {其他}}
+  ja: {tag, select, momentum {勢い} reversal {反転} interest_rates {金利} inflation {インフレ} jobs {雇用} earnings {企業決算} oil_supply {原油供給} geopolitics {地政学} policy {政策} sentiment {投資家心理} season {季節性} none {} other {その他}}
+  uk: {tag, select, momentum {інерція} reversal {розворот} interest_rates {відсоткові ставки} inflation {інфляція} jobs {ринок праці} earnings {звіти компаній} oil_supply {постачання нафти} geopolitics {геополітика} policy {політика влади} sentiment {настрої інвесторів} season {сезонність} none {} other {інше}}
+
+sub.confidence_value
+  fr: {c, select, low {faible} medium {moyenne} high {élevée} other {}}
+  de: {c, select, low {niedrig} medium {mittel} high {hoch} other {}}
+  it: {c, select, low {bassa} medium {media} high {alta} other {}}
+  es: {c, select, low {baja} medium {media} high {alta} other {}}
+  nl: {c, select, low {laag} medium {gemiddeld} high {hoog} other {}}
+  zh-Hans: {c, select, low {低} medium {中} high {高} other {}}
+  ja: {c, select, low {低} medium {中} high {高} other {}}
+  uk: {c, select, low {низька} medium {середня} high {висока} other {}}
+
+sub.horizon
+  fr: {h, select, week {semaine} month {mois} quarter {trimestre} year {année} other {}}
+  de: {h, select, week {Woche} month {Monat} quarter {Quartal} year {Jahr} other {}}
+  it: {h, select, week {settimana} month {mese} quarter {trimestre} year {anno} other {}}
+  es: {h, select, week {semana} month {mes} quarter {trimestre} year {año} other {}}
+  nl: {h, select, week {week} month {maand} quarter {kwartaal} year {jaar} other {}}
+  zh-Hans: {h, select, week {一周} month {一个月} quarter {一个季度} year {一年} other {}}
+  ja: {h, select, week {1週間} month {1か月} quarter {3か月} year {1年} other {}}
+  uk: {h, select, week {тиждень} month {місяць} quarter {квартал} year {рік} other {}}
+
+sub.every
+  fr: Toutes les prévisions, des plus récentes aux plus anciennes
+  de: Alle Prognosen, neueste zuerst
+  it: Tutte le previsioni, dalla più recente
+  es: Todas las predicciones, de la más reciente a la más antigua
+  nl: Alle voorspellingen, nieuwste bovenaan
+  zh-Hans: 全部预测（按时间倒序）
+  ja: すべての予想（新しい順）
+  uk: Усі прогнози, від найновіших
+
+sub.meta
+  fr: Du {first} au {last} · {market} {way, select, up {en hausse} down {en baisse} other {}} · {tag} · {c, select, low {confiance faible} medium {confiance moyenne} high {confiance élevée} other { confiance}}
+  de: {first} – {last} · {market} {way, select, up {steigt} down {fällt} other {}} · {tag} · {c, select, low {niedrige Sicherheit} medium {mittlere Sicherheit} high {hohe Sicherheit} other { Sicherheit}}
+  it: {first} – {last} · {market} {way, select, up {in rialzo} down {in ribasso} other {}} · {tag} · {c, select, low {fiducia bassa} medium {fiducia media} high {fiducia alta} other { fiducia}}
+  es: {first} – {last} · {market} {way, select, up {al alza} down {a la baja} other {}} · {tag} · {c, select, low {confianza baja} medium {confianza media} high {confianza alta} other { confianza}}
+  nl: {first} – {last} · {market} {way, select, up {omhoog} down {omlaag} other {}} · {tag} · {c, select, low {lage zekerheid} medium {gemiddelde zekerheid} high {hoge zekerheid} other { zekerheid}}
+  zh-Hans: {first} – {last} · {market}{way, select, up {上涨} down {下跌} other {}} · {tag} · {c, select, low {把握低} medium {把握中等} high {把握高} other { 把握}}
+  ja: {first}〜{last} · {market} {way, select, up {上昇} down {下落} other {}} · {tag} · {c, select, low {自信度：低} medium {自信度：中} high {自信度：高} other { 自信度}}
+  uk: {first} – {last} · {market} {way, select, up {вгору} down {вниз} other {}} · {tag} · {c, select, low {низька впевненість} medium {середня впевненість} high {висока впевненість} other { впевненість}}
+
+sub.grade
+  fr: {g, select, open {en cours} came_true {réalisée} did_not {ratée} void {annulée} other {}}
+  de: {g, select, open {offen} came_true {eingetroffen} did_not {nicht eingetroffen} void {ungültig} other {}}
+  it: {g, select, open {aperta} came_true {avverata} did_not {non avverata} void {annullata} other {}}
+  es: {g, select, open {pendiente} came_true {acertada} did_not {fallada} void {anulada} other {}}
+  nl: {g, select, open {open} came_true {uitgekomen} did_not {niet uitgekomen} void {vervallen} other {}}
+  zh-Hans: {g, select, open {待定} came_true {已应验} did_not {未应验} void {作废} other {}}
+  ja: {g, select, open {判定待ち} came_true {的中} did_not {外れ} void {対象外} other {}}
+  uk: {g, select, open {відкритий} came_true {справдився} did_not {не справдився} void {анульований} other {}}
+
+sub.move
+  fr: {a} → {b}
+  de: {a} → {b}
+  it: da {a} a {b}
+  es: {a} → {b}
+  nl: van {a} naar {b}
+  zh-Hans: {a} → {b}
+  ja: {a} → {b}
+  uk: {a} → {b}
+
+sub.reasoning
+  fr: <b>Raisonnement :</b> {text}
+  de: <b>Begründung:</b> {text}
+  it: <b>Ragionamento:</b> {text}
+  es: <b>Razonamiento:</b> {text}
+  nl: <b>Redenering:</b> {text}
+  zh-Hans: <b>理由：</b>{text}
+  ja: <b>理由：</b>{text}
+  uk: <b>Міркування:</b> {text}
+
+sub.review
+  fr: <b>Avec le recul :</b> {text}
+  de: <b>Rückblick:</b> {text}
+  it: <b>A posteriori:</b> {text}
+  es: <b>Mirando atrás:</b> {text}
+  nl: <b>Terugblik:</b> {text}
+  zh-Hans: <b>事后回顾：</b>{text}
+  ja: <b>振り返り：</b>{text}
+  uk: <b>Озираючись назад:</b> {text}
+
+sub.news
+  fr: L'actualité
+  de: Nachrichten dazu
+  it: Le notizie alla base
+  es: Noticias en las que se basa
+  nl: Het nieuws
+  zh-Hans: 相关新闻
+  ja: 参考ニュース
+  uk: Новини, на яких ґрунтується прогноз
+
+==============================================================================
+9. The tests
+==============================================================================
+
+uv run pytest: 1,441 passed, 2 skipped (locally); ruff and mypy pass. New:
+test_python_words_every_message_as_the_page_does; test_the_stats_page_is_written_in_each_
+language_at_its_own_address; test_every_value_of_a_closed_list_has_its_words;
+test_a_stats_page_in_another_language_holds_no_english_word (shown to fail with one German
+string removed); test_each_stats_page_fits_the_width (390 and 1280 px, all nine).
