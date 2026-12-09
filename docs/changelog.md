@@ -6,6 +6,8 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-09 | Step 94, step 1: the sources, every set's games read in full against its stated count, checked by hand and against the NHL, MLB and FIBA | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-08 | Step 94's spec: a country's stock market after its team wins or loses | [#625](https://github.com/diykorey/fortuneteller/pull/625) |
 | 2026-12-08 | Step 93, step 2: unemployment after layoff news on the Studies tab, under the US and All | [#622](https://github.com/diykorey/fortuneteller/pull/622) |
 | 2026-12-08 | Step 93, step 1: `follows --event layoffs`, the unemployment rate after months of more Item 2.05 8-Ks than a year earlier, from a seed of 7,755 filings; no cell answers, recount equal | [#621](https://github.com/diykorey/fortuneteller/pull/621) |
 | 2026-12-08 | Step 92, step 3: German pump prices today on the Studies tab, under Germany and All | [#618](https://github.com/diykorey/fortuneteller/pull/618) |
