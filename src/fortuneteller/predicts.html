@@ -140,7 +140,7 @@ main { max-width: 960px; }
 /* Step 96: a tab is at least its word, and on a phone the other languages' longer words are
    set smaller, so the four always fit; English keeps its size. */
 .tabs { grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
-@media (max-width: 480px) { html:not([lang="en"]) .tabs button { font-size: 15px; padding: 12px 2px; } }
+@media (max-width: 480px) { html:not([lang="en"]) .tabs button { font-size: 13px; padding: 12px 1px; } }
 .dateline { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
 .dateline b { color: var(--ink); }
 ol.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
