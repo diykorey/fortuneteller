@@ -203,7 +203,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen
   2026-12-08 by the owner. Step 1, the sources, done 2026-12-09: every set passes (60 Super
   Bowls, 115 Canadian finals games, 6 World Baseball Classics, 68 hockey and 54 basketball
-  tournaments read in full). Next: step 2, the table; step 95, hosting, after it.
+  tournaments read in full). Step 2, the table, done 2026-12-09: no market moved differently
+  after its team's games, but ice hockey's two cells, which answer and do not hold walk-forward.
+  Next: step 3, the page; step 95, hosting, after it.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
