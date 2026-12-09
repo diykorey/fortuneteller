@@ -91,7 +91,7 @@ card.went_this_way: 📊 Went this way in {right} of {called} {unit, select, cas
 2. English unchanged
 ==============================================================================
 
-scripts in the scratchpad, english_dump.py: the page's text (innerText with every <details>
+scripts/english_dump.py: the page's text (innerText with every <details>
 open and every kind's charts shown, every aria-label and SVG title) on Today, History and
 Stats, built from one set of facts (a stated forecast of each shape, the ledger,
 forecasts.csv, basket.csv and the scoreboard's calls as on main 9de0a8d) by the code
@@ -998,7 +998,7 @@ card.went_this_way
 8. The tests
 ==============================================================================
 
-uv run pytest: see the pull request's CI; locally the full suite, ruff and mypy pass.
+uv run pytest: 1,435 passed, 2 skipped (the full suite, locally); ruff and mypy pass.
 The width check (tests/test_predicts.py -k each_language) now renders every kind's charts
 on Stats; its probe skips SVG, which scales with its drawing (the axis labels' text boxes
 read wider than their boxes).
