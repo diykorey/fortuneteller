@@ -23,7 +23,9 @@ every region) and the regions of the countries it measures, says in one section 
 ## The way to reach it
 
 - **The sets of events,** each a row of a seed, `data/seed/sports.csv` (`day`, `set`, `team`,
-  `kind`), written by `scripts/sports_results.py`:
+  `kind`), written by `scripts/sports_results.py`: *amended 2026-12-09, step 2, before the table
+  was run:* with `against`, the other team (empty for the Super Bowl), which the two-of-one-index
+  rule needs, and a hockey game that ended level kept as two rows of kind `tie`, in no cell:
 
   | Set | Events | Kinds | Source |
   | --- | --- | --- | --- |
@@ -166,3 +168,56 @@ Written 2026-12-08.
   raw index moves. `__main__.py`: `follows --event sports`, with `--each`; refused with `--long`,
   `--mortgage`, `--pump`, `--country` or `--net`.
 - Tests in `tests/test_sports_results.py`.
+
+## Results
+
+Step 2 measured 2026-12-09 ([evidence](sports-results.txt): the seed by `sports_results.py seed`,
+section 2; the table and each game's line by `follows --event sports --each`, section 3; the
+recount by `sports_recount.py`, section 4; three events by hand, section 5; the indexes' histories,
+section 6; events sharing a key day and the matches in Asia, section 7).
+
+**In plain words:** on the day after a national team won, drew or lost, its country's stock
+market rose, held or fell in shares no different from that market's usual same weekday, for
+soccer, basketball, baseball, the Canadian finals and the Super Bowl. Ice hockey is the
+exception: after a loss the market rose more often than usual (410 of 1,033 days, 40%, against a
+usual 35%), and after a win held more often; but neither held when tested forward, and most of
+those games fall on a few spring weeks when many teams play at once, so they count the same
+market days many times over. Nothing here tells what a market will do after a game.
+
+| Set | Win | Draw | Loss |
+| --- | --- | --- | --- |
+| Soccer | can't say, 450 (0.14) | can't say, 166 (0.074) | can't say, 310: 90 up, 109 same, 111 down (0.015) |
+| Ice hockey | **about the same**, 1,031: 358, 387, 286 (0.0051); 111 graded, 43 right, doesn't hold | — | **up**, 1,033: 410, 364, 259 (0.0000); 583 graded, 229 right, doesn't hold |
+| Basketball | can't say, 850 (0.10) | — | can't say, 679 (0.25) |
+| Baseball | can't say, 125 (0.39) | — | can't say, 138 (0.32) |
+| Canadian finals | can't say, 57 (0.059) | — | can't say, 56 (0.040) |
+| Super Bowl | can't say, 55, one kind (0.28) | — | — |
+
+Each cell: the answer, the events kept, the chance in brackets.
+
+- **Against the guesses, written first:** soccer losses do not answer *down* (111 down of 310,
+  chance 0.015, over the 0.01 bar), as expected; the Super Bowl and the Canadian finals give no
+  answer, as expected; *no cell answers* was wrong: two do, both ice hockey; none holds
+  walk-forward, as expected (hockey losses 229 right of 583 graded, 39%, under the 60% bar);
+  answers on all history 2, against 0.36 by chance, within the chance line plus 2.
+- **The two answers are weaker than their chances say,** as the rule warned: the 1,045 hockey
+  losses with a move fall on 435 key days, 628 of them on days carrying three or more; 1,427 of
+  the 2,154 hockey games with a move were played in May (section 7). Neither answer's placebo,
+  5 closes either way onto the same weekday, gave the same answer ("-" in the table).
+- **Arithmetic:** 15,213 rows, one per team per game (soccer 2,414, hockey 6,244 with 370 ties,
+  basketball 5,878, baseball 502, Canadian finals 115, Super Bowl 60). With a move 6,015; no index
+  6,262; before the index's first close 2,760; no close near 176, 135 of them Finland's, whose
+  Yahoo history ends 2015-12-18 with no closes from 2014-05-19 to 2015-06-05 (section 6); one
+  index 0. Games sharing a day with another of their set on an index: 8,605.
+- **Matches in Asia:** of the 964 soccer games with a move, 65 were at the 2002 World Cup and 66
+  at the 2022 one, played while Europe's markets were open (section 7; [precision](../precision.md)).
+- **Each index's name as Yahoo gives it** is printed beside its team (section 3) and matches the
+  table: the FTSE 100 for England and Great Britain, the DAX for Germany and West Germany.
+- **The recount** equals `--each` on all 15,213 lines (section 4); the three events read by hand,
+  off the source and Yahoo's page, equal it to the cent (section 5).
+- **Tests:** `tests/test_sports_results.py`, 6 tests: a Saturday game keyed on Monday against
+  Mondays; a game between two teams of one index left out; a game before its index's history
+  left out and counted; a weekday pattern alone giving no answer, the placebo keeping the
+  weekday; a game between two indexed teams in the win and loss cells once each; a shootout a win
+  and a loss, a level match a draw.
+

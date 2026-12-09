@@ -264,3 +264,440 @@ Taiwan ^TWII, China 000001.SS, New Zealand ^NZ50. Left out (no history on Yahoo)
 Argentina, Poland, Czechia, Slovakia, Hungary, Latvia, Lithuania, Estonia, the Philippines,
 Egypt, and every team of a country no longer in being (the Soviet Union, Czechoslovakia,
 Yugoslavia, East Germany, the Unified Team) save West Germany, which is Germany's ^GDAXI.
+
+== 2. The seed (step 2), by python3 -I scripts/sports_results.py seed <folder>, 2026-12-09 ==
+
+== soccer: 1207 games read, 2414 rows written
+   rows per kind: {'draw': 480, 'loss': 967, 'win': 967}
+   left out: none
+   FIFA World Cup 1974	read=38	expected=38 (format)	PASS
+   UEFA Euro 1976	read=4	expected=4 (format)	PASS
+   FIFA World Cup 1978	read=38	expected=38 (format)	PASS
+   UEFA Euro 1980	read=14	expected=14 (format)	PASS
+   FIFA World Cup 1982	read=52	expected=52 (format)	PASS
+   UEFA Euro 1984	read=15	expected=15 (format)	PASS
+   FIFA World Cup 1986	read=52	expected=52 (format)	PASS
+   UEFA Euro 1988	read=15	expected=15 (format)	PASS
+   FIFA World Cup 1990	read=52	expected=52 (format)	PASS
+   UEFA Euro 1992	read=15	expected=15 (format)	PASS
+   FIFA World Cup 1994	read=52	expected=52 (format)	PASS
+   UEFA Euro 1996	read=31	expected=31 (format)	PASS
+   FIFA World Cup 1998	read=64	expected=64 (format)	PASS
+   UEFA Euro 2000	read=31	expected=31 (format)	PASS
+   FIFA World Cup 2002	read=64	expected=64 (format)	PASS
+   UEFA Euro 2004	read=31	expected=31 (format)	PASS
+   FIFA World Cup 2006	read=64	expected=64 (format)	PASS
+   UEFA Euro 2008	read=31	expected=31 (format)	PASS
+   FIFA World Cup 2010	read=64	expected=64 (format)	PASS
+   UEFA Euro 2012	read=31	expected=31 (format)	PASS
+   FIFA World Cup 2014	read=64	expected=64 (format)	PASS
+   UEFA Euro 2016	read=51	expected=51 (format)	PASS
+   FIFA World Cup 2018	read=64	expected=64 (format)	PASS
+   UEFA Euro 2020	read=51	expected=51 (format)	PASS
+   FIFA World Cup 2022	read=64	expected=64 (format)	PASS
+   UEFA Euro 2024	read=51	expected=51 (format)	PASS
+   FIFA World Cup 2026	read=104	expected=104 (format)	PASS
+== hockey: 3122 games read, 6244 rows written
+   rows per kind: {'loss': 2937, 'tie': 370, 'win': 2937}
+   3 left out:
+     WC2001: 12 repeated games
+     WC2002: 12 repeated games
+     WC2003: 12 repeated games
+   WC1970	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS plain-text game lines; Group A section only
+   WC1971	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS plain-text game lines; Group A section only; 1971 qualifying round FRG-POL excluded
+   WC1972	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS Group A section only
+   WC1973	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS Group A section only
+   WC1974	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS Group A section only
+   WC1975	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS Group A section only
+   WC1976	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1977	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1978	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1979	read=32	stated=32 (infobox games='32')	dups_removed=0	PASS Group A section only
+   WC1980	read=0	stated=n/a	NOT HELD: no World Championship held (Olympic year)
+   WC1981	read=32	stated=32 (infobox games='32')	dups_removed=0	PASS Group A section only
+   WC1982	read=34	stated=34 (infobox games='34')	dups_removed=0	PASS Group A section only
+   WC1983	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1984	read=0	stated=n/a	NOT HELD: no World Championship held (Olympic year)
+   WC1985	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1986	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1987	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1988	read=0	stated=n/a	NOT HELD: no World Championship held (Olympic year)
+   WC1989	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1990	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1991	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1992	read=39	stated=39 (infobox games='39')	dups_removed=0	PASS Group A section only
+   WC1993	read=41	stated=41 (infobox games='41')	dups_removed=0	PASS Group A section only
+   WC1994	read=39	stated=39 (infobox games='39')	dups_removed=0	PASS Group A section only
+   WC1995	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1996	read=40	stated=40 (infobox games='40')	dups_removed=0	PASS Group A section only
+   WC1997	read=52	stated=52 (infobox games='52')	dups_removed=0	PASS Group A section only
+   WC1998	read=49	stated=49 (infobox games='49')	dups_removed=0	PASS qualifying round (Group B level) excluded
+   WC1999	read=49	stated=49 (infobox games='49')	dups_removed=0	PASS qualifying round (Group 1/2/Far East, Group B level) excluded
+   WC2000	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS qualification tournament excluded; games repeated on the page de-duplicated
+   WC2001	read=56	stated=56 (infobox games='56')	dups_removed=12	PASS qualification tournament excluded; games repeated on the page de-duplicated
+   WC2002	read=56	stated=56 (infobox games='56')	dups_removed=12	PASS qualification tournament excluded; games repeated on the page de-duplicated
+   WC2003	read=56	stated=56 (infobox games='56')	dups_removed=12	PASS qualification tournament excluded; games repeated on the page de-duplicated
+   WC2004	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS qualification tournament excluded; games repeated on the page de-duplicated
+   WC2005	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS 
+   WC2006	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS 
+   WC2007	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS 
+   WC2008	read=54	stated=54 (infobox games='54')	dups_removed=0	PASS 
+   WC2009	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS 
+   WC2010	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS 
+   WC2011	read=56	stated=56 (infobox games='56')	dups_removed=0	PASS 
+   WC2012	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS 
+   WC2013	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS 
+   WC2014	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS 
+   WC2015	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS 
+   WC2016	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2017	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2018	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2019	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2020	read=0	stated=n/a	NOT HELD: cancelled (COVID-19), no games played
+   WC2021	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2022	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2023	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2024	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2025	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   WC2026	read=64	stated=64 (infobox games='64')	dups_removed=0	PASS groups A and B
+   OG1972	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS bullet-list pages
+   OG1976	read=36	stated=36 (infobox games='36')	dups_removed=0	PASS bullet-list pages
+   OG1980	read=35	stated=35 (infobox games='35')	dups_removed=0	PASS 
+   OG1984	read=36	stated=36 (infobox games='36')	dups_removed=0	PASS 
+   OG1988	read=42	stated=42 (infobox games='42')	dups_removed=0	PASS 
+   OG1992	read=46	stated=46 (infobox games='46')	dups_removed=0	PASS 
+   OG1994	read=46	stated=46 (infobox games='46')	dups_removed=0	PASS 
+   OG1998	read=35	stated=35 (infobox games='35')	dups_removed=0	PASS 
+   OG2002	read=35	stated=35 (infobox games='35')	dups_removed=0	PASS 
+   OG2006	read=38	stated=38 (infobox games='38')	dups_removed=0	PASS 
+   OG2010	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS 
+   OG2014	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS 
+   OG2018	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS 
+   OG2022	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS 
+   OG2026	read=30	stated=30 (infobox games='30')	dups_removed=0	PASS 
+== basketball: 2939 games read, 5878 rows written
+   rows per kind: {'loss': 2939, 'win': 2939}
+   9 left out:
+     OG1972: walkover EGY-PHI (Basketball_at_the_1972_Summer_Olympics.txt, 1972-09-05)
+     OG1972: walkover EGY-SEN (Basketball_at_the_1972_Summer_Olympics.txt, None)
+     OG1976: walkover EGY-ITA (Basketball_at_the_1976_Summer_Olympics___Men_s_tournament.txt, July 20)
+     OG1976: walkover EGY-PUR (Basketball_at_the_1976_Summer_Olympics___Men_s_tournament.txt, July 21)
+     OG1976: walkover EGY-USA (Basketball_at_the_1976_Summer_Olympics___Men_s_tournament.txt, July 22)
+     OG1976: walkover EGY-YUG (Basketball_at_the_1976_Summer_Olympics___Men_s_tournament.txt, July 24)
+     OG1976: walkover EGY-MEX (Basketball_at_the_1976_Summer_Olympics___Men_s_tournament.txt, 1976-07-25)
+     OG1976: walkover EGY-JPN (Basketball_at_the_1976_Summer_Olympics___Men_s_tournament.txt, 1976-07-27)
+     WC2010: game dated outside its year: 2010_FIBA_World_Championship.txt 2004-12-05 CHN-USA
+   OG1972	read=70	stated=72	(derived from format: 2 groups of 8 round-robin 2*28=56, four 4-team brackets of 4 games = 16)	walkovers=2	PASS	pages=1
+   OG1976	read=36	stated=42	(derived from format: 2 groups of 6 round-robin 2*15=30, three 4-team brackets of 4 games = 12)	walkovers=6	PASS	pages=1
+   OG1980	read=44	stated=44	(derived from format: 3 groups of 4 = 18; final-round and classification groups of 6 teams, 15 pairs minus 3 carried-over pairs = 12 each, 24; gold and bronze games 2)	walkovers=0	PASS	pages=1
+   OG1984	read=46	stated=46	(derived from format: 2 groups of 6 = 30; QF 4, SF 2, gold+bronze 2; 5-8 bracket 4; 9-12 bracket 4)	walkovers=0	PASS	pages=1
+   OG1988	read=46	stated=46	(page infobox)	walkovers=0	PASS	pages=1
+   OG1992	read=46	stated=46	(page infobox)	walkovers=0	PASS	pages=1
+   OG1996	read=46	stated=46	(page infobox)	walkovers=0	PASS	pages=1
+   OG2000	read=42	stated=42	(page infobox)	walkovers=0	PASS	pages=1
+   OG2004	read=42	stated=42	(page infobox)	walkovers=0	PASS	pages=1
+   OG2008	read=38	stated=38	(page infobox)	walkovers=0	PASS	pages=1
+   OG2012	read=38	stated=38	(page infobox)	walkovers=0	PASS	pages=1
+   OG2016	read=38	stated=38	(page infobox)	walkovers=0	PASS	pages=1
+   OG2020	read=26	stated=26	(page infobox)	walkovers=0	PASS	pages=1
+   OG2024	read=26	stated=26	(page infobox)	walkovers=0	PASS	pages=1
+   WC1970	read=54	stated=54	(page infobox)	walkovers=0	PASS	pages=1
+   WC1974	read=55	stated=55	(page infobox)	walkovers=0	PASS	pages=1
+   WC1978	read=59	stated=59	(page infobox)	walkovers=0	PASS	pages=1
+   WC1982	read=50	stated=50	(page infobox)	walkovers=0	PASS	pages=1
+   WC1986	read=90	stated=90	(page infobox)	walkovers=0	PASS	pages=1
+   WC1990	read=64	stated=64	(page infobox)	walkovers=0	PASS	pages=1
+   WC1994	read=64	stated=64	(page infobox)	walkovers=0	PASS	pages=1
+   WC1998	read=62	stated=62	(page infobox)	walkovers=0	PASS	pages=1
+   WC2002	read=62	stated=62	(page infobox)	walkovers=0	PASS	pages=2
+   WC2006	read=80	stated=80	(page infobox)	walkovers=0	PASS	pages=2
+   WC2010	read=80	stated=80	(page infobox)	walkovers=0	PASS	pages=7
+   WC2014	read=76	stated=76	(page infobox)	walkovers=0	PASS	pages=28	NOTE: 2014-09-04 ['DOM', 'TUR']: sources disagree on the score [[('DOM', 64), ('TUR', 77)], [('DOM', 61), ('TUR', 75)]]; kept the one equal to the period-score sum
+   WC2019	read=92	stated=92	(page infobox)	walkovers=0	PASS	pages=21
+   WC2023	read=92	stated=92	(page infobox)	walkovers=0	PASS	pages=21
+   EB1983	read=42	stated=42	(page infobox)	walkovers=0	PASS	pages=1
+   EB1985	read=46	stated=46	(page infobox)	walkovers=0	PASS	pages=1	NOTE: 1985-06-15 ['FRA', 'FRG']: sources disagree on the score [[('FRA', 81), ('FRG', 100)], [('FRA', 81), ('FRG', 101)]]; kept the one equal to the period-score sum
+   EB1987	read=46	stated=46	(page infobox)	walkovers=0	PASS	pages=1
+   EB1989	read=20	stated=20	(page infobox)	walkovers=0	PASS	pages=1
+   EB1991	read=20	stated=20	(derived from format: 2 groups of 4 = 12; semis 2, third place 1, final 1; 5-8 bracket 4)	walkovers=0	PASS	pages=1
+   EB1993	read=54	stated=54	(derived from format: 4 groups of 4 = 24; second round 2 groups of 6, 15 pairs minus 6 carried-over = 9 each = 18; QF 4, SF 2, third 1, final 1; 5-8 bracket 4)	walkovers=0	PASS	pages=1
+   EB1995	read=54	stated=54	(derived from format: 2 groups of 7 = 42; QF 4, SF 2, third 1, final 1; 5-8 bracket 4)	walkovers=0	PASS	pages=1
+   EB1997	read=62	stated=62	(derived from format: 4 groups of 4 = 24; second stage 2 groups of 6, 9 new games each = 18; QF 4, SF 2, third 1, final 1; 5-8, 9-12 and 13-16 brackets 4 each = 12)	walkovers=0	PASS	pages=1
+   EB1999	read=54	stated=54	(page infobox)	walkovers=0	PASS	pages=1
+   EB2001	read=40	stated=40	(page infobox)	walkovers=0	PASS	pages=1
+   EB2003	read=40	stated=40	(page infobox)	walkovers=0	PASS	pages=1
+   EB2005	read=40	stated=40	(page infobox)	walkovers=0	PASS	pages=1
+   EB2007	read=54	stated=54	(page infobox)	walkovers=0	PASS	pages=1
+   EB2009	read=54	stated=54	(page infobox)	walkovers=0	PASS	pages=1
+   EB2011	read=90	stated=90	(page infobox)	walkovers=0	PASS	pages=9	NOTE: 2011-09-03 ['CRO', 'MNE']: sources disagree on the score [[('CRO', 97), ('MNE', 81)], [('CRO', 87), ('MNE', 81)]]; kept the one equal to the period-score sum
+   EB2013	read=90	stated=90	(page infobox)	walkovers=0	PASS	pages=13
+   EB2015	read=79	stated=79	(page infobox)	walkovers=0	PASS	pages=7
+   EB2017	read=76	stated=76	(page infobox)	walkovers=0	PASS	pages=7
+   EB2022	read=76	stated=76	(page infobox)	walkovers=0	PASS	pages=12
+   EB2025	read=76	stated=76	(page infobox)	walkovers=0	PASS	pages=7	NOTE: 2025-08-30 ['FIN', 'MNE']: sources disagree on the score [[('FIN', 85), ('MNE', 66)], [('FIN', 85), ('MNE', 65)]]; kept the one equal to the period-score sum
+   EB1971	read=42	stated=42	(FIBA games page 1853, all VALID)	PASS
+   EB1973	read=42	stated=42	(FIBA games page 1854, all VALID)	PASS
+   EB1975	read=42	stated=42	(FIBA games page 1855, all VALID)	PASS
+   EB1977	read=42	stated=42	(FIBA games page 1856, all VALID)	PASS
+   EB1979	read=44	stated=44	(FIBA games page 1857, all VALID)	PASS
+   EB1981	read=50	stated=50	(FIBA games page 1858, all VALID)	PASS
+   FIBA fix applied: EB1997 ESP 86-81 TUR: FIBA 1997-07-05 (Wikipedia 1997-07-06 ESP 86-81 TUR)
+   FIBA fix applied: EB2007 FRA 69-86 CRO: FIBA 2007-09-15 (Wikipedia 2007-09-14 FRA 69-86 CRO)
+   FIBA fix applied: EB2013 BIH 62-54 MKD: FIBA 2013-09-08 (Wikipedia 2013-09-07 BIH 62-54 MKD)
+   FIBA fix applied: EB2013 SRB 80-71 LAT: FIBA 2013-09-08 (Wikipedia 2013-09-07 SRB 74-69 LAT)
+   FIBA fix applied: EB2013 LTU 77-70 MNE: FIBA 2013-09-08 (Wikipedia 2013-09-07 LTU 77-70 MNE)
+== baseball: 251 games read, 502 rows written
+   rows per kind: {'loss': 251, 'win': 251}
+   left out: none
+   WBC2006	read=39	stated=39 (infobox games)	PASS 0 without a team or score, 0 undated
+   WBC2009	read=39	stated=39 (infobox games)	PASS 0 without a team or score, 0 undated
+   WBC2013	read=39	stated=39 (infobox games)	PASS 0 without a team or score, 0 undated
+   WBC2017	read=40	stated=40 (infobox games)	PASS 0 without a team or score, 0 undated
+   WBC2023	read=47	stated=47 (infobox games)	PASS 0 without a team or score, 0 undated
+   WBC2026	read=47	stated=47 (infobox games)	PASS 0 without a team or score, 0 undated
+== canada: 115 games read, 115 rows written
+   rows per kind: {'loss': 57, 'win': 58}
+   7 left out:
+     1979_Stanley_Cup_Final: 5 games before 1979-06-29
+     1986_Stanley_Cup_Final: both teams Canadian
+     1988_Stanley_Cup_Final.txt: game 4 on 1988-05-24 3–3
+     1989_Stanley_Cup_Final: both teams Canadian
+     1992_World_Series.txt: a box with no date "{{Linescore\n|Road='''[[Toronto Blue Jays]]'''\n|R1=1|R2=1|R3="
+     1993_World_Series.txt: a box with no date "{{Linescore\n|Road='''[[Toronto Blue Jays]]'''\n|R1=9|R2=2|R3="
+     2025_World_Series.txt: a box with no date "{{linescore|\n|RoadAbr=LAD|Road=''' Los Angeles Dodgers'''\n|R"
+   1979_Stanley_Cup_Final	read=5	stated=5 (games won, infobox)	PASS
+   1982_Stanley_Cup_Final	read=4	stated=4 (games won, infobox)	PASS
+   1983_Stanley_Cup_Final	read=4	stated=4 (games won, infobox)	PASS
+   1984_Stanley_Cup_Final	read=5	stated=5 (games won, infobox)	PASS
+   1985_Stanley_Cup_Final	read=5	stated=5 (games won, infobox)	PASS
+   1987_Stanley_Cup_Final	read=7	stated=7 (games won, infobox)	PASS
+   1988_Stanley_Cup_Final	read=4	stated=4 (games won, infobox)	PASS
+   1990_Stanley_Cup_Final	read=5	stated=5 (games won, infobox)	PASS
+   1992_World_Series	read=6	stated=6 (games won, infobox)	PASS
+   1993_Stanley_Cup_Final	read=5	stated=5 (games won, infobox)	PASS
+   1993_World_Series	read=6	stated=6 (games won, infobox)	PASS
+   1994_Stanley_Cup_Final	read=7	stated=7 (games won, infobox)	PASS
+   2004_Stanley_Cup_Final	read=7	stated=7 (games won, infobox)	PASS
+   2006_Stanley_Cup_Final	read=7	stated=7 (games won, infobox)	PASS
+   2007_Stanley_Cup_Final	read=5	stated=5 (games won, infobox)	PASS
+   2011_Stanley_Cup_Final	read=7	stated=7 (games won, infobox)	PASS
+   2019_NBA_Finals	read=6	stated=6 (games won, infobox)	PASS
+   2021_Stanley_Cup_Final	read=5	stated=5 (games won, infobox)	PASS
+   2024_Stanley_Cup_Final	read=7	stated=7 (games won, infobox)	PASS
+   2025_Stanley_Cup_Final	read=6	stated=6 (games won, infobox)	PASS
+   2025_World_Series	read=7	stated=7 (games won, infobox)	PASS
+== superbowl: 60 games read, 60 rows written
+   rows per kind: {'game': 60}
+   3 left out:
+     Super Bowl 61 on 2027-02-14: not yet played
+     Super Bowl 62 on 2028-02-13: not yet played
+     Super Bowl 63 on 2029-02-11: not yet played
+   Super Bowls	read=60	stated=60 (numbers 1..n, one a year from 1967)	PASS
+15213 rows written to data/seed/sports.csv
+
+== 3. The table, by fortuneteller follows --event sports --each, 2026-12-09 ==
+
+Run twice: on Yahoo's live replies, and on the same replies saved to disk (the recount reads
+those); the table below is identical in both. The --each part, 15,213 lines, one per seed row,
+is not copied here; its sha256 begins 20885a12b4343636. Its lines by outcome:
+
+follows: 15213 games 1967-01-15 … 2026-07-19; indexes:
+  Australia      ^AXJO       S&P/ASX 200 [XJO]
+  Austria        ^ATX        ATX
+  Belgium        ^BFX        BEL 20
+  Brazil         ^BVSP       IBOVESPA
+  Canada         ^GSPTSE     S&P/TSX Composite index
+  China          000001.SS   SSE Composite Index
+  Denmark        ^OMXC25     OMX Copenhagen 25 Index
+  England        ^FTSE       FTSE 100
+  Finland        ^OMXHPI     OMX Helsinki_PI
+  France         ^FCHI       CAC 40
+  Germany        ^GDAXI      DAX P
+  Great Britain  ^FTSE       FTSE 100
+  Greece         GD.AT       COMPOSITE INDEX
+  Israel         TA35.TA     TA-35
+  Italy          FTSEMIB.MI  FTSE MIB Index
+  Japan          ^N225       Nikkei 225
+  Mexico         ^MXX        IPC MEXICO
+  Netherlands    ^AEX        AEX-Index
+  New Zealand    ^NZ50       S&P/NZX 50 INDEX GROSS ( GROSS
+  Norway         OSEBX.OL    Oslo Børs Benchmark Index_GI
+  Portugal       PSI20.LS    PSI
+  South Korea    ^KS11       KOSPI Composite Index
+  Spain          ^IBEX       IBEX 35
+  Sweden         ^OMX        OMX Stockholm 30 Index
+  Switzerland    ^SSMI       SMI PR
+  Taiwan         ^TWII       TSEC CAPITALIZATION WEIGHTED ST
+  Turkey         XU100.IS    BIST 100
+  United States  ^GSPC       S&P 500
+  West Germany   ^GDAXI      DAX P
+set        kind  market        n  up same down  out/hole  base up/same/down  answer          chance  placebo  no index/one/before  walk-forward
+soccer     win   day own index    450 155  142  153     0/20  0.36/0.34/0.31     can't say       0.1401  -        317/0/179            0: 0 right, too few
+soccer     draw  day own index    166  52   53   61     0/10  0.35/0.34/0.31     can't say       0.0742  -        220/0/84             41: 14 right, doesn't hold
+soccer     loss  day own index    310  90  109  111      0/9  0.35/0.34/0.31     can't say       0.0154  -        503/0/143            88: 25 right, doesn't hold
+hockey     win   day own index    1031 358  387  286   165/85  0.36/0.34/0.31     about the same  0.0051  -        1110/0/466           111: 43 right, doesn't hold
+hockey     loss  day own index    1033 410  364  259  174/126  0.35/0.34/0.31     up              0.0000  -        999/0/576            583: 229 right, doesn't hold
+basketball win   day own index    850 287  304  259   128/50  0.35/0.34/0.31     can't say       0.1013  -        1361/0/535           246: 73 right, doesn't hold
+basketball loss  day own index    679 231  232  216    83/62  0.35/0.34/0.31     can't say       0.2542  -        1445/0/658           72: 21 right, doesn't hold
+baseball   win   day own index    125  45   44   36     26/0  0.35/0.34/0.31     can't say       0.3874  -        100/0/0              5: 0 right, too few
+baseball   loss  day own index    138  45   49   44     23/0  0.35/0.34/0.32     can't say       0.3211  -        90/0/0               0: 0 right, too few
+canada     win   day own index     57  16   18   23      1/0  0.37/0.34/0.29     can't say       0.0587  -        0/0/0                0: 0 right, too few
+canada     loss  day own index     56  11   25   20      1/0  0.36/0.34/0.30     can't say       0.0398  -        0/0/0                0: 0 right, too few
+superbowl  game  day own index     55  18   21   16      0/2  0.35/0.34/0.31     can't say       0.2813  -        0/0/3                0: 0 right, too few
+games sharing a day with another of their set on an index: 8605
+by chance: about 0.36 answers on all history, 0.06 holds walk-forward
+
+    312 baseball a move
+    190 baseball no index
+   1842 basketball a move
+   1193 basketball before_history
+     37 basketball no_close_nearby
+   2806 basketball no index
+    115 canada a move
+   2725 hockey a move
+   1158 hockey before_history
+    135 hockey no_close_nearby
+   2226 hockey no index
+    964 soccer a move
+    406 soccer before_history
+      4 soccer no_close_nearby
+   1040 soccer no index
+     57 superbowl a move
+      3 superbowl before_history
+
+== 4. The recount, by sports_recount.py (below), 2026-12-09 ==
+
+python3 -I sports_recount.py data/seed/sports.csv <saved replies> 2026-12-09 prints 15,213 lines;
+diff against the --each lines of section 3 prints nothing (sha256 of both begins 20885a12b4343636).
+
+"""Step 94's recount: a line per game, read from the seed and the saved Yahoo replies with no
+code from the package. Usage: sports_recount.py SEED_CSV YAHOO_DIR TODAY"""
+
+import csv
+import json
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+INDEX = {
+    "Australia": "^AXJO", "Austria": "^ATX", "Belgium": "^BFX", "Brazil": "^BVSP",
+    "Canada": "^GSPTSE", "China": "000001.SS", "Denmark": "^OMXC25", "England": "^FTSE",
+    "Finland": "^OMXHPI", "France": "^FCHI", "Germany": "^GDAXI", "Great Britain": "^FTSE",
+    "Greece": "GD.AT", "Israel": "TA35.TA", "Italy": "FTSEMIB.MI", "Japan": "^N225",
+    "Mexico": "^MXX", "Netherlands": "^AEX", "New Zealand": "^NZ50", "Norway": "OSEBX.OL",
+    "Portugal": "PSI20.LS", "South Korea": "^KS11", "Spain": "^IBEX", "Sweden": "^OMX",
+    "Switzerland": "^SSMI", "Taiwan": "^TWII", "Turkey": "XU100.IS", "United States": "^GSPC",
+    "West Germany": "^GDAXI",
+}
+SEVEN_DAYS = {"TA35.TA"}
+
+
+def closes(path: Path, ticker: str, today: date) -> list[tuple[date, float]]:
+    result = json.loads(path.read_text())["chart"]["result"][0]
+    zone = ZoneInfo(result["meta"]["exchangeTimezoneName"])
+    out: dict[date, float] = {}
+    for ts, close in zip(result["timestamp"], result["indicators"]["quote"][0]["close"]):
+        if close is None:
+            continue
+        day = datetime.fromtimestamp(ts, zone).date()
+        if day >= today or (day.weekday() > 4 and ticker not in SEVEN_DAYS):
+            continue
+        if day in out:
+            raise SystemExit(f"{ticker}: two bars on {day}")
+        out[day] = close
+    return sorted(out.items())
+
+
+def main() -> None:
+    seed, folder, today = Path(sys.argv[1]), Path(sys.argv[2]), date.fromisoformat(sys.argv[3])
+    series = {t: closes(folder / f"{t}.json", t, today) for t in set(INDEX.values())}
+    with seed.open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            day = date.fromisoformat(row["day"])
+            head = f"{day} {row['set']:<10} {row['team']:<14} {row['kind']:<5}"
+            ticker = INDEX.get(row["team"])
+            if ticker is None:
+                print(f"{head} no index")
+                continue
+            if INDEX.get(row["against"]) == ticker:
+                print(f"{head} {ticker:<11} one index with {row['against']}")
+                continue
+            s = series[ticker]
+            decision = day + timedelta(days=1)
+            after = next((i for i, (d, _) in enumerate(s) if d >= decision), None)
+            if after == 0:
+                print(f"{head} {ticker:<11} before_history")
+                continue
+            if after is None:
+                print(f"{head} {ticker:<11} no_close_nearby")
+                continue
+            (d0, p0), (d1, p1) = s[after - 1], s[after]
+            if (decision - d0).days > 4 or (d1 - decision).days > 4:
+                print(f"{head} {ticker:<11} no_close_nearby")
+                continue
+            print(f"{head} {ticker:<11} {d0} {p0:.4f} {d1} {p1:.4f} {p1 / p0 - 1:+.6f}")
+
+
+main()
+
+== 5. Three events by hand, 2026-12-09 ==
+
+Source, then Yahoo's history page (finance.yahoo.com/quote/<ticker>/history), then --each's line.
+
+- Germany's loss of 2018-06-27: results.csv "2018-06-27,South Korea,Germany,2,0,FIFA World Cup".
+  DAX P (^GDAXI): Jun 27, 2018 close 12,348.61; Jun 28, 2018 close 12,177.23.
+  2018-06-27 soccer Germany loss ^GDAXI 2018-06-27 12348.6104 2018-06-28 12177.2305 -0.013878
+- Canada's Stanley Cup game of 2011-06-15: 2011 Stanley Cup Final, "date1= June 15" in game 7's
+  block; Boston won the series. S&P/TSX Composite (^GSPTSE): Jun 15, 2011 close 12,972.00;
+  Jun 16, 2011 close 12,853.10.
+  2011-06-15 canada Canada loss ^GSPTSE 2011-06-15 12972.0000 2011-06-16 12853.0996 -0.009166
+- The Super Bowl of 2020-02-02: List of Super Bowl champions, "Super Bowl LIV - San Francisco 49ers
+  vs. Kansas City Chiefs - February 2nd, 2020". S&P 500 (^GSPC): Jan 31, 2020 close 3,225.52;
+  Feb 3, 2020 close 3,248.92.
+  2020-02-02 superbowl United States game ^GSPC 2020-01-31 3225.5200 2020-02-03 3248.9199 +0.007255
+
+All three equal, to the cent.
+
+== 6. The indexes' histories on Yahoo, by density.py over the saved replies, 2026-12-09 ==
+
+First close, closes, gaps over 4 days, closes in 2022, 2010 and 2000:
+
+000001.SS   1997-07-02   7131 closes, gaps>4d  110, 2022:242 2010:241 2000:238
+FTSEMIB.MI  1997-12-31   7392 closes, gaps>4d   39, 2022:256 2010:256 2000:259
+GD.AT       1997-07-01   7305 closes, gaps>4d   65, 2022:248 2010:252 2000:252
+OSEBX.OL    2013-03-05   3433 closes, gaps>4d   29, 2022:253 2010:0 2000:0
+PSI20.LS    2013-04-30   3469 closes, gaps>4d   19, 2022:257 2010:0 2000:0
+TA35.TA     1992-10-08   6778 closes, gaps>4d  183, 2022:197 2010:194 2000:198
+XU100.IS    1997-07-01   7353 closes, gaps>4d   58, 2022:252 2010:250 2000:246
+^AEX        1992-10-12   8717 closes, gaps>4d   49, 2022:257 2010:257 2000:254
+^ATX        1992-11-11   8471 closes, gaps>4d   70, 2022:255 2010:249 2000:246
+^AXJO       1992-11-23   8608 closes, gaps>4d   58, 2022:251 2010:252 2000:251
+^BFX        1991-04-09   9059 closes, gaps>4d   56, 2022:257 2010:257 2000:251
+^BVSP       1993-04-27   8327 closes, gaps>4d   62, 2022:250 2010:247 2000:248
+^FCHI       1990-03-01   9341 closes, gaps>4d   62, 2022:257 2010:256 2000:253
+^FTSE       1984-01-03  10847 closes, gaps>4d   79, 2022:250 2010:253 2000:252
+^GDAXI      1987-12-30   9849 closes, gaps>4d   72, 2022:257 2010:256 2000:254
+^GSPC       1970-01-02  14356 closes, gaps>4d    3, 2022:251 2010:252 2000:252
+^GSPTSE     1979-06-29  11913 closes, gaps>4d   30, 2022:250 2010:251 2000:251
+^IBEX       1993-07-12   8468 closes, gaps>4d   51, 2022:257 2010:256 2000:250
+^KS11       1996-12-11   7382 closes, gaps>4d   66, 2022:244 2010:251 2000:241
+^MXX        1991-11-08   8786 closes, gaps>4d   42, 2022:252 2010:249 2000:250
+^N225       1970-01-05  13997 closes, gaps>4d  104, 2022:244 2010:243 2000:248
+^NZ50       2003-01-03   5909 closes, gaps>4d   77, 2022:248 2010:251 2000:0
+^OMX        2008-11-20   4528 closes, gaps>4d   34, 2022:253 2010:253 2000:0
+^OMXC25     2016-12-19   2426 closes, gaps>4d   27, 2022:245 2010:0 2000:0
+^OMXHPI     1990-08-17   6252 closes, gaps>4d   18, 2022:0 2010:252 2000:260
+^SSMI       1990-11-09   9061 closes, gaps>4d   76, 2022:254 2010:254 2000:251
+^TWII       1997-07-02   7213 closes, gaps>4d   75, 2022:246 2010:250 2000:245
+
+^OMXHPI (Finland) ends on 2015-12-18 and has no closes from 2014-05-19 to 2015-06-05: every
+Finnish game after its last close, or in the gap, is no_close_nearby, a hole (174 lines).
+
+== 7. How many events share a key day; matches played in Asia ==
+
+hockey win: 1013 lines with a move on 445 key days; 572 of them on days with 3 or more
+hockey loss: 1045 lines with a move on 435 key days; 628 of them on days with 3 or more
+hockey lines with a move by month of the game: 02 349 04 367 05 1427 06 11
+soccer lines with a move: 964; of them at the 2002 World Cup (Korea and Japan) 65, at the 2022
+World Cup (Qatar) 66, games played while Europe's markets were open.
