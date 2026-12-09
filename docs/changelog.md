@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-09 | Step 98's spec: guesses from our studies, hockey losses and Florida landfalls, scored apart; built by 2027-04-30 | [#634](https://github.com/diykorey/fortuneteller/pull/634) |
 | 2026-12-09 | Step 97's spec: the page restyled for reading, two free typefaces from the site, every text colour at 7:1 | [#633](https://github.com/diykorey/fortuneteller/pull/633) |
 | 2026-12-09 | Step 96, row 1: the frame, every page string outside the studies and guesses in nine catalogs, written natively and fact-checked; chips hidden | [#632](https://github.com/diykorey/fortuneteller/pull/632) |
 | 2026-12-09 | Step 94, step 2: the table, 15,213 team-games against their index the day after; no cell holds, ice hockey's two answer | [#629](https://github.com/diykorey/fortuneteller/pull/629) |

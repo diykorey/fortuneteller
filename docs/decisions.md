@@ -11,6 +11,17 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-09: Guesses from our studies, by the owner
+
+**What:** two studies' *up* answers made into guesses on their events' days, by code, labelled
+*our guess from our studies* and scored apart: a country's index the next close after its hockey
+team loses at the 2027 World Championship, and orange juice over the week after a Florida
+hurricane landfall. Built by 2027-04-30, the first events coming in May. Chosen over adding hockey
+wins (*about the same*, which the ledger cannot hold), German petrol after OPEC+ (*can't say*, its
+closest cell missing the bar) and building now to sit idle. **Why:** the owner asked whether the
+studies could give predictions; only these two answered, and neither held walk-forward, so a guess,
+never a forecast. **Where:** [step 98](steps/study-guesses.md).
+
 ## 2026-12-09: The page restyled for reading, by the owner
 
 **What:** the predictions page and its stats sub-page restyled after a newspaper's principles:
