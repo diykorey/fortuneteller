@@ -284,3 +284,37 @@ still English.
 - **A note of mine caused a miss:** the rewrite note for `chart.intro` gave an example date, and
   four languages copied its digits; rewritten without it. 81 calls in all, five of them run by
   mistake with no key, changing nothing (evidence section 3, counted from the saved answers).
+
+### Row 2b, the stats sub-page (2026-12-09)
+
+**In plain words:** the stats sub-page is now written in all nine languages, English at `stats/`
+as before and each other language at `stats/<code>/`. The Python words it the way the page
+words its own text, and on every message of all nine catalogs the two give the same text. The
+English reads as before except for the planned change: a graded guess's move is now formatted
+like "24,089.6 to 24,129.5". 34 new strings were written in eight more languages and read back
+by fresh readers. Part 3's bar is **missed**: ten flags on three strings still stand, and the
+rewrites again took more than the one round expected. No native speaker read them. Each guess's
+own statement, reasoning and look back stay English until row 4.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Intl–Babel test | Passes: 3,168 messages and 216 numbers, no difference | `uv run pytest tests/test_languages.py -k python_words` |
+| Key test | Passes: 266 keys in all nine, part 1 included | `uv run pytest tests/test_languages.py` |
+| No English on another language's sub-page | Passes in all eight; shown to fail with one German string removed | same, `-k no_english_word` |
+| Part 2, the templates filled | 16 of 16 read as filled in all nine, but **with the form loosened after a failed run**: before it, 15 of 16 in all eight others. Filled with sample facts, not the day's data | `uv run python scripts/write_catalogs.py filled OUT <lang>`, [evidence](languages-step2b.txt) section 6 |
+| Part 3, the strings | **Missed:** after the last pass, 10 *no*s stand on 3 strings: `sub.guesser` (fr, de, es, nl, ja, uk), `sub.evenings_head` (fr, de), `sub.news` (de, ja); every other string the same in all eight | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 7 |
+| Width check | Passes: nine sub-pages at 390 and 1,280 px | `uv run pytest tests/test_languages.py -k fits` |
+| English unchanged | 3 of 1,100 text lines differ, all three the planned move format; the markup is the same. The full suite: 1,441 passed, 2 skipped | `uv run python scripts/stats_dump.py REPO OUT` before and after, then the diff; `uv run pytest` |
+| Expected: at most one round of rewrites a language | **Missed:** it none; es, zh-Hans, uk one; de, nl, ja three; fr five (evidence sections 4, 5 and 7) | evidence section 4 |
+
+- **Why the ten stand, not rewritten again:** `sub.guesser` names the guesser that checks its
+  guesses against the past by that meaning, as the main page's "Guesses checked against the
+  past" does, where the English shows the code `grounded`; `sub.news` in de and ja are plain link
+  labels; de `Abende überwiegend richtig` is the English word for word; fr `Soirs réussis` leaves
+  *mostly* to the lede, which defines a successful evening. The readers flagged in one pass
+  strings they had passed in an earlier one.
+- *Amended 2026-12-09, after the first run, to part 2's form:* a move from one number to a higher
+  one may be read as *up*; the form had expected *none*. Every number was read right.
+- **The space rule fixed before building was not needed:** no message or number tested differed
+  by a space; it stays for dates, which the sub-page does not format.
+- **Babel** (2.19.0) is a new dependency, locked in `pyproject.toml` and `uv.lock`.
