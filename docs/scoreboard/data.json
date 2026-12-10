@@ -1,5 +1,5 @@
 {
- "written": "2026-12-09",
+ "written": "2026-12-10",
  "data_until": "2026-12-09",
  "markets": [
   "SPY / ES",
@@ -26551,209 +26551,7 @@
  "guesses": [],
  "bad_guesses": [],
  "handles": [],
- "ahead": [
-  {
-   "day": "2026-12-10",
-   "time": "08:30",
-   "event": "cpi",
-   "label": "CPI",
-   "measure": "core",
-   "consensus": 0.2,
-   "consensus_from": "Nasdaq",
-   "below": 0.1,
-   "above": 0.3,
-   "step": "0.1pp",
-   "shared": [],
-   "links": {
-    "SPY / ES": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "UST10Y / ZN": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 2,
-     "always_right": 1,
-     "verdict": "too few"
-    },
-    "DXY": {
-     "above": "up",
-     "below": "down",
-     "right": 8,
-     "predictions": 9,
-     "always_right": 2,
-     "verdict": "too few"
-    },
-    "VIX": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "DAX": {
-     "above": "down",
-     "below": "up",
-     "right": 5,
-     "predictions": 13,
-     "always_right": 4,
-     "verdict": "too few"
-    },
-    "SX5E": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "EURUSD": {
-     "above": "down",
-     "below": "up",
-     "right": 2,
-     "predictions": 3,
-     "always_right": 2,
-     "verdict": "too few"
-    },
-    "COMP": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "UST5Y / ZF": {
-     "above": "up",
-     "below": "down",
-     "right": 6,
-     "predictions": 8,
-     "always_right": 3,
-     "verdict": "too few"
-    },
-    "UKX": {
-     "above": null,
-     "below": null,
-     "right": 1,
-     "predictions": 2,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "SXXP": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "XLU": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "ITB": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "T5YIE": {
-     "above": "up",
-     "below": "down",
-     "right": 34,
-     "predictions": 41,
-     "always_right": 18,
-     "verdict": "holds"
-    },
-    "UST2Y / ZT": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    }
-   }
-  },
-  {
-   "day": "2026-12-10",
-   "time": "08:30",
-   "event": "claims",
-   "label": "CLM",
-   "measure": "initial_claims",
-   "consensus": 192.0,
-   "consensus_from": "Nasdaq",
-   "below": 187.0,
-   "above": 197.0,
-   "step": "5k",
-   "shared": [
-    "Core Inflation Rate MoM",
-    "Inflation Rate MoM"
-   ],
-   "links": {
-    "UST10Y / ZN": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "DXY": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "EURUSD": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "UST5Y / ZF": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "XLU": {
-     "above": null,
-     "below": null,
-     "right": 3,
-     "predictions": 5,
-     "always_right": 1,
-     "verdict": "too few"
-    },
-    "UST2Y / ZT": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    }
-   }
-  }
- ],
+ "ahead": [],
  "watch": [
   {
    "day": "2026-12-14",
@@ -26785,6 +26583,30 @@
    "event": "ppi",
    "label": "PPI",
    "title": "PPI MoM",
+   "lesser": true
+  },
+  {
+   "day": "2026-12-17",
+   "time": "04:00",
+   "event": "ifo",
+   "label": "IFO",
+   "title": "Ifo Business Climate",
+   "lesser": true
+  },
+  {
+   "day": "2026-12-17",
+   "time": "08:15",
+   "event": "ecb",
+   "label": "ECB",
+   "title": "ECB Interest Rate Decision",
+   "lesser": false
+  },
+  {
+   "day": "2026-12-17",
+   "time": "08:30",
+   "event": "housing",
+   "label": "Housing",
+   "title": "Housing Starts",
    "lesser": true
   }
  ],
@@ -193867,23 +193689,6 @@
   ],
   "days": [
    {
-    "day": "2026-12-10",
-    "reports": [
-     {
-      "symbol": "COST",
-      "name": "Costco Wholesale Corporation",
-      "time": "after the close",
-      "cap": 481176420000.0
-     },
-     {
-      "symbol": "CIEN",
-      "name": "Ciena Corporation",
-      "time": "before the open",
-      "cap": 37400580000.0
-     }
-    ]
-   },
-   {
     "day": "2026-12-14",
     "reports": [
      {
@@ -193929,37 +193734,37 @@
       "symbol": "MU",
       "name": "Micron Technology, Inc.",
       "time": "after the close",
-      "cap": 753447990000.0
+      "cap": 837192120000.0
      },
      {
       "symbol": "ACN",
       "name": "Accenture plc",
       "time": "before the open",
-      "cap": 169031156000.0
+      "cap": 163496313000.0
      },
      {
       "symbol": "CTAS",
       "name": "Cintas Corporation",
       "time": "before the open",
-      "cap": 88051401000.0
+      "cap": 88952758000.0
      },
      {
       "symbol": "NKE",
       "name": "Nike, Inc.",
       "time": "after the close",
-      "cap": 51064918000.0
+      "cap": 52357136000.0
      },
      {
       "symbol": "GIS",
       "name": "General Mills, Inc.",
       "time": "before the open",
-      "cap": 17494964200.0
+      "cap": 17136722900.0
      },
      {
       "symbol": "FDS",
       "name": "FactSet Research Systems Inc.",
       "time": "before the open",
-      "cap": 11921568800.0
+      "cap": 11655281700.0
      }
     ]
    },
@@ -193969,7 +193774,7 @@
      {
       "symbol": "CCL",
       "name": "Carnival Corporation Ltd.",
-      "time": "time not given",
+      "time": "before the open",
       "cap": 39007142000.0
      },
      {
