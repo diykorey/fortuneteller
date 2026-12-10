@@ -253,6 +253,12 @@ ol#predictions, ol.cards { gap: 28px; }
   .kind { letter-spacing: 0.01em; }
   .card .icon { float: left; width: auto; height: auto; font-size: 22px; margin: 0 8px 0 0; line-height: 1.2; }
 }
+/* Step 97, amended 2026-12-10 after the second blind reading: each card on a very light
+   ground again, so the cards stay apart; every text on it is tested at 7:1 like the page. */
+:root { --card-ground: #fafafa; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --card-ground: #1c1c1c; } }
+:root[data-theme="dark"] { --card-ground: #1c1c1c; }
+.card, .card.guess { background: var(--card-ground); border-radius: 0 0 8px 8px; padding: 18px 16px 10px; }
 </style>
 </head>
 <body>
