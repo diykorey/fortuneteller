@@ -173,6 +173,33 @@ word, checked by diffing it written from the ledger before and after.
 
 The inventories (every string, every template, every section) go in each row's evidence.
 
+*Amended 2026-12-10, before row 3 was built* ([why](../decisions.md#2026-12-10-step-96s-row-3-split-in-two)):
+row 3 is two pull requests. **3a**, the studies' own words: the ten sections' headings,
+explanations and findings, all static in `predicts.html` with their numbers written by hand (none
+refreshed by code), move into the catalogs as `study.<id>.<part>` strings, HTML kept, and are
+written in eight more languages; the German pump section's table heads and source line with them.
+**3b**, the lines the Python builds: the food basket (`basket_words`, in each country's form), the
+USDA lines and the sayings, written as facts and keys and worded by the page, as row 2a did for the
+cards. Row 3a's checks, fixed before its first model call:
+- **Part 1** is the key test as it stands: each language's string holds the same digits as the
+  English, group and decimal separators apart, so a date's day and year are checked and a month's
+  name is not. English writes some counts in words ("twelve cases", "eight meetings", "half the
+  years"); a string whose English does is listed with `how.scored` as allowed number words, and
+  every digit in it must still match.
+- **Part 2** for a study: a fresh reader, given one language's section texts, fills a form in
+  English per section: `numbers` (every number written in digits, each time it appears, a
+  date's day and year included) and `findings` (each finding in order, its answer as one of *yes*,
+  *no*, *too few*, *closest case*, *now*, *next*, *guess*), and `extra` (anything else claimed).
+  Code compares each language's form with the English text's form, read the same way: the same
+  numbers, the same findings in the same order; `extra` true fails.
+- **The nine readers** for row 3 read the Studies tab as the page renders it under *All*, one
+  reader per language, and fill part 2's form for each section, the lines the Python writes (3b's
+  basket, USDA and sayings lines) left out; the eight match the English
+  reader section by section. They stand in for the Today tab's cards, which row 3 does not touch.
+- **Part 3** for the headings and table heads, which state no number or finding.
+- **English unchanged:** the Studies tab's English text, every section's `textContent` (hidden
+  ones too), the same before and after, on the published data.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
