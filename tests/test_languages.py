@@ -152,7 +152,9 @@ def test_no_words_are_left_in_the_page_outside_the_catalogs() -> None:
     end = page.index("</section>\n  </section>", start)
     markup = page[: page.index('<script id="data"')]
     markup = re.sub(r"<style>.*?</style>", "", markup[:start] + markup[end:], flags=re.S)
-    markup = markup.replace("__LOGO__", "")  # the mark, filled in as an unlabelled drawing (step 97)
+    markup = markup.replace(
+        "__LOGO__", ""
+    )  # the mark, filled in as an unlabelled drawing (step 97)
     script = page[page.index("<script>\n", page.index('<script id="data"')) :]
     script = re.sub(r"(^|\s)//.*$", "", script, flags=re.M)
 

@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 97: the page restyled for reading** ([the spec](steps/page-restyle.md)), done 2026-12-10.
+Two free typefaces served from the site, every text at 7:1 contrast or better, nothing under
+15 px, in nine languages, light and dark: 0 findings in 72 renders. The blind readers' bar missed
+(two picked the old page); the cards got a very light ground back and the owner approved.
+
 **Step 93: the unemployment rate after layoff filings**
 ([the spec](steps/unemployment-after-layoffs.md)), done 2026-12-08. 7,755 Item 2.05 8-Ks since
 2004-09; over 255 months, months of more, as many or fewer filings than a year before tell nothing
@@ -197,9 +202,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.
-- **Step 97: the page restyled for reading** ([the spec](steps/page-restyle.md)): serif
-  headlines, black on white, thin rules, nothing under 15 px, every text colour at 7:1, two free
-  typefaces served from the site. Asked 2026-12-09 by the owner. The spec merged; built next.
 - **Step 96: the page in nine languages** ([the spec](steps/languages.md)): everything on the
   predictions page, every new forecast included, written natively in English, French, German,
   Italian, Spanish, Dutch, Chinese, Japanese and Ukrainian, each fact-checked. Asked 2026-12-09

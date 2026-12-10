@@ -1,0 +1,58 @@
+Step 97, the predictions page restyled for reading: the evidence (docs/steps/page-restyle.md).
+
+THE FONTS
+Packages, from registry.npmjs.org, fetched 2026-12-10 with the owner's leave:
+  @fontsource-variable/source-serif-4 5.3.1, published 2026-10-11T03:39:19.720Z
+    integrity sha512-4Rtay22SC4lMvw11r/+9kxANB6P3M0X8s1NudBC2v0J1KU2y3DcMoNcT3lBoZ/CqLirzf+StlO6UlJilyrvaUg==
+  @fontsource-variable/source-sans-3 5.3.1, published 2026-10-11T03:38:59.588Z
+    integrity sha512-u0p5Z/PM2e1uxYOMiodLM6NVzxHwULcB6Oi7QSr2WU/sdoLBFP/BeOZ3YYHeJ6rHsjPZA1nZweZVaV7sf2MAyQ==
+  5.3.1 rather than the newest, 5.3.2, which was 3 days old. Both tarballs checked against their
+  integrity before use. The four upright "wght-normal" files kept, unmodified, renamed:
+  bytes   sha256                                                            file
+  50936   382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a  source-serif-4-latin.woff2
+  36508   a81082707b85203d7f2ae33833f7ae0bf832db167c8710f92f805a9808fb051a  source-serif-4-cyrillic.woff2
+  28872   19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5  source-sans-3-latin.woff2
+  18496   b6b721e08d0324b9e743858e8260463085d4c5e1e684f036f9d4a8ca6c62996f  source-sans-3-cyrillic.woff2
+  134812 bytes in all (wc -c src/fortuneteller/fonts/*.woff2; sha256sum the same).
+OFL.txt: the packages' licence, its first line replaced by the two copyright notices read from
+the fonts' own name tables (Adobe, Reserved Font Name 'Source').
+
+THE AUDIT
+Command: uv run python scripts/page_audit.py REPO OUT [LANG ...] (one JSON line per render:
+the page and the stats sub-page, 390 and 1280 px, light and dark), counted per key with a
+short python sum over the lines. Findings are elements failing: contrast (7:1, 4.5:1 large text
+and the charts), small (under 15 px), line (P under 1.5), wide (P over 75ch at 1280), images
+(a background image behind text).
+
+Before, today's page (main at fad15f0), English and Ukrainian, 16 renders:
+  contrast 172, small 4188, line 0, wide 1250, images 0; other hosts none (the counter is
+  taken out by the script). Among the contrast failures: the accent ("How it works", the tabs)
+  5.7:1, the guess label 4.21:1, grey lines 6.92:1.
+After, the branch's final commit, all nine languages, 72 renders, 42576 elements seen:
+  contrast 0, small 0, line 0, wide 0, images 0; other hosts none.
+The same bars run as tests in tests/test_predicts.py (the page and stats in nine languages,
+every card kind from the fixture, the fonts loading in English and Ukrainian, the font weight,
+no other host, dark chosen equal to dark preferred): uv run pytest tests/test_predicts.py.
+
+THE READERS (screenshots of the page at 390 and 1280 px, before and after, unlabelled, A and B
+in a fresh random order each round; a fresh no-finance reader each round)
+Round 1, the first build (thin rules, no card ground): picked the BEFORE at both widths.
+  Reasons: the cards ran together; the icon column narrowed the phone text; the grey looked
+  faint; the outline direction pills were flat.
+  Acted on: more space and a 3 px rule between cards, filled direction badges, grey lines in
+  the text colour, the icon beside the label on a phone.
+Round 2, the second build: picked the BEFORE at both widths.
+  Reason: the soft tinted cards of the before are easier to follow.
+  The people bar is MISSED (a second before).
+Amended 2026-12-10 by the owner: the cards get a very light ground (#fafafa; dark #1c1c1c),
+held to the same contrast bar; a third reader for information only; the owner's approval of
+the screenshots decides the merge.
+Round 3, the final build (information only): picked the AFTER at both widths.
+  Phone: the black direction badge, the serif heading and the rule set each card apart; the
+  before's pink label on pink and pale grey blurred. Desktop: strong contrast, a clear order
+  (title, badge, plain explanation, time left); the before's pale badge and grey made the key
+  claim weaker. Noted against the after: "made Dec 9" wraps onto a second line on a phone, the
+  grey "A guess with no record yet" line looks small, the serif and sans together a little busy.
+
+SCREENSHOTS (kept out of the repository): before and after at 390 and 1280 px, the after in
+dark, and the browser tab's icon, shown to the owner in the console for approval.
