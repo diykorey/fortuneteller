@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-10 | Step 96, row 3b: the sayings and USDA lines as keyed parts, worded by the page in nine languages; the English unchanged; part 3 missed, three names flagged at the last pass | [#646](https://github.com/diykorey/fortuneteller/pull/646) |
 | 2026-12-10 | Step 96, row 3a: the Studies tab's own words, 52 strings, in nine languages; the English unchanged; part 2 and the nine readers missed, the flags standing with their reason | [#643](https://github.com/diykorey/fortuneteller/pull/643) |
 | 2026-12-10 | Step 97: the page restyled for reading: two free typefaces from the site, every text at 7:1 in light and dark, nothing under 15 px, a light card ground, in nine languages; the blind readers' bar missed, the owner approved | [#640](https://github.com/diykorey/fortuneteller/pull/640) |
 | 2026-12-09 | Step 96, row 2b: the stats sub-page in nine languages at `stats/<code>/`, worded by Python as the page words it (Babel); the English unchanged but the move's number format | [#638](https://github.com/diykorey/fortuneteller/pull/638) |
