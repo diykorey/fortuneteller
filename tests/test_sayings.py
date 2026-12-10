@@ -152,7 +152,7 @@ def test_a_sayings_line_says_what_it_claims_how_often_and_its_verdict() -> None:
     (line,) = cli.saying_lines([record])
 
     # then it says the claim, the record against chance, and that it does not hold
-    assert line["text"] == (
+    assert cli.line_words("en", line) == (
         "Santa Claus rally: the S&P 500 rises over the last 5 days the market is open in December"
         " and the first 2 in January. It came true in 41 of 56 years from 1970; chance alone would give"
         " about 32. It does not hold: more often than chance, but not by enough to rule chance"
@@ -168,4 +168,4 @@ def test_a_saying_with_too_few_years_says_how_many_are_needed() -> None:
     (line,) = cli.saying_lines([study.saying_verdict("Presidential cycle", years, 0.7455)])
 
     # then it ends saying too few
-    assert line["text"].endswith("Too few years to test: 14 where 30 are needed.")
+    assert cli.line_words("en", line).endswith("Too few years to test: 14 where 30 are needed.")
