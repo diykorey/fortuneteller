@@ -611,6 +611,10 @@ values as `effect_size_seed.direction` and `effect_size_seed.reaction_half_life`
   `depumptoday`, `depump`, `ofgem`, `basket`, with `basket.<country>` and `basket.usda`), `<part>`
   `title`, `hint` (`hint2` the second), `said` (the findings' list items) or `head1`…`head4` (the
   German pump table's column heads).
+  *Amended 2026-12-10* (row 3b): `lines.colon`, `lines.gap` and `lines.signed`, how a study line
+  joins its name and parts and shows a signed number, set by hand; `saying.<name>` and
+  `saying.rule.<name>`, a saying's name and claim, `saying.` its record and verdicts;
+  `usda.group.<group>`, an ERS food group, `usda.` its forecast and records.
 
 **The page's data block, row 2a's parts** (*added 2026-12-09*): facts and keys, never a sentence.
 A stated forecast carries `shape` (`news`, after news; `run`, a market's next span; `home`, home
@@ -624,3 +628,9 @@ other language; its closed lists (tags, confidence, horizon, grades, verdicts) a
 options are their values with each run of non-word characters as `_` (`doesn_t_hold`). The charts are markup whose words are catalog keys in `data-t`, `data-t-html` and
 `data-t-aria` attributes, their arguments in `data-t-args` (and `data-t-html-args`,
 `data-t-aria-args`) as JSON; a `kind` argument is a kind's key, named by the page.
+*Amended 2026-12-10* (row 3b): a line of `sayings` or `usda` carries its codes (`saying`, the
+saying's English name, and `verdict`, `holds`, `does not hold` or `too few`; or `group`, ERS's
+group name), `name`, the catalog key of its bold name, and `says`, its parts as `[key, args]`; an
+argument is a value, `{"key": k}` (a catalog string) or `{"sign": "plus"|"minus", "n": x}` (a
+signed number to one decimal), a year passed as text. The page words them; so does Python's
+`line_words`.

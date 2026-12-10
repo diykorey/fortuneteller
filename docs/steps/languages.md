@@ -465,3 +465,42 @@ what the English says, the others were not each read. No native speaker read the
   findings flag that was read in full says what the English says. The rule counts them, and the
   form was not loosened after the failed run.
 - 93 calls in all, counted by hand from the saved answers (evidence section 3).
+
+### Row 3b, the sayings and USDA lines (2026-12-10)
+
+**In plain words:** the five old sayings and the USDA's 22 food-price forecasts on the Studies tab
+are now written by the Python as a name and keyed parts and worded by the page in the reader's
+language; the English reads as before, character for character. 39 strings were written in eight
+more languages. Fresh readers given the lines, as the Python words them and as the page shows
+them, found the same numbers, signs, ranges and verdicts as the English reader in every line of
+every language. Two bars are **missed**: part 3, where on the last pass readers flagged three
+names they had passed twice before, unchanged; and the rewrites, which took two rounds in Spanish,
+Dutch, Chinese and Japanese. No native speaker read them. The food basket's lines stay English
+until row 3c.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Key test, part 1 | Passes: 42 new strings (39 written, 3 set by hand) in all nine, every digit as the English's, after the check's change below | `uv run pytest tests/test_languages.py`, [evidence](languages-step3b.txt) section 4 |
+| No sentence in the data block | Passes on a saying of each verdict and USDA lines with and without the published-range record | same, `-k no_english_sentence` |
+| Part 2, the lines filled | Passes: 29 of 29 lines (the 27 published, the 2 added) in all eight as the English's form, the English's matching the facts; `extra` true in none | `uv run python scripts/write_catalogs.py lineform OUT <lang>…`, evidence section 6 |
+| Part 3, the names | **Missed:** on the last pass 3 of the 27 names flagged: es `saying.Sell in May`, zh-Hans `usda.group.Fats and oils`, ja `usda.group.Fresh vegetables` (the reader gave no reading); each passed both earlier passes, unchanged | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
+| The nine readers | Passes: 27 of 27 lines in all eight as the English reader's, the English's matching the facts; `extra` true in none | `uv run python scripts/write_catalogs.py linereaders OUT <lang>…`, evidence section 6 |
+| The page and Python agree on whole lines | Passes: 243 of 243 published lines the same, 27 in each language; the two added lines in all nine by the test | evidence section 7; `uv run pytest tests/test_languages.py -k word_each_study_line` |
+| English unchanged | (a) 5 of 5 sayings and 22 of 22 USDA lines as published; (b) the sayings and the USDA block, written and seen, the same before and after, and the ten sections; (c) the tests pinning English pass, their expected strings unchanged (full suite: 1,490 passed, 2 skipped) | `uv run python scripts/lines_facts.py REPO DB`; `uv run python scripts/studies_dump.py REPO en [LINES]`, evidence section 2; `uv run pytest` |
+| Intl–Babel test | Passes: 4,806 messages and 216 numbers, none differing | `uv run pytest tests/test_languages.py -k python_words -s` |
+| Width check | Passes: 216 renders | `uv run pytest tests/test_predicts.py -k each_language` |
+| Expected: at most one round of rewrites a language | **Missed:** fr, de, it, uk one; es, nl, zh-Hans, ja two | evidence section 5 |
+
+- **Why the three names stand, not rewritten:** *Vende en mayo y vete* is the saying's usual
+  Spanish name, which the sheet asked for where one exists; 食用油脂 is the usual Chinese name for
+  the fats and oils sold as food, which ERS's group holds; the Japanese reader gave no reading at
+  all. The readers are not deterministic; the rule counts the three as fails, and so does this row.
+- **Why a second round:** reading the flagged sentences across all eight, not each reader's flag:
+  five languages said a saying that does not hold came true "a little" more often than chance,
+  and six called the narrow ranges old, from the fact sheet, which said "narrow (older-style)";
+  the sheet was corrected before the rewrite.
+- *Amended 2026-12-10, after the first run of the key test:* its number-word check flagged 五 in
+  Chinese 五月卖出 (*Sell in May*), the numeral of a month's name, which 3a's amendment leaves
+  unchecked as `_digits` leaves 5月; the check now leaves a CJK month's name out too. This makes the
+  check match the amendment's words, and it was changed after seeing the failure.
+- 87 calls in all, counted from the saved answers (evidence section 3).

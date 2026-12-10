@@ -601,7 +601,14 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
 ) -> None:
     # given a saying and US and UK food basket lines
     extra: dict[str, object] = {
-        "sayings": [{"text": "Santa Claus rally: came true in 41 of 56 years."}],
+        "sayings": [
+            {
+                "saying": "Santa Claus rally",
+                "verdict": "holds",
+                "name": "saying.Santa Claus rally",
+                "says": [["saying.holds", {}]],
+            }
+        ],
         "basket": [
             {"market": "Eggs, a dozen", "text": "Eggs: up 3%.", "forecast": True},
             {"market": "UK: Bread", "text": "Bread: up 2%.", "forecast": True},

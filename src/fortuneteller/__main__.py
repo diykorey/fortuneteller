@@ -5253,9 +5253,10 @@ def _signed(value: float) -> str:
     return f"{value:+.1f}%".replace("-", "\u2212")
 
 
-def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, str]]:
+def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, object]]:
     """Step 75's fold on the page: each group's latest forecast for next year by ERS's current
-    method, with its two records, all food first. A file that fails leaves the fold out."""
+    method, with its two records, all food first, as a name and keyed parts (``line_words``). A
+    file that fails leaves the fold out."""
     got: dict[str, bytes] = {}
 
     def once(path: str) -> bytes:
@@ -5271,40 +5272,68 @@ def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, st
     ahead = {f.group: f for f in forecasts if f.made == made and f.year == made.year + 1}
     published = {r.group: r for r in records["published"]}
     method = {r.group: r for r in records["method"]}
-    lines = []
+    lines: list[dict[str, object]] = []
     for group in sorted(ahead, key=lambda g: (g != "All food", g)):
         f = ahead[group]
         if f.mid is None or group not in method:
             continue
         old = published.get(group)
         new = method[group]
-        text = (
-            f"{group}: best guess {_signed(f.mid)} in {f.year}"
-            f" (range {_signed(f.low)} to {_signed(f.high)})."
-            + (
-                f" Narrow range right {old.held} of {old.graded} years;"
-                f" wide range right {new.held} of {new.graded}."
-                if old
-                else f" Wide range right {new.held} of {new.graded} years."
-            )
-        )
-        lines.append({"group": group, "text": text})
+        says: list[list[object]] = [
+            [
+                "usda.guess",
+                {
+                    "mid": _signed_arg(f.mid),
+                    "year": str(f.year),
+                    "low": _signed_arg(f.low),
+                    "high": _signed_arg(f.high),
+                },
+            ],
+            [
+                "usda.both",
+                {
+                    "old_held": old.held,
+                    "old_graded": old.graded,
+                    "held": new.held,
+                    "graded": new.graded,
+                },
+            ]
+            if old
+            else ["usda.wide", {"held": new.held, "graded": new.graded}],
+        ]
+        lines.append({"group": group, "name": f"usda.group.{group}", "says": says})
     return lines
 
 
-SAYING_WORDS = {
-    "Santa Claus rally": "the S&P 500 rises over the last 5 days the market is open in December"
-    " and the first 2 in January",
-    "January barometer": "the S&P 500 goes the same way, up or down, from February to December"
-    " as it went in January",
-    "Sell in May": "the S&P 500 gains less from May to October than from November to April",
-    "Super Bowl indicator": "the S&P 500 rises in a year when an NFC team, or the Pittsburgh"
-    " Steelers or the Indianapolis Colts, wins the Super Bowl, and falls when another team wins",
-    "Presidential cycle": "the S&P 500 rises in the year before a US presidential election",
-}
+def _signed_arg(value: float) -> dict[str, object]:
+    """``value`` as ``_signed`` shows it, one decimal and its sign, rounded as Python rounds it, so
+    the page's formatter cannot round a tie the other way."""
+    shown = f"{value:+.1f}"
+    return {"sign": "minus" if shown[0] == "-" else "plus", "n": float(shown[1:])}
 
 
-def _page_sayings(con: duckdb.DuckDBPyConnection) -> list[dict[str, str]]:
+def _line_arg(lang: str, value: object) -> object:
+    if isinstance(value, dict) and "sign" in value:
+        return say(lang, "lines.signed", sign=value["sign"], n=num(lang, float(value["n"]), 1))
+    if isinstance(value, dict) and "key" in value:
+        return say(lang, str(value["key"]))
+    return value
+
+
+def line_words(lang: str, line: Mapping[str, object]) -> str:
+    """A study line (a saying, a USDA group) in ``lang`` as the page words it: its name, then its
+    parts, each a catalog key and its arguments."""
+    says = line["says"]
+    assert isinstance(says, list)
+    parts = [
+        say(lang, key, **{k: _line_arg(lang, v) for k, v in args.items()}) for key, args in says
+    ]
+    return (
+        say(lang, str(line["name"])) + say(lang, "lines.colon") + say(lang, "lines.gap").join(parts)
+    )
+
+
+def _page_sayings(con: duckdb.DuckDBPyConnection) -> list[dict[str, object]]:
     try:
         closes = study.stored_closes(study.SAYINGS_MARKET, con)
         return saying_lines(study.sayings(closes))
@@ -5313,28 +5342,30 @@ def _page_sayings(con: duckdb.DuckDBPyConnection) -> list[dict[str, str]]:
         return []
 
 
-def saying_lines(records: Sequence[study.SayingRecord]) -> list[dict[str, str]]:
-    """Step 83's lines on the page: each saying in plain words, how often it came true, how often
-    chance alone would give, and its verdict."""
-    lines = []
+def saying_lines(records: Sequence[study.SayingRecord]) -> list[dict[str, object]]:
+    """Step 83's lines on the page, as a name and keyed parts (``line_words``): each saying in
+    plain words, how often it came true, how often chance alone would give, and its verdict."""
+    lines: list[dict[str, object]] = []
     for r in records:
         first = min(y.year for y in r.years)
-        chance = round(r.chance * r.graded)
-        if r.verdict == "holds":
-            verdict = "It holds: it came true far more often than chance would give."
-        elif r.verdict == "too few":
-            verdict = f"Too few years to test: {r.graded} where 30 are needed."
-        else:
-            verdict = (
-                "It does not hold: more often than chance, but not by enough to rule chance out."
-            )
+        said = {"right": r.right, "graded": r.graded, "first": str(first)}
+        verdict: list[object] = (
+            ["saying.holds", {}]
+            if r.verdict == "holds"
+            else ["saying.too_few", {"graded": r.graded}]
+            if r.verdict == "too few"
+            else ["saying.no", {}]
+        )
         lines.append(
             {
                 "saying": r.name,
                 "verdict": r.verdict,
-                "text": f"{r.name}: {SAYING_WORDS[r.name]}. It came true in {r.right} of"
-                f" {r.graded} years from {first}; chance alone would give about {chance}."
-                f" {verdict}",
+                "name": f"saying.{r.name}",
+                "says": [
+                    [f"saying.rule.{r.name}", {}],
+                    ["saying.came_true", {**said, "chance": round(r.chance * r.graded)}],
+                    verdict,
+                ],
             }
         )
     return lines
