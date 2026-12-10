@@ -36,7 +36,8 @@ PAGE = (
     "a header; region chips; four tabs (Today, History, Stats, Studies); forecast cards (a "
     "market's name, a badge saying higher or lower by a date, a countdown, the record behind "
     "it); a history of every guess by day or by market; the stats of each kind of forecast, "
-    "with two day-by-day charts per kind, their tooltips and tables."
+    "with two day-by-day charts per kind, their tooltips and tables; and a separate page listing "
+    "every guess with its reasoning, its grade and the record by kind of reasoning, with tables."
 )
 WRITE = """You write the {name} version of a web page's interface, as a native {name} product
 writer would, for {name}-speaking readers. {page}
@@ -144,6 +145,35 @@ FILLS = [
         {"numbers": [2, 5], "dates": [], "way": "none", "span": "none"},
     ),
     ("chart.percent", {"v": 50}, {"numbers": [50], "dates": [], "way": "none", "span": "none"}),
+    # Row 2b, the stats sub-page, filled from the ledger of 2026-12-09 (the news guesses' tally,
+    # the newest graded guess's facts, the one kind's record); a count's kind may be read as any.
+    (
+        "sub.lede",
+        {"right": 2, "wrong": 3, "open": 166},
+        {"numbers": [1, 2, 3, 30, 60, 100, 100, 166], "dates": [], "way": "none", "span": "*"},
+    ),
+    (
+        "sub.move",
+        {"a": 24089.6, "b": 24129.5},
+        {"numbers": [24089, 24129], "dates": [], "way": "*", "span": "none"},
+    ),
+    (
+        "sub.meta",
+        {
+            "first": "2026-11-29",
+            "last": "2026-12-04",
+            "market": "@plain.UNG",
+            "way": "down",
+            "tag": "@sub.tag:tag=season",
+            "c": "medium",
+        },
+        {"numbers": [], "dates": ["2026-11-29", "2026-12-04"], "way": "down", "span": "none"},
+    ),
+    (
+        "chart.of",
+        {"right": 0, "total": 1},
+        {"numbers": [0, 1], "dates": [], "way": "none", "span": "none"},
+    ),
 ]
 FORM = """Each text below is a line from a {name} web page about markets. For each id, fill a form
 from the text alone, in English: "numbers", every number written in it (as numbers, a date's
@@ -167,7 +197,7 @@ def filled(lang: str, cat: dict[str, object]) -> list[str]:
         "const at = (iso) => new Date(iso + 'T00:00:00Z');\n"
         "const day = (iso) => at(iso).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });\n"
         "const month = (iso) => at(iso).toLocaleDateString(locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });\n"
-        "const arg = (v) => typeof v !== 'string' || !v.startsWith('@') ? v : v.startsWith('@day ') ? day(v.slice(5)) : v.startsWith('@month ') ? month(v.slice(7)) : say(v.slice(1));\n"
+        "const arg = (v) => typeof v !== 'string' || !v.startsWith('@') ? v : v.startsWith('@day ') ? day(v.slice(5)) : v.startsWith('@month ') ? month(v.slice(7)) : v.includes('=') ? say(v.slice(1, v.indexOf(':')), Object.fromEntries([v.slice(v.indexOf(':') + 1).split('=')])) : say(v.slice(1));\n"
         f"const fills = {json.dumps([[k, a] for k, a, _ in FILLS])};\n"
         "process.stdout.write(JSON.stringify(fills.map(([k, a]) => say(k, Object.fromEntries(Object.entries(a).map(([n, v]) => [n, arg(v)]))))));"
     )
@@ -316,7 +346,11 @@ def main() -> None:
                 }
                 spans = [want["span"], "cases"] if key.startswith("chart.") else [want["span"]]
                 sure = {**want, "numbers": sorted(want["numbers"]), "dates": sorted(want["dates"])}
-                if {**seen, "span": ""} != {**sure, "span": ""} or seen["span"] not in spans:
+                if want["way"] == "*":  # a move from one number to a higher one reads as up
+                    sure["way"] = seen["way"]
+                if {**seen, "span": ""} != {**sure, "span": ""} or (
+                    seen["span"] not in spans and "*" not in spans
+                ):
                     bad.append(f"{key} {i}: {text!r} read as {seen}")
             (out / f"{lang}.filled.json").write_text(
                 json.dumps({"texts": texts, "form": form, "bad": bad}, ensure_ascii=False, indent=1)

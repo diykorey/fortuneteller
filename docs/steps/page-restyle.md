@@ -133,7 +133,8 @@ leave the page half in one style.
   `OFL.txt`); `src/fortuneteller/logo.svg` and `favicon.svg` (the mark, inline SVG, `currentColor`
   in the page); `docs/steps/page-restyle.txt` (the evidence).
 - Modify: `predicts.html` (the colour tokens, `@font-face` with each subset's `unicode-range`, type
-  scale, cards, rules, the tab row); `stats.html` (the same tokens and fonts, `../fonts/`);
+  scale, cards, rules, the tab row); `stats.html` (the same tokens and fonts, `../fonts/`; *amended 2026-12-09*, after [step 96](languages.md)'s
+  row 2b put each other language's sub-page at `stats/<code>/`: there `../../fonts/`);
   `__main__.py` (copies `fonts/` into `docs/predicts/fonts/` when it writes the page);
   `tests/test_predicts.py` (the fonts-load, no-other-host, contrast, size, line and weight tests,
   on the page and the stats sub-page); step 96's 13 px phone-tab rule replaced by the scrolling

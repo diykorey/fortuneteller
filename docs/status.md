@@ -199,8 +199,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.
 - **Step 97: the page restyled for reading** ([the spec](steps/page-restyle.md)): serif
   headlines, black on white, thin rules, nothing under 15 px, every text colour at 7:1, two free
-  typefaces served from the site. Asked 2026-12-09 by the owner. The spec in review; built after
-  step 96's next pull request.
+  typefaces served from the site. Asked 2026-12-09 by the owner. The spec merged; built next.
 - **Step 96: the page in nine languages** ([the spec](steps/languages.md)): everything on the
   predictions page, every new forecast included, written natively in English, French, German,
   Italian, Spanish, Dutch, Chinese, Japanese and Ukrainian, each fact-checked. Asked 2026-12-09
@@ -210,8 +209,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   others agreeing with the English on all 160 after two to four rounds of rewrites (one
   expected). Row 2 split in two (2026-12-09): 2a, the cards, kinds and charts, done the same day,
   the English unchanged and 71 strings in eight more languages, part 3 missed (nine flags
-  stand with their reason); next, 2b, the stats sub-page per
-  language with Babel.
+  stand with their reason); 2b, the stats sub-page in nine at `stats/<code>/`, done the
+  same day, the Python wording it as the page does, part 3 missed (ten flags on three strings
+  stand); next, row 3, the studies.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen

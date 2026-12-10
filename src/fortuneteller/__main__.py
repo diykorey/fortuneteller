@@ -4022,6 +4022,110 @@ def catalogs() -> dict[str, dict[str, object]]:
     }
 
 
+def num(lang: str, n: float, digits: int | None = None) -> str:
+    """The page's ``num``: ``n`` in ``lang``'s way, with ``digits`` fixed fraction digits or up to
+    three, ties rounded away from zero as ``Intl`` rounds them. Babel lacks CLDR's minimum grouping
+    digits, so ``MIN_GROUPING`` gives them: Spanish and Italian group no four-digit number."""
+    from copy import copy
+    from decimal import ROUND_HALF_UP, Decimal, localcontext
+
+    from babel import Locale
+
+    where = Locale.parse({"en": "en_US", "zh-Hans": "zh_Hans"}.get(lang, lang))
+    pattern = copy(where.decimal_formats[None])
+    if digits is not None:
+        pattern.frac_prec = (digits, digits)
+    grouped = abs(n) >= 10 ** (2 + MIN_GROUPING.get(lang, 1))
+    with localcontext() as context:
+        context.rounding = ROUND_HALF_UP
+        return str(pattern.apply(Decimal(repr(n)), where, group_separator=grouped))
+
+
+MIN_GROUPING = {"es": 2, "it": 2}
+
+
+def say(lang: str, key: str, **args: object) -> str:
+    """The page's ``say`` in Python: ``key``'s message in ``lang`` (else English) with ICU
+    MessageFormat's {name}, plural (with #, by Babel's plural rules) and select filled in."""
+    from babel import Locale
+
+    words = CATALOGS_CACHE or catalogs()
+    if not CATALOGS_CACHE:
+        CATALOGS_CACHE.update(words)
+    msg = words.get(lang, {}).get(key, words["en"].get(key))
+    if msg is None:
+        return key
+    text, i = str(msg), 0
+    plural = Locale.parse({"en": "en_US", "zh-Hans": "zh_Hans"}.get(lang, lang)).plural_form
+
+    def value(v: object) -> str:
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return num(lang, v)
+        return "" if v is None else str(v)
+
+    def parse(hash_: str | None) -> str:
+        nonlocal i
+        out = ""
+        while i < len(text):
+            c = text[i]
+            if c == "}":
+                return out
+            if c == "#" and hash_ is not None:
+                out += hash_
+                i += 1
+                continue
+            if c != "{":
+                out += c
+                i += 1
+                continue
+            i += 1
+            name = ""
+            while text[i] not in ",}":
+                name += text[i]
+                i += 1
+            name = name.strip()
+            if text[i] == "}":
+                i += 1
+                out += value(args.get(name))
+                continue
+            i += 1
+            kind = ""
+            while text[i] != ",":
+                kind += text[i]
+                i += 1
+            kind = kind.strip()
+            i += 1
+            v = args.get(name)
+            options: dict[str, str] = {}
+            while True:
+                while text[i] == " ":
+                    i += 1
+                if text[i] == "}":
+                    i += 1
+                    break
+                option = ""
+                while text[i] not in "{ ":
+                    option += text[i]
+                    i += 1
+                while text[i] == " ":
+                    i += 1
+                i += 1
+                options[option] = parse(value(v) if kind == "plural" else hash_)
+                i += 1
+            if kind == "plural":
+                exact = f"={v}"
+                pick = options.get(exact, options.get(plural(v), options.get("other")))  # type: ignore[arg-type]
+            else:
+                pick = options.get(str(v), options.get("other"))
+            out += pick or ""
+        return out
+
+    return parse(None)
+
+
+CATALOGS_CACHE: dict[str, dict[str, object]] = {}
+
+
 def predicts_template() -> str:
     """The page's template with every catalog filled in, its data still to come."""
     words = json.dumps(catalogs(), ensure_ascii=False).replace("<", "\\u003c")
@@ -5279,10 +5383,10 @@ def _excess_command(_args: argparse.Namespace) -> int:
 
 
 STATS_KEYS = (
-    ("tag", "Kind of reasoning"),
-    ("confidence", "Confidence"),
-    ("horizon", "Horizon"),
-    ("lessons", "Lessons version"),
+    ("tag", "sub.by_tag"),
+    ("confidence", "sub.by_confidence"),
+    ("horizon", "sub.by_horizon"),
+    ("lessons", "sub.by_lessons"),
 )
 
 
@@ -5498,6 +5602,11 @@ def kind_rows(
     ]
 
 
+def _slug(value: str) -> str:
+    """A closed list's value as a catalog select's option: ``doesn't hold`` is ``doesn_t_hold``."""
+    return re.sub(r"\W+", "_", value).strip("_") or "none"
+
+
 def write_stats(
     path: Path,
     rows: Sequence[Mapping[str, str]],
@@ -5505,88 +5614,149 @@ def write_stats(
     ledger: Sequence[Mapping[str, str]] = (),
     kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]] = (),
 ) -> None:
-    """The stats page: the tally, the record by kind, and every guess with its grade and review."""
+    """The stats page in every language: the tally, the record by kind, and every guess with its
+    grade and review; English at ``path``, each other language at ``<code>/index.html`` beside
+    it (step 96, row 2b). Each guess's statement, reasoning and review stay as written (row 4)."""
+    page = files("fortuneteller").joinpath("stats.html").read_text()
+    for lang in LANGUAGES:
+        out = path if lang == "en" else path.parent / lang / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        body = _stats_body(lang, path, rows, promoted, ledger)
+        out.write_text(
+            page.replace('<html lang="en">', f'<html lang="{lang}">')
+            .replace("__STATS_TITLE__", _attr(say(lang, "sub.title")))
+            .replace("__STATS_DESCRIPTION__", _attr(say(lang, "sub.description")))
+            .replace("__STATS_BODY__", body)
+        )
+
+
+def _attr(text: str) -> str:
     from html import escape
+
+    return escape(text)
+
+
+def _stats_body(
+    lang: str,
+    path: Path,
+    rows: Sequence[Mapping[str, str]],
+    promoted: set[str],
+    ledger: Sequence[Mapping[str, str]],
+) -> str:
+    """One language's stats page body; every word a catalog key but the guesses' own texts."""
+    from html import escape
+
+    up = "../" if lang == "en" else "../../"
+    ask = "" if lang == "en" else f"?lang={lang}"
+
+    def value(key: str, v: str) -> str:
+        if not v:
+            return say(lang, "sub.none")
+        if key == "tag":
+            return say(lang, "sub.tag", tag=_slug(v))
+        if key == "confidence":
+            return say(lang, "sub.confidence_value", c=_slug(v))
+        if key == "horizon":
+            return say(lang, "sub.horizon", h=_slug(v))
+        return v
 
     def table(key: str, title: str) -> str:
         lines = [
-            f"<tr><td>{escape(str(r[key]))}{' (promoted)' if key == 'tag' and r[key] in promoted else ''}</td>"
-            f"<td>{r['came_true']} of {r['guesses']}</td><td>{r['evenings_right']} of {r['evenings']}</td>"
-            f"<td>{r['verdict']}</td></tr>"
+            f"<tr><td>{escape(value(key, '' if r[key] == '(none)' else str(r[key])))}"
+            f"{say(lang, 'sub.promoted') if key == 'tag' and r[key] in promoted else ''}</td>"
+            f"<td>{say(lang, 'chart.of', right=r['came_true'], total=r['guesses'])}</td>"
+            f"<td>{say(lang, 'chart.of', right=r['evenings_right'], total=r['evenings'])}</td>"
+            f"<td>{say(lang, 'sub.verdict', v=_slug(str(r['verdict'])))}</td></tr>"
             for r in guess_record([r for r in rows if r.get("prompt") != BY_HAND], key)
         ]
         head = (
-            f"<h2>{title}</h2><div class='wide'><table><tr><th></th><th>Guesses that came true</th>"
-            "<th>Evenings mostly right</th><th>Verdict</th></tr>"
+            f"<h2>{say(lang, title)}</h2><div class='wide'><table><tr><th></th>"
+            f"<th>{say(lang, 'sub.came_true_head')}</th><th>{say(lang, 'sub.evenings_head')}</th>"
+            f"<th>{say(lang, 'sub.verdict_head')}</th></tr>"
         )
         return head + "".join(lines) + "</table></div>" if lines else ""
 
     def item(r: Mapping[str, str]) -> str:
         grade = r.get("grade") or "open"
+        market = r["market"]
+        named = say(lang, f"plain.{market}") if market in PLAIN_MARKETS else market
+        move = ""
+        if r.get("move"):
+            a, _, b = r["move"].partition(" to ")
+            move = " (" + escape(say(lang, "sub.move", a=float(a), b=float(b))) + ")"
         parts = [
-            f"<li class='{escape(grade.replace(' ', '-'))}'><div class='meta'>{escape(r['stated'])}"
-            f" to {escape(r['last'])} · {escape(PLAIN_MARKETS.get(r['market'], r['market']))}"
-            f" {escape(r['direction'])}"
-            f" · {escape(r.get('tag') or '')} · {escape(r.get('confidence') or '')} confidence"
-            f" · <b>{escape(grade)}</b>{(' (' + escape(r['move']) + ')') if r.get('move') else ''}</div>",
+            f"<li class='{escape(grade.replace(' ', '-'))}'><div class='meta'>"
+            + escape(
+                say(
+                    lang,
+                    "sub.meta",
+                    first=r["stated"],
+                    last=r["last"],
+                    market=named,
+                    way=r["direction"],
+                    tag=say(lang, "sub.tag", tag=_slug(r.get("tag") or "")),
+                    c=_slug(r.get("confidence") or ""),
+                )
+            )
+            + f" · <b>{escape(say(lang, 'sub.grade', g=_slug(grade)))}</b>{move}</div>",
             f"<p class='statement'>{escape(r.get('statement') or '')}</p>",
         ]
         if r.get("reasoning"):
-            parts.append(f"<p><b>Reasoning:</b> {escape(r['reasoning'])}</p>")
+            parts.append(f"<p>{say(lang, 'sub.reasoning', text=escape(r['reasoning']))}</p>")
         if r.get("review"):
-            parts.append(f"<p><b>Looking back:</b> {escape(r['review'])}</p>")
+            parts.append(f"<p>{say(lang, 'sub.review', text=escape(r['review']))}</p>")
         if r.get("source"):
             parts.append(
-                f"<p><a href='{escape(r['source'])}' rel='noopener nofollow'>The news</a></p>"
+                f"<p><a href='{escape(r['source'])}' rel='noopener nofollow'>"
+                f"{say(lang, 'sub.news')}</a></p>"
             )
         return "".join(parts) + "</li>"
 
-    def against_base(ledger: Sequence[Mapping[str, str]]) -> str:
+    def against_base() -> str:
         records = [excess_record(ledger, g) for g in ("news", "grounded")]
         if not any(r["counted"] for r in records):
             return ""
         lines = "".join(
-            f"<tr><td>{r['guesser']}</td><td>{r['right']} of {r['counted']}</td>"
-            f"<td>{float(str(r['expected'])):.1f}</td><td>{float(str(r['excess'])):+.1f}</td>"
-            f"<td>{r['verdict']}</td></tr>"
+            f"<tr><td>{say(lang, 'sub.guesser', g=r['guesser'])}</td>"
+            f"<td>{say(lang, 'chart.of', right=r['right'], total=r['counted'])}</td>"
+            f"<td>{num(lang, float(str(r['expected'])), 1)}</td>"
+            f"<td>{_signed_tenth(lang, float(str(r['excess'])))}</td>"
+            f"<td>{say(lang, 'sub.verdict', v=_slug(str(r['verdict'])))}</td></tr>"
             for r in records
         )
+        heads = "".join(
+            f"<th>{say(lang, k)}</th>"
+            for k in ("sub.guesser_head", "sub.base_came_true", "sub.expected", "sub.excess")
+        )
         return (
-            "<h2>Against the base rate</h2><p>A guess that a market keeps its usual drift comes true"
-            " often without skill, so each guess is set against its base rate: how often its market"
-            " moved its way over a span of the same length before. Counted once per market and week."
-            "</p><div class='wide'><table><tr><th>Guesser</th><th>Came true</th>"
-            "<th>Expected</th><th>Excess</th><th>Verdict</th></tr>" + lines + "</table></div>"
+            f"<h2>{say(lang, 'sub.base_head')}</h2><p>{say(lang, 'sub.base_text')}</p>"
+            f"<div class='wide'><table><tr>{heads}<th>{say(lang, 'sub.verdict_head')}</th></tr>"
+            + lines
+            + "</table></div>"
         )
 
     t = forecast_tally(rows)
     newest = sorted(rows, key=lambda r: (r["stated"], r["last"]), reverse=True)
-    body = (
-        "<h1>Our guesses: the record</h1>"
-        f"<p class='lede'>Every guess the fortune teller has made, with its reasoning, its grade once its"
-        f" end date passed, and its own look back. {t['came_true']} came true, {t['did_not']} did not,"
-        f" {t['open']} still open. Guesses made on one evening move together, so a kind of reasoning is"
-        " judged by its evenings: an evening counts once, right if most of its guesses came true. A kind"
-        " is promoted when it has 30 evenings, at least 60 in 100 mostly right, and a chance of under"
-        " 1 in 100 that a coin would do as well. For fun, not financial advice.</p>"
-        "<p><a href='../'>Back to Fortuneteller predicts</a>"
-        + (
-            " · <a href='../lessons.md'>The lessons</a>"
-            if (path.parent.parent / "lessons.md").exists()
-            else ""
-        )
+    lessons = (path.parent.parent / "lessons.md").exists()
+    return (
+        f"<h1>{say(lang, 'sub.title')}</h1>"
+        f"<p class='lede'>{say(lang, 'sub.lede', right=t['came_true'], wrong=t['did_not'], open=t['open'])}</p>"
+        f"<p><a href='{up}{ask}'>{say(lang, 'sub.back')}</a>"
+        + (f" · <a href='{up}lessons.md'>{say(lang, 'sub.lessons')}</a>" if lessons else "")
         + "</p>"
-        + "<p>The day-by-day charts and each kind's counts are on the main page's"
-        " <a href='../#all-stats'>Stats</a>.</p>"
-        + against_base(ledger)
+        + f"<p>{say(lang, 'sub.charts', stats=f'{up}{ask}#all-stats')}</p>"
+        + against_base()
         + "".join(table(k, title) for k, title in STATS_KEYS)
-        + "<h2>Every guess, newest first</h2><ol class='all'>"
+        + f"<h2>{say(lang, 'sub.every')}</h2><ol class='all'>"
         + "".join(item(r) for r in newest)
         + "</ol>"
     )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    page = files("fortuneteller").joinpath("stats.html").read_text()
-    path.write_text(page.replace("__STATS_BODY__", body))
+
+
+def _signed_tenth(lang: str, n: float) -> str:
+    """``n`` to one digit with its sign, as Python's ``+.1f`` gives it: zero is plus."""
+    shown = num(lang, abs(n), 1)
+    return say(lang, "sub.signed", sign="minus" if n < 0 else "plus", n=shown)
 
 
 def stated_forecasts(

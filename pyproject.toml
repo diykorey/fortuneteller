@@ -13,6 +13,7 @@ dependencies = [
     "pydantic-settings",
     "polars",
     "duckdb",
+    "babel>=2.19",
 ]
 
 [project.scripts]
