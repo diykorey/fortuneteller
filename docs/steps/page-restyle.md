@@ -168,7 +168,7 @@ approval of the screenshots decides the merge. The fonts came in lighter than ex
 | Size | 0 texts under 15 px in the 72 renders, against 4,188 in the 16 | Met |
 | Line | body 18 px on a line height of 1.55 in every render; 0 paragraphs over 75 `ch` at 1280 px (Chinese and Japanese not read), against 1,250 in the 16 | Met |
 | Font weight | 134,812 bytes in four files, each `font-display: swap` | Met |
-| Width check, English unchanged | WIDTH_RESULT | WIDTH_VERDICT |
+| Width check, English unchanged | step 96's width test (nine languages, four tabs, 390, 720 and 1280 px, light and dark) and the tests that pin the English words pass in the full suite: 1,488 passed, 2 skipped (`uv run pytest -q`); no English-pinning test edited (two tests changed only their expected logo placeholder and dark background) | Met |
 | Read by people | the before picked at both widths in round 1, and again in round 2 | **Missed** (amended 2026-12-10: the owner's approval decides) |
 
 The audit numbers are printed by `scripts/page_audit.py`, which runs the same probe
