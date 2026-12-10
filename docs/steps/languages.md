@@ -355,3 +355,35 @@ statement, reasoning and look back stay English until row 4.
   lists every run.
 - **Babel** (2.19.0) is a new dependency, locked in `pyproject.toml` and `uv.lock` with the
   owner's approval.
+
+### Row 3a, the studies' own words (2026-12-10)
+
+**In plain words:** the Studies tab's own text (every study's heading, explanation and findings,
+52 strings) can now be read in nine languages; the English is the same, word for word. The lines
+the Python writes into the studies (the food basket, the USDA forecasts, the sayings) are still
+English until row 3b. Code finds every number in every language as the English has it, after one
+round of rewrites. Fresh readers asked what each section says still differ from the English
+reader in two to four sections a language: the bar is **missed**. Read against the texts, the
+differences are the readers', not the texts' (months written in digits in Chinese and Japanese,
+and a record or a pair of figures counted as a finding by one reader and not another), but the
+rule counts them. No native speaker read them.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| English unchanged | All ten sections' text, written and as seen, the same before and after | `uv run python scripts/studies_dump.py REPO en`, before and after, compared ([evidence](languages-step3a.txt) section 2) |
+| Key test, part 1 | Passes: 52 study strings in all nine, every digit as the English's, after one rewrite round; the check now joins thousands separators and leaves a CJK month out, as the amendment says | `uv run pytest tests/test_languages.py`, evidence section 4 |
+| No words outside the catalogs | Passes, the studies no longer set aside | same, `-k no_words` |
+| Part 3, headings and table heads | 21 of 21 the same in seven; **missed** in Ukrainian, one standing: `study.depumptoday.head1`, "Біля центру", whose *of* the genitive city names below carry | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
+| Part 2, the sections | **Missed:** de, fr, it, es, nl, uk 9 of 10 sections as the English's form (the basket's explanation), zh-Hans and ja 6 of 10 (months in digits; the basket; Ofgem) | `uv run python scripts/write_catalogs.py studyform OUT <lang>…`, evidence section 6 |
+| The nine readers | **Missed:** nl 10 of 10, de 9, es 8, fr and uk 7, it 6, zh-Hans and ja 5 | `uv run python scripts/write_catalogs.py readers OUT <lang>…`, evidence section 6 |
+| Width check | Passes: 216 renders | `uv run pytest tests/test_predicts.py -k each_language` |
+| Expected: at most one round of rewrites a language | **Missed:** de, zh-Hans one; fr, it, es, nl, ja two; uk three | evidence sections 4 and 5 |
+
+- *Amended 2026-12-10, before any language but English was read:* the form's numbers were made
+  every number written in digits, each time it appears (the English readers had counted 17 and 14
+  in one section); the readers' text left out the Python-written lines, 3b's, which swamped it.
+- **Why the flags stand, not rewritten:** a numbers flag falls only on a section whose digits code
+  shows equal to the English's; the findings flags fall on texts that, read in full, say what the
+  English says. Rewriting a text that is right to please a reader would change nothing a reader of
+  the page needs; the form was not loosened after the failed run either.
+- 91 calls in all (evidence section 3).
