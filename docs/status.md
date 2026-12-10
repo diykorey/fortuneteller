@@ -213,7 +213,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   the English unchanged and 71 strings in eight more languages, part 3 missed (nine flags
   stand with their reason); 2b, the stats sub-page in nine at `stats/<code>/`, done the
   same day, the Python wording it as the page does, part 3 missed (ten flags on three strings
-  stand); next, row 3, the studies.
+  stand). Row 3 split in two (2026-12-10): 3a, the studies' own words, done the same day, the
+  English unchanged and 52 strings in eight more languages, parts 1 and 3 passing, part 2 and
+  the nine readers missed (the flags the readers', standing with their reason); next, 3b, the
+  basket, USDA and sayings lines as facts and keys.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen

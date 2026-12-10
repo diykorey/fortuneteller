@@ -173,6 +173,33 @@ word, checked by diffing it written from the ledger before and after.
 
 The inventories (every string, every template, every section) go in each row's evidence.
 
+*Amended 2026-12-10, before row 3 was built* ([why](../decisions.md#2026-12-10-step-96s-row-3-split-in-two)):
+row 3 is two pull requests. **3a**, the studies' own words: the ten sections' headings,
+explanations and findings, all static in `predicts.html` with their numbers written by hand (none
+refreshed by code), move into the catalogs as `study.<id>.<part>` strings, HTML kept, and are
+written in eight more languages; the German pump section's table heads and source line with them.
+**3b**, the lines the Python builds: the food basket (`basket_words`, in each country's form), the
+USDA lines and the sayings, written as facts and keys and worded by the page, as row 2a did for the
+cards. Row 3a's checks, fixed before its first model call:
+- **Part 1** is the key test as it stands: each language's string holds the same digits as the
+  English, group and decimal separators apart, so a date's day and year are checked and a month's
+  name is not. English writes some counts in words ("twelve cases", "eight meetings", "half the
+  years"); a string whose English does is listed with `how.scored` as allowed number words, and
+  every digit in it must still match.
+- **Part 2** for a study: a fresh reader, given one language's section texts, fills a form in
+  English per section: `numbers` (every number written in digits, each time it appears, a
+  date's day and year included) and `findings` (each finding in order, its answer as one of *yes*,
+  *no*, *too few*, *closest case*, *now*, *next*, *guess*), and `extra` (anything else claimed).
+  Code compares each language's form with the English text's form, read the same way: the same
+  numbers, the same findings in the same order; `extra` true fails.
+- **The nine readers** for row 3 read the Studies tab as the page renders it under *All*, one
+  reader per language, and fill part 2's form for each section, the lines the Python writes (3b's
+  basket, USDA and sayings lines) left out; the eight match the English
+  reader section by section. They stand in for the Today tab's cards, which row 3 does not touch.
+- **Part 3** for the headings and table heads, which state no number or finding.
+- **English unchanged:** the Studies tab's English text, every section's `textContent` (hidden
+  ones too), the same before and after, on the published data.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -328,3 +355,49 @@ statement, reasoning and look back stay English until row 4.
   lists every run.
 - **Babel** (2.19.0) is a new dependency, locked in `pyproject.toml` and `uv.lock` with the
   owner's approval.
+
+### Row 3a, the studies' own words (2026-12-10)
+
+**In plain words:** the Studies tab's own text (every study's heading, explanation and findings,
+52 strings) can now be read in nine languages; the English is the same, word for word. The lines
+the Python writes into the studies (the food basket, the USDA forecasts, the sayings) are still
+English until row 3b. Code finds every number in every language as the English has it, after one
+round of rewrites. Three bars are **missed**: fresh readers asked what each section says differ
+from the English reader in 0 (Dutch) to 5 (Chinese, Japanese) of the ten sections, and part 2's
+form in 1 or 4; and the rewrites took up to three rounds where one was expected. Part 3 passes
+on the final strings in all eight, though one Ukrainian heading was flagged a run earlier with
+the same words. Every flagged number is on a section whose digits code shows
+equal to the English's; the findings flags read in full (French Ofgem, Italian hurricanes) say
+what the English says, the others were not each read. No native speaker read them.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| English unchanged | All ten sections' text, written and as seen, the same before and after; the tests that pin English pass in the full suite (1,488 passed, 2 skipped) | `uv run python scripts/studies_dump.py REPO en`, before and after, then `uv run python scripts/studies_compare.py BEFORE AFTER` ([evidence](languages-step3a.txt) section 2); `uv run pytest` |
+| Key test, part 1 | Passes: 52 study strings (`uv run python scripts/studies_compare.py --count`) in all nine, every digit as the English's, after one rewrite round and the check's change below | `uv run pytest tests/test_languages.py`, evidence section 4 |
+| No words outside the catalogs | Passes, the studies no longer set aside | same, `-k no_words` |
+| Part 3, headings and table heads | Passes: 21 of 21 the same in all eight on the final strings; in the run before, Ukrainian's `study.depumptoday.head1`, "Біля центру", was flagged, and the same words passed after (the readers are not deterministic) | `uv run python scripts/write_catalogs.py check OUT <lang>`, each run's line in evidence section 5 |
+| Part 2, the sections | **Missed:** de, fr, it, es, nl, uk 9 of 10 sections as the English's form (the basket's explanation), zh-Hans and ja 6 of 10 (months in digits; the basket; Ofgem); `extra` true in none of 90 forms | `uv run python scripts/write_catalogs.py studyform OUT <lang>…`, evidence section 6 |
+| The nine readers | **Missed:** nl 10 of 10, de 9, es 8, fr and uk 7, it 6, zh-Hans and ja 5; `extra` true in none of 90 | `uv run python scripts/write_catalogs.py readers OUT <lang>…`, evidence section 6 |
+| Width check | Passes: 216 renders | `uv run pytest tests/test_predicts.py -k each_language` |
+| Expected: at most one round of rewrites a language | **Missed:** de, zh-Hans one; fr, it, es, nl, ja two; uk three | the rewrite logs, evidence sections 4 and 5 |
+
+- **When the rule was fixed:** the amendment above was written before the first model call
+  (the fact sheets' answer was saved at 17:21 on 2026-12-10, the inventory of keys at 17:17), but
+  committed with the work in one commit, so git does not show the order; rows 2a and 2b each had
+  their plan committed first.
+- *Amended 2026-12-10, before any language but English was read:* part 2's number field first read
+  "every number it states, a count in words as its number, a date's parts not included"; it was
+  replaced in the amendment's text by "every number written in digits, each time it appears, a
+  date's day and year included", because the English readers had counted 17 and 14 in one section.
+  The readers' text then left out the Python-written lines, 3b's, which swamped it.
+- *Amended 2026-12-10, after the first part 1 run:* the key test's digits were split at thousands
+  separators, so Ukrainian's correct 7755 failed against 7,755, and a Chinese or Japanese month in
+  digits (11月) failed though the amendment leaves a month's name unchecked. The test now joins a
+  thousands separator of any language and leaves a CJK month out. This makes the check match the
+  amendment's words, and it was changed after seeing failures. Part 2's form still counts a
+  month in digits, so there those months are flags.
+- **Why the flags stand, not rewritten:** a numbers flag falls only on a section whose digits code
+  shows equal to the English's (each extra or missing number listed in evidence section 6); a
+  findings flag that was read in full says what the English says. The rule counts them, and the
+  form was not loosened after the failed run.
+- 93 calls in all, counted by hand from the saved answers (evidence section 3).

@@ -16,6 +16,8 @@ from pathlib import Path
 
 import fortuneteller.__main__ as cli
 
+sys.path.insert(0, str(Path(__file__).parent.parent / "tests"))
+
 EN = json.loads((Path(cli.__file__).parent / "catalog" / "en.json").read_text())
 NAMES = {
     "fr": ("French", "Français"),
@@ -38,6 +40,17 @@ PAGE = (
     "it); a history of every guess by day or by market; the stats of each kind of forecast, "
     "with two day-by-day charts per kind, their tooltips and tables; and a separate page listing "
     "every guess with its reasoning, its grade and the record by kind of reasoning, with tables."
+)
+# Row 3a: the Studies tab's own words, long explanatory text with numbers written by hand.
+STUDY = (
+    " Some strings (keys starting study.) are the Studies tab: for each study, a heading and"
+    " paragraphs telling readers with no financial education what was checked, against which"
+    " public figures, and what was found. For these, the sheet's points carry every number and"
+    " date exactly as the English writes it, in digits where it uses digits, and name each count"
+    ' the English writes in words ("twelve", "half"); the writer writes them as full, natural'
+    " paragraphs, every number in digits as on the sheet and each count named in words in words,"
+    " no number added, dropped or rounded, the same findings in the same order, and no sentence"
+    " the sheet lacks."
 )
 WRITE = """You write the {name} version of a web page's interface, as a native {name} product
 writer would, for {name}-speaking readers. {page}
@@ -231,7 +244,9 @@ def tags(msg: str) -> list[str]:
 
 
 def digits(msg: str) -> list[str]:
-    return sorted(re.findall(r"\d+", re.sub(r"<[^>]+>|\{[^{}]*\}", "", msg)))
+    import test_languages
+
+    return test_languages._digits(msg)
 
 
 def names(msg: str) -> list[str]:
@@ -267,11 +282,95 @@ def part1(lang: str, cat: dict[str, object]) -> list[str]:
     return bad
 
 
+STUDY_FORM = """Below are the sections of the Studies tab of a {name} web page about markets, each
+under its id. For each id, fill a form from its text alone, in English: "numbers", every number
+written in digits, each time it appears, in the order it appears, as a number (1,723 or 1.723 or
+1 723 as 1723 where it is a thousand-and-more; 4.1 or 4,1 as 4.1; a date's day and year
+included; a number written in words not included); "findings", each finding the
+section states, in order, each as one of "yes" (a link or pattern holds), "no" (none found),
+"too few" (too few cases to tell or to trust), "closest case" (the nearest a case came), "now",
+"next" (a figure for now or next) or "guess" (a guess still to come); and "extra", true if it
+claims anything you would not expect from a plain account of what was checked and found, else
+false. Answer with one JSON object and nothing else:
+{{"id": {{"numbers": [...], "findings": [...], "extra": false}}, ...}}.
+
+{texts}
+"""
+
+
+def _sections(texts: dict[str, str]) -> dict[str, str]:
+    """Each section's strings joined, tags stripped, by the section's id."""
+    joined: dict[str, list[str]] = {}
+    for key in sorted(texts):
+        section = key.split(".")[1]
+        joined.setdefault(section, []).append(re.sub(r"<[^>]+>", "", texts[key]))
+    return {s: " ".join(parts) for s, parts in joined.items()}
+
+
+def _read(name: str, sections: dict[str, str]) -> dict[str, object]:
+    texts = "\n\n".join(f"[{s}]\n{t}" for s, t in sections.items())
+    return answer_json(cli._run_model(STUDY_FORM.format(name=name, texts=texts), web=False))
+
+
+def _same(form: dict[str, object], english: dict[str, object]) -> list[str]:
+    bad = []
+    for s, want in english.items():
+        got = form.get(s) or {}
+        assert isinstance(want, dict) and isinstance(got, dict)
+        for field in ("numbers", "findings"):
+            a = sorted(map(float, got.get(field, []))) if field == "numbers" else got.get(field)
+            b = sorted(map(float, want.get(field, []))) if field == "numbers" else want.get(field)
+            if a != b:
+                bad.append(f"{s} {field}: {a} not {b}")
+        if got.get("extra"):
+            bad.append(f"{s}: extra")
+    return bad
+
+
+def studyform(step: str, out: Path, langs: list[str]) -> None:
+    """Row 3a's part 2 (``studyform``, on the catalog strings) and its nine readers
+    (``readers``, on the Studies tab as rendered, from studies_dump.py's OUT/dump-<lang>.json):
+    each language's form against the English's, read the same way, English first."""
+    for lang in ["en", *[x for x in langs if x != "en"]]:
+        name = NAMES.get(lang, ("English", "English"))[0]
+        if step == "studyform":
+            cat = EN if lang == "en" else json.loads((out / f"{lang}.json").read_text())
+            sections = _sections({k: str(cat[k]) for k in SUBSET})
+        else:
+            dump = json.loads((out / f"dump-{lang}.json").read_text())
+            sections = {s: v["seen"] for s, v in dump.items() if v["seen"]}
+        cached = out / f"{lang}.{step}.json"
+        if lang == "en" and cached.exists():
+            form = json.loads(cached.read_text())["form"]
+        else:
+            form = _read(name, sections)
+        english = (
+            form if lang == "en" else json.loads((out / f"en.{step}.json").read_text())["form"]
+        )
+        bad = (
+            _same(form, english)
+            if lang != "en"
+            else [f"{s}: extra" for s, f in form.items() if f.get("extra")]
+        )
+        cached.write_text(json.dumps({"form": form, "bad": bad}, ensure_ascii=False, indent=1))
+        print(
+            f"{lang}: {step} {len(english) - len({b.split()[0] for b in bad})} of {len(english)} sections as the English"
+        )
+        for b in bad:
+            print("   ", b)
+
+
 def main() -> None:
     step, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     if (out / "keys.json").exists():
         SUBSET.extend(json.loads((out / "keys.json").read_text()))
+    global PAGE
+    if any(k.startswith("study.") for k in SUBSET):
+        PAGE += STUDY
+    if step in ("studyform", "readers"):
+        studyform(step, out, sys.argv[3:])
+        return
     if step == "sheets":
         strings = json.dumps({k: EN[k] for k in keys()}, ensure_ascii=False, indent=1)
         text = cli._run_model(SHEETS.format(page=PAGE, strings=strings), web=False)
