@@ -200,6 +200,48 @@ cards. Row 3a's checks, fixed before its first model call:
 - **English unchanged:** the Studies tab's English text, every section's `textContent` (hidden
   ones too), the same before and after, on the published data.
 
+*Amended 2026-12-10, before row 3b was built* ([why](../decisions.md#2026-12-10-step-96s-row-3b-split-in-two)):
+3b's lines need about 265 new strings (153 food names, 36 Canadian example products, 17 ONS index
+names, 22 USDA groups, 10 for the sayings, and the sentences around them), five times 3a's. They
+go in two pull requests. **3b**, the sayings and the USDA lines, and the way every such line is
+written: each line in the data block carries codes (`saying` and `verdict`, or `group`), a `name`
+and `says`, a list of `[key, args]` parts, and no sentence. Python keeps the branching (which
+sentence a line gets); the page only words the parts, in bold the name, then `lines.colon`, then
+the parts joined by `lines.gap` (Chinese and Japanese put no space between sentences). An argument
+is a plain value, or `{"key": k}` (a catalog string), or `{"signed": x}` (one decimal and its sign,
+`lines.signed`, English keeping today's minus sign, U+2212); a year is passed as text, never
+grouped; every number is passed already rounded as today's f-strings round it, so a tie cannot
+turn English. Python words the same parts with row 2b's port (`line_words(lang, line)`), which is
+what the tests pinning English call; their expected strings do not change. **3c**, the food basket,
+on the same parts, with its own amendment before it is built.
+
+Row 3b's checks, fixed before its first model call:
+- **Key test, part 1,** on every new string, as for 3a: the same digits as the English (the
+  sayings' 5, 2 and 500, the S&P 500 included).
+- **No sentence in the data block:** the test extends to `usda` and `sayings`; `saying`, `verdict`
+  and `group` are codes the page compares or names by key.
+- **Part 2, the lines filled:** every USDA and saying line in each language, worded by Python
+  from the facts published on 2026-12-10, plus two lines today's facts do not reach (a saying that
+  holds; a USDA group with no published-forecast record). A fresh reader per language fills a form
+  per line in English: `numbers` (every number in digits, each time it appears, a year included),
+  `finding` (for a saying: *holds*, *does not hold*, *too few*; for a USDA line: *range given*) and
+  `extra` (anything else claimed). Code compares each with the English text's form: the same
+  numbers, the same finding, `extra` false.
+- **Part 3** for the group names and saying names, which state no number or finding.
+- **The nine readers:** a fresh reader per language reads the sayings section and the USDA block
+  as the page renders them under *All*, the USDA fold opened, and fills part 2's form per line; the
+  eight match the English reader line by line.
+- **English unchanged:** (a) the 5 sayings, rebuilt by the old and the new code from the local
+  database, and the 22 USDA lines, their facts read back from the published texts (no ERS file is
+  stored, and none is fetched), give in English, through `line_words`, the published text
+  character for character; (b) the page's English text of the sayings section and the USDA block,
+  as written (`textContent`) and as seen, the same before (the published data, the old page) and
+  after (the rebuilt facts, the new page); (c) the tests pinning English pass with their expected
+  strings unchanged.
+- **The Intl–Babel test** covers the new keys, with a signed number and a year among its
+  arguments; **the width check** runs as before.
+- **Expected outcome:** every bar passes; at most one round of rewrites per language.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
