@@ -1113,3 +1113,6 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Intl–Babel test** — *added 2026-12-09* ([step 96](steps/languages.md)): a test that words every
   catalog message once by the page's code in the browser's engine and once by the Python, and
   requires the same text.
+- **Keyed parts** — *added 2026-12-10* ([step 96](steps/languages.md)): a study line in the
+  page's data as a catalog key for its bold name and a list of `[key, args]` parts, no sentence;
+  the page, or Python's `line_words`, words them in the reader's language.
