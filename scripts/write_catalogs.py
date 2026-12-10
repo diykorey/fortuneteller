@@ -145,11 +145,12 @@ FILLS = [
         {"numbers": [2, 5], "dates": [], "way": "none", "span": "none"},
     ),
     ("chart.percent", {"v": 50}, {"numbers": [50], "dates": [], "way": "none", "span": "none"}),
-    # Row 2b, the stats sub-page: a count's kind (evenings, guesses) may be read as any.
+    # Row 2b, the stats sub-page, filled from the ledger of 2026-12-09 (the news guesses' tally,
+    # the newest graded guess's facts, the one kind's record); a count's kind may be read as any.
     (
         "sub.lede",
-        {"right": 3, "wrong": 2, "open": 7},
-        {"numbers": [1, 2, 3, 7, 30, 60, 100, 100], "dates": [], "way": "none", "span": "*"},
+        {"right": 2, "wrong": 3, "open": 166},
+        {"numbers": [1, 2, 3, 30, 60, 100, 100, 166], "dates": [], "way": "none", "span": "*"},
     ),
     (
         "sub.move",
@@ -159,19 +160,19 @@ FILLS = [
     (
         "sub.meta",
         {
-            "first": "2026-11-23",
-            "last": "2026-12-21",
-            "market": "@plain.SPY / ES",
+            "first": "2026-11-29",
+            "last": "2026-12-04",
+            "market": "@plain.UNG",
             "way": "down",
-            "tag": "@sub.none",
-            "c": "low",
+            "tag": "@sub.tag:tag=season",
+            "c": "medium",
         },
-        {"numbers": [], "dates": ["2026-11-23", "2026-12-21"], "way": "down", "span": "none"},
+        {"numbers": [], "dates": ["2026-11-29", "2026-12-04"], "way": "down", "span": "none"},
     ),
     (
         "chart.of",
-        {"right": 41, "total": 77},
-        {"numbers": [41, 77], "dates": [], "way": "none", "span": "none"},
+        {"right": 0, "total": 1},
+        {"numbers": [0, 1], "dates": [], "way": "none", "span": "none"},
     ),
 ]
 FORM = """Each text below is a line from a {name} web page about markets. For each id, fill a form
@@ -196,7 +197,7 @@ def filled(lang: str, cat: dict[str, object]) -> list[str]:
         "const at = (iso) => new Date(iso + 'T00:00:00Z');\n"
         "const day = (iso) => at(iso).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });\n"
         "const month = (iso) => at(iso).toLocaleDateString(locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });\n"
-        "const arg = (v) => typeof v !== 'string' || !v.startsWith('@') ? v : v.startsWith('@day ') ? day(v.slice(5)) : v.startsWith('@month ') ? month(v.slice(7)) : say(v.slice(1));\n"
+        "const arg = (v) => typeof v !== 'string' || !v.startsWith('@') ? v : v.startsWith('@day ') ? day(v.slice(5)) : v.startsWith('@month ') ? month(v.slice(7)) : v.includes('=') ? say(v.slice(1, v.indexOf(':')), Object.fromEntries([v.slice(v.indexOf(':') + 1).split('=')])) : say(v.slice(1));\n"
         f"const fills = {json.dumps([[k, a] for k, a, _ in FILLS])};\n"
         "process.stdout.write(JSON.stringify(fills.map(([k, a]) => say(k, Object.fromEntries(Object.entries(a).map(([n, v]) => [n, arg(v)]))))));"
     )

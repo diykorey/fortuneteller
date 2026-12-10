@@ -6,6 +6,8 @@ folder, a fresh session each time. No native speaker read any of the eight.
 1. The inventory: 34 strings, and one link changed
 ==============================================================================
 
+34 keys start `sub.`; every catalog holds 266 keys, printed by
+uv run python -c "import json,glob; print({f: len(json.load(open(f))) for f in sorted(glob.glob('src/fortuneteller/catalog/*.json'))})"
 The sub-page's words, `sub.*`, written by Python with `say` (a port of the page's `format`)
 and `num` (Babel's number formats); `stats.links` in all nine now links `{stats}`, which the
 page fills with the reader's own sub-page. The guesses' own statement, reasoning and look back
@@ -55,8 +57,10 @@ sub.news: The news
 
 tests/test_languages.py::test_python_words_every_message_as_the_page_does: every key of all
 nine catalogs, each select's options, plurals at 0, 1, 2, 5, 21 and 1.5, a plain argument as a
-number and as a word: 3,168 messages; numbers 0, 0.25, 1.005, -0.35, 2.5, 24089.6, 12345.678,
-1234567 with no fixed digits, one and two, in all nine: 216. Differences: none.
+number and as a word: 3,798 messages (printed by `uv run pytest tests/test_languages.py
+-k python_words -s`: 3798 messages, 216 numbers, 0 differ); numbers 0, 0.25, 1.005, -0.35, 2.5, 24089.6, 12345.678,
+1234567 with no fixed digits, one and two, in all nine: 216. Differences: none. (A first
+count of 3,168 was taken before the 34 sub-page keys were added.)
 Found on the way and fixed: Babel caches a locale's number pattern, and setting its fixed
 digits on the cached object changed every later number (copied now); Babel lacks CLDR's
 minimum grouping digits, so Spanish and Italian grouped 1.234,5 where Intl writes 1234,5
@@ -71,7 +75,9 @@ message or number tested; it stays for dates, which the sub-page does not format
 scripts/stats_dump.py REPO OUT, with the code before (main bd2d513) and after, from main's
 ledger (248 rows; the page lists its 167 news guesses); the English page's text, 1,100 lines each, differs in three, the
 planned change: a graded guess's move, (24089.6 to 24129.5) now (24,089.6 to 24,129.5), as
-the main page writes it. The markup, its text set aside, is identical.
+the main page writes it. The markup, its text set aside, is identical. The diff: each page's
+text split at its tags into non-empty lines (1,100 each), compared by difflib.unified_diff;
+the markup compared with every text between tags removed.
 
 ==============================================================================
 4. Calls
@@ -82,6 +88,11 @@ rewrite for part 1: sub.lede in fr, de, es, nl, zh-Hans, uk and sub.lede, sub.ba
 then sub.lede in fr twice more; filled, nine languages, then the eight again after the form's
 amendment; check, the eight, then fr, de, nl, ja on the rewritten keys twice; rewrite for part 3,
 fr, de, nl, ja twice. No total is given: the script prints results, not its call count.
+Rounds of rewrites per language, all parts: it none; zh-Hans, uk one (part 1); es two (part 1,
+then part 2's re-run on the final strings, its lede read as up); de three (part 1, part 3 twice);
+nl three; ja three; fr five (part 1 three times, part 3 twice). After the first results review
+(2026-12-10): filled run again, the nine, on the final strings with the ledger's facts; es
+rewritten (sub.lede), then filled and check re-run for es on it.
 
 ==============================================================================
 5. Part 1, in code
@@ -98,68 +109,77 @@ all nine (the key test).
 6. Part 2, the templates filled
 ==============================================================================
 
-en: 16 of 16 read as filled (last run)
-fr: 16 of 16 read as filled (last run)
-de: 16 of 16 read as filled (last run)
-it: 16 of 16 read as filled (last run)
-es: 16 of 16 read as filled (last run)
-nl: 16 of 16 read as filled (last run)
-zh-Hans: 16 of 16 read as filled (last run)
-ja: 16 of 16 read as filled (last run)
-uk: 16 of 16 read as filled (last run)
+Last run, 2026-12-10, on the final strings, filled from the ledger of 2026-12-09: the news
+guesses' tally (2 came true, 3 did not, 166 open), a graded guess's move (COMP,
+24089.6 to 24129.5, the ledger's first row), the newest graded guess's facts (UNG down, 2026-11-29 to
+2026-12-04, season, medium), the one kind's record (momentum, 0 of 1).
+First pass of this run: 16 of 16 in all but es, 15 of 16: its lede said a kind "sube de
+nivel" (levels up), read as a way up; rewritten once; then es 16 of 16, part 1 clean, part 3
+the same.
 
-First run: 15 of 16 in all eight others: sub.move, written with an arrow (24.089,6 →
-24.129,5), was read as up, which the numbers are; the English "to" read as none. Amended
+en: 16 of 16 read as filled
+fr: 16 of 16 read as filled
+de: 16 of 16 read as filled
+it: 16 of 16 read as filled
+es: 16 of 16 read as filled
+nl: 16 of 16 read as filled
+zh-Hans: 16 of 16 read as filled
+ja: 16 of 16 read as filled
+uk: 16 of 16 read as filled
+
+Earlier runs, on sample facts and before part 3's rewrites: 15 of 16 in all eight others,
+sub.move written with an arrow read as up; after the form's amendment 16 of 16. Amended
 2026-12-09, after the run: the move's way may be read either way.
+
 The filled texts, last run:
 
 fr:
-  Voici toutes les prévisions de FortuneTeller, chacune avec son raisonnement, sa note (attribuée dès que sa date d'échéance est passée) et notre propre retour sur ce qui s'est passé. Pour l'instant, 3 se sont réalisées, 2 ne se sont pas réalisées et 7 sont encore en attente. Les prévisions faites le même soir ont tendance à aller dans le même sens : elles ne sont pas indépendantes. C'est pourquoi chaque type de raisonnement est jugé soirée par soirée, et non prévision par prévision. Chaque soirée pèse autant que les autres, quel que soit le nombre de prévisions faites ce soir-là, et elle est jugée réussie si la plupart de ses prévisions se sont réalisées. Un type de raisonnement est promu lorsqu'il remplit toutes ces conditions : il compte 30 soirées, au moins 60 de ces soirées sur 100 ont été majoritairement réussies, et la probabilité qu'un simple lancer de pièce obtienne un aussi bon résultat est inférieure à 1 sur 100. Ce site est fait pour s'amuser : il ne s'agit pas d'un conseil financier.
+  Voici toutes les prévisions de FortuneTeller, chacune avec son raisonnement, sa note (attribuée dès que sa date d'échéance est passée) et notre propre retour sur ce qui s'est passé. Pour l'instant, 2 se sont réalisées, 3 ne se sont pas réalisées et 166 sont encore en attente. Les prévisions faites le même soir ont tendance à aller dans le même sens : elles ne sont pas indépendantes. C'est pourquoi chaque type de raisonnement est jugé soirée par soirée, et non prévision par prévision. Chaque soirée pèse autant que les autres, quel que soit le nombre de prévisions faites ce soir-là, et elle est jugée réussie si la plupart de ses prévisions se sont réalisées. Un type de raisonnement est promu lorsqu'il remplit toutes ces conditions : il compte 30 soirées, au moins 60 de ces soirées sur 100 ont été majoritairement réussies, et la probabilité qu'un simple lancer de pièce obtienne un aussi bon résultat est inférieure à 1 sur 100. Ce site est fait pour s'amuser : il ne s'agit pas d'un conseil financier.
   24 089,6 → 24 129,5
-  Du 2026-11-23 au 2026-12-21 · la Bourse américaine en baisse · (aucun) · confiance faible
-  41 sur 77
+  Du 2026-11-29 au 2026-12-04 · le prix du gaz naturel aux États-Unis en baisse · saisonnalité · confiance moyenne
+  0 sur 1
 
 de:
-  Hier steht jeder Tipp, den der Wahrsager je abgegeben hat – mit Begründung, mit Bewertung (sobald das Enddatum vorbei ist) und mit seinem eigenen Rückblick darauf. Bisher: 3 eingetroffen, 2 nicht eingetroffen, 7 noch offen. Tipps vom selben Abend gehen oft gemeinsam in dieselbe Richtung, sie sind also nicht unabhängig voneinander. Deshalb wird jede Art von Begründung nach Abenden bewertet, nicht nach Tipps: Jeder Abend zählt nur als Ganzes und gilt als richtig, wenn die meisten Tipps dieses Abends eingetroffen sind. Begründungsarten gelten erst als bewährt, wenn sie 30 Abende gesammelt haben, von je 100 dieser Abende mindestens 60 überwiegend richtig waren und die Chance, per Münzwurf genauso gut abzuschneiden, unter 1 zu 100 liegt. Das Ganze ist nur zum Spaß gedacht und keine Finanzberatung.
+  Hier steht jeder Tipp, den der Wahrsager je abgegeben hat – mit Begründung, mit Bewertung (sobald das Enddatum vorbei ist) und mit seinem eigenen Rückblick darauf. Bisher: 2 eingetroffen, 3 nicht eingetroffen, 166 noch offen. Tipps vom selben Abend gehen oft gemeinsam in dieselbe Richtung, sie sind also nicht unabhängig voneinander. Deshalb wird jede Art von Begründung nach Abenden bewertet, nicht nach Tipps: Jeder Abend zählt nur als Ganzes und gilt als richtig, wenn die meisten Tipps dieses Abends eingetroffen sind. Begründungsarten gelten erst als bewährt, wenn sie 30 Abende gesammelt haben, von je 100 dieser Abende mindestens 60 überwiegend richtig waren und die Chance, per Münzwurf genauso gut abzuschneiden, unter 1 zu 100 liegt. Das Ganze ist nur zum Spaß gedacht und keine Finanzberatung.
   24.089,6 → 24.129,5
-  2026-11-23 – 2026-12-21 · der US-Aktienmarkt fällt · (keine) · niedrige Sicherheit
-  41 von 77
+  2026-11-29 – 2026-12-04 · der Erdgaspreis in den USA fällt · Jahreszeit · mittlere Sicherheit
+  0 von 1
 
 it:
-  Qui trovi tutte le previsioni fatte dall'indovino, ognuna con il suo ragionamento, il suo esito (assegnato quando la previsione arriva a scadenza) e il commento dell'indovino a posteriori. Finora: 3 avverate, 2 non avverate, 7 ancora aperte. Le previsioni fatte nella stessa sera tendono ad andare di pari passo, quindi ogni tipo di ragionamento viene giudicato sera per sera, non previsione per previsione. Ogni sera conta una volta sola, e conta come giusta se la maggior parte delle sue previsioni si è avverata. Un tipo di ragionamento viene promosso solo se ha alle spalle 30 sere, se almeno 60 sere su 100 sono state per lo più giuste e se la probabilità di fare altrettanto bene lanciando una moneta è inferiore a 1 su 100. È solo un gioco, non una consulenza finanziaria.
+  Qui trovi tutte le previsioni fatte dall'indovino, ognuna con il suo ragionamento, il suo esito (assegnato quando la previsione arriva a scadenza) e il commento dell'indovino a posteriori. Finora: 2 avverate, 3 non avverate, 166 ancora aperte. Le previsioni fatte nella stessa sera tendono ad andare di pari passo, quindi ogni tipo di ragionamento viene giudicato sera per sera, non previsione per previsione. Ogni sera conta una volta sola, e conta come giusta se la maggior parte delle sue previsioni si è avverata. Un tipo di ragionamento viene promosso solo se ha alle spalle 30 sere, se almeno 60 sere su 100 sono state per lo più giuste e se la probabilità di fare altrettanto bene lanciando una moneta è inferiore a 1 su 100. È solo un gioco, non una consulenza finanziaria.
   da 24.089,6 a 24.129,5
-  2026-11-23 – 2026-12-21 · la Borsa americana nel suo complesso in ribasso · (niente) · fiducia bassa
-  41 su 77
+  2026-11-29 – 2026-12-04 · il prezzo del gas naturale negli Stati Uniti in ribasso · stagionalità · fiducia media
+  0 su 1
 
 es:
-  Aquí verás todas las predicciones que ha hecho el adivino, cada una con su razonamiento, su calificación (que se pone cuando pasa su fecha límite) y lo que el propio adivino opina al repasarla. Hasta ahora: 3 acertadas, 2 falladas y 7 todavía pendientes. Las predicciones hechas la misma noche suelen moverse juntas, así que cada tipo de razonamiento se juzga por noches y no por predicciones sueltas. Cada noche cuenta lo mismo, tenga las predicciones que tenga, y se da por acertada si la mayoría de sus predicciones se cumplieron. Cada tipo de razonamiento sube de nivel solo si cumple todo esto: suma 30 noches; al menos 60 de cada 100 de esas noches fueron acertadas en su mayoría; y la probabilidad de que tirar la moneda al aire diera un resultado igual de bueno es menor de 1 entre 100. Es solo para divertirse, no es asesoramiento financiero.
+  Aquí tienes todas las predicciones del adivino, con su razonamiento, su nota (que se pone cuando llega su fecha límite) y lo que el propio adivino opina al revisarlas después. Balance hasta hoy: 2 con acierto, 3 sin acierto y 166 aún por corregir. Las predicciones hechas la misma noche suelen ir de la mano, así que cada tipo de razonamiento se juzga por noches y no por predicciones sueltas. Cada noche cuenta lo mismo, tenga las predicciones que tenga, y se da por buena si se cumplió la mayoría de ellas. Un tipo de razonamiento pasa a considerarse fiable solo si cumple todo esto: tiene 30 noches; en al menos 60 de cada 100 de esas noches acertó la mayoría de sus predicciones; y la probabilidad de lograr lo mismo jugando a cara o cruz es menor de 1 entre 100. Es solo para divertirse: no es asesoramiento financiero.
   24.089,6 → 24.129,5
-  2026-11-23 – 2026-12-21 · la bolsa de EE. UU. en su conjunto a la baja · (nada) · confianza baja
-  41 de 77
+  2026-11-29 – 2026-12-04 · el precio del gas natural en EE. UU. a la baja · estacionalidad · confianza media
+  0 de 1
 
 nl:
-  Hier zie je elke voorspelling die de waarzegger heeft gedaan, met de redenering erachter, het oordeel (zodra de einddatum voorbij is) en de eigen terugblik van de waarzegger. Tot nu toe: 3 uitgekomen, 2 niet uitgekomen en 7 nog open. Voorspellingen van dezelfde avond hangen vaak samen, dus we beoordelen elke soort redenering per avond en niet per voorspelling. Elke avond telt als geheel mee en geldt als goed als de meeste voorspellingen van die avond zijn uitgekomen. Elke soort redenering promoveert pas als die 30 avonden heeft, als minstens 60 op de 100 van die avonden grotendeels goed waren, en als de kans kleiner is dan 1 op 100 dat je met kop of munt net zo goed zou scoren. Dit is voor de lol en geen financieel advies.
+  Hier zie je elke voorspelling die de waarzegger heeft gedaan, met de redenering erachter, het oordeel (zodra de einddatum voorbij is) en de eigen terugblik van de waarzegger. Tot nu toe: 2 uitgekomen, 3 niet uitgekomen en 166 nog open. Voorspellingen van dezelfde avond hangen vaak samen, dus we beoordelen elke soort redenering per avond en niet per voorspelling. Elke avond telt als geheel mee en geldt als goed als de meeste voorspellingen van die avond zijn uitgekomen. Elke soort redenering promoveert pas als die 30 avonden heeft, als minstens 60 op de 100 van die avonden grotendeels goed waren, en als de kans kleiner is dan 1 op 100 dat je met kop of munt net zo goed zou scoren. Dit is voor de lol en geen financieel advies.
   van 24.089,6 naar 24.129,5
-  2026-11-23 – 2026-12-21 · de Amerikaanse aandelenmarkt omlaag · (geen) · lage zekerheid
-  41 van 77
+  2026-11-29 – 2026-12-04 · de gasprijs in de VS omlaag · seizoen · gemiddelde zekerheid
+  0 van 1
 
 zh-Hans:
-  这里列出算命师做过的所有预测，每条都附有理由、评分（预测到期后才会评分），以及算命师自己的回顾。目前共有 3 个已应验、2 个未应验、7 个尚未评分（还没到期）。同个晚上做出的预测往往涨跌相随，并不各自独立，所以每类理由按晚上来评判，而不是逐个预测来算。同个晚上的预测合并计算：当晚多数预测应验，这个晚上就算猜对。某类理由要晋级，必须同时满足：已累计 30 个晚上；每 100 个晚上中至少有 60 个晚上多数猜对；靠抛硬币取得同样成绩的可能性低于 100 次里 1 次。本页面仅供娱乐，不构成投资建议。
+  这里列出算命师做过的所有预测，每条都附有理由、评分（预测到期后才会评分），以及算命师自己的回顾。目前共有 2 个已应验、3 个未应验、166 个尚未评分（还没到期）。同个晚上做出的预测往往涨跌相随，并不各自独立，所以每类理由按晚上来评判，而不是逐个预测来算。同个晚上的预测合并计算：当晚多数预测应验，这个晚上就算猜对。某类理由要晋级，必须同时满足：已累计 30 个晚上；每 100 个晚上中至少有 60 个晚上多数猜对；靠抛硬币取得同样成绩的可能性低于 100 次里 1 次。本页面仅供娱乐，不构成投资建议。
   24,089.6 → 24,129.5
-  2026-11-23 – 2026-12-21 · 美国股市整体下跌 · （无） · 把握低
-  41/77
+  2026-11-29 – 2026-12-04 · 美国天然气价格下跌 · 季节规律 · 把握中等
+  0/1
 
 ja:
-  このページでは、占い師がこれまでに出したすべての予想を、その理由、判定（期限を過ぎたあとに付けます）、占い師自身の振り返りとあわせて掲載しています。現在、3件が的中、2件が外れ、7件が判定待ちです。同じ晩に出した予想は似た動きをしやすく、それぞれ無関係とはいえません。そのため、理由の種類ごとの成績は、予想ごとではなく晩ごとに数えます。各晩はまとめて一度だけ数え、その晩の予想の大半が当たっていれば「当たりの晩」とします。ある種類の理由が格上げされるのは、次の条件をすべて満たしたときです。記録が30晩分あること。そのうち100晩あたり60晩以上が「当たりの晩」であること。コインを投げて決めた場合に同じくらいの成績が出る確率が、100回に1回未満であること。このページはあくまでお楽しみ用で、投資の助言ではありません。
+  このページでは、占い師がこれまでに出したすべての予想を、その理由、判定（期限を過ぎたあとに付けます）、占い師自身の振り返りとあわせて掲載しています。現在、2件が的中、3件が外れ、166件が判定待ちです。同じ晩に出した予想は似た動きをしやすく、それぞれ無関係とはいえません。そのため、理由の種類ごとの成績は、予想ごとではなく晩ごとに数えます。各晩はまとめて一度だけ数え、その晩の予想の大半が当たっていれば「当たりの晩」とします。ある種類の理由が格上げされるのは、次の条件をすべて満たしたときです。記録が30晩分あること。そのうち100晩あたり60晩以上が「当たりの晩」であること。コインを投げて決めた場合に同じくらいの成績が出る確率が、100回に1回未満であること。このページはあくまでお楽しみ用で、投資の助言ではありません。
   24,089.6 → 24,129.5
-  2026-11-23〜2026-12-21 · 米国株全体 下落 · （なし） · 自信度：低
-  41/77
+  2026-11-29〜2026-12-04 · 米国の天然ガス価格 下落 · 季節性 · 自信度：中
+  0/1
 
 uk:
-  Тут зібрано всі прогнози віщуна: до кожного є пояснення, оцінка (її ставимо, коли минає кінцева дата прогнозу) і власний погляд віщуна на те, що вийшло. Наразі 3 — справдилися, 2 — ні, 7 — ще чекають на перевірку. Прогнози, зроблені того самого вечора, зазвичай справджуються або не справджуються разом, тому кожен тип пояснення ми оцінюємо за вечорами, а не за окремими прогнозами. Кожен вечір рахується лише раз і вважається вдалим, якщо більшість його прогнозів справдилися. Тип пояснення вважаємо перевіреним, лише коли за ним набралося 30 вечорів, щонайменше 60 зі 100 із них були здебільшого вдалими, а шанс досягти такого самого результату, просто підкидаючи монетку, менший за 1 зі 100. Усе це — для розваги, а не фінансова порада.
+  Тут зібрано всі прогнози віщуна: до кожного є пояснення, оцінка (її ставимо, коли минає кінцева дата прогнозу) і власний погляд віщуна на те, що вийшло. Наразі 2 — справдилися, 3 — ні, 166 — ще чекають на перевірку. Прогнози, зроблені того самого вечора, зазвичай справджуються або не справджуються разом, тому кожен тип пояснення ми оцінюємо за вечорами, а не за окремими прогнозами. Кожен вечір рахується лише раз і вважається вдалим, якщо більшість його прогнозів справдилися. Тип пояснення вважаємо перевіреним, лише коли за ним набралося 30 вечорів, щонайменше 60 зі 100 із них були здебільшого вдалими, а шанс досягти такого самого результату, просто підкидаючи монетку, менший за 1 зі 100. Усе це — для розваги, а не фінансова порада.
   24 089,6 → 24 129,5
-  2026-11-23 – 2026-12-21 · фондовий ринок США загалом вниз · (немає) · низька впевненість
-  41 з 77
+  2026-11-29 – 2026-12-04 · ціна природного газу в США вниз · сезонність · середня впевненість
+  0 з 1
 
 ==============================================================================
 7. Part 3, by pass
@@ -186,7 +206,6 @@ pass strings they had passed in an earlier one.
 8. The strings, as merged
 ==============================================================================
 
-
 sub.title
   fr: Nos prévisions : le bilan
   de: Unsere Prognosen – die Bilanz
@@ -211,7 +230,7 @@ sub.lede
   fr: Voici toutes les prévisions de FortuneTeller, chacune avec son raisonnement, sa note (attribuée dès que sa date d'échéance est passée) et notre propre retour sur ce qui s'est passé. Pour l'instant, {right} se sont réalisées, {wrong} ne se sont pas réalisées et {open} sont encore en attente. Les prévisions faites le même soir ont tendance à aller dans le même sens : elles ne sont pas indépendantes. C'est pourquoi chaque type de raisonnement est jugé soirée par soirée, et non prévision par prévision. Chaque soirée pèse autant que les autres, quel que soit le nombre de prévisions faites ce soir-là, et elle est jugée réussie si la plupart de ses prévisions se sont réalisées. Un type de raisonnement est promu lorsqu'il remplit toutes ces conditions : il compte 30 soirées, au moins 60 de ces soirées sur 100 ont été majoritairement réussies, et la probabilité qu'un simple lancer de pièce obtienne un aussi bon résultat est inférieure à 1 sur 100. Ce site est fait pour s'amuser : il ne s'agit pas d'un conseil financier.
   de: Hier steht jeder Tipp, den der Wahrsager je abgegeben hat – mit Begründung, mit Bewertung (sobald das Enddatum vorbei ist) und mit seinem eigenen Rückblick darauf. Bisher: {right} eingetroffen, {wrong} nicht eingetroffen, {open} noch offen. Tipps vom selben Abend gehen oft gemeinsam in dieselbe Richtung, sie sind also nicht unabhängig voneinander. Deshalb wird jede Art von Begründung nach Abenden bewertet, nicht nach Tipps: Jeder Abend zählt nur als Ganzes und gilt als richtig, wenn die meisten Tipps dieses Abends eingetroffen sind. Begründungsarten gelten erst als bewährt, wenn sie 30 Abende gesammelt haben, von je 100 dieser Abende mindestens 60 überwiegend richtig waren und die Chance, per Münzwurf genauso gut abzuschneiden, unter 1 zu 100 liegt. Das Ganze ist nur zum Spaß gedacht und keine Finanzberatung.
   it: Qui trovi tutte le previsioni fatte dall'indovino, ognuna con il suo ragionamento, il suo esito (assegnato quando la previsione arriva a scadenza) e il commento dell'indovino a posteriori. Finora: {right} avverate, {wrong} non avverate, {open} ancora aperte. Le previsioni fatte nella stessa sera tendono ad andare di pari passo, quindi ogni tipo di ragionamento viene giudicato sera per sera, non previsione per previsione. Ogni sera conta una volta sola, e conta come giusta se la maggior parte delle sue previsioni si è avverata. Un tipo di ragionamento viene promosso solo se ha alle spalle 30 sere, se almeno 60 sere su 100 sono state per lo più giuste e se la probabilità di fare altrettanto bene lanciando una moneta è inferiore a 1 su 100. È solo un gioco, non una consulenza finanziaria.
-  es: Aquí verás todas las predicciones que ha hecho el adivino, cada una con su razonamiento, su calificación (que se pone cuando pasa su fecha límite) y lo que el propio adivino opina al repasarla. Hasta ahora: {right} acertadas, {wrong} falladas y {open} todavía pendientes. Las predicciones hechas la misma noche suelen moverse juntas, así que cada tipo de razonamiento se juzga por noches y no por predicciones sueltas. Cada noche cuenta lo mismo, tenga las predicciones que tenga, y se da por acertada si la mayoría de sus predicciones se cumplieron. Cada tipo de razonamiento sube de nivel solo si cumple todo esto: suma 30 noches; al menos 60 de cada 100 de esas noches fueron acertadas en su mayoría; y la probabilidad de que tirar la moneda al aire diera un resultado igual de bueno es menor de 1 entre 100. Es solo para divertirse, no es asesoramiento financiero.
+  es: Aquí tienes todas las predicciones del adivino, con su razonamiento, su nota (que se pone cuando llega su fecha límite) y lo que el propio adivino opina al revisarlas después. Balance hasta hoy: {right} con acierto, {wrong} sin acierto y {open} aún por corregir. Las predicciones hechas la misma noche suelen ir de la mano, así que cada tipo de razonamiento se juzga por noches y no por predicciones sueltas. Cada noche cuenta lo mismo, tenga las predicciones que tenga, y se da por buena si se cumplió la mayoría de ellas. Un tipo de razonamiento pasa a considerarse fiable solo si cumple todo esto: tiene 30 noches; en al menos 60 de cada 100 de esas noches acertó la mayoría de sus predicciones; y la probabilidad de lograr lo mismo jugando a cara o cruz es menor de 1 entre 100. Es solo para divertirse: no es asesoramiento financiero.
   nl: Hier zie je elke voorspelling die de waarzegger heeft gedaan, met de redenering erachter, het oordeel (zodra de einddatum voorbij is) en de eigen terugblik van de waarzegger. Tot nu toe: {right} uitgekomen, {wrong} niet uitgekomen en {open} nog open. Voorspellingen van dezelfde avond hangen vaak samen, dus we beoordelen elke soort redenering per avond en niet per voorspelling. Elke avond telt als geheel mee en geldt als goed als de meeste voorspellingen van die avond zijn uitgekomen. Elke soort redenering promoveert pas als die 30 avonden heeft, als minstens 60 op de 100 van die avonden grotendeels goed waren, en als de kans kleiner is dan 1 op 100 dat je met kop of munt net zo goed zou scoren. Dit is voor de lol en geen financieel advies.
   zh-Hans: 这里列出算命师做过的所有预测，每条都附有理由、评分（预测到期后才会评分），以及算命师自己的回顾。目前共有 {right} 个已应验、{wrong} 个未应验、{open} 个尚未评分（还没到期）。同个晚上做出的预测往往涨跌相随，并不各自独立，所以每类理由按晚上来评判，而不是逐个预测来算。同个晚上的预测合并计算：当晚多数预测应验，这个晚上就算猜对。某类理由要晋级，必须同时满足：已累计 30 个晚上；每 100 个晚上中至少有 60 个晚上多数猜对；靠抛硬币取得同样成绩的可能性低于 100 次里 1 次。本页面仅供娱乐，不构成投资建议。
   ja: このページでは、占い師がこれまでに出したすべての予想を、その理由、判定（期限を過ぎたあとに付けます）、占い師自身の振り返りとあわせて掲載しています。現在、{right}件が的中、{wrong}件が外れ、{open}件が判定待ちです。同じ晩に出した予想は似た動きをしやすく、それぞれ無関係とはいえません。そのため、理由の種類ごとの成績は、予想ごとではなく晩ごとに数えます。各晩はまとめて一度だけ数え、その晩の予想の大半が当たっていれば「当たりの晩」とします。ある種類の理由が格上げされるのは、次の条件をすべて満たしたときです。記録が30晩分あること。そのうち100晩あたり60晩以上が「当たりの晩」であること。コインを投げて決めた場合に同じくらいの成績が出る確率が、100回に1回未満であること。このページはあくまでお楽しみ用で、投資の助言ではありません。
@@ -535,4 +554,5 @@ uv run pytest: 1,441 passed, 2 skipped (locally); ruff and mypy pass. New:
 test_python_words_every_message_as_the_page_does; test_the_stats_page_is_written_in_each_
 language_at_its_own_address; test_every_value_of_a_closed_list_has_its_words;
 test_a_stats_page_in_another_language_holds_no_english_word (shown to fail with one German
-string removed); test_each_stats_page_fits_the_width (390 and 1280 px, all nine).
+string removed); test_each_stats_page_fits_the_width (390, 720 and 1280 px, light and dark,
+all nine; dark checked by the page's background colour).
