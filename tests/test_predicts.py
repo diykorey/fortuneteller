@@ -974,7 +974,7 @@ def test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll(
     )
     assert "5 In all" not in stats and "3 Came true" not in stats
     assert stats.count("Too early to tell") == 2
-    assert dom.count("<svg") == 4
+    assert dom.count("<svg") == 4 + 1  # the charts and the mark beside the title (step 97)
     scroll, inner, _ = _numbers(dom)
     assert scroll <= inner
 

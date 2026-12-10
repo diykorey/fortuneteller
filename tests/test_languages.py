@@ -152,6 +152,7 @@ def test_no_words_are_left_in_the_page_outside_the_catalogs() -> None:
     end = page.index("</section>\n  </section>", start)
     markup = page[: page.index('<script id="data"')]
     markup = re.sub(r"<style>.*?</style>", "", markup[:start] + markup[end:], flags=re.S)
+    markup = markup.replace("__LOGO__", "")  # the mark, filled in as an unlabelled drawing (step 97)
     script = page[page.index("<script>\n", page.index('<script id="data"')) :]
     script = re.sub(r"(^|\s)//.*$", "", script, flags=re.M)
 
@@ -502,7 +503,7 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int, dark: bool) 
     title = re.search(r"<title>([^<]*)</title>", dom)
     assert path.is_file() and title is not None
     *sizes, background = title.group(1).split()
-    assert (background == "rgb(17,19,24)") is dark
+    assert (background == "rgb(18,18,18)") is dark
     pairs = [p.split("/") for p in sizes]
     assert len(pairs) == len(cli.LANGUAGES)
     assert [code for code, (s, c) in zip(cli.LANGUAGES, pairs) if int(s) > int(c)] == []
