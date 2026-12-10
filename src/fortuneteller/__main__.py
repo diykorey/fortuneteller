@@ -4143,7 +4143,9 @@ def logo() -> str:
     """Step 97's mark, inline in the text colour; the page's title beside it names the site."""
     svg = files("fortuneteller").joinpath("logo.svg").read_text().strip()
     svg = re.sub(r"<title>.*?</title>", "", svg)
-    return svg.replace('role="img" aria-label="FortuneTeller"', 'aria-hidden="true" focusable="false"')
+    return svg.replace(
+        'role="img" aria-label="FortuneTeller"', 'aria-hidden="true" focusable="false"'
+    )
 
 
 def write_page_files(folder: Path) -> None:
@@ -4151,7 +4153,9 @@ def write_page_files(folder: Path) -> None:
     (folder / "fonts").mkdir(parents=True, exist_ok=True)
     for font in files("fortuneteller").joinpath("fonts").iterdir():
         (folder / "fonts" / font.name).write_bytes(font.read_bytes())
-    (folder / "favicon.svg").write_bytes(files("fortuneteller").joinpath("favicon.svg").read_bytes())
+    (folder / "favicon.svg").write_bytes(
+        files("fortuneteller").joinpath("favicon.svg").read_bytes()
+    )
 
 
 # Step 80 (docs/steps/new-page.md): each market's region, the page's top row of chips. A market

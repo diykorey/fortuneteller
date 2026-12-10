@@ -89,6 +89,10 @@ turn; hover and focus are not tested.
   and says why. It must pick the after at both; if it picks the before at either, its reasons are
   acted on and it is asked once more, and a second *before* fails the bar. The owner approves the
   after screenshots before the pull request merges.
+  *Amended 2026-12-10, by the owner, after the bar was missed (both readers picked the before):*
+  the cards get back a very light ground (`#fafafa`, dark `#1c1c1c`), with every text on it held
+  to the same contrast bar; the bar stays missed, a third fresh reader is asked for information
+  only, and the owner's approval of the screenshots decides the merge.
 - **Expected outcome:** the contrast test fails on today's page on at least the guess label, the
   accent and the up and down badges, and passes after; the fonts land at 250 to 400 KB; one CI
   round trip for fonts (CI's fonts are wider than the laptop's: step 96's Ukrainian tabs fitted on
@@ -139,3 +143,25 @@ leave the page half in one style.
   `tests/test_predicts.py` (the fonts-load, no-other-host, contrast, size, line and weight tests,
   on the page and the stats sub-page); step 96's 13 px phone-tab rule replaced by the scrolling
   tab row.
+
+## Results
+
+Built 2026-12-10; the evidence, with every command, is in [page-restyle.txt](page-restyle.txt).
+
+**In plain words:** the page now reads in two free typefaces from the site itself, every word at
+7:1 contrast or better in light and dark, nothing under 15 px and no line too long, in all nine
+languages. Two fresh readers still preferred the old page, mainly for its tinted cards; the cards
+got back a very light ground, and a third reader preferred the new page at both widths, but that
+round counts for information only: the people bar is missed.
+
+| Bar | Result | Verdict |
+| --- | --- | --- |
+| The fonts load | Source Serif 4 and Source Sans 3 `loaded` and rendered, English and Ukrainian | Met |
+| No other host | none on the page or the stats sub-page but the counter | Met |
+| Contrast, size, line | 0 findings in 72 renders (9 languages, page and stats, 390 and 1280 px, light and dark), against 172 contrast, 4,188 small and 1,250 wide in today's page's 16 English and Ukrainian renders | Met |
+| Font weight | 134,812 bytes in four files, each `font-display: swap` | Met (the expected 250 to 400 KB missed: the subsets are smaller) |
+| Width check, English unchanged | the full suite passes | Met |
+| Read by people | the before picked at both widths in round 1, and again in round 2 | **Missed** (amended 2026-12-10: the owner's approval decides) |
+
+The contrast test failed on today's page as expected (the accent 5.7:1, the guess label 4.21:1);
+the up and down badges could not be shown failing, as today's data holds none.
