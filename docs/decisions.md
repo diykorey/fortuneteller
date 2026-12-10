@@ -11,6 +11,15 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-10: Step 96's row 3 split in two
+
+**What:** row 3 of step 96 goes in two pull requests: 3a, the ten study sections' own words, all
+static prose, into the catalogs and eight more languages; 3b, the food basket, USDA and sayings
+lines, which the Python writes in English today, as facts and keys worded by the page. **Why:**
+the two are different work: 3a is about 23 KB of prose with hand-written numbers, 3b reworks
+`basket_words` and its country forms as row 2a reworked the cards; the same split was made for
+row 2. **Retires:** row 3 as one pull request. **Where:** [step 96](steps/languages.md).
+
 ## 2026-12-10: The restyled cards keep a light ground, by the owner
 
 **What:** step 97's cards get back a very light ground (`#fafafa`, dark `#1c1c1c`) under the

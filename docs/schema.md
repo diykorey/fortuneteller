@@ -606,6 +606,11 @@ values as `effect_size_seed.direction` and `effect_size_seed.reaction_half_life`
   `PLAIN_MARKETS`; `stated.`, a stated forecast's outcome and note; `kind.<key>` and
   `kind.<key>.words`, the Stats tab's kinds by their keys in `KINDS` (`news`, `grounded`,
   `long_run`, `food`, `report_day`); `chart.`, the day-by-day charts.
+  *Amended 2026-12-10* (row 3a): `study.<id>.<part>`, the Studies tab's own words, HTML kept,
+  `<id>` a study section's id (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`,
+  `depumptoday`, `depump`, `ofgem`, `basket`, with `basket.<country>` and `basket.usda`), `<part>`
+  `title`, `hint` (`hint2` the second), `said` (the findings' list items) or `head1`…`head4` (the
+  German pump table's column heads).
 
 **The page's data block, row 2a's parts** (*added 2026-12-09*): facts and keys, never a sentence.
 A stated forecast carries `shape` (`news`, after news; `run`, a market's next span; `home`, home

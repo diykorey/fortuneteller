@@ -13,6 +13,7 @@ import pytest
 import fortuneteller.__main__ as cli
 
 PAGE = Path(cli.__file__).parent / "predicts.html"
+CATALOG = Path(cli.__file__).parent / "catalog"
 # Values the script compares with data, never shows: grades and marks from the ledger, market and
 # kind keys, time zones, link and CSS words. The basket prefixes and the kind's name are data the
 # Python still writes in English (row 2).
@@ -35,6 +36,19 @@ NOT_SHOWN = {
 # Strings whose English gives a fixed count of the page's own parts in words ("the two kinds"), not
 # a fact from data, so its versions may too: the two kinds, the two charts.
 IN_WORDS = {"how.scored", "kind.report_day.words", "chart.intro"}
+# Row 3a: a study's English writes some counts in words ("twelve cases", "eight meetings"); each
+# study string that does may do so in every language, its digits still matched.
+IN_WORDS |= {
+    key
+    for key, message in json.loads((CATALOG / "en.json").read_text()).items()
+    if key.startswith("study.")
+    and re.search(
+        r"\b("
+        + "|".join(json.loads((CATALOG / "en.json").read_text())["check.number_words"])
+        + r")\b",
+        re.sub(r"<[^>]+>", "", str(message)).lower(),
+    )
+}
 
 
 def _arguments(message: str) -> list[str]:
@@ -97,7 +111,12 @@ def _tags(message: str) -> list[str]:
 
 
 def _digits(message: str) -> list[str]:
-    return sorted(re.findall(r"\d+", re.sub(r"<[^>]+>|\{[^{}]*\}", "", message)))
+    """The numbers written in digits, a thousands separator of any language joined (7,755, 7.755,
+    7 755 and 7755 alike) and a Chinese or Japanese month (11月, 10〜12月), a month's name elsewhere, left
+    out (row 3a)."""
+    text = re.sub(r"<[^>]+>|\{[^{}]*\}", "", message)
+    text = re.sub(r"(?<=\d)[,.\u00a0\u202f\u2009 ](?=\d{3}(?!\d))", "", text)
+    return sorted(re.findall(r"\d+", re.sub(r"\d+(?=(?:\s*[〜~～\-–]\s*\d+)?\s*月)", "", text)))
 
 
 def test_every_language_has_every_key_with_the_same_placeholders_tags_and_digits() -> None:
@@ -146,12 +165,10 @@ class _Text(HTMLParser):
 
 
 def test_no_words_are_left_in_the_page_outside_the_catalogs() -> None:
-    # given the page, its study sections set aside (row 3)
+    # given the page, its study sections included (row 3a)
     page = PAGE.read_text()
-    start = page.index('<section id="sayings"')
-    end = page.index("</section>\n  </section>", start)
     markup = page[: page.index('<script id="data"')]
-    markup = re.sub(r"<style>.*?</style>", "", markup[:start] + markup[end:], flags=re.S)
+    markup = re.sub(r"<style>.*?</style>", "", markup, flags=re.S)
     markup = markup.replace(
         "__LOGO__", ""
     )  # the mark, filled in as an unlabelled drawing (step 97)

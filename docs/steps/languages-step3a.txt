@@ -1,0 +1,260 @@
+Step 96, row 3a, the studies' own words: evidence (docs/steps/languages.md). Run 2026-12-10.
+Every model call below is the Subscription LLM through _run_model(web=False): no tools, an empty
+folder, a fresh session each time. No native speaker read any of the eight.
+
+==============================================================================
+1. The inventory: 52 strings, all static
+==============================================================================
+
+The ten study sections in predicts.html were all static markup, every number written by hand;
+none is refreshed by code. The lines the Python writes into them (the food basket, the USDA
+lines, the sayings) are row 3b's and stay English here; the German pump section's table heads and
+its source line are among the 52 (study.depumptoday.head1 to head4, study.depumptoday.hint2); its
+words built from the day's read (pump.read, pump.bulletin) were already catalog keys (row 1).
+The count: uv run python scripts/studies_compare.py --count prints "52 study strings". The 52 strings moved verbatim
+into catalog/en.json as study.<id>.<part>, each element's whitespace collapsed to one space;
+the markup keeps the element with data-t-html (data-t for a plain heading).
+
+study.basket.canada.hint: 655 characters
+study.basket.canada.title: 6 characters
+study.basket.china.hint: 542 characters
+study.basket.china.hint2: 339 characters
+study.basket.china.title: 5 characters
+study.basket.germany.hint: 562 characters
+study.basket.germany.hint2: 248 characters
+study.basket.germany.title: 7 characters
+study.basket.hint: 113 characters
+study.basket.hint2: 357 characters
+study.basket.switzerland.hint: 668 characters
+study.basket.switzerland.hint2: 230 characters
+study.basket.switzerland.title: 11 characters
+study.basket.title: 15 characters
+study.basket.uk.hint: 227 characters
+study.basket.uk.hint2: 481 characters
+study.basket.uk.title: 14 characters
+study.basket.us.hint: 152 characters
+study.basket.us.title: 13 characters
+study.basket.usda.hint: 453 characters
+study.basket.usda.hint2: 641 characters
+study.basket.usda.title: 24 characters
+study.depump.hint: 578 characters
+study.depump.said: 874 characters
+study.depump.title: 30 characters
+study.depumptoday.head1: 18 characters
+study.depumptoday.head2: 8 characters
+study.depumptoday.head3: 9 characters
+study.depumptoday.head4: 6 characters
+study.depumptoday.hint: 533 characters
+study.depumptoday.hint2: 197 characters
+study.depumptoday.title: 24 characters
+study.layoffs.hint: 749 characters
+study.layoffs.said: 863 characters
+study.layoffs.title: 30 characters
+study.mortgage.hint: 430 characters
+study.mortgage.said: 636 characters
+study.mortgage.title: 28 characters
+study.ofgem.hint: 356 characters
+study.ofgem.said: 1045 characters
+study.ofgem.title: 25 characters
+study.pump.hint: 625 characters
+study.pump.said: 905 characters
+study.pump.title: 23 characters
+study.sayings.hint: 658 characters
+study.sayings.title: 18 characters
+study.softs.hint: 850 characters
+study.softs.said: 900 characters
+study.softs.title: 37 characters
+study.sweets.hint: 591 characters
+study.sweets.said: 869 characters
+study.sweets.title: 33 characters
+
+==============================================================================
+2. English unchanged
+==============================================================================
+
+uv run python scripts/studies_dump.py REPO en, run with the code before (PYTHONPATH=<checkout of
+main at 9c2d75f>/src, its page markup as it was) and after, on the published data block, then
+uv run python scripts/studies_compare.py BEFORE AFTER, which printed:
+
+sections: 10 before, 10 after
+basket written: the same (45234 characters)
+basket seen: the same (5805 characters)
+depump written: the same (1484 characters)
+depump seen: the same (1486 characters)
+depumptoday written: the same (1325 characters)
+depumptoday seen: the same (1352 characters)
+layoffs written: the same (1644 characters)
+layoffs seen: the same (1646 characters)
+mortgage written: the same (1096 characters)
+mortgage seen: the same (1098 characters)
+ofgem written: the same (1428 characters)
+ofgem seen: the same (1430 characters)
+pump written: the same (1555 characters)
+pump seen: the same (1557 characters)
+sayings written: the same (1983 characters)
+sayings seen: the same (666 characters)
+softs written: the same (1789 characters)
+softs seen: the same (1791 characters)
+sweets written: the same (1495 characters)
+sweets seen: the same (1497 characters)
+
+"written" is a section's whole text, hidden parts included; "seen" what a reader sees under All
+with the Studies tab shown, the Python-written lines left out (3b's).
+
+==============================================================================
+3. The calls
+==============================================================================
+
+93 calls in all, counted by hand from the runs below (each a separate command, its answer
+saved; the script prints results, not its calls):
+  sheets: 1 (one fact sheet per English string, 52)
+  the English form, part 2: 2 (the second after the form's number field was made mechanical,
+    before any other language was read; see section 6)
+  the English readers' form: 3 (the second after the Python-written lines were left out of
+    what they read, the third after the number field was made mechanical; both before any
+    other language was read)
+  writes: 8 (one per language, all 52 strings)
+  rewrite round 1 (part 1's flags): 8
+  part 3 round 1 (the 21 headings and table heads): 16 (two calls a language)
+  part 2 and readers, first pass: 8 + 8
+  rewrite round 2 (part 3's flags): 6 (fr, it, nl, es, ja, uk)
+  part 3 round 2: 12
+  Ukrainian sweets heading rewrite: 1, and its part 3: 2, and once more: 2
+  part 2 and readers on the final strings: 8 + 8 (the English forms reused)
+
+==============================================================================
+4. Part 1 (code): uv run pytest tests/test_languages.py -k every_language_has
+==============================================================================
+
+After the writes, problems in every language (de 1, fr 1, es 2, it 2, nl 2, uk 5, zh-Hans 7,
+ja 16, as write_catalogs.py printed them). Two were the check's, not the texts': the amendment
+sets thousands separators apart, but the digits were split at them (Ukrainian writes 7755 and
+1000 unseparated, correctly); and a Chinese or Japanese month is written in digits (11月,
+10〜12月), where the amendment leaves a month's name unchecked. The test's _digits now joins a
+thousands separator of any language and leaves a CJK month out, as the amendment says. What
+remained were the texts':
+  Super E10 named twice (fr, de, it, es, nl, zh-Hans, ja, uk): the English names it once.
+  "the early 1990s" written as the '90s (it, es, nl).
+  两 where the English states no number (zh-Hans, two strings).
+  a 1 or 2 for the English's "a year", "one" or "twice" (ja, ten strings).
+One rewrite round with a note for each; after it, the key test passes in all nine.
+
+==============================================================================
+5. Part 3, the 21 headings and table heads: write_catalogs.py check OUT LANG
+==============================================================================
+
+check-fr.log: fr: part 1 0 problems; part 3 20 of 21 the same; not: ['study.sweets.title']
+        study.sweets.title: adds 'prices in shops' (retail) not in A
+check2-fr.log: fr: part 1 0 problems; part 3 21 of 21 the same; not: []
+check-de.log: de: part 1 0 problems; part 3 21 of 21 the same; not: []
+check-it.log: it: part 1 0 problems; part 3 20 of 21 the same; not: ['study.sweets.title']
+        study.sweets.title: adds 'prices in shops'
+check2-it.log: it: part 1 0 problems; part 3 21 of 21 the same; not: []
+check-es.log: es: part 1 0 problems; part 3 19 of 21 the same; not: ['study.mortgage.title', 'study.sweets.title']
+        study.mortgage.title: drops 'rates'; says mortgages generally
+        study.sweets.title: adds 'shop prices', not in A
+check2-es.log: es: part 1 0 problems; part 3 21 of 21 the same; not: []
+check-nl.log: nl: part 1 0 problems; part 3 20 of 21 the same; not: ['study.sweets.title']
+        study.sweets.title: adds 'prices in the shops'
+check2-nl.log: nl: part 1 0 problems; part 3 21 of 21 the same; not: []
+check-zh-Hans.log: zh-Hans: part 1 0 problems; part 3 21 of 21 the same; not: []
+check-ja.log: ja: part 1 0 problems; part 3 18 of 21 the same; not: ['study.basket.title', 'study.depumptoday.head1', 'study.sweets.title']
+        study.basket.title: adds explanation about everyday food prices
+        study.depumptoday.head1: A is a fragment awaiting a place name; B is a complete 'city centre' phrase
+        study.sweets.title: adds 'shop prices', which A doesn't mention
+check2-ja.log: ja: part 1 0 problems; part 3 21 of 21 the same; not: []
+check-uk.log: uk: part 1 0 problems; part 3 20 of 21 the same; not: ['study.depumptoday.head1']
+        study.depumptoday.head1: A is an unfinished 'centre of …' fragment; B is a complete 'city centre'
+check2-uk.log: uk: part 1 0 problems; part 3 19 of 21 the same; not: ['study.depumptoday.head1', 'study.sweets.title']
+        study.depumptoday.head1: A is a fragment 'Near the centre of' expecting a place name to follow; B is a complete 'Near the centre' and drops 'of'
+        study.sweets.title: B adds 'in the shops', which is not in A
+
+check3-uk.log (after the Ukrainian sweets heading's rewrite): uk: part 1 0 problems; part 3 21 of 21 the same; not: []
+
+Rewritten after round 1: the sweets heading's added "in shops" (fr, es, it, nl, ja; uk after
+round 2 found it there too), es mortgage heading's dropped "rates", ja basket heading's added
+explanation, ja and uk "Near the centre of" column head. Ukrainian's study.depumptoday.head1, "Біля центру", flagged in check2-uk, was not rewritten (the
+city names below it are in the genitive, which carries the "of"); the same words passed in
+check3-uk. On the final strings, part 3 is 21 of 21 in all eight.
+
+==============================================================================
+6. Part 2 and the nine readers: write_catalogs.py studyform OUT LANG... and readers OUT LANG...
+==============================================================================
+
+The form (write_catalogs.py STUDY_FORM): per section, "numbers" (every number written in digits,
+each time, a date's day and year included), "findings" (each, as yes, no, too few, closest case,
+now, next or guess) and "extra". Before any other language was read: the English readers counted
+different numbers in one section on two reads (17 and 14), so the number field was made
+mechanical (digits only, each time); and the readers' text left out the lines the Python writes
+(row 3b's basket, USDA and sayings lines), which in English held 45 lines of the basket. With
+that form, both English forms' numbers equal the digits in the English text, by code, in every
+section but the rendered German pump table (which holds the day's prices).
+
+Final pass (on the final strings): part 2, sections the same as the English's form:
+
+  fr: 9 of 10; flags: basket findings: ['too few', 'next', 'now', 'too few', 'now', 'too few', 'now', 'yes', 'too few', 'now', 'yes', 'too few', 'now', 'now'] not ['too few', 'now', 
+  de: 9 of 10; flags: basket findings: ['too few', 'too few', 'too few', 'yes', 'too few', 'yes', 'too few'] not ['too few', 'now', 'too few', 'now', 'too few', 'now', 'yes', 'too fe
+  it: 9 of 10; flags: basket findings: ['too few', 'too few', 'too few', 'yes', 'too few', 'yes', 'too few'] not ['too few', 'now', 'too few', 'now', 'too few', 'now', 'yes', 'too fe
+  es: 9 of 10; flags: basket findings: ['too few', 'too few', 'too few', 'yes', 'too few', 'yes', 'too few', 'yes'] not ['too few', 'now', 'too few', 'now', 'too few', 'now', 'yes', 
+  nl: 9 of 10; flags: basket findings: ['next', 'now', 'too few', 'now', 'too few', 'now', 'yes', 'too few', 'now', 'yes', 'too few', 'now', 'next', 'yes'] not ['too few', 'now', 'to
+  zh-Hans: 6 of 10; flags: basket numbers: [1.0, 1.0, 1.0, 5.0, 6.0, 8.0, 9.0, 10.0, 10.0, 10.0, 10.0, 12.0, 12.0, 20.0, 22.0, 22.0, 23.0, 30.0, 60.0, 95.0, 100.0, 100.0, 106.0, 128.0, 19; basket findings: ['now', 'too few', 'now', 'too few', 'now', 'too few', 'now', 'too few', 'now'] not ['too few', 'now', 'too few', 'now', 'too few', 'now', 'yes; layoffs numbers: [0.1, 0.2, 1.0, 4.0, 4.1, 4.3, 9.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 21.0, 25.0, 68.0, 68.0, 93.0, 94.0, 100.0, 100.0, 255.0, 2004.0, 2005.0,; mortgage numbers: [1.0, 2.0, 10.0, 30.0, 30.0, 40.0, 41.0, 52.0, 55.0, 64.0, 69.0, 74.0, 100.0, 100.0, 100.0, 100.0, 184.0, 276.0, 1994.0, 1994.0, 2026.0] not [; ofgem numbers: [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 4.0, 6.0, 8.0, 10.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0, 15.0, 15.0, 16.0, 17.0, 22.0, 23.0, 25.0, 25.0, 26.0; ofgem findings: ['now', 'next', 'guess'] not ['now', 'next', 'guess', 'yes']
+  ja: 6 of 10; flags: basket numbers: [1.0, 1.0, 1.0, 5.0, 6.0, 8.0, 9.0, 10.0, 10.0, 10.0, 10.0, 12.0, 12.0, 20.0, 22.0, 22.0, 23.0, 30.0, 60.0, 95.0, 100.0, 100.0, 106.0, 128.0, 19; basket findings: ['too few', 'too few', 'too few', 'yes', 'too few', 'yes', 'too few', 'yes'] not ['too few', 'now', 'too few', 'now', 'too few', 'now', 'yes', ; layoffs numbers: [0.1, 0.2, 1.0, 4.0, 4.1, 4.3, 9.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 21.0, 25.0, 68.0, 68.0, 93.0, 94.0, 100.0, 100.0, 255.0, 2004.0, 2005.0,; mortgage numbers: [1.0, 2.0, 10.0, 30.0, 30.0, 40.0, 41.0, 52.0, 55.0, 64.0, 69.0, 74.0, 100.0, 100.0, 100.0, 100.0, 184.0, 276.0, 1994.0, 1994.0, 2026.0] not [; ofgem numbers: [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 4.0, 6.0, 8.0, 10.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0, 15.0, 15.0, 16.0, 17.0, 22.0, 23.0, 25.0, 25.0, 26.0
+  uk: 9 of 10; flags: basket numbers: [1.0, 6.0, 8.0, 9.0, 10.0, 10.0, 10.0, 10.0, 20.0, 22.0, 22.0, 23.0, 30.0, 60.0, 95.0, 100.0, 100.0, 106.0, 128.0, 1985.0, 1993.0, 1995.0, 1996.; basket findings: ['too few', 'too few', 'too few', 'too few'] not ['too few', 'now', 'too few', 'now', 'too few', 'now', 'yes', 'too few', 'now', 'yes', 'too fe
+
+The nine readers, on the Studies tab under All:
+  fr: 7 of 10; flags: depumptoday findings: ['now', 'now'] not ['now']; ofgem findings: ['now', 'next', 'guess', 'yes'] not ['now', 'next', 'guess']; basket findings: ['yes', 'too few', 'too few', 'too few', 'too few', 'too few'] not ['too few', 'yes', 'too few', 'yes', 'too few', 'too few', 'too few']
+  de: 9 of 10; flags: depumptoday findings: ['now', 'now'] not ['now']
+  it: 6 of 10; flags: softs findings: ['no', 'no', 'no', 'yes', 'too few'] not ['no', 'no', 'no', 'too few']; depumptoday numbers: [1.88, 1.93, 1.93, 1.93, 1.94, 1.95, 1.95, 1.99, 2.0, 2.01, 2.01, 2.02, 2.11, 2.16, 2.17, 2.18, 2.23, 4.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, ; depumptoday findings: ['now', 'now'] not ['now']; ofgem findings: ['now', 'next', 'guess', 'yes'] not ['now', 'next', 'guess']; basket findings: ['yes', 'too few', 'yes', 'too few', 'now', 'yes', 'too few', 'now', 'too few', 'now', 'too few', 'now'] not ['too few', 'yes', 'too few', 'yes
+  es: 8 of 10; flags: depumptoday numbers: [1.88, 1.93, 1.93, 1.93, 1.94, 1.95, 1.95, 1.99, 2.0, 2.01, 2.01, 2.02, 2.11, 2.16, 2.17, 2.18, 2.23, 4.0, 5.0, 5.0, 10.0, 10.0, 14.0, 14.0; ofgem findings: ['now', 'next', 'guess', 'yes'] not ['now', 'next', 'guess']
+  nl: 10 of 10
+  zh-Hans: 5 of 10; flags: mortgage numbers: [1.0, 2.0, 10.0, 30.0, 30.0, 40.0, 41.0, 52.0, 55.0, 64.0, 69.0, 74.0, 100.0, 100.0, 100.0, 100.0, 184.0, 276.0, 1994.0, 1994.0, 2026.0] not [; layoffs numbers: [0.1, 0.2, 1.0, 4.0, 4.1, 4.3, 9.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 21.0, 25.0, 68.0, 68.0, 93.0, 94.0, 100.0, 100.0, 255.0, 2004.0, 2005.0,; depumptoday numbers: [1.88, 1.93, 1.93, 1.93, 1.94, 1.95, 1.95, 1.99, 2.0, 2.01, 2.01, 2.02, 2.11, 2.16, 2.17, 2.18, 2.23, 4.0, 5.0, 5.0, 5.0, 5.0, 5.0, 10.0, 1; ofgem numbers: [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 4.0, 6.0, 8.0, 10.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0, 15.0, 15.0, 16.0, 17.0, 22.0, 23.0, 25.0, 25.0, 26.0; basket numbers: [1.0, 1.0, 1.0, 5.0, 6.0, 8.0, 9.0, 10.0, 10.0, 10.0, 10.0, 12.0, 12.0, 20.0, 22.0, 22.0, 23.0, 30.0, 60.0, 95.0, 100.0, 100.0, 106.0, 128.0, 19; basket findings: ['too few', 'too few', 'too few', 'too few', 'too few'] not ['too few', 'yes', 'too few', 'yes', 'too few', 'too few', 'too few']
+  ja: 5 of 10; flags: mortgage numbers: [1.0, 2.0, 10.0, 30.0, 30.0, 40.0, 41.0, 52.0, 55.0, 64.0, 69.0, 74.0, 100.0, 100.0, 100.0, 100.0, 184.0, 276.0, 1994.0, 1994.0, 2026.0] not [; layoffs numbers: [0.1, 0.2, 1.0, 4.0, 4.1, 4.3, 9.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 21.0, 25.0, 68.0, 68.0, 93.0, 94.0, 100.0, 100.0, 255.0, 2004.0, 2005.0,; depumptoday numbers: [1.88, 1.93, 1.93, 1.93, 1.94, 1.95, 1.95, 1.99, 2.0, 2.01, 2.01, 2.02, 2.11, 2.16, 2.17, 2.18, 2.23, 4.0, 5.0, 5.0, 5.0, 5.0, 5.0, 10.0, 1; depumptoday findings: ['now', 'now'] not ['now']; ofgem numbers: [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 4.0, 6.0, 8.0, 10.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0, 15.0, 15.0, 16.0, 17.0, 22.0, 23.0, 25.0, 25.0, 26.0; ofgem findings: ['now', 'next', 'guess', 'yes'] not ['now', 'next', 'guess']; basket numbers: [1.0, 1.0, 1.0, 5.0, 6.0, 8.0, 9.0, 10.0, 10.0, 10.0, 10.0, 12.0, 12.0, 20.0, 22.0, 22.0, 23.0, 30.0, 60.0, 95.0, 100.0, 100.0, 106.0, 128.0, 19; basket findings: ['yes', 'too few', 'yes', 'too few', 'yes', 'too few', 'too few', 'too few'] not ['too few', 'yes', 'too few', 'yes', 'too few', 'too few', 'to
+  uk: 7 of 10; flags: depumptoday findings: ['now', 'now'] not ['now']; ofgem findings: ['now', 'next', 'guess', 'yes'] not ['now', 'next', 'guess']; basket findings: ['yes', 'yes', 'too few', 'yes', 'too few', 'now', 'yes', 'too few', 'now', 'too few', 'now', 'too few', 'now'] not ['too few', 'yes', 'too few
+
+Each numbers flag, the numbers the language's form has beyond the English's and short of it
+(printed by a python comparison of OUT/<lang>.<step>.json with OUT/en.<step>.json):
+  studyform zh-Hans basket: extra [1.0, 1.0, 5.0, 12.0], missing []
+  studyform zh-Hans layoffs: extra [9.0, 9.0, 11.0], missing []
+  studyform zh-Hans mortgage: extra [10.0], missing []
+  studyform zh-Hans ofgem: extra [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0], missing []
+  studyform ja basket: extra [1.0, 1.0, 5.0, 12.0], missing []
+  studyform ja layoffs: extra [9.0, 9.0, 11.0], missing []
+  studyform ja mortgage: extra [10.0], missing []
+  studyform ja ofgem: extra [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0], missing []
+  studyform uk basket: extra [], missing [12.0]
+  readers it depumptoday: extra [], missing [5.0]
+  readers es depumptoday: extra [], missing [5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  readers zh-Hans mortgage: extra [10.0], missing []
+  readers zh-Hans layoffs: extra [9.0, 9.0, 11.0], missing []
+  readers zh-Hans depumptoday: extra [11.0, 12.0], missing []
+  readers zh-Hans ofgem: extra [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0], missing []
+  readers zh-Hans basket: extra [1.0, 1.0, 5.0, 12.0], missing []
+  readers ja mortgage: extra [10.0], missing []
+  readers ja layoffs: extra [9.0, 9.0, 11.0], missing []
+  readers ja depumptoday: extra [11.0, 12.0], missing []
+  readers ja ofgem: extra [1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 11.0, 11.0, 11.0, 11.0, 12.0], missing []
+  readers ja basket: extra [1.0, 1.0, 5.0, 12.0], missing []
+"extra" was true in none of the 90 forms of each pass (nine languages, ten sections).
+
+What the flags are, checked against the texts:
+- Numbers: every numbers flag is on a section whose digits code shows equal to the English's
+  (part 1, section 4). In Chinese and Japanese, every extra number is a month or a day written
+  in digits (10〜12月, 2018年5月; and in the rendered German pump read, 12月11日, whose day 11 the
+  form counts and the English reader, reading "Thursday 11 December", did not); the Ukrainian, Italian and
+  Spanish gaps are a 12, or the 5 and 10 of E5 and E10, the readers did not count.
+- Findings (each read in full only where named): the basket's text explains the test and each country's figures; its findings are
+  row 3b's lines, so the readers classify the explanation differently on every read, English
+  included. The Ofgem section's record ("right 22 times of 25") is read as a finding (yes) by
+  some readers and not by the English one; the German pump section's two paragraphs as one or
+  two figures for now; Italian's hurricane finding ("una regolarità, troppo pochi casi per
+  fidarsi") as yes and too few. Read in full: the French Ofgem record and the Italian hurricane
+  finding say what the English says.
+These stand: under the rule a flag fails, and the form was not loosened after a failed run.
+The first pass's flags (round1/) were of the same kinds.
+
+==============================================================================
+7. The width check: uv run pytest tests/test_predicts.py -k each_language
+==============================================================================
+
+216 passed: 9 languages x 4 tabs x 390, 720, 1280 px x light and dark.
+
