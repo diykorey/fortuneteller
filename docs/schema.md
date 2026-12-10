@@ -612,6 +612,10 @@ A stated forecast carries `shape` (`news`, after news; `run`, a market's next sp
 prices' next 12 months), `market`, `direction`, `made`, `until`, `base` (the day or month it is
 measured from; none for `news`, measured from the close before the news), `right`, `called` and
 `unit` (`cases`, or the span: `tomorrow`, `week`, `month`, `year`). A kind carries `kind` (its key)
-and `rows`. The charts are markup whose words are catalog keys in `data-t`, `data-t-html` and
+and `rows`. *Amended 2026-12-09* (row 2b): `sub.`, the stats sub-page's words, written by Python
+(`say`, a port of the page's formatter, with Babel's plural rules and number formats) at
+`docs/predicts/stats/index.html` in English and `docs/predicts/stats/<code>/index.html` in each
+other language; its closed lists (tags, confidence, horizon, grades, verdicts) are selects whose
+options are their values with each run of non-word characters as `_` (`doesn_t_hold`). The charts are markup whose words are catalog keys in `data-t`, `data-t-html` and
 `data-t-aria` attributes, their arguments in `data-t-args` (and `data-t-html-args`,
 `data-t-aria-args`) as JSON; a `kind` argument is a kind's key, named by the page.

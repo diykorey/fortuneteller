@@ -156,6 +156,21 @@ the same before and after). **2b**, the stats sub-page per language with Babel a
 test. The food basket, the USDA lines and the sayings, written in the data block today, move to
 row 3 with the study sections they sit in.
 
+*Amended 2026-12-09, before row 2b was built:* the stats sub-page stays at `stats/` in English,
+where links already point, and is written for each other language at `stats/<code>/`, its links
+two levels up carrying `?lang=`, the main page linking the reader's own. Each guess's statement,
+reasoning and look back stay English there until row 4 writes them; every other word is a key,
+the closed lists included (tags from `GUESS_TAGS`, confidence, horizon, grades, verdicts, the
+guessers' names). Python words the sub-page with a port of the page's `format()`, Babel giving
+each language's plural rules and number formats. **The Intl–Babel test** formats every key of all
+nine catalogs both ways (each select's options; plurals at 0, 1, 2, 5, 21 and 1.5; numbers with
+and without fixed digits, signed and on rounding ties) and requires equal text, every space
+character compared as one: the parity probe of 2026-12-09 found Babel's Ukrainian month in
+`грудень 2026 р.` with a narrow no-break space where Intl has a plain one. **One English change,
+planned:** a graded guess's move, today printed raw (`24089.6 to 24129.5`), is formatted as the
+main page formats it (`24,089.6 to 24,129.5`); the rest of the English sub-page stays word for
+word, checked by diffing it written from the ledger before and after.
+
 The inventories (every string, every template, every section) go in each row's evidence.
 
 ## How you know it is right
@@ -269,3 +284,47 @@ still English.
 - **A note of mine caused a miss:** the rewrite note for `chart.intro` gave an example date, and
   four languages copied its digits; rewritten without it. 81 calls in all, five of them run by
   mistake with no key, changing nothing (evidence section 3, counted from the saved answers).
+
+### Row 2b, the stats sub-page (2026-12-09)
+
+**In plain words:** the stats sub-page is now written in all nine languages, English at `stats/`
+as before and each other language at `stats/<code>/`. The Python words it the way the page words
+its own text; on every message of all nine catalogs the two give the same text, after three fixes
+to the Python found by the test. The English reads as before except for the planned change: a
+graded guess's move is now formatted like "24,089.6 to 24,129.5". 34 new strings were written in
+eight more languages and read back by fresh readers. Part 2 passes in all nine, but only after its
+form was loosened following a failed run. Part 3's bar is **missed**: ten flags on three strings
+still stand. The rewrites took more than the one round expected in four languages: French five,
+German, Dutch and Japanese three, Spanish two. No native speaker read them. Each guess's own
+statement, reasoning and look back stay English until row 4.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Intl–Babel test | Passes: 3,798 messages and 216 numbers, none differing, after three fixes to the port: Babel's cached number pattern was being changed in place (now copied), Spanish and Italian grouped four-digit numbers (Babel lacks CLDR's minimum grouping digits), and ties now round away from zero as Intl does | `uv run pytest tests/test_languages.py -k python_words -s` prints the counts |
+| Key test | Passes: 266 keys in all nine, part 1 included | `uv run pytest tests/test_languages.py`; the count: [evidence](languages-step2b.txt) section 1 |
+| No English on another language's sub-page | Passes in all eight; shown to fail with one German string removed | same, `-k no_english_word` |
+| Part 2, the templates filled | 16 of 16 read as filled in all nine, on the final strings, filled from the ledger of 2026-12-09 (the news guesses' tally, two graded guesses' facts, the one kind's record); **with the form loosened after a failed run**: before it, 15 of 16 in all eight others. On the final strings Spanish's lede was first read as *up* and was rewritten once more | `uv run python scripts/write_catalogs.py filled OUT <lang>`, evidence section 6 |
+| Part 3, the strings | **Missed:** after the last pass, 10 *no*s stand on 3 strings: `sub.guesser` (fr, de, es, nl, ja, uk), `sub.evenings_head` (fr, de), `sub.news` (de, ja); every other string the same in all eight | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 7 |
+| Width check | Passes: nine sub-pages at 390, 720 and 1,280 px, light and dark, 54 renders | `uv run pytest tests/test_languages.py -k fits` |
+| English unchanged | 3 of 1,100 text lines differ, all three the planned move format; the markup is the same. The full suite passes | `uv run python scripts/stats_dump.py REPO OUT` before and after, then the diff in evidence section 3; `uv run pytest` |
+| Expected: at most one round of rewrites a language | **Missed:** it none; zh-Hans, uk one; es two; de, nl, ja three; fr five | evidence section 4 |
+
+- *Amended 2026-12-10, after the first results review:* part 2 was first run on sample facts and
+  before part 3's rewrites; it was run again on the final strings with the ledger's facts, as row
+  2 requires. The width check, first run at two widths in light only, was run at all three widths
+  in both themes, as the bar requires; it lives in `tests/test_languages.py`, where the sub-pages
+  are written.
+- **Why the ten stand, not rewritten again:** `sub.guesser` names the guesser that checks its
+  guesses against the past by that meaning, as the main page's "Guesses checked against the
+  past" does, where the English shows the code `grounded`; `sub.news` in de and ja are plain link
+  labels; de `Abende überwiegend richtig` is the English word for word; fr `Soirs réussis` leaves
+  *mostly* to the lede, which defines a successful evening. The readers flagged in one pass
+  strings they had passed in an earlier one.
+- *Amended 2026-12-09, after the first run, to part 2's form:* a move from one number to a higher
+  one may be read as *up*; the form had expected *none*. Every number was read right.
+- **The space rule fixed before building was not needed:** no message or number tested differed
+  by a space; it stays for dates, which the sub-page does not format.
+- **No call total:** the script prints results, not its count of model calls; evidence section 4
+  lists every run.
+- **Babel** (2.19.0) is a new dependency, locked in `pyproject.toml` and `uv.lock` with the
+  owner's approval.

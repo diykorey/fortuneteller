@@ -1107,3 +1107,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   says it is: a *tested forecast* (a stated forecast, as the page names it) or *our guess*.
 - **Hedge** — *added 2026-12-09* ([step 96](steps/languages.md)): how sure a text says it is: a
   guess's confidence (`low`, `medium`, `high`), or *a tested link* for a stated forecast.
+- **Babel** — *added 2026-12-09* ([step 96](steps/languages.md)): a Python library holding each
+  language's plural rules and number formats from the same source browsers use (CLDR); the
+  stats sub-page is worded with it.
+- **Intl–Babel test** — *added 2026-12-09* ([step 96](steps/languages.md)): a test that words every
+  catalog message once by the page's code in the browser's engine and once by the Python, and
+  requires the same text.
