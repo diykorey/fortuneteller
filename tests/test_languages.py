@@ -342,6 +342,7 @@ def test_python_words_every_message_as_the_page_does() -> None:
         for job, a, b in zip([*jobs, *numbers], page, python)  # type: ignore[list-item]
         if same(str(a)) != same(b)
     ]
+    print(f"{len(jobs)} messages, {len(numbers)} numbers, {len(differ)} differ")
     assert len(page) == len(python) > 3000
     assert differ == []
 
@@ -450,8 +451,9 @@ def test_a_stats_page_in_another_language_holds_no_english_word(tmp_path: Path) 
 
 
 @pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
-@pytest.mark.parametrize("width", [390, 1280])
-def test_each_stats_page_fits_the_width(tmp_path: Path, width: int) -> None:
+@pytest.mark.parametrize("width", [390, 720, 1280])
+@pytest.mark.parametrize("dark", [False, True])
+def test_each_stats_page_fits_the_width(tmp_path: Path, width: int, dark: bool) -> None:
     # given the stats page in every language, each in a frame of the width
     import functools
     import http.server
@@ -466,7 +468,9 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int) -> None:
     (tmp_path / "frames.html").write_text(
         frames + "<script>setTimeout(() => { document.title = [...document.querySelectorAll"
         "('iframe')].map((f) => f.contentDocument.documentElement.scrollWidth + '/'"
-        " + f.contentDocument.documentElement.clientWidth).join(' '); }, 1500)</script>"
+        " + f.contentDocument.documentElement.clientWidth).join(' ') + ' '"
+        " + getComputedStyle(document.querySelector('iframe').contentDocument.body)"
+        ".backgroundColor.replace(/ /g, ''); }, 1500)</script>"
     )
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(tmp_path))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -478,6 +482,7 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int) -> None:
             [
                 "google-chrome",
                 "--headless=new",
+                f"--blink-settings=preferredColorScheme={0 if dark else 1}",
                 "--disable-gpu",
                 "--no-sandbox",
                 "--virtual-time-budget=5000",
@@ -496,6 +501,8 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int) -> None:
     # then none scrolls sideways
     title = re.search(r"<title>([^<]*)</title>", dom)
     assert path.is_file() and title is not None
-    pairs = [p.split("/") for p in title.group(1).split()]
+    *sizes, background = title.group(1).split()
+    assert (background == "rgb(17,19,24)") is dark
+    pairs = [p.split("/") for p in sizes]
     assert len(pairs) == len(cli.LANGUAGES)
     assert [code for code, (s, c) in zip(cli.LANGUAGES, pairs) if int(s) > int(c)] == []
