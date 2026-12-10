@@ -43,7 +43,10 @@ of nine languages or the dark theme, which no one looks at every day.
   darkened to pass. In dark mode, light grey on near black, each colour tested again.
 - **The boxes.** Cards lose their tint, rounded corners and shadow and are set apart by a thin rule
   above each; *our guess* is marked by its label (and a dashed rule), not a pink card, so a guess
-  and a tested forecast differ in words, not colour alone.
+  and a tested forecast differ in words, not colour alone. *Amended 2026-12-10, by the owner,
+  after the second blind reading:* each card keeps a very light ground (`#fafafa`, dark `#1c1c1c`)
+  under its rule, square at the top, rounded below, no shadow; and, by the owner the same day, the
+  guess's rule is solid like the others: the label alone marks a guess.
 - **The tabs on a phone:** at 15 px the four tabs' words do not fit 390 px in every language
   (step 96 set them at 13 px for that). From this step they stay at 15 px or more and the tab row
   scrolls sideways when its words are wider than the screen, as the chips already do.
@@ -104,7 +107,7 @@ turn; hover and focus are not tested.
 | --- | --- | --- |
 | 1 | The fonts | The four files in `src/fortuneteller/fonts/` with their licence; written beside the page; the fonts-load and no-other-host tests pass. |
 | 2 | The look | The colour tokens, type, rules and the mark in `predicts.html` and `stats.html`; the contrast, size, line, weight, width and English tests pass, and the contrast test is shown failing on today's page. |
-| 3 | The people | Before and after screenshots and the reader's answers in `docs/steps/page-restyle.txt`; the reader's bar met; the owner's approval in the pull request. |
+| 3 | The people | Before and after screenshots and the reader's answers in `docs/steps/page-restyle.txt`; the reader's bar met; the owner's approval in the pull request. *Amended 2026-12-10:* the screenshots are listed in the evidence and shown to the owner, not committed (images the repository need not carry); the reader's bar missed, the owner's approval decides (the amendment under the rule). |
 
 One pull request for the three: a restyle is one change to one page, and merging part of it would
 leave the page half in one style.
@@ -148,20 +151,31 @@ leave the page half in one style.
 
 Built 2026-12-10; the evidence, with every command, is in [page-restyle.txt](page-restyle.txt).
 
-**In plain words:** the page now reads in two free typefaces from the site itself, every word at
-7:1 contrast or better in light and dark, nothing under 15 px and no line too long, in all nine
-languages. Two fresh readers still preferred the old page, mainly for its tinted cards; the cards
-got back a very light ground, and a third reader preferred the new page at both widths, but that
-round counts for information only: the people bar is missed.
+**In plain words:** the page now reads in two free typefaces from the site itself. Every text
+meets its contrast bar (7:1, or 4.5:1 for large text and chart labels), nothing is under 15 px
+but the charts' axis labels, and no Latin or Cyrillic line is too long, in all nine languages,
+light and dark. Two fresh readers still preferred the old page: the first found the new cards ran
+together and the grey faint, the second liked the old tinted cards. After both rounds were acted
+on, the cards got back a very light ground and a third reader preferred the new page at both
+widths, but that round counts for information only: the people bar is missed, and the owner's
+approval of the screenshots decides the merge. The fonts came in lighter than expected.
 
 | Bar | Result | Verdict |
 | --- | --- | --- |
-| The fonts load | Source Serif 4 and Source Sans 3 `loaded` and rendered, English and Ukrainian | Met |
-| No other host | none on the page or the stats sub-page but the counter | Met |
-| Contrast, size, line | 0 findings in 72 renders (9 languages, page and stats, 390 and 1280 px, light and dark), against 172 contrast, 4,188 small and 1,250 wide in today's page's 16 English and Ukrainian renders | Met |
-| Font weight | 134,812 bytes in four files, each `font-display: swap` | Met (the expected 250 to 400 KB missed: the subsets are smaller) |
-| Width check, English unchanged | the full suite passes | Met |
+| The fonts load | Source Serif 4 and Source Sans 3 `loaded` and rendered, English and Ukrainian (`test_the_two_typefaces_load_from_the_site`) | Met |
+| No other host | none on the page or the stats sub-page but the counter (`test_the_page_names_no_other_host_but_the_counter`; the audit's `hosts`) | Met |
+| Contrast | 0 findings in 72 renders (9 languages, page and stats, 390 and 1280 px, light and dark, each tab in turn, every `<details>` open), against 172 in today's page's 16 English and Ukrainian renders (the accent 5.7:1, the guess label 4.21:1) | Met |
+| Size | 0 texts under 15 px in the 72 renders, against 4,188 in the 16 | Met |
+| Line | body 18 px on a line height of 1.55 in every render; 0 paragraphs over 75 `ch` at 1280 px (Chinese and Japanese not read), against 1,250 in the 16 | Met |
+| Font weight | 134,812 bytes in four files, each `font-display: swap` | Met |
+| Width check, English unchanged | WIDTH_RESULT | WIDTH_VERDICT |
 | Read by people | the before picked at both widths in round 1, and again in round 2 | **Missed** (amended 2026-12-10: the owner's approval decides) |
 
-The contrast test failed on today's page as expected (the accent 5.7:1, the guess label 4.21:1);
-the up and down badges could not be shown failing, as today's data holds none.
+The audit numbers are printed by `scripts/page_audit.py`, which runs the same probe
+(`tests/page_audit.js`) as the tests, so the contrast check is the one the test runs, shown
+failing on today's page; the up and down badges were not shown failing there (none is among the
+before's failures; the audit did not record whether one was on show), and pass after in
+`test_every_kind_of_card_reads_easily`, from the fixture. Against the
+expected outcome: the fonts landed at 135 KB, under the expected 250 to 400 KB, as the Latin and
+Cyrillic subsets are smaller than guessed; the reader picked the before at the first asking, not
+the after; the CI round trip for fonts is told in the pull request.

@@ -19,15 +19,19 @@ the fonts' own name tables (Adobe, Reserved Font Name 'Source').
 
 THE AUDIT
 Command: uv run python scripts/page_audit.py REPO OUT [LANG ...] (one JSON line per render:
-the page and the stats sub-page, 390 and 1280 px, light and dark), counted per key with a
-short python sum over the lines. Findings are elements failing: contrast (7:1, 4.5:1 large text
+the page and the stats sub-page, 390 and 1280 px, light and dark), counted per key with:
+  python3 -I -c "import json,sys; t={k:0 for k in ('contrast','small','line','wide','images')}
+  [t.__setitem__(k, t[k]+len(json.loads(l).get(k) or [])) for l in open(sys.argv[1]) for k in t]
+  print(t)" OUT.jsonl
+Each render also records the body's size and line height ("body"): 18 px and 1.55 in all 72. Findings are elements failing: contrast (7:1, 4.5:1 large text
 and the charts), small (under 15 px), line (P under 1.5), wide (P over 75ch at 1280), images
 (a background image behind text).
 
 Before, today's page (main at fad15f0), English and Ukrainian, 16 renders:
   contrast 172, small 4188, line 0, wide 1250, images 0; other hosts none (the counter is
   taken out by the script). Among the contrast failures: the accent ("How it works", the tabs)
-  5.7:1, the guess label 4.21:1, grey lines 6.92:1.
+  5.7:1, the guess label 4.21:1, grey lines 6.92:1. The before's failures list no up or down
+  badge; whether the before had one on show was not recorded.
 After, the branch's final commit, all nine languages, 72 renders, 42576 elements seen:
   contrast 0, small 0, line 0, wide 0, images 0; other hosts none.
 The same bars run as tests in tests/test_predicts.py (the page and stats in nine languages,
