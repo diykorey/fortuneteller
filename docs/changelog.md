@@ -6,7 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
-| 2026-12-10 | Step 97: the page restyled for reading: two free typefaces from the site, every text at 7:1 in light and dark, nothing under 15 px, a light card ground, in nine languages; the blind readers' bar missed, the owner approved | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-10 | Step 97: the page restyled for reading: two free typefaces from the site, every text at 7:1 in light and dark, nothing under 15 px, a light card ground, in nine languages; the blind readers' bar missed, the owner approved | [#640](https://github.com/diykorey/fortuneteller/pull/640) |
 | 2026-12-09 | Step 96, row 2b: the stats sub-page in nine languages at `stats/<code>/`, worded by Python as the page words it (Babel); the English unchanged but the move's number format | [#638](https://github.com/diykorey/fortuneteller/pull/638) |
 | 2026-12-09 | Step 96, row 2a: the stated forecasts' cards, the Stats tab's kinds and the day-by-day charts as facts and keys, worded by the page in nine languages; the English unchanged | [#635](https://github.com/diykorey/fortuneteller/pull/635) |
 | 2026-12-09 | Step 98's spec: guesses from our studies, hockey losses and Florida landfalls, scored apart; built by 2027-04-30 | [#634](https://github.com/diykorey/fortuneteller/pull/634) |
