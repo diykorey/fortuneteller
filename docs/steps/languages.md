@@ -144,7 +144,7 @@ anything was built. The step measures nothing; each row passes or not on these:
 | --- | --- | --- |
 | 1 | The frame | Chips (hidden), language matching, `?lang=`; every string in `predicts.html`, static and built in its script, in nine catalogs, and a test that finds no letters left in the page's markup or script outside the catalogs; every `toLocale…`/`Intl` display call takes the chosen language. Key test, parts 1 and 3, width check, English unchanged. |
 | 2 | The built texts | The Python writes facts and keys, and a test finds no English sentence in the data block; the page renders them; the stats sub-page per language. Key test, all three parts on each template filled with today's data, the Intl–Babel test, width check, English unchanged. |
-| 3 | The studies | The ten study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages. Key test, both parts per section, width check, the nine readers; the owner approves the English, which does not change. |
+| 3 | The studies | The ten study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages. Key test, both parts per section, width check, the nine readers; the owner approves the English, which does not change. *Split 2026-12-10 into 3a, 3b and 3c by the amendments below.* |
 | 4 | The guesses | `fortuneteller languages` in the 14:00 job and by hand after a rewording; held back tested with a planted wrong number, a planted lost label and a planted extra line; the past guesses written; two evenings run end to end, their pull requests linked. Key test over every day, the calls bar, the nine readers. |
 
 *Amended 2026-12-09, before row 2 was built* ([why](../decisions.md#2026-12-09-step-96s-row-2-split-in-two)):
@@ -201,50 +201,72 @@ cards. Row 3a's checks, fixed before its first model call:
   ones too), the same before and after, on the published data.
 
 *Amended 2026-12-10, before row 3b was built* ([why](../decisions.md#2026-12-10-step-96s-row-3b-split-in-two)):
-3b's lines need about 265 new strings (153 food names, 36 Canadian example products, 17 ONS index
-names, 22 USDA groups, 10 for the sayings, and the sentences around them), five times 3a's. They
-go in two pull requests. **3b**, the sayings and the USDA lines, and the way every such line is
-written: each line in the data block carries codes (`saying` and `verdict`, or `group`), a `name`
-and `says`, a list of `[key, args]` parts, and no sentence. Python keeps the branching (which
-sentence a line gets); the page only words the parts, in bold the name, then `lines.colon`, then
-the parts joined by `lines.gap` (Chinese and Japanese put no space between sentences). An argument
-is a plain value, or `{"key": k}` (a catalog string), or `{"signed": x}` (one decimal and its sign,
-`lines.signed`, English keeping today's minus sign, U+2212); a year is passed as text, never
-grouped; every number is passed already rounded as today's f-strings round it, so a tie cannot
-turn English. Python words the same parts with row 2b's port (`line_words(lang, line)`), which is
-what the tests pinning English call; their expected strings do not change. **3c**, the food basket,
-on the same parts, with its own amendment before it is built.
+the lines 3a left to 3b need about 250 new strings, five times 3a's: 206 names for the basket (153
+foods, 36 Canadian example products, 17 ONS index names) with its sentences, and for the sayings
+and USDA 42 (22 group names, 5 saying names, 5 saying rules, 7 sentences, and `lines.colon`,
+`lines.gap`, `lines.signed`). They go in two pull requests, so the sentence "3b, the lines the
+Python builds" above now reads as 3b and 3c. **3b**, the sayings and the USDA lines, and the way
+every such line is written: each line in the data block carries its codes (`saying`, one of the
+five sayings' English names, and `verdict`, `holds`, `does not hold` or `too few`; or `group`, an
+ERS food group's English name), `name`, the catalog key of its bold name, and `says`, a list of
+`[key, args]` parts, and no sentence. Python keeps the branching (which sentence a line gets); the
+page only words the parts: in bold the name, then `lines.colon` (English ": "), then the parts
+joined by `lines.gap` (English " "; Chinese and Japanese put no space between sentences). An
+argument is a plain value, or `{"key": k}` (a catalog string), or `{"sign": "plus"|"minus", "n":
+x}` (`lines.signed`, one decimal and its sign, English keeping today's minus sign, U+2212); a
+year is passed as text, never grouped; every number is passed already rounded as today's
+f-strings round it, so the page's rounding of a tie (away from zero) cannot change the English.
+Python words the same parts with row 2b's port, `line_words(lang, line)`, which the tests pinning
+English call; their expected strings do not change. **3c**, the food basket, on the same parts,
+with its own amendment before it is built. This amendment is committed and pushed alone before
+3b's code and its first model call.
 
-Row 3b's checks, fixed before its first model call:
+Row 3b's checks, fixed before its first model call. "The published data" is the data block of
+`docs/predicts/index.html` as written on 2026-12-10 (`origin/main` at `7c670dc`): 22 USDA lines,
+each with both records, and 5 sayings, 4 *does not hold* and 1 *too few*.
 - **Key test, part 1,** on every new string, as for 3a: the same digits as the English (the
   sayings' 5, 2 and 500, the S&P 500 included).
 - **No sentence in the data block:** the test extends to `usda` and `sayings`; `saying`, `verdict`
-  and `group` are codes the page compares or names by key.
+  and `group` are codes, `name` and the parts' keys catalog keys.
 - **Part 2, the lines filled:** every USDA and saying line in each language, worded by Python
-  from the facts published on 2026-12-10, plus two lines today's facts do not reach (a saying that
-  holds; a USDA group with no published-forecast record). A fresh reader per language fills a form
-  per line in English: `numbers` (every number in digits, each time it appears, a year included),
-  `finding` (for a saying: *holds*, *does not hold*, *too few*; for a USDA line: *range given*) and
-  `extra` (anything else claimed). Code compares each with the English text's form: the same
-  numbers, the same finding, `extra` false.
-- **Part 3** for the group names and saying names, which state no number or finding.
+  from the published data's facts, plus two lines those facts do not reach: a saying that holds,
+  and a USDA group with no record for ERS's published ranges (`usda.wide`). A fresh reader per
+  language fills, per line, a form in English with named fields, each number as written with its
+  sign and decimals: a saying's `right`, `graded`, `from` (the first year), `chance` and `finding`
+  (*holds*, *does not hold*, *too few*), and for *too few* the years `needed`; a USDA line's
+  `best`, `low`, `high` (signed, one decimal, the percent sign dropped), `year`, `narrow` (right
+  and of how many, or none) and `wide` (likewise); and for both `extra` (anything else claimed).
+  Code compares each field with the English text's form, read the same way: a range reversed, a
+  sign lost or a decimal moved fails, which part 1's digits alone would not catch; `extra` true
+  fails.
+- **Part 3** for the group and saying names, which state no number or finding: every name the
+  same in all eight on the last pass.
 - **The nine readers:** a fresh reader per language reads the sayings section and the USDA block
-  as the page renders them under *All*, the USDA fold opened, and fills part 2's form per line; the
-  eight match the English reader line by line.
+  as the page renders them under the *All* region on the Studies tab, the USDA fold (its
+  `<details>`) opened, and fills part 2's form per line; all eight match the English reader on
+  every field of every line.
+- **The page and Python agree on whole lines:** a test words every line of the published data and
+  the two added ones in all nine languages both ways, the page's script and `line_words`, and
+  requires the same text (bold name, colon, gap and parts).
 - **English unchanged:** (a) the 5 sayings, rebuilt by the old and the new code from the local
-  database, and the 22 USDA lines, their facts read back from the published texts (no ERS file is
-  stored, and none is fetched), give in English, through `line_words`, the published text
-  character for character; (b) the page's English text of the sayings section and the USDA block,
-  as written (`textContent`) and as seen, the same before (the published data, the old page) and
-  after (the rebuilt facts, the new page); (c) the tests pinning English pass with their expected
-  strings unchanged.
+  database, and the 22 USDA lines, their facts read back from the published texts by a pattern
+  (no ERS file is stored, and none is fetched), give in English, through `line_words`, the
+  published text character for character; (b) the page's English text of the sayings section and
+  the USDA block, as written (`textContent`, hidden parts too) and as seen (`innerText` under *All*
+  on the Studies tab), the same before (the published data, the old page) and after (the rebuilt
+  facts, the new page); (c) the tests pinning English pass with their expected strings unchanged.
 - **The Intl–Babel test** covers the new keys, with a signed number and a year among its
-  arguments; **the width check** runs as before.
-- **Expected outcome:** every bar passes; at most one round of rewrites per language.
+  arguments; **the width check** renders the Studies tab in every language with every `<details>`
+  open, as it does, 216 renders.
+- **Expected outcome:** every bar passes; at most one round of rewrites per language (none of rows
+  1 to 3a met this; it stays the bar). A bar missed is reported as missed with its flags; a form is
+  not changed after a run without a dated amendment that says so and reports the run before it.
 
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
+- **A sign, a range's order or a decimal turned (3b):** part 2's named fields, read per line.
+- **The page and Python wording a line differently:** the whole-line test (3b).
 - **A claim turned, counts swapped, a label or hedge lost, a line added:** part 2's form.
 - **A bad sheet:** the English is checked against its own sheet first.
 - **A language left behind or stale:** the key test and `en_hash`.

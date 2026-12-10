@@ -15,7 +15,7 @@ owner* marks a choice the owner made over another on the table.
 
 **What:** row 3b of step 96 goes in two pull requests: 3b, the sayings and USDA lines and the way
 every Python-written line becomes a name and a list of keyed parts; 3c, the food basket on those
-parts. **Why:** the lines need about 265 new strings, five times row 3a's, 230 of them the basket's
+parts. **Why:** the lines need about 250 new strings, five times row 3a's, 206 of them the basket's
 food names, examples and index names; the small half proves the way before the large one uses it.
 **Retires:** row 3b as one pull request. **Where:** [step 96](steps/languages.md).
 
