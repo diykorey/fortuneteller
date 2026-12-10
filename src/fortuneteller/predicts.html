@@ -10,58 +10,42 @@
 <meta property="og:url" content="https://diykorey.github.io/fortuneteller/predicts/">
 <meta property="og:image" content="https://diykorey.github.io/fortuneteller/scoreboard/preview.png">
 <link rel="canonical" href="https://diykorey.github.io/fortuneteller/predicts/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ed3ca059-ba91-40f1-937c-ace5118ffcb0"
   data-do-not-track="true" data-domains="diykorey.github.io"></script>
 <style>
+/* Step 97: two free typefaces (SIL Open Font License, fonts/OFL.txt) served beside the page,
+   Latin and Cyrillic subsets; Chinese and Japanese keep the reader's system fonts. */
+@font-face { font-family: "Source Serif 4"; src: url(__FONTS__source-serif-4-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; src: url(__FONTS__source-serif-4-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Source Sans 3"; src: url(__FONTS__source-sans-3-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Sans 3"; src: url(__FONTS__source-sans-3-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 :root {
-  --bg: #ffffff;
-  --card: #ffffff;
-  --line: #e5e7eb;
-  --ink: #111827;
-  --text: #374151;
-  --muted: #4b5563;
-  --accent: #7c3aed;
-  --accent-soft: #f5f3ff;
-  --guess: #db2777;
-  --guess-soft: #fdf2f8;
-  --hunch: #f3f4f6;
-  --chip: #f3f4f6;
-  --up: #15803d;
-  --up-soft: #dcfce7;
-  --down: #c2410c;
-  --down-soft: #ffedd5;
-  --shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.25);
+  --bg: #ffffff; --card: #ffffff; --line: #d9d9d9; --rule: #121212; --ink: #121212;
+  --text: #2a2a2a; --muted: #4d4d4d; --accent: #1a4a80; --accent-soft: #f5f5f5; --guess: #4d4d4d;
+  --guess-soft: transparent; --hunch: #f5f5f5; --chip: #f5f5f5; --up: #0a5c2b; --up-soft: #f5f5f5;
+  --down: #a3201f; --down-soft: #f5f5f5; --shadow: none;
   --true: #257de0; --false: #f47230; --wait: #d1d5db; --share: #6a4ce2;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111318;
-    --card: #1a1d24;
-    --line: #2d313b;
-    --ink: #f9fafb;
-    --text: #d1d5db;
-    --muted: #b0b6c1;
-    --accent: #b79cff;
-    --accent-soft: #272040;
-    --guess: #f472b6;
-    --guess-soft: #2a1b25;
-    --hunch: #2a2d36;
-    --chip: #232733;
-    --up: #4ade80;
-    --up-soft: rgba(74, 222, 128, 0.14);
-    --down: #fb923c;
-    --down-soft: rgba(251, 146, 60, 0.14);
-    --shadow: none;
+    --bg: #121212; --card: #121212; --line: #3d3d3d; --rule: #ededed; --ink: #ededed;
+    --text: #d4d4d4; --muted: #b0b0b0; --accent: #8fb8f0; --accent-soft: #1e1e1e; --guess: #b0b0b0;
+    --guess-soft: transparent; --hunch: #1e1e1e; --chip: #1e1e1e; --up: #6fcf8c; --up-soft: #1e1e1e;
+    --down: #ff9c90; --down-soft: #1e1e1e; --shadow: none;
     --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111318; --card: #1a1d24; --line: #2d313b; --ink: #f9fafb; --text: #d1d5db;
-  --muted: #b0b6c1; --accent: #b79cff; --accent-soft: #272040; --guess: #f472b6; --guess-soft: #2a1b25; --hunch: #2a2d36;
-  --chip: #232733;
-  --up: #4ade80; --up-soft: rgba(74, 222, 128, 0.14); --down: #fb923c;
-  --down-soft: rgba(251, 146, 60, 0.14); --shadow: none;
-  --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+    --bg: #121212; --card: #121212; --line: #3d3d3d; --rule: #ededed; --ink: #ededed;
+    --text: #d4d4d4; --muted: #b0b0b0; --accent: #8fb8f0; --accent-soft: #1e1e1e; --guess: #b0b0b0;
+    --guess-soft: transparent; --hunch: #1e1e1e; --chip: #1e1e1e; --up: #6fcf8c; --up-soft: #1e1e1e;
+    --down: #ff9c90; --down-soft: #1e1e1e; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -137,10 +121,6 @@ main { max-width: 960px; }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--line); margin: 0 0 16px; }
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 12px 4px; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--muted); cursor: pointer; min-height: 48px; }
 .tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
-/* Step 96: a tab is at least its word, and on a phone the other languages' longer words are
-   set smaller, so the four always fit; English keeps its size. */
-.tabs { grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
-@media (max-width: 480px) { html:not([lang="en"]) .tabs button { font-size: 13px; padding: 12px 1px; } }
 .dateline { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
 .dateline b { color: var(--ink); }
 ol.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
@@ -217,12 +197,69 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
 #charts .key.dot { border: 2px solid var(--share); border-radius: 50%; background: var(--card); }
 #charts .key.line { height: 2px; vertical-align: 4px; background: var(--share); border-radius: 0; }
 .grade.wrong { background: var(--down-soft); color: var(--down); }
+/* Step 97: set for reading. A serif for the title, headings, market names and the forecast's
+   sentence; a sans for the rest; thin rules instead of boxes; nothing under 15 px. */
+body { font: 18px/1.55 "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); }
+:lang(zh), :lang(ja) { font-family: ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3, .market, .say, .entry h3, .kindcard h3, section.basket h2, section.basket h3 {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+:lang(zh) :is(h1, h2, h3, .market, .say), :lang(ja) :is(h1, h2, h3, .market, .say) { font-family: ui-serif, serif; }
+i, em { font-style: normal; }
+p, .sub, .why, .hint, .entry p { max-width: 70ch; }
+.masthead { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.masthead svg { flex: none; width: clamp(44px, 10vw, 64px); height: auto; color: var(--ink); }
+h1 { font-weight: 700; letter-spacing: -0.01em; margin: 0; line-height: 1.1; }
+h1 span { color: var(--ink); font-weight: 400; }
+h2.part, #charts h2, section.basket h2 { font-weight: 700; font-size: 26px; border-top: 2px solid var(--rule); padding-top: 10px; }
+.card, .card.guess { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 16px 0 6px; background: transparent; box-shadow: none; }
+.card.guess { border-top-style: dashed; }
+.card.withdrawn { opacity: 1; }
+.withdrawn-note { font-style: normal; }
+.icon { background: none; border-radius: 0; }
+.kind { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); }
+.card.guess .kind { color: var(--guess); }
+.market { font-weight: 700; font-size: 24px; }
+.say { font-size: 19px; line-height: 1.5; }
+.badge, .card.guess .badge { background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.up .badge, .card.guess.up .badge { color: var(--up); }
+.down .badge, .card.guess.down .badge { color: var(--down); }
+.meta, .hint, .why, details.more, .links, footer, .dateline, .grade, .entry h3 small,
+#charts p, #charts .legend, #charts .meta, #charts table, #depumptoday th { font-size: 16px; }
+.counts span, .mark, #charts svg + .legend { font-size: 15px; }
+.counts div { background: none; border-top: 1px solid var(--line); border-radius: 0; }
+.grade, .grade.right, .grade.wrong { background: none; border-radius: 0; padding: 0; }
+.kindcard, details.day, section.basket li, .empty { border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; }
+details.day > summary, section.basket li { padding-left: 0; padding-right: 32px; }
+details.day > ol { padding: 0 0 12px; }
+.chips button { border-width: 1px; border-color: var(--rule); border-radius: 4px; }
+.views button, #charts .switch button { border-width: 1px; border-radius: 4px; }
+.views button[aria-pressed="true"], #charts .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--rule); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: 1 0 auto; padding: 12px 10px; font-size: 17px; color: var(--muted); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+a, .links a, footer a, .more-link, .older a, details summary { color: var(--accent); }
+/* Step 97, after the first blind reading (docs/steps/page-restyle.md): each guess set apart by a
+   heavier rule and more space, the direction filled, the grey lines darker, and on a phone the
+   icon beside the label instead of a column that narrows the text. */
+ol#predictions, ol.cards { gap: 28px; }
+.card, .card.guess { border-top-width: 3px; padding-top: 18px; }
+.hint, .why, .meta { color: var(--text); }
+.badge, .card.guess .badge { border: 0; border-radius: 4px; padding: 3px 10px; background: var(--ink); color: var(--bg); }
+.up .badge, .card.guess.up .badge { background: var(--up); color: var(--bg); }
+.down .badge, .card.guess.down .badge { background: var(--down); color: var(--bg); }
+@media (max-width: 699px) {
+  .card, .card.guess { display: block; }
+  .kind { letter-spacing: 0.01em; }
+  .card .icon { float: left; width: auto; height: auto; font-size: 22px; margin: 0 8px 0 0; line-height: 1.2; }
+}
 </style>
 </head>
 <body>
 <main>
   <nav class="chips" id="langs" data-t-aria="aria.language" hidden></nav>
-  <h1 data-t-html="head.h1"></h1>
+  <div class="masthead">__LOGO__
+  <h1 data-t-html="head.h1"></h1></div>
   <p class="sub" data-t="head.sub"></p>
   <details class="how">
     <summary data-t="how.summary"></summary>

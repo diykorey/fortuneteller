@@ -4130,8 +4130,28 @@ def predicts_template() -> str:
     """The page's template with every catalog filled in, its data still to come."""
     words = json.dumps(catalogs(), ensure_ascii=False).replace("<", "\\u003c")
     return (
-        files("fortuneteller").joinpath("predicts.html").read_text().replace(CATALOGS_MARK, words)
+        files("fortuneteller")
+        .joinpath("predicts.html")
+        .read_text()
+        .replace(CATALOGS_MARK, words)
+        .replace("__FONTS__", "fonts/")
+        .replace("__LOGO__", logo())
     )
+
+
+def logo() -> str:
+    """Step 97's mark, inline in the text colour; the page's title beside it names the site."""
+    svg = files("fortuneteller").joinpath("logo.svg").read_text().strip()
+    svg = re.sub(r"<title>.*?</title>", "", svg)
+    return svg.replace('role="img" aria-label="FortuneTeller"', 'aria-hidden="true" focusable="false"')
+
+
+def write_page_files(folder: Path) -> None:
+    """The fonts, their licence and the tab icon beside a page in ``folder`` (step 97)."""
+    (folder / "fonts").mkdir(parents=True, exist_ok=True)
+    for font in files("fortuneteller").joinpath("fonts").iterdir():
+        (folder / "fonts" / font.name).write_bytes(font.read_bytes())
+    (folder / "favicon.svg").write_bytes(files("fortuneteller").joinpath("favicon.svg").read_bytes())
 
 
 # Step 80 (docs/steps/new-page.md): each market's region, the page's top row of chips. A market
@@ -5627,6 +5647,7 @@ def write_stats(
             .replace("__STATS_TITLE__", _attr(say(lang, "sub.title")))
             .replace("__STATS_DESCRIPTION__", _attr(say(lang, "sub.description")))
             .replace("__STATS_BODY__", body)
+            .replace("__FONTS__", "../fonts/" if lang == "en" else "../../fonts/")
         )
 
 
@@ -6057,6 +6078,7 @@ def _scoreboard(_args: argparse.Namespace) -> int:
     told["pump_today"] = pump_today_shown(predicts, settings.seed_dir)
     shown = json.dumps(told, ensure_ascii=False).replace("<", "\\u003c")
     (predicts / "index.html").write_text(predicts_template().replace(PREDICTS_DATA_MARK, shown))
+    write_page_files(predicts)
     events = data["events"]
     assert isinstance(events, list)
     print(

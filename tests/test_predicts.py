@@ -1032,3 +1032,193 @@ def test_each_language_fits_the_width_and_shows_its_own_words(
     assert wide.group(1) == "none"
     tab = re.search(r'id="tab-today"[^>]*>([^<]*)<', dom)
     assert tab is not None and html.unescape(tab.group(1)) == words["tab.today"]
+
+
+# Step 97 (docs/steps/page-restyle.md): the page set for reading.
+AUDIT = Path(__file__).parent / "page_audit.js"
+UMAMI = re.compile(r'<script defer src="https://cloud\.umami\.is.*?</script>', re.S)
+
+
+def _built(out: Path) -> None:
+    """The page and its stats sub-pages under ``out/predicts`` as the evening job writes them,
+    from the published data and ledger, the counter left out and the audit put in."""
+    shutil.copytree(REPO / "docs" / "predicts", out / "predicts", dirs_exist_ok=True)
+    published = (REPO / "docs" / "predicts" / "index.html").read_text()
+    data = re.search(r'<script id="data" type="application/json">(.*?)</script>', published, re.S)
+    assert data is not None
+    probe = f"<script>setTimeout(() => {{ {AUDIT.read_text()} }}, 1500)</script></body>"
+    page = cli.predicts_template().replace(cli.PREDICTS_DATA_MARK, data.group(1))
+    (out / "predicts" / "index.html").write_text(UMAMI.sub("", page).replace("</body>", probe))
+    cli.write_page_files(out / "predicts")
+    ledger = cli._read_rows(REPO / "docs" / "predicts" / "our-guesses.csv")
+    guesses = [g for g in ledger if g["guesser"] == "news"]
+    stats = out / "predicts" / "stats" / "index.html"
+    cli.write_stats(stats, guesses, cli.promoted_tags(guesses), ledger)
+    for sub in stats.parent.rglob("index.html"):
+        sub.write_text(UMAMI.sub("", sub.read_text()).replace("</body>", probe))
+
+
+def _audits(out: Path, paths: list[str], width: int, dark: bool) -> list[dict[str, object]]:
+    """Each of ``paths`` under ``out`` in a frame ``width`` pixels wide, in Chrome's own light
+    or dark preference (so the page's media query is what is read): the audit of each."""
+    frames = "".join(
+        f"<iframe src='{p}' style='width:{width}px;height:1000px;border:0'></iframe>" for p in paths
+    )
+    (out / "frame.html").write_text(
+        frames + "<script>setTimeout(() => { document.body.textContent = 'AUDIT' + JSON.stringify("
+        "[...document.querySelectorAll('iframe')].map((f) => { const a = f.contentDocument"
+        ".getElementById('audit'); return a ? JSON.parse(a.textContent) : null; })) + 'END' },"
+        " 10000)</script>"
+    )
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        dom = subprocess.run(
+            [
+                "google-chrome",
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                f"--blink-settings=preferredColorScheme={0 if dark else 1}",
+                "--virtual-time-budget=16000",
+                "--window-size=1400,1000",
+                "--dump-dom",
+                f"http://127.0.0.1:{server.server_address[1]}/frame.html",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=True,
+        ).stdout
+    finally:
+        server.shutdown()
+    found = re.search(r"AUDIT(.*?)END", dom, re.S)
+    assert found is not None
+    return list(json.loads(html.unescape(found.group(1))))
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("width", [390, 1280])
+@pytest.mark.parametrize("lang", cli.LANGUAGES)
+def test_the_page_and_its_stats_read_easily(
+    tmp_path: Path, lang: str, width: int, dark: bool
+) -> None:
+    # given the page and the stats sub-page as published, in a language
+    _built(tmp_path)
+    stats = "stats/index.html" if lang == "en" else f"stats/{lang}/index.html"
+
+    # when Chrome shows each tab with every <details> open
+    page, sub = _audits(
+        tmp_path, [f"predicts/index.html?lang={lang}", f"predicts/{stats}"], width, dark
+    )
+
+    # then every text is dark enough on its background, none is small, no line is cramped or too
+    # long, no image lies under text, nothing is loaded from another host, and the body is 18 px
+    # on 1.5 lines
+    for audit in (page, sub):
+        assert audit is not None and int(str(audit["seen"])) > 100
+        assert {k: audit[k] for k in ("contrast", "small", "line", "wide", "images", "hosts")} == {
+            "contrast": [],
+            "small": [],
+            "line": [],
+            "wide": [],
+            "images": [],
+            "hosts": [],
+        }
+        body = dict(audit["body"])  # type: ignore[call-overload]
+        assert body["size"] >= 18 and body["height"] >= 1.5
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("lang", ["en", "uk"])
+def test_the_two_typefaces_load_from_the_site(tmp_path: Path, lang: str) -> None:
+    # given the page and the stats sub-page as published
+    _built(tmp_path)
+    stats = "stats/index.html" if lang == "en" else f"stats/{lang}/index.html"
+
+    # when Chrome shows them in a Latin and a Cyrillic language
+    page, sub = _audits(
+        tmp_path, [f"predicts/index.html?lang={lang}", f"predicts/{stats}"], 1280, False
+    )
+
+    # then both families are loaded and the title, a market's name and a tab are set in them
+    for audit in (page, sub):
+        assert {"Source Serif 4:loaded", "Source Sans 3:loaded"} <= set(audit["fonts"])  # type: ignore[call-overload]
+    assert page["rendered"] == {  # type: ignore[index]
+        "h1": "Source Serif 4:true",
+        ".market": "Source Serif 4:true",
+        ".tabs button": "Source Sans 3:true",
+        "body": page["rendered"]["body"],  # type: ignore[index]
+    }
+    assert sub["rendered"]["h1"] == "Source Serif 4:true"  # type: ignore[index]
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("dark", [False, True])
+def test_every_kind_of_card_reads_easily(tmp_path: Path, dark: bool) -> None:
+    # given step 87's fixture: picks, graded, taken back, each guesser, up and down
+    stated, front, ledger = _today_fixture()
+    probe = f"setTimeout(() => {{ {AUDIT.read_text()} }}, 300);"
+    shutil.copytree(Path(cli.__file__).parent / "fonts", tmp_path / "fonts")
+
+    # when Chrome renders Today with every day shown
+    click = "document.getElementById('earlier').click();"
+    clicks = f"{click} setTimeout(() => {{ {click} setTimeout(() => {{ {click} {probe} }}, 150) }}, 150);"
+    dom = _render(tmp_path, 1280, stated, front, "#us-today", True, dark, ledger, script=clicks)
+
+    # then each card's words pass the contrast and size bars
+    found = re.search(r'<pre id="audit">(.*?)</pre>', dom, re.S)
+    assert found is not None
+    audit = json.loads(html.unescape(found.group(1)))
+    assert audit["seen"] > 100
+    assert (audit["contrast"], audit["small"], audit["images"]) == ([], [], [])
+
+
+def test_the_fonts_weigh_at_most_400_kb_and_swap() -> None:
+    # given the fonts the page serves
+    fonts = Path(cli.__file__).parent / "fonts"
+    page = cli.predicts_template()
+
+    # when their sizes and faces are read
+    total = sum(f.stat().st_size for f in fonts.glob("*.woff2"))
+    faces = re.findall(r"@font-face \{.*?\}", page, re.S)
+
+    # then four files of 400 KB or less in all, each face swapping in when it loads
+    assert len(list(fonts.glob("*.woff2"))) == 4 and total <= 400_000
+    assert len(faces) == 4 and all("font-display: swap" in f for f in faces)
+    assert (fonts / "OFL.txt").read_text().count("Reserved Font Name 'Source'") == 2
+
+
+def test_the_page_names_no_other_host_but_the_counter() -> None:
+    # given the page's and the stats sub-page's templates
+    templates = [
+        cli.predicts_template(),
+        (Path(cli.__file__).parent / "stats.html").read_text(),
+    ]
+
+    # when every src and stylesheet they name is read
+    named = {
+        url
+        for t in templates
+        for url in re.findall(
+            r'(?:src=|<link rel="stylesheet" href=|url\()"?(https?://[^"\s)]+)', t
+        )
+    }
+
+    # then the counter is the only one
+    assert named == {"https://cloud.umami.is/script.js"}
+
+
+def test_dark_mode_reads_the_same_whether_chosen_or_preferred() -> None:
+    # given the page's two dark blocks: the reader's preference and a chosen theme
+    page = (Path(cli.__file__).parent / "predicts.html").read_text()
+    preferred = re.search(r':root:not\(\[data-theme="light"\]\) \{(.*?)\}', page, re.S)
+    chosen = re.search(r':root\[data-theme="dark"\] \{(.*?)\}', page, re.S)
+
+    # when their tokens are read
+    assert preferred is not None and chosen is not None
+
+    # then they are the same
+    assert preferred.group(1).split() == chosen.group(1).split()
