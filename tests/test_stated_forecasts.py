@@ -361,16 +361,21 @@ def test_a_basket_line_says_its_price_and_its_forecast_or_why_none() -> None:
     chips, few, no, cpi = cli.basket([run, coffee, bread, index], [], date(2026, 12, 1))
 
     # then each says its latest price, and a forecast over the 12 months or why there is none
-    assert chips["text"] == (
+    assert cli.line_words("en", chips) == (
         "Potato chips, 16 ounces: $6.28 in October 2026. Likely to cost more in October 2027"
         " than in October 2026. Tested on 41 past years, the guess was right 29 times and wrong"
         " 12 times. Its price rose in 30 of 44 past years. The usual way: prices in"
         " general rise, so this says little of its own."
     )
-    assert few["text"].startswith("Ground coffee, a pound: $6.28 in October 2026. No forecast:")
-    assert "only 25 past years could be tested" in few["text"]
-    assert "tested on 41 past years, the guess was right 28 times and wrong 13 times" in no["text"]
-    assert cpi["text"].startswith(
+    assert cli.line_words("en", few).startswith(
+        "Ground coffee, a pound: $6.28 in October 2026. No forecast:"
+    )
+    assert "only 25 past years could be tested" in cli.line_words("en", few)
+    assert (
+        "tested on 41 past years, the guess was right 28 times and wrong 13 times"
+        in cli.line_words("en", no)
+    )
+    assert cli.line_words("en", cpi).startswith(
         "Food at home (CPI): index 312.3 in October 2026. Likely to be higher in October 2027"
     )
 
@@ -400,7 +405,7 @@ def test_a_us_cpi_line_says_the_years_change_not_its_index() -> None:
 
     # then only the CPI line has a change, and its line gives it in place of the index
     assert meta == {"Food at home (CPI)": {"change": 2.7}}
-    assert line["text"].startswith(
+    assert cli.line_words("en", line).startswith(
         "Food at home (CPI): up 2.7% over the 12 months to October 2026. Likely to be higher"
     )
 
