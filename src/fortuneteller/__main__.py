@@ -5712,6 +5712,7 @@ def write_stats(
             .replace("__STATS_TITLE__", _attr(say(lang, "sub.title")))
             .replace("__STATS_DESCRIPTION__", _attr(say(lang, "sub.description")))
             .replace("__STATS_BODY__", body)
+            .replace("__THEME_LABEL__", _attr(say(lang, "theme.dark")))
             .replace("__FONTS__", "../fonts/" if lang == "en" else "../../fonts/")
         )
 

@@ -618,5 +618,6 @@
   "basket.no.not_often": "Keine Prognose: Geprüft an {called, plural, one {# früheren Jahr} other {# früheren Jahren}}, lag die Vorhersage {right, plural, other {#}}-mal richtig und {wrong, plural, other {#}}-mal falsch – das ist zu selten für eine Prognose.",
   "basket.rose.price": "Der Preis stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
   "basket.rose.prices": "Die Preise stiegen in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
-  "basket.rose.index": "Der Index stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}."
+  "basket.rose.index": "Der Index stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
+  "theme.dark": "Dunkles Design"
 }
