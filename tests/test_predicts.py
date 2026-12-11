@@ -1250,7 +1250,9 @@ const open = (src) => new Promise((r) => { frame.onload = () => setTimeout(r, 80
 const look = () => { const d = frame.contentDocument; const b = d.getElementById('theme');
   return { early: frame.contentWindow.earlyBg, bg: getComputedStyle(d.body).backgroundColor,
     theme: d.documentElement.getAttribute('data-theme'), pressed: b && b.getAttribute('aria-pressed'),
-    label: b && b.getAttribute('aria-label') }; };
+    label: b && b.getAttribute('aria-label'), text: getComputedStyle(d.body).color,
+    card: d.querySelector('.card') && getComputedStyle(d.querySelector('.card')).backgroundColor,
+    link: d.querySelector('a') && getComputedStyle(d.querySelector('a')).color }; };
 const press = () => frame.contentDocument.getElementById('theme').click();
 (async () => {
   const out = {}; localStorage.clear();
@@ -1343,6 +1345,13 @@ def test_the_switch_turns_the_theme_and_keeps_it(tmp_path: Path, dark: bool) -> 
     assert seen["uk"]["start"]["label"] == "Темна тема"
     # and nothing fades from one theme to the other, and a nonsense kept value is ignored
     assert seen["moving"] == 0
+    # and the dark theme is the owner's soft charcoal: cards, text and links
+    night = seen["page"]["start" if dark else "once"]
+    assert (night["card"], night["text"], night["link"]) == (
+        "rgb(34, 34, 34)",
+        "rgb(232, 232, 232)",
+        "rgb(154, 180, 216)",
+    )
     assert (seen["blue"]["bg"], seen["blue"]["theme"]) == (device, None)
     # and with storage blocked, as in a private window, a press still turns it for the visit
     assert (seen["blocked"]["bg"], seen["blocked"]["pressed"]) == (other, str(not dark).lower())
