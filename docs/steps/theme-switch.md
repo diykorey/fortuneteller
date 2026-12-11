@@ -32,7 +32,16 @@ held to its contrast bar in both themes. This step adds the button and the remem
   transition on the page's colours, so nothing fades from one theme to the other on load. Storage
   that fails (a private window, blocked site data) leaves the choice for this visit only, as the
   page already does for the chosen language; a kept value other than `light` or `dark` is ignored.
-- **Nothing else changes:** no new colours; the two themes are step 97's.
+- **Nothing else changes** in the light theme, step 97's.
+
+*Amended 2026-12-11, by the owner, before anything was built:* "We need better dark theme, check
+https://medium.com/ as reference". Medium's website has no dark theme of its own (its one
+dark-mode rule blends images); of three palettes offered, the owner chose **soft charcoal**:
+page `#191919`, cards `#222222`, text `#e8e8e8`, grey text `#a8a8a8`, links and the accent
+`#9ab4d8`. The grey is raised to `#b3b3b3`, since `#a8a8a8` on the cards measures about 6.7:1,
+under the 7:1 bar; the up and down colours, the rules and the soft grounds are set by the same
+bar on the cards, the nearest passing step from today's. The dark theme of the page and of the
+stats sub-page change alike, in the device's dark and the switch's.
 
 ## The rule, fixed before measuring
 
@@ -52,6 +61,8 @@ Written 2026-12-11, before anything is built. The step measures the page. Every 
   after the device's setting changes; storage that throws leaves a press working for the visit.
 - **The button fits:** at least 44 by 44 px; inside the masthead at 390, 720 and 1280 px, nothing
   wider than its box (step 96's width check, all nine languages, both themes, passes as it is).
+- **The dark palette:** in dark, the body's background is `#191919`, a card's `#222222`, the
+  body text `#e8e8e8`, the accent `#9ab4d8`.
 - **Contrast:** step 97's test passes in both themes, the button's symbol counted as text: at
   least 7:1, or 4.5:1 for text 24 px or more or 19 px bold.
 - **The words:** `theme.dark` in all nine catalogs; step 96's key test (every key in every
@@ -59,8 +70,8 @@ Written 2026-12-11, before anything is built. The step measures the page. Every 
   string means, a second compares it with the English) passes in the eight other than English,
   after at most one round of rewrites, a failing language rewritten once.
 - **English unchanged** but for the button: the tests that pin the page's words pass as they are.
-- **The owner** approves four screenshots before merging, English, Today tab: light and dark at
-  390 and 1280 px, the button visible in each.
+- **The owner** approves six screenshots before merging, English: light and dark at 390 and 1280 px
+  on the Today tab, the button visible in each, and the dark Stats tab and stats sub-page at 1280.
 - **Expected outcome:** every test above passes on the first CI run of the built branch; part 3
   passes in at least 6 of the 8 at its first reading (a two-word label, simpler than step 96's
   sentences) and in all 8 after the one round.
@@ -86,7 +97,7 @@ One pull request.
 ## What this step does not do
 
 - No third, "follow the device" choice after a press: clearing the site's storage restores it.
-- No change to the colours of either theme.
+- No change to the light theme's colours.
 
 ## Technical details
 
