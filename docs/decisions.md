@@ -11,6 +11,14 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-11: A light and dark switch, by the owner
+
+**What:** the predictions page and its stats sub-page get a button that switches between light
+and dark and remembers the choice; built as step 99, before step 96's row 4a. **Why:** asked by
+the owner ("we need light dark themes switcher on UI"); the page followed the device alone. The
+order was the recommended one; the owner did not choose it. **Retires:** nothing. **Where:**
+[step 99](steps/theme-switch.md).
+
 ## 2026-12-10: Step 96's row 3b split in two
 
 **What:** row 3b of step 96 goes in two pull requests: 3b, the sayings and USDA lines and the way

@@ -222,6 +222,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   the same parts, done 2026-12-11: 165 lines and 244 strings, the English unchanged, the nine
   readers passing, part 2, part 3 and the one-round bar missed (flags standing with their reason).
   Next, row 4, the guesses.
+- **Step 99: a light and dark switch** ([the spec](steps/theme-switch.md)): one button on the
+  page and its stats sub-page, the choice remembered. Asked 2026-12-11 by the owner; the spec
+  written, its review next.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen
