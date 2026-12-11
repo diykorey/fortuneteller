@@ -7,6 +7,8 @@ then checked (part 1 by code, part 3 by two fresh readers). Usage:
                                           reader call per language, its form compared
   write_catalogs.py lineform OUT LANG...  row 3b's part 2, on the sayings' and USDA's lines
   write_catalogs.py linereaders OUT LANG... row 3b's nine readers, on the lines as rendered
+  write_catalogs.py basketform OUT LANG...   row 3c's part 2, on the food basket's lines
+  write_catalogs.py basketreaders OUT LANG... row 3c's nine readers, on the lines as rendered
 Every model answer is saved in OUT; nothing is written into the repository. Row 2a: with
 OUT/keys.json (a list of keys), only those keys are sheeted, written and read, and each
 language's file in OUT is its catalog in the repository with them merged in."""
@@ -64,6 +66,21 @@ LINES = (
     " its best guess and range in percent, each value given with its sign in its placeholder, the"
     " string adding the % sign; how often its past ranges held). Every number is in a placeholder"
     " or in digits; keep each sentence's facts, and add none."
+)
+# Row 3c: the food basket's lines, each a bold food name, a colon and sentences from parts.
+BASKET = (
+    " Some strings (keys starting food. or basket.) are the food basket's lines on the Studies tab,"
+    " each a bold name, a colon, then sentences: a food's name (food.<market>, the name only, a"
+    " country prefix in the key not shown), an example product (food.example.<product>, shown"
+    " mid-sentence after 'for example') or a UK statistics office's index (food.ons.<index>, shown"
+    " mid-sentence after 'the index for'); its latest price, index value or change over the year in"
+    " a month; whether it is likely to cost more or less a year on, with how often that guess was"
+    " right; or why there is no forecast; and how often it rose. Keep every unit as the sheet gives"
+    " it (a pound, 12 ounces, a gallon, a dozen, a kilo, 500 grams), never converted. Each currency"
+    " sign ($, £) is in the string: place it as {name} writes prices. A {{month}}, {{before}} or"
+    " {{from}} placeholder holds a month and its year as the browser writes them in {name}"
+    " (Ukrainian: in the nominative, as «lистопад 2026 р.»; write the sentence around that"
+    " form). lines.stop follows a bold name with no figure, before the next sentence."
 )
 WRITE = """You write the {name} version of a web page's interface, as a native {name} product
 writer would, for {name}-speaking readers. {page}
@@ -525,6 +542,220 @@ def lineform(step: str, out: Path, langs: list[str]) -> None:
             print("   ", b)
 
 
+BASKET_FORM = """Each text below is a line from a {name} web page about food prices, in a country's
+part of the page. For each id, fill a form from the text alone, in English, a field that does not
+apply as null: "figure" (the price, index value or change it gives, as written, a currency or
+percent sign dropped; null if none), "currency" ("dollar", "pound" or null), "way" ("up", "down" or
+"unchanged" for a change over the year, else null), "month" (the month of the figure, or the month
+a change runs to, as YYYY-MM), "carried_from" (YYYY-MM, if a price is carried forward from an
+earlier month), "example" (true if the figure is an example product's price), "cannot_work_out"
+(true if it says a change over the year cannot be worked out), "forecast" ("more" or "less" if it
+says the price is likely to cost more or less, "higher" or "lower" if it says it is likely to be
+higher or lower, else null), "forecast_month" and "against_month" (YYYY-MM, the month forecast and
+the month compared with), "tested" (the past years tested; 0 if none could be), "right" and
+"wrong" (the times the guess was right and wrong), "needed" (the years needed, if it says too
+few), "stopped" (when a series stopped: YYYY-MM, or YYYY if only a year), "rose" and "of_years"
+(it rose in how many of how many past years), "usual" (true if it says prices in general rise, so
+this says little), and "extra" (true if it claims anything else). Answer with one JSON object and
+nothing else: {{"id": {{...}}, ...}}.
+
+{texts}
+"""
+
+
+def _basket_group(market: str) -> str:
+    for code, prefix in (("uk", "UK: "), ("canada", "Canada: ")):
+        if market.startswith(prefix):
+            return code
+    if market.startswith(("Germany: ", "Switzerland: ", "China: ")):
+        return "others"
+    return "us"
+
+
+def _basket_line_facts(line: dict[str, object]) -> dict[str, object]:
+    """What a reader should find in a basket ``line``, from its parts."""
+    parts = {k: a for k, a in line["says"]}  # type: ignore[union-attr, misc]
+
+    def month(arg: object) -> object:
+        return None if arg is None else str(arg["month"])  # type: ignore[index]
+
+    def fixed(arg: object) -> object:
+        return None if arg is None else float(arg["n"])  # type: ignore[index]
+
+    first = next(iter(parts), "")
+    a = (
+        parts.get(first, {})
+        if first.startswith(
+            ("basket.example", "basket.dollar", "basket.pound", "basket.index", "basket.change")
+        )
+        else {}
+    )
+    likely = next((k for k in parts if k.startswith("basket.likely.")), None)
+    record = parts.get("basket.record") or parts.get("basket.no.not_often") or {}
+    rose = next(a for k, a in parts.items() if k.startswith("basket.rose."))
+    stopped = (
+        month(parts["basket.no.ons_stopped"]["month"])
+        if "basket.no.ons_stopped" in parts
+        else "2018"
+        if "basket.no.de_stopped" in parts
+        else next(
+            (
+                month(parts[k]["month"])
+                for k in ("basket.no.ch_stopped", "basket.no.ch_unread")
+                if k in parts
+            ),
+            None,
+        )
+    )
+    tested = (
+        record.get("called")
+        if record
+        else parts["basket.no.too_few"]["called"]
+        if "basket.no.too_few" in parts
+        else 0
+        if "basket.no.none_yet" in parts
+        else None
+    )
+    return {
+        "figure": fixed(a.get("price") or a.get("n") or a.get("size")),
+        "currency": "dollar"
+        if first in ("basket.example", "basket.dollar")
+        else "pound"
+        if first.startswith("basket.pound")
+        else None,
+        "way": first.removeprefix("basket.change.") if first.startswith("basket.change.") else None,
+        "month": month(a.get("month")),
+        "carried_from": month(a.get("from")),
+        "example": first == "basket.example",
+        "cannot_work_out": "basket.gap" in parts,
+        "forecast": likely.removeprefix("basket.likely.") if likely else None,
+        "forecast_month": month(parts[likely]["month"]) if likely else None,
+        "against_month": month(parts[likely]["before"]) if likely else None,
+        "tested": tested,
+        "right": record.get("right"),
+        "wrong": record.get("wrong"),
+        "needed": 30 if {"basket.no.too_few", "basket.no.none_yet"} & set(parts) else None,
+        "stopped": stopped,
+        "rose": rose["up"],
+        "of_years": rose["years"],
+        "usual": "basket.usual" in parts,
+    }
+
+
+def _basket_seen(form: dict[str, object]) -> dict[str, object]:
+    """A reader's form, normalised: numbers as numbers, months as YYYY-MM, flags as booleans."""
+
+    def number(v: object) -> object:
+        if v is None or v == "":
+            return None
+        return float(str(v).replace("\u2212", "-").replace("%", "").replace(",", ".").strip())
+
+    out: dict[str, object] = {}
+    for f in ("figure", "tested", "right", "wrong", "needed", "rose", "of_years"):
+        out[f] = number(form.get(f))
+    for f in ("month", "carried_from", "forecast_month", "against_month", "stopped"):
+        v = form.get(f)
+        out[f] = None if v in (None, "") else str(v).strip()[:7]
+    for f in ("currency", "way", "forecast"):
+        v = form.get(f)
+        out[f] = None if v in (None, "", "none") else str(v).strip().lower()
+    for f in ("example", "cannot_work_out", "usual"):
+        out[f] = bool(form.get(f))
+    return out
+
+
+def basketform(step: str, out: Path, langs: list[str]) -> None:
+    """Row 3c's part 2 (``basketform``: OUT/lines.json's basket lines and the test's added ones,
+    worded by ``line_words`` from OUT/<lang>.json) and its nine readers (``basketreaders``: the
+    lines as the page renders them, from studies_dump.py's OUT/dump-<lang>.json), in four forms
+    per language (the US, the UK, Canada, the rest): each language's form against the English's,
+    field by field, English first; the English's also against the facts."""
+    import test_languages
+
+    lines = json.loads((out / "lines.json").read_text())["basket"]
+    if step == "basketform":
+        lines += test_languages._basket_lines()[:13]
+    groups: dict[str, list[int]] = {}
+    for i, line in enumerate(lines):
+        groups.setdefault(_basket_group(str(line["market"])), []).append(i)
+    for lang in ["en", *[x for x in langs if x != "en"]]:
+        name = NAMES.get(lang, ("English", "English"))[0]
+        if step == "basketform":
+            cli.CATALOGS_CACHE.clear()
+            cli.CATALOGS_CACHE.update(cli.catalogs())
+            if lang != "en":
+                cli.CATALOGS_CACHE[lang] = json.loads((out / f"{lang}.json").read_text())
+            texts = [cli.line_words(lang, line) for line in lines]
+        else:
+            countries = json.loads((out / f"dump-{lang}.json").read_text())["lines"]["countries"]
+            order = {c: iter(v) for c, v in countries.items()}
+            texts = [""] * len(lines)
+            for code in ("us", "uk", "canada", "germany", "switzerland", "china"):
+                mine = [i for i, line in enumerate(lines) if _country(str(line["market"])) == code]
+                shown = (
+                    sorted(mine, key=lambda i: not lines[i].get("forecast"))
+                    if any(lines[i].get("forecast") for i in mine)
+                    else mine
+                )
+                for i in shown:
+                    texts[i] = next(order[code])
+        cached = out / f"{lang}.{step}.json"
+        if lang == "en" and cached.exists():
+            form = json.loads(cached.read_text())["form"]
+        else:
+            form = {}
+            for group, ids in groups.items():
+                listed = "\n".join(f"{i}: {texts[i]}" for i in ids)
+                form.update(
+                    answer_json(
+                        cli._run_model(BASKET_FORM.format(name=name, texts=listed), web=False)
+                    )
+                )
+        english = (
+            form if lang == "en" else json.loads((out / f"en.{step}.json").read_text())["form"]
+        )
+        bad = []
+        for i, line in enumerate(lines):
+            got, want = form.get(str(i)) or {}, english.get(str(i)) or {}
+            if lang == "en":
+                facts = _basket_line_facts(line)
+                seen = _basket_seen(got)
+                wrong = [f for f in facts if seen[f] != _basket_seen(facts)[f]]
+                if wrong:
+                    bad.append(
+                        f"{i}: {', '.join(f'{f} {seen[f]!r} not {_basket_seen(facts)[f]!r}' for f in wrong)}"
+                    )
+            else:
+                a, b = _basket_seen(got), _basket_seen(want)
+                wrong = [f for f in a if a[f] != b[f]]
+                if wrong:
+                    bad.append(f"{i}: {', '.join(f'{f} {a[f]!r} not {b[f]!r}' for f in wrong)}")
+            if got.get("extra"):
+                bad.append(f"{i}: extra")
+        cached.write_text(
+            json.dumps({"texts": texts, "form": form, "bad": bad}, ensure_ascii=False, indent=1)
+        )
+        flagged = {b.split(":")[0] for b in bad}
+        print(
+            f"{lang}: {step} {len(lines) - len(flagged)} of {len(lines)} lines as the {'facts' if lang == 'en' else 'English'}"
+        )
+        for b in bad:
+            print("   ", b)
+
+
+def _country(market: str) -> str:
+    for code, prefix in (
+        ("uk", "UK: "),
+        ("canada", "Canada: "),
+        ("germany", "Germany: "),
+        ("switzerland", "Switzerland: "),
+        ("china", "China: "),
+    ):
+        if market.startswith(prefix):
+            return code
+    return "us"
+
+
 def main() -> None:
     step, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
@@ -535,8 +766,13 @@ def main() -> None:
         PAGE += STUDY
     if any(k.startswith(("saying.", "usda.")) for k in SUBSET):
         PAGE += LINES
+    if any(k.startswith(("food.", "basket.")) for k in SUBSET):
+        PAGE += BASKET
     if step in ("lineform", "linereaders"):
         lineform(step, out, sys.argv[3:])
+        return
+    if step in ("basketform", "basketreaders"):
+        basketform(step, out, sys.argv[3:])
         return
     if step in ("studyform", "readers"):
         studyform(step, out, sys.argv[3:])

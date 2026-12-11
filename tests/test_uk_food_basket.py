@@ -114,11 +114,11 @@ def test_a_uk_line_says_pounds_and_where_its_price_was_carried_forward_from() ->
     milk_line, lamb_line = cli.basket([milk, lamb], [], date(2026, 12, 1), meta)
 
     # then milk is in pounds and carried forward; lamb has no forecast and says why
-    assert milk_line["text"].startswith(
+    assert cli.line_words("en", milk_line).startswith(
         "Milk, a pint: £0.68 in October 2026, carried forward from January 2025 by ONS's index"
         " for whole milk. No forecast:"
     )
-    assert lamb_line["text"].startswith(
+    assert cli.line_words("en", lamb_line).startswith(
         "Lamb loin chops, a kilo: £16.50 in January 2025. No forecast: ONS stopped publishing"
     )
     assert "row" not in lamb_line
@@ -151,7 +151,7 @@ def test_a_failed_join_never_states_a_forecast_even_where_its_own_past_holds() -
     (line,) = cli.basket([run], [], date(2026, 12, 1), meta)
 
     # then it keeps nothing
-    assert "row" not in line and "No forecast" in str(line["text"])
+    assert "row" not in line and "No forecast" in cli.line_words("en", line)
 
 
 def test_ons_months_are_read_oldest_first_and_an_empty_month_left_out() -> None:

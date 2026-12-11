@@ -4,7 +4,9 @@ text as written in the page (hidden parts too, for *English unchanged*) and as a
 under All with the Studies tab shown (for the nine readers). Run it with the code before and
 after (PYTHONPATH=<old checkout>/src for the before) and diff. Row 3b: with LINES (lines_facts.py's
 output), the data block's sayings and USDA lines are those, and the dump also holds the sayings'
-and the USDA block's lines, written and seen, under `lines`. Usage: studies_dump.py REPO LANG [LINES]"""
+and the USDA block's lines, written and seen, under `lines`. Row 3c: the basket's lines too, under
+`lines.basket` (written, and seen with the folds shut) and `lines.countries` (each country's lines,
+its fold opened). Usage: studies_dump.py REPO LANG [LINES]"""
 
 import functools
 import http.server
@@ -41,6 +43,15 @@ PROBE = """<script>setTimeout(() => {
     // For the nine readers: each line, the USDA fold opened.
     usda.querySelectorAll('details').forEach((d) => { d.open = true; });
     out.lines.items = [...document.querySelectorAll('#sayings .said li, #basket .usda li')].map((li) => li.innerText.trim());
+    // Row 3c: the food basket's lines, written and seen with their folds shut, then each
+    // country's lines with its fold opened.
+    const parts = [...document.querySelectorAll('#basket .country')];
+    const kept = (part) => [...part.querySelectorAll('.held, .rest')];
+    out.lines.basket = { written: parts.map((p) => kept(p).map((e) => e.textContent).join('')).join(''),
+      seen: parts.map((p) => kept(p).map(seen).join('\\n')).join('\\n') };
+    document.querySelectorAll('#basket details.more').forEach((d) => { d.open = true; });
+    out.lines.countries = Object.fromEntries(parts.map((p) => [p.dataset.country,
+      [...p.querySelectorAll('.held li, .rest li')].map((li) => li.innerText.trim())]));
     document.querySelectorAll('#studies > section').forEach((s) => {
       out[s.id] = { written: s.textContent.replace(/\\s+/g, ' ').trim(),
         seen: s.hidden ? '' : own(s) };

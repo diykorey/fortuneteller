@@ -96,7 +96,7 @@ def test_a_canada_line_shows_its_example_price_and_the_index_s_forecast() -> Non
     (line,) = cli.basket([run], [], date(2026, 12, 1), meta)
 
     # then the product's price, then the forecast over the index's months
-    assert str(line["text"]).startswith(
+    assert cli.line_words("en", line).startswith(
         "Fresh milk: for example milk, 2 litres, $5.50 in September 2026. Likely to cost more in October"
         " 2027 than in October 2026."
     )
