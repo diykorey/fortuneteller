@@ -708,7 +708,7 @@ Pass 2, the last (after round 1; round 2 rewrote sentences only):
     food.UK: Cabbage hearts, a kilo: cabbage hearts are a product, not inner leaves | read as: Cabbage inner leaves (per kilo)
   uk: 243 of 244 the same
     food.UK: Cabbage hearts, a kilo: cabbage core (stalk) is not cabbage hearts | read as: Cabbage core, a kilogram
-On the last pass, 5 flags on 4 names: fr and de food.Canada: Bread, rolls and buns; zh-Hans
+On the last pass, 5 flags on 3 names: fr and de food.Canada: Bread, rolls and buns; zh-Hans
 food.Spaghetti and macaroni, a pound; ja and uk food.UK: Cabbage hearts, a kilo. fr's, de's and
 zh-Hans's strings passed pass 1 and were not rewritten; ja's and uk's were rewritten in round 1 for
 a digit ("1 kilo") and flagged at pass 2.
@@ -725,7 +725,9 @@ Hand fix after round 1 (not a model round):
 French basket.no.ch_unread after round 2: Aucune prévision : l'ancienne série de données s'arrête en {month}, et la nouvelle n'a pas pu être lue aujourd'hui (problème passager).
 
 6. Part 2 and the nine readers (uv run python scripts/write_catalogs.py basketform | basketreaders OUT <lang>…)
-The English, part 2, run 1 (before the dated amendment to `example`): 178 lines, 92 flagged, every
+The English, part 2, run 1 (before the dated amendment to `example`, saved 14:55): 178 lines, 92
+flagged, every one `example` True not False (OUT/en.basketform.run1.json). It ran before any other
+language's part 2, which began after run 2 (14:59).
 The English, part 2, run 2: en: basketform 178 of 178 lines as the facts
 Part 2, first read (after round 1):
   fr: 177 of 178 lines as the English
@@ -865,6 +867,31 @@ Part 2, last read (after round 2; uk after the hand fix):
     90: extra
     91: extra
 uk's 23 flagged lines' texts are the same as at its first read, where none was flagged.
+The lines flagged at the last read, by id (0 to 164 published, 165 to 177 added), with their keys:
+  55: UK: Bananas, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  56: UK: Oranges, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  57: UK: Dessert pears, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  58: UK: Dessert apples, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  59: UK: Grapes, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  60: UK: Grapefruit, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  61: UK: Avocado, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  64: UK: Mushrooms, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  65: UK: Onions, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  67: UK: Cauliflower, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  68: UK: Cabbage hearts, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  69: UK: Tomatoes, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  71: UK: New potatoes, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  73: UK: Instant coffee, 100 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  75: UK: Milk, a pint (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  77: UK: Self-raising flour, 1.5 kilos (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  78: UK: White loaf, unwrapped, 800 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  79: UK: White loaf, sliced, 800 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  81: UK: White fish fillets, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  84: UK: Pork sausages, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  85: UK: Ham, 113 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  90: UK: Lamb loin chops, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  91: UK: Margarine or low-fat spread, 400 to 500 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  173: Switzerland: Food and drinks (CPI) (basket.change.up, basket.no.ch_unread, basket.rose.index)
 The readers (the page as rendered under All, each country's fold opened, four forms):
   en: 165 of 165 lines as the facts
   fr: 165 of 165 lines as the English
@@ -877,39 +904,7 @@ The readers (the page as rendered under All, each country's fold opened, four fo
   uk: 165 of 165 lines as the English
 
 7. The page and Python on whole lines
-uv run python compare_lines.py OUT, on the dumps of section 6, prints:
+uv run python scripts/basket_compare.py OUT, on the dumps of section 6, prints:
   1485 of 1485 published lines the same, page and Python
-The 13 added lines and 4 reached in all nine: uv run pytest tests/test_languages.py -k word_each_basket_line.
-compare_lines.py:
-  """Row 3c: each published basket line as the page renders it (studies_dump.py's dump-<lang>.json,
-  each country's lines, its fold opened) and as line_words words it, in all nine languages."""
-  import json
-  import re
-  import sys
-  
-  import fortuneteller.__main__ as cli
-  
-  out = sys.argv[1]
-  lines = json.load(open(f"{out}/lines.json"))["basket"]
-  order = ("us", "uk", "canada", "germany", "switzerland", "china")
-  prefix = {"uk": "UK: ", "canada": "Canada: ", "germany": "Germany: ", "switzerland": "Switzerland: ", "china": "China: "}
-  
-  
-  def country(m):
-      return next((c for c, p in prefix.items() if m.startswith(p)), "us")
-  
-  
-  total = same = 0
-  for lang in cli.LANGUAGES:
-      shown = json.load(open(f"{out}/dump-{lang}.json"))["lines"]["countries"]
-      for c in order:
-          mine = [l for l in lines if country(l["market"]) == c]
-          if any(l["forecast"] for l in mine):
-              mine = sorted(mine, key=lambda l: not l["forecast"])
-          for line, text in zip(mine, shown[c], strict=True):
-              total += 1
-              a, b = re.sub(r"\s", " ", text), re.sub(r"\s", " ", cli.line_words(lang, line))
-              same += a == b
-              if a != b:
-                  print("differs:", lang, repr(a), repr(b))
-  print(f"{same} of {total} published lines the same, page and Python")
+The 13 added lines, and 4 lines of branches the published data reaches, in all nine: uv run pytest tests/test_languages.py -k word_each_basket_line.
+The script is scripts/basket_compare.py in the repository.
