@@ -356,6 +356,35 @@ wrapped the same way by code, the text unchanged, since the key test requires th
 3a's rule lets a study's string; (4) its number words leave out 三文鱼 (salmon), whose 三 is a sound,
 as 3b's left out 五 in 五月. (3) and (4) loosen part 1.
 
+*Amended 2026-12-11, before row 4 was built* ([why](../decisions.md#2026-12-11-step-96s-row-4-split-in-three)):
+row 4 is three pull requests. **4a**, `fortuneteller languages --day D` and the page: the method
+above for one day's guesses (sheets from the English shown, part 2 on the English, the eight
+written, all nine checked, a failing text rewritten once, then held back), `langs/<day>.json`
+written, and the page and the stats sub-page showing a guess's statement and reasoning (Today's
+cards, History, the sub-page) in the chosen language from it; the held-back test with the planted
+wrong number, lost label and extra line, the model stubbed; and the command run by hand on two
+past days, its calls and minutes recorded against the calls bar. **4b**, the command in
+`scripts/release-day.sh draft` after `guess`, its file committed to the day's front pull request
+before the 18:00 merge, the installed job updated; the hash test; two evenings end to end, their
+pull requests linked. **4c**, every past day written, the reviews (written at grading, days after
+the guess: their file and the job that writes them settled in 4c's own amendment), and the chips
+shown. Settled now, for all three:
+- **English never waits on the languages:** English shows every guess as today, whether or not
+  its day has a file; "the page shows a guess only when all nine of its texts are in the file"
+  holds for the eight other languages, which show a guess with no text of theirs in English,
+  marked as such, until 4c (the chips stay hidden till then). A `languages` run that fails, holds
+  a guess back or never runs leaves the English front pull request free to merge.
+- **The hash test** checks only days that have a `langs/` file.
+- **The key** is `market|direction|last|guesser` within a day: two ledger days hold the same
+  market, direction and end from two guessers (2026-11-30 EURUSD, news and grounded; 2026-12-08
+  UGA, news and oil).
+- **Part 1 on a guess's text** reads dates as 3a does: a date's day and year are checked, a
+  month's name is not; the number words are the catalog's `check.number_words`.
+- **The nine readers** for 4a read the Today tab and History of the two hand-run days in each
+  language; the calls bar is judged on each of those days, and its minutes are recorded, the
+  18:00 bar judged in 4b.
+This amendment is committed and pushed alone before 4a's code and its first model call.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.

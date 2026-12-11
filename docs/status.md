@@ -221,7 +221,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   passing, part 3 and the one-round bar missed (three names flagged at the last pass; two rounds in four languages). 3c, the food basket on
   the same parts, done 2026-12-11: 165 lines and 244 strings, the English unchanged, the nine
   readers passing, part 2, part 3 and the one-round bar missed (flags standing with their reason).
-  Next, row 4, the guesses.
+  Row 4 split in three (2026-12-11): 4a, the `languages` command and the page, in progress,
+  its amendment written; 4b, the 14:00 job; 4c, the past guesses, reviews and chips.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen

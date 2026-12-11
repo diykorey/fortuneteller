@@ -11,6 +11,17 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-11: Step 96's row 4 split in three
+
+**What:** row 4 of step 96 goes in three pull requests: 4a, the `languages` command and the page
+showing a guess's words in the reader's language, tried by hand on past days, the release job
+untouched; 4b, the command in the 14:00 job and two evenings run end to end; 4c, the past guesses
+written, the reviews, and the language chips shown. **Why:** the row holds a new command, a change
+to the job installed on the owner's laptop, about 340 calls of backfill (268 guesses over 19 days)
+and the chips; the command is measured by hand (its calls and time against the 36-call and 18:00
+bars) before the job depends on it, and the job comes before the backfill, since each day without
+it adds about 18 calls. **Retires:** row 4 as one pull request. **Where:** [step 96](steps/languages.md).
+
 ## 2026-12-10: Step 96's row 3b split in two
 
 **What:** row 3b of step 96 goes in two pull requests: 3b, the sayings and USDA lines and the way
