@@ -144,7 +144,7 @@ anything was built. The step measures nothing; each row passes or not on these:
 | --- | --- | --- |
 | 1 | The frame | Chips (hidden), language matching, `?lang=`; every string in `predicts.html`, static and built in its script, in nine catalogs, and a test that finds no letters left in the page's markup or script outside the catalogs; every `toLocale…`/`Intl` display call takes the chosen language. Key test, parts 1 and 3, width check, English unchanged. |
 | 2 | The built texts | The Python writes facts and keys, and a test finds no English sentence in the data block; the page renders them; the stats sub-page per language. Key test, all three parts on each template filled with today's data, the Intl–Babel test, width check, English unchanged. |
-| 3 | The studies | The ten study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages. Key test, both parts per section, width check, the nine readers; the owner approves the English, which does not change. *Split 2026-12-10 into 3a, 3b and 3c by the amendments below.* |
+| 3 | The studies | The ten study sections (`sayings`, `mortgage`, `pump`, `sweets`, `softs`, `layoffs`, `depumptoday`, `depump`, `ofgem`, `basket` with its USDA block) written natively in eight more languages. Key test, both parts per section, width check, the nine readers; the owner approves the English, which does not change. *Split 2026-12-10 into 3a, 3b and 3c by the amendments below, each row's bars in its amendment.* |
 | 4 | The guesses | `fortuneteller languages` in the 14:00 job and by hand after a rewording; held back tested with a planted wrong number, a planted lost label and a planted extra line; the past guesses written; two evenings run end to end, their pull requests linked. Key test over every day, the calls bar, the nine readers. |
 
 *Amended 2026-12-09, before row 2 was built* ([why](../decisions.md#2026-12-09-step-96s-row-2-split-in-two)):
@@ -265,12 +265,13 @@ each with both records, and 5 sayings, 4 *does not hold* and 1 *too few*.
 *Amended 2026-12-11, before row 3c was built:* **3c**, the food basket's lines on 3b's parts. Each
 line keeps `market` as its code (the page sorts lines into countries by its prefix) and drops
 `text`, `example` and `joined_by`, which are English; `name` is `food.<market>`, one key per
-market, so a name shared by two countries ("Beef") can be written apart. That makes the names 165
-(one per market in the published data, and any market in `study.py`'s lists the data lacks, listed
-in the evidence) where 3b's count of 206 counted 153 names once each; with 36 example products
-(`food.example.<English>`, written as they read mid-sentence, the English lowercased at its first
-letter as `basket_words` does today) and 17 ONS index names (`food.ons.<English>`, the English
-lowercased in full), about 218. The sentences are 25 keys, one per branch of `basket_words`: the
+market, so a name shared by two countries ("Beef") can be written apart. That makes the names 165,
+one per market in the published data, which holds every market of `study.py`'s food lists (the
+Swiss kinds named as Germany's), where 3b's count of 206 counted 153 names once each; with 36
+example products (`food.example.<English>`, passed as `{"key": …}` to `basket.example`, written as
+they read mid-sentence, the English lowercased at its first letter as `basket_words` does today)
+and 17 ONS index names (`food.ons.<English>`, the line's `joined_by` today, passed as `{"key": …}`
+to `basket.pound_carried`, the English lowercased in full), 218 names. The sentences are 25 keys, one per branch of `basket_words`: the
 latest figure (`basket.example`, `basket.dollar`, `basket.pound`, `basket.pound_carried`,
 `basket.index`, `basket.change.up`, `.down`, `.unchanged`, and `basket.gap` for a change that
 cannot be worked out), the forecast (`basket.likely.more`, `.less`, `.higher`, `.lower`,
@@ -292,15 +293,16 @@ The branches, and which the published data reaches (the 165 lines of 2026-12-10,
 
 | Figure | Reached | Added |
 | --- | --- | --- |
-| A price in dollars or pounds, carried forward or not; an example product; a change up or down; a change that cannot be worked out | dollar, pound, pound carried, example, change up and down, gap | change unchanged (0.0), a bare name (no figure), an index value |
-| What follows | a forecast up in price (more) and in an index (higher), with the usual way; too few, with and without tested years; not often enough; ONS stopped | a forecast down in price (less), in an index (lower) and after a change that cannot be worked out; Germany stopped in 2018; Switzerland stopped, newer not close and newer not read |
+| A price in dollars or pounds, carried forward or not; an example product; a change up or down; a change that cannot be worked out | dollar, pound, pound carried, example, change up and down, gap | (1) a change of 0.0, worded "unchanged" with no figure; (2) a bare name (no figure); (3) an index value |
+| What follows | a forecast up in price (more) and in an index (higher), with the usual way; too few, with and without tested years; not often enough; ONS stopped | (4) a forecast down in price (less); (5) in an index (lower); (6) after a change that cannot be worked out; (7) Germany stopped in 2018; Switzerland stopped, (8) the newer series not close, (9) the newer not read |
 
-Thirteen added lines cover what the data does not reach: the nine in the table's last column, and
+Thirteen added lines cover what the data does not reach: the nine numbered in the table, and
 four for plural forms (too few with 1 tested year; not often enough with 2 right and 21 wrong; a
 rise in 1 of 5 years; an example product's record with 1 right and 1 wrong). Each is a market of
 the published data with its facts changed; the Ukrainian writer is told a month arrives in the nominative (`листопад 2026 р.`), as
-`stated.outcome_home` and `card.way_in` take it, and every writer that units ("a pound", "12
-ounces", "a dozen") are kept, never converted.
+`stated.outcome_home` and `card.way_in` take it, and every writer is told to keep the units ("a
+pound", "12 ounces", "a dozen") as they are, never converted. This amendment is committed and
+pushed alone before 3c's code and its first model call.
 
 Row 3c's checks, fixed before its first model call, are 3b's on these lines and keys:
 - **Key test, part 1,** on every new string (the 12 months and the 30 years needed included).
@@ -309,14 +311,19 @@ Row 3c's checks, fixed before its first model call, are 3b's on these lines and 
   by Python, read by a fresh reader in four forms per language (the US; the UK; Canada; Germany,
   Switzerland and China), each added line in its country's form. Per line, named fields, each
   number as written with its sign and decimals: `figure` (the price, index or change, the currency
-  and percent signs dropped), `way` (up, down, unchanged or none), `month`, `carried_from`,
+  and percent signs dropped; none for a bare name or a change of 0), `currency` (dollar, pound or
+  none), `way` (up, down, unchanged or none), `month`, `carried_from`,
   `example` (true or false), `cannot_work_out` (true or false), `forecast` (more, less, higher,
   lower or none), `forecast_month`, `against_month`, `tested`, `right`, `wrong`, `needed`,
   `stopped` (the month or year a series stopped, or none), `rose`, `of_years`, `usual` (true or
-  false), and `extra`. Code compares each with the English text's form; `extra` true fails.
+  false), and `extra`. Every form has every field, one that does not apply filled as none. Code
+  compares each with the English text's form, and the English text's form with the line's facts
+  (3b's lineform did the same); `extra` true fails.
 - **Part 3** for the 218 names: every name the same in all eight on the last pass.
 - **The nine readers** read the food basket section as the page renders it under *All*, its folds
-  opened, one reader per language and country part, and fill part 2's forms; all eight match the
+  (each country's `<details>` of lines with no forecast) opened, in part 2's four forms: one fresh
+  call per language and form, 36 in all, the fourth reading Germany, Switzerland and China
+  together; all eight match the
   English reader on every field of every line.
 - **The page and Python agree on whole lines:** the published lines and the 13 added, in all nine
   languages, both ways, every space character compared as one.
@@ -328,8 +335,8 @@ Row 3c's checks, fixed before its first model call, are 3b's on these lines and 
 - **The Intl–Babel test** covers the new keys and a month argument for all 12 months in all nine
   languages, spaces compared as one; **the width check** as in 3b.
 - **Expected outcome:** written from 3b's results (24 of 27 names on the last pass; four of eight
-  languages in one round): every bar passes but two, part 3, a few of the 218 names flagged on the
-  last pass, and the one-round bar, missed in about half the languages. Both stay bars; a miss is
+  languages in one round): every bar passes but two, part 3, between 1 and 10 of the 218 names
+  flagged on the last pass, and the one-round bar, missed in 3 to 5 of the 8 languages. Both stay bars; a miss is
   reported with its flags. Not checked by any reader: a Ukrainian month in the wrong case, since
   the forms read meaning; the writer's note is the only guard.
 
@@ -337,6 +344,7 @@ Row 3c's checks, fixed before its first model call, are 3b's on these lines and 
 
 - **A number changed:** part 1 matches every number and date both ways.
 - **A sign, a range's order or a decimal turned (3b):** part 2's named fields, read per line.
+- **A dollar written for a pound (3c):** part 2's `currency` field.
 - **The page and Python wording a line differently:** the whole-line test (3b).
 - **A claim turned, counts swapped, a label or hedge lost, a line added:** part 2's form.
 - **A bad sheet:** the English is checked against its own sheet first.
