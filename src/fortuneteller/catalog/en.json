@@ -609,16 +609,16 @@
   "basket.likely.less": "Likely to cost less in {month} than in {before}.",
   "basket.likely.higher": "Likely to be higher in {month} than in {before}.",
   "basket.likely.lower": "Likely to be lower in {month} than in {before}.",
-  "basket.record": "Tested on {called} past years, the guess was right {right} times and wrong {wrong} times.",
+  "basket.record": "Tested on {called, plural, other {#}} past years, the guess was right {right, plural, other {#}} times and wrong {wrong, plural, other {#}} times.",
   "basket.usual": "The usual way: prices in general rise, so this says little of its own.",
   "basket.no.ons_stopped": "No forecast: ONS stopped publishing its price after {month}, and its index does not follow it closely enough to carry it on.",
   "basket.no.de_stopped": "No forecast: the older series stopped in 2018, and the newer one does not follow it closely enough to carry it on.",
   "basket.no.ch_stopped": "No forecast: the older series stopped in {month}, and the newer one does not follow it closely enough to carry it on.",
   "basket.no.ch_unread": "No forecast: the older series stopped in {month}, and the newer one could not be read today.",
-  "basket.no.too_few": "No forecast: only {called} past years could be tested, and 30 are needed.",
+  "basket.no.too_few": "No forecast: only {called, plural, other {#}} past years could be tested, and 30 are needed.",
   "basket.no.none_yet": "No forecast: no past year could be tested yet, and 30 are needed.",
-  "basket.no.not_often": "No forecast: tested on {called} past years, the guess was right {right} times and wrong {wrong} times: not often enough to say.",
-  "basket.rose.price": "Its price rose in {up} of {years} past years.",
-  "basket.rose.prices": "Its prices rose in {up} of {years} past years.",
-  "basket.rose.index": "It rose in {up} of {years} past years."
+  "basket.no.not_often": "No forecast: tested on {called, plural, other {#}} past years, the guess was right {right, plural, other {#}} times and wrong {wrong, plural, other {#}} times: not often enough to say.",
+  "basket.rose.price": "Its price rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
+  "basket.rose.prices": "Its prices rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
+  "basket.rose.index": "It rose in {up, plural, other {#}} of {years, plural, other {#}} past years."
 }

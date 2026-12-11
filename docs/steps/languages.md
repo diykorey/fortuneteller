@@ -340,6 +340,13 @@ Row 3c's checks, fixed before its first model call, are 3b's on these lines and 
   reported with its flags. Not checked by any reader: a Ukrainian month in the wrong case, since
   the forms read meaning; the writer's note is the only guard.
 
+*Amended 2026-12-11, after part 2's first English read and before any other language's:* the
+first read of the English lines matched their facts on every field of all 178 lines but `example`,
+which the reader set true on 92 lines whose figure is the item's own price (the US's and the UK's),
+not an example product's. The form's `example` now reads "true only if the text gives a product's
+price as an example ('for example …'); a food's own price is not one"; the English is read again
+with it, and the run before it is kept in the evidence.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -585,3 +592,51 @@ until row 3c. Written 2026-12-10, committed 2026-12-11 after midnight.
   the number words too, in every string. This loosens part 1, and it was done after seeing the
   failure.
 - 87 calls in all, counted from the saved answers (evidence section 3).
+
+### Row 3c, the food basket's lines (2026-12-11)
+
+**In plain words:** the food basket's 165 lines on the Studies tab are now written by the Python
+as a name and keyed parts and worded by the page in the reader's language; the English reads as
+before, character for character. 244 strings were written in eight more languages: 218 names of
+foods, example products and UK indexes, and 26 sentences and marks. Fresh readers given the page
+as it shows the lines found, in every language, the same figures, months, forecasts and records
+as the English reader in all 165. Three bars are **missed**: part 2, where readers of the lines as
+the Python words them marked a claim the English lacks in one French line, 24 Dutch and 23
+Ukrainian lines (the Ukrainian unchanged since a read that passed); part 3, five flags on four of
+the 218 names on the last pass, within the 1 to 10 expected; and the rewrites, two rounds in
+French, German, Dutch, Chinese and Japanese, within the 3 to 5 languages expected. No native
+speaker read them.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Key test, part 1 | Passes: 244 new strings in all nine (listed in evidence section 1), every digit as the English's; 0 problems in every language after round 1. The egg names, whose English writes "a dozen", may write it in words, as 3a's study strings may; 三文鱼 (salmon) is left out of the number words, a loosening made after seeing the failure | `uv run pytest tests/test_languages.py`; `uv run python scripts/write_catalogs.py check OUT <lang>`, [evidence](languages-step3c.txt) section 4 |
+| No sentence in the data block | Passes on 17 lines, every branch and every `basket.` sentence among them. `join`, a console note in English that the page never reads, leaves the data block too, found by this test | same, `-k basket_lines_carry` |
+| Part 2, the lines filled | **Missed:** the English matched its facts on all 178 lines (the 165 published, the 13 added), after the dated amendment to `example`. Last read: de, it, es, zh-Hans and ja 178 of 178 as the English's form; fr 177 (`extra` on the Swiss line whose newer series could not be read, its round-2 rewrite adding "a passing problem"); nl 154 (`extra` on the 23 lines where ONS stopped and that Swiss line); uk 155 (`extra` on the 23 ONS lines, their text the same as at uk's first read, which passed) | `uv run python scripts/write_catalogs.py basketform OUT <lang>…`, evidence section 6 |
+| Part 3, the names | **Missed, as expected:** on the last pass 5 flags on 4 of 218 names: fr and de *Bread, rolls and buns* (buns), zh-Hans *Spaghetti and macaroni* (pasta in general), ja and uk *Cabbage hearts* (inner leaves, core) | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
+| The nine readers | Passes: 165 of 165 lines in all eight as the English reader's, the English's matching the facts; `extra` true in none | `uv run python scripts/write_catalogs.py basketreaders OUT <lang>…`, evidence section 6 |
+| The page and Python agree on whole lines | Passes: 1,485 of 1,485 published lines the same (165 in each language); the 13 added and 4 reached lines in all nine by the test | evidence section 7; `uv run pytest tests/test_languages.py -k word_each_basket_line` |
+| English unchanged | (a) 165 of 165 basket lines as published (and the 5 sayings and 22 USDA lines); (b) the basket's lines, written and seen, the same before and after, each country's lines with its fold opened, and the ten sections; (c) the tests pinning English pass, their expected strings unchanged (full suite: 1,493 passed, 2 skipped) | `uv run python scripts/lines_facts.py REPO DB`; `uv run python scripts/studies_dump.py REPO en [LINES]`, evidence section 2; `uv run pytest` |
+| Intl–Babel test | Passes: 7,983 messages and 216 numbers, none differing; and each month of 2026 in all nine, 108, the same | `uv run pytest tests/test_languages.py -k "python_words" -s` |
+| Width check | Passes: 216 renders, now with the basket's, USDA's and sayings' lines in the data, every branch of the basket's among them; until now the check's data held none of them, so 3b's width check rendered none of its lines | `uv run pytest tests/test_predicts.py -k each_language` |
+| Expected: at most one round of rewrites a language | **Missed, as expected:** it, es, uk one; fr, de, nl, zh-Hans, ja two | evidence section 5 |
+
+- **Expected outcome:** two bars were expected to miss (part 3 and the rounds); both missed within
+  their ranges, and part 2 missed too, which was not expected.
+- **Why the flags stand, not rewritten:** the one round the bar allows, and a second in five
+  languages, were spent. The Ukrainian *Cabbage hearts* (серцевина, a cabbage's core) is likely
+  wrong; the others are a reader's narrower or wider reading of a common name. The readers are not
+  deterministic: uk's 23 part-2 flags fall on text a reader passed before, and the nine readers
+  passed every Dutch and Ukrainian line as the page shows it.
+- **Why a second round:** reading part 2's flags line by line. Chinese and Japanese said a UK price
+  carried forward was "the last price published", which their readers took as the series
+  stopping; the fact sheet had said so, not the English, and was corrected first. Dutch explained
+  who ONS is; German and French added to the Swiss and German stopped-series sentences.
+- **Fixed by code or by hand, not by a model round:** each count the English now marks as a plural
+  with only `other` was wrapped the same way in the eight where a writer left it bare, the text
+  unchanged (32 strings, after the key test's reading of arguments showed English and the eight
+  differing); one Ukrainian sentence after round 1, where a month ending "р." and the sentence's
+  full stop showed "р.." in 14 lines.
+- **The sheets:** four corrected, each saying more than the English: every lower-case note on
+  example products and ONS names before writing (wrong for German nouns), the Swiss index and the
+  UK ham before round 1, the carried-forward sentence before round 2.
+- 154 calls in all (evidence section 3).

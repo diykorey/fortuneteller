@@ -1010,9 +1010,18 @@ WIDE_PROBE = (
 def test_each_language_fits_the_width_and_shows_its_own_words(
     tmp_path: Path, lang: str, view: str, width: int, dark: bool
 ) -> None:
-    # given step 87's day of picks and guesses, every section open, on each tab
+    # given step 87's day of picks and guesses, every section open, on each tab, and the studies'
+    # lines the Python writes, every branch of the food basket's among them (step 96, row 3c)
+    from test_languages import _basket_lines, _study_lines
+
     stated, front, ledger = _today_fixture()
     words = cli.catalogs()[lang]
+    studied = _study_lines()
+    lines = {
+        "basket": _basket_lines(),
+        "sayings": [line for line in studied if "saying" in line],
+        "usda": [line for line in studied if "group" in line],
+    }
 
     # when Chrome renders it with the language in the address
     dom = _render(
@@ -1027,6 +1036,7 @@ def test_each_language_fits_the_width_and_shows_its_own_words(
         script=WIDE_PROBE,
         query=f"?lang={lang}",
         kinds=[(k, ledger) for k in cli.KINDS],
+        extra=lines,
     )
 
     # then the page is in that language, its chips hidden, and nothing is wider than its box
