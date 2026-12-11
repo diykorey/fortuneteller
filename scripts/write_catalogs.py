@@ -298,12 +298,14 @@ def part1(lang: str, cat: dict[str, object]) -> list[str]:
             bad.append(f"{lang} {k}: tags differ")
         if digits(msg) != digits(en):
             bad.append(f"{lang} {k}: digits {digits(msg)} not {digits(en)}")
-        for word in ("plural", "select"):
-            if msg.count(word) != en.count(word):
-                bad.append(f"{lang} {k}: {word} blocks differ")
-        for value in ("up {", "down {", "none {", "small {"):
-            if (value in en) != (value in msg):
-                bad.append(f"{lang} {k}: selector {value[:-2]} differs")
+        import test_languages
+
+        # Row 3c: the key test's own reading of the arguments, each select's options and each
+        # plural's "other" (a count's words, "up {size}", read as a selector before).
+        if test_languages._arguments(msg) != test_languages._arguments(en):
+            bad.append(
+                f"{lang} {k}: arguments {test_languages._arguments(msg)} not {test_languages._arguments(en)}"
+            )
         if len(re.findall(r"https?://", msg)) != len(re.findall(r"https?://", en)):
             bad.append(f"{lang} {k}: links differ")
     extra = set() if SUBSET else set(cat) - set(keys())
@@ -548,7 +550,8 @@ apply as null: "figure" (the price, index value or change it gives, as written, 
 percent sign dropped; null if none), "currency" ("dollar", "pound" or null), "way" ("up", "down" or
 "unchanged" for a change over the year, else null), "month" (the month of the figure, or the month
 a change runs to, as YYYY-MM), "carried_from" (YYYY-MM, if a price is carried forward from an
-earlier month), "example" (true if the figure is an example product's price), "cannot_work_out"
+earlier month), "example" (true only if the text gives a product's price as an example ("for
+example ..."); a food's own price is not one), "cannot_work_out"
 (true if it says a change over the year cannot be worked out), "forecast" ("more" or "less" if it
 says the price is likely to cost more or less, "higher" or "lower" if it says it is likely to be
 higher or lower, else null), "forecast_month" and "against_month" (YYYY-MM, the month forecast and

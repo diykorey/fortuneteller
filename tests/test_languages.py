@@ -37,11 +37,12 @@ NOT_SHOWN = {
 # a fact from data, so its versions may too: the two kinds, the two charts.
 IN_WORDS = {"how.scored", "kind.report_day.words", "chart.intro"}
 # Row 3a: a study's English writes some counts in words ("twelve cases", "eight meetings"); each
-# study string that does may do so in every language, its digits still matched.
+# study string that does may do so in every language, its digits still matched; row 3c: a food's
+# name too ("a dozen").
 IN_WORDS |= {
     key
     for key, message in json.loads((CATALOG / "en.json").read_text()).items()
-    if key.startswith("study.")
+    if key.startswith(("study.", "food."))
     and re.search(
         r"\b("
         + "|".join(json.loads((CATALOG / "en.json").read_text())["check.number_words"])
@@ -94,9 +95,10 @@ def _arguments(message: str) -> list[str]:
 
 def _number_words(message: str, words: list[str]) -> list[str]:
     """The language's number words in a message, as whole words, or anywhere for a CJK numeral; a
-    CJK month's name (五月, May) is a name, not a count, and left out, as ``_digits`` leaves 5月."""
+    CJK month's name (五月, May) is a name, not a count, and left out, as ``_digits`` leaves 5月;
+    so is salmon's (三文鱼), whose 三 is a sound (row 3c)."""
     plain = re.sub(r"\{\s*\w+\s*\}", " ", message)
-    plain = re.sub(r"[一二三四五六七八九十]+月", " ", plain)
+    plain = re.sub(r"[一二三四五六七八九十]+月|三文鱼", " ", plain)
     return [
         w
         for w in words
