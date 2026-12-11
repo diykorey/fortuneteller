@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-11 | Step 96, row 3c's fix: the Ukrainian *Cabbage hearts* is Качан капусти, the owner's word, after its fact sheet was found wrong | [#PRNUM](https://github.com/diykorey/fortuneteller/pull/PRNUM) |
 | 2026-12-11 | Step 96, row 3c: the food basket's 165 lines as keyed parts, worded by the page in nine languages, 244 strings; the English unchanged; the nine readers passing, part 2, part 3 and the one-round bar missed | [#648](https://github.com/diykorey/fortuneteller/pull/648) |
 | 2026-12-10 | Step 96, row 3b: the sayings and USDA lines as keyed parts, worded by the page in nine languages; the English unchanged; part 3 and the one-round bar missed, three names flagged at the last pass | [#646](https://github.com/diykorey/fortuneteller/pull/646) |
 | 2026-12-10 | Step 96, row 3a: the Studies tab's own words, 52 strings, in nine languages; the English unchanged; part 2 and the nine readers missed, the flags standing with their reason | [#643](https://github.com/diykorey/fortuneteller/pull/643) |

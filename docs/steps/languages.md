@@ -652,3 +652,8 @@ speaker read them.
   files show the order: the English's first read saved at 14:55, the second finished at 14:59,
   before the eight languages' first part-2 read began (evidence section 6).
 - 154 calls in all (evidence section 3).
+- *2026-12-11, after the merge, by the owner:* the Ukrainian *Cabbage hearts*, серцевина (a
+  cabbage's core), traced to its fact sheet, which said "the inner part of the cabbage". The sheet
+  was corrected and the name rewritten once more (a third round in Ukrainian), giving "Молода
+  капуста, 1 кг"; its "1" failed part 1 and part 3's reader flagged "young cabbage". The owner, a
+  native speaker, chose **Качан капусти, кілограм** (a cabbage head), set by hand.
