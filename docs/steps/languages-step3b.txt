@@ -58,6 +58,11 @@ Written from fact sheets in eight languages (39):
   usda written: the same (3926 characters)
   usda seen: the same (1268 characters)
   the ten sections (3a's dump): 10 of 10 the same
+  Compared by:
+    for k in ("sayings", "usda"):
+        for part in ("written", "seen"):
+            same = before["lines"][k][part] == after["lines"][k][part]  # printed with len()
+    and each of the ten sections' entries compared whole.
 
 3. Calls: 87, counted from the saved answers
   sheets 1; write 8; part 3 first pass 16; rewrites, round 1, 5 (es, nl, zh-Hans, ja, uk);
@@ -103,6 +108,9 @@ Written from fact sheets in eight languages (39):
   from the fact sheet written for it, which said 'narrow (older-style)'; the sheet was corrected first.
 
 6. Part 2 and the nine readers
+The readers' lines are taken by studies_dump.py, which clicks the Studies tab and the first
+region chip (All), reads the sayings section and the USDA block (written, then seen), then opens
+the USDA fold and takes each line's innerText (out.lines.items).
 uv run python scripts/write_catalogs.py lineform OUT en fr de it es nl zh-Hans ja uk:
   en: 29 of 29 lines as the facts ; extra in 0
   fr: 29 of 29 lines as the English ; extra in 0
@@ -127,6 +135,9 @@ as the page renders them (studies_dump.py REPO <lang> LINES):
   Part 2 and the readers ran on the final strings, after round 2.
 
 7. The page and Python agree on whole lines
+  Compared by:
+    page = OUT/<lang>.linereaders.json's texts; python = OUT/<lang>.lineform.json's first 27 texts
+    same = re.sub(r"\s", " ", a) == re.sub(r"\s", " ", b) for each pair
   Each language's 27 published lines as the page renders them (the readers' texts, from
   studies_dump.py) against the same lines worded by line_words (part 2's texts), any space
   character counting as one: 243 of 243 the same, 27 in each of the nine. The two added lines
