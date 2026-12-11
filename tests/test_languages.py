@@ -173,11 +173,13 @@ def test_no_words_are_left_in_the_page_outside_the_catalogs() -> None:
     page = PAGE.read_text()
     markup = page[: page.index('<script id="data"')]
     markup = re.sub(r"<style>.*?</style>", "", markup, flags=re.S)
+    head = "".join(re.findall(r"<script>(.*?)</script>", markup, flags=re.S))
+    markup = re.sub(r"<script>.*?</script>", "", markup, flags=re.S)  # the kept theme (step 99)
     markup = markup.replace(
         "__LOGO__", ""
     )  # the mark, filled in as an unlabelled drawing (step 97)
     script = page[page.index("<script>\n", page.index('<script id="data"')) :]
-    script = re.sub(r"(^|\s)//.*$", "", script, flags=re.M)
+    script = re.sub(r"(^|\s)//.*$", "", head + script, flags=re.M)
 
     # when its text and the script's string literals that read as words are listed
     text = _Text()
@@ -526,7 +528,7 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int, dark: bool) 
     title = re.search(r"<title>([^<]*)</title>", dom)
     assert path.is_file() and title is not None
     *sizes, background = title.group(1).split()
-    assert (background == "rgb(18,18,18)") is dark
+    assert (background == "rgb(25,25,25)") is dark  # soft charcoal (step 99)
     pairs = [p.split("/") for p in sizes]
     assert len(pairs) == len(cli.LANGUAGES)
     assert [code for code, (s, c) in zip(cli.LANGUAGES, pairs) if int(s) > int(c)] == []

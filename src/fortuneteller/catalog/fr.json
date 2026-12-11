@@ -619,5 +619,6 @@
   "basket.no.not_often": "Pas de prévision : sur {called, plural, one {# année passée testée} many {# années passées testées} other {# années passées testées}}, le pronostic a vu juste {right, plural, other {#}} fois et s’est trompé {wrong, plural, other {#}} fois, ce qui ne suffit pas.",
   "basket.rose.price": "Le prix a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.",
   "basket.rose.prices": "Les prix ont augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.",
-  "basket.rose.index": "L’indice a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}."
+  "basket.rose.index": "L’indice a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.",
+  "theme.dark": "Thème sombre"
 }

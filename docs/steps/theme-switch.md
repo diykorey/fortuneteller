@@ -107,4 +107,25 @@ One pull request.
 
 ## Results
 
-Not yet built.
+Built 2026-12-11. The evidence is `docs/steps/theme-switch.txt`.
+
+**In plain words:** a round button at the top right of the page and of the stats sub-page turns
+the page dark or light, and the page keeps the choice; the dark theme is the owner's soft
+charcoal. Every test of the switch, the contrast and the width passes. The label "Dark theme"
+reads the same as the English in seven of the eight other languages; in Chinese the reader kept
+describing the button's action rather than naming it, after one rewrite too, so that bar is
+missed. No native speaker reviewed the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| It starts right, switches, remembers with no flash, odd states | Passes, device light and dark, the page and the English and Ukrainian sub-pages; storage blocked and a kept `blue` handled | `uv run pytest tests/test_predicts.py -k switch_turns`, evidence section 1 |
+| The dark palette | Passes: the body `rgb(25, 25, 25)` (`#191919`) in dark, read by the switch test; cards `#222222`, text `#e8e8e8`, accent `#9ab4d8` in the CSS | the same |
+| The button fits; the width check | Passes: 44 by 44 px; the width checks in all nine languages, both themes | evidence section 2 |
+| Contrast | Passes in both themes, the button's symbol among the texts; the grey raised to `#b3b3b3` and the soft grounds set to `#262626` to hold 7:1 on the cards | evidence section 2 |
+| The words: key test; part 3 | Key test passes. **Part 3 missed:** 7 of 8 after the one round (de, fr, nl, uk at the first reading; it, es, ja after it); zh-Hans 深色模式, the usual name of the setting in Chinese, flagged at both readings for the reader's own wording | evidence section 4 |
+| English unchanged but for the button | Passes: the tests pinning English words pass; one test pinning the old dark background moved to the new | evidence sections 2, 3 |
+| Expected: first CI run green; part 3 6 of 8 at first, 8 after | **Missed:** part 3 4 of 8 at the first reading, 7 after; CI's first run is in the pull request | evidence section 4 |
+| The owner's approval of the screenshots | In the pull request | evidence section 5 |
+
+- The "no words outside the catalogs" test now reads the `<head>` script as script, not as
+  page text; the script has no words.

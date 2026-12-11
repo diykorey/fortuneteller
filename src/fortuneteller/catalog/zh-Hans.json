@@ -615,5 +615,6 @@
   "basket.no.not_often": "暂无预测：用过去{called, plural, other {#}}年检验，猜对{right, plural, other {#}}次，猜错{wrong, plural, other {#}}次，准确率不够高。",
   "basket.rose.price": "过去{years, plural, other {#}}年中，有{up, plural, other {#}}年价格上涨。",
   "basket.rose.prices": "过去{years, plural, other {#}}年中，这类商品的价格有{up, plural, other {#}}年上涨。",
-  "basket.rose.index": "过去{years, plural, other {#}}年中，该指数有{up, plural, other {#}}年上涨。"
+  "basket.rose.index": "过去{years, plural, other {#}}年中，该指数有{up, plural, other {#}}年上涨。",
+  "theme.dark": "深色模式"
 }
