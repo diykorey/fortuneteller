@@ -367,9 +367,14 @@ def test_a_basket_line_says_its_price_and_its_forecast_or_why_none() -> None:
         " 12 times. Its price rose in 30 of 44 past years. The usual way: prices in"
         " general rise, so this says little of its own."
     )
-    assert cli.line_words("en", few).startswith("Ground coffee, a pound: $6.28 in October 2026. No forecast:")
+    assert cli.line_words("en", few).startswith(
+        "Ground coffee, a pound: $6.28 in October 2026. No forecast:"
+    )
     assert "only 25 past years could be tested" in cli.line_words("en", few)
-    assert "tested on 41 past years, the guess was right 28 times and wrong 13 times" in cli.line_words("en", no)
+    assert (
+        "tested on 41 past years, the guess was right 28 times and wrong 13 times"
+        in cli.line_words("en", no)
+    )
     assert cli.line_words("en", cpi).startswith(
         "Food at home (CPI): index 312.3 in October 2026. Likely to be higher in October 2027"
     )

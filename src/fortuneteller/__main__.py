@@ -3899,7 +3899,7 @@ def basket_parts(line: Mapping[str, object]) -> dict[str, object]:
     right, called = int(str(line["right"])), int(str(line["called"]))
     abroad = market.startswith((study.CANADA, study.GERMANY, study.SWISS, study.CHINA))
     its = "index" if index else "prices" if abroad else "price"
-    rose = [f"basket.rose.{its}", {"up": up, "years": up + down}]
+    rose: list[object] = [f"basket.rose.{its}", {"up": up, "years": up + down}]
     out["says"] = says
     if line.get("joined") is False and market.startswith(study.GERMANY):
         says += [["basket.no.de_stopped", {}], rose]
