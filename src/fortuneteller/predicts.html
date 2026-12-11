@@ -490,6 +490,20 @@ function say(key, args) {
   const msg = key in words ? words[key] : (all.en || {})[key];
   return msg === undefined ? key : format(msg, args || {});
 }
+// A study line's parts (step 96, row 3b): each a key and its arguments, a signed number or a
+// catalog string among them, joined by the language's gap between sentences.
+function lineArg(v) {
+  if (v && typeof v === 'object' && 'sign' in v) return say('lines.signed', { sign: v.sign, n: num(v.n, 1) });
+  if (v && typeof v === 'object' && 'key' in v) return say(v.key);
+  return v;
+}
+function lineParts(line) {
+  return line.says.map(([key, args]) => say(key, Object.fromEntries(Object.entries(args).map(([k, v]) => [k, lineArg(v)]))))
+    .join(say('lines.gap'));
+}
+function lineWords(line) {
+  return say(line.name) + say('lines.colon') + lineParts(line);
+}
 const TABS = ['today', 'history', 'stats', 'studies'];
 const BASKET_PREFIX = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ', china: 'China: ' };
 function parseHash(hash) {
@@ -1011,6 +1025,11 @@ const build = (p, tag) => {
   const usda = data.usda || [];
   const item = (b) => {
     const li = el('li');
+    if (b.says) {
+      li.appendChild(el('b', say(b.name)));
+      li.appendChild(document.createTextNode(say('lines.colon') + lineParts(b)));
+      return li;
+    }
     const colon = b.text.indexOf(':');
     li.appendChild(el('b', colon > 0 ? b.text.slice(0, colon) : b.text));
     if (colon > 0) li.appendChild(document.createTextNode(b.text.slice(colon)));

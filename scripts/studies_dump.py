@@ -2,7 +2,9 @@
 published data block, by whichever code is imported. Prints JSON: for each study section, its
 text as written in the page (hidden parts too, for *English unchanged*) and as a reader sees it
 under All with the Studies tab shown (for the nine readers). Run it with the code before and
-after (PYTHONPATH=<old checkout>/src for the before) and diff. Usage: studies_dump.py REPO LANG"""
+after (PYTHONPATH=<old checkout>/src for the before) and diff. Row 3b: with LINES (lines_facts.py's
+output), the data block's sayings and USDA lines are those, and the dump also holds the sayings'
+and the USDA block's lines, written and seen, under `lines`. Usage: studies_dump.py REPO LANG [LINES]"""
 
 import functools
 import http.server
@@ -32,6 +34,13 @@ PROBE = """<script>setTimeout(() => {
       return text;
     };
     const out = {};
+    const seen = (e) => e.innerText.replace(/[ \\t]+/g, ' ').trim();
+    const usda = document.querySelector('#basket .usda');
+    out.lines = { sayings: { written: document.querySelector('#sayings .said').textContent, seen: seen(document.querySelector('#sayings .said')) },
+      usda: { written: usda.textContent.replace(/\\s+/g, ' ').trim(), seen: seen(usda) } };
+    // For the nine readers: each line, the USDA fold opened.
+    usda.querySelectorAll('details').forEach((d) => { d.open = true; });
+    out.lines.items = [...document.querySelectorAll('#sayings .said li, #basket .usda li')].map((li) => li.innerText.trim());
     document.querySelectorAll('#studies > section').forEach((s) => {
       out[s.id] = { written: s.textContent.replace(/\\s+/g, ' ').trim(),
         seen: s.hidden ? '' : own(s) };
@@ -49,7 +58,14 @@ def main() -> None:
     published = (repo / "docs" / "predicts" / "index.html").read_text()
     data = re.search(r'<script id="data" type="application/json">(.*?)</script>', published, re.S)
     assert data is not None
-    page = cli.predicts_template().replace(cli.PREDICTS_DATA_MARK, data.group(1))
+    block = data.group(1)
+    if len(sys.argv) > 3:
+        import json
+
+        facts = json.loads(block)
+        facts.update(json.loads(Path(sys.argv[3]).read_text()))
+        block = json.dumps(facts, ensure_ascii=False)
+    page = cli.predicts_template().replace(cli.PREDICTS_DATA_MARK, block)
     page = re.sub(r'<script defer src="https://cloud\.umami\.is.*?</script>', "", page, flags=re.S)
     with tempfile.TemporaryDirectory() as tmp:
         site = Path(tmp) / "predicts"

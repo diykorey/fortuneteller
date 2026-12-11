@@ -5,6 +5,8 @@ then checked (part 1 by code, part 3 by two fresh readers). Usage:
   write_catalogs.py check OUT LANG...     part 1, then part 3's two calls per language
   write_catalogs.py filled OUT LANG...    part 2: each template filled with sample facts, one
                                           reader call per language, its form compared
+  write_catalogs.py lineform OUT LANG...  row 3b's part 2, on the sayings' and USDA's lines
+  write_catalogs.py linereaders OUT LANG... row 3b's nine readers, on the lines as rendered
 Every model answer is saved in OUT; nothing is written into the repository. Row 2a: with
 OUT/keys.json (a list of keys), only those keys are sheeted, written and read, and each
 language's file in OUT is its catalog in the repository with them merged in."""
@@ -51,6 +53,17 @@ STUDY = (
     " paragraphs, every number in digits as on the sheet and each count named in words in words,"
     " no number added, dropped or rounded, the same findings in the same order, and no sentence"
     " the sheet lacks."
+)
+# Row 3b: the sayings' and USDA's lines, each a bold name, a colon and sentences from parts.
+LINES = (
+    " Some strings (keys starting saying. or usda.) are lines of the Studies tab, each shown as a"
+    " bold name, a colon, then sentences: old sayings about the US stock market (a saying's name,"
+    " saying.<name>; what it claims, saying.rule.<name>, a clause after the colon ending in a full"
+    " stop; how often it came true against chance; its verdict), and the US Department of"
+    " Agriculture's forecasts of food prices for next year (a food group's name, usda.group.<group>;"
+    " its best guess and range in percent, each value given with its sign in its placeholder, the"
+    " string adding the % sign; how often its past ranges held). Every number is in a placeholder"
+    " or in digits; keep each sentence's facts, and add none."
 )
 WRITE = """You write the {name} version of a web page's interface, as a native {name} product
 writer would, for {name}-speaking readers. {page}
@@ -360,6 +373,158 @@ def studyform(step: str, out: Path, langs: list[str]) -> None:
             print("   ", b)
 
 
+LINE_FORM = """Each text below is a line from a {name} web page about markets: either an old saying
+about the US stock market and its record, or a US government forecast of food prices. For each
+id, fill a form from the text alone, in English. For a saying: "kind": "saying", "right" (the
+years it came true), "graded" (the years checked), "from" (the first year), "chance" (how many
+chance alone would give), "finding" ("holds", "does not hold" or "too few"), "needed" (the years
+needed, if it says too few, else null). For a forecast: "kind": "forecast", "best", "low" and
+"high" (the best guess and the range's two ends, each as written with its sign, such as "+3.0" or
+"-0.7", the percent sign dropped), "year" (the year forecast), "narrow" ([times right, years] for
+the narrow range, or null if it gives none), "wide" ([times right, years] for the wide range).
+For both: "extra", true if it claims anything else, else false. Answer with one JSON object and
+nothing else: {{"id": {{...}}, ...}}.
+
+{texts}
+"""
+# Row 3b's part 2: two lines the published facts do not reach.
+ADDED_LINES = [
+    {
+        "saying": "Sell in May",
+        "verdict": "holds",
+        "name": "saying.Sell in May",
+        "says": [
+            ["saying.rule.Sell in May", {}],
+            ["saying.came_true", {"right": 50, "graded": 56, "first": "1970", "chance": 28}],
+            ["saying.holds", {}],
+        ],
+    },
+    {
+        "group": "Eggs",
+        "name": "usda.group.Eggs",
+        "says": [
+            [
+                "usda.guess",
+                {
+                    "mid": {"sign": "minus", "n": 1.5},
+                    "year": "2027",
+                    "low": {"sign": "minus", "n": 9.8},
+                    "high": {"sign": "plus", "n": 7.4},
+                },
+            ],
+            ["usda.wide", {"held": 21, "graded": 23}],
+        ],
+    },
+]
+
+
+def _facts(line: dict[str, object]) -> dict[str, object]:
+    """What a reader should find in ``line``, from its parts."""
+    parts = {k: a for k, a in line["says"]}  # type: ignore[union-attr, misc]
+
+    def signed(v: dict[str, object]) -> float:
+        return float(str(v["n"])) * (-1 if v["sign"] == "minus" else 1)
+
+    if "saying" in line:
+        came = parts["saying.came_true"]
+        return {
+            "kind": "saying",
+            "right": came["right"],
+            "graded": came["graded"],
+            "from": int(came["first"]),
+            "chance": came["chance"],
+            "finding": {"holds": "holds", "too few": "too few"}.get(
+                str(line["verdict"]), "does not hold"
+            ),
+            "needed": 30 if line["verdict"] == "too few" else None,
+        }
+    guess = parts["usda.guess"]
+    both = parts.get("usda.both")
+    wide = both or parts["usda.wide"]
+    return {
+        "kind": "forecast",
+        "best": signed(guess["mid"]),
+        "low": signed(guess["low"]),
+        "high": signed(guess["high"]),
+        "year": int(guess["year"]),
+        "narrow": [both["old_held"], both["old_graded"]] if both else None,
+        "wide": [wide["held"], wide["graded"]],
+    }
+
+
+def _seen(form: dict[str, object]) -> dict[str, object]:
+    """A reader's form, normalised: numbers as numbers, a sign's minus as a hyphen."""
+
+    def number(v: object) -> object:
+        if v is None:
+            return None
+        text = str(v).replace("\u2212", "-").replace("%", "").replace(",", ".").strip()
+        return float(text)
+
+    out: dict[str, object] = {"kind": form.get("kind")}
+    if form.get("kind") == "saying":
+        for f in ("right", "graded", "from", "chance", "needed"):
+            n = number(form.get(f))
+            out[f] = None if n is None else int(n)  # type: ignore[call-overload]
+        out["finding"] = form.get("finding")
+    else:
+        for f in ("best", "low", "high"):
+            out[f] = number(form.get(f))
+        n = number(form.get("year"))
+        out["year"] = None if n is None else int(n)  # type: ignore[call-overload]
+        for f in ("narrow", "wide"):
+            v = form.get(f)
+            out[f] = None if not v else [int(number(x)) for x in v]  # type: ignore[union-attr, call-overload]
+    return out
+
+
+def lineform(step: str, out: Path, langs: list[str]) -> None:
+    """Row 3b's part 2 (``lineform``: OUT/lines.json's lines and ADDED_LINES, worded by
+    ``line_words`` from OUT/<lang>.json) and its nine readers (``linereaders``: the lines as the
+    page renders them, from studies_dump.py's OUT/dump-<lang>.json): each language's form against
+    the English's, field by field, English first; the English's also against the facts."""
+    rebuilt = json.loads((out / "lines.json").read_text())
+    lines = rebuilt["sayings"] + rebuilt["usda"] + (ADDED_LINES if step == "lineform" else [])
+    for lang in ["en", *[x for x in langs if x != "en"]]:
+        name = NAMES.get(lang, ("English", "English"))[0]
+        if step == "lineform":
+            cli.CATALOGS_CACHE.clear()
+            cli.CATALOGS_CACHE.update(cli.catalogs())
+            if lang != "en":
+                cli.CATALOGS_CACHE[lang] = json.loads((out / f"{lang}.json").read_text())
+            texts = [cli.line_words(lang, line) for line in lines]
+        else:
+            texts = json.loads((out / f"dump-{lang}.json").read_text())["lines"]["items"]
+        cached = out / f"{lang}.{step}.json"
+        if lang == "en" and cached.exists():
+            form = json.loads(cached.read_text())["form"]
+        else:
+            listed = "\n".join(f"{i}: {text}" for i, text in enumerate(texts))
+            form = answer_json(cli._run_model(LINE_FORM.format(name=name, texts=listed), web=False))
+        english = (
+            form if lang == "en" else json.loads((out / f"en.{step}.json").read_text())["form"]
+        )
+        bad = []
+        for i, line in enumerate(lines):
+            got, want = form.get(str(i)) or {}, english.get(str(i)) or {}
+            if lang == "en":
+                if _seen(got) != _facts(line):
+                    bad.append(f"{i}: {_seen(got)} not the facts {_facts(line)}")
+            elif _seen(got) != _seen(want):
+                bad.append(f"{i}: {_seen(got)} not {_seen(want)}")
+            if got.get("extra"):
+                bad.append(f"{i}: extra")
+        cached.write_text(
+            json.dumps({"texts": texts, "form": form, "bad": bad}, ensure_ascii=False, indent=1)
+        )
+        flagged = {b.split(":")[0] for b in bad}
+        print(
+            f"{lang}: {step} {len(lines) - len(flagged)} of {len(lines)} lines as the {'facts' if lang == 'en' else 'English'}"
+        )
+        for b in bad:
+            print("   ", b)
+
+
 def main() -> None:
     step, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
@@ -368,6 +533,11 @@ def main() -> None:
     global PAGE
     if any(k.startswith("study.") for k in SUBSET):
         PAGE += STUDY
+    if any(k.startswith(("saying.", "usda.")) for k in SUBSET):
+        PAGE += LINES
+    if step in ("lineform", "linereaders"):
+        lineform(step, out, sys.argv[3:])
+        return
     if step in ("studyform", "readers"):
         studyform(step, out, sys.argv[3:])
         return
