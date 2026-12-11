@@ -1,0 +1,146 @@
+Step 96, row 3b: the sayings and USDA lines as keyed parts (docs/steps/languages.md). Evidence.
+Every model call is the Subscription LLM through the project's model call, run from an empty
+directory; the answers are saved outside the repository. Written 2026-12-10.
+
+1. Inventory: the 42 new strings in each catalog
+Hand-set, not written by a model: lines.colon (fr a no-break space and ': ', zh-Hans and ja
+'：', others ': '), lines.gap (zh-Hans and ja none, others a space), lines.signed (as English).
+Written from fact sheets in eight languages (39):
+  usda.guess
+  usda.both
+  usda.wide
+  saying.came_true
+  saying.holds
+  saying.no
+  saying.too_few
+  saying.Santa Claus rally
+  saying.rule.Santa Claus rally
+  saying.January barometer
+  saying.rule.January barometer
+  saying.Sell in May
+  saying.rule.Sell in May
+  saying.Super Bowl indicator
+  saying.rule.Super Bowl indicator
+  saying.Presidential cycle
+  saying.rule.Presidential cycle
+  usda.group.All food
+  usda.group.Beef and veal
+  usda.group.Cereals and bakery products
+  usda.group.Dairy products
+  usda.group.Eggs
+  usda.group.Fats and oils
+  usda.group.Fish and seafood
+  usda.group.Food at home
+  usda.group.Food away from home
+  usda.group.Fresh fruits
+  usda.group.Fresh fruits and vegetables
+  usda.group.Fresh vegetables
+  usda.group.Fruits and vegetables
+  usda.group.Meats
+  usda.group.Meats, poultry, and fish
+  usda.group.Nonalcoholic beverages
+  usda.group.Other foods
+  usda.group.Other meats
+  usda.group.Pork
+  usda.group.Poultry
+  usda.group.Processed fruits and vegetables
+  usda.group.Sugar and sweets
+
+2. English unchanged
+(a) uv run python scripts/lines_facts.py REPO DB, the database the local one at 2026-12-10:
+  sayings: 5 published, 5 rebuilt, 5 the same in English
+  usda: 22 published, 22 rebuilt, 22 the same in English
+  The old code's saying_lines on the same database also gives the 5 published texts exactly.
+(b) uv run python scripts/studies_dump.py REPO en (the old code and page, PYTHONPATH at origin/main
+7c670dc's src) and uv run python scripts/studies_dump.py REPO en LINES (the new), compared:
+  sayings written: the same (1317 characters)
+  sayings seen: the same (1321 characters)
+  usda written: the same (3926 characters)
+  usda seen: the same (1268 characters)
+  the ten sections (3a's dump): 10 of 10 the same
+  Compared by:
+    for k in ("sayings", "usda"):
+        for part in ("written", "seen"):
+            same = before["lines"][k][part] == after["lines"][k][part]  # printed with len()
+    and each of the ten sections' entries compared whole.
+
+3. Calls: 87, counted from the saved answers
+  sheets 1; write 8; part 3 first pass 16; rewrites, round 1, 5 (es, nl, zh-Hans, ja, uk);
+  part 3 second pass 16; rewrites, round 2, 7 (fr, de, it, es, nl, zh-Hans, ja); part 3 third
+  pass 16; part 2 (lineform) 9; the nine readers (linereaders) 9.
+
+4. Part 1 (write_catalogs.py write and check; the key test)
+  0 problems in all eight at every pass. The key test first failed on zh-Hans saying.Sell in May,
+  五月卖出: the number-word check flagged 五, a numeral in the month's name; see the amendment.
+
+5. Part 3: uv run python scripts/write_catalogs.py check OUT <lang>, three passes
+  pass 1, the first strings:
+    fr: 39 of 39 the same
+    de: 39 of 39 the same
+    it: 39 of 39 the same
+    es: 38 of 39 the same; not usda.group.Meats (adds 'red' qualifier, narrows label)
+    nl: 38 of 39 the same; not usda.group.Meats ('Red meat' narrower than 'Meats')
+    zh-Hans: 38 of 39 the same; not usda.wide (drops 'wide' qualifier of the range)
+    ja: 35 of 39 the same; not usda.group.All food (adds '(including eating out)'); not usda.group.Fruits and vegetables (adds '(fresh and processed combined)'); not usda.group.Meats (adds '(beef, pork, etc.)'); not usda.group.Meats, poultry, and fish (adds 'seafood')
+    uk: 38 of 39 the same; not saying.no (adds 'a little'; A gives no size)
+  pass 2, after round 1:
+    fr: 39 of 39 the same
+    de: 39 of 39 the same
+    it: 37 of 39 the same; not usda.both (adds 'old', calling narrow ranges USDA's former ones); not saying.no (adds 'a little', a claim about margin size)
+    es: 39 of 39 the same
+    nl: 38 of 39 the same; not saying.no (adds 'slightly', which A does not say)
+    zh-Hans: 38 of 39 the same; not usda.both (B adds 'old-style' label)
+    ja: 39 of 39 the same
+    uk: 39 of 39 the same
+  pass 3, the final strings, after round 2:
+    fr: 39 of 39 the same
+    de: 39 of 39 the same
+    it: 39 of 39 the same
+    es: 38 of 39 the same; not saying.Sell in May (adds 'and go away')
+    nl: 39 of 39 the same
+    zh-Hans: 38 of 39 the same; not usda.group.Fats and oils ('cooking' narrows the category)
+    ja: 38 of 39 the same; not usda.group.Fresh vegetables (no reading provided)
+    uk: 39 of 39 the same
+  The three names flagged in pass 3 are the strings passes 1 and 2 passed, unchanged.
+  Round 1 rewrote what pass 1 flagged. Round 2 came from reading the flagged sentences across all
+  eight, not from a reader's flag in each: five said saying.no came true 'a little' more often
+  (fr, it, es, nl, zh-Hans), and six called the narrow ranges old (fr, de, it, nl, zh-Hans, ja),
+  from the fact sheet written for it, which said 'narrow (older-style)'; the sheet was corrected first.
+
+6. Part 2 and the nine readers
+The readers' lines are taken by studies_dump.py, which clicks the Studies tab and the first
+region chip (All), reads the sayings section and the USDA block (written, then seen), then opens
+the USDA fold and takes each line's innerText (out.lines.items).
+uv run python scripts/write_catalogs.py lineform OUT en fr de it es nl zh-Hans ja uk:
+  en: 29 of 29 lines as the facts ; extra in 0
+  fr: 29 of 29 lines as the English ; extra in 0
+  de: 29 of 29 lines as the English ; extra in 0
+  it: 29 of 29 lines as the English ; extra in 0
+  es: 29 of 29 lines as the English ; extra in 0
+  nl: 29 of 29 lines as the English ; extra in 0
+  zh-Hans: 29 of 29 lines as the English ; extra in 0
+  ja: 29 of 29 lines as the English ; extra in 0
+  uk: 29 of 29 lines as the English ; extra in 0
+uv run python scripts/write_catalogs.py linereaders OUT en fr de it es nl zh-Hans ja uk, on the lines
+as the page renders them (studies_dump.py REPO <lang> LINES):
+  en: 27 of 27 lines as the facts ; extra in 0
+  fr: 27 of 27 lines as the English ; extra in 0
+  de: 27 of 27 lines as the English ; extra in 0
+  it: 27 of 27 lines as the English ; extra in 0
+  es: 27 of 27 lines as the English ; extra in 0
+  nl: 27 of 27 lines as the English ; extra in 0
+  zh-Hans: 27 of 27 lines as the English ; extra in 0
+  ja: 27 of 27 lines as the English ; extra in 0
+  uk: 27 of 27 lines as the English ; extra in 0
+  Part 2 and the readers ran on the final strings, after round 2.
+
+7. The page and Python agree on whole lines
+  Compared by:
+    page = OUT/<lang>.linereaders.json's texts; python = OUT/<lang>.lineform.json's first 27 texts
+    same = re.sub(r"\s", " ", a) == re.sub(r"\s", " ", b) for each pair
+  Each language's 27 published lines as the page renders them (the readers' texts, from
+  studies_dump.py) against the same lines worded by line_words (part 2's texts), any space
+  character counting as one: 243 of 243 the same, 27 in each of the nine. The two added lines
+  (a saying that holds, a USDA line with no published-range record), with a falling forecast and a
+  four-digit number, are compared both ways in all nine by
+  uv run pytest tests/test_languages.py -k word_each_study_line: passes.

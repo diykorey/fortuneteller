@@ -93,8 +93,10 @@ def _arguments(message: str) -> list[str]:
 
 
 def _number_words(message: str, words: list[str]) -> list[str]:
-    """The language's number words in a message, as whole words, or anywhere for a CJK numeral."""
+    """The language's number words in a message, as whole words, or anywhere for a CJK numeral; a
+    CJK month's name (五月, May) is a name, not a count, and left out, as ``_digits`` leaves 5月."""
     plain = re.sub(r"\{\s*\w+\s*\}", " ", message)
+    plain = re.sub(r"[一二三四五六七八九十]+月", " ", plain)
     return [
         w
         for w in words
@@ -526,3 +528,85 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int, dark: bool) 
     pairs = [p.split("/") for p in sizes]
     assert len(pairs) == len(cli.LANGUAGES)
     assert [code for code, (s, c) in zip(cli.LANGUAGES, pairs) if int(s) > int(c)] == []
+
+
+def _study_lines() -> list[dict[str, object]]:
+    """Row 3b's lines: a saying of each verdict, and USDA lines with and without the record of
+    ERS's published ranges, one with a falling forecast."""
+    from fortuneteller import study
+
+    def saying(name: str, right: int, graded: int, chance: float) -> study.SayingRecord:
+        years = [study.SayingYear(1970 + i, (), (), i < right) for i in range(graded)]
+        return study.saying_verdict(name, years, chance)
+
+    sayings = cli.saying_lines(
+        [
+            saying("Santa Claus rally", 41, 56, 0.5759),
+            saying("Sell in May", 50, 56, 0.5),
+            saying("Presidential cycle", 12, 14, 0.7455),
+        ]
+    )
+    guess = {
+        "mid": {"sign": "minus", "n": 1.5},
+        "year": "2027",
+        "low": {"sign": "minus", "n": 4.2},
+        "high": {"sign": "plus", "n": 1234.5},
+    }
+    usda: list[dict[str, object]] = [
+        {
+            "group": "Eggs",
+            "name": "usda.group.Eggs",
+            "says": [["usda.guess", guess], ["usda.wide", {"held": 21, "graded": 23}]],
+        },
+        {
+            "group": "All food",
+            "name": "usda.group.All food",
+            "says": [
+                ["usda.guess", guess],
+                ["usda.both", {"old_held": 1, "old_graded": 1, "held": 0, "graded": 2}],
+            ],
+        },
+    ]
+    return sayings + usda
+
+
+def test_the_sayings_and_usda_lines_carry_no_english_sentence() -> None:
+    # given a saying of each verdict and USDA lines
+    lines = _study_lines()
+
+    # when every value is read but the codes and the catalog keys
+    def values(v: object, key: bool = False) -> list[str]:
+        if isinstance(v, dict):
+            return [
+                s
+                for k, x in v.items()
+                if k not in ("saying", "verdict", "group", "name")
+                for s in values(x)
+            ]
+        if isinstance(v, list):
+            return [
+                s for i, x in enumerate(v) for s in values(x, key=i == 0 and isinstance(x, str))
+            ]
+        return [] if key or not isinstance(v, str) else [v]
+
+    read = [s for line in lines for s in values(line)]
+
+    # then each is a code, a number or a year: no English words, and the verdicts all appear
+    assert {line.get("verdict") for line in lines} >= {"holds", "does not hold", "too few"}
+    assert [s for s in read if re.search(r"[A-Za-z]{2,}", s) and s not in ("plus", "minus")] == []
+    assert "2027" in read
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_the_page_and_python_word_each_study_line_alike_in_every_language() -> None:
+    # given row 3b's lines
+    lines = _study_lines()
+    jobs = [(lang, line) for lang in cli.LANGUAGES for line in lines]
+
+    # when the page's script and the Python each word them
+    page = _logic(f"{json.dumps(jobs)}.map(([l, line]) => {{ LANG = l; return lineWords(line); }})")
+    python = [cli.line_words(lang, line) for lang, line in jobs]
+
+    # then every line is the same, any space character counting as one
+    assert len(page) == len(python) == 9 * len(lines)  # type: ignore[arg-type]
+    assert [re.sub(r"\s", " ", str(p)) for p in page] == [re.sub(r"\s", " ", p) for p in python]  # type: ignore[union-attr]

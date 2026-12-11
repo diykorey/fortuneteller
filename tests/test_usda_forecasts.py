@@ -183,7 +183,7 @@ def test_the_page_shows_next_years_latest_forecast_all_food_first() -> None:
     lines = cli.usda_lines(files.__getitem__)
 
     # then the November forecast of 2027 is shown, all food first, with both records
-    assert [line["text"] for line in lines] == [
+    assert [cli.line_words("en", line) for line in lines] == [
         "All food: best guess +4.1% in 2027 (range −0.7% to +6.9%)."
         " Narrow range right 1 of 1 years; wide range right 0 of 0.",
         "Eggs: best guess +4.1% in 2027 (range −0.7% to +6.9%)."

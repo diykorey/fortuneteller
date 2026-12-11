@@ -215,8 +215,11 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   same day, the Python wording it as the page does, part 3 missed (ten flags on three strings
   stand). Row 3 split in two (2026-12-10): 3a, the studies' own words, done the same day, the
   English unchanged and 52 strings in eight more languages, parts 1 and 3 passing, part 2 and
-  the nine readers missed (the flags the readers', standing with their reason); next, 3b, the
-  basket, USDA and sayings lines as facts and keys.
+  the nine readers missed (the flags the readers', standing with their reason). Row 3b split
+  in two (2026-12-10): 3b, the sayings and USDA lines as a name and keyed parts, done the same
+  day, the English unchanged and 39 strings in eight more languages, part 2 and the readers
+  passing, part 3 and the one-round bar missed (three names flagged at the last pass; two rounds in four languages); next, 3c, the food basket on
+  the same parts.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen
