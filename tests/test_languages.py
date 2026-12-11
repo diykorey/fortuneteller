@@ -610,3 +610,139 @@ def test_the_page_and_python_word_each_study_line_alike_in_every_language() -> N
     # then every line is the same, any space character counting as one
     assert len(page) == len(python) == 9 * len(lines)  # type: ignore[arg-type]
     assert [re.sub(r"\s", " ", str(p)) for p in page] == [re.sub(r"\s", " ", p) for p in python]  # type: ignore[union-attr]
+
+
+def _basket_facts() -> list[dict[str, object]]:
+    """Row 3c's added basket lines: the thirteen branches and plural forms the published lines of
+    2026-12-10 do not reach, each a published market with its facts changed."""
+    us = {"verdict": "doesn't hold", "now": "up", "first": "1980-01-01", "latest": "2026-11-01"}
+    held = {"verdict": "holds", "now": "down", "up": 30, "down": 16, "right": 33, "called": 41}
+
+    def row(direction: str, last: str) -> dict[str, str]:
+        return {"direction": direction, "first": "2026-11-01", "last": last}
+
+    abroad = {"first": "1996-01-01", "latest": "2026-10-01", "price": 101.6}
+    stopped = {"joined": False, "own_last": "2025-12-01", "change": 0.2, "up": 51, "down": 20}
+    stopped |= {"verdict": "holds", "right": 47, "called": 65, "now": "up"}
+    return [
+        us
+        | abroad
+        | {"market": "Germany: Meat", "change": 0.0, "verdict": "too few"}
+        | {"up": 27, "down": 3, "right": 23, "called": 25},
+        us
+        | {"market": "Eggs, a dozen", "price": None, "up": 23, "down": 23, "right": 14}
+        | {"called": 35},
+        us
+        | {"market": "Food at home (CPI)", "price": 312.345, "up": 60, "down": 14}
+        | {"right": 40, "called": 70},
+        us
+        | held
+        | {"market": "White bread, a pound", "price": 1.875}
+        | {"row": row("down", "2027-10-01")},
+        us
+        | held
+        | {"market": "Food away from home (CPI)", "price": 290.123}
+        | {"row": row("down", "2027-10-01")},
+        us
+        | held
+        | {"market": "Food prices overall (CPI)", "price": 352.359, "change": -0.4}
+        | {"change_month": "2026-09-01", "latest": "2026-10-01"}
+        | {"row": row("down", "2027-09-01")},
+        abroad
+        | {"market": "Germany: Food (CPI)", "joined": False, "change": 0.8}
+        | {"verdict": "holds", "now": "up", "up": 60, "down": 11, "right": 56, "called": 66},
+        abroad | stopped | {"market": "Switzerland: Food and drinks (CPI)"},
+        abroad | stopped | {"market": "Switzerland: Food and drinks (CPI)", "unanswered": True},
+        us
+        | {"market": "Ground coffee, a pound", "price": 9.329, "verdict": "too few"}
+        | {"up": 1, "down": 1, "right": 1, "called": 1},
+        us
+        | {"market": "Tomatoes, a pound", "price": 2.104, "up": 22, "down": 19, "right": 2}
+        | {"called": 23},
+        abroad
+        | {"market": "China: Lamb", "change": 5.5, "verdict": "too few", "up": 1}
+        | {"down": 4, "right": 0, "called": 0, "latest": "2026-11-01"},
+        abroad
+        | {"market": "Canada: Fresh or frozen pork", "example": "Pork loin cuts, per kilogram"}
+        | {"example_price": 9.39, "example_month": "2026-10-01", "up": 32, "down": 16}
+        | {"right": 1, "called": 2, "verdict": "doesn't hold", "now": "up"},
+    ]
+
+
+def _basket_lines() -> list[dict[str, object]]:
+    """The added lines and one of each branch the published lines reach, as the data block holds
+    them."""
+    reached = [
+        {"market": "Food at home (CPI)", "verdict": "holds", "now": "up", "up": 60, "down": 14}
+        | {"right": 60, "called": 70, "latest": "2026-10-01", "price": 312.3, "change": 2.5}
+        | {"row": {"direction": "up", "first": "2026-11-01", "last": "2027-10-01"}},
+        {"market": "Potato chips, 16 ounces", "verdict": "holds", "now": "up", "up": 34}
+        | {"down": 12, "right": 29, "called": 41, "latest": "2026-11-01", "price": 6.728}
+        | {"row": {"direction": "up", "first": "2026-12-01", "last": "2027-11-01"}},
+        {"market": "UK: Cheddar cheese, a kilo", "verdict": "holds", "now": "up", "up": 41}
+        | {"down": 13, "right": 36, "called": 49, "latest": "2026-10-01", "price": 838.124}
+        | {"currency": "£", "joined_by": "Cheese and curd", "joined": True}
+        | {"own_last": "2025-01-01", "join": "8 of 10, ratio 0.83"},
+        {"market": "UK: Bananas, a kilo", "verdict": "doesn't hold", "up": 37, "down": 16}
+        | {"right": 32, "called": 48, "latest": "2025-01-01", "price": 102.0, "currency": "£"}
+        | {"joined_by": "Fresh or chilled fruit", "joined": False, "own_last": "2025-01-01"},
+    ]
+    lines = []
+    for facts in [*_basket_facts(), *reached]:
+        line = {k: v for k, v in facts.items() if k not in ("example", "joined_by", "join", "row")}
+        lines.append(line | cli.basket_parts(facts))
+    return lines
+
+
+def test_the_basket_lines_carry_no_english_sentence() -> None:
+    # given the basket's lines as the data block holds them, every branch among them
+    lines = _basket_lines()
+    codes = ("market", "verdict", "now", "name", "after")
+
+    # when every value is read but the codes and the catalog keys
+    def values(v: object, key: bool = False) -> list[str]:
+        if isinstance(v, dict):
+            return [s for k, x in v.items() if k not in codes for s in values(x)]
+        if isinstance(v, list):
+            return [
+                s for i, x in enumerate(v) for s in values(x, key=i == 0 and isinstance(x, str))
+            ]
+        return [] if key or not isinstance(v, str) else [v]
+
+    read = [s for line in lines for s in values(line)]
+    keys = {k for line in lines for k, _ in line["says"]}  # type: ignore[attr-defined]
+
+    # then each is a catalog key, a date or a sign: no English words, and every sentence is used
+    english = cli.catalogs()["en"]
+    assert [s for s in read if re.search(r"[A-Za-z]{2,}", s) and s not in english] == []
+    assert keys == {k for k in english if k.startswith("basket.") and k != "basket.others"}
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_the_page_and_python_word_each_basket_line_alike_in_every_language() -> None:
+    # given the basket's lines, every branch among them
+    lines = _basket_lines()
+    jobs = [(lang, line) for lang in cli.LANGUAGES for line in lines]
+
+    # when the page's script and the Python each word them
+    page = _logic(f"{json.dumps(jobs)}.map(([l, line]) => {{ LANG = l; return lineWords(line); }})")
+    python = [cli.line_words(lang, line) for lang, line in jobs]
+
+    # then every line is the same, any space character counting as one
+    assert len(page) == len(python) == 9 * len(lines)  # type: ignore[arg-type]
+    assert [re.sub(r"\s", " ", str(p)) for p in page] == [re.sub(r"\s", " ", p) for p in python]  # type: ignore[union-attr]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_python_words_every_month_as_the_page_does() -> None:
+    # given each month of a year in every language
+    jobs = [(lang, f"2026-{m:02d}") for lang in cli.LANGUAGES for m in range(1, 13)]
+
+    # when the page's script and the Python each word it
+    page = _logic(
+        f"{json.dumps(jobs)}.map(([l, m]) => {{ LANG = l; return lineArg({{ month: m }}); }})"
+    )
+    python = [cli.month_name(lang, m) for lang, m in jobs]
+
+    # then every month is the same, any space character counting as one
+    assert [re.sub(r"\s", " ", str(p)) for p in page] == [re.sub(r"\s", " ", p) for p in python]  # type: ignore[union-attr]

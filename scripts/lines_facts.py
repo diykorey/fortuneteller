@@ -1,8 +1,10 @@
-"""Step 96, row 3b (docs/steps/languages.md): the sayings and USDA lines rebuilt as keyed parts from
-REPO's published data block, and each one's English, worded by ``line_words``, compared with the
-published text. The sayings are rebuilt from DB by the code imported; the USDA lines' facts are
-read back from their published texts by a pattern, since no ERS file is stored. With OUT, writes
-the rebuilt lines there as JSON. Usage: lines_facts.py REPO DB [OUT]"""
+"""Step 96, rows 3b and 3c (docs/steps/languages.md): the sayings, USDA and food basket lines
+rebuilt as keyed parts from REPO's published data block, and each one's English, worded by
+``line_words``, compared with the published text. The sayings are rebuilt from DB by the code
+imported; the USDA lines' facts are read back from their published texts by a pattern, since no
+ERS file is stored; the basket lines from their published facts, a forecast's ``row`` from
+REPO's ``basket.csv``, its row still open. With OUT, writes the rebuilt lines there as JSON.
+Usage: lines_facts.py REPO DB [OUT]"""
 
 import json
 import re
@@ -49,6 +51,23 @@ def usda_line(text: str) -> dict[str, object]:
     }
 
 
+def basket_line(published: dict[str, object], repo: Path) -> dict[str, object]:
+    """A published basket line's facts as ``basket`` keeps them, its parts rebuilt."""
+    import csv
+
+    facts = {k: v for k, v in published.items() if k != "text"}
+    if published["forecast"]:
+        with (repo / "docs" / "predicts" / "basket.csv").open() as f:
+            open_rows = [r for r in csv.DictReader(f) if not r["grade"]]
+        mine = [r for r in open_rows if r["market"] == published["market"]]
+        assert len(mine) == 1, (published["market"], mine)
+        facts["row"] = mine[0]
+    parts = cli.basket_parts(facts)
+    return {
+        k: v for k, v in facts.items() if k not in ("example", "joined_by", "join", "row")
+    } | parts
+
+
 def main() -> None:
     repo, db = Path(sys.argv[1]), sys.argv[2]
     page = (repo / "docs" / "predicts" / "index.html").read_text()
@@ -58,7 +77,8 @@ def main() -> None:
     con = duckdb.connect(db, read_only=True)
     sayings = cli.saying_lines(study.sayings(study.stored_closes(study.SAYINGS_MARKET, con)))
     usda = [usda_line(u["text"]) for u in data["usda"]]
-    for kind, rebuilt in (("sayings", sayings), ("usda", usda)):
+    basket = [basket_line(b, repo) for b in data["basket"]]
+    for kind, rebuilt in (("sayings", sayings), ("usda", usda), ("basket", basket)):
         published = [line["text"] for line in data[kind]]
         worded = [cli.line_words("en", line) for line in rebuilt]
         same = sum(a == b for a, b in zip(published, worded))
@@ -70,7 +90,7 @@ def main() -> None:
                 print(f"  differs: {a!r}\n        / {b!r}")
     if len(sys.argv) > 3:
         Path(sys.argv[3]).write_text(
-            json.dumps({"sayings": sayings, "usda": usda}, ensure_ascii=False)
+            json.dumps({"sayings": sayings, "usda": usda, "basket": basket}, ensure_ascii=False)
         )
 
 

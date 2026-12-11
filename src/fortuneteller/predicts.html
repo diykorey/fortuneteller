@@ -490,11 +490,16 @@ function say(key, args) {
   const msg = key in words ? words[key] : (all.en || {})[key];
   return msg === undefined ? key : format(msg, args || {});
 }
-// A study line's parts (step 96, row 3b): each a key and its arguments, a signed number or a
-// catalog string among them, joined by the language's gap between sentences.
+// A study line's parts (step 96, rows 3b and 3c): each a key and its arguments, a signed number,
+// a catalog string, a number with fixed decimals or a month among them, joined by the language's
+// gap between sentences.
 function lineArg(v) {
   if (v && typeof v === 'object' && 'sign' in v) return say('lines.signed', { sign: v.sign, n: num(v.n, 1) });
   if (v && typeof v === 'object' && 'key' in v) return say(v.key);
+  if (v && typeof v === 'object' && 'digits' in v) return num(v.n, v.digits);
+  if (v && typeof v === 'object' && 'month' in v) {
+    return new Date(v.month + '-01T00:00:00Z').toLocaleDateString(locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
   return v;
 }
 function lineParts(line) {
@@ -502,7 +507,7 @@ function lineParts(line) {
     .join(say('lines.gap'));
 }
 function lineWords(line) {
-  return say(line.name) + say('lines.colon') + lineParts(line);
+  return say(line.name) + say(line.after || 'lines.colon') + lineParts(line);
 }
 const TABS = ['today', 'history', 'stats', 'studies'];
 const BASKET_PREFIX = { uk: 'UK: ', canada: 'Canada: ', germany: 'Germany: ', switzerland: 'Switzerland: ', china: 'China: ' };
@@ -1027,9 +1032,10 @@ const build = (p, tag) => {
     const li = el('li');
     if (b.says) {
       li.appendChild(el('b', say(b.name)));
-      li.appendChild(document.createTextNode(say('lines.colon') + lineParts(b)));
+      li.appendChild(document.createTextNode(say(b.after || 'lines.colon') + lineParts(b)));
       return li;
     }
+    // A line as data written before row 3c holds it, its English text alone.
     const colon = b.text.indexOf(':');
     li.appendChild(el('b', colon > 0 ? b.text.slice(0, colon) : b.text));
     if (colon > 0) li.appendChild(document.createTextNode(b.text.slice(colon)));
