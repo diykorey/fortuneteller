@@ -262,6 +262,77 @@ each with both records, and 5 sayings, 4 *does not hold* and 1 *too few*.
   1 to 3a met this; it stays the bar). A bar missed is reported as missed with its flags; a form is
   not changed after a run without a dated amendment that says so and reports the run before it.
 
+*Amended 2026-12-11, before row 3c was built:* **3c**, the food basket's lines on 3b's parts. Each
+line keeps `market` as its code (the page sorts lines into countries by its prefix) and drops
+`text`, `example` and `joined_by`, which are English; `name` is `food.<market>`, one key per
+market, so a name shared by two countries ("Beef") can be written apart. That makes the names 165
+(one per market in the published data, and any market in `study.py`'s lists the data lacks, listed
+in the evidence) where 3b's count of 206 counted 153 names once each; with 36 example products
+(`food.example.<English>`, written as they read mid-sentence, the English lowercased at its first
+letter as `basket_words` does today) and 17 ONS index names (`food.ons.<English>`, the English
+lowercased in full), about 218. The sentences are 25 keys, one per branch of `basket_words`: the
+latest figure (`basket.example`, `basket.dollar`, `basket.pound`, `basket.pound_carried`,
+`basket.index`, `basket.change.up`, `.down`, `.unchanged`, and `basket.gap` for a change that
+cannot be worked out), the forecast (`basket.likely.more`, `.less`, `.higher`, `.lower`,
+`basket.record`, `basket.usual`), why there is none (`basket.no.ons_stopped`, `.de_stopped`,
+`.ch_stopped`, `.ch_unread`, `.too_few`, `.none_yet`, `.not_often`) and the record of rises
+(`basket.rose.price`, `.prices`, `.index`); and `lines.stop`, which a line with no figure carries
+as `after` in place of `lines.colon` (English ". "). Two argument types are added to 3b's: `{"n":
+x, "digits": d}`, a number with fixed decimals, and `{"month": "YYYY-MM"}`, worded by the page as
+`monthName` words a month (Intl, long month and year) and by Python with Babel's `yMMMM`. The
+currency sign is in the sentence, so each language places it; pence are divided by 100, and every
+price, percent and index value is passed already rounded as today's f-strings round it. English
+writes "1 past years" and "wrong 1 times" today: its catalog strings keep that, plural `other`
+only, and the other languages use their plural forms. Food forecasts reach no other part of the
+page by name: the Stats tab counts `basket.csv`'s rows by region, and History holds the ledger's
+guesses only.
+
+The branches, and which the published data reaches (the 165 lines of 2026-12-10, `origin/main` at
+`7c670dc`):
+
+| Figure | Reached | Added |
+| --- | --- | --- |
+| A price in dollars or pounds, carried forward or not; an example product; a change up or down; a change that cannot be worked out | dollar, pound, pound carried, example, change up and down, gap | change unchanged (0.0), a bare name (no figure), an index value |
+| What follows | a forecast up in price (more) and in an index (higher), with the usual way; too few, with and without tested years; not often enough; ONS stopped | a forecast down in price (less), in an index (lower) and after a change that cannot be worked out; Germany stopped in 2018; Switzerland stopped, newer not close and newer not read |
+
+Thirteen added lines cover what the data does not reach: the nine in the table's last column, and
+four for plural forms (too few with 1 tested year; not often enough with 2 right and 21 wrong; a
+rise in 1 of 5 years; an example product's record with 1 right and 1 wrong). Each is a market of
+the published data with its facts changed; the Ukrainian writer is told a month arrives in the nominative (`листопад 2026 р.`), as
+`stated.outcome_home` and `card.way_in` take it, and every writer that units ("a pound", "12
+ounces", "a dozen") are kept, never converted.
+
+Row 3c's checks, fixed before its first model call, are 3b's on these lines and keys:
+- **Key test, part 1,** on every new string (the 12 months and the 30 years needed included).
+- **No sentence in the data block** extends to `basket`.
+- **Part 2, the lines filled:** every published line and the 13 added ones, worded in each language
+  by Python, read by a fresh reader in four forms per language (the US; the UK; Canada; Germany,
+  Switzerland and China), each added line in its country's form. Per line, named fields, each
+  number as written with its sign and decimals: `figure` (the price, index or change, the currency
+  and percent signs dropped), `way` (up, down, unchanged or none), `month`, `carried_from`,
+  `example` (true or false), `cannot_work_out` (true or false), `forecast` (more, less, higher,
+  lower or none), `forecast_month`, `against_month`, `tested`, `right`, `wrong`, `needed`,
+  `stopped` (the month or year a series stopped, or none), `rose`, `of_years`, `usual` (true or
+  false), and `extra`. Code compares each with the English text's form; `extra` true fails.
+- **Part 3** for the 218 names: every name the same in all eight on the last pass.
+- **The nine readers** read the food basket section as the page renders it under *All*, its folds
+  opened, one reader per language and country part, and fill part 2's forms; all eight match the
+  English reader on every field of every line.
+- **The page and Python agree on whole lines:** the published lines and the 13 added, in all nine
+  languages, both ways, every space character compared as one.
+- **English unchanged:** (a) the 165 lines rebuilt from the published data's facts, `row` taken
+  from `docs/predicts/basket.csv`'s rows open on 2026-12-10, give through `line_words` the published
+  `text` character for character; (b) the basket section's English text, as written and as seen
+  under *All* with its folds opened, the same before and after; (c) the tests pinning English pass
+  with their expected strings unchanged.
+- **The Intl–Babel test** covers the new keys and a month argument for all 12 months in all nine
+  languages, spaces compared as one; **the width check** as in 3b.
+- **Expected outcome:** written from 3b's results (24 of 27 names on the last pass; four of eight
+  languages in one round): every bar passes but two, part 3, a few of the 218 names flagged on the
+  last pass, and the one-round bar, missed in about half the languages. Both stay bars; a miss is
+  reported with its flags. Not checked by any reader: a Ukrainian month in the wrong case, since
+  the forms read meaning; the writer's note is the only guard.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
