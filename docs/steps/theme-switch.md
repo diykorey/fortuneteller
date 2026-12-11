@@ -2,8 +2,9 @@
 
 > Step 99 of the [Roadmap](../roadmap.md). Asked for 2026-12-11 by the owner
 > ([why](../decisions.md#2026-12-11-a-light-and-dark-switch-by-the-owner)): "we need light dark
-> themes switcher on UI". Built before [step 96](languages.md)'s row 4a, as recommended; the owner
-> did not choose an order. Terms are in the [Glossary](../glossary.md). The page's parts are as
+> themes switcher on UI". Built before the next part of [step 96](languages.md) (the guesses,
+> its row 4, whose split into 4a to 4c is planned in a pull request of 2026-12-11 not yet
+> merged); the order was this work's recommendation, and the owner did not choose one. Terms are in the [Glossary](../glossary.md). The page's parts are as
 > [step 80](new-page.md) built them and [step 97](page-restyle.md) restyled them: the *masthead*
 > is the logo and the title at the top; the *stats sub-page* is `predicts/stats/`, linked from the
 > Stats tab.
@@ -20,13 +21,17 @@ held to its contrast bar in both themes. This step adds the button and the remem
 ## The way to reach it
 
 - **The button:** one, in the masthead's right end on the page and at the top of the stats
-  sub-page, showing ☾ in light and ☀ in dark; its accessible name is the theme it switches to,
-  from the catalog: `theme.to`, `{to, select, dark {Dark theme} other {Light theme}}`, written
-  in all nine languages, `aria-pressed` true while dark.
+  sub-page, showing ☾ in light and ☀ in dark. A toggle with a fixed name, as the accessibility
+  guidance for toggle buttons asks: its name is `theme.dark` from the catalog ("Dark theme" in
+  English, a plain string, written in all nine languages) and `aria-pressed` says whether dark is
+  on. The stats sub-page, written once per language (`stats/<code>/`) by Python, takes the
+  string from the same catalog, as it takes its other words.
 - **The first view** follows the device, as today. A press sets `data-theme` on `<html>` and keeps
   it in `localStorage` (`theme`); on a later visit the kept choice wins over the device. A small
-  script in `<head>` sets it before the page is painted, so the wrong theme never flashes. Storage
-  that fails leaves the choice for this visit only, as the language's does.
+  script in `<head>` sets it before the page is painted, so the wrong theme never flashes; no CSS
+  transition on the page's colours, so nothing fades from one theme to the other on load. Storage
+  that fails (a private window, blocked site data) leaves the choice for this visit only, as the
+  page already does for the chosen language; a kept value other than `light` or `dark` is ignored.
 - **Nothing else changes:** no new colours; the two themes are step 97's.
 
 ## The rule, fixed before measuring
@@ -34,35 +39,48 @@ held to its contrast bar in both themes. This step adds the button and the remem
 Written 2026-12-11, before anything is built. The step measures the page. Every bar is a test in
 `tests/test_predicts.py` or `tests/test_languages.py`, by headless Chrome where a page is shown.
 
-- **It switches:** on the page and the sub-page, from the device's light and from its dark, one
-  press turns `data-theme` to the other theme, the body's background colour changes to that
-  theme's, and the button's name and `aria-pressed` follow; a second press turns it back.
-- **It remembers:** after a press, the page reloaded, and the sub-page opened, show the chosen
-  theme even when the device's setting is the other, and set it before the first paint (the
-  `<head>` script runs before `<body>`).
+- **It starts right:** with nothing kept, on a light device and on a dark one, the body's painted
+  background colour is that theme's and `aria-pressed` is false in light, true in dark.
+- **It switches:** on the page and the English and Ukrainian sub-pages, from the device's light
+  and from its dark, one press turns `data-theme` to the other theme, the body's background
+  colour changes to that theme's, and `aria-pressed` follows; a second press turns it back.
+- **It remembers, with no flash:** after a press, the page reloaded and the English and Ukrainian
+  sub-pages opened show the chosen theme on a device set to the other; at `DOMContentLoaded`,
+  before any script in `<body>` runs, the body's computed background colour is already the
+  chosen theme's, and no element of the page has a `transition` on `color` or `background-color`.
+- **Odd states:** a kept value of `blue` is ignored (the device's theme shows); a kept choice wins
+  after the device's setting changes; storage that throws leaves a press working for the visit.
 - **The button fits:** at least 44 by 44 px; inside the masthead at 390, 720 and 1280 px, nothing
   wider than its box (step 96's width check, all nine languages, both themes, passes as it is).
-- **Contrast:** step 97's test passes in both themes, the button's symbol among the texts.
-- **The words:** `theme.to` in all nine catalogs; the key test passes; part 3 of step 96's fact
-  check (a fresh reader says what each language's string means, a second compares it with the
-  English) passes in all eight, at most one round of rewrites.
+- **Contrast:** step 97's test passes in both themes, the button's symbol counted as text: at
+  least 7:1, or 4.5:1 for text 24 px or more or 19 px bold.
+- **The words:** `theme.dark` in all nine catalogs; step 96's key test (every key in every
+  catalog) passes; part 3 of step 96's fact check (a fresh reader says what each language's
+  string means, a second compares it with the English) passes in the eight other than English,
+  after at most one round of rewrites, a failing language rewritten once.
 - **English unchanged** but for the button: the tests that pin the page's words pass as they are.
-- **The owner** approves screenshots of the page in both themes at 390 and 1280 px before merging.
-- **Expected outcome:** every bar passes at the first build, part 3 in one round.
+- **The owner** approves four screenshots before merging, English, Today tab: light and dark at
+  390 and 1280 px, the button visible in each.
+- **Expected outcome:** every test above passes on the first CI run of the built branch; part 3
+  passes in at least 6 of the 8 at its first reading (a two-word label, simpler than step 96's
+  sentences) and in all 8 after the one round.
 
 ## The steps
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The switch | The button and the `<head>` script on the page and the sub-page, `theme.to` in nine catalogs; every bar's test passes; the screenshots in the pull request, approved by the owner. |
+| 1 | The switch | The button and the `<head>` script on the page and all nine sub-pages, `theme.dark` in nine catalogs; the tests of the bars pass in CI; part 3's results in the evidence (`docs/steps/theme-switch.txt`); the four screenshots in the pull request with the owner's approval. |
 
 One pull request.
 
 ## How you know it is right
 
-- **A theme that flashes before the kept one:** the remember test reads the theme the `<head>`
-  script sets before `<body>` is parsed.
-- **A sub-page left in the other theme:** the remember test opens the sub-page after the press.
+- **A theme that flashes before the kept one:** the painted colour is read at `DOMContentLoaded`,
+  and a transition that would fade it fails the test.
+- **A button that says the wrong state on a dark device:** the start test reads `aria-pressed`
+  with nothing kept.
+- **A sub-page left in the other theme:** the remember test opens two of the nine after the press.
+- **A stale or foreign stored value:** the odd-states test plants one.
 - **A button that crowds the masthead in one language:** the width check runs in all nine.
 
 ## What this step does not do
@@ -73,8 +91,8 @@ One pull request.
 ## Technical details
 
 - Modify: `src/fortuneteller/predicts.html`, `src/fortuneteller/stats.html` (the button, the
-  `<head>` script); `src/fortuneteller/catalog/*.json` (`theme.to`); `__main__.py` if the
-  sub-page's writer needs the key; `tests/test_predicts.py`, `tests/test_languages.py`.
+  `<head>` script); `src/fortuneteller/catalog/*.json` (`theme.dark`); the sub-page's writer
+  in `__main__.py`, if its template takes strings by a list of keys; `tests/test_predicts.py`, `tests/test_languages.py`.
 
 ## Results
 
