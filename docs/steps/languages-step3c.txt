@@ -1,0 +1,910 @@
+Step 96, row 3c: the food basket's lines in nine languages. Evidence, 2026-12-11.
+OUT is the run's folder; REPO a folder holding origin/main 7c670dc's docs/predicts/index.html
+and basket.csv; DB the local database. Every model call is the Subscription LLM of rows 1 to 3b.
+
+1. The strings
+244 new keys in all nine catalogs: 165 names (food.<market>),
+36 example products, 17 ONS index names, 25 sentences and lines.stop.
+English counts are plurals with only `other` in basket.record, .no.too_few, .no.not_often and
+the three basket.rose keys, printing as before ("1 past years").
+  food.Eggs, a dozen
+  food.Ground coffee, a pound
+  food.White bread, a pound
+  food.Whole chicken, a pound
+  food.White flour, a pound
+  food.Tomatoes, a pound
+  food.Bananas, a pound
+  food.White sugar, a pound
+  food.White rice, a pound
+  food.Sliced bacon, a pound
+  food.Potato chips, 16 ounces
+  food.Ice cream, a half gallon
+  food.Chocolate chip cookies, a pound
+  food.Ground chuck, a pound
+  food.Lemons, a pound
+  food.Navel oranges, a pound
+  food.Chicken legs, a pound
+  food.Iceberg lettuce, a pound
+  food.Round steak, a pound
+  food.Grapefruit, a pound
+  food.Round roast, a pound
+  food.Strawberries, 12 ounces
+  food.Ground beef, a pound
+  food.Cheddar cheese, a pound
+  food.Spaghetti and macaroni, a pound
+  food.American cheese, a pound
+  food.White potatoes, a pound
+  food.Sirloin steak, a pound
+  food.Chuck roast, a pound
+  food.Lean ground beef, a pound
+  food.Beef for stew, a pound
+  food.Boneless ham, a pound
+  food.Whole milk, a gallon
+  food.Dried beans, a pound
+  food.Table wine, a liter
+  food.Canned corn, a pound
+  food.Beer, 16 ounces
+  food.Boneless pork chops, a pound
+  food.Beef steaks, all kinds, a pound
+  food.Other pork, a pound
+  food.Pork chops, all kinds, a pound
+  food.Ground beef, all kinds, a pound
+  food.Beef roasts, all kinds, a pound
+  food.Ham, all kinds, a pound
+  food.Other beef, a pound
+  food.Boneless chicken breast, a pound
+  food.Romaine lettuce, a pound
+  food.Butter, a pound
+  food.Soft drinks in cans, 12 ounces
+  food.Soft drinks, 2 liters
+  food.Yogurt, 8 ounces
+  food.Low-fat milk, a gallon
+  food.Food prices overall (CPI)
+  food.Food at home (CPI)
+  food.Food away from home (CPI)
+  food.UK: Food prices overall (RPI)
+  food.UK: Bananas, a kilo
+  food.UK: Oranges, each
+  food.UK: Dessert pears, a kilo
+  food.UK: Dessert apples, a kilo
+  food.UK: Grapes, a kilo
+  food.UK: Grapefruit, each
+  food.UK: Avocado, each
+  food.UK: Iceberg lettuce, each
+  food.UK: Cucumber, each
+  food.UK: Mushrooms, a kilo
+  food.UK: Onions, a kilo
+  food.UK: Carrots, a kilo
+  food.UK: Cauliflower, each
+  food.UK: Cabbage hearts, a kilo
+  food.UK: Tomatoes, a kilo
+  food.UK: Broccoli, a kilo
+  food.UK: New potatoes, a kilo
+  food.UK: Granulated sugar, a kilo
+  food.UK: Instant coffee, 100 grams
+  food.UK: Tea bags, 250 grams
+  food.UK: Milk, a pint
+  food.UK: Cheddar cheese, a kilo
+  food.UK: Self-raising flour, 1.5 kilos
+  food.UK: White loaf, unwrapped, 800 grams
+  food.UK: White loaf, sliced, 800 grams
+  food.UK: Wholemeal loaf, sliced, 800 grams
+  food.UK: White fish fillets, a kilo
+  food.UK: Salmon fillets, a kilo
+  food.UK: Roasting chicken, a kilo
+  food.UK: Pork sausages, a kilo
+  food.UK: Ham, 113 grams
+  food.UK: Gammon bacon, a kilo
+  food.UK: Back bacon, a kilo
+  food.UK: Rump steak, a kilo
+  food.UK: Beef mince, a kilo
+  food.UK: Lamb loin chops, a kilo
+  food.UK: Margarine or low-fat spread, 400 to 500 grams
+  food.Canada: Food bought in shops (CPI)
+  food.Canada: Fresh or frozen beef
+  food.Canada: Fresh or frozen pork
+  food.Canada: Fresh or frozen chicken
+  food.Canada: Ham and bacon
+  food.Canada: Fresh or frozen fish
+  food.Canada: Canned and other preserved fish
+  food.Canada: Seafood and other marine products
+  food.Canada: Fresh milk
+  food.Canada: Butter
+  food.Canada: Cheese
+  food.Canada: Ice cream and related products
+  food.Canada: Eggs
+  food.Canada: Bread, rolls and buns
+  food.Canada: Cookies and crackers
+  food.Canada: Rice and rice-based mixes
+  food.Canada: Breakfast cereal and other cereal products
+  food.Canada: Pasta products
+  food.Canada: Flour and flour-based mixes
+  food.Canada: Apples
+  food.Canada: Oranges
+  food.Canada: Bananas
+  food.Canada: Fruit juices
+  food.Canada: Nuts and seeds
+  food.Canada: Potatoes
+  food.Canada: Tomatoes
+  food.Canada: Lettuce
+  food.Canada: Frozen and dried vegetables
+  food.Canada: Canned vegetables and other vegetable preparations
+  food.Canada: Sugar and syrup
+  food.Canada: Confectionery
+  food.Canada: Margarine
+  food.Canada: Cooking oil and other fats
+  food.Canada: Coffee
+  food.Canada: Tea
+  food.Canada: Condiments, spices and vinegars
+  food.Canada: Soup
+  food.Canada: Baby foods
+  food.Canada: Frozen food preparations
+  food.Canada: Non-alcoholic beverages
+  food.Germany: Food (CPI)
+  food.Germany: Bread and cereals
+  food.Germany: Meat
+  food.Germany: Fish and seafood
+  food.Germany: Milk, cheese and eggs
+  food.Germany: Oils and fats
+  food.Germany: Fruit and nuts
+  food.Germany: Vegetables, potatoes, beans and lentils
+  food.Germany: Sugar, sweets and desserts
+  food.Germany: Ready meals and other foods
+  food.Switzerland: Food and drinks (CPI)
+  food.Switzerland: Bread and cereals
+  food.Switzerland: Meat
+  food.Switzerland: Fish and seafood
+  food.Switzerland: Milk, cheese and eggs
+  food.Switzerland: Oils and fats
+  food.Switzerland: Fruit and nuts
+  food.Switzerland: Vegetables, potatoes, beans and lentils
+  food.Switzerland: Sugar, sweets and desserts
+  food.Switzerland: Ready meals and other foods
+  food.China: Food (CPI)
+  food.China: Grain
+  food.China: Meat, not counting poultry
+  food.China: Eggs
+  food.China: Fish and seafood
+  food.China: Fresh vegetables
+  food.China: Fresh fruit
+  food.China: Cooking oil
+  food.China: Pork
+  food.China: Beef
+  food.China: Lamb
+  food.China: Milk
+  food.example.Ground beef, per kilogram
+  food.example.Pork loin cuts, per kilogram
+  food.example.Whole chicken, per kilogram
+  food.example.Bacon, 500 grams
+  food.example.Salmon, per kilogram
+  food.example.Canned tuna, 170 grams
+  food.example.Shrimp, 300 grams
+  food.example.Milk, 2 litres
+  food.example.Butter, 454 grams
+  food.example.Block cheese, 500 grams
+  food.example.Eggs, 1 dozen
+  food.example.White bread, 675 grams
+  food.example.Cookies and sweet biscuits, 300 grams
+  food.example.White rice, 2 kilograms
+  food.example.Cereal, 400 grams
+  food.example.Dry or fresh pasta, 500 grams
+  food.example.Wheat flour, 2.5 kilograms
+  food.example.Apples, per kilogram
+  food.example.Oranges, per kilogram
+  food.example.Bananas, per kilogram
+  food.example.Orange juice, 2 litres
+  food.example.Peanuts, 450 grams
+  food.example.Potatoes, 4.54 kilograms
+  food.example.Tomatoes, per kilogram
+  food.example.Iceberg lettuce, unit
+  food.example.Frozen mixed vegetables, 750 grams
+  food.example.Canned tomatoes, 796 millilitres
+  food.example.White sugar, 2 kilograms
+  food.example.Margarine, 907 grams
+  food.example.Canola oil, 3 litres
+  food.example.Roasted or ground coffee, 340 grams
+  food.example.Tea (20 bags)
+  food.example.Ketchup, 1 litre
+  food.example.Canned soup, 284 millilitres
+  food.example.Baby food, 128 millilitres
+  food.example.Frozen pizza, 390 grams
+  food.ons.Beef and veal
+  food.ons.Bread
+  food.ons.Cheese and curd
+  food.ons.Coffee
+  food.ons.Dried, salted or smoked meat
+  food.ons.Flours and other cereals
+  food.ons.Fresh or chilled fish
+  food.ons.Fresh or chilled fruit
+  food.ons.Fresh or chilled vegetables other than potatoes
+  food.ons.Lamb and goat
+  food.ons.Margarine and other vegetable fats
+  food.ons.Other meat preparations
+  food.ons.Potatoes
+  food.ons.Poultry
+  food.ons.Sugar
+  food.ons.Tea
+  food.ons.Whole milk
+  lines.stop
+  basket.example
+  basket.dollar
+  basket.pound
+  basket.pound_carried
+  basket.index
+  basket.change.up
+  basket.change.down
+  basket.change.unchanged
+  basket.gap
+  basket.likely.more
+  basket.likely.less
+  basket.likely.higher
+  basket.likely.lower
+  basket.record
+  basket.usual
+  basket.no.ons_stopped
+  basket.no.de_stopped
+  basket.no.ch_stopped
+  basket.no.ch_unread
+  basket.no.too_few
+  basket.no.none_yet
+  basket.no.not_often
+  basket.rose.price
+  basket.rose.prices
+  basket.rose.index
+
+2. English unchanged
+(a) uv run python scripts/lines_facts.py REPO DB OUT/lines.json:
+  sayings: 5 published, 5 rebuilt, 5 the same in English
+  usda: 22 published, 22 rebuilt, 22 the same in English
+  basket: 165 published, 165 rebuilt, 165 the same in English
+  The first run kept the lines' `forecast` flag out of the rebuilt lines; the page then put
+  them in another order. The script keeps it; the run above is after that fix.
+(b) uv run python scripts/studies_dump.py REPO en (the old code, PYTHONPATH at 7c670dc's src)
+and uv run python scripts/studies_dump.py REPO en OUT/lines.json (the new), compared:
+  sayings written: the same (1317 characters)
+  sayings seen: the same (1321 characters)
+  usda written: the same (3926 characters)
+  usda seen: the same (1268 characters)
+  basket written: the same (36406 characters)
+  basket seen: the same (12840 characters)
+  the ten sections: 10 of 10 the same
+  each country's lines, folds opened: the same (165 lines)
+
+3. Calls
+    1  sheets
+    8  write, one a language
+   16  part 3, pass 1, two a language
+    8  rewrite round 1
+   16  part 3, pass 2
+    8  part 2, the English, run 1 and run 2 (four forms each)
+   32  part 2, eight languages
+    5  rewrite round 2 (fr, de, nl, zh-Hans, ja)
+   24  part 2 again, after round 2 and the hand fix (fr, de, nl, zh-Hans, ja, uk)
+   36  the readers, the English and eight languages
+  154  in all
+
+4. Part 1 (uv run python scripts/write_catalogs.py write and check OUT <lang>)
+At writing, by the check then in the script:
+  fr: written, part 1 9 problems
+  de: written, part 1 76 problems
+  it: written, part 1 76 problems
+  es: written, part 1 8 problems
+  nl: written, part 1 8 problems
+  zh-Hans: written, part 1 3 problems
+  ja: written, part 1 91 problems
+  uk: written, part 1 85 problems
+The script's check then counted plural and select blocks and read "up {size}" as a select's
+option; it now reads arguments as the key test does (test_languages._arguments). The English
+counts were then made plurals with only `other`, and each bare count in the eight wrapped the
+same way by code, the text unchanged (OUT/plural-wrap.txt, 32 strings):
+  fr basket.record: 'Le même pronostic, vérifié sur {called, plural, one {# année passée} many {# années passées} other {# années passées}}, a vu juste {right} fois et s’est trompé {wrong} fois.' -> 'Le même pronostic, vérifié sur {called, plural, one {# année passée} many {# années passées} other {# années passées}}, a vu juste {right, plural, other {#}} fois et s’est trompé {wrong, plural, other {#}} fois.'
+  fr basket.no.not_often: 'Pas de prévision\xa0: sur {called, plural, one {# année passée testée} many {# années passées testées} other {# années passées testées}}, le pronostic a vu juste {right} fois et s’est trompé {wrong} fois, ce qui ne suffit pas.' -> 'Pas de prévision\xa0: sur {called, plural, one {# année passée testée} many {# années passées testées} other {# années passées testées}}, le pronostic a vu juste {right, plural, other {#}} fois et s’est trompé {wrong, plural, other {#}} fois, ce qui ne suffit pas.'
+  fr basket.rose.price: 'Le prix a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years}.' -> 'Le prix a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.'
+  fr basket.rose.prices: 'Les prix ont augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years}.' -> 'Les prix ont augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.'
+  fr basket.rose.index: 'L’indice a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years}.' -> 'L’indice a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.'
+  de basket.record: 'Diese Art von Prognose wurde an {called, plural, one {# früheren Jahr} other {# früheren Jahren}} geprüft: {right}-mal lag sie richtig, {wrong}-mal falsch.' -> 'Diese Art von Prognose wurde an {called, plural, one {# früheren Jahr} other {# früheren Jahren}} geprüft: {right, plural, other {#}}-mal lag sie richtig, {wrong, plural, other {#}}-mal falsch.'
+  de basket.no.not_often: 'Keine Prognose: Geprüft an {called, plural, one {# früheren Jahr} other {# früheren Jahren}}, lag die Vorhersage {right}-mal richtig und {wrong}-mal falsch – das ist zu selten für eine Prognose.' -> 'Keine Prognose: Geprüft an {called, plural, one {# früheren Jahr} other {# früheren Jahren}}, lag die Vorhersage {right, plural, other {#}}-mal richtig und {wrong, plural, other {#}}-mal falsch – das ist zu selten für eine Prognose.'
+  de basket.rose.price: 'Der Preis stieg in {up} von {years, plural, one {# Jahr} other {# Jahren}}.' -> 'Der Preis stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.'
+  de basket.rose.prices: 'Die Preise stiegen in {up} von {years, plural, one {# Jahr} other {# Jahren}}.' -> 'Die Preise stiegen in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.'
+  de basket.rose.index: 'Der Index stieg in {up} von {years, plural, one {# Jahr} other {# Jahren}}.' -> 'Der Index stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.'
+  it basket.rose.price: 'Il prezzo è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years}.' -> 'Il prezzo è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}.'
+  it basket.rose.prices: 'I prezzi sono saliti in {up, plural, one {# anno} many {# anni} other {# anni}} su {years}.' -> 'I prezzi sono saliti in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}.'
+  it basket.rose.index: "L'indice è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years}." -> "L'indice è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}."
+  es basket.rose.price: 'Su precio subió en {up} de {years, plural, one {# año} many {# años} other {# años}}.' -> 'Su precio subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.'
+  es basket.rose.prices: 'Sus precios subieron en {up} de {years, plural, one {# año} many {# años} other {# años}}.' -> 'Sus precios subieron en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.'
+  es basket.rose.index: 'El índice subió en {up} de {years, plural, one {# año} many {# años} other {# años}}.' -> 'El índice subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.'
+  nl basket.rose.price: 'De prijs steeg in {up} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.' -> 'De prijs steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.'
+  nl basket.rose.prices: 'De prijzen stegen in {up} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.' -> 'De prijzen stegen in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.'
+  nl basket.rose.index: 'De index steeg in {up} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.' -> 'De index steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.'
+  zh-Hans basket.record: '同样的预测已用过去{called}年检验：猜对{right}次，猜错{wrong}次。' -> '同样的预测已用过去{called, plural, other {#}}年检验：猜对{right, plural, other {#}}次，猜错{wrong, plural, other {#}}次。'
+  zh-Hans basket.no.too_few: '暂无预测：只有{called}个过去年份可用于检验，至少需要30个。' -> '暂无预测：只有{called, plural, other {#}}个过去年份可用于检验，至少需要30个。'
+  zh-Hans basket.no.not_often: '暂无预测：用过去{called}年检验，猜对{right}次，猜错{wrong}次，准确率不够高。' -> '暂无预测：用过去{called, plural, other {#}}年检验，猜对{right, plural, other {#}}次，猜错{wrong, plural, other {#}}次，准确率不够高。'
+  zh-Hans basket.rose.price: '过去{years}年中，有{up}年价格上涨。' -> '过去{years, plural, other {#}}年中，有{up, plural, other {#}}年价格上涨。'
+  zh-Hans basket.rose.prices: '过去{years}年中，这类商品的价格有{up}年上涨。' -> '过去{years, plural, other {#}}年中，这类商品的价格有{up, plural, other {#}}年上涨。'
+  zh-Hans basket.rose.index: '过去{years}年中，该指数有{up}年上涨。' -> '过去{years, plural, other {#}}年中，该指数有{up, plural, other {#}}年上涨。'
+  ja basket.record: '同じ予想を過去{called}年分で検証したところ、当たりは{right}回、外れは{wrong}回でした。' -> '同じ予想を過去{called, plural, other {#}}年分で検証したところ、当たりは{right, plural, other {#}}回、外れは{wrong, plural, other {#}}回でした。'
+  ja basket.no.too_few: '予想はありません。予想を検証できた過去の年が{called}年分しかなく、少なくとも30年分が必要です。' -> '予想はありません。予想を検証できた過去の年が{called, plural, other {#}}年分しかなく、少なくとも30年分が必要です。'
+  ja basket.no.not_often: '予想はありません。過去{called}年分で検証したところ、当たりは{right}回、外れは{wrong}回で、予想を出せるほどの的中率ではありませんでした。' -> '予想はありません。過去{called, plural, other {#}}年分で検証したところ、当たりは{right, plural, other {#}}回、外れは{wrong, plural, other {#}}回で、予想を出せるほどの的中率ではありませんでした。'
+  ja basket.rose.price: '過去{years}年のうち、価格が上がったのは{up}年でした。' -> '過去{years, plural, other {#}}年のうち、価格が上がったのは{up, plural, other {#}}年でした。'
+  ja basket.rose.prices: '過去{years}年のうち、価格が全体として上がったのは{up}年でした。' -> '過去{years, plural, other {#}}年のうち、価格が全体として上がったのは{up, plural, other {#}}年でした。'
+  ja basket.rose.index: '過去{years}年のうち、指数が上がったのは{up}年でした。' -> '過去{years, plural, other {#}}年のうち、指数が上がったのは{up, plural, other {#}}年でした。'
+  ja basket.rose.prices (after round 1): 'これらの価格が上がったのは、過去{years}年のうち{up}年です。' -> 'これらの価格が上がったのは、過去{years, plural, other {#}}年のうち{up, plural, other {#}}年です。'
+Part 1, pass 1 (after the wrap):
+  fr: 1 problems
+    fr food.example.Eggs, 1 dozen: digits [] not ['1']
+  de: 68 problems
+    de food.Eggs, a dozen: digits ['1'] not []
+    de food.Ground coffee, a pound: digits ['1'] not []
+    de food.White bread, a pound: digits ['1'] not []
+    de food.Whole chicken, a pound: digits ['1'] not []
+    de food.White flour, a pound: digits ['1'] not []
+    de food.Tomatoes, a pound: digits ['1'] not []
+    de food.Bananas, a pound: digits ['1'] not []
+    de food.White sugar, a pound: digits ['1'] not []
+    de food.White rice, a pound: digits ['1'] not []
+    de food.Sliced bacon, a pound: digits ['1'] not []
+    de food.Chocolate chip cookies, a pound: digits ['1'] not []
+    de food.Ground chuck, a pound: digits ['1'] not []
+    de food.Lemons, a pound: digits ['1'] not []
+    de food.Navel oranges, a pound: digits ['1'] not []
+    de food.Chicken legs, a pound: digits ['1'] not []
+    de food.Iceberg lettuce, a pound: digits ['1'] not []
+    de food.Round steak, a pound: digits ['1'] not []
+    de food.Grapefruit, a pound: digits ['1'] not []
+    de food.Round roast, a pound: digits ['1'] not []
+    de food.Ground beef, a pound: digits ['1'] not []
+    de food.Cheddar cheese, a pound: digits ['1'] not []
+    de food.Spaghetti and macaroni, a pound: digits ['1'] not []
+    de food.American cheese, a pound: digits ['1'] not []
+    de food.White potatoes, a pound: digits ['1'] not []
+    de food.Sirloin steak, a pound: digits ['1'] not []
+    de food.Chuck roast, a pound: digits ['1'] not []
+    de food.Lean ground beef, a pound: digits ['1'] not []
+    de food.Beef for stew, a pound: digits ['1'] not []
+    de food.Boneless ham, a pound: digits ['1'] not []
+    de food.Whole milk, a gallon: digits ['1'] not []
+    de food.Dried beans, a pound: digits ['1'] not []
+    de food.Table wine, a liter: digits ['1'] not []
+    de food.Canned corn, a pound: digits ['1'] not []
+    de food.Boneless pork chops, a pound: digits ['1'] not []
+    de food.Beef steaks, all kinds, a pound: digits ['1'] not []
+    de food.Other pork, a pound: digits ['1'] not []
+    de food.Pork chops, all kinds, a pound: digits ['1'] not []
+    de food.Ground beef, all kinds, a pound: digits ['1'] not []
+    de food.Beef roasts, all kinds, a pound: digits ['1'] not []
+    de food.Ham, all kinds, a pound: digits ['1'] not []
+    de food.Other beef, a pound: digits ['1'] not []
+    de food.Boneless chicken breast, a pound: digits ['1'] not []
+    de food.Romaine lettuce, a pound: digits ['1'] not []
+    de food.Butter, a pound: digits ['1'] not []
+    de food.Low-fat milk, a gallon: digits ['1'] not []
+    de food.UK: Bananas, a kilo: digits ['1'] not []
+    de food.UK: Dessert pears, a kilo: digits ['1'] not []
+    de food.UK: Dessert apples, a kilo: digits ['1'] not []
+    de food.UK: Grapes, a kilo: digits ['1'] not []
+    de food.UK: Mushrooms, a kilo: digits ['1'] not []
+    de food.UK: Onions, a kilo: digits ['1'] not []
+    de food.UK: Carrots, a kilo: digits ['1'] not []
+    de food.UK: Cabbage hearts, a kilo: digits ['1'] not []
+    de food.UK: Tomatoes, a kilo: digits ['1'] not []
+    de food.UK: Broccoli, a kilo: digits ['1'] not []
+    de food.UK: New potatoes, a kilo: digits ['1'] not []
+    de food.UK: Granulated sugar, a kilo: digits ['1'] not []
+    de food.UK: Milk, a pint: digits ['1'] not []
+    de food.UK: Cheddar cheese, a kilo: digits ['1'] not []
+    de food.UK: White fish fillets, a kilo: digits ['1'] not []
+    de food.UK: Salmon fillets, a kilo: digits ['1'] not []
+    de food.UK: Roasting chicken, a kilo: digits ['1'] not []
+    de food.UK: Pork sausages, a kilo: digits ['1'] not []
+    de food.UK: Gammon bacon, a kilo: digits ['1'] not []
+    de food.UK: Back bacon, a kilo: digits ['1'] not []
+    de food.UK: Rump steak, a kilo: digits ['1'] not []
+    de food.UK: Beef mince, a kilo: digits ['1'] not []
+    de food.UK: Lamb loin chops, a kilo: digits ['1'] not []
+  it: 68 problems
+    it food.Ground coffee, a pound: digits ['1'] not []
+    it food.White bread, a pound: digits ['1'] not []
+    it food.Whole chicken, a pound: digits ['1'] not []
+    it food.White flour, a pound: digits ['1'] not []
+    it food.Tomatoes, a pound: digits ['1'] not []
+    it food.Bananas, a pound: digits ['1'] not []
+    it food.White sugar, a pound: digits ['1'] not []
+    it food.White rice, a pound: digits ['1'] not []
+    it food.Sliced bacon, a pound: digits ['1'] not []
+    it food.Chocolate chip cookies, a pound: digits ['1'] not []
+    it food.Ground chuck, a pound: digits ['1'] not []
+    it food.Lemons, a pound: digits ['1'] not []
+    it food.Navel oranges, a pound: digits ['1'] not []
+    it food.Chicken legs, a pound: digits ['1'] not []
+    it food.Iceberg lettuce, a pound: digits ['1'] not []
+    it food.Round steak, a pound: digits ['1'] not []
+    it food.Grapefruit, a pound: digits ['1'] not []
+    it food.Round roast, a pound: digits ['1'] not []
+    it food.Ground beef, a pound: digits ['1'] not []
+    it food.Cheddar cheese, a pound: digits ['1'] not []
+    it food.Spaghetti and macaroni, a pound: digits ['1'] not []
+    it food.American cheese, a pound: digits ['1'] not []
+    it food.White potatoes, a pound: digits ['1'] not []
+    it food.Sirloin steak, a pound: digits ['1'] not []
+    it food.Chuck roast, a pound: digits ['1'] not []
+    it food.Lean ground beef, a pound: digits ['1'] not []
+    it food.Beef for stew, a pound: digits ['1'] not []
+    it food.Boneless ham, a pound: digits ['1'] not []
+    it food.Whole milk, a gallon: digits ['1'] not []
+    it food.Dried beans, a pound: digits ['1'] not []
+    it food.Table wine, a liter: digits ['1'] not []
+    it food.Canned corn, a pound: digits ['1'] not []
+    it food.Boneless pork chops, a pound: digits ['1'] not []
+    it food.Beef steaks, all kinds, a pound: digits ['1'] not []
+    it food.Other pork, a pound: digits ['1'] not []
+    it food.Pork chops, all kinds, a pound: digits ['1'] not []
+    it food.Ground beef, all kinds, a pound: digits ['1'] not []
+    it food.Beef roasts, all kinds, a pound: digits ['1'] not []
+    it food.Ham, all kinds, a pound: digits ['1'] not []
+    it food.Other beef, a pound: digits ['1'] not []
+    it food.Boneless chicken breast, a pound: digits ['1'] not []
+    it food.Romaine lettuce, a pound: digits ['1'] not []
+    it food.Butter, a pound: digits ['1'] not []
+    it food.Low-fat milk, a gallon: digits ['1'] not []
+    it food.UK: Bananas, a kilo: digits ['1'] not []
+    it food.UK: Dessert pears, a kilo: digits ['1'] not []
+    it food.UK: Dessert apples, a kilo: digits ['1'] not []
+    it food.UK: Grapes, a kilo: digits ['1'] not []
+    it food.UK: Mushrooms, a kilo: digits ['1'] not []
+    it food.UK: Onions, a kilo: digits ['1'] not []
+    it food.UK: Carrots, a kilo: digits ['1'] not []
+    it food.UK: Cabbage hearts, a kilo: digits ['1'] not []
+    it food.UK: Tomatoes, a kilo: digits ['1'] not []
+    it food.UK: Broccoli, a kilo: digits ['1'] not []
+    it food.UK: New potatoes, a kilo: digits ['1'] not []
+    it food.UK: Granulated sugar, a kilo: digits ['1'] not []
+    it food.UK: Milk, a pint: digits ['1'] not []
+    it food.UK: Cheddar cheese, a kilo: digits ['1'] not []
+    it food.UK: White fish fillets, a kilo: digits ['1'] not []
+    it food.UK: Salmon fillets, a kilo: digits ['1'] not []
+    it food.UK: Roasting chicken, a kilo: digits ['1'] not []
+    it food.UK: Pork sausages, a kilo: digits ['1'] not []
+    it food.UK: Gammon bacon, a kilo: digits ['1'] not []
+    it food.UK: Back bacon, a kilo: digits ['1'] not []
+    it food.UK: Rump steak, a kilo: digits ['1'] not []
+    it food.UK: Beef mince, a kilo: digits ['1'] not []
+    it food.UK: Lamb loin chops, a kilo: digits ['1'] not []
+    it food.example.Eggs, 1 dozen: digits [] not ['1']
+  es: 0 problems
+  nl: 0 problems
+  zh-Hans: 1 problems
+    zh-Hans food.example.Eggs, 1 dozen: digits [] not ['1']
+  ja: 89 problems
+    ja food.Eggs, a dozen: digits ['1'] not []
+    ja food.Ground coffee, a pound: digits ['1'] not []
+    ja food.White bread, a pound: digits ['1'] not []
+    ja food.Whole chicken, a pound: digits ['1'] not []
+    ja food.White flour, a pound: digits ['1'] not []
+    ja food.Tomatoes, a pound: digits ['1'] not []
+    ja food.Bananas, a pound: digits ['1'] not []
+    ja food.White sugar, a pound: digits ['1'] not []
+    ja food.White rice, a pound: digits ['1'] not []
+    ja food.Sliced bacon, a pound: digits ['1'] not []
+    ja food.Chocolate chip cookies, a pound: digits ['1'] not []
+    ja food.Ground chuck, a pound: digits ['1'] not []
+    ja food.Lemons, a pound: digits ['1'] not []
+    ja food.Navel oranges, a pound: digits ['1'] not []
+    ja food.Chicken legs, a pound: digits ['1'] not []
+    ja food.Iceberg lettuce, a pound: digits ['1'] not []
+    ja food.Round steak, a pound: digits ['1'] not []
+    ja food.Grapefruit, a pound: digits ['1'] not []
+    ja food.Round roast, a pound: digits ['1'] not []
+    ja food.Ground beef, a pound: digits ['1'] not []
+    ja food.Cheddar cheese, a pound: digits ['1'] not []
+    ja food.Spaghetti and macaroni, a pound: digits ['1'] not []
+    ja food.American cheese, a pound: digits ['1'] not []
+    ja food.White potatoes, a pound: digits ['1'] not []
+    ja food.Sirloin steak, a pound: digits ['1'] not []
+    ja food.Chuck roast, a pound: digits ['1'] not []
+    ja food.Lean ground beef, a pound: digits ['1'] not []
+    ja food.Beef for stew, a pound: digits ['1'] not []
+    ja food.Boneless ham, a pound: digits ['1'] not []
+    ja food.Whole milk, a gallon: digits ['1'] not []
+    ja food.Dried beans, a pound: digits ['1'] not []
+    ja food.Table wine, a liter: digits ['1'] not []
+    ja food.Canned corn, a pound: digits ['1'] not []
+    ja food.Boneless pork chops, a pound: digits ['1'] not []
+    ja food.Beef steaks, all kinds, a pound: digits ['1'] not []
+    ja food.Other pork, a pound: digits ['1'] not []
+    ja food.Pork chops, all kinds, a pound: digits ['1'] not []
+    ja food.Ground beef, all kinds, a pound: digits ['1'] not []
+    ja food.Beef roasts, all kinds, a pound: digits ['1'] not []
+    ja food.Ham, all kinds, a pound: digits ['1'] not []
+    ja food.Other beef, a pound: digits ['1'] not []
+    ja food.Boneless chicken breast, a pound: digits ['1'] not []
+    ja food.Romaine lettuce, a pound: digits ['1'] not []
+    ja food.Butter, a pound: digits ['1'] not []
+    ja food.Low-fat milk, a gallon: digits ['1'] not []
+    ja food.UK: Bananas, a kilo: digits ['1'] not []
+    ja food.UK: Oranges, each: digits ['1'] not []
+    ja food.UK: Dessert pears, a kilo: digits ['1'] not []
+    ja food.UK: Dessert apples, a kilo: digits ['1'] not []
+    ja food.UK: Grapes, a kilo: digits ['1'] not []
+    ja food.UK: Grapefruit, each: digits ['1'] not []
+    ja food.UK: Avocado, each: digits ['1'] not []
+    ja food.UK: Iceberg lettuce, each: digits ['1'] not []
+    ja food.UK: Cucumber, each: digits ['1'] not []
+    ja food.UK: Mushrooms, a kilo: digits ['1'] not []
+    ja food.UK: Onions, a kilo: digits ['1'] not []
+    ja food.UK: Carrots, a kilo: digits ['1'] not []
+    ja food.UK: Cauliflower, each: digits ['1'] not []
+    ja food.UK: Cabbage hearts, a kilo: digits ['1'] not []
+    ja food.UK: Tomatoes, a kilo: digits ['1'] not []
+    ja food.UK: Broccoli, a kilo: digits ['1'] not []
+    ja food.UK: New potatoes, a kilo: digits ['1'] not []
+    ja food.UK: Granulated sugar, a kilo: digits ['1'] not []
+    ja food.UK: Milk, a pint: digits ['1'] not []
+    ja food.UK: Cheddar cheese, a kilo: digits ['1'] not []
+    ja food.UK: White fish fillets, a kilo: digits ['1'] not []
+    ja food.UK: Salmon fillets, a kilo: digits ['1'] not []
+    ja food.UK: Roasting chicken, a kilo: digits ['1'] not []
+    ja food.UK: Pork sausages, a kilo: digits ['1'] not []
+    ja food.UK: Gammon bacon, a kilo: digits ['1'] not []
+    ja food.UK: Back bacon, a kilo: digits ['1'] not []
+    ja food.UK: Rump steak, a kilo: digits ['1'] not []
+    ja food.UK: Beef mince, a kilo: digits ['1'] not []
+    ja food.UK: Lamb loin chops, a kilo: digits ['1'] not []
+    ja food.example.Ground beef, per kilogram: digits ['1'] not []
+    ja food.example.Pork loin cuts, per kilogram: digits ['1'] not []
+    ja food.example.Whole chicken, per kilogram: digits ['1'] not []
+    ja food.example.Salmon, per kilogram: digits ['1'] not []
+    ja food.example.Apples, per kilogram: digits ['1'] not []
+    ja food.example.Oranges, per kilogram: digits ['1'] not []
+    ja food.example.Bananas, per kilogram: digits ['1'] not []
+    ja food.example.Tomatoes, per kilogram: digits ['1'] not []
+    ja food.example.Iceberg lettuce, unit: digits ['1'] not []
+    ja basket.gap: digits ['1', '1'] not []
+    ja basket.likely.more: digits ['1'] not []
+    ja basket.likely.less: digits ['1'] not []
+    ja basket.likely.higher: digits ['1'] not []
+    ja basket.likely.lower: digits ['1'] not []
+    ja basket.no.none_yet: digits ['1', '30'] not ['30']
+  uk: 77 problems
+    uk food.Ground coffee, a pound: digits ['1'] not []
+    uk food.White bread, a pound: digits ['1'] not []
+    uk food.Whole chicken, a pound: digits ['1'] not []
+    uk food.White flour, a pound: digits ['1'] not []
+    uk food.Tomatoes, a pound: digits ['1'] not []
+    uk food.Bananas, a pound: digits ['1'] not []
+    uk food.White sugar, a pound: digits ['1'] not []
+    uk food.White rice, a pound: digits ['1'] not []
+    uk food.Sliced bacon, a pound: digits ['1'] not []
+    uk food.Chocolate chip cookies, a pound: digits ['1'] not []
+    uk food.Ground chuck, a pound: digits ['1'] not []
+    uk food.Lemons, a pound: digits ['1'] not []
+    uk food.Navel oranges, a pound: digits ['1'] not []
+    uk food.Chicken legs, a pound: digits ['1'] not []
+    uk food.Iceberg lettuce, a pound: digits ['1'] not []
+    uk food.Round steak, a pound: digits ['1'] not []
+    uk food.Grapefruit, a pound: digits ['1'] not []
+    uk food.Round roast, a pound: digits ['1'] not []
+    uk food.Ground beef, a pound: digits ['1'] not []
+    uk food.Cheddar cheese, a pound: digits ['1'] not []
+    uk food.Spaghetti and macaroni, a pound: digits ['1'] not []
+    uk food.American cheese, a pound: digits ['1'] not []
+    uk food.White potatoes, a pound: digits ['1'] not []
+    uk food.Sirloin steak, a pound: digits ['1'] not []
+    uk food.Chuck roast, a pound: digits ['1'] not []
+    uk food.Lean ground beef, a pound: digits ['1'] not []
+    uk food.Beef for stew, a pound: digits ['1'] not []
+    uk food.Boneless ham, a pound: digits ['1'] not []
+    uk food.Whole milk, a gallon: digits ['1'] not []
+    uk food.Dried beans, a pound: digits ['1'] not []
+    uk food.Table wine, a liter: digits ['1'] not []
+    uk food.Canned corn, a pound: digits ['1'] not []
+    uk food.Boneless pork chops, a pound: digits ['1'] not []
+    uk food.Beef steaks, all kinds, a pound: digits ['1'] not []
+    uk food.Other pork, a pound: digits ['1'] not []
+    uk food.Pork chops, all kinds, a pound: digits ['1'] not []
+    uk food.Ground beef, all kinds, a pound: digits ['1'] not []
+    uk food.Beef roasts, all kinds, a pound: digits ['1'] not []
+    uk food.Ham, all kinds, a pound: digits ['1'] not []
+    uk food.Other beef, a pound: digits ['1'] not []
+    uk food.Boneless chicken breast, a pound: digits ['1'] not []
+    uk food.Romaine lettuce, a pound: digits ['1'] not []
+    uk food.Butter, a pound: digits ['1'] not []
+    uk food.Low-fat milk, a gallon: digits ['1'] not []
+    uk food.UK: Bananas, a kilo: digits ['1'] not []
+    uk food.UK: Dessert pears, a kilo: digits ['1'] not []
+    uk food.UK: Dessert apples, a kilo: digits ['1'] not []
+    uk food.UK: Grapes, a kilo: digits ['1'] not []
+    uk food.UK: Mushrooms, a kilo: digits ['1'] not []
+    uk food.UK: Onions, a kilo: digits ['1'] not []
+    uk food.UK: Carrots, a kilo: digits ['1'] not []
+    uk food.UK: Cabbage hearts, a kilo: digits ['1'] not []
+    uk food.UK: Tomatoes, a kilo: digits ['1'] not []
+    uk food.UK: Broccoli, a kilo: digits ['1'] not []
+    uk food.UK: New potatoes, a kilo: digits ['1'] not []
+    uk food.UK: Granulated sugar, a kilo: digits ['1'] not []
+    uk food.UK: Milk, a pint: digits ['1'] not []
+    uk food.UK: Cheddar cheese, a kilo: digits ['1'] not []
+    uk food.UK: White fish fillets, a kilo: digits ['1'] not []
+    uk food.UK: Salmon fillets, a kilo: digits ['1'] not []
+    uk food.UK: Roasting chicken, a kilo: digits ['1'] not []
+    uk food.UK: Pork sausages, a kilo: digits ['1'] not []
+    uk food.UK: Gammon bacon, a kilo: digits ['1'] not []
+    uk food.UK: Back bacon, a kilo: digits ['1'] not []
+    uk food.UK: Rump steak, a kilo: digits ['1'] not []
+    uk food.UK: Beef mince, a kilo: digits ['1'] not []
+    uk food.UK: Lamb loin chops, a kilo: digits ['1'] not []
+    uk food.example.Ground beef, per kilogram: digits ['1'] not []
+    uk food.example.Pork loin cuts, per kilogram: digits ['1'] not []
+    uk food.example.Whole chicken, per kilogram: digits ['1'] not []
+    uk food.example.Salmon, per kilogram: digits ['1'] not []
+    uk food.example.Eggs, 1 dozen: digits [] not ['1']
+    uk food.example.Apples, per kilogram: digits ['1'] not []
+    uk food.example.Oranges, per kilogram: digits ['1'] not []
+    uk food.example.Bananas, per kilogram: digits ['1'] not []
+    uk food.example.Tomatoes, per kilogram: digits ['1'] not []
+    uk food.example.Iceberg lettuce, unit: digits ['1'] not []
+After round 1 and round 2: 0 problems in every language (rewrite logs; check pass 2 prints 0).
+
+5. Part 3, the 218 names (bar), run on all 244 strings
+Pass 1:
+  fr: 241 of 244 the same
+    food.Chicken legs, a pound: legs narrowed to thighs | read as: Chicken legs (thighs), per pound.
+    food.Switzerland: Food and drinks (CPI): adds 'non-alcoholic' restriction | read as: Food and non-alcoholic drinks (consumer price index).
+    food.ons.Lamb and goat: goat narrowed to kid goat | read as: lamb and kid goat
+  de: 240 of 244 the same
+    food.White flour, a pound: 'white' lost; wheat flour may be wholemeal | read as: Wheat flour, 1 US pound
+    food.UK: Ham, 113 grams: adds 'sliced' | read as: Sliced ham, 113 grams
+    food.Canada: Lettuce: narrowed to leaf lettuce | read as: Leaf lettuce
+    food.Switzerland: Food and drinks (CPI): adds 'non-alcoholic' restriction | read as: Food and non-alcoholic drinks (LIK, the Swiss consumer price index)
+  it: 239 of 244 the same
+    food.Chicken legs, a pound: adds thighs | read as: Chicken thighs/legs, 1 pound
+    food.UK: Ham, 113 grams: adds sliced, cooked | read as: Sliced cooked ham, 113 g
+    food.Canada: Bread, rolls and buns: buns narrowed to sweet buns | read as: Bread, rolls and sweet buns
+    food.Canada: Soup: narrowed to ready-made soups | read as: Ready-made soups
+    food.Switzerland: Food and drinks (CPI): adds non-alcoholic restriction | read as: Food and non-alcoholic drinks (consumer price index)
+  es: 242 of 244 the same
+    food.Chicken legs, a pound: legs rendered as thighs | read as: Chicken legs (thighs), per pound.
+    food.Switzerland: Food and drinks (CPI): adds 'non-alcoholic' restriction | read as: Food and non-alcoholic drinks (consumer price index).
+  nl: 239 of 244 the same
+    food.UK: Mushrooms, a kilo: narrows to button mushrooms | read as: Button mushrooms, per kilo
+    food.UK: Gammon bacon, a kilo: adds 'smoked'; gammon bacon not necessarily smoked | read as: Smoked cured ham (gammon), per kilo
+    food.Canada: Bread, rolls and buns: buns missing | read as: Bread and rolls
+    food.Switzerland: Food and drinks (CPI): adds 'non-alcoholic' restriction | read as: Food and non-alcoholic drinks (CPI)
+    food.example.Cookies and sweet biscuits, 300 grams: sweet biscuits missing | read as: cookies (300 grams)
+  zh-Hans: 240 of 244 the same
+    food.UK: Ham, 113 grams: adds 'sliced', not in A | read as: Sliced ham (113 grams).
+    food.Switzerland: Food and drinks (CPI): adds 'non-alcoholic' restriction | read as: Food and non-alcoholic drinks (CPI).
+    food.China: Milk: adds 'and dairy', broader than milk | read as: Milk and dairy.
+    basket.change.unchanged: says 'the price'; A is neutral and may apply to an index | read as: The price did not change in the 12 months to {month}.
+  ja: 232 of 244 the same
+    food.White flour, a pound: white flour became wheat flour | read as: Wheat flour (one pound).
+    food.Chicken legs, a pound: adds thighs and bone-in | read as: Chicken thighs/legs, bone-in (one pound).
+    food.White potatoes, a pound: drops 'white' | read as: Potatoes (one pound).
+    food.Whole milk, a gallon: adds 'unadjusted' | read as: Whole milk, unadjusted (one gallon).
+    food.UK: Mushrooms, a kilo: narrows to button mushrooms | read as: Button mushrooms (1 kg).
+    food.UK: Tea bags, 250 grams: adds 'black' tea | read as: Black tea bags (250 g).
+    food.Canada: Fresh milk: drops 'fresh' | read as: Milk.
+    food.Canada: Breakfast cereal and other cereal products: drops 'breakfast' | read as: Cereal and other grain products.
+    food.Switzerland: Food and drinks (CPI): adds 'non-alcoholic' | read as: Food and non-alcoholic drinks (CPI).
+    food.example.Tea (20 bags): adds 'black' tea | read as: Black tea (20 tea bags).
+    food.ons.Whole milk: adds 'unadjusted' | read as: Whole milk, unadjusted.
+    basket.rose.prices: item's prices became prices overall | read as: Prices rose overall in {up, plural, other {#}} of the past {years, plural, other {#}} years.
+  uk: 239 of 244 the same
+    food.UK: Ham, 113 grams: adds 'sliced' | read as: Sliced ham, 113 g
+    food.Canada: Lettuce: narrowed to leaf lettuce | read as: Leaf lettuce
+    food.Canada: Confectionery: adds pastries | read as: Confectionery (sweets and pastries)
+    food.Switzerland: Food and drinks (CPI): adds 'non-alcoholic' | read as: Food and non-alcoholic drinks (consumer price index)
+    basket.index: drops the word 'index' | read as: {n} (data for {month}).
+Pass 2, the last (after round 1; round 2 rewrote sentences only):
+  fr: 243 of 244 the same
+    food.Canada: Bread, rolls and buns: buns narrowed to sweet buns | read as: Bread, rolls and sweet buns.
+  de: 243 of 244 the same
+    food.Canada: Bread, rolls and buns: buns dropped | read as: Bread and rolls
+  it: 244 of 244 the same
+  es: 244 of 244 the same
+  nl: 244 of 244 the same
+  zh-Hans: 243 of 244 the same
+    food.Spaghetti and macaroni, a pound: spaghetti broadened to Italian pasta in general | read as: Italian pasta and macaroni (per pound)
+  ja: 243 of 244 the same
+    food.UK: Cabbage hearts, a kilo: cabbage hearts are a product, not inner leaves | read as: Cabbage inner leaves (per kilo)
+  uk: 243 of 244 the same
+    food.UK: Cabbage hearts, a kilo: cabbage core (stalk) is not cabbage hearts | read as: Cabbage core, a kilogram
+On the last pass, 5 flags on 3 names: fr and de food.Canada: Bread, rolls and buns; zh-Hans
+food.Spaghetti and macaroni, a pound; ja and uk food.UK: Cabbage hearts, a kilo. fr's, de's and
+zh-Hans's strings passed pass 1 and were not rewritten; ja's and uk's were rewritten in round 1 for
+a digit ("1 kilo") and flagged at pass 2.
+Sheets corrected before round 1: food.Switzerland: Food and drinks (CPI) (said "non-alcoholic");
+food.UK: Ham, 113 grams (said "sliced, pre-packed"); and before writing, every "lower case" note
+on food.example and food.ons (wrong for German nouns), replaced by "as it reads mid-sentence".
+Before round 2: basket.pound_carried (said "the last published price", an estimate).
+Round 1, keys rewritten: fr 4; de 71; it 72; es 2; nl 5; zh-Hans 5; ja 96; uk 82
+Round 2, keys rewritten: fr basket.no.ch_unread; de basket.no.de_stopped, basket.no.ch_stopped, basket.no.ch_unread; nl basket.no.ons_stopped, basket.no.ch_unread; zh-Hans basket.pound_carried; ja basket.pound_carried, basket.no.ch_unread
+Hand fix after round 1 (not a model round):
+  uk basket.pound_carried, after round 1, by hand (a month ending 'р.' then the sentence's full stop showed 'р..'):
+    орієнтовно {price} £ на {month}. Це оцінка: останню опубліковану ціну (за {from}) продовжено за індексом ONS «{index}».
+    орієнтовно {price} £ на {month} — це оцінка: останню опубліковану ціну (за {from}) продовжено за індексом ONS «{index}».
+French basket.no.ch_unread after round 2: Aucune prévision : l'ancienne série de données s'arrête en {month}, et la nouvelle n'a pas pu être lue aujourd'hui (problème passager).
+
+6. Part 2 and the nine readers (uv run python scripts/write_catalogs.py basketform | basketreaders OUT <lang>…)
+The English, part 2, run 1 (before the dated amendment to `example`, saved 14:55): 178 lines, 92
+flagged, every one `example` True not False (OUT/en.basketform.run1.json). It ran before any other
+language's part 2, which began after run 2 (14:59).
+The English, part 2, run 2: en: basketform 178 of 178 lines as the facts
+Part 2, first read (after round 1):
+  fr: 177 of 178 lines as the English
+    173: extra
+  de: 175 of 178 lines as the English
+    171: extra
+    172: extra
+    173: extra
+  it: 178 of 178 lines as the English
+  es: 178 of 178 lines as the English
+  nl: 154 of 178 lines as the English
+    55: extra
+    56: extra
+    57: extra
+    58: extra
+    59: extra
+    60: extra
+    61: extra
+    64: extra
+    65: extra
+    67: extra
+    68: extra
+    69: extra
+    71: extra
+    73: extra
+    75: extra
+    77: extra
+    78: extra
+    79: extra
+    81: extra
+    84: extra
+    85: extra
+    90: extra
+    91: extra
+    173: extra
+  zh-Hans: 164 of 178 lines as the English
+    62: carried_from None not '2025-01', stopped '2025-01' not None
+    62: extra
+    63: carried_from None not '2025-01', stopped '2025-01' not None
+    63: extra
+    66: carried_from None not '2025-01', stopped '2025-01' not None
+    66: extra
+    70: carried_from None not '2025-01', stopped '2025-01' not None
+    70: extra
+    72: carried_from None not '2025-01', stopped '2025-01' not None
+    72: extra
+    74: carried_from None not '2025-01', stopped '2025-01' not None
+    74: extra
+    76: carried_from None not '2025-01', stopped '2025-01' not None
+    76: extra
+    80: carried_from None not '2025-01', stopped '2025-01' not None
+    80: extra
+    82: carried_from None not '2025-01', stopped '2025-01' not None
+    82: extra
+    83: carried_from None not '2025-01', stopped '2025-01' not None
+    83: extra
+    86: carried_from None not '2025-01', stopped '2025-01' not None
+    86: extra
+    87: carried_from None not '2025-01', stopped '2025-01' not None
+    87: extra
+    88: carried_from None not '2025-01', stopped '2025-01' not None
+    88: extra
+    89: carried_from None not '2025-01', stopped '2025-01' not None
+    89: extra
+  ja: 163 of 178 lines as the English
+    62: stopped '2025-01' not None
+    63: stopped '2025-01' not None
+    66: stopped '2025-01' not None
+    70: stopped '2025-01' not None
+    72: stopped '2025-01' not None
+    74: stopped '2025-01' not None
+    76: stopped '2025-01' not None
+    80: stopped '2025-01' not None
+    82: stopped '2025-01' not None
+    83: stopped '2025-01' not None
+    86: stopped '2025-01' not None
+    87: stopped '2025-01' not None
+    88: stopped '2025-01' not None
+    89: stopped '2025-01' not None
+    173: extra
+  uk: 178 of 178 lines as the English
+Part 2, last read (after round 2; uk after the hand fix):
+  fr: 177 of 178 lines as the English
+    173: extra
+  de: 178 of 178 lines as the English
+  it: 178 of 178 lines as the English
+  es: 178 of 178 lines as the English
+  nl: 154 of 178 lines as the English
+    55: extra
+    56: extra
+    57: extra
+    58: extra
+    59: extra
+    60: extra
+    61: extra
+    64: extra
+    65: extra
+    67: extra
+    68: extra
+    69: extra
+    71: extra
+    73: extra
+    75: extra
+    77: extra
+    78: extra
+    79: extra
+    81: extra
+    84: extra
+    85: extra
+    90: extra
+    91: extra
+    173: extra
+  zh-Hans: 178 of 178 lines as the English
+  ja: 178 of 178 lines as the English
+  uk: 155 of 178 lines as the English
+    55: extra
+    56: extra
+    57: extra
+    58: extra
+    59: extra
+    60: extra
+    61: extra
+    64: extra
+    65: extra
+    67: extra
+    68: extra
+    69: extra
+    71: extra
+    73: extra
+    75: extra
+    77: extra
+    78: extra
+    79: extra
+    81: extra
+    84: extra
+    85: extra
+    90: extra
+    91: extra
+uk's 23 flagged lines' texts are the same as at its first read, where none was flagged.
+The lines flagged at the last read, by id (0 to 164 published, 165 to 177 added), with their keys:
+  55: UK: Bananas, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  56: UK: Oranges, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  57: UK: Dessert pears, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  58: UK: Dessert apples, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  59: UK: Grapes, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  60: UK: Grapefruit, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  61: UK: Avocado, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  64: UK: Mushrooms, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  65: UK: Onions, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  67: UK: Cauliflower, each (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  68: UK: Cabbage hearts, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  69: UK: Tomatoes, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  71: UK: New potatoes, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  73: UK: Instant coffee, 100 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  75: UK: Milk, a pint (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  77: UK: Self-raising flour, 1.5 kilos (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  78: UK: White loaf, unwrapped, 800 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  79: UK: White loaf, sliced, 800 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  81: UK: White fish fillets, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  84: UK: Pork sausages, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  85: UK: Ham, 113 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  90: UK: Lamb loin chops, a kilo (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  91: UK: Margarine or low-fat spread, 400 to 500 grams (basket.pound, basket.no.ons_stopped, basket.rose.price)
+  173: Switzerland: Food and drinks (CPI) (basket.change.up, basket.no.ch_unread, basket.rose.index)
+The readers (the page as rendered under All, each country's fold opened, four forms):
+  en: 165 of 165 lines as the facts
+  fr: 165 of 165 lines as the English
+  de: 165 of 165 lines as the English
+  it: 165 of 165 lines as the English
+  es: 165 of 165 lines as the English
+  nl: 165 of 165 lines as the English
+  zh-Hans: 165 of 165 lines as the English
+  ja: 165 of 165 lines as the English
+  uk: 165 of 165 lines as the English
+
+7. The page and Python on whole lines
+uv run python scripts/basket_compare.py OUT, on the dumps of section 6, prints:
+  1485 of 1485 published lines the same, page and Python
+The 13 added lines, and 4 lines of branches the published data reaches, in all nine: uv run pytest tests/test_languages.py -k word_each_basket_line.
+The script is scripts/basket_compare.py in the repository.

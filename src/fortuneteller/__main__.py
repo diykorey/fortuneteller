@@ -3816,112 +3816,130 @@ def basket(
                 "last": last.isoformat(),
                 "event": "",
             }
-        line["text"] = basket_words(line)
+        line.update(basket_parts(line))
+        for english in ("example", "joined_by", "join"):
+            line.pop(english, None)
         lines.append(line)
     return lines
 
 
 def basket_words(line: Mapping[str, object]) -> str:
-    """Step 65's line for one food basket item in plain words: its latest price, and its forecast
-    over the year with its record, or why it has none."""
-    name = str(line["market"])
-    for country in (study.UK, study.CANADA, study.GERMANY, study.SWISS, study.CHINA):
-        name = name.removeprefix(country)
+    """Step 65's line for one food basket item in plain English: its latest price, and its
+    forecast over the year with its record, or why it has none."""
+    return line_words("en", basket_parts(line))
+
+
+def _fixed_arg(value: float, digits: int) -> dict[str, object]:
+    """``value`` as an f-string with ``digits`` decimals shows it, so the page cannot round a tie
+    the other way."""
+    return {"n": float(f"{value:.{digits}f}"), "digits": digits}
+
+
+def _month_arg(iso: str) -> dict[str, str]:
+    return {"month": iso[:7]}
+
+
+def basket_parts(line: Mapping[str, object]) -> dict[str, object]:
+    """Step 96, row 3c: a food basket line as a name and keyed parts (``line_words``): its latest
+    figure, then its forecast with its record, or why it has none, then how often it rose."""
+    market = str(line["market"])
     latest = str(line["latest"])
     price, change = line.get("price"), line.get("change")
-    index = name.endswith(("(CPI)", "(RPI)"))
+    index = market.endswith(("(CPI)", "(RPI)"))
+    month = _month_arg(latest)
+    out: dict[str, object] = {"name": f"food.{market}"}
+    says: list[list[object]] = []
     if line.get("example"):
-        product = str(line["example"])
-        now = (
-            f"{name}: for example {product[0].lower() + product[1:]},"
-            f" ${float(str(line['example_price'])):.2f}"
-            f" in {_plain_month(str(line['example_month']))}."
+        says.append(
+            [
+                "basket.example",
+                {
+                    "product": {"key": f"food.example.{line['example']}"},
+                    "price": _fixed_arg(float(str(line["example_price"])), 2),
+                    "month": _month_arg(str(line["example_month"])),
+                },
+            ]
         )
     elif change is not None:
         pct = float(str(change))
+        to = _month_arg(str(line.get("change_month") or latest))
         way = "up" if pct > 0 else "down" if pct < 0 else "unchanged"
-        size = f" {abs(pct):.1f}%" if pct else ""
-        to = _plain_month(str(line.get("change_month") or latest))
-        now = f"{name}: {way}{size} over the 12 months to {to}."
+        args: dict[str, object] = {"month": to}
+        if pct:
+            args["size"] = _fixed_arg(abs(pct), 1)
+        says.append([f"basket.change.{way}", args])
         if line.get("change_month"):
             gap = date.fromisoformat(latest)
-            now += (
-                f" {_plain_month(latest)}'s figure is out, but there is none for"
-                f" {_plain_month(gap.replace(year=gap.year - 1).isoformat())}, so its change over"
-                " the year cannot be worked out."
-            )
+            before = gap.replace(year=gap.year - 1).isoformat()
+            says.append(["basket.gap", {"month": month, "before": _month_arg(before)}])
     elif price is None:
-        now = f"{name}."
+        out["after"] = "lines.stop"
     elif index:
-        now = f"{name}: index {float(str(price)):.1f} in {_plain_month(latest)}."
+        says.append(["basket.index", {"n": _fixed_arg(float(str(price)), 1), "month": month}])
     elif line.get("currency") == "£":
-        now = f"{name}: £{float(str(price)) / 100:.2f} in {_plain_month(latest)}"
+        pounds = _fixed_arg(float(str(price)) / 100, 2)
         own_last = str(line.get("own_last") or latest)
         if line.get("joined") and own_last < latest:
-            now += (
-                f", carried forward from {_plain_month(own_last)} by ONS's index for"
-                f" {str(line['joined_by']).lower()}"
+            says.append(
+                [
+                    "basket.pound_carried",
+                    {
+                        "price": pounds,
+                        "month": month,
+                        "from": _month_arg(own_last),
+                        "index": {"key": f"food.ons.{line['joined_by']}"},
+                    },
+                ]
             )
-        now += "."
+        else:
+            says.append(["basket.pound", {"price": pounds, "month": month}])
     else:
-        now = f"{name}: ${float(str(price)):.2f} in {_plain_month(latest)}."
+        says.append(["basket.dollar", {"price": _fixed_arg(float(str(price)), 2), "month": month}])
     up, down = int(str(line["up"])), int(str(line["down"]))
     right, called = int(str(line["right"])), int(str(line["called"]))
-    kind = str(line["market"]).startswith((study.CANADA, study.GERMANY, study.SWISS, study.CHINA))
-    its = "It" if index else "Its prices" if kind else "Its price"
-    rose = f"{its} rose in {up} of {up + down} past years."
-    if line.get("joined") is False and str(line["market"]).startswith(study.GERMANY):
-        return (
-            f"{now} No forecast: the older series stopped in 2018, and the newer one does not"
-            f" follow it closely enough to carry it on. {rose}"
-        )
-    if line.get("joined") is False and str(line["market"]).startswith(study.SWISS):
-        stopped = _plain_month(str(line["own_last"]))
-        newer = (
-            "could not be read today"
-            if line.get("unanswered")
-            else "does not follow it closely enough to carry it on"
-        )
-        return f"{now} No forecast: the older series stopped in {stopped}, and the newer one {newer}. {rose}"
+    abroad = market.startswith((study.CANADA, study.GERMANY, study.SWISS, study.CHINA))
+    its = "index" if index else "prices" if abroad else "price"
+    rose: list[object] = [f"basket.rose.{its}", {"up": up, "years": up + down}]
+    out["says"] = says
+    if line.get("joined") is False and market.startswith(study.GERMANY):
+        says += [["basket.no.de_stopped", {}], rose]
+        return out
+    if line.get("joined") is False and market.startswith(study.SWISS):
+        why = "ch_unread" if line.get("unanswered") else "ch_stopped"
+        says += [[f"basket.no.{why}", {"month": _month_arg(str(line["own_last"]))}], rose]
+        return out
     if line.get("joined") is False:
-        return (
-            f"{now} No forecast: ONS stopped publishing its price after"
-            f" {_plain_month(latest)}, and its index does not follow it closely enough to carry"
-            f" it on. {rose}"
-        )
+        says += [["basket.no.ons_stopped", {"month": month}], rose]
+        return out
     row = line.get("row")
     if isinstance(row, dict):
         last = date.fromisoformat(str(row["last"]))
-        more = "more" if row["direction"] == "up" else "less"
-        if index:
-            more = "higher" if row["direction"] == "up" else "lower"
-        verb = "be" if index else "cost"
-        said = (
-            f"Likely to {verb} {more} in {_plain_month(last.isoformat())} than in"
-            f" {_plain_month(_months_after(last, -12).isoformat())}."
-        )
-        record = (
-            f"Tested on {called} past years, the guess was right {right} times and wrong"
-            f" {called - right} times."
-        )
-        usual = (
-            " The usual way: prices in general rise, so this says little of its own."
-            if row["direction"] == "up"
-            else ""
-        )
-        return f"{now} {said} {record} {rose}{usual}"
+        up_way = row["direction"] == "up"
+        more = ("higher" if up_way else "lower") if index else ("more" if up_way else "less")
+        says += [
+            [
+                f"basket.likely.{more}",
+                {
+                    "month": _month_arg(last.isoformat()),
+                    "before": _month_arg(_months_after(last, -12).isoformat()),
+                },
+            ],
+            ["basket.record", {"called": called, "right": right, "wrong": called - right}],
+            rose,
+        ]
+        if up_way:
+            says.append(["basket.usual", {}])
+        return out
     if line["verdict"] == "too few":
-        why = (
-            f"only {called} past years could be tested, and 30 are needed."
-            if called
-            else "no past year could be tested yet, and 30 are needed."
+        says.append(
+            ["basket.no.too_few", {"called": called}] if called else ["basket.no.none_yet", {}]
         )
     else:
-        why = (
-            f"tested on {called} past years, the guess was right {right} times and wrong"
-            f" {called - right} times: not often enough to say."
+        says.append(
+            ["basket.no.not_often", {"called": called, "right": right, "wrong": called - right}]
         )
-    return f"{now} No forecast: {why} {rose}"
+    says.append(rose)
+    return out
 
 
 def keep_forecasts(
@@ -5317,7 +5335,20 @@ def _line_arg(lang: str, value: object) -> object:
         return say(lang, "lines.signed", sign=value["sign"], n=num(lang, float(value["n"]), 1))
     if isinstance(value, dict) and "key" in value:
         return say(lang, str(value["key"]))
+    if isinstance(value, dict) and "digits" in value:
+        return num(lang, float(value["n"]), int(value["digits"]))
+    if isinstance(value, dict) and "month" in value:
+        return month_name(lang, str(value["month"]))
     return value
+
+
+def month_name(lang: str, month: str) -> str:
+    """The page's ``monthName``: a month (``YYYY-MM``) and its year, long, in ``lang``'s way."""
+    from babel import Locale
+    from babel.dates import format_skeleton
+
+    where = Locale.parse({"en": "en_US", "zh-Hans": "zh_Hans"}.get(lang, lang))
+    return format_skeleton("yMMMM", date.fromisoformat(month + "-01"), locale=where)
 
 
 def line_words(lang: str, line: Mapping[str, object]) -> str:
@@ -5328,9 +5359,8 @@ def line_words(lang: str, line: Mapping[str, object]) -> str:
     parts = [
         say(lang, key, **{k: _line_arg(lang, v) for k, v in args.items()}) for key, args in says
     ]
-    return (
-        say(lang, str(line["name"])) + say(lang, "lines.colon") + say(lang, "lines.gap").join(parts)
-    )
+    after = say(lang, str(line.get("after", "lines.colon")))
+    return say(lang, str(line["name"])) + after + say(lang, "lines.gap").join(parts)
 
 
 def _page_sayings(con: duckdb.DuckDBPyConnection) -> list[dict[str, object]]:
