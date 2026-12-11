@@ -347,6 +347,15 @@ not an example product's. The form's `example` now reads "true only if the text 
 price as an example ('for example …'); a food's own price is not one"; the English is read again
 with it, and the run before it is kept in the evidence.
 
+*Amended 2026-12-11, after part 1's first runs, each change made after seeing the failure it
+answers:* (1) the writing script's part 1, which counted plural and select blocks and read "up
+{size}" as a select's option, now reads arguments as the key test does; (2) the English counts
+were made plurals with only `other`, as this amendment planned, and each bare count in the eight
+wrapped the same way by code, the text unchanged, since the key test requires the same arguments;
+(3) the key test lets a food's name write a number word where its English does ("a dozen"), as
+3a's rule lets a study's string; (4) its number words leave out 三文鱼 (salmon), whose 三 is a sound,
+as 3b's left out 五 in 五月. (3) and (4) loosen part 1.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -574,7 +583,7 @@ until row 3c. Written 2026-12-10, committed 2026-12-11 after midnight.
 | The page and Python agree on whole lines | Passes: 243 of 243 published lines the same, 27 in each language; the two added lines in all nine by the test | the comparison's code in evidence section 7, run on the saved texts; `uv run pytest tests/test_languages.py -k word_each_study_line` |
 | English unchanged | (a) 5 of 5 sayings and 22 of 22 USDA lines as published; (b) the sayings and the USDA block, written and seen, the same before and after, and the ten sections; (c) the tests pinning English pass, their expected strings unchanged (full suite: 1,490 passed, 2 skipped) | `uv run python scripts/lines_facts.py REPO DB`; `uv run python scripts/studies_dump.py REPO en [LINES]`, compared by the code in evidence section 2; `uv run pytest` |
 | Intl–Babel test | Passes: 4,806 messages and 216 numbers, none differing; the new keys among the messages, `lines.signed`'s two options included. The test was not changed: a year passed as text is checked by the whole-line test above, not here | `uv run pytest tests/test_languages.py -k python_words -s` |
-| Width check | Passes: 216 renders (pytest prints 216 passed) | `uv run pytest tests/test_predicts.py -k each_language` |
+| Width check | Passes: 216 renders (pytest prints 216 passed). *2026-12-11, found in row 3c:* the check's data held none of the sayings' or USDA's lines, so these renders did not include them; row 3c's width check does | `uv run pytest tests/test_predicts.py -k each_language` |
 | Expected: at most one round of rewrites a language | **Missed:** fr, de, it, uk one; es, nl, zh-Hans, ja two | evidence section 5 |
 
 - **Why the three names stand, not rewritten:** the sheet for *Sell in May* asked for the saying's
@@ -602,21 +611,21 @@ foods, example products and UK indexes, and 26 sentences and marks. Fresh reader
 as it shows the lines found, in every language, the same figures, months, forecasts and records
 as the English reader in all 165. Three bars are **missed**: part 2, where readers of the lines as
 the Python words them marked a claim the English lacks in one French line, 24 Dutch and 23
-Ukrainian lines (the Ukrainian unchanged since a read that passed); part 3, five flags on four of
+Ukrainian lines (the Ukrainian unchanged since a read that passed); part 3, five flags on three of
 the 218 names on the last pass, within the 1 to 10 expected; and the rewrites, two rounds in
 French, German, Dutch, Chinese and Japanese, within the 3 to 5 languages expected. No native
 speaker read them.
 
 | Bar | Result | Command |
 | --- | --- | --- |
-| Key test, part 1 | Passes: 244 new strings in all nine (listed in evidence section 1), every digit as the English's; 0 problems in every language after round 1. The egg names, whose English writes "a dozen", may write it in words, as 3a's study strings may; 三文鱼 (salmon) is left out of the number words, a loosening made after seeing the failure | `uv run pytest tests/test_languages.py`; `uv run python scripts/write_catalogs.py check OUT <lang>`, [evidence](languages-step3c.txt) section 4 |
+| Key test, part 1 | Passes: 244 new strings in all nine (listed in evidence section 1), every digit as the English's; 0 problems in every language after round 1. Judged after the dated amendment on part 1's changes: the egg names, whose English writes "a dozen", may write it in words, and 三文鱼 (salmon) is left out of the number words, two loosenings made after seeing the failure | `uv run pytest tests/test_languages.py`; `uv run python scripts/write_catalogs.py check OUT <lang>`, [evidence](languages-step3c.txt) section 4 |
 | No sentence in the data block | Passes on 17 lines, every branch and every `basket.` sentence among them. `join`, a console note in English that the page never reads, leaves the data block too, found by this test | same, `-k basket_lines_carry` |
-| Part 2, the lines filled | **Missed:** the English matched its facts on all 178 lines (the 165 published, the 13 added), after the dated amendment to `example`. Last read: de, it, es, zh-Hans and ja 178 of 178 as the English's form; fr 177 (`extra` on the Swiss line whose newer series could not be read, its round-2 rewrite adding "a passing problem"); nl 154 (`extra` on the 23 lines where ONS stopped and that Swiss line); uk 155 (`extra` on the 23 ONS lines, their text the same as at uk's first read, which passed) | `uv run python scripts/write_catalogs.py basketform OUT <lang>…`, evidence section 6 |
-| Part 3, the names | **Missed, as expected:** on the last pass 5 flags on 4 of 218 names: fr and de *Bread, rolls and buns* (buns), zh-Hans *Spaghetti and macaroni* (pasta in general), ja and uk *Cabbage hearts* (inner leaves, core) | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
+| Part 2, the lines filled | **Missed:** the English matched its facts on all 178 lines (the 165 published, the 13 added), after the dated amendment to `example`. Last read: de, it, es, zh-Hans and ja 178 of 178 as the English's form; fr 177 (`extra` on the Swiss line whose newer series could not be read, flagged at the first read too; its round-2 rewrite added "a passing problem" and it stayed flagged); nl 154 (`extra` on the 23 lines where ONS stopped and that Swiss line); uk 155 (`extra` on the 23 ONS lines, their text the same as at uk's first read, which passed) | `uv run python scripts/write_catalogs.py basketform OUT <lang>…`, evidence section 6 |
+| Part 3, the names | **Missed, as expected:** on the last pass 5 flags on 3 of 218 names: fr and de *Bread, rolls and buns* (buns), zh-Hans *Spaghetti and macaroni* (pasta in general), ja and uk *Cabbage hearts* (inner leaves, core) | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
 | The nine readers | Passes: 165 of 165 lines in all eight as the English reader's, the English's matching the facts; `extra` true in none | `uv run python scripts/write_catalogs.py basketreaders OUT <lang>…`, evidence section 6 |
-| The page and Python agree on whole lines | Passes: 1,485 of 1,485 published lines the same (165 in each language); the 13 added and 4 reached lines in all nine by the test | evidence section 7; `uv run pytest tests/test_languages.py -k word_each_basket_line` |
+| The page and Python agree on whole lines | Passes: 1,485 of 1,485 published lines the same (165 in each language); the 13 added lines, and 4 of branches the published data reaches, in all nine by the test | evidence section 7; `uv run pytest tests/test_languages.py -k word_each_basket_line` |
 | English unchanged | (a) 165 of 165 basket lines as published (and the 5 sayings and 22 USDA lines); (b) the basket's lines, written and seen, the same before and after, each country's lines with its fold opened, and the ten sections; (c) the tests pinning English pass, their expected strings unchanged (full suite: 1,493 passed, 2 skipped) | `uv run python scripts/lines_facts.py REPO DB`; `uv run python scripts/studies_dump.py REPO en [LINES]`, evidence section 2; `uv run pytest` |
-| Intl–Babel test | Passes: 7,983 messages and 216 numbers, none differing; and each month of 2026 in all nine, 108, the same | `uv run pytest tests/test_languages.py -k "python_words" -s` |
+| Intl–Babel test | Passes: 7,983 messages and 216 numbers, none differing; and each month of 2026 in all nine, 108, the same; any space character compared as one | `uv run pytest tests/test_languages.py -k "python_words" -s` |
 | Width check | Passes: 216 renders, now with the basket's, USDA's and sayings' lines in the data, every branch of the basket's among them; until now the check's data held none of them, so 3b's width check rendered none of its lines | `uv run pytest tests/test_predicts.py -k each_language` |
 | Expected: at most one round of rewrites a language | **Missed, as expected:** it, es, uk one; fr, de, nl, zh-Hans, ja two | evidence section 5 |
 
@@ -639,4 +648,7 @@ speaker read them.
 - **The sheets:** four corrected, each saying more than the English: every lower-case note on
   example products and ONS names before writing (wrong for German nouns), the Swiss index and the
   UK ham before round 1, the carried-forward sentence before round 2.
+- **The `example` amendment's timing:** it was committed with these results, not before; the saved
+  files show the order: the English's first read saved at 14:55, the second finished at 14:59,
+  before the eight languages' first part-2 read began (evidence section 6).
 - 154 calls in all (evidence section 3).
