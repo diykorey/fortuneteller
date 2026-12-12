@@ -120,3 +120,36 @@ and `live` steps call, the outage note);
 (*kept guesses*).
 
 ## Results
+
+*Amended 2026-12-12, before Results, with step 96 row 4b merged in:* row 4b raised the draft's
+limit from 40 to 60 minutes the same day, so the unit's run limit is `RuntimeMaxSec=60min`, not
+40; the restart settings and the bars are unchanged. The drill below ran with 40 minutes, which
+no run of a few seconds reaches.
+
+**In plain words:** when GitHub cannot be reached at 14:00 but the guesses can still be made, they
+now wait on the laptop and are published by the next run that reaches GitHub, and the draft tries
+again every 15 minutes until 23:00 New York. A full outage still loses the day. All this is shown
+with stand-ins and the installed unit's settings; there has been no real outage yet.
+
+- **The seven tests: met.** `uv run pytest tests/test_evening_prs.py` printed 27 passed on
+  2026-12-12, in CI on [#655](https://github.com/diykorey/fortuneteller/pull/655) too: tests 1–6
+  are `test_guesses_made_while_github_cannot_be_reached_are_kept_on_the_laptop`,
+  `test_the_next_run_publishes_the_kept_guesses_on_a_main_that_moved_without_guessing_again`,
+  `test_a_merged_day_s_branch_left_on_the_laptop_is_not_pushed_again`,
+  `test_with_the_network_down_altogether_nothing_is_kept_and_it_is_said_once`,
+  `test_from_23_00_the_draft_stops_trying_and_the_next_run_online_reports_the_miss` and
+  `test_the_evening_publishes_kept_guesses_before_scoring_and_the_morning_after_its_call` (two
+  cases), test 7 the file's earlier draft tests, unchanged. Outside the rule, as a check on the
+  tests: with the kept branch never published, the same command printed 3 failed; with the kept
+  rows overwriting the ledger, test 2 failed.
+- **The installed unit: met.** After the merge and `systemctl --user daemon-reload`,
+  `systemctl --user show fortuneteller-draft.service -p Type,RestartForceExitStatus,RestartUSec,StartLimitIntervalUSec,RuntimeMaxUSec`
+  printed `Type=exec`, `RestartForceExitStatus=75`, `RestartUSec=15min`,
+  `StartLimitIntervalUSec=0`, `RuntimeMaxUSec=1h`.
+- **The drill: met.** `systemd-run --user --unit=ft-drill100 -p Type=exec -p RestartForceExitStatus=75
+  -p RestartSec=5s -p StartLimitIntervalSec=0 -p RuntimeMaxSec=40min` over a script that counts
+  its runs in a file and exits 75, 75, then 0: the count file read 3, and the times the script
+  wrote (`date +%T`, EET) were 12:12:21, 12:12:26 and 12:12:31.
+- **The expected outcome held:** all seven tests pass, the unit shows the three settings, the drill
+  ran three times. **The first real outage:** open; it is recorded here, with its log, when it
+  happens.
