@@ -120,3 +120,23 @@ and `live` steps call, the outage note);
 (*kept guesses*).
 
 ## Results
+
+**In plain words:** the draft no longer loses a day to an offline laptop. Guesses it can make while
+GitHub cannot be reached wait on the laptop and are published by the next run that reaches it, and
+it tries again every 15 minutes until 23:00 New York. Measured 2026-12-12; no real outage yet.
+
+- **The seven tests:** pass in CI on [#655](https://github.com/diykorey/fortuneteller/pull/655)
+  (`uv run pytest tests/test_evening_prs.py`, 27 passed with the step 96 row 4b tests merged in).
+  Two deliberate breaks were caught: the kept branch never published failed three tests, the kept
+  rows overwriting the ledger instead of appended failed test 2.
+- **The installed unit:** after the merge and `systemctl --user daemon-reload`,
+  `systemctl --user show fortuneteller-draft.service -p Type,RestartForceExitStatus,RestartUSec,StartLimitIntervalUSec,RuntimeMaxUSec`
+  printed `Type=exec`, `RestartForceExitStatus=75`, `RestartUSec=15min`,
+  `StartLimitIntervalUSec=0`, `RuntimeMaxUSec=1h`. **Met.**
+- **The drill:** `systemd-run --user --unit=ft-drill100 -p Type=exec -p RestartForceExitStatus=75
+  -p RestartSec=5s -p StartLimitIntervalSec=0 -p RuntimeMaxSec=40min` over a script exiting 75, 75,
+  then 0 ran three times, at 12:12:21, 12:12:26 and 12:12:31. **Met.** (`systemctl show` gave
+  `NRestarts=0` once the unit had ended, as a transient unit's counter is gone with it; the
+  script's own count is the record.)
+- **The first real outage:** open; it is recorded here, with its log, when it happens.
+
