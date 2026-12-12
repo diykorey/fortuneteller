@@ -1082,8 +1082,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   readings; the key reading is the rate for the month before; a hole is a span over a month with
   no reading; the placebo moves the key 1 reading, or the span's length if longer.
 - **Host vote** — *added 2026-12-12* ([step 95](steps/hosting.md)): the day the IOC or FIFA
-  chose a country to host the Olympics or the World Cup; step 95's *chosen* kind, keyed on the
-  host's index's first close on a day after it.
+  chose a country to host the Olympics or the World Cup, local to the vote; step 95's *chosen*
+  kind, keyed on the host's index's first close on a day after it. Its *held* kind is the opening
+  day: the Games' opening ceremony, the World Cup's first match.
 - **Same-weekday base** — *added 2026-12-08* ([step 94](steps/sports-results.md)): an event's base
   from its market's day moves keyed on the same weekday as its own in the 504 closes before, so a
   Monday after a weekend game is set against Mondays.
