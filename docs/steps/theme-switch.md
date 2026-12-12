@@ -134,7 +134,7 @@ oscuro". No native speaker reviewed the eight.
 | The words: key test; part 3 | Key test passes. **Part 3 missed:** 7 of 8 after the one round (de, fr, nl, uk at the first reading; it, es, ja after it); zh-Hans 深色模式, the usual name of the setting in Chinese, flagged at both readings for the reader's own wording | evidence section 4 |
 | English unchanged but for the button | Passes: the tests pinning English words pass; one test pinning the old dark background moved to the new | evidence sections 2, 3 |
 | Expected: first CI run green; part 3 6 of 8 at first, 8 after | **Missed:** part 3 4 of 8 at the first reading, 7 after. The full suite passed on its rerun (evidence section 3) and the first CI run of the built branch passed (in the pull request) | evidence sections 3, 4 |
-| The owner's approval of the screenshots | Awaited when these results were written; recorded in the pull request | evidence section 5 |
+| The owner's approval of the screenshots | Approved by the owner 2026-12-12, in the console; recorded in the pull request | evidence section 5 |
 
 - The "no words outside the catalogs" test now reads the `<head>` script as script, not as
   page text; the script has no words.
