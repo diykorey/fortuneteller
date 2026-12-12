@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 100: the day's guesses through a network outage** ([the spec](steps/outage-guesses.md)),
+done 2026-12-12. The draft keeps guesses it cannot publish on the laptop and tries every 15
+minutes until 23:00 New York; seven tests pass, the installed unit shows its settings. The first
+real outage is recorded when it happens.
+
 **Step 99: a light and dark switch** ([the spec](steps/theme-switch.md)), done 2026-12-12.
 One button on the page and its stats sub-page, the choice remembered; the dark theme soft
 charcoal, every text at 7.13:1 or better; the owner approved the six screenshots.
@@ -203,9 +208,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 100: the day's guesses through a network outage** ([the spec](steps/outage-guesses.md)):
-  the draft keeps trying and keeps what it cannot publish on the laptop. Asked 2026-12-12 by the
-  owner after 2026-12-11's guesses were lost; spec reviewed (11 findings, 11 fixed), built, its PR open.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.
@@ -231,8 +233,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   Row 4 split in three (2026-12-11). 4a, the `languages` command and the page, done
   2026-12-12: calls and minutes within their bars on two days run by hand, the guesses held back
   far over the expected one (5 of 12, 12 of 18), the nine readers missing by one card. 4b, the
-  14:00 job, in progress: part 2 loosened twice by the owner (2026-12-12), its amendment
-  written. Next: 4c, the past guesses.
+  14:00 job, in progress: part 2 loosened twice by the owner, the job built and installed
+  ([#654](https://github.com/diykorey/fortuneteller/pull/654), 2026-12-12); its two evenings
+  next. Next: 4c, the past guesses.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen
