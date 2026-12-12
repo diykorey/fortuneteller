@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import threading
+from typing import Any
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -1239,3 +1240,118 @@ def test_dark_mode_reads_the_same_whether_chosen_or_preferred() -> None:
 
     # then they are the same
     assert preferred.group(1).split() == chosen.group(1).split()
+
+
+# Step 99 (docs/steps/theme-switch.md): the light and dark switch.
+THEME_PROBE = """<script>
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const frame = document.querySelector('iframe');
+const open = (src) => new Promise((r) => { frame.onload = () => setTimeout(r, 800); frame.src = src; });
+const look = () => { const d = frame.contentDocument; const b = d.getElementById('theme');
+  return { early: frame.contentWindow.earlyBg, bg: getComputedStyle(d.body).backgroundColor,
+    theme: d.documentElement.getAttribute('data-theme'), pressed: b && b.getAttribute('aria-pressed'),
+    label: b && b.getAttribute('aria-label'), text: getComputedStyle(d.body).color,
+    card: d.querySelector('.card') && getComputedStyle(d.querySelector('.card')).backgroundColor,
+    link: d.querySelector('a') && getComputedStyle(d.querySelector('a')).color }; };
+const press = () => frame.contentDocument.getElementById('theme').click();
+(async () => {
+  const out = {}; localStorage.clear();
+  for (const [name, src] of [['page', 'predicts/index.html'], ['en', 'predicts/stats/index.html'],
+                             ['uk', 'predicts/stats/uk/index.html']]) {
+    localStorage.clear(); await open(src); const start = look();
+    press(); const once = look(); press(); const twice = look(); press();
+    await open(src); const kept = look();
+    out[name] = { start, once, twice, kept };
+  }
+  await open('predicts/index.html');
+  out.moving = [...frame.contentDocument.querySelectorAll('*')].filter((n) =>
+    /all|color/.test(getComputedStyle(n).transitionProperty) && getComputedStyle(n).transitionDuration !== '0s').length;
+  localStorage.setItem('theme', 'blue'); await open('predicts/index.html'); out.blue = look();
+  await open('predicts/blocked.html'); press(); out.blocked = look();
+  document.body.textContent = 'THEME' + JSON.stringify(out) + 'END';
+})();
+</script>"""
+
+
+def _themes(out: Path, dark: bool) -> dict[str, Any]:
+    """The page and two stats sub-pages in Chrome with the device light or dark: each one's
+    look at the start, after one press, after two, and reopened after a third; plus the count of
+    elements with a colour transition, the page with a nonsense kept theme, and the page pressed
+    once with its storage blocked."""
+    early = (
+        "<body>\n<script>window.earlyBg = getComputedStyle(document.body).backgroundColor</script>"
+    )
+    for page in (out / "predicts").rglob("index.html"):
+        text = page.read_text()
+        page.write_text(text.replace("<body>", early, 1))
+    blocked = "<head>\n<script>Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }})</script>"
+    page = (out / "predicts" / "index.html").read_text()
+    (out / "predicts" / "blocked.html").write_text(page.replace("<head>", blocked, 1))
+    (out / "frame.html").write_text(
+        "<iframe style='width:1280px;height:900px;border:0'></iframe>" + THEME_PROBE
+    )
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        dom = subprocess.run(
+            [
+                "google-chrome",
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                f"--blink-settings=preferredColorScheme={0 if dark else 1}",
+                "--virtual-time-budget=30000",
+                "--dump-dom",
+                f"http://127.0.0.1:{server.server_address[1]}/frame.html",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=True,
+        ).stdout
+    finally:
+        server.shutdown()
+    found = re.search(r"THEME(.*?)END", dom, re.S)
+    assert found is not None
+    return dict(json.loads(html.unescape(found.group(1))))
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("dark", [False, True])
+def test_the_switch_turns_the_theme_and_keeps_it(tmp_path: Path, dark: bool) -> None:
+    # given the page and its sub-pages as published, on a device set light or dark
+    _built(tmp_path)
+    light, charcoal = "rgb(255, 255, 255)", "rgb(25, 25, 25)"
+    device, other = (charcoal, light) if dark else (light, charcoal)
+
+    # when each is opened, its switch pressed once, twice, a third time, and it is opened again
+    seen = _themes(tmp_path, dark)
+
+    # then it starts in the device's theme, a press turns it, a second turns it back, and the
+    # third press is kept: painted before any script of the body runs, the name in its language
+    for name in ("page", "en", "uk"):
+        start, once, twice, kept = (seen[name][k] for k in ("start", "once", "twice", "kept"))
+        assert (start["bg"], start["early"], start["pressed"]) == (
+            device,
+            device,
+            str(dark).lower(),
+        )
+        assert (once["bg"], once["pressed"]) == (other, str(not dark).lower())
+        assert once["theme"] == ("light" if dark else "dark")
+        assert (twice["bg"], twice["pressed"]) == (device, str(dark).lower())
+        assert (kept["early"], kept["bg"]) == (other, other)
+    assert seen["page"]["start"]["label"] == "Dark theme"
+    assert seen["uk"]["start"]["label"] == "Темна тема"
+    # and nothing fades from one theme to the other, and a nonsense kept value is ignored
+    assert seen["moving"] == 0
+    # and the dark theme is the owner's soft charcoal: cards, text and links
+    night = seen["page"]["start" if dark else "once"]
+    assert (night["card"], night["text"], night["link"]) == (
+        "rgb(34, 34, 34)",
+        "rgb(232, 232, 232)",
+        "rgb(154, 180, 216)",
+    )
+    assert (seen["blue"]["bg"], seen["blue"]["theme"]) == (device, None)
+    # and with storage blocked, as in a private window, a press still turns it for the visit
+    assert (seen["blocked"]["bg"], seen["blocked"]["pressed"]) == (other, str(not dark).lower())

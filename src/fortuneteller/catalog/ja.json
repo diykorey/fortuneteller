@@ -614,5 +614,6 @@
   "basket.no.not_often": "予想はありません。過去{called, plural, other {#}}年分で検証したところ、当たりは{right, plural, other {#}}回、外れは{wrong, plural, other {#}}回で、予想を出せるほどの的中率ではありませんでした。",
   "basket.rose.price": "過去{years, plural, other {#}}年のうち、価格が上がったのは{up, plural, other {#}}年でした。",
   "basket.rose.prices": "これらの価格が上がったのは、過去{years, plural, other {#}}年のうち{up, plural, other {#}}年です。",
-  "basket.rose.index": "過去{years, plural, other {#}}年のうち、指数が上がったのは{up, plural, other {#}}年でした。"
+  "basket.rose.index": "過去{years, plural, other {#}}年のうち、指数が上がったのは{up, plural, other {#}}年でした。",
+  "theme.dark": "ダークモード"
 }
