@@ -1125,5 +1125,5 @@ Terms are grouped by what they are about, alphabetical within each group.
   page's data as a catalog key for its bold name and a list of `[key, args]` parts, no sentence;
   the page, or Python's `line_words`, words them in the reader's language.
 - **Kept guesses** — *added 2026-12-12* ([step 100](steps/outage-guesses.md)): a day's guesses
-  the draft made while GitHub could not be reached, committed on a local `guesses-<day>` branch in
+  the draft made while GitHub could not be reached, committed on a local `kept-<day>` branch in
   the job's tree and pushed by the next run that reaches GitHub.
