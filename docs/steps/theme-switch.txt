@@ -1,0 +1,52 @@
+Step 99, a light and dark switch (docs/steps/theme-switch.md): the evidence, 2026-12-11.
+
+1. The switch, the kept theme and the odd states
+uv run pytest tests/test_predicts.py -k switch_turns prints: 2 passed
+(the device light and the device dark; the page and the English and Ukrainian stats sub-pages
+each opened, pressed once, twice, a third time and opened again; the painted background read by
+a script placed first in <body>; elements with a colour transition counted; a kept value of
+"blue"; the page pressed with localStorage throwing).
+
+2. Contrast, size, line and width, the new palette
+uv run pytest tests/test_predicts.py tests/test_languages.py -k "read_easily or reads_easily or each_language or each_stats_page"
+printed 3 failed, 272 passed: the three were the stats sub-page's width test, which pinned the old
+dark background, rgb(18,18,18); moved to the new rgb(25,25,25) (the palette amendment), it passed.
+The audit of step 97 (tests/page_audit.js) lists every text under its contrast bar; it listed none.
+uv run python scripts/theme_contrast.py prints:
+text #e8e8e8    page #191919: 14.3  card #222222: 13.0  soft #262626: 12.4
+grey #b3b3b3    page #191919: 8.4  card #222222: 7.6  soft #262626: 7.2
+accent #9ab4d8  page #191919: 8.3  card #222222: 7.5  soft #262626: 7.1
+up #6fcf8c      page #191919: 9.2  card #222222: 8.3  soft #262626: 7.9
+down #ff9c90    page #191919: 8.7  card #222222: 7.9  soft #262626: 7.5
+lowest 7.13:1, the bar 7:1
+The button is 44 by 44 px by its CSS (width: 44px; height: 44px); the width checks above hold it.
+
+3. The full suite
+uv run pytest: 1,494 passed, 1 failed, 2 skipped. The failure,
+test_python_words_every_message_as_the_page_does, came from the Spanish catalog being rewritten
+while the suite ran (section 4); tests/test_languages.py run again alone: 21 passed.
+ruff check, ruff format --check, mypy src: no problems.
+After the results review's fixes (the palette test reading cards, text and links), run again:
+uv run pytest prints 1495 passed, 2 skipped; ruff check and mypy src: no problems.
+
+4. Part 3 of step 96's fact check on theme.dark ("Dark theme"), scripts/write_catalogs.py check OUT <lang>
+First reading:
+  de: part 3 1 of 1 the same      fr: 1 of 1        nl: 1 of 1        uk: 1 of 1
+  it: 0 of 1: B is a sentence describing a switching action; A is a short label naming the theme
+  es: 0 of 1: A is a short label; B is a full sentence describing an action
+  zh-Hans: 0 of 1: B is a full sentence describing an action with added details (background/text colors); A is a short label
+  ja: 0 of 1: B is an action sentence with added details; A is a short label
+Round 1, scripts/write_catalogs.py rewrite OUT <lang> theme.dark, with the note "A reader read
+this name as a sentence describing an action. It is the short name of a toggle button, as the
+operating system or a website labels its dark mode setting.":
+  it Tema scuro (unchanged)   es Modo oscuro (was Tema oscuro)   zh-Hans 深色模式 (unchanged)   ja ダークモード (unchanged)
+Second reading:
+  it 1 of 1   es 1 of 1   ja 1 of 1
+  zh-Hans: 0 of 1: B describes a switch/action and adds details (dark background, light text); A is just a label
+Part 1: 0 problems in all eight at every reading. Calls: 12 readings of 2 calls and 4 rewrites, 28.
+The strings: de Dunkles Design, fr Thème sombre, it Tema scuro, es Modo oscuro, nl Donker thema,
+uk Темна тема, zh-Hans 深色模式, ja ダークモード; written directly, as a label with no facts is.
+
+5. The screenshots, for the owner: the page's Today tab light and dark at 390 and 1280 px, the
+Stats tab and the stats sub-page dark at 1280, from the published data; shown to the owner, not
+committed; the approval recorded in the pull request.

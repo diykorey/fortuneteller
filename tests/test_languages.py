@@ -157,12 +157,20 @@ class _Text(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.found: list[str] = []
+        self.scripts: list[str] = []  # the kept theme's, in <head> (step 99): read as script
+        self.tag = ""
 
     def handle_data(self, data: str) -> None:
-        if re.search(r"[^\W\d_]{2}", data):
+        if self.tag == "script":
+            self.scripts.append(data)
+        elif re.search(r"[^\W\d_]{2}", data):
             self.found.append(data.strip())
 
+    def handle_endtag(self, tag: str) -> None:
+        self.tag = ""
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.tag = tag
         for name, value in attrs:
             if name in ("aria-label", "title", "alt", "placeholder") and value:
                 self.found.append(value)
@@ -177,11 +185,11 @@ def test_no_words_are_left_in_the_page_outside_the_catalogs() -> None:
         "__LOGO__", ""
     )  # the mark, filled in as an unlabelled drawing (step 97)
     script = page[page.index("<script>\n", page.index('<script id="data"')) :]
-    script = re.sub(r"(^|\s)//.*$", "", script, flags=re.M)
 
     # when its text and the script's string literals that read as words are listed
     text = _Text()
     text.feed(markup)
+    script = re.sub(r"(^|\s)//.*$", "", "".join(text.scripts) + script, flags=re.M)
     literals = [
         next(g for g in m.groups() if g is not None)
         for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"", script)
@@ -526,7 +534,7 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int, dark: bool) 
     title = re.search(r"<title>([^<]*)</title>", dom)
     assert path.is_file() and title is not None
     *sizes, background = title.group(1).split()
-    assert (background == "rgb(18,18,18)") is dark
+    assert (background == "rgb(25,25,25)") is dark  # soft charcoal (step 99)
     pairs = [p.split("/") for p in sizes]
     assert len(pairs) == len(cli.LANGUAGES)
     assert [code for code, (s, c) in zip(cli.LANGUAGES, pairs) if int(s) > int(c)] == []

@@ -620,5 +620,6 @@
   "basket.no.not_often": "No hay predicción: se comprobó con {called, plural, one {# año anterior} many {# años anteriores} other {# años anteriores}}, acertó {right, plural, one {# vez} many {# veces} other {# veces}} y falló {wrong, plural, one {# vez} many {# veces} other {# veces}}; no acierta lo bastante a menudo.",
   "basket.rose.price": "Su precio subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
   "basket.rose.prices": "Sus precios subieron en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
-  "basket.rose.index": "El índice subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}."
+  "basket.rose.index": "El índice subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
+  "theme.dark": "Modo oscuro"
 }

@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 99: a light and dark switch** ([the spec](steps/theme-switch.md)), done 2026-12-12.
+One button on the page and its stats sub-page, the choice remembered; the dark theme soft
+charcoal, every text at 7.13:1 or better; the owner approved the six screenshots.
+
 **Step 97: the page restyled for reading** ([the spec](steps/page-restyle.md)), done 2026-12-10.
 Two free typefaces served from the site, every text at 7:1 contrast or better, nothing under
 15 px, in nine languages, light and dark: 0 findings in 72 renders. The blind readers' bar missed
@@ -223,9 +227,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   readers passing, part 2, part 3 and the one-round bar missed (flags standing with their reason).
   Row 4 split in three (2026-12-11): 4a, the `languages` command and the page, in progress,
   its amendment written; 4b, the 14:00 job; 4c, the past guesses, reviews and chips.
-- **Step 99: a light and dark switch** ([the spec](steps/theme-switch.md)): one button on the
-  page and its stats sub-page, the choice remembered. Asked 2026-12-11 by the owner; the spec
-  written, its review next.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen

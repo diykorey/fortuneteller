@@ -72,6 +72,13 @@ Written 2026-12-11, before anything is built. The step measures the page. Every 
 - **English unchanged** but for the button: the tests that pin the page's words pass as they are.
 - **The owner** approves six screenshots before merging, English: light and dark at 390 and 1280 px
   on the Today tab, the button visible in each, and the dark Stats tab and stats sub-page at 1280.
+*Amended 2026-12-11, dated after the build, recording what changed earlier the same day:* the
+bars above were revised at 22:03, after the goldfish review and before anything was built (the
+start-right and odd-states bars, the contrast numbers, part 3's counts); and two tests changed in
+the build, each disclosed in Results: the stats sub-page's width test pinned the old dark
+background, `rgb(18,18,18)`, and now pins the new, by the palette amendment; and the "no words
+outside the catalogs" test reads the `<head>` script as script, not as page text (its HTML parser sets script text aside, after CodeQL flagged a first version that did it by
+regular expression).
 - **Expected outcome:** every test above passes on the first CI run of the built branch; part 3
   passes in at least 6 of the 8 at its first reading (a two-word label, simpler than step 96's
   sentences) and in all 8 after the one round.
@@ -80,7 +87,7 @@ Written 2026-12-11, before anything is built. The step measures the page. Every 
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The switch | The button and the `<head>` script on the page and all nine sub-pages, `theme.dark` in nine catalogs; the tests of the bars pass in CI; part 3's results in the evidence (`docs/steps/theme-switch.txt`); the four screenshots in the pull request with the owner's approval. |
+| 1 | The switch | The button and the `<head>` script on the page and all nine sub-pages, `theme.dark` in nine catalogs; the tests of the bars pass in CI; part 3's results in the evidence (`docs/steps/theme-switch.txt`); the six screenshots shown to the owner, the approval in the pull request. |
 
 One pull request.
 
@@ -107,4 +114,27 @@ One pull request.
 
 ## Results
 
-Not yet built.
+Built 2026-12-11. The evidence is `docs/steps/theme-switch.txt`.
+
+**In plain words:** a button at the top right of the page and of the stats sub-page turns the
+page dark or light, and the page keeps the choice; the dark theme is the owner's soft charcoal,
+its lowest text contrast 7.1:1 against the 7:1 bar. Every test passes. The label "Dark theme"
+read the same as the English in four of the eight other languages at the first reading, against
+the six expected, and in seven after one round; but the round's rewrite returned the same
+string in Italian, Japanese and Chinese, so their passing at the second reading is the reader's
+variance, not a fix, and Chinese, flagged again, misses the bar. Only Spanish changed, to "Modo
+oscuro". No native speaker reviewed the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| It starts right, switches, remembers with no flash, odd states | Passes, device light and dark, the page and the English and Ukrainian sub-pages; storage blocked and a kept `blue` handled; 0 elements with a colour transition (the test asserts the count is 0) | `uv run pytest tests/test_predicts.py -k switch_turns` (2 passed), evidence section 1 |
+| The dark palette | Passes: in dark the test reads the body `rgb(25, 25, 25)`, a card `rgb(34, 34, 34)`, the text `rgb(232, 232, 232)` and a link `rgb(154, 180, 216)` | the same |
+| The button fits; the width check | Passes: 44 by 44 px; the width checks in all nine languages, both themes | evidence section 2 |
+| Contrast | Passes: step 97's audit finds no text under its bar in either theme, the button's symbol among the texts; the palette's lowest ratio 7.13:1 (the accent on a soft ground), the grey 7.6:1 on a card, after the grey was raised to `#b3b3b3` and the soft grounds set to `#262626` | `uv run pytest tests/test_predicts.py -k read_easily`; `uv run python scripts/theme_contrast.py`, evidence section 2 |
+| The words: key test; part 3 | Key test passes. **Part 3 missed:** 7 of 8 after the one round (de, fr, nl, uk at the first reading; it, es, ja after it); zh-Hans 深色模式, the usual name of the setting in Chinese, flagged at both readings for the reader's own wording | evidence section 4 |
+| English unchanged but for the button | Passes: the tests pinning English words pass; one test pinning the old dark background moved to the new | evidence sections 2, 3 |
+| Expected: first CI run green; part 3 6 of 8 at first, 8 after | **Missed:** part 3 4 of 8 at the first reading, 7 after. The full suite passed on its rerun (evidence section 3) and the first CI run of the built branch passed (in the pull request) | evidence sections 3, 4 |
+| The owner's approval of the screenshots | Approved by the owner 2026-12-12, in the console; recorded in the pull request | evidence section 5 |
+
+- The "no words outside the catalogs" test now reads the `<head>` script as script, not as
+  page text; the script has no words.
