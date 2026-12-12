@@ -11,6 +11,15 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-12: The day's guesses kept through an outage, by the owner
+
+**What:** the 14:00 draft no longer stops when GitHub cannot be reached: it makes the guesses,
+keeps them in a local commit when it cannot publish them, and is restarted every 15 minutes until
+23:00 New York; the next run that reaches GitHub publishes what was kept. **Why:** on 2026-12-11
+the network was down at 14:00 and the day has no guesses; the owner: "If we cannot publish
+predictions we must store them locally". **Retires:** the draft's stop after three minutes
+without GitHub. **Where:** [step 100](steps/outage-guesses.md).
+
 ## 2026-12-11: A light and dark switch, by the owner
 
 **What:** the predictions page and its stats sub-page get a button that switches between light
