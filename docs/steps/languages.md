@@ -786,8 +786,8 @@ speaker read the eight.
 | Part 3 on `guess.in_english` | Passes: 8 of 8 the same at the first reading | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
 | The nine readers | **Missed on 2026-12-10 by one card:** the Chinese reader of the grounded Brent guess read "a drop somewhat more likely than the base rate" as a low confidence, the English reader as none; the other 11 cards there and all 18 on 2026-12-05 as the English in all eight | `uv run python scripts/write_catalogs.py guessreaders OUT DAY <lang>…`, evidence section 4 |
 | Expected: at most one round of rewrites a language | **Missed:** rounds count per pull request, and fr, it, es, nl, zh-Hans, ja and uk rewrote on both days, two rounds each; de one | `uv run fortuneteller languages --day D --save DIR`, its call log; evidence section 3 |
-| English unchanged | Passes: English shows every guess as before, unmarked; the tests pinning English pass (full suite: __SUITE__) | `uv run pytest` |
-| Width check | __WIDTH__ | `uv run pytest tests/test_predicts.py -k each_language` |
+| English unchanged | Passes: English shows every guess as before, unmarked; the tests pinning English pass (full suite: 1,511 passed, 2 skipped) | `uv run pytest` |
+| Width check | Passes: 216 renders (nine languages, four views, three widths, light and dark), the data now holding a `langs/` file for each of the fixture's days: every guess's texts the longest written for 2026-12-10, every third left out to show in English, marked; added after the results' review, as the check's data held no guess text in eight languages before | `uv run pytest tests/test_predicts.py -k each_language` |
 
 - **Expected outcome:** missed; the calls, minutes and checks held, the guesses held back did not.
 - **The second day's causes, left as measured:** of the 12 guesses held, seven in Chinese alone
