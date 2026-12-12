@@ -780,3 +780,33 @@ tests/test_sports_results.py::test_a_weekday_pattern_alone_gives_no_answer_and_t
 tests/test_sports_results.py::test_a_game_between_two_indexed_teams_enters_the_win_and_loss_cells_once_each PASSED
 tests/test_sports_results.py::test_a_shootout_is_a_win_and_a_loss_and_a_level_match_a_draw PASSED
 ============================== 6 passed in 0.48s ===============================
+
+== 9. The page's reader, 2026-12-12 ==
+A fresh reader with no financial education, given only the section's English as the page shows it
+and asked: did a national team's wins and losses tell what the country's stock market did next,
+and why; what happened with ice hockey; where did you get lost. Its answer, in full:
+
+1. No. After soccer, basketball, baseball, Canadian finals and Super Bowl results, the market went
+   up, stayed flat or went down about as often as usual. The closest case was soccer losses, with
+   more falls than usual. A gap that size shows up by luck about 1.5 times in 100, and the page
+   asks for under 1 in 100 before it counts a link as real.
+2. Hockey losses at first looked like a signal. The market rose after 61% of them, against a usual
+   53%. The authors then tested it as a forecast would be used: game by game, guessing "up" only
+   from earlier games. That did not hold. The market rose after only 39 in 100 of the guessed
+   cases, against 35 in 100 on any such day, and the page asks for at least 60. They also note
+   that many of these games fall on the same May days, so the same market days are counted many
+   times. The hockey-wins result also did not hold.
+3. Places where I got lost: the long sentence defining "about the same"; "trading day" never
+   explained; why 61% is set against 53% but 39 in 100 against 35 in 100 (the second counts the
+   "about the same" days, which the text only hints at); how the game-by-game guess was made;
+   669 losses becoming 583 with a brief reason; "draws" not said to be ties; why 1 in 100 is the
+   line.
+
+== 10. The page at three widths, light and dark, by uv run pytest -v tests/test_predicts.py -k the_studies_tab, 2026-12-12 ==
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-False] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-True] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-False] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-True] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-False] PASSED
+tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-True] PASSED
+====================== 6 passed, 295 deselected in 46.38s ======================

@@ -235,3 +235,22 @@ Each cell: the answer, the events kept, the chance in brackets.
   weekday; a game between two indexed teams in the win and loss cells once each; a shootout a win
   and a loss, a level match a draw.
 
+
+**Step 3, the page,** built 2026-12-12 ([evidence](sports-results.txt), sections 9 and 10). The
+Studies tab gains *Stock markets after a national team wins or loses*: from the table above, that
+nothing holds, with soccer losses' counts and chance, hockey's two answers and their walk-forward
+counts, and that nothing here tells what a market will do after a game. The owner approved the
+English, printed in full, on 2026-12-12; it is written in the eight other languages. It shows
+under All and every country region, the countries whose indexes the table reads (China's SSE
+Composite among them); not under World markets, which says it has no studies yet.
+
+- **No sideways scroll:** `test_the_studies_tab_holds_the_five_sections_under_their_regions`
+  passes at 390, 720 and 1280 px, light and dark (section 10): the section under All, the US,
+  the UK, Germany, Japan and China, none under World markets, which says so.
+- **The reader:** a fresh no-finance reader, given the English alone, said wins and losses did
+  not tell: markets rose, held or fell about as often as usual; soccer losses' lean turns up by
+  luck 1.5 times in 100 against the page's 1 in 100; hockey losses' 61% against 53% did not
+  hold when guessed game by game, 39 in 100 right against 35 and a bar of 60 (section 9). That
+  matches Results: met. It found hard the definition of *about the same*, *trading day*, the
+  two bases (53% and 35%), how the forward guess was made and 669 becoming 583; the words stay
+  as the owner approved them.
