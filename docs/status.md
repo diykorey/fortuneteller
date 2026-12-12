@@ -203,6 +203,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 100: the day's guesses through a network outage** ([the spec](steps/outage-guesses.md)):
+  the draft keeps trying and keeps what it cannot publish on the laptop. Asked 2026-12-12 by the
+  owner after 2026-12-11's guesses were lost; spec reviewed (11 findings, 11 fixed), built, its PR open.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.
