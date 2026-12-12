@@ -1239,3 +1239,112 @@ def test_dark_mode_reads_the_same_whether_chosen_or_preferred() -> None:
 
     # then they are the same
     assert preferred.group(1).split() == chosen.group(1).split()
+
+
+def _langs_fixture(tmp_path: Path) -> list[dict[str, str]]:
+    """Row 4a's day: COMP on the front page and written in German; VIX written in German and
+    Japanese; SPY held back in German; UST10Y's English changed since it was written; and an
+    older day with no file."""
+    day = "2026-12-10"
+    ledger = [
+        _ledger(day, m, "down", last="2099-01-30", statement=f"{m} lower.", reasoning=f"{m} why.")
+        for m in ("COMP", "VIX", "SPY / ES", "UST10Y / ZN")
+    ] + [_ledger("2026-12-09", "ITB", "down", last="2099-01-30", reasoning="ITB why.")]
+    front = _front(day, "COMP", last="2099-01-30")
+
+    def pair(en: dict[str, str], **texts: dict[str, str]) -> dict[str, object]:
+        return {"en_hash": cli.en_hash(en), "texts": {"en": en, **texts}}
+
+    def en(r: dict[str, str]) -> dict[str, str]:
+        return {"statement": r["statement"], "why": r["reasoning"]}
+
+    comp, vix, spy, ust = ledger[:4]
+    record = {
+        cli.guess_key(comp): {
+            "ledger": pair(en(comp), de={"statement": "COMP tiefer.", "why": "COMP weil."}),
+            "front": pair(
+                {"statement": front["statement"], "why": front["why"]},
+                de={"statement": "Vorne tiefer.", "why": "Vorne weil."},
+            ),
+        },
+        cli.guess_key(vix): {
+            "ledger": pair(
+                en(vix),
+                de={"statement": "VIX tiefer.", "why": "VIX weil. Noch ein Satz."},
+                ja={"statement": "VIXは下がる。", "why": "最初の文。次の文。"},
+            )
+        },
+        cli.guess_key(spy): {"ledger": pair(en(spy))},
+        cli.guess_key(ust): {
+            "ledger": pair(
+                {"statement": "Old words.", "why": "Old why."},
+                de={"statement": "Alt.", "why": "Alt."},
+            )
+        },
+    }
+    (tmp_path / "langs").mkdir()
+    (tmp_path / "langs" / f"{day}.json").write_text(json.dumps(record))
+    cli._write_rows(tmp_path / "front.csv", cli.FRONT_FIELDS, [front])
+    return ledger
+
+
+def _plain(dom: str, start: str, end: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", dom[dom.index(start) : dom.index(end)]).split())
+
+
+def test_a_guess_shows_in_the_chosen_language_or_in_english_marked(tmp_path: Path) -> None:
+    # given a day's guesses written in German but one held back, one stale, an older day with
+    # no file, and a front page card
+    ledger = _langs_fixture(tmp_path)
+    front = cli._read_rows(tmp_path / "front.csv")
+    extra = {"langs": ["2026-12-10"]}
+
+    # when Chrome renders Today and History in German, every panel opened, and Today in English
+    today = _render(
+        tmp_path, 1280, [], front, "#us", True, ledger=ledger, extra=extra, query="?lang=de"
+    )
+    history = _render(
+        tmp_path, 1280, [], front, "#us-history", True, ledger=ledger, extra=extra, query="?lang=de"
+    )
+    english = _render(tmp_path, 1280, [], front, "#us", True, ledger=ledger, extra=extra)
+
+    # then the front card and VIX show in German, SPY (held back) and UST10Y (stale) in English
+    # marked; History shows the ledger's German, and the older day in English, marked
+    shown = _plain(today, 'id="predictions"', 'id="history"')
+    assert "Vorne tiefer." in shown and "Vorne weil." in shown
+    assert "VIX tiefer." in shown and "VIX weil." in shown and "Noch ein Satz." in shown
+    assert "SPY / ES lower. (auf Englisch)" in shown
+    assert "UST10Y / ZN lower. (auf Englisch)" in shown and "Alt." not in shown
+    days = _plain(history, 'id="days"', 'id="markets"')
+    assert "COMP tiefer." in days and "VIX tiefer." in days and "Vorne" not in days
+    assert "ITB down, said 2026-12-09. (auf Englisch)" in days
+    plain = _plain(english, 'id="predictions"', 'id="history"')
+    assert "(in English)" not in plain and "A guess on COMP, made 2026-12-10." in plain
+
+
+def test_a_chinese_or_japanese_reasoning_splits_after_its_first_sentence(tmp_path: Path) -> None:
+    # given VIX's reasoning in Japanese, two sentences ended by 。
+    ledger = _langs_fixture(tmp_path)
+    front = cli._read_rows(tmp_path / "front.csv")
+
+    # when Chrome renders Today in Japanese
+    dom = _render(
+        tmp_path,
+        1280,
+        [],
+        front,
+        "#us",
+        ledger=ledger,
+        extra={"langs": ["2026-12-10"]},
+        query="?lang=ja",
+    )
+
+    # then the card's why holds the first sentence and its full reasoning the second
+    card = next(
+        c
+        for c in re.findall(r"<li class=\"card[^\"]*\".*?</li>", dom, re.S)
+        if "VIXは下がる。" in c
+    )
+    why = re.search(r"<p class=\"why\">(.*?)</p>", card, re.S)
+    assert why is not None and "最初の文。" in why.group(1) and "次の文。" not in why.group(1)
+    assert re.search(r"<details class=\"more\">.*次の文。", card, re.S)

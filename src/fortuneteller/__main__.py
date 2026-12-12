@@ -5953,6 +5953,7 @@ def stated_forecasts(
         "usda": usda_lines(),
         "sayings": _page_sayings(con),
         "days": write_days(ledger, kept_path.parent / "days"),
+        "langs": sorted(q.stem for q in (kept_path.parent / "langs").glob("*.json")),
         "kinds": kind_rows(kinds),
         "charts": day_section(kinds),
     }
