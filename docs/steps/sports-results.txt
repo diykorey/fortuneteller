@@ -802,11 +802,29 @@ and why; what happened with ice hockey; where did you get lost. Its answer, in f
    669 losses becoming 583 with a brief reason; "draws" not said to be ties; why 1 in 100 is the
    line.
 
-== 10. The page at three widths, light and dark, by uv run pytest -v tests/test_predicts.py -k the_studies_tab, 2026-12-12 ==
+
+The second reader, on the rewording the owner approved after the first reader and the results
+review, asked the same three questions. Its answer, in full for 1 and 2, in short for 3:
+
+1. No. After wins, draws and losses, the market went up, stayed about the same or went down about
+   as often as usual. The closest case was soccer losses, which leaned towards falls, but the text
+   says luck alone would produce that about 1.5 times in 100, so it didn't pass its bar.
+2. After ice hockey losses, the market went "clearly up or down" after 669 of them and rose after
+   61% of those, which looked like a pattern. When the authors tested it as a forecast, using only
+   earlier losses to guess each next one, the guess was right only 39 in 100 times. That is hardly
+   better than the 35 in 100 that happen on any such day, and well short of the required 60. So
+   the pattern did not hold up. Hockey wins looked slightly different at first, but that didn't
+   hold up either.
+3. Hard: what one day's move is measured against; "a third of that index's moves are this small";
+   the same weekday over two years; why 12 groups sets the 1-in-100 line; the switch from clear
+   moves (61%, 53%) to every day (39, 35); what "right" means for a guess of "about the same";
+   "counted many times over"; "Canada's finals" not explained in the list.
+
+== 10. The page at three widths, light and dark, by uv run pytest -v tests/test_predicts.py -k the_studies_tab, 2026-12-12, after the rewording ==
 tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-False] PASSED
 tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[390-True] PASSED
 tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-False] PASSED
 tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[720-True] PASSED
 tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-False] PASSED
 tests/test_predicts.py::test_the_studies_tab_holds_the_five_sections_under_their_regions[1280-True] PASSED
-====================== 6 passed, 295 deselected in 46.38s ======================
+================ 6 passed, 295 deselected in 232.56s (0:03:52) =================

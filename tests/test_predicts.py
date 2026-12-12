@@ -655,6 +655,8 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
     assert all('data-fits="true"' in dom for dom in (everything, germany))
     assert [s for s in STUDIES if _shown(japan, s)] == ["sports"]
     assert [s for s in STUDIES if _shown(china, s)] == ["sports"]
+    for region in ("euro", "canada", "switzerland"):
+        assert [s for s in STUDIES if _shown(page(region), s)] == ["sports"]
     assert 'data-display="none"' in japan and 'data-display="none"' in china
     assert not any(_shown(world, s) for s in STUDIES)
     assert "No studies for World markets yet." in _text(world, 'id="studies"', 'id="stats"')
