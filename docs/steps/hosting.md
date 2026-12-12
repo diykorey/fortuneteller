@@ -101,6 +101,25 @@ Written 2026-12-12.
     not hosts here; none has an index on the table.
   - **Counted** (section 3): the *chosen* cells 25 events each with 1,260 closes before them,
     *held* quarter before 27 and year after 23; every cell under 40, so **none can hold**.
+  *Amended 2026-12-13, step 2, before any move was measured:*
+  - **A holiday is not a hole.** Part 1 makes a span with over 4 days between two closes a hole;
+    over a month or more that drops every span holding a holiday closure (Christmas in Europe,
+    24 to 29 December; Golden Week; the Lunar New Year). Seen first, spans only, no move read:
+    that rule drops 94 to 100% of the year spans and 30 to 78% of the quarter spans on every host
+    index but the S&P 500 (5% and 1%), the TSX (65%, 16%) and Milan (72%, 28%), so the year cells
+    would be the United States'. This step's hole is a gap of over 10 days instead
+    (`HOST_GAP_DAYS`, the weekly series' `WEEKLY_GAP_DAYS`), for the keys, the spans, the bases
+    and the placebo alike; then no index loses over 4% of its year spans but Shanghai (41%, its
+    Spring Festival closures of over 10 days to 2001). Real closures stay holes: Athens's of
+    June and July 2015, Tokyo's of 2019, Seoul's of 2017.
+  - **Yahoo's repeated bar.** On 2026-12-12 Yahoo sent ^AXJO's and ^NZ50's bar of 2026-12-11
+    twice, the second later that day with the same close. The price reader now drops a bar
+    repeating its day's close and still refuses two different closes on one day.
+  - **Counted under this rule** (`host_lines`, statuses only): *chosen* month and quarter 25 kept
+    each, year 24 (the 2026 World Cup's vote for the United States, 2018-06-13, left out within a
+    year of Los Angeles's, 2017-09-13; Beijing's of 2001 a hole, over Shanghai's 2002 Spring
+    Festival, and short too); *held* quarter before 27, year after 23 (four 2026 openings open).
+    Every cell at least 10, under 40: each can answer, none can hold.
 - **If the outcome differs,** Results says so plainly and the page states what the code gives.
 
 ## The steps
@@ -137,3 +156,4 @@ Written 2026-12-12.
   step 94's index table (`SPORT_INDEXES`) and per-event rule (`follow_kept`). `__main__.py`: `follows --event hosting`, with `--each`;
   refused with the options `--event sports` refuses.
 - Tests in `tests/test_hosting.py`.
+
