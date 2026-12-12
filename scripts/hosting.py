@@ -355,7 +355,7 @@ def page_text(path: Path) -> str:
         if raw[:2] in (b"\xff\xfe", b"\xfe\xff")
         else raw.decode("utf-8", "replace")
     )
-    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", text, flags=re.S)
+    text = re.sub(r"<(script|style)\b[^>]*>.*?</\1\s*[^>]*>", " ", text, flags=re.S | re.I)
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", html.unescape(text))
 
