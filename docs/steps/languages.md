@@ -449,7 +449,8 @@ faults of the code that day found, its own verdicts left as measured:
 - **"zero"** is an English number word; the Swiss rate "at zero" was missed, and a Ukrainian 0
   failed.
 - **A market named by its code's first part** (`SPY` for `SPY / ES`) passes: each first part is
-  one code's alone. This loosens part 2; the German reader's two such answers held two guesses.
+  one code's alone. This loosens part 2; the German reader's such answers held three guesses
+  (SPY, UST10Y, UST2Y; "two" before the results' review counted them).
   The readers' different directions on two notes stand.
 
 ## How you know it is right
@@ -761,40 +762,49 @@ languages and checks all nine, and the page and the stats sub-page show a guess 
 language where its text passed, else in English followed by "(in English)". Run by hand on the
 ledger's two most recent days with at least 12 guesses, it stayed within the calls and the minutes,
 but held back far more guesses than expected: 5 of 12 on 2026-12-10 and 12 of 18 on 2026-12-05,
-against at most one over both. On the first day two faults of the code held most of them (the
-writers were never shown a number the check required, and "zero" was not read as a number); they
-were fixed by a dated amendment before the second day. On the second, the Chinese reader naming
-its language "Chinese" rather than "Simplified Chinese" held nine guesses, and the English
-reader's and the extractor's different directions on neutral notes held four in every language.
-The nine readers, reading History as each language shows it, matched the English reader on all 30
-cards' market, direction, label and confidence over the two days in seven languages, and on 29 in
-Chinese. No native speaker read the eight.
+against at most one over both. On the first day three faults of the code held four of the five
+(the writers were never shown a number the check required, "zero" was not read as a number, and a
+market named by its code's first part failed); a dated amendment changed all three before the
+second day, the third loosening part 2. On the second, the Chinese reader naming its language
+"Chinese" rather than "Simplified Chinese" held seven guesses on that alone and an eighth with a
+direction; the English reader's and the extractor's different directions on neutral notes held
+three in every language; and an English "third" the code does not read as 3 held one. The nine
+readers, reading History as each language shows it, matched the English reader on all 30 cards'
+market, direction, label and confidence over the two days in seven languages, and on 29 in
+Chinese; but a held-back guess shows in English, so on 2026-12-05 four to twelve of each
+language's 18 cards were English text, and their match says nothing of a translation. No native
+speaker read the eight.
 
 | Bar | Result | Command |
 | --- | --- | --- |
 | Key test | Passes: `guess.in_english` in all nine catalogs; every record of both days' `langs/` files holds the English it was written from, its `en_hash` current | `uv run pytest tests/test_languages.py` |
-| Held back, planted | Passes: a planted wrong number (German), lost label (French) and extra line (Japanese, passing on its rewrite), the model stubbed: German's and French's texts held in that language only, the others shown; a dropped number in the notes redoes the extraction for that guess alone | `uv run pytest tests/test_languages.py -k "held_back or drops_a_number"` |
+| Held back, planted | Passes: a planted wrong number (German), lost label (French) and extra line (Japanese), the model stubbed, each failing its rewrite too: each text held in its language only, the others shown; and notes that drop a number redo the extraction for that guess alone. The extra line first passed on its rewrite and so was never held; the stub was changed after the results' review so that it is | `uv run pytest tests/test_languages.py -k "held_back or drops_a_number"` |
 | The page and sub-page | Passes: a text in German where it passed; a held-back text, a day with no file and an English since changed each shown in English, marked; English unmarked; Japanese reasoning cut after its first 。 | `uv run pytest tests/test_predicts.py -k "chosen_language or splits_after"`; `uv run pytest tests/test_languages.py -k stats_page_shows` |
 | Calls, at most 36 a day | Passes: 36 on 2026-12-10, 34 on 2026-12-05 | `uv run fortuneteller languages --day D --save DIR`, [evidence](languages-step4a.txt) section 2 |
 | Minutes, under 30 a day | Passes: 5.0 and 4.6 | same |
 | Expected: at most one guess held back over both days | **Missed:** 5 of 12 on 2026-12-10 (SPY, UST10Y, UST2Y, DXY, BRN), 12 of 18 on 2026-12-05; the reasons per text in evidence section 2 | same |
 | Part 3 on `guess.in_english` | Passes: 8 of 8 the same at the first reading | `uv run python scripts/write_catalogs.py check OUT <lang>`, evidence section 5 |
 | The nine readers | **Missed on 2026-12-10 by one card:** the Chinese reader of the grounded Brent guess read "a drop somewhat more likely than the base rate" as a low confidence, the English reader as none; the other 11 cards there and all 18 on 2026-12-05 as the English in all eight | `uv run python scripts/write_catalogs.py guessreaders OUT DAY <lang>…`, evidence section 4 |
-| Expected: at most one round of rewrites a language | Met, one round each day, but every language used its round on 2026-12-10 and seven on 2026-12-05 | evidence section 3 |
-| English unchanged | Passes: English shows every guess as before, the tests pinning English passing (full suite) | `uv run pytest` |
-| Width check | Passes on the page as merged with step 99 | `uv run pytest tests/test_predicts.py -k each_language` |
+| Expected: at most one round of rewrites a language | **Missed:** rounds count per pull request, and fr, it, es, nl, zh-Hans, ja and uk rewrote on both days, two rounds each; de one | `uv run fortuneteller languages --day D --save DIR`, its call log; evidence section 3 |
+| English unchanged | Passes: English shows every guess as before, unmarked; the tests pinning English pass (full suite: __SUITE__) | `uv run pytest` |
+| Width check | __WIDTH__ | `uv run pytest tests/test_predicts.py -k each_language` |
 
 - **Expected outcome:** missed; the calls, minutes and checks held, the guesses held back did not.
-- **The second day's causes, left as measured:** nine guesses held in Chinese alone on the
-  language's name, a fault of the comparison, not of the texts; four held in all languages, and
-  two more in single languages, on the readers' directions for neutral notes ("the split in
-  OPEC+", "the change in US jobs"), which a reader without the note's direction reads as `none`
-  or as a way; one on "third", an English ordinal the extractor wrote as 3, which part 1 does not
-  read. None of these changes the call or the minutes.
+- **The second day's causes, left as measured:** of the 12 guesses held, seven in Chinese alone
+  on the language's name, a fault of the comparison, not of the texts; XLE in Chinese on the name
+  and a direction, and in Ukrainian on a direction; three in all languages (SMI, USDJPY, ITA) on
+  the English reader's directions for neutral notes, which a reader without the note's direction
+  reads as `none` or as a way; and BRN in all languages on "third", an English ordinal the
+  extractor wrote as 3, which part 1 does not read. None of these changes the calls or the
+  minutes.
 - **The first day's numbers are judged on the code as it ran;** the amendment's fixes were not
   re-run on 2026-12-10, whose file keeps its five held guesses, shown in English, marked.
 - **What 4b needs before the evening job:** a decision on the two second-day causes, each a
   change to part 2 made after seeing these results (the language's name compared on its base,
   and the notes' directions dropped from the form or compared only where the extractor gave
   one), with its own dated amendment and the held-back bar judged again on 4b's evenings.
-- 70 calls for the two days, 18 for the nine readers (nine a day), 16 for part 3: 104 in all.
+- 104 calls in all: 70 for the two days (`fortuneteller languages`), 18 for the nine readers,
+  nine a day (`scripts/write_catalogs.py guessreaders`), 16 for part 3 (`write_catalogs.py
+  check`).
+- **The Chinese reader's one miss:** the card's last sentences say a fall is somewhat more likely
+  than the base rate, read as a low confidence (evidence section 4, the saved card).
