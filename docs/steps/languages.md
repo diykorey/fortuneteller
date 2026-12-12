@@ -98,14 +98,16 @@ The hard part: a model writing natively can change a number, turn a claim round 
   before the 18:00 merge. A text failing either part is rewritten once; failing again, its guess
   is **held back**: the job prints `held: <market> <last> <lang> <reason>`, the ledger keeps the
   row and scores it as always, and the page shows a guess only when all nine of its texts are in
-  the file.
+  the file (*amended 2026-12-11:* a guess always shows; one lacking a language's text shows there
+  in English, marked; see row 4's amendment).
 - **Rewordings:** after the owner rewords `front.csv`, they run `fortuneteller languages --day
   <day>`, which redoes every record whose `en_hash` no longer matches the English; a test fails
   while any does, so the 18:00 merge waits. CI runs no model; it only compares hashes.
 - **Gradings:** the `review` written when a guess is graded goes through the same steps, so the
   stats sub-page shows it in nine.
 - **Past guesses:** every row of the ledger (`docs/predicts/our-guesses.csv`) when row 4 runs,
-  written once by day, 18 calls a ledger day: about 320 calls for the 17 days so far, run over
+  written once by day, 18 calls a ledger day: about 320 calls for the 17 days so far (*amended 2026-12-11:* 268 guesses over 19 ledger days,
+  about 342 calls), run over
   a week's sessions.
 - **Study sections** are edited only with all nine in the same pull request, each from a sheet of
   the section's numbers and findings; numbers the code refreshes (pump, basket) are template
@@ -117,7 +119,8 @@ Written 2026-12-09, amended the same day after a review by the egm plugin's revi
 anything was built. The step measures nothing; each row passes or not on these:
 
 - **The key test** (`tests/test_languages.py`): every key in all nine catalogs; every guess shown
-  has nine texts with a current `en_hash`. Each row walks what it has built: row 1 the page's
+  has nine texts with a current `en_hash` (*amended 2026-12-11:* on the days that have a `langs/`
+  file). Each row walks what it has built: row 1 the page's
   strings, row 2 the built texts and the stats sub-page, row 3 the studies, row 4 the guesses.
 - **English unchanged** but for the chips: the tests that pin English text pass, their helpers
   defaulting to English when no language is given; `en` keeps today's locales, and the ISO date
@@ -355,6 +358,59 @@ wrapped the same way by code, the text unchanged, since the key test requires th
 (3) the key test lets a food's name write a number word where its English does ("a dozen"), as
 3a's rule lets a study's string; (4) its number words leave out 三文鱼 (salmon), whose 三 is a sound,
 as 3b's left out 五 in 五月. (3) and (4) loosen part 1.
+
+*Amended 2026-12-11, before row 4 was built* ([why](../decisions.md#2026-12-11-step-96s-row-4-split-in-three)):
+row 4 is three pull requests. **4a**, `fortuneteller languages --day D` and the page: the method
+above for one day's guesses (sheets from the English shown, part 2 on the English, the eight
+written, all nine checked, a failing text rewritten once, then held back), `langs/<day>.json`
+written, and the page and the stats sub-page showing a guess's statement and reasoning (Today's
+cards, History, the sub-page) in the chosen language from it; the held-back test with the planted
+wrong number, lost label and extra line, the model stubbed; and the command run by hand on two
+past days, its calls and minutes recorded against the calls bar. **4b**, the command in
+`scripts/release-day.sh draft` after `guess`, its file committed to the day's front pull request
+before the 18:00 merge, the installed job updated; the hash test; two evenings end to end, their
+pull requests linked. **4c**, every past day written, the reviews (written at grading, days after
+the guess: their file and the job that writes them settled in 4c's own amendment), and the chips
+shown. Settled now, for all three:
+- **English never waits on the languages:** English shows every guess as today, whether or not
+  its day has a file. In each of the eight others, a guess whose nine texts are all in the file
+  shows in that language; any other guess (held back, a day with no file, a stale `en_hash`)
+  shows its English words followed by the catalog's `guess.in_english` ("(in English)"), a test
+  planting each case. The chips stay hidden till 4c. A `languages` run that fails, holds a guess
+  back or never runs leaves the English front pull request free to merge.
+- **The hash test** checks only days that have a `langs/` file.
+- **Each text in its own language:** part 2's form adds `language`, the reader naming the language
+  the text is written in, compared with the text's slot; English copied into a slot, or one
+  language in another's, fails.
+- **The span:** the sheet carries `first` as well as `last`, and the form both, so a span written
+  wrong fails part 2.
+- **A guess with no confidence:** early ledger rows have none; their sheet's `hedge` is `none`, and
+  a text stating a confidence fails part 2 (4c, which writes them).
+- **Study guesses** (guesser `study`, [step 98](study-guesses.md)) are not yet in the ledger; their
+  sheet's label is set when they land, in that step's own pull request.
+- **Calls, worked:** 1 extraction, 8 writes and 9 checks, 18; with every one retried once (the
+  extraction re-run, each failing language rewritten and checked again), 36.
+- **Rounds** are counted per pull request: at most one rewrite round per language in each of 4a,
+  4b (over its two evenings) and 4c; a round is one rewrite call for a language, over all its
+  failing texts of the day.
+- **Expected outcome, 4a:** the two hand-run days take at most 36 calls each and under 30 minutes
+  each; at most one guess held back over both. 4c's expectation for the past days is written in
+  its own amendment, from 4a's and 4b's results.
+- **The key** is `market|direction|last|guesser` within a day: two ledger days hold the same
+  market, direction and end from two guessers (2026-11-30 EURUSD, news and grounded; 2026-12-08
+  UGA, news and oil).
+- **The two hand-run days** for 4a are the ledger's two most recent with at least 12 guesses as
+  4a starts, named in its results; neither is chosen by how easy it looks.
+- **The installed job** (4b) is updated: the owner's systemd user timer runs the installed copy of
+  `scripts/release-day.sh`, replaced with the merged one and reloaded, and each evening's run read
+  with `systemctl --user show`; its two evenings are "end to end" when the 14:00 run wrote
+  the file, it was committed to the front pull request before 18:00, and the page published it.
+- **Part 1 on a guess's text** reads dates as 3a does: a date's day and year are checked, a
+  month's name is not; the number words are the catalog's `check.number_words`.
+- **The nine readers** for 4a read History's cards of each of the two hand-run days (Today
+  shows open guesses only), in each language; the calls bar is judged on each of those days, and its minutes are recorded, the
+  18:00 bar judged in 4b.
+This amendment is committed and pushed alone before 4a's code and its first model call.
 
 ## How you know it is right
 
