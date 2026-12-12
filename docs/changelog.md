@@ -6,7 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
-| 2026-12-12 | Step 95, step 1: the host votes and openings, 96 rows from Wikipedia, every row checked against Olympedia, RSSSF or a report of the vote; each cell 23 to 27 events | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-12 | Step 95, step 1: the host votes and openings, 96 rows from Wikipedia, every row checked against Olympedia, RSSSF or a report of the vote; each cell 23 to 27 events | [#661](https://github.com/diykorey/fortuneteller/pull/661) |
 | 2026-12-12 | Step 94: a country's stock market after its team wins or loses: no cell holds walk-forward over 4,950 results tested, ice hockey's two answers on many games a day; the Studies tab says so in nine languages | [#657](https://github.com/diykorey/fortuneteller/pull/657) |
 | 2026-12-12 | Step 100: the draft through a network outage: guesses it cannot publish kept on the laptop and published by the next run that reaches GitHub, retried every 15 minutes until 23:00 New York | [#655](https://github.com/diykorey/fortuneteller/pull/655) |
 | 2026-12-12 | Step 96, row 4a: `fortuneteller languages` writes a day's guesses in eight more languages and checks them; the page and stats sub-page show them, else the English marked; two days run by hand, calls and minutes within their bars, the held-back bar missed | [#653](https://github.com/diykorey/fortuneteller/pull/653) |
