@@ -39,13 +39,15 @@ All days and times are New York's, as the script's `day` is.
 - **One notification of each kind a day:** a note `$FT_JOB_TREE.outage` records the day and what
   was notified; a retry that would notify the same again is silent.
 - **Tried again:** the draft's unit restarts it 15 minutes after an exit 75 (`RestartForceExitStatus=75`,
-  `RestartSec=15min`, `StartLimitIntervalSec=0`). A run that finds `kept-<day>` does not guess
+  `RestartSec=15min`, `StartLimitIntervalSec=0`). systemd refuses a restart setting on a oneshot
+  unit, so the unit becomes `Type=exec`, its 40 minutes a run kept as `RuntimeMaxSec=40min`. A run that finds `kept-<day>` does not guess
   again: it publishes it (below), then goes on to the front page's proposal.
-- **Publishing a kept branch:** on a fresh `origin/main`, the kept commit is cherry-picked onto a new
-  `guesses-<day>` branch, so a `main` that moved since is kept (the commit only adds the day's rows
-  to `our-guesses.csv` and writes `front-next.csv`); the pull request is opened and merged on
-  passing checks as the draft does now, and `kept-<day>` is deleted. A cherry-pick that conflicts is
-  left as it is, `kept-<day>` kept, and reported (an issue: GitHub is up by then).
+- **Publishing a kept branch:** on a fresh `origin/main`, a new `guesses-<day>` branch takes the
+  ledger rows the kept commit added, appended to `main`'s `our-guesses.csv` (the evening rewrites
+  older rows' outcomes there, so a patch could conflict), and, for today's, the kept
+  `front-next.csv`; an earlier day's proposal is past and `main`'s stands. The pull request is
+  opened and merged on passing checks as the draft does now, and `kept-<day>` is deleted once it is
+  open. A push or `gh` failure leaves `kept-<day>` for the next run.
 - **The cut-off, 23:00:** a run from 23:00 that still cannot make or publish the day's guesses exits
   0 and notifies; the note records the miss, and the next run of any step that reaches GitHub opens
   the issue for it and clears the note. A `kept-` branch from an earlier day is published by the
@@ -62,8 +64,8 @@ as that file's tests do, and the stand-ins able to fail the fetch, the push or `
 
 1. GitHub unreachable, the guess working: the ledger is committed on a local `kept-<day>` branch,
    nothing is pushed, one notification names the kept guesses, the exit is 75.
-2. The next run, GitHub back and `main` moved meanwhile (another file changed and another day's
-   row added to `our-guesses.csv`): `guess` is not run again; `guesses-<day>` is pushed with
+2. The next run, GitHub back and `main` moved meanwhile (another file changed and an older row of
+   `our-guesses.csv` rewritten, as the evening does): `guess` is not run again; `guesses-<day>` is pushed with
    `main`'s new content and the kept rows, byte for byte as kept (the stand-in's rows carry a
    `made` time), its pull request opened and merged, `kept-<day>` deleted; the front page's
    proposal opened as on any day.
@@ -81,8 +83,8 @@ as that file's tests do, and the stand-ins able to fail the fetch, the push or `
 And the unit: after the change is merged, the installed units are reloaded
 (`XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user daemon-reload`) and `systemctl --user show
 fortuneteller-draft.service -p RestartForceExitStatus,RestartUSec,StartLimitIntervalUSec` shows
-75, 15min and 0. That a oneshot unit restarts on 75 is systemd's behaviour, checked once by a
-drill: a transient unit (`systemd-run --user`) with the same three settings, `RestartSec=5s`, whose
+75, 15min and 0. That an exec unit restarts on 75 is systemd's behaviour, checked once by a
+drill: a transient unit (`systemd-run --user`) of `Type=exec` with the same three settings, `RestartSec=5s`, whose
 script exits 75 twice then 0, is seen to run three times.
 
 **Expected outcome:** all seven tests pass, the installed unit shows the three settings, and the
