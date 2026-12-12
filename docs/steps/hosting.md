@@ -85,6 +85,22 @@ Written 2026-12-12.
 - **Step 1 stops a kind** whose rows are fewer than the source list's count of Games and World
   Cups in its years, or any of whose rows differ from the second source in date or host. The
   kind is left out and Results says so.
+  *Amended 2026-12-12, step 1's finds* ([evidence](hosting.txt)): both kinds pass, 48 rows each,
+  every count equal to the calendar's (section 1).
+  - **The second sources:** FIFA's tournament pages load by script and give nothing to a plain
+    read, so the World Cup's are RSSSF's pages (each first match, and each vote to 1992) and,
+    for the votes from 1996, one report of each, its own day's or FIFA's media release.
+  - **Where the two differ, a third settles it,** named in the evidence; a row no third settles
+    stays as Wikipedia gives it and is named. Four votes differed: 1980's (23 October 1974) and
+    1992's (17 October 1986) settled for the second source; Montreal 1976 and France 1998 not
+    settled, and neither can be measured (section 2). Every other row equals its second source.
+  - **The vote that chose the host who held them:** Innsbruck's of 4 February 1973 after Denver
+    handed back the 1976 Winter Games, Mexico's of 20 May 1983 after Colombia the 1986 World Cup;
+    Los Angeles 1984 the IOC session's of 18 May 1978, which a postal vote confirmed in October.
+    The three countries playing one 2030 World Cup match each (Argentina, Paraguay, Uruguay) are
+    not hosts here; none has an index on the table.
+  - **Counted** (section 3): the *chosen* cells 25 events each with 1,260 closes before them,
+    *held* quarter before 27 and year after 23; every cell under 40, so **none can hold**.
 - **If the outcome differs,** Results says so plainly and the page states what the code gives.
 
 ## The steps
