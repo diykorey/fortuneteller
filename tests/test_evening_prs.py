@@ -33,6 +33,7 @@ case "$1 $2" in
             *front-*) printf '%s' "${FRONT_OPEN:-}" ;;
         esac ;;
     "pr view") echo "${OTHERS:-0}" ;;
+    "pr checks") exit 0 ;;
 esac
 exit 0
 """
@@ -53,7 +54,13 @@ case "$5" in
     guess)
         [ -z "${GUESS_FAILS:-}" ] || exit 1
         echo "BTC,a guess${MADE:+,$MADE}" >> "$dir/docs/predicts/our-guesses.csv" ;;
-    draft) printf 'stated,market\ntoday,BTC\n' > "$dir/docs/predicts/front-next.csv" ;;
+    draft)
+        if [ -n "${NO_FRONT:-}" ]; then printf 'stated,market\n'; else printf 'stated,market\ntoday,BTC\n'; fi \
+            > "$dir/docs/predicts/front-next.csv" ;;
+    languages)
+        [ -z "${LANGS_FAILS:-}" ] || exit 3
+        mkdir -p "$dir/docs/predicts/langs"
+        echo "{\"front\": \"$(tail -1 "$dir/docs/predicts/front.csv")\"}" > "$dir/docs/predicts/langs/$7.json" ;;
 esac
 exit 0
 """
@@ -553,3 +560,58 @@ def test_the_evening_publishes_kept_guesses_before_scoring_and_the_morning_after
     own = log.index("uv score" if step == "score" else "uv live")
     assert (published < own) == first
     assert _branches(job, "kept-*") == []
+
+
+def test_the_draft_puts_the_days_languages_in_the_front_pull_requests_one_commit(
+    tmp_path: Path,
+) -> None:
+    # given the job's origin and stand-ins, with no front pull request open
+    job = _job(tmp_path)
+
+    # when the draft runs at 14:00
+    log = _run(job, "draft")
+
+    # then the day's langs/ file, written from the proposal, is in the front pull request's one
+    # commit with front.csv, and no langs- pull request is opened
+    day = next(w for w in log.split() if w.startswith("guesses-")).removeprefix("guesses-")
+    assert "uv languages" in log
+    files = _git(job.job, "show", "--name-only", "--format=", f"front-{day}").split()
+    assert files == ["docs/predicts/front.csv", f"docs/predicts/langs/{day}.json"]
+    written = _git(job.job, "show", f"front-{day}:docs/predicts/langs/{day}.json")
+    assert "today,BTC" in written
+    assert _git(job.job, "rev-list", "--count", f"origin/main..front-{day}").strip() == "1"
+    assert "--head langs-" not in log
+
+
+def test_a_failing_languages_run_is_reported_and_the_front_opens_without_it(
+    tmp_path: Path,
+) -> None:
+    # given the job's origin and stand-ins, and a languages run that fails
+    job = _job(tmp_path)
+
+    # when the draft runs
+    log = _run(job, "draft", LANGS_FAILS="1")
+
+    # then an issue is opened, and the front pull request still opens with front.csv alone
+    day = next(w for w in log.split() if w.startswith("guesses-")).removeprefix("guesses-")
+    assert "fortuneteller languages exited 3" in log and "gh issue create" in log
+    files = _git(job.job, "show", "--name-only", "--format=", f"front-{day}").split()
+    assert files == ["docs/predicts/front.csv"]
+    assert f"--head front-{day}" in log
+
+
+def test_with_no_front_proposed_the_languages_go_in_their_own_merged_pull_request(
+    tmp_path: Path,
+) -> None:
+    # given a proposal that is the page as it stands
+    job = _job(tmp_path)
+
+    # when the draft runs
+    log = _run(job, "draft", NO_FRONT="1")
+
+    # then the langs/ file goes alone in a langs- pull request, merged on passing checks
+    day = next(w for w in log.split() if w.startswith("guesses-")).removeprefix("guesses-")
+    assert "nothing to approve" in log
+    files = _git(job.job, "show", "--name-only", "--format=", f"langs-{day}").split()
+    assert files == [f"docs/predicts/langs/{day}.json"]
+    assert f"--merge langs-{day}" in log and "--head front-" not in log

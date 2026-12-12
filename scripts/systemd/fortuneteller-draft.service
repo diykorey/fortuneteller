@@ -3,7 +3,7 @@ Description=FortuneTeller draft: the day's guesses and the front page's proposal
 
 # Step 100 (docs/steps/outage-guesses.md): an outage's exit 75 is tried again every 15 minutes,
 # with no limit; the script stops at 23:00 New York. systemd refuses that on a oneshot unit, so the
-# unit is exec and its 40 minutes a run are RuntimeMaxSec.
+# unit is exec and its 60 minutes a run are RuntimeMaxSec.
 StartLimitIntervalSec=0
 
 [Service]
@@ -14,6 +14,6 @@ Environment=FT_JOB_TREE=%h/.local/share/fortuneteller/release-day
 # The desktop's message bus, for the notification; a timer's run is not given it otherwise.
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
 ExecStart=%h/WorkVolume/work/projects/pet/fortuneteller/scripts/job-start.sh draft
-RuntimeMaxSec=40min
+RuntimeMaxSec=60min
 RestartForceExitStatus=75
 RestartSec=15min
