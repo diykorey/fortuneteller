@@ -1,0 +1,773 @@
+{
+ "BRN|down|2027-03-05|oil": {
+  "ledger": {
+   "en_hash": "5fd820fac52d56e62d3ea42a1836b3aa2a3d32930992e7bc76aa504e1d44fc10",
+   "texts": {
+    "en": {
+     "statement": "On 2027-03-05, the price of Brent oil will close below where it closed on 2026-12-04 (about 91.6 dollars a barrel).",
+     "why": "We expect oil to keep sliding into early spring as supply grows. Over a quarter, Brent fell 46 in 100 times (base rate). The news points lower than usual. Gulf exports are back to prewar levels. Saudi Arabia cut its January prices to Asia for a third month to keep buyers. OPEC+, the group of big producers, could not agree on 2027 limits and is split. US crude stocks rose to 422.2 million barrels, up from 418.9 million barrels a week earlier. US jobs also fell. This guess is wrong if Brent closes above about 91.6 dollars on 2027-03-05. That could happen if attacks on tankers near Hormuz cut real shipments for weeks."
+    }
+   }
+  }
+ },
+ "BTC|down|2026-12-31|news": {
+  "front": {
+   "en_hash": "f45d1b0b8a2735f0feab26da3352c47e981d72cbf1cc3af35e2828fde73f2b51",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Bitcoin-Kurs am 31. Dezember 2026 niedriger liegt als zum New Yorker Handelsschluss am 4. Dezember 2026.",
+     "why": "Der Bitcoin ist erstmals seit etwa 2 Jahren unter 50.000 Dollar gefallen. Eine US-Sicherheitsbehörde hat vor Computern gewarnt, die stark genug wären, um heutige Verschlüsselungen zu knacken; eine Richtung für den Kurs leiten wir daraus allein nicht ab. Am Samstag wurden aus einigen der ältesten Bitcoin-Wallets Coins im Wert von rund 1,2 Milliarden Dollar bewegt, und das hat diese Sorge verstärkt. Die US-Zinsen sind hoch. Das zieht Geld aus dem Bitcoin ab. Falsch liegen wir, wenn der Kurs am 31. Dezember 2026 auf oder über dem New Yorker Schlussstand vom 4. Dezember 2026 liegt, zum Beispiel weil sich der Bitcoin nach dem jüngsten Rückgang erholt."
+    },
+    "en": {
+     "statement": "Bitcoin will be cheaper on December 31, 2026 than at the end of December 4, 2026 (New York time), when it traded just under 50,000 dollars.",
+     "why": "Bitcoin fell below 50,000 dollars for the first time in about two years. This came after a US security agency warned that computers powerful enough to break today's codes are coming. On Saturday, some of the oldest bitcoin wallets moved about 1.2 billion dollars, adding to that fear. Higher US rates are also pulling money away. We are wrong if bitcoin is above its December 4 New York close on December 31, for example after a sharp rebound from the sell-off."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del bitcoin esté el 31 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El bitcoin cruzó los 50.000 dólares por primera vez en unos 2 años, y eso empuja a la baja. Una agencia de seguridad de EE. UU. advirtió sobre ordenadores con potencia suficiente para romper los códigos actuales; ese aviso no inclina la balanza. El sábado, algunos de los monederos de bitcoin más antiguos movieron monedas por valor de unos 1.200 millones de dólares, y su efecto sobre ese temor apunta al alza. El nivel de los tipos de interés en EE. UU. empuja al alza. En cambio, el efecto de esos tipos en el dinero invertido en bitcoin pesa a la baja. Nos equivocamos si el 31 de diciembre de 2026 el bitcoin vale más que en su cierre de Nueva York del 4 de diciembre de 2026, por ejemplo, si tras el movimiento reciente su cotización va al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le prix du bitcoin sera plus bas le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Le bitcoin est passé sous les 50 000 dollars, ce qui n'était pas arrivé depuis environ 2 ans. Une agence de sécurité américaine a mis en garde contre des ordinateurs assez puissants pour casser les codes actuels. Samedi, certains des plus anciens portefeuilles de bitcoins ont déplacé l'équivalent d'environ 1,2 milliard de dollars, ce qui a renforcé cette crainte. Les taux américains sont élevés. Cela réduit l'argent placé en bitcoin. Nous aurons tort si le bitcoin vaut plus le 31 décembre 2026 qu'à la clôture de New York du 4 décembre 2026, par exemple s'il remonte après son récent mouvement."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il prezzo del bitcoin sia più basso il 31 dicembre 2026 rispetto alla chiusura di New York del 4 dicembre 2026.",
+     "why": "Il bitcoin è sceso sotto i 50.000 dollari, cosa che non accadeva da circa 2 anni. Un'agenzia americana per la sicurezza ha messo in guardia sui computer abbastanza potenti da violare i codici di oggi: l'avviso, da solo, non indica una direzione per il prezzo. Sabato alcuni dei portafogli bitcoin più vecchi hanno spostato monete per circa 1,2 miliardi di dollari, e questo ha fatto crescere quel timore. I tassi di interesse negli Stati Uniti sono alti. Tassi così riducono il denaro investito in bitcoin. Ci sbagliamo se il 31 dicembre 2026 il prezzo del bitcoin è sopra la chiusura di New York del 4 dicembre 2026, per esempio se risale dopo il recente calo."
+    },
+    "ja": {
+     "statement": "ビットコインの価格は、2026年12月31日の終値が2026年12月4日のニューヨーク終値より低くなると私たちは予想しています。",
+     "why": "ビットコインは約2年ぶりに5万ドルを下回りました。米国の安全保障機関は、今の暗号を破れるほど強力なコンピューターについて警告しましたが、これ自体は上げ下げどちらの材料とも見ていません。土曜日には、とくに古いビットコインの保管口座(ウォレット)のいくつかから約12億ドル相当のコインが動き、暗号が破られることへの不安が強まりました。米国の金利は高い水準にあります。金利が高いと、ビットコインに向かうお金は減りやすくなります。2026年12月31日の価格が2026年12月4日のニューヨーク終値を上回れば、この予想は外れです。たとえば、最近の値動きの後にどう取引されるかによっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de bitcoinkoers op 31 december 2026 lager staat dan bij het slot van 4 december 2026.",
+     "why": "Bitcoin zakte onder de 50.000 dollar; zo laag stond de koers in ongeveer 2 jaar niet. Een Amerikaanse veiligheidsdienst waarschuwde voor computers die krachtig genoeg zijn om de huidige versleuteling te kraken; die waarschuwing wijst op zichzelf geen kant op. Zaterdag werden vanuit enkele van de oudste bitcoinwallets munten ter waarde van ongeveer 1,2 miljard dollar verplaatst, en daardoor nam die angst toe. De Amerikaanse rente staat hoog. Daardoor gaat er minder geld naar bitcoin. We hebben het mis als de bitcoinkoers op 31 december 2026 hoger staat dan bij het slot in New York op 4 december 2026, bijvoorbeeld door hoe de koers zich na de recente beweging ontwikkelt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що ціна біткоїна 31 грудня 2026 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Біткоїн упав нижче 50 000 доларів уперше приблизно за 2 роки. Американське відомство з безпеки попередило про комп’ютери, достатньо потужні, щоб зламати сучасні шифри; у який бік це рухає ціну, ми не кажемо. У суботу з кількох найстаріших біткоїн-гаманців переказали монети приблизно на 1,2 мільярда доларів, і ці побоювання посилилися. Ставки в США високі. Через це грошей у біткоїні меншає. Ми помилимося, якщо 31 грудня 2026 року біткоїн коштуватиме дорожче, ніж на нью-йоркському закритті 4 грудня 2026 року, наприклад, якщо після нещодавнього падіння він відновиться."
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "f45d1b0b8a2735f0feab26da3352c47e981d72cbf1cc3af35e2828fde73f2b51",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Bitcoin-Kurs am 31. Dezember 2026 niedriger liegt als zum New Yorker Handelsschluss am 4. Dezember 2026.",
+     "why": "Der Bitcoin ist erstmals seit etwa 2 Jahren unter 50.000 Dollar gefallen. Eine US-Sicherheitsbehörde hat vor Computern gewarnt, die stark genug wären, um heutige Verschlüsselungen zu knacken; eine Richtung für den Kurs leiten wir daraus allein nicht ab. Am Samstag wurden aus einigen der ältesten Bitcoin-Wallets Coins im Wert von rund 1,2 Milliarden Dollar bewegt, und das hat diese Sorge verstärkt. Die US-Zinsen sind hoch. Das zieht Geld aus dem Bitcoin ab. Falsch liegen wir, wenn der Kurs am 31. Dezember 2026 auf oder über dem New Yorker Schlussstand vom 4. Dezember 2026 liegt, zum Beispiel weil sich der Bitcoin nach dem jüngsten Rückgang erholt."
+    },
+    "en": {
+     "statement": "Bitcoin will be cheaper on December 31, 2026 than at the end of December 4, 2026 (New York time), when it traded just under 50,000 dollars.",
+     "why": "Bitcoin fell below 50,000 dollars for the first time in about two years. This came after a US security agency warned that computers powerful enough to break today's codes are coming. On Saturday, some of the oldest bitcoin wallets moved about 1.2 billion dollars, adding to that fear. Higher US rates are also pulling money away. We are wrong if bitcoin is above its December 4 New York close on December 31, for example after a sharp rebound from the sell-off."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del bitcoin esté el 31 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El bitcoin cruzó los 50.000 dólares por primera vez en unos 2 años, y eso empuja a la baja. Una agencia de seguridad de EE. UU. advirtió sobre ordenadores con potencia suficiente para romper los códigos actuales; ese aviso no inclina la balanza. El sábado, algunos de los monederos de bitcoin más antiguos movieron monedas por valor de unos 1.200 millones de dólares, y su efecto sobre ese temor apunta al alza. El nivel de los tipos de interés en EE. UU. empuja al alza. En cambio, el efecto de esos tipos en el dinero invertido en bitcoin pesa a la baja. Nos equivocamos si el 31 de diciembre de 2026 el bitcoin vale más que en su cierre de Nueva York del 4 de diciembre de 2026, por ejemplo, si tras el movimiento reciente su cotización va al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le prix du bitcoin sera plus bas le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Le bitcoin est passé sous les 50 000 dollars, ce qui n'était pas arrivé depuis environ 2 ans. Une agence de sécurité américaine a mis en garde contre des ordinateurs assez puissants pour casser les codes actuels. Samedi, certains des plus anciens portefeuilles de bitcoins ont déplacé l'équivalent d'environ 1,2 milliard de dollars, ce qui a renforcé cette crainte. Les taux américains sont élevés. Cela réduit l'argent placé en bitcoin. Nous aurons tort si le bitcoin vaut plus le 31 décembre 2026 qu'à la clôture de New York du 4 décembre 2026, par exemple s'il remonte après son récent mouvement."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il prezzo del bitcoin sia più basso il 31 dicembre 2026 rispetto alla chiusura di New York del 4 dicembre 2026.",
+     "why": "Il bitcoin è sceso sotto i 50.000 dollari, cosa che non accadeva da circa 2 anni. Un'agenzia americana per la sicurezza ha messo in guardia sui computer abbastanza potenti da violare i codici di oggi: l'avviso, da solo, non indica una direzione per il prezzo. Sabato alcuni dei portafogli bitcoin più vecchi hanno spostato monete per circa 1,2 miliardi di dollari, e questo ha fatto crescere quel timore. I tassi di interesse negli Stati Uniti sono alti. Tassi così riducono il denaro investito in bitcoin. Ci sbagliamo se il 31 dicembre 2026 il prezzo del bitcoin è sopra la chiusura di New York del 4 dicembre 2026, per esempio se risale dopo il recente calo."
+    },
+    "ja": {
+     "statement": "ビットコインの価格は、2026年12月31日の終値が2026年12月4日のニューヨーク終値より低くなると私たちは予想しています。",
+     "why": "ビットコインは約2年ぶりに5万ドルを下回りました。米国の安全保障機関は、今の暗号を破れるほど強力なコンピューターについて警告しましたが、これ自体は上げ下げどちらの材料とも見ていません。土曜日には、とくに古いビットコインの保管口座(ウォレット)のいくつかから約12億ドル相当のコインが動き、暗号が破られることへの不安が強まりました。米国の金利は高い水準にあります。金利が高いと、ビットコインに向かうお金は減りやすくなります。2026年12月31日の価格が2026年12月4日のニューヨーク終値を上回れば、この予想は外れです。たとえば、最近の値動きの後にどう取引されるかによっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de bitcoinkoers op 31 december 2026 lager staat dan bij het slot van 4 december 2026.",
+     "why": "Bitcoin zakte onder de 50.000 dollar; zo laag stond de koers in ongeveer 2 jaar niet. Een Amerikaanse veiligheidsdienst waarschuwde voor computers die krachtig genoeg zijn om de huidige versleuteling te kraken; die waarschuwing wijst op zichzelf geen kant op. Zaterdag werden vanuit enkele van de oudste bitcoinwallets munten ter waarde van ongeveer 1,2 miljard dollar verplaatst, en daardoor nam die angst toe. De Amerikaanse rente staat hoog. Daardoor gaat er minder geld naar bitcoin. We hebben het mis als de bitcoinkoers op 31 december 2026 hoger staat dan bij het slot in New York op 4 december 2026, bijvoorbeeld door hoe de koers zich na de recente beweging ontwikkelt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що ціна біткоїна 31 грудня 2026 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Біткоїн упав нижче 50 000 доларів уперше приблизно за 2 роки. Американське відомство з безпеки попередило про комп’ютери, достатньо потужні, щоб зламати сучасні шифри; у який бік це рухає ціну, ми не кажемо. У суботу з кількох найстаріших біткоїн-гаманців переказали монети приблизно на 1,2 мільярда доларів, і ці побоювання посилилися. Ставки в США високі. Через це грошей у біткоїні меншає. Ми помилимося, якщо 31 грудня 2026 року біткоїн коштуватиме дорожче, ніж на нью-йоркському закритті 4 грудня 2026 року, наприклад, якщо після нещодавнього падіння він відновиться."
+    }
+   }
+  }
+ },
+ "COMP|down|2026-12-18|news": {
+  "ledger": {
+   "en_hash": "c3cfa1909b7f000b92e76d25fe04512136bafba23daad1c58d6893958d547041",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die US-Technologieaktien am 18. Dezember 2026 niedriger stehen als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Am Freitag haben die Technologieaktien deutlich nachgegeben: Je 100 Dollar Kurswert gingen etwa 2,4 Dollar verloren. Belastet hat auch ein Bericht, nach dem der Umsatz von OpenAI hinter dem Ziel zurückbleibt. Nvidia muss der Börsenaufsicht noch seinen Quartalsbericht vorlegen, nachdem es Feststellungen zu den internen Finanzkontrollen des Konzerns gab; eine Richtung gibt der Termin allein nicht vor. Erwartet wird der Bericht um den 9. Dezember 2026, am selben Tag wie die Sitzung der US-Notenbank Fed, und auch das spricht für sich genommen weder für steigende noch für fallende Kurse. Von der Fed wird um dieses Datum herum eine Zinserhöhung erwartet. Wir gehen davon aus, dass die Nachrichten über KI-Ausgaben und die Untersuchung bei Nvidia die Kurse über 2 Wochen drücken. Falsch liegen wir, wenn der Index am 18. Dezember 2026 bei rund 24.187 Punkten oder höher schließt, zum Beispiel weil Anleger den Nvidia-Bericht gut aufnehmen."
+    },
+    "en": {
+     "statement": "US tech stocks (Nasdaq Composite) will close lower on December 18, 2026 than on December 4, 2026, when they closed near 24,187 points.",
+     "why": "On Friday tech stocks fell about 2.4 in 100. A report said OpenAI's sales are behind target, and Nvidia delayed its quarterly report to regulators after finding weak spots in its own money checks. The report is due around December 9, the same day the Fed (the US central bank) is expected to raise its interest rate. We expect more bad news on AI spending and the Nvidia inquiry to keep weighing on these stocks for two weeks. We are wrong if the index closes above about 24,187 points on December 18, for example if Nvidia's filing calms investors."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones tecnológicas de EE. UU. cierren el 18 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El viernes las tecnológicas se movieron unos 2,4 puntos por cada 100, y eso empuja a la baja. También pesa a la baja una noticia que compara las ventas de OpenAI con su objetivo. Nvidia tiene pendiente su informe trimestral a los reguladores, tras unos hallazgos sobre sus propios controles financieros; la fecha en sí no inclina la balanza. Ese informe se espera hacia el 9 de diciembre de 2026, el mismo día que la reunión de la Fed, el banco central de EE. UU., y esa coincidencia tampoco empuja en ningún sentido. El movimiento de tipos de interés que se espera de la Fed en torno a esa fecha empuja al alza. Creemos que las noticias sobre el gasto en inteligencia artificial y la investigación sobre Nvidia pesarán a la baja en estas acciones durante 2 semanas. Nos equivocamos si el índice cierra el 18 de diciembre de 2026 por encima de unos 24.187 puntos, por ejemplo, si los inversores reciben bien el informe de Nvidia: eso apuntaría al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, les valeurs technologiques américaines seront plus bas à la clôture du 18 décembre 2026 qu'à celle du 4 décembre 2026.",
+     "why": "Vendredi, les valeurs technologiques ont perdu environ 2,4 pour 100. Un article a indiqué que les ventes d'OpenAI étaient inférieures à son objectif. Nvidia doit remettre son rapport trimestriel aux autorités de marché, après des constats sur ses propres contrôles financiers. Ce rapport est attendu vers le 9 décembre 2026, le jour même de la réunion de la banque centrale américaine, la Fed. Nous nous attendons à ce que la Fed relève son taux à cette date. D'après nous, les nouvelles sur les dépenses dans l'IA et l'enquête sur Nvidia feront baisser ces actions au cours de ces 2 semaines. Nous aurons tort si l'indice clôture au-dessus d'environ 24 187 points le 18 décembre 2026, par exemple si les investisseurs accueillent bien le rapport de Nvidia."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che i titoli tecnologici americani chiudano il 18 dicembre 2026 più in basso rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Venerdì i titoli tecnologici sono scesi di circa 2,4 su 100. Un articolo ha riferito che le vendite di OpenAI sono sotto l'obiettivo. Nvidia deve presentare alle autorità la sua relazione trimestrale, dopo quanto emerso sui suoi controlli interni sui conti: la tempistica, da sola, non indica una direzione. La scadenza è intorno al 9 dicembre 2026, lo stesso giorno della riunione della Fed, la banca centrale americana: anche questo, di per sé, non spinge né su né giù. Intorno al 9 dicembre 2026 ci aspettiamo che la Fed alzi il suo tasso di interesse. Nell'arco di 2 settimane, le notizie sulla spesa per l'intelligenza artificiale e l'indagine su Nvidia dovrebbero spingere questi titoli verso il basso. Ci sbagliamo se il 18 dicembre 2026 l'indice chiude sopra circa 24.187 punti, per esempio se gli investitori accolgono bene i documenti di Nvidia."
+    },
+    "ja": {
+     "statement": "米国のハイテク株(ナスダック総合指数)の2026年12月18日の終値は、2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "ハイテク株は金曜日に約2.4%(100につき約2.4の割合)下がりました。オープンAIの売上高が目標を下回ったという報道も、下げの材料です。エヌビディアは、お金の管理を自社で点検するしくみについて指摘を受けた後、当局に決算報告書を出しますが、その時期自体は上げ下げどちらの材料とも見ていません。提出期限は2026年12月9日ごろで、米国の中央銀行にあたるFRBの会合と同じ日ですが、これも方向を示すものではありません。FRBはその2026年12月9日ごろに金利を引き上げると予想しています。AI投資をめぐるニュースとエヌビディアの調査は、これから2週間、ハイテク株を押し下げるとみています。2026年12月18日の終値が約24,187ポイントを上回れば、この予想は外れです。たとえば、エヌビディアの提出書類を投資家がどう受け止めるかによっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat Amerikaanse techaandelen op 18 december 2026 lager sluiten dan op 4 december 2026.",
+     "why": "Techaandelen daalden vrijdag flink: van elke 100 dollar aan waarde ging ongeveer 2,4 dollar verloren. Volgens een bericht bleef de omzet van OpenAI achter bij het doel, en ook dat drukt de koersen. Nvidia moet zijn kwartaalverslag nog bij de toezichthouder indienen, na bevindingen over de eigen financiële controles; het moment waarop dat gebeurt, wijst op zichzelf geen kant op. Dat verslag wordt rond 9 december 2026 verwacht, op dezelfde dag als de vergadering van de Fed, de Amerikaanse centrale bank; ook die datum geeft geen richting. Rond die dag verhoogt de Fed naar verwachting de rente. Wij verwachten dat het nieuws over AI-uitgaven en het onderzoek rond Nvidia deze aandelen in die 2 weken omlaag duwen. We hebben het mis als de index op 18 december 2026 hoger sluit dan ongeveer 24.187 punten, bijvoorbeeld omdat beleggers het verslag van Nvidia goed ontvangen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції технологічних компаній США (індекс Nasdaq Composite) 18 грудня 2026 року закриються нижче, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У п’ятницю технологічні акції подешевшали: втратили приблизно 2,4 долара з кожних 100. За повідомленнями, продажі OpenAI виявилися нижчими за ціль компанії. Nvidia ще має подати регуляторам квартальний звіт, і це відбувається після висновків щодо її власного фінансового контролю; сама ця подія напряму не задає. Звіт очікується близько 9 грудня 2026 року, того самого дня, що й засідання ФРС, центробанку США. Ми очікуємо, що ФРС тоді підвищить ставку. На нашу думку, новини про витрати на штучний інтелект і перевірка Nvidia тиснутимуть на ці акції протягом 2 тижнів. Ми помилимося, якщо 18 грудня 2026 року індекс закриється вище приблизно 24 187 пунктів, наприклад, якщо інвестори добре сприймуть звіт Nvidia."
+    }
+   }
+  }
+ },
+ "COMP|down|2027-03-05|grounded": {
+  "ledger": {
+   "en_hash": "0eb38606368b8547651057b8f4059bb3151d93c8b992befb5dd87141a6659a1f",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die US-Technologieaktien am 5. März 2027 niedriger stehen als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Die Vergangenheit spricht gegen uns: Über ein Quartal hinweg sind Technologieaktien in 66 von 100 Fällen gestiegen. Diesmal kommen aber 3 Probleme gleichzeitig zusammen, und das dürfte die Kurse drücken. Da ist der Quartalsbericht von Nvidia, sein Zeitpunkt und das, was der Konzern darin über seine internen Finanzkontrollen sagt; eine Richtung gibt das allein nicht vor. Im Zusammenhang mit diesen Kontrollen lässt der Verwaltungsrat auch den Nvidia-Chef überprüfen, was für sich genommen ebenfalls offen ist. Der Umsatz von OpenAI liegt unter dem eigenen Plan, je 100 geplante Dollar fehlen fast 20 Dollar. Am 9. Dezember 2026 dürfte die US-Notenbank Fed die Zinsen anheben. Die Zahl der Arbeitsplätze in den USA ist im November um 6.000 gesunken. Falsch liegen wir, wenn der Index am 5. März 2027 bei rund 24.187 Punkten oder höher schließt, zum Beispiel weil der Nvidia-Bericht und die KI-Ausgaben die Anleger überzeugen."
+    },
+    "en": {
+     "statement": "US tech stocks (the Nasdaq Composite) will be lower on March 5, 2027 than at the close on December 4, 2026, near 24,187 points.",
+     "why": "Over a quarter, tech stocks rose 66 in 100 times, so betting on a fall goes against the usual pattern. We still expect a fall because three problems hit at once. Nvidia, the biggest AI chip company, filed its quarterly report late and admitted serious gaps in its own money checks, which are tied to a board probe of its boss. Reports also say OpenAI's sales are running almost 20 in 100 below its own plan. And the Fed (the US central bank) is expected to raise interest rates on December 9 even though the US lost 6,000 jobs in November. We are wrong if the index closes above about 24,187 points on March 5, for example because Nvidia's report comes out clean and AI spending holds up."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones tecnológicas de EE. UU. cierren el 5 de marzo de 2027 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "En el plazo de un trimestre, las tecnológicas se movieron en contra de esta apuesta nuestra 66 de cada 100 veces, y eso apunta al alza. El efecto que esperamos de 3 problemas que llegan a la vez empuja a la baja. La fecha del informe trimestral de Nvidia y lo que la empresa dijo sobre sus propios controles financieros no inclinan la balanza. Tampoco lo hace la investigación del consejo de administración sobre el jefe de Nvidia, relacionada con esos controles. Las ventas de OpenAI, con una diferencia de casi 20 por cada 100 respecto a su propio plan, pesan a la baja. El movimiento de tipos de interés que se espera de la Fed, el banco central de EE. UU., el 9 de diciembre de 2026 empuja al alza. El empleo en EE. UU., que varió en 6.000 puestos en noviembre, empuja a la baja. Nos equivocamos si el índice cierra el 5 de marzo de 2027 por encima de unos 24.187 puntos, por ejemplo, si el informe de Nvidia y el gasto en inteligencia artificial lo empujan al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, les valeurs technologiques américaines seront plus bas le 5 mars 2027 qu'à la clôture du 4 décembre 2026.",
+     "why": "Sur un trimestre, ces valeurs ont évolué à l'inverse de notre pari, c'est-à-dire monté, 66 fois sur 100. Mais nous pensons que 3 problèmes arrivant en même temps feront baisser le marché. Il y a d'abord la date du rapport trimestriel de Nvidia et ce que l'entreprise a dit de ses propres contrôles financiers. Il y a aussi l'enquête du conseil d'administration de Nvidia sur son patron, liée à ces contrôles. Enfin, les ventes d'OpenAI sont inférieures de presque 20 pour 100 à ce que l'entreprise avait prévu. Nous nous attendons par ailleurs à ce que la banque centrale américaine relève ses taux le 9 décembre 2026. Les États-Unis ont perdu 6 000 emplois en novembre. Nous aurons tort si l'indice clôture au-dessus d'environ 24 187 points le 5 mars 2027, par exemple grâce au rapport de Nvidia et aux dépenses dans l'IA."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che i titoli tecnologici americani chiudano il 5 marzo 2027 più in basso rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "In passato, nell'arco di un trimestre, i titoli tecnologici sono saliti 66 volte su 100, cioè in senso contrario alla nostra ipotesi. Questa volta però ci sono 3 problemi che arrivano insieme e che dovrebbero spingere il mercato verso il basso. Contano i tempi della relazione trimestrale di Nvidia e ciò che l'azienda ha detto sui suoi controlli interni sui conti: di per sé, questo non indica una direzione. Lo stesso vale per l'indagine del consiglio di amministrazione sul capo di Nvidia, legata a quei controlli. Le vendite di OpenAI sono inferiori ai suoi piani di quasi 20 su 100. Il 9 dicembre 2026 ci aspettiamo che la Fed, la banca centrale americana, alzi i tassi di interesse. A novembre gli Stati Uniti hanno perso 6.000 posti di lavoro. Ci sbagliamo se il 5 marzo 2027 l'indice chiude sopra circa 24.187 punti, per esempio grazie alla relazione di Nvidia e alla spesa per l'intelligenza artificiale."
+    },
+    "ja": {
+     "statement": "米国のハイテク株(ナスダック総合指数)の2027年3月5日の終値は、2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "過去を見ると、ハイテク株は3か月の間に100回中66回上がっていて、これは私たちの予想とは逆の向きです。それでも、3つの問題が同時に起きたことが株価を押し下げるとみています。エヌビディアの決算報告書の時期と、お金の管理を自社で点検するしくみについてそこに書かれた内容は、上げ下げどちらの材料とも見ていません。この点検のしくみに関連して取締役会が同社のトップを調べていることも、方向を示すものとは見ていません。オープンAIの売上高は、自社の計画を20%近く下回りました。米国の中央銀行にあたるFRBは、2026年12月9日に金利を引き上げると予想しています。米国の11月の雇用者数は6,000人減りました。2027年3月5日の終値が約24,187ポイントを上回れば、この予想は外れです。たとえば、エヌビディアの報告書やAI投資の行方によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat Amerikaanse techaandelen op 5 maart 2027 lager sluiten dan op 4 december 2026.",
+     "why": "Het verleden spreekt onze verwachting tegen: over een kwartaal gingen techaandelen in 66 van de 100 gevallen omhoog. Nu komen er 3 problemen tegelijk, en wij verwachten dat die de koersen omlaag duwen. Het moment van het kwartaalverslag van Nvidia en wat het bedrijf zei over de eigen financiële controles, wijzen op zichzelf geen kant op. Dat geldt ook voor het onderzoek dat het bestuur van Nvidia in verband met die controles doet naar de hoogste baas van het bedrijf. De omzet van OpenAI bleef achter bij het eigen plan: van elke 100 geplande dollars kwamen er bijna 20 niet binnen. De Amerikaanse centrale bank, de Fed, verhoogt op 9 december 2026 naar verwachting de rente. Het aantal banen in de VS daalde in november met 6.000. We hebben het mis als de index op 5 maart 2027 hoger sluit dan ongeveer 24.187 punten, bijvoorbeeld door het verslag van Nvidia en de uitgaven aan AI."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції технологічних компаній США (індекс Nasdaq Composite) 5 березня 2027 року закриються нижче, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Історія тут проти нас: за квартал технологічні акції зростали у 66 випадках зі 100. Проте зараз водночас навалилися 3 проблеми, і ми очікуємо, що вони потягнуть ринок униз. Nvidia має подати квартальний звіт, а ще повідомила про стан власного фінансового контролю; напряму це не задає. Рада директорів Nvidia проводить щодо керівника компанії перевірку, пов’язану з цим контролем; її наслідків ми теж не вгадуємо. Продажі OpenAI відстали від її власного плану майже на 20 доларів із кожних 100. Ми очікуємо, що 9 грудня 2026 року ФРС, центробанк США, підвищить ставку. Кількість робочих місць у США в листопаді зменшилася на 6 000. Ми помилимося, якщо 5 березня 2027 року індекс закриється вище приблизно 24 187 пунктів, наприклад, завдяки звіту Nvidia та витратам на штучний інтелект."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月5日收盘时，美国科技股会低于2026年12月4日收盘时的水平。",
+     "why": "以往的情况对我们的猜测不利：以一个季度来看，科技股100次里有66次是上涨的。我们预计，3个麻烦同时到来会把市场往下压。英伟达何时提交季报，以及季报里怎么说自己的内部财务检查，本身不指向涨或跌。董事会因这些财务检查对英伟达的老板展开调查，这一点也不指向涨或跌。OpenAI的销售额低于自己的计划，计划每卖100美元，就少卖了将近20美元。我们预计美联储会在2026年12月9日加息。11月美国就业岗位减少了6000个。如果2027年3月5日指数收盘高于约24,187点，我们就猜错了，比如英伟达的季报和AI支出情况提振了股价。"
+    }
+   }
+  }
+ },
+ "DAX|up|2027-06-30|news": {
+  "ledger": {
+   "en_hash": "83c3c3d325e42b8f2abfe6da13f76d266e0b47980747285999942eb7ffda31cb",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der DAX am 30. Juni 2027 höher steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Der DAX hat am Freitag zugelegt. Die US-Technologieaktien gaben am selben Tag dagegen nach. Auf Wochensicht lagen alle großen europäischen Indizes im Plus. Sehen Anleger das Thema KI künftig anders, könnte Geld aus US-KI-Aktien nach Europa fließen und die Kurse hier stützen. Die Inflation im Euroraum ist gesunken: Was vor einem Jahr 100 Euro kostete, verteuerte sich zuletzt um 3,7 Euro, zuvor waren es 4,0 Euro. Falsch liegen wir, wenn der DAX am 30. Juni 2027 bei rund 25.908 Punkten oder darunter schließt, zum Beispiel wegen der Ölpreise und der Angriffe auf Schiffe im Golf."
+    },
+    "en": {
+     "statement": "Germany's DAX stock index will close higher on June 30, 2027 than on December 4, 2026, when it closed near 25,908 points.",
+     "why": "The DAX rose on Friday even as US tech stocks fell, and all major European indices gained for the week. Money that left Europe for US AI stocks earlier this year may come back as doubts about AI grow. Euro-area inflation is also easing, from 4.0 to 3.7 in 100. We are wrong if the DAX closes below about 25,908 points on June 30, 2027, for example if oil prices jump again on Gulf shipping attacks."
+    },
+    "es": {
+     "statement": "Esperamos que el DAX cierre el 30 de junio de 2027 por encima de su cierre del 4 de diciembre de 2026.",
+     "why": "El movimiento del DAX el viernes empuja al alza. El de las tecnológicas estadounidenses ese mismo día pesa a la baja. El resultado de la semana en los grandes índices europeos apunta al alza. También empuja al alza el dinero que podría moverse entre las acciones estadounidenses de inteligencia artificial y Europa a medida que cambian las opiniones sobre esa tecnología. La inflación de la zona euro, que pasó de 4,0 a 3,7 por cada 100, pesa a la baja. Nos equivocamos si el DAX cierra el 30 de junio de 2027 por debajo de unos 25.908 puntos, por ejemplo, si el precio del petróleo y los ataques a barcos en el Golfo lo empujan a la baja."
+    },
+    "fr": {
+     "statement": "Selon nous, le DAX sera plus haut le 30 juin 2027 qu'à la clôture du 4 décembre 2026.",
+     "why": "Le DAX a progressé vendredi. Le même jour, les valeurs technologiques américaines ont baissé. Tous les grands indices européens ont terminé la semaine en hausse. Si le regard des investisseurs sur l'IA change, de l'argent pourrait quitter les actions américaines de ce secteur et venir soutenir l'Europe. Dans la zone euro, l'inflation a ralenti, de 4,0 à 3,7 pour 100. Nous aurons tort si le DAX clôture au-dessous d'environ 25 908 points le 30 juin 2027, par exemple à cause des prix du pétrole et des attaques contre des navires dans le Golfe."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il DAX, l'indice della borsa tedesca, chiuda il 30 giugno 2027 più in alto rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Venerdì il DAX è salito. Nello stesso giorno i titoli tecnologici americani sono scesi. Nell'arco della settimana tutti i principali indici europei hanno guadagnato terreno. Se gli investitori cambiano idea sull'intelligenza artificiale, altro denaro potrebbe spostarsi dai titoli americani del settore verso l'Europa, sostenendone le borse. L'inflazione nell'area euro è scesa da 4,0 a 3,7 su 100. Ci sbagliamo se il 30 giugno 2027 il DAX chiude sotto circa 25.908 punti, per esempio a causa dei prezzi del petrolio e degli attacchi alle navi nel Golfo."
+    },
+    "ja": {
+     "statement": "ドイツの株価指数DAXの2027年6月30日の終値は、2026年12月4日の終値より高くなると私たちは予想しています。",
+     "why": "DAXは金曜日に上がりました。同じ日、米国のハイテク株は下がりました。この週は、欧州の主な株価指数がそろって上昇しました。AIへの見方が変わるなかで、米国のAI関連株から欧州へお金が移り、株価を押し上げる可能性があります。ユーロ圏の物価上昇率は、4.0%から3.7%へ下がりました(100ユーロの品物なら、年間の値上がりが4.0ユーロから3.7ユーロに縮んだ計算です)。2027年6月30日のDAXの終値が約25,908ポイントを下回れば、この予想は外れです。たとえば、原油価格や湾岸地域での船舶への攻撃の行方によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de DAX op 30 juni 2027 hoger sluit dan op 4 december 2026.",
+     "why": "De DAX steeg vrijdag. Amerikaanse techaandelen daalden die dag juist. Over de hele week gingen alle grote Europese beursindexen omhoog. Als beleggers anders over AI gaan denken, kan er geld van Amerikaanse AI-aandelen naar Europa stromen, en dat zou de DAX omhoog helpen. De inflatie in de eurozone daalde van 4,0 naar 3,7 euro op elke 100 euro. We hebben het mis als de DAX op 30 juni 2027 lager sluit dan ongeveer 25.908 punten, bijvoorbeeld door de olieprijs en aanvallen op schepen in de Golf."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що німецький індекс DAX 30 червня 2027 року закриється вище, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У п’ятницю DAX зріс. Технологічні акції США того ж дня подешевшали. Усі основні європейські індекси завершили тиждень зростанням. Якщо погляди на штучний інтелект зміняться, гроші можуть перетікати з американських акцій цієї галузі до Європи, і це підтримає DAX. Інфляція в єврозоні знизилася з 4,0 до 3,7 євро на кожні 100. Ми помилимося, якщо 30 червня 2027 року DAX закриється нижче приблизно 25 908 пунктів, наприклад, через ціни на нафту й напади на судна в Перській затоці."
+    }
+   }
+  }
+ },
+ "ITA|down|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "e7945a1ad3f71c779a7f9a87a2c394c2a388cd6b962090fd3c4df18bb0084bcd",
+   "texts": {
+    "en": {
+     "statement": "US defence company stocks (ITA fund) will close lower on December 31, 2026 than on December 4, 2026.",
+     "why": "Defence stocks fell even as President Trump urged the Senate to pass a 1.5 trillion dollar military budget. Congress is divided and unlikely to pass the plan as written. Without a clear spending win before year end, we expect these stocks to drift lower. We are wrong if the fund closes higher on December 31 than on December 4, for example if Congress agrees on a large defence bill."
+    }
+   }
+  }
+ },
+ "KC|down|2027-01-08|grounded": {
+  "ledger": {
+   "en_hash": "b9211bae9666dbdab113ed570ea57dc79e3efc723c589597d72fb4cdfc2c6d0e",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis für Arabica-Kaffee am 8. Januar 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Über einen Monat hinweg ist der Kaffeepreis in 52 von 100 Fällen gefallen, das ist kaum mehr als ein Münzwurf. In den offiziellen Lagerhäusern der Börse liegen rund 298.000 Sack Kaffee, so viel wie seit mindestens 4 Monaten nicht. Aus Brasilien kommen mehr Bohnen an. Die brasilianische Arabica-Ernte soll laut Prognose kräftig wachsen, um etwa 35 Sack je 100 Sack, auf rund 48 Millionen Sack. Mit knapp 2,70 Dollar je Pfund ist Kaffee so billig wie seit Juni nicht mehr. Ein starker Dollar drückt den Kaffeepreis üblicherweise zusätzlich. Falsch liegen wir, wenn Kaffee am 8. Januar 2027 auf oder über dem Schlusskurs vom 4. Dezember 2026 schließt, zum Beispiel wegen des Wetters in Brasilien oder schrumpfender Lagerbestände."
+    },
+    "en": {
+     "statement": "Arabica coffee futures (the front month) will be lower on January 8, 2027 than at the close on December 4, 2026.",
+     "why": "Over a month, coffee fell 52 in 100 times, so this is close to a coin toss. The news tips it lower. Coffee stored in official exchange warehouses has climbed to about 298,000 bags, the most in over four months, as beans keep arriving from Brazil. Brazil's arabica crop is forecast to grow about 35 in 100, to about 48 million bags. Prices already sit near 2.70 dollars per pound, their lowest since June. A strong dollar also tends to weigh on coffee. We are wrong if coffee closes higher on January 8, for example because of bad weather in Brazil or a sudden drop in warehouse stocks."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del café arábica cierre el 8 de enero de 2027 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "En el plazo de un mes, el café se movió en el sentido de nuestra apuesta, a la baja, 52 de cada 100 veces, casi como lanzar una moneda al aire. El café guardado en los almacenes oficiales de la bolsa, unos 298.000 sacos, comparado con los últimos 4 meses o más, empuja al alza. Las llegadas de grano de Brasil también apuntan al alza. El cambio previsto en la cosecha brasileña de arábica, de unos 35 por cada 100, hasta unos 48 millones de sacos, empuja igualmente al alza. El precio actual, cerca de 2,70 dólares por libra, comparado con los niveles desde junio, pesa a la baja. El efecto habitual de la fortaleza del dólar en el café también empuja a la baja. Nos equivocamos si el café cierra el 8 de enero de 2027 por encima de su cierre del 4 de diciembre de 2026, por ejemplo, si el tiempo en Brasil o las existencias en los almacenes lo empujan al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le cours du café arabica sera plus bas le 8 janvier 2027 qu'à la clôture du 4 décembre 2026.",
+     "why": "Sur un mois, le café a évolué dans le sens de notre pari, à la baisse, 52 fois sur 100, presque comme à pile ou face. Les entrepôts officiels de la Bourse contiennent environ 298 000 sacs, un niveau plus élevé qu'au cours des 4 derniers mois au moins. Les arrivages de grains du Brésil augmentent. La récolte brésilienne d'arabica devrait progresser d'environ 35 pour 100, à environ 48 millions de sacs. Le café vaut près de 2,70 dollars la livre, moins que les niveaux observés depuis juin. Un dollar fort fait d'ordinaire baisser le café. Nous aurons tort si le café clôture plus haut le 8 janvier 2027, par exemple en raison de la météo au Brésil ou des stocks dans les entrepôts."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il prezzo del caffè arabica chiuda l'8 gennaio 2027 più in basso rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "In passato, nell'arco di un mese, il caffè è sceso 52 volte su 100: quasi come lanciare una moneta. Le scorte nei magazzini ufficiali della borsa sono salite a circa 298.000 sacchi, il livello più alto da almeno 4 mesi. Aumentano gli arrivi di caffè dal Brasile. Si prevede che il raccolto brasiliano di arabica cresca di circa 35 su 100, fino a circa 48 milioni di sacchi. Il prezzo attuale, vicino a 2,70 dollari per libbra, è basso rispetto ai livelli visti da giugno. Un dollaro forte di solito spinge il caffè verso il basso. Ci sbagliamo se l'8 gennaio 2027 il caffè chiude più in alto, per esempio a causa del tempo in Brasile o delle scorte nei magazzini."
+    },
+    "ja": {
+     "statement": "コーヒー(アラビカ種の先物、期近)の2027年1月8日の終値は、2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "過去を見ると、コーヒーの価格がひと月の間に私たちの予想どおり下がったのは100回中52回で、コイン投げとほとんど変わりません。取引所の認定倉庫にあるコーヒーは約29.8万袋で、過去4か月余りと比べて多くなっています。ブラジルからの豆の入荷も増えています。ブラジルのアラビカ種の収穫量は、約35%増えて約4,800万袋になると予測されています。今の価格はポンドあたり2.70ドル近くで、6月以降の水準と比べて低くなっています。ドルが強いと、コーヒーの価格はふつう下がりやすくなります。2027年1月8日の終値が2026年12月4日の終値を上回れば、この予想は外れです。たとえば、ブラジルの天候や倉庫の在庫によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de prijs van arabicakoffie op 8 januari 2027 lager sluit dan op 4 december 2026.",
+     "why": "Over een maand gemeten daalde de koffieprijs in 52 van de 100 gevallen, bijna net zo willekeurig als kop of munt. In de officiële pakhuizen van de beurs ligt ongeveer 298.000 zakken koffie, de grootste voorraad in 4 maanden of langer. Er komen meer bonen uit Brazilië binnen. De Braziliaanse arabica-oogst wordt naar verwachting groter: op elke 100 zakken komen er ongeveer 35 bij, tot ongeveer 48 miljoen zakken. Koffie kost nu rond 2,70 dollar per Amerikaans pond, het laagste niveau sinds juni. Een sterke dollar drukt de koffieprijs meestal. We hebben het mis als koffie op 8 januari 2027 hoger sluit dan op 4 december 2026, bijvoorbeeld door het weer in Brazilië of de voorraden in de pakhuizen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що ціна кави арабіка 8 січня 2027 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "За місяць кава дешевшала у 52 випадках зі 100, тобто майже як при підкиданні монети. На офіційних складах біржі лежить близько 298 000 мішків кави, найбільше щонайменше за 4 місяці. Зерна з Бразилії надходить більше. Урожай арабіки в Бразилії, за прогнозом, зросте приблизно на 35 мішків на кожні 100 і сягне близько 48 мільйонів мішків. Кава зараз коштує близько 2,70 долара за фунт, найменше з червня. Сильний долар зазвичай тягне ціну кави вниз. Ми помилимося, якщо 8 січня 2027 року кава закриється дорожче, наприклад, через погоду в Бразилії або зміну запасів на складах."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月8日收盘时，咖啡（阿拉比卡）价格会低于2026年12月4日收盘时的水平。",
+     "why": "以一个月来看，咖啡价格100次里有52次是下跌的，和抛硬币差不多。交易所官方仓库里存有约29.8万袋咖啡，高于过去至少4个月的水平。从巴西运来的咖啡豆在增加。巴西的阿拉比卡咖啡预计增产，原来每收100袋，现在约多收35袋，总产量达到约4800万袋。目前咖啡价格接近每磅2.70美元，低于6月以来的水平。美元走强通常会压低咖啡价格。如果2027年1月8日咖啡收盘价更高，我们就猜错了，比如巴西的天气或仓库库存推高了价格。"
+    }
+   }
+  }
+ },
+ "SMI|up|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "c5e10caf7e4441d7ccb8fcbaad63dd866deaddfe7dc154c0db555e39733edb58",
+   "texts": {
+    "en": {
+     "statement": "Switzerland's main stock index (SMI) will close higher on December 31, 2026 than on December 4, 2026.",
+     "why": "On Friday, European investors moved money into drugmakers and food companies as protection from the AI sell-off. Those are the biggest parts of the Swiss index (think Nestle, Roche and Novartis). We expect that shift to last while doubts about AI remain. We are wrong if the SMI closes lower on December 31 than on December 4."
+    }
+   }
+  }
+ },
+ "TSX|up|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "4cb819e8cbf7be3c8bc7245874143a82494713f0eee41c21ce9ae0d0505e1766",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der kanadische Aktienmarkt am 31. Dezember 2026 höher steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "In Kanada sind im November rund 24.000 Arbeitsplätze hinzugekommen, mehr als erwartet. Der Leitindex TSX war vor dem Freitag 7 Handelstage in Folge gestiegen. Am Freitag gab er minimal nach, um 0,04 Punkte je 100 Punkte. In Kanadas Markt stecken KI-Technologiewerte ebenso wie Banken, Bergbau- und Energiekonzerne, sodass ihn die Bewegung der US-Technologieaktien nur zum Teil trifft; eine klare Richtung ergibt sich daraus nicht. Falsch liegen wir, wenn der Index am 31. Dezember 2026 bei rund 35.459 Punkten oder darunter schließt."
+    },
+    "en": {
+     "statement": "The Canadian stock market (S&P/TSX Composite) will close higher on December 31, 2026 than on December 4, 2026, when it closed near 35,459 points.",
+     "why": "Canada added about 24,000 jobs in November, more than expected. The TSX had just won seven sessions in a row before slipping only 0.04 in 100 on Friday. Canada's market holds few AI tech stocks and many banks, miners and energy firms, so it is shielded from the US tech sell-off. We are wrong if it closes below about 35,459 points on December 31."
+    },
+    "es": {
+     "statement": "Esperamos que la bolsa canadiense cierre el 31 de diciembre de 2026 por encima de su cierre del 4 de diciembre de 2026.",
+     "why": "El empleo en Canadá varió en unos 24.000 puestos en noviembre, un dato que, comparado con lo que se esperaba, empuja al alza. También apunta al alza la racha de 7 sesiones seguidas que llevaba el TSX, el índice de la bolsa canadiense, antes del viernes. Su movimiento del viernes, de 0,04 por cada 100, pesa a la baja. La composición del mercado canadiense, con tecnológicas ligadas a la inteligencia artificial, bancos, mineras y energéticas, y su exposición al movimiento de las tecnológicas de EE. UU. no inclinan la balanza. Nos equivocamos si el índice cierra el 31 de diciembre de 2026 por debajo de unos 35.459 puntos, lo que apuntaría a la baja."
+    },
+    "fr": {
+     "statement": "Selon nous, la Bourse canadienne sera plus haut le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Le Canada a gagné environ 24 000 emplois en novembre, plus que prévu. Avant vendredi, l'indice de la Bourse de Toronto, le TSX, avait monté 7 séances de suite. Vendredi, il a cédé 0,04 pour 100. Le marché canadien réunit des valeurs technologiques liées à l'IA, des banques, des sociétés minières et des groupes d'énergie, et il est donc exposé au mouvement de la technologie américaine. Nous aurons tort si l'indice clôture au-dessous d'environ 35 459 points le 31 décembre 2026."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che la borsa canadese chiuda il 31 dicembre 2026 più in alto rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "A novembre i posti di lavoro in Canada sono aumentati di circa 24.000, più del previsto. Fino a giovedì l'indice TSX era salito per 7 sedute di fila. Venerdì è sceso appena, di 0,04 su 100. La borsa canadese comprende titoli tecnologici legati all'intelligenza artificiale, banche, società minerarie e dell'energia, e risente in parte dei movimenti dei tecnologici americani: questa composizione, da sola, non indica una direzione. Ci sbagliamo se il 31 dicembre 2026 l'indice chiude sotto circa 35.459 punti."
+    },
+    "ja": {
+     "statement": "カナダの株式市場(トロント総合指数)の2026年12月31日の終値は、2026年12月4日の終値より高くなると私たちは予想しています。",
+     "why": "カナダの11月の雇用者数は約2.4万人増え、予想を上回りました。トロント総合指数は、金曜日の前まで7営業日続けて上がっていました。金曜日は0.04%(100につき0.04の割合)下がりました。カナダの市場はAI関連のハイテク株、銀行、鉱山、エネルギーの会社などで成り立ち、米国のハイテク株の動きの影響も受けますが、この構成自体は上げ下げどちらの材料とも見ていません。2026年12月31日の終値が約35,459ポイントを下回れば、この予想は外れです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Canadese beurs op 31 december 2026 hoger sluit dan op 4 december 2026.",
+     "why": "In november kwamen er in Canada ongeveer 24.000 banen bij, meer dan verwacht. De Canadese beursindex TSX steeg vóór vrijdag 7 handelsdagen op rij. Vrijdag daalde de index licht, met 0,04 punt op elke 100 punten. De Canadese beurs bestaat uit AI- en techaandelen, banken, mijnbouwers en energiebedrijven; die mix, en hoe gevoelig die is voor de beweging van Amerikaanse techaandelen, wijst geen duidelijke kant op. We hebben het mis als de index op 31 december 2026 lager sluit dan ongeveer 35.459 punten."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що канадський фондовий ринок (індекс TSX) 31 грудня 2026 року закриється вище, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У листопаді робочих місць у Канаді побільшало приблизно на 24 000, і це краще, ніж очікували. До п’ятниці TSX зростав 7 торгових днів поспіль. У п’ятницю він трохи знизився: втратив 0,04 долара з кожних 100. На канадському ринку є і технологічні компанії, пов’язані зі штучним інтелектом, і банки, і видобувні та енергетичні компанії, тож рух американських технологічних акцій його теж зачіпає; сам цей склад напряму не задає. Ми помилимося, якщо 31 грудня 2026 року індекс закриється нижче приблизно 35 459 пунктів."
+    }
+   }
+  }
+ },
+ "UKX|up|2026-12-18|news": {
+  "ledger": {
+   "en_hash": "2061c56c6ea7a544f818c04a295be76fd42d76a3b942277ae56e8680fae4734a",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der FTSE 100 am 18. Dezember 2026 höher steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Der FTSE 100 ist am Freitag in die Nähe seines Rekordstands gestiegen. Anleger schichten von Technologieaktien in Pharma-, Energie- und Konsumgüterkonzerne um, die einen großen Teil des Index ausmachen, und das stützt ihn. Für den 17. Dezember 2026 wird allgemein eine Zinserhöhung der Bank of England erwartet. Den Markt dürfte diese Entscheidung kaum überraschen, deshalb rechnen wir von dieser Seite mit keinem Ausschlag nach oben oder unten. Falsch liegen wir, wenn der Index am 18. Dezember 2026 bei rund 10.976 Punkten oder darunter schließt."
+    },
+    "en": {
+     "statement": "Britain's FTSE 100 stock index will close higher on December 18, 2026, the day after the Bank of England decision, than on December 4, 2026, when it closed near 10,976 points.",
+     "why": "The FTSE 100 hit a record on Friday. Investors are moving from tech into drugmakers, energy and household-goods companies, which make up much of this index. A rate rise by the Bank of England, Britain's central bank, on December 17 is widely expected, so it should not shock the market. We are wrong if the index closes below about 10,976 points on December 18."
+    },
+    "es": {
+     "statement": "Esperamos que el FTSE 100 cierre el 18 de diciembre de 2026 por encima de su cierre del 4 de diciembre de 2026.",
+     "why": "El nivel del FTSE 100 el viernes, comparado con su récord, apunta al alza. También empuja al alza el cambio de los inversores entre las tecnológicas y las farmacéuticas, las energéticas y las empresas de productos para el hogar, que pesan mucho en el índice. El movimiento de tipos que casi todos esperan del Banco de Inglaterra el 17 de diciembre de 2026 empuja igualmente al alza. Lo que esa decisión pueda sorprender al mercado no inclina la balanza. Nos equivocamos si el índice cierra el 18 de diciembre de 2026 por debajo de unos 10.976 puntos, lo que apuntaría a la baja."
+    },
+    "fr": {
+     "statement": "Selon nous, le FTSE 100 sera plus haut le 18 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Vendredi, le FTSE 100 est monté au niveau de son record. Les investisseurs délaissent la technologie au profit des laboratoires pharmaceutiques, de l'énergie et des produits ménagers, des secteurs qui pèsent lourd dans l'indice, ce qui le fait monter. La plupart des observateurs s'attendent à ce que la Banque d'Angleterre relève son taux le 17 décembre 2026. Reste à savoir à quel point cette décision peut surprendre le marché. Nous aurons tort si l'indice clôture au-dessous d'environ 10 976 points le 18 décembre 2026."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il FTSE 100, l'indice della borsa di Londra, chiuda il 18 dicembre 2026 più in alto rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Venerdì il FTSE 100 era in alto, su livelli da record. Gli investitori si stanno spostando dai titoli tecnologici verso le aziende farmaceutiche, dell'energia e dei prodotti per la casa, che pesano molto nell'indice: questo lo spinge verso l'alto. Il 17 dicembre 2026 quasi tutti si aspettano che la Banca d'Inghilterra alzi i tassi. La decisione non dovrebbe quindi sorprendere il mercato, né in un senso né nell'altro. Ci sbagliamo se il 18 dicembre 2026 l'indice chiude sotto circa 10.976 punti, cioè meno di 10.976 punti su cui si basa il confronto."
+    },
+    "ja": {
+     "statement": "英国の株価指数FTSE 100の2026年12月18日の終値は、2026年12月4日の終値より高くなると私たちは予想しています。",
+     "why": "金曜日のFTSE 100は、過去の最高値と比べても高い水準にありました。投資家のお金はハイテク株から、この指数の多くを占める製薬、エネルギー、日用品の会社へ移っていて、指数を押し上げる材料です。英国の中央銀行であるイングランド銀行は、2026年12月17日に金利を引き上げると広く予想されています。そのため、この決定に市場が驚くことはあまりなく、上げ下げどちらの材料とも見ていません。2026年12月18日の終値が約10,976ポイントを下回れば、この予想は外れです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de FTSE 100 op 18 december 2026 hoger sluit dan op 4 december 2026.",
+     "why": "De FTSE 100 kwam vrijdag boven zijn eerdere record uit. Beleggers stappen over van techaandelen naar makers van medicijnen, energiebedrijven en producenten van huishoudelijke artikelen; die vormen een groot deel van de index, dus dat duwt hem omhoog. Vrijwel iedereen rekent erop dat de Bank of England op 17 december 2026 de rente verhoogt. Dat besluit zou de markt niet moeten verrassen en geeft daarom geen richting. We hebben het mis als de index op 18 december 2026 lager sluit dan ongeveer 10.976 punten."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що британський індекс FTSE 100 18 грудня 2026 року закриється вище, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У п’ятницю FTSE 100 піднявся до рекордних висот. Інвестори переходять з акцій технологічних компаній до виробників ліків, енергетичних компаній і виробників товарів для дому, а вони становлять значну частину індексу, тож це його підтримує. Майже всі чекають, що 17 грудня 2026 року Банк Англії підвищить ставку. Несподіванкою для ринку це рішення стати не має, тому напряму воно не задає. Ми помилимося, якщо 18 грудня 2026 року індекс закриється нижче приблизно 10 976 пунктів."
+    }
+   }
+  }
+ },
+ "UNG|down|2026-12-31|news": {
+  "front": {
+   "en_hash": "12218e33ad029654ec6fd5fa97726f84012091129ec88abdc0ddc050aef7311b",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Erdgaspreis, gemessen am Fonds UNG, am 31. Dezember 2026 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Für den Mittleren Westen und den Nordosten der USA sagen die Prognosen bis zum 18. Dezember 2026 Temperaturen über dem Normalwert voraus. Die Haushalte dürften deshalb weniger Gas zum Heizen verbrauchen. In den US-Speichern liegt mehr Gas als im Durchschnitt der vergangenen 5 Jahre. Am Freitag sind die Terminkontrakte auf Erdgas auf etwa 3,6 Dollar je Wärmeeinheit gefallen. Falsch liegen wir, wenn der Fonds am Jahresende auf oder über seinem Schlussstand vom 4. Dezember 2026 steht, zum Beispiel weil es Ende Dezember kälter wird."
+    },
+    "en": {
+     "statement": "US natural gas prices (UNG fund) will be lower on December 31, 2026 than at the December 4, 2026 close.",
+     "why": "Weather forecasters expect warmer than normal weather in the US Midwest and Northeast through December 18, so homes will burn less gas for heat. US gas in storage is already above its average of the last five years. Gas futures fell to about 3.6 dollars per unit of heat on Friday. We are wrong if the fund ends the year higher, for example if a strong cold spell arrives in late December."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del gas natural en EE. UU., medido por el fondo UNG, cierre el 31 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "La previsión de temperaturas respecto a lo normal en el Medio Oeste y el noreste de EE. UU. hasta el 18 de diciembre de 2026 empuja al alza. La cantidad de gas que quemarán los hogares para calentarse pesa a la baja. El gas almacenado en EE. UU., comparado con su media de los últimos 5 años, apunta al alza. El movimiento del viernes en los futuros del gas, hasta unos 3,6 dólares por unidad de calor, empuja a la baja. Nos equivocamos si a fin de año el fondo está por encima de su nivel del 4 de diciembre de 2026, por ejemplo, si el tiempo de finales de diciembre lo empuja al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le prix du gaz naturel aux États-Unis sera plus bas le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Dans le Midwest et le Nord-Est des États-Unis, la météo prévoit des températures supérieures à la normale jusqu'au 18 décembre 2026. Les ménages brûleront donc moins de gaz pour se chauffer. Les stocks de gaz américains dépassent leur moyenne des 5 dernières années. Vendredi, les contrats à terme sur le gaz ont baissé, à environ 3,6 dollars par unité de chaleur. Nous aurons tort si le fonds qui suit ce marché, UNG, termine l'année plus haut, par exemple en raison de la météo de la fin de décembre."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il prezzo del gas naturale negli Stati Uniti sia più basso il 31 dicembre 2026 rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Fino al 18 dicembre 2026 le previsioni indicano temperature sopra la norma nel Midwest e nel Nord-est degli Stati Uniti. Le famiglie consumeranno quindi meno gas per riscaldarsi. Le scorte americane di gas sono sopra la media degli ultimi 5 anni. Venerdì i future sul gas, cioè i contratti per comprarlo o venderlo a una data futura, sono scesi a circa 3,6 dollari per unità di calore. Ci sbagliamo se a fine anno il fondo che usiamo per seguire il prezzo del gas è più in alto, per esempio a causa del tempo di fine dicembre."
+    },
+    "ja": {
+     "statement": "米国の天然ガス価格(天然ガス価格に連動をめざす上場投信UNG)は、2026年12月31日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "米国の中西部と北東部では、2026年12月18日まで気温が平年より高くなると予報されています。そのため、家庭が暖房に使うガスの量は減りそうです。米国のガスの在庫は、過去5年の平均を上回っています。金曜日の天然ガス先物は、熱量の単位あたり約3.6ドルまで下がりました。2026年12月31日のUNGの価格が2026年12月4日の終値を上回れば、この予想は外れです。たとえば、12月下旬の天候によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse aardgasprijs, gemeten met het fonds UNG, op 31 december 2026 lager staat dan bij het slot van 4 december 2026.",
+     "why": "Tot en met 18 december 2026 wordt het in het Midwesten en het noordoosten van de VS naar verwachting warmer dan normaal. Huishoudens verstoken daardoor minder gas voor de verwarming. De Amerikaanse gasvoorraad ligt hoger dan het gemiddelde van de afgelopen 5 jaar. Gasfutures, contracten voor latere levering, daalden vrijdag tot ongeveer 3,6 dollar per warmte-eenheid. We hebben het mis als het fonds op 31 december 2026 hoger staat dan op 4 december 2026, bijvoorbeeld door het weer eind december."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що ціна природного газу в США (фонд UNG) 31 грудня 2026 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "До 18 грудня 2026 року на Середньому Заході та північному сході США прогнозують погоду, теплішу за норму. Тож на опалення домівок піде менше газу. Запаси газу в сховищах США вищі за середні за останні 5 років. У п’ятницю ф’ючерси на газ подешевшали приблизно до 3,6 долара за одиницю тепла. Ми помилимося, якщо наприкінці року фонд коштуватиме дорожче, наприклад, через погоду в останні тижні грудня."
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "12218e33ad029654ec6fd5fa97726f84012091129ec88abdc0ddc050aef7311b",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Erdgaspreis, gemessen am Fonds UNG, am 31. Dezember 2026 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Für den Mittleren Westen und den Nordosten der USA sagen die Prognosen bis zum 18. Dezember 2026 Temperaturen über dem Normalwert voraus. Die Haushalte dürften deshalb weniger Gas zum Heizen verbrauchen. In den US-Speichern liegt mehr Gas als im Durchschnitt der vergangenen 5 Jahre. Am Freitag sind die Terminkontrakte auf Erdgas auf etwa 3,6 Dollar je Wärmeeinheit gefallen. Falsch liegen wir, wenn der Fonds am Jahresende auf oder über seinem Schlussstand vom 4. Dezember 2026 steht, zum Beispiel weil es Ende Dezember kälter wird."
+    },
+    "en": {
+     "statement": "US natural gas prices (UNG fund) will be lower on December 31, 2026 than at the December 4, 2026 close.",
+     "why": "Weather forecasters expect warmer than normal weather in the US Midwest and Northeast through December 18, so homes will burn less gas for heat. US gas in storage is already above its average of the last five years. Gas futures fell to about 3.6 dollars per unit of heat on Friday. We are wrong if the fund ends the year higher, for example if a strong cold spell arrives in late December."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del gas natural en EE. UU., medido por el fondo UNG, cierre el 31 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "La previsión de temperaturas respecto a lo normal en el Medio Oeste y el noreste de EE. UU. hasta el 18 de diciembre de 2026 empuja al alza. La cantidad de gas que quemarán los hogares para calentarse pesa a la baja. El gas almacenado en EE. UU., comparado con su media de los últimos 5 años, apunta al alza. El movimiento del viernes en los futuros del gas, hasta unos 3,6 dólares por unidad de calor, empuja a la baja. Nos equivocamos si a fin de año el fondo está por encima de su nivel del 4 de diciembre de 2026, por ejemplo, si el tiempo de finales de diciembre lo empuja al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le prix du gaz naturel aux États-Unis sera plus bas le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Dans le Midwest et le Nord-Est des États-Unis, la météo prévoit des températures supérieures à la normale jusqu'au 18 décembre 2026. Les ménages brûleront donc moins de gaz pour se chauffer. Les stocks de gaz américains dépassent leur moyenne des 5 dernières années. Vendredi, les contrats à terme sur le gaz ont baissé, à environ 3,6 dollars par unité de chaleur. Nous aurons tort si le fonds qui suit ce marché, UNG, termine l'année plus haut, par exemple en raison de la météo de la fin de décembre."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il prezzo del gas naturale negli Stati Uniti sia più basso il 31 dicembre 2026 rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Fino al 18 dicembre 2026 le previsioni indicano temperature sopra la norma nel Midwest e nel Nord-est degli Stati Uniti. Le famiglie consumeranno quindi meno gas per riscaldarsi. Le scorte americane di gas sono sopra la media degli ultimi 5 anni. Venerdì i future sul gas, cioè i contratti per comprarlo o venderlo a una data futura, sono scesi a circa 3,6 dollari per unità di calore. Ci sbagliamo se a fine anno il fondo che usiamo per seguire il prezzo del gas è più in alto, per esempio a causa del tempo di fine dicembre."
+    },
+    "ja": {
+     "statement": "米国の天然ガス価格(天然ガス価格に連動をめざす上場投信UNG)は、2026年12月31日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "米国の中西部と北東部では、2026年12月18日まで気温が平年より高くなると予報されています。そのため、家庭が暖房に使うガスの量は減りそうです。米国のガスの在庫は、過去5年の平均を上回っています。金曜日の天然ガス先物は、熱量の単位あたり約3.6ドルまで下がりました。2026年12月31日のUNGの価格が2026年12月4日の終値を上回れば、この予想は外れです。たとえば、12月下旬の天候によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse aardgasprijs, gemeten met het fonds UNG, op 31 december 2026 lager staat dan bij het slot van 4 december 2026.",
+     "why": "Tot en met 18 december 2026 wordt het in het Midwesten en het noordoosten van de VS naar verwachting warmer dan normaal. Huishoudens verstoken daardoor minder gas voor de verwarming. De Amerikaanse gasvoorraad ligt hoger dan het gemiddelde van de afgelopen 5 jaar. Gasfutures, contracten voor latere levering, daalden vrijdag tot ongeveer 3,6 dollar per warmte-eenheid. We hebben het mis als het fonds op 31 december 2026 hoger staat dan op 4 december 2026, bijvoorbeeld door het weer eind december."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що ціна природного газу в США (фонд UNG) 31 грудня 2026 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "До 18 грудня 2026 року на Середньому Заході та північному сході США прогнозують погоду, теплішу за норму. Тож на опалення домівок піде менше газу. Запаси газу в сховищах США вищі за середні за останні 5 років. У п’ятницю ф’ючерси на газ подешевшали приблизно до 3,6 долара за одиницю тепла. Ми помилимося, якщо наприкінці року фонд коштуватиме дорожче, наприклад, через погоду в останні тижні грудня."
+    }
+   }
+  }
+ },
+ "USDJPY|down|2027-02-26|news": {
+  "front": {
+   "en_hash": "bfa577e40f8a81ce8ccb5fce17034f3051500aaa202fabc08cb296d5ebb2e39a",
+   "texts": {
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on February 26, 2027 than at the December 4, 2026 close, when it bought about 160 yen.",
+     "why": "The Bank of Japan has strongly hinted that it will raise its interest rate on December 18. Japan and the US also held talks on the weak yen, and some analysts think the US would accept Japan buying yen to support it. Weak US jobs figures may also slow Fed rate rises. All of this should help the yen. We are wrong if one dollar buys more than about 160 yen on February 26, 2027."
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "bfa577e40f8a81ce8ccb5fce17034f3051500aaa202fabc08cb296d5ebb2e39a",
+   "texts": {
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on February 26, 2027 than at the December 4, 2026 close, when it bought about 160 yen.",
+     "why": "The Bank of Japan has strongly hinted that it will raise its interest rate on December 18. Japan and the US also held talks on the weak yen, and some analysts think the US would accept Japan buying yen to support it. Weak US jobs figures may also slow Fed rate rises. All of this should help the yen. We are wrong if one dollar buys more than about 160 yen on February 26, 2027."
+    }
+   }
+  }
+ },
+ "UST10Y / ZN|down|2027-03-31|news": {
+  "front": {
+   "en_hash": "321856df2ba29d0e1528757220cf7c4910bdc5f951106ca3a2554e570bf662bd",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Rendite 10-jähriger US-Staatsanleihen, also der Zins, den der US-Staat für so lange geliehenes Geld zahlt, am 31. März 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "In den USA ist die Zahl der Arbeitsplätze im November um 6.000 gesunken. Erwartet worden war ein Plus von rund 90.000 Stellen. Zudem wurden die Zahlen für die Vormonate um 78.000 Stellen nach unten korrigiert. Nach den Arbeitsmarktdaten fiel die Rendite auf etwa 5,04 Dollar Zinsen im Jahr je 100 Dollar Kredit. Wir erwarten, dass die Unternehmen nach dem Zinsentscheid im Dezember langsamer einstellen. Im Dezember dürfte die US-Notenbank Fed den Leitzins zwar noch anheben. Danach sollten aber weniger weitere Zinserhöhungen nötig sein. Bis zum Frühjahr rechnen wir deshalb mit sinkenden langfristigen Kreditkosten. Falsch liegen wir, wenn die Rendite am 31. März 2027 bei etwa 5,04 Dollar im Jahr je 100 Dollar oder darüber liegt, zum Beispiel wegen der Inflation."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 10 years will be lower on March 31, 2027 than at the December 4, 2026 close, near 5.04 in 100 a year.",
+     "why": "US employers cut 6,000 jobs in November, when about 90,000 new jobs were expected, and earlier months were revised down by 78,000 jobs. That pushed the 10-year rate down to about 5.04 in 100. We think hiring will keep slowing after the expected December rate rise, so fewer further rises will be needed. That would let long-term borrowing costs ease by spring. We are wrong if the rate is above about 5.04 in 100 a year on March 31, 2027, for example because inflation speeds up again."
+    },
+    "es": {
+     "statement": "Esperamos que el interés que paga el Gobierno de EE. UU. por pedir dinero prestado a 10 años esté el 31 de marzo de 2027 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El empleo en EE. UU. varió en 6.000 puestos en noviembre, un dato que empuja el interés a la baja. Se esperaban unos 90.000 empleos nuevos, una previsión que apuntaba al alza. La revisión de los datos de meses anteriores, de 78.000 empleos, empuja a la baja. Tras conocerse las cifras de empleo, el interés a 10 años se movió hasta unos 5,04 por cada 100, también a la baja. El ritmo de contratación que esperamos después de la decisión de tipos de diciembre pesa en el mismo sentido, a la baja. En cambio, el movimiento de tipos que se espera de la Fed, el banco central de EE. UU., en diciembre empuja al alza. La cantidad de movimientos de la Fed que harán falta después apunta a la baja. También va a la baja el camino que esperamos para el coste de los préstamos a largo plazo de aquí a la primavera. Nos equivocamos si el 31 de marzo de 2027 el interés está por encima de unos 5,04 por cada 100 al año, por ejemplo, porque la inflación lo empuje al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le taux auquel l'État américain emprunte à 10 ans sera plus bas le 31 mars 2027 qu'à la clôture du 4 décembre 2026.",
+     "why": "Les États-Unis ont perdu 6 000 emplois en novembre. On attendait au contraire une hausse d'environ 90 000 emplois. Les chiffres des mois précédents ont aussi été révisés en baisse, de 78 000 emplois. Après cette publication, le taux à 10 ans a reculé à environ 5,04 pour 100. Nous nous attendons à ce que les embauches ralentissent après la décision de décembre sur les taux. Nous pensons que la banque centrale américaine, la Fed, relèvera son taux en décembre. Mais elle devrait ensuite avoir besoin de moins de hausses. Le coût des emprunts à long terme devrait donc baisser d'ici au printemps. Nous aurons tort si ce taux dépasse environ 5,04 pour 100 par an le 31 mars 2027, par exemple à cause de l'inflation."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'interesse pagato dal governo degli Stati Uniti per prendere in prestito denaro a 10 anni sia più basso il 31 marzo 2027 rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "A novembre gli Stati Uniti hanno perso 6.000 posti di lavoro. Ci si aspettava invece un aumento di circa 90.000 posti. Anche i dati dei mesi precedenti sono stati rivisti al ribasso, di 78.000 posti. Dopo questi dati il tasso a 10 anni è sceso a circa 5,04 su 100. Ci aspettiamo che le assunzioni rallentino dopo la decisione sui tassi di dicembre. A dicembre la Fed, la banca centrale americana, dovrebbe alzare i tassi. In seguito, però, dovrebbero servire meno rialzi. Per questo ci aspettiamo che il costo dei prestiti a lungo termine scenda entro la primavera. Ci sbagliamo se il 31 marzo 2027 il tasso è sopra circa 5,04 su 100 l'anno, per esempio a causa dell'inflazione."
+    },
+    "ja": {
+     "statement": "米国の10年国債利回り(米国政府が10年間お金を借りるときの金利)は、2027年3月31日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "米国の11月の雇用者数は6,000人減りました。事前には約9万人増えると見込まれていました。それ以前の月の雇用者数も、合わせて7.8万人分、下方修正されました。雇用統計の発表後、10年国債利回りは約5.04%(100ドル借りると利息が年に約5.04ドル)まで下がりました。12月の金利決定の後、企業の採用ペースは鈍るとみています。米国の中央銀行にあたるFRBは、12月に金利を引き上げると予想しています。ただ、その後に必要となる追加の利上げは少なくなるとみています。長期の借り入れ金利は、春にかけて下がっていくと予想しています。2027年3月31日の利回りが年約5.04%を上回れば、この予想は外れです。たとえば、物価の上昇が原因でそうなることがあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 10 jaar geld te lenen op 31 maart 2027 lager staat dan bij het slot van 4 december 2026.",
+     "why": "In november daalde het aantal banen in de VS met 6.000. Er was juist een stijging verwacht, met ongeveer 90.000 nieuwe banen. Ook de banencijfers over eerdere maanden zijn verlaagd, met 78.000 banen. Na die cijfers daalde de 10-jaarsrente tot ongeveer 5,04 dollar per jaar op elke 100 geleende dollars. Wij verwachten dat bedrijven na het rentebesluit van december minder snel mensen aannemen. De Amerikaanse centrale bank, de Fed, verhoogt de rente in december naar verwachting nog wel. Daarna zijn er volgens ons minder verdere verhogingen nodig. Tegen het voorjaar zien wij de kosten van langlopende leningen dalen. We hebben het mis als de rente op 31 maart 2027 hoger staat dan ongeveer 5,04 dollar per jaar op elke 100 dollar, bijvoorbeeld door inflatie."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що дохідність 10-річних держоблігацій США, тобто відсоток, під який уряд позичає гроші на 10 років, 31 березня 2027 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У листопаді кількість робочих місць у США зменшилася на 6 000. Натомість очікували, що їх побільшає приблизно на 90 000. Дані за попередні місяці теж переглянули вниз, на 78 000 робочих місць. Після цих цифр 10-річна ставка знизилася приблизно до 5,04 долара на рік за кожні 100 позичених. Ми очікуємо, що після грудневого рішення щодо ставки компанії найматимуть повільніше. У грудні ФРС, центробанк США, на нашу думку, ставку підвищить. Проте подальших підвищень знадобиться менше. Тому до весни довгострокові позики, як ми очікуємо, подешевшають. Ми помилимося, якщо 31 березня 2027 року ставка буде вищою приблизно за 5,04 долара на рік за кожні 100, наприклад, через інфляцію."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日收盘时，美国10年期国债收益率（美国政府借钱10年要付的利率）会低于2026年12月4日收盘时的水平。",
+     "why": "11月美国就业岗位减少了6000个。此前市场预期的是增加约9万个。前几个月的就业数字也被下调了7.8万个。就业数据公布后，10年期利率降到每借100美元一年约付5.04美元利息。我们预计，12月的利率决定之后，企业招人会放慢。我们预计美联储12月会加息。但在那之后，需要再加息的次数会减少。我们预计，到春天时长期借款成本会下降。如果2027年3月31日这一利率高于每100美元一年约5.04美元，我们就猜错了，比如通胀把它推高。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "321856df2ba29d0e1528757220cf7c4910bdc5f951106ca3a2554e570bf662bd",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Rendite 10-jähriger US-Staatsanleihen, also der Zins, den der US-Staat für so lange geliehenes Geld zahlt, am 31. März 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "In den USA ist die Zahl der Arbeitsplätze im November um 6.000 gesunken. Erwartet worden war ein Plus von rund 90.000 Stellen. Zudem wurden die Zahlen für die Vormonate um 78.000 Stellen nach unten korrigiert. Nach den Arbeitsmarktdaten fiel die Rendite auf etwa 5,04 Dollar Zinsen im Jahr je 100 Dollar Kredit. Wir erwarten, dass die Unternehmen nach dem Zinsentscheid im Dezember langsamer einstellen. Im Dezember dürfte die US-Notenbank Fed den Leitzins zwar noch anheben. Danach sollten aber weniger weitere Zinserhöhungen nötig sein. Bis zum Frühjahr rechnen wir deshalb mit sinkenden langfristigen Kreditkosten. Falsch liegen wir, wenn die Rendite am 31. März 2027 bei etwa 5,04 Dollar im Jahr je 100 Dollar oder darüber liegt, zum Beispiel wegen der Inflation."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 10 years will be lower on March 31, 2027 than at the December 4, 2026 close, near 5.04 in 100 a year.",
+     "why": "US employers cut 6,000 jobs in November, when about 90,000 new jobs were expected, and earlier months were revised down by 78,000 jobs. That pushed the 10-year rate down to about 5.04 in 100. We think hiring will keep slowing after the expected December rate rise, so fewer further rises will be needed. That would let long-term borrowing costs ease by spring. We are wrong if the rate is above about 5.04 in 100 a year on March 31, 2027, for example because inflation speeds up again."
+    },
+    "es": {
+     "statement": "Esperamos que el interés que paga el Gobierno de EE. UU. por pedir dinero prestado a 10 años esté el 31 de marzo de 2027 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El empleo en EE. UU. varió en 6.000 puestos en noviembre, un dato que empuja el interés a la baja. Se esperaban unos 90.000 empleos nuevos, una previsión que apuntaba al alza. La revisión de los datos de meses anteriores, de 78.000 empleos, empuja a la baja. Tras conocerse las cifras de empleo, el interés a 10 años se movió hasta unos 5,04 por cada 100, también a la baja. El ritmo de contratación que esperamos después de la decisión de tipos de diciembre pesa en el mismo sentido, a la baja. En cambio, el movimiento de tipos que se espera de la Fed, el banco central de EE. UU., en diciembre empuja al alza. La cantidad de movimientos de la Fed que harán falta después apunta a la baja. También va a la baja el camino que esperamos para el coste de los préstamos a largo plazo de aquí a la primavera. Nos equivocamos si el 31 de marzo de 2027 el interés está por encima de unos 5,04 por cada 100 al año, por ejemplo, porque la inflación lo empuje al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le taux auquel l'État américain emprunte à 10 ans sera plus bas le 31 mars 2027 qu'à la clôture du 4 décembre 2026.",
+     "why": "Les États-Unis ont perdu 6 000 emplois en novembre. On attendait au contraire une hausse d'environ 90 000 emplois. Les chiffres des mois précédents ont aussi été révisés en baisse, de 78 000 emplois. Après cette publication, le taux à 10 ans a reculé à environ 5,04 pour 100. Nous nous attendons à ce que les embauches ralentissent après la décision de décembre sur les taux. Nous pensons que la banque centrale américaine, la Fed, relèvera son taux en décembre. Mais elle devrait ensuite avoir besoin de moins de hausses. Le coût des emprunts à long terme devrait donc baisser d'ici au printemps. Nous aurons tort si ce taux dépasse environ 5,04 pour 100 par an le 31 mars 2027, par exemple à cause de l'inflation."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'interesse pagato dal governo degli Stati Uniti per prendere in prestito denaro a 10 anni sia più basso il 31 marzo 2027 rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "A novembre gli Stati Uniti hanno perso 6.000 posti di lavoro. Ci si aspettava invece un aumento di circa 90.000 posti. Anche i dati dei mesi precedenti sono stati rivisti al ribasso, di 78.000 posti. Dopo questi dati il tasso a 10 anni è sceso a circa 5,04 su 100. Ci aspettiamo che le assunzioni rallentino dopo la decisione sui tassi di dicembre. A dicembre la Fed, la banca centrale americana, dovrebbe alzare i tassi. In seguito, però, dovrebbero servire meno rialzi. Per questo ci aspettiamo che il costo dei prestiti a lungo termine scenda entro la primavera. Ci sbagliamo se il 31 marzo 2027 il tasso è sopra circa 5,04 su 100 l'anno, per esempio a causa dell'inflazione."
+    },
+    "ja": {
+     "statement": "米国の10年国債利回り(米国政府が10年間お金を借りるときの金利)は、2027年3月31日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "米国の11月の雇用者数は6,000人減りました。事前には約9万人増えると見込まれていました。それ以前の月の雇用者数も、合わせて7.8万人分、下方修正されました。雇用統計の発表後、10年国債利回りは約5.04%(100ドル借りると利息が年に約5.04ドル)まで下がりました。12月の金利決定の後、企業の採用ペースは鈍るとみています。米国の中央銀行にあたるFRBは、12月に金利を引き上げると予想しています。ただ、その後に必要となる追加の利上げは少なくなるとみています。長期の借り入れ金利は、春にかけて下がっていくと予想しています。2027年3月31日の利回りが年約5.04%を上回れば、この予想は外れです。たとえば、物価の上昇が原因でそうなることがあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 10 jaar geld te lenen op 31 maart 2027 lager staat dan bij het slot van 4 december 2026.",
+     "why": "In november daalde het aantal banen in de VS met 6.000. Er was juist een stijging verwacht, met ongeveer 90.000 nieuwe banen. Ook de banencijfers over eerdere maanden zijn verlaagd, met 78.000 banen. Na die cijfers daalde de 10-jaarsrente tot ongeveer 5,04 dollar per jaar op elke 100 geleende dollars. Wij verwachten dat bedrijven na het rentebesluit van december minder snel mensen aannemen. De Amerikaanse centrale bank, de Fed, verhoogt de rente in december naar verwachting nog wel. Daarna zijn er volgens ons minder verdere verhogingen nodig. Tegen het voorjaar zien wij de kosten van langlopende leningen dalen. We hebben het mis als de rente op 31 maart 2027 hoger staat dan ongeveer 5,04 dollar per jaar op elke 100 dollar, bijvoorbeeld door inflatie."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що дохідність 10-річних держоблігацій США, тобто відсоток, під який уряд позичає гроші на 10 років, 31 березня 2027 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У листопаді кількість робочих місць у США зменшилася на 6 000. Натомість очікували, що їх побільшає приблизно на 90 000. Дані за попередні місяці теж переглянули вниз, на 78 000 робочих місць. Після цих цифр 10-річна ставка знизилася приблизно до 5,04 долара на рік за кожні 100 позичених. Ми очікуємо, що після грудневого рішення щодо ставки компанії найматимуть повільніше. У грудні ФРС, центробанк США, на нашу думку, ставку підвищить. Проте подальших підвищень знадобиться менше. Тому до весни довгострокові позики, як ми очікуємо, подешевшають. Ми помилимося, якщо 31 березня 2027 року ставка буде вищою приблизно за 5,04 долара на рік за кожні 100, наприклад, через інфляцію."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日收盘时，美国10年期国债收益率（美国政府借钱10年要付的利率）会低于2026年12月4日收盘时的水平。",
+     "why": "11月美国就业岗位减少了6000个。此前市场预期的是增加约9万个。前几个月的就业数字也被下调了7.8万个。就业数据公布后，10年期利率降到每借100美元一年约付5.04美元利息。我们预计，12月的利率决定之后，企业招人会放慢。我们预计美联储12月会加息。但在那之后，需要再加息的次数会减少。我们预计，到春天时长期借款成本会下降。如果2027年3月31日这一利率高于每100美元一年约5.04美元，我们就猜错了，比如通胀把它推高。"
+    }
+   }
+  }
+ },
+ "UST2Y / ZT|down|2027-01-29|news": {
+  "ledger": {
+   "en_hash": "bf3cc1ca7acfe8a41f46b00e89683c8592b64f5e5f56fccc8c28276d0a3268ee",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Rendite 2-jähriger US-Staatsanleihen, also der Zins, den der US-Staat für so lange geliehenes Geld zahlt, am 29. Januar 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Die Rendite 2-jähriger Anleihen hängt eng daran, was Anleger als Nächstes von der US-Notenbank Fed erwarten; das wirkt in beide Richtungen. Die US-Arbeitsmarktzahlen für November und die Vormonate sind schwach ausgefallen und sprechen für einen niedrigeren Zins. Auch der Kursrutsch bei KI-Aktien drückt auf die Zuversicht. Im Dezember dürfte die Fed den Leitzins noch anheben. Für die Zeit danach erwarten wir von ihr keinen Hinweis auf eine bestimmte Richtung. Bis Ende Januar sehen wir die Rendite unter dem Stand von etwa 4,8 Dollar Zinsen im Jahr je 100 Dollar Kredit. Falsch liegen wir, wenn sie am 29. Januar 2027 auf oder über dem Schlussstand vom 4. Dezember 2026 schließt, zum Beispiel nach dem Arbeitsmarktbericht für Dezember oder nach neuen Inflationszahlen."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 2 years will be lower on January 29, 2027 than at the December 4, 2026 close, just under 4.8 in 100 a year.",
+     "why": "The 2-year rate follows what investors expect the Fed to do next. November showed job losses and weaker earlier months, and the AI stock slump is hurting confidence. We expect the Fed to raise rates in December and then hint that it will stop. That should pull the 2-year rate below about 4.8 in 100 by late January. We are wrong if it closes higher on January 29, 2027, for example after a strong December jobs report or hot inflation figures."
+    },
+    "es": {
+     "statement": "Esperamos que el interés que paga el Gobierno de EE. UU. por pedir dinero prestado a 2 años cierre el 29 de enero de 2027 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El interés a 2 años está ligado a lo que los inversores esperan que haga la Fed, el banco central de EE. UU., en sus próximos pasos; ese vínculo, por sí solo, no empuja en ningún sentido. Las cifras de empleo de EE. UU. de noviembre y de los meses anteriores empujan a la baja. También pesa a la baja el efecto en la confianza del movimiento de las acciones de inteligencia artificial. El movimiento de tipos que se espera de la Fed en diciembre empuja al alza. La pista que esperamos que dé sobre lo que hará después de diciembre no inclina la balanza. Para finales de enero esperamos un interés a 2 años por debajo de unos 4,8 por cada 100, es decir, a la baja. Nos equivocamos si el 29 de enero de 2027 cierra más alto que el 4 de diciembre de 2026, por ejemplo, si el informe de empleo de diciembre o los datos de inflación lo empujan al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le taux auquel l'État américain emprunte à 2 ans sera plus bas le 29 janvier 2027 qu'à la clôture du 4 décembre 2026.",
+     "why": "Le taux à 2 ans dépend de ce que les investisseurs attendent de la banque centrale américaine, la Fed. Les chiffres de l'emploi américain ont baissé, pour novembre comme pour les mois précédents. Le recul des actions liées à l'IA entame la confiance. Nous nous attendons à ce que la Fed relève son taux en décembre. Elle devrait aussi donner une indication sur ce qu'elle fera ensuite. Nous pensons que le taux à 2 ans sera inférieur à environ 4,8 pour 100 à la fin de janvier. Nous aurons tort s'il clôture plus haut le 29 janvier 2027, par exemple après le rapport sur l'emploi de décembre ou les chiffres de l'inflation."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'interesse pagato dal governo degli Stati Uniti per prendere in prestito denaro a 2 anni sia più basso il 29 gennaio 2027 rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Il tasso a 2 anni segue ciò che gli investitori si aspettano dalle prossime mosse della Fed, la banca centrale americana: questo legame, da solo, non indica una direzione. I dati sul lavoro negli Stati Uniti sono stati deboli, sia per novembre sia per i mesi precedenti, rivisti al ribasso. Il calo dei titoli legati all'intelligenza artificiale ha ridotto la fiducia. A dicembre ci aspettiamo che la Fed alzi i tassi. Non ci aspettiamo invece che si sbilanci su cosa farà dopo dicembre, né in un senso né nell'altro. A fine gennaio il tasso a 2 anni dovrebbe quindi trovarsi sotto circa 4,8 su 100. Ci sbagliamo se il 29 gennaio 2027 il tasso chiude più in alto, per esempio dopo i dati di dicembre sul lavoro o quelli sull'inflazione."
+    },
+    "ja": {
+     "statement": "米国の2年国債利回り(米国政府が2年間お金を借りるときの金利)は、2027年1月29日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "2年国債利回りは、米国の中央銀行にあたるFRBが次にどう動くかという投資家の予想に左右されますが、この結びつき自体は上げ下げどちらの材料でもありません。米国の雇用者数は、11月分もそれ以前の月の分も下向きでした。AI関連株の動きは、人々の心理を冷やしています。FRBは12月に金利を引き上げると予想しています。12月より後の動きについては、上げ下げどちらかを示すヒントは出ないとみています。2年国債利回りは、1月下旬までに約4.8%(100ドル借りると利息が年に約4.8ドル)を下回ると予想しています。2027年1月29日の終値が2026年12月4日の終値を上回れば、この予想は外れです。たとえば、12月分の雇用統計や物価の統計が出た後に、そうなることがあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 2 jaar geld te lenen op 29 januari 2027 lager staat dan bij het slot van 4 december 2026.",
+     "why": "De 2-jaarsrente hangt sterk samen met wat beleggers verwachten van de volgende stappen van de Fed, de Amerikaanse centrale bank; dat verband wijst op zichzelf geen kant op. De Amerikaanse banencijfers over november en eerdere maanden vielen lager uit. De beweging van AI-aandelen drukt het vertrouwen. In december verhoogt de Fed de rente naar verwachting nog wel. Wat de Fed daarbij waarschijnlijk laat doorschemeren over de periode na december, geeft geen duidelijke richting. Eind januari verwachten wij de 2-jaarsrente onder ongeveer 4,8 dollar per jaar op elke 100 geleende dollars. We hebben het mis als de 2-jaarsrente op 29 januari 2027 hoger sluit dan op 4 december 2026, bijvoorbeeld na het banenrapport over december of nieuwe inflatiecijfers."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що дохідність 2-річних держоблігацій США, тобто відсоток, під який уряд позичає гроші на 2 роки, 29 січня 2027 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "2-річна ставка тісно пов’язана з тим, яких кроків інвестори чекають від ФРС, центробанку США; сам цей зв’язок напряму не задає. Дані про робочі місця в США за листопад і попередні місяці виявилися слабкими. Рух акцій компаній, пов’язаних зі штучним інтелектом, підточив упевненість. У грудні ФРС, як ми очікуємо, ставку підвищить. Чекаємо й натяку на те, що вона робитиме після грудня, але в який бік він підштовхне ставку, не кажемо. Наприкінці січня 2-річна ставка, на нашу думку, буде нижчою приблизно за 4,8 долара на рік за кожні 100 позичених. Ми помилимося, якщо на закритті 29 січня 2027 року вона виявиться вищою, наприклад, після грудневого звіту про робочі місця або даних про інфляцію."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月29日收盘时，美国2年期国债收益率（美国政府借钱2年要付的利率）会低于2026年12月4日收盘时的水平。",
+     "why": "2年期利率跟着投资者对美联储下一步的预期走，这种联系本身不指向升或降。美国11月的就业岗位减少，前几个月的数字也被下调。AI股票的波动打击了信心。我们预计美联储12月会加息。至于12月之后怎么做，我们预计美联储给出的暗示不会偏向哪一边。我们预计，到1月下旬，2年期利率会低于每借100美元一年约付4.8美元利息的水平。如果2027年1月29日收盘时这一利率反而更高，我们就猜错了，比如12月的就业报告或通胀数据公布后利率上升。"
+    }
+   }
+  }
+ },
+ "UST5Y / ZF|down|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "86ea75e7deaccda2a3ba85892a6f41efa370c6ebf683b0ff51788ad3e55e6ca0",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Rendite 5-jähriger US-Staatsanleihen, also der Zins, den der US-Staat für so lange geliehenes Geld zahlt, am 31. Dezember 2026 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Anleger sehen die Chance, dass die US-Notenbank Fed am 9. Dezember 2026 den Leitzins anhebt, bei etwa 93 von 100. Dieser Schritt dürfte in den Kursen schon weitgehend enthalten sein, deshalb erwarten wir von ihm selbst keine klare Richtung. Die Zahl der Arbeitsplätze in den USA ist überraschend gesunken. Die Fed könnte daher für 2027 weniger weitere Zinserhöhungen in Aussicht stellen. Rechnen Anleger mit weniger Zinsschritten, sinkt die Rendite 5-jähriger Anleihen in der Regel. Falsch liegen wir, wenn sie am Jahresende auf oder über ihrem Schlussstand vom 4. Dezember 2026 liegt, zum Beispiel weil die Fed für Anfang 2027 höhere Zinsen signalisiert."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 5 years will be lower on December 31, 2026 than at the December 4, 2026 close.",
+     "why": "Investors already expect a Fed rate rise on December 9, with odds of about 93 in 100. So that rise is mostly already in the price. The surprise drop in jobs gives the Fed a reason to sound careful about raising rates again in 2027. When investors expect fewer future rises, the 5-year rate usually falls. We are wrong if the 5-year rate ends the year above its December 4 close, for example if the Fed signals more rises early in 2027."
+    },
+    "es": {
+     "statement": "Esperamos que el interés que paga el Gobierno de EE. UU. por pedir dinero prestado a 5 años esté el 31 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "Los inversores dan unas 93 probabilidades de cada 100 a que la Fed, el banco central de EE. UU., mueva los tipos el 9 de diciembre de 2026, y eso empuja al alza. Hasta qué punto ese movimiento ya está recogido en el precio no inclina la balanza. La sorpresa en los datos de empleo de EE. UU. empuja a la baja. También apunta a la baja lo que la Fed pueda decir sobre nuevos movimientos de tipos en 2027. La forma en que suele reaccionar el interés a 5 años cuando los inversores cambian de idea sobre los próximos pasos de la Fed pesa igualmente a la baja. Nos equivocamos si a fin de año este interés está por encima de su cierre del 4 de diciembre de 2026, por ejemplo, si las señales de la Fed para comienzos de 2027 lo empujan al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le taux auquel l'État américain emprunte à 5 ans sera plus bas le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Les investisseurs estiment à environ 93 sur 100 les chances que la banque centrale américaine, la Fed, relève son taux le 9 décembre 2026. Reste à savoir dans quelle mesure les prix tiennent déjà compte de cette hausse. L'emploi américain a reculé, ce qui a surpris. La Fed pourrait laisser entendre qu'elle relèvera moins ses taux en 2027. Or le taux à 5 ans baisse d'ordinaire quand les investisseurs s'attendent à moins de hausses de la Fed. Nous aurons tort si le taux à 5 ans termine l'année au-dessus de sa clôture du 4 décembre 2026, par exemple si la Fed annonce d'autres hausses pour le début de 2027."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'interesse pagato dal governo degli Stati Uniti per prendere in prestito denaro a 5 anni sia più basso il 31 dicembre 2026 rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Gli investitori danno circa 93 probabilità su 100 a un rialzo dei tassi da parte della Fed, la banca centrale americana, il 9 dicembre 2026. Questo rialzo è già in buona parte compreso nei prezzi, quindi di per sé non spinge il tasso né su né giù. I posti di lavoro negli Stati Uniti sono calati a sorpresa. La Fed potrebbe far capire che nel 2027 ci saranno meno rialzi. Quando gli investitori si aspettano meno rialzi in futuro, il tasso a 5 anni di solito scende. Ci sbagliamo se a fine anno il tasso a 5 anni è sopra la chiusura del 4 dicembre 2026, per esempio se la Fed segnala altri rialzi per l'inizio del 2027."
+    },
+    "ja": {
+     "statement": "米国の5年国債利回り(米国政府が5年間お金を借りるときの金利)は、2026年12月31日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "米国の中央銀行にあたるFRBが2026年12月9日に金利を引き上げる確率を、投資家は約93%(100のうち93ほど)とみています。この12月の利上げが今の金利にどこまで織り込まれているかは、上げ下げどちらの材料とも見ていません。米国の雇用者数は予想外に減りました。FRBは、2027年の追加利上げについて控えめな言い方をする可能性があります。投資家が今後の利上げは少なくなると見方を変えると、5年国債利回りはふつう下がります。2026年12月31日の5年国債利回りが2026年12月4日の終値を上回れば、この予想は外れです。たとえば、2027年の初めに向けてFRBがどんな合図を出すかによっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 5 jaar geld te lenen op 31 december 2026 lager staat dan bij het slot van 4 december 2026.",
+     "why": "Beleggers schatten de kans dat de Amerikaanse centrale bank, de Fed, op 9 december 2026 de rente verhoogt op ongeveer 93 op 100. In hoeverre die stap al in de huidige 5-jaarsrente is verwerkt, geeft voor ons geen richting aan. Het aantal banen in de VS daalde onverwacht, en dat wijst op een lagere rente. De Fed kan bovendien laten doorschemeren dat er in 2027 minder verdere verhogingen komen. Als beleggers minder verhogingen van de Fed gaan verwachten, daalt de 5-jaarsrente meestal mee. We hebben het mis als de 5-jaarsrente op 31 december 2026 hoger staat dan bij het slot van 4 december 2026, bijvoorbeeld door signalen van de Fed over begin 2027."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що дохідність 5-річних держоблігацій США, тобто відсоток, під який уряд позичає гроші на 5 років, 31 грудня 2026 року буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Інвестори оцінюють шанси на те, що ФРС, центробанк США, підвищить ставку 9 грудня 2026 року, приблизно у 93 зі 100. Це грудневе підвищення ринок уже враховує в цінах, тож саме собою воно напряму не задає. Кількість робочих місць у США несподівано зменшилася. ФРС може дати зрозуміти, що у 2027 році підвищень буде менше. Коли інвестори починають чекати від ФРС меншого, 5-річна ставка зазвичай знижується. Ми помилимося, якщо наприкінці року 5-річна ставка буде вищою, ніж на закритті 4 грудня 2026 року, наприклад, через сигнали ФРС щодо початку 2027 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日收盘时，美国5年期国债收益率（美国政府借钱5年要付的利率）会低于2026年12月4日收盘时的水平。",
+     "why": "投资者认为美联储很可能在2026年12月9日加息，如果满分是100，这种可能性约为93。12月的加息有多少已经反映在价格里，这一点本身不指向升或降。美国就业岗位意外减少。谈到2027年是否继续加息时，美联储的口气可能会放软。投资者调低对美联储今后加息的预期时，5年期利率通常也会跟着下降。如果年底时5年期利率高于2026年12月4日的收盘水平，我们就猜错了，比如美联储放出2027年初继续加息的信号。"
+    }
+   }
+  }
+ },
+ "VIX|down|2026-12-31|news": {
+  "front": {
+   "en_hash": "f83d5e859067f91fa323a27d01539e23699049695a1877df9cb2505f22e90879",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der VIX, das Angstbarometer der Börse, am 31. Dezember 2026 niedriger steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Der VIX zeigt, auf wie starke Schwankungen am US-Aktienmarkt sich Anleger einstellen; eine Richtung gibt das noch nicht vor. Am Freitag ist er nach dem Kursrutsch bei KI-Aktien und dem Arbeitsmarktbericht gestiegen. Die Sitzung der US-Notenbank Fed, der Bericht von Nvidia und die Entscheidung der Bank of Japan fallen alle noch in die Zeit vor dem Jahresende, was für sich genommen weder für einen höheren noch für einen niedrigeren Stand spricht. Über die Feiertage wird gewöhnlich weniger gehandelt, und das drückt den VIX meist nach unten. Falsch liegen wir, wenn er am 31. Dezember 2026 auf oder über dem Stand vom 4. Dezember 2026 schließt, zum Beispiel wegen der Untersuchung bei Nvidia oder wegen Angriffen auf Schiffe im Golf."
+    },
+    "en": {
+     "statement": "The stock market's fear gauge (VIX) will be lower on December 31, 2026 than at its December 4, 2026 close.",
+     "why": "The fear gauge measures how big a swing in US stocks traders are bracing for. It went up on Friday after the AI sell-off and the weak jobs report. By year end, the Fed meeting, the Nvidia filing and the Bank of Japan decision will be behind us. Trading usually quietens over the holidays, so we expect the gauge to settle lower. We are wrong if it closes higher on December 31 than on December 4, for example if the Nvidia inquiry widens or attacks on ships in the Gulf escalate."
+    },
+    "es": {
+     "statement": "Esperamos que el VIX, el índice del miedo de la bolsa, cierre el 31 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El índice del miedo mide el tamaño de los vaivenes para los que se preparan los inversores en la bolsa de EE. UU.; eso no apunta en ningún sentido. Su movimiento del viernes, tras el de las acciones de inteligencia artificial y el informe de empleo, empuja al alza. Las fechas de la reunión de la Fed, el banco central de EE. UU., del informe de Nvidia y de la decisión del Banco de Japón respecto al fin de año no inclinan la balanza. La actividad habitual del mercado durante las fiestas suele pesar a la baja en el índice. Nos equivocamos si el 31 de diciembre de 2026 cierra por encima del nivel del 4 de diciembre de 2026, por ejemplo, si la investigación sobre Nvidia o los ataques a barcos en el Golfo lo empujan al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, l'indice de la peur de la Bourse américaine, le VIX, sera plus bas le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Cet indice mesure l'ampleur des variations auxquelles les investisseurs se préparent pour les actions américaines. Il a monté vendredi, après le mouvement des actions liées à l'IA et le rapport sur l'emploi. Le calendrier compte aussi : il faut situer par rapport à la fin de l'année la réunion de la banque centrale américaine, le rapport de Nvidia et la décision de la Banque du Japon. Pendant les fêtes, les échanges ralentissent d'ordinaire, ce qui fait baisser l'indice. Nous aurons tort s'il clôture plus haut le 31 décembre 2026 que le 4 décembre 2026, par exemple à cause de l'enquête sur Nvidia ou d'attaques contre des navires dans le Golfe."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'indice della paura della borsa americana, il VIX, chiuda il 31 dicembre 2026 più in basso rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "L'indice della paura misura quanto ampie sono le oscillazioni delle azioni americane a cui gli operatori si preparano: di per sé non dice se le azioni saliranno o scenderanno. Venerdì è salito, dopo il calo dei titoli dell'intelligenza artificiale e i dati sul lavoro. La riunione della Fed, i documenti di Nvidia e la decisione della Banca del Giappone arrivano prima della fine dell'anno: il calendario, da solo, non indica una direzione. Durante le feste gli scambi di solito rallentano e questo tende a far scendere l'indice. Ci sbagliamo se il 31 dicembre 2026 l'indice chiude sopra il livello del 4 dicembre 2026, per esempio a causa dell'indagine su Nvidia o di attacchi alle navi nel Golfo."
+    },
+    "ja": {
+     "statement": "株式市場の「恐怖指数」と呼ばれるVIX指数は、2026年12月31日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "恐怖指数は、市場の参加者が米国株のどれくらい大きな値動きに身構えているかを表すもので、それ自体は上げ下げどちらの材料でもありません。金曜日は、AI関連株の動きと雇用統計を受けて、この指数が上がりました。米国の中央銀行にあたるFRBの会合、エヌビディアの書類提出、日銀の金融政策の決定が年末に対してどの時期にあたるかは、上げ下げどちらの材料とも見ていません。年末の休暇の時期はふつう取引が少なくなり、指数は下がりやすくなります。2026年12月31日の終値が2026年12月4日の終値を上回れば、この予想は外れです。たとえば、エヌビディアの調査や湾岸地域での船舶への攻撃の行方によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de VIX, de angstmeter van de beurs, op 31 december 2026 lager sluit dan op 4 december 2026.",
+     "why": "De angstmeter laat zien op hoe grote schommelingen van Amerikaanse aandelen handelaren zich voorbereiden; dat zegt op zichzelf niets over de richting. Vrijdag steeg de meter, na de beweging van AI-aandelen en het banenrapport. Hoe de vergadering van de Fed (de Amerikaanse centrale bank), het verslag van Nvidia en het besluit van de Japanse centrale bank vallen ten opzichte van het jaareinde, wijst geen kant op. Rond de feestdagen wordt er meestal minder gehandeld, en dat duwt de meter doorgaans omlaag. We hebben het mis als de angstmeter op 31 december 2026 hoger sluit dan op 4 december 2026, bijvoorbeeld door het onderzoek rond Nvidia of aanvallen op schepen in de Golf."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що «індекс страху» VIX 31 грудня 2026 року закриється нижче, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Цей індекс показує, до яких коливань акцій США готуються трейдери; сам собою він не каже, куди піде ринок. У п’ятницю, після руху акцій компаній, пов’язаних зі штучним інтелектом, і звіту про робочі місця, він зріс. Засідання ФРС, звіт Nvidia та рішення Банку Японії припадають на час до кінця року; їхні дати напряму не задають. У святкові дні торгівля зазвичай затихає, і це тягне індекс униз. Ми помилимося, якщо 31 грудня 2026 року він закриється вище, ніж 4 грудня 2026 року, наприклад, через перевірку Nvidia або напади на судна в Перській затоці."
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "f83d5e859067f91fa323a27d01539e23699049695a1877df9cb2505f22e90879",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der VIX, das Angstbarometer der Börse, am 31. Dezember 2026 niedriger steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Der VIX zeigt, auf wie starke Schwankungen am US-Aktienmarkt sich Anleger einstellen; eine Richtung gibt das noch nicht vor. Am Freitag ist er nach dem Kursrutsch bei KI-Aktien und dem Arbeitsmarktbericht gestiegen. Die Sitzung der US-Notenbank Fed, der Bericht von Nvidia und die Entscheidung der Bank of Japan fallen alle noch in die Zeit vor dem Jahresende, was für sich genommen weder für einen höheren noch für einen niedrigeren Stand spricht. Über die Feiertage wird gewöhnlich weniger gehandelt, und das drückt den VIX meist nach unten. Falsch liegen wir, wenn er am 31. Dezember 2026 auf oder über dem Stand vom 4. Dezember 2026 schließt, zum Beispiel wegen der Untersuchung bei Nvidia oder wegen Angriffen auf Schiffe im Golf."
+    },
+    "en": {
+     "statement": "The stock market's fear gauge (VIX) will be lower on December 31, 2026 than at its December 4, 2026 close.",
+     "why": "The fear gauge measures how big a swing in US stocks traders are bracing for. It went up on Friday after the AI sell-off and the weak jobs report. By year end, the Fed meeting, the Nvidia filing and the Bank of Japan decision will be behind us. Trading usually quietens over the holidays, so we expect the gauge to settle lower. We are wrong if it closes higher on December 31 than on December 4, for example if the Nvidia inquiry widens or attacks on ships in the Gulf escalate."
+    },
+    "es": {
+     "statement": "Esperamos que el VIX, el índice del miedo de la bolsa, cierre el 31 de diciembre de 2026 por debajo de su cierre del 4 de diciembre de 2026.",
+     "why": "El índice del miedo mide el tamaño de los vaivenes para los que se preparan los inversores en la bolsa de EE. UU.; eso no apunta en ningún sentido. Su movimiento del viernes, tras el de las acciones de inteligencia artificial y el informe de empleo, empuja al alza. Las fechas de la reunión de la Fed, el banco central de EE. UU., del informe de Nvidia y de la decisión del Banco de Japón respecto al fin de año no inclinan la balanza. La actividad habitual del mercado durante las fiestas suele pesar a la baja en el índice. Nos equivocamos si el 31 de diciembre de 2026 cierra por encima del nivel del 4 de diciembre de 2026, por ejemplo, si la investigación sobre Nvidia o los ataques a barcos en el Golfo lo empujan al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, l'indice de la peur de la Bourse américaine, le VIX, sera plus bas le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Cet indice mesure l'ampleur des variations auxquelles les investisseurs se préparent pour les actions américaines. Il a monté vendredi, après le mouvement des actions liées à l'IA et le rapport sur l'emploi. Le calendrier compte aussi : il faut situer par rapport à la fin de l'année la réunion de la banque centrale américaine, le rapport de Nvidia et la décision de la Banque du Japon. Pendant les fêtes, les échanges ralentissent d'ordinaire, ce qui fait baisser l'indice. Nous aurons tort s'il clôture plus haut le 31 décembre 2026 que le 4 décembre 2026, par exemple à cause de l'enquête sur Nvidia ou d'attaques contre des navires dans le Golfe."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'indice della paura della borsa americana, il VIX, chiuda il 31 dicembre 2026 più in basso rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "L'indice della paura misura quanto ampie sono le oscillazioni delle azioni americane a cui gli operatori si preparano: di per sé non dice se le azioni saliranno o scenderanno. Venerdì è salito, dopo il calo dei titoli dell'intelligenza artificiale e i dati sul lavoro. La riunione della Fed, i documenti di Nvidia e la decisione della Banca del Giappone arrivano prima della fine dell'anno: il calendario, da solo, non indica una direzione. Durante le feste gli scambi di solito rallentano e questo tende a far scendere l'indice. Ci sbagliamo se il 31 dicembre 2026 l'indice chiude sopra il livello del 4 dicembre 2026, per esempio a causa dell'indagine su Nvidia o di attacchi alle navi nel Golfo."
+    },
+    "ja": {
+     "statement": "株式市場の「恐怖指数」と呼ばれるVIX指数は、2026年12月31日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "恐怖指数は、市場の参加者が米国株のどれくらい大きな値動きに身構えているかを表すもので、それ自体は上げ下げどちらの材料でもありません。金曜日は、AI関連株の動きと雇用統計を受けて、この指数が上がりました。米国の中央銀行にあたるFRBの会合、エヌビディアの書類提出、日銀の金融政策の決定が年末に対してどの時期にあたるかは、上げ下げどちらの材料とも見ていません。年末の休暇の時期はふつう取引が少なくなり、指数は下がりやすくなります。2026年12月31日の終値が2026年12月4日の終値を上回れば、この予想は外れです。たとえば、エヌビディアの調査や湾岸地域での船舶への攻撃の行方によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de VIX, de angstmeter van de beurs, op 31 december 2026 lager sluit dan op 4 december 2026.",
+     "why": "De angstmeter laat zien op hoe grote schommelingen van Amerikaanse aandelen handelaren zich voorbereiden; dat zegt op zichzelf niets over de richting. Vrijdag steeg de meter, na de beweging van AI-aandelen en het banenrapport. Hoe de vergadering van de Fed (de Amerikaanse centrale bank), het verslag van Nvidia en het besluit van de Japanse centrale bank vallen ten opzichte van het jaareinde, wijst geen kant op. Rond de feestdagen wordt er meestal minder gehandeld, en dat duwt de meter doorgaans omlaag. We hebben het mis als de angstmeter op 31 december 2026 hoger sluit dan op 4 december 2026, bijvoorbeeld door het onderzoek rond Nvidia of aanvallen op schepen in de Golf."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що «індекс страху» VIX 31 грудня 2026 року закриється нижче, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Цей індекс показує, до яких коливань акцій США готуються трейдери; сам собою він не каже, куди піде ринок. У п’ятницю, після руху акцій компаній, пов’язаних зі штучним інтелектом, і звіту про робочі місця, він зріс. Засідання ФРС, звіт Nvidia та рішення Банку Японії припадають на час до кінця року; їхні дати напряму не задають. У святкові дні торгівля зазвичай затихає, і це тягне індекс униз. Ми помилимося, якщо 31 грудня 2026 року він закриється вище, ніж 4 грудня 2026 року, наприклад, через перевірку Nvidia або напади на судна в Перській затоці."
+    }
+   }
+  }
+ },
+ "XLE|down|2027-02-26|oil": {
+  "ledger": {
+   "en_hash": "feda4e914582bb7a1592fe9a8166f33ad7bd3863c2b5b3846948245c20c3ab6a",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Energiekonzerne am 26. Februar 2027 niedriger stehen als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Wir rechnen damit, dass die Aktien der US-Energiekonzerne bis Ende Februar nachgeben. Damit stellen wir uns gegen die übliche Richtung: Über ein Quartal hinweg ist der Energiefonds XLE nur in 41 von 100 Fällen gefallen. Vom 23.11.2026 bis zum 2.12.2026 stieg er von 59,87 Dollar auf 63,64 Dollar. Der Preis für Brent-Öl ist in denselben Tagen dagegen gesunken. Die Gewinne der Ölkonzerne hängen am Ölpreis, deshalb dürften die Aktien ihm nach unten folgen. Saudi-Arabien senkt seine Preise, um Käufer zu gewinnen. Zugleich spricht das Land von sinkenden Gewinnen bei der Herstellung von Kraftstoffen. Das dürfte die Jahresergebnisse belasten, die die Konzerne ab Ende Januar vorlegen. Falsch liegen wir, wenn XLE am 26.2.2027 auf oder über dem Stand vom 4.12.2026 schließt, zum Beispiel weil Kämpfe am Golf den Brent-Preis über 100 Dollar treiben oder der gesamte Aktienmarkt steigt."
+    },
+    "en": {
+     "statement": "On 2027-02-26, the US energy company stock fund XLE will close below where it closed on 2026-12-04.",
+     "why": "We expect US energy company shares to slip by late February. Over a quarter, XLE fell only 41 in 100 times (base rate), so we are betting against its usual rise. From 11-23 to 12-02, XLE climbed from 59.87 dollars to 63.64 dollars while Brent fell. Oil company profits follow oil, so we expect the shares to catch down. Saudi Arabia is cutting prices to win buyers, and it says profits from making fuels are slumping. That should weigh on the yearly results these companies report from late January. This guess is wrong if XLE closes above its 2026-12-04 level on 2027-02-26. That could happen if the Gulf fighting pushes Brent back above 100 dollars or if the whole stock market surges."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones de las energéticas de EE. UU. cierren el 26 de febrero de 2027 por debajo de su nivel del 4 de diciembre de 2026.",
+     "why": "El camino que esperamos para las acciones de las energéticas estadounidenses hasta finales de febrero va a la baja. En el plazo de un trimestre, el XLE, el fondo que sigue a estas acciones, se movió en el sentido de nuestra apuesta 41 de cada 100 veces; ese dato, comparado con su dirección habitual, lo contamos a la baja. Del 23/11/2026 al 2/12/2026, el XLE pasó de 59,87 a 63,64 dólares, lo que empuja al alza. El movimiento del petróleo Brent en esos mismos días pesa a la baja. Las ganancias de las petroleras están ligadas al petróleo y esperamos que sus acciones lo sigan, también a la baja. Los precios con los que Arabia Saudí busca ganar compradores empujan a la baja. Lo que dice ese país sobre las ganancias de fabricar combustibles apunta igualmente a la baja. El efecto que esperamos en los resultados anuales que estas empresas publican desde finales de enero también pesa a la baja. Nos habremos equivocado si el XLE cierra el 26/2/2027 por encima de su nivel del 4/12/2026, por ejemplo, si lo empujan al alza los combates en el Golfo y un Brent por encima de 100 dólares, o el conjunto de la bolsa."
+    },
+    "fr": {
+     "statement": "Selon nous, les actions américaines du secteur de l'énergie seront plus bas le 26 février 2027 qu'à la clôture du 4 décembre 2026.",
+     "why": "Nous nous attendons à ce que les actions américaines de l'énergie baissent d'ici à la fin de février. Sur un trimestre, XLE, le fonds qui les regroupe, a baissé 41 fois sur 100 : la baisse que nous prévoyons est donc moins fréquente que la hausse. Du 23/11/2026 au 2/12/2026, XLE est monté de 59,87 à 63,64 dollars. Pendant ces mêmes jours, le Brent, le pétrole de référence, a baissé. Les bénéfices des compagnies pétrolières dépendent du pétrole, et nous pensons que leurs actions le suivront à la baisse. L'Arabie saoudite réduit ses prix pour attirer des acheteurs. Elle indique aussi que la fabrication de carburants rapporte moins. Tout cela devrait peser sur les résultats annuels que ces entreprises publieront à partir de la fin de janvier. Nous aurons tort si XLE clôture le 26 février 2027 au-dessus de son niveau du 4 décembre 2026, par exemple si les combats dans le Golfe poussent le Brent au-dessus de 100 dollars, ou si toute la Bourse monte."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni delle società energetiche americane chiudano il 26 febbraio 2027 più in basso rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Ci aspettiamo che le azioni delle società energetiche americane scendano entro fine febbraio. In passato, nell'arco di un trimestre, l'XLE, il fondo che le raccoglie, è sceso 41 volte su 100: la nostra ipotesi di ribasso va quindi contro la sua direzione abituale. Tra il 23/11/2026 e il 2/12/2026 l'XLE è salito da 59,87 dollari a 63,64 dollari, mentre negli stessi giorni il prezzo del petrolio Brent è sceso. Gli utili delle società petrolifere dipendono dal petrolio, perciò ci aspettiamo che le azioni lo seguano al ribasso. L'Arabia Saudita ha abbassato i prezzi per attirare compratori e segnala che i guadagni sulla produzione di carburanti sono in calo. Tutto questo dovrebbe pesare sui risultati annuali che queste società pubblicano da fine gennaio. La nostra ipotesi sarà sbagliata se il 26 febbraio 2027 l'XLE chiuderà sopra il livello del 4 dicembre 2026, per esempio se i combattimenti nel Golfo spingeranno il Brent sopra i 100 dollari o se salirà tutta la borsa."
+    },
+    "ja": {
+     "statement": "米国のエネルギー会社の株(エネルギー株の上場投信XLE)は、2027年2月26日の終値が2026年12月4日の終値より低くなると私たちは予想しています。",
+     "why": "米国のエネルギー会社の株は、2月下旬にかけて下がるとみています。過去の同じくらいの長さの期間を見ると、XLEはふだん上がることのほうが多いものの、100回中41回は私たちの予想どおりに下がっており、この実績は下げの材料として数えています。XLEは11/23から12/2にかけて(いずれも2026年)、59.87ドルから63.64ドルへ上がりました。同じ期間に、原油の代表的な指標であるブレント原油は下がりました。石油会社の利益は原油価格に左右されるため、株価も原油を追って下がると予想しています。サウジアラビアは、買い手を引きつけるために販売価格を下げています。同国は、燃料をつくる事業の利益が減っているとも説明しています。こうしたことは、各社が1月下旬から発表する年間の決算を押し下げるとみています。2027年2月26日のXLEの終値が2026年12月4日の終値を上回れば、この予想は外れです。たとえば、湾岸地域の戦闘でブレント原油が100ドルを超えたり、株式市場全体が上がったりすれば、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat aandelen van Amerikaanse energiebedrijven op 26 februari 2027 lager sluiten dan op 4 december 2026.",
+     "why": "Wij denken dat Amerikaanse energieaandelen tot eind februari dalen. XLE, het fonds dat deze aandelen volgt, gaat over een kwartaal meestal omhoog, maar in 41 van de 100 gevallen daalde het, en die daling verwachten wij nu ook. Tussen 23/11/2026 en 2/12/2026 steeg XLE nog van 59,87 naar 63,64 dollar. De prijs van Brentolie daalde in diezelfde dagen juist. De winst van oliebedrijven hangt samen met de olieprijs, en wij verwachten dat de aandelen die omlaag volgen. Saudi-Arabië verlaagt zijn prijzen om kopers te winnen. Het land zegt ook dat de winst op het maken van brandstoffen daalt. Wij verwachten dat dit de jaarcijfers drukt die deze bedrijven vanaf eind januari publiceren. We hebben het mis als XLE op 26 februari 2027 hoger sluit dan op 4 december 2026, bijvoorbeeld als Brentolie door gevechten in de Golf boven 100 dollar komt of als de hele beurs stijgt."
+    }
+   }
+  }
+ },
+ "XLU|up|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "a4af708387babd7c2897ca5db1345e5809911c25847a86b6862ee2025b69bd92",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Strom- und Wasserversorger am 31. Dezember 2026 höher stehen als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Anleger, die aus KI-Aktien aussteigen, suchen beständige Geschäfte wie die der Strom- und Wasserversorger, und das erhöht die Nachfrage nach diesen Aktien. Die langfristigen US-Zinsen sind nach dem Arbeitsmarktbericht gesunken. Den Versorgern hilft das, denn sie arbeiten mit viel geliehenem Geld, und ihre Dividenden werden im Vergleich zu Zinsen attraktiver. Falsch liegen wir, wenn der Fonds XLU am 31. Dezember 2026 auf oder unter dem Stand vom 4. Dezember 2026 schließt, zum Beispiel weil Anleger den Strombedarf der KI und den Ausbau der Versorger für Rechenzentren skeptischer sehen."
+    },
+    "en": {
+     "statement": "US power and water company stocks (XLU fund) will close higher on December 31, 2026 than on December 4, 2026.",
+     "why": "Investors leaving AI stocks are looking for steady businesses, and power and water companies are a classic choice. Long-term US borrowing rates also fell after the weak jobs report, which helps these companies because they borrow heavily and pay steady dividends. We are wrong if the fund closes lower on December 31 than on December 4, for example if fears about AI power demand hit the many utilities building for data centres."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones de las compañías de electricidad y agua de EE. UU. cierren el 31 de diciembre de 2026 por encima de su cierre del 4 de diciembre de 2026.",
+     "why": "Los inversores que salen de las acciones de inteligencia artificial buscan negocios estables, como las compañías de electricidad y agua, y eso empuja al alza. El movimiento de los tipos de interés a largo plazo en EE. UU. tras el informe de empleo pesa a la baja. El efecto de los tipos en estas empresas, por sus deudas y los dividendos que pagan, apunta al alza. Nos equivocamos si el fondo que las agrupa cierra el 31 de diciembre de 2026 por debajo de su nivel del 4 de diciembre de 2026, por ejemplo, si lo empujan a la baja las opiniones sobre la electricidad que necesitará la inteligencia artificial y sobre lo que estas compañías construyen para los centros de datos."
+    },
+    "fr": {
+     "statement": "Selon nous, les actions américaines des services d'électricité et d'eau seront plus haut le 31 décembre 2026 qu'à la clôture du 4 décembre 2026.",
+     "why": "Les investisseurs qui quittent les actions liées à l'IA achètent davantage d'entreprises à l'activité régulière, comme les fournisseurs d'électricité et d'eau. Les taux d'emprunt américains à long terme ont baissé après le rapport sur l'emploi. Cette baisse aide ces entreprises, qui empruntent et versent des dividendes. Nous aurons tort si le fonds qui les regroupe, XLU, clôture plus bas le 31 décembre 2026 que le 4 décembre 2026, par exemple si les investisseurs doutent des besoins en électricité de l'IA et des installations que ces entreprises construisent pour les centres de données."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni delle società americane dell'elettricità e dell'acqua chiudano il 31 dicembre 2026 più in alto rispetto alla chiusura del 4 dicembre 2026.",
+     "why": "Gli investitori che lasciano i titoli dell'intelligenza artificiale cercano di più le attività stabili, come le società dell'elettricità e dell'acqua. Dopo i dati sul lavoro, i tassi a lungo termine negli Stati Uniti sono scesi. Tassi più bassi spingono verso l'alto queste società, che prendono molto denaro in prestito e pagano dividendi, cioè una parte degli utili distribuita agli azionisti. Ci sbagliamo se il 31 dicembre 2026 il fondo che le raccoglie chiude sotto il livello del 4 dicembre 2026, per esempio se cambiano le attese sull'elettricità richiesta dall'intelligenza artificiale e sugli impianti che queste società costruiscono per i centri dati."
+    },
+    "ja": {
+     "statement": "米国の電力・水道会社の株(公益株の上場投信XLU)は、2026年12月31日の終値が2026年12月4日の終値より高くなると私たちは予想しています。",
+     "why": "AI関連株から離れた投資家の間で、電力や水道のように事業が安定した会社の株を買う動きが強まっています。雇用統計の発表後、米国の長期金利は下がりました。こうした会社は借り入れをし、配当も出しているため、金利の低下は株価を押し上げる材料になります。2026年12月31日のXLUの終値が2026年12月4日の終値を下回れば、この予想は外れです。たとえば、AI向けの電力需要や、データセンターのための電力会社などの設備づくりに対する見方によっては、そうなることもあります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat aandelen van Amerikaanse stroom- en waterbedrijven op 31 december 2026 hoger sluiten dan op 4 december 2026.",
+     "why": "Beleggers die uit AI-aandelen stappen, zoeken stabiele bedrijven zoals stroom- en waterbedrijven, en daardoor stijgt de vraag naar deze aandelen. De Amerikaanse langetermijnrente daalde na het banenrapport. Dat is gunstig voor deze bedrijven, omdat ze geld lenen en dividend uitkeren, en het helpt hun aandelen omhoog. We hebben het mis als het fonds dat deze aandelen volgt op 31 december 2026 lager sluit dan op 4 december 2026, bijvoorbeeld als beleggers anders gaan denken over de stroomvraag van AI en over wat nutsbedrijven bouwen voor datacenters."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції електроенергетичних і водопостачальних компаній США (фонд XLU) 31 грудня 2026 року закриються вище, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Інвестори, які виходять з акцій компаній, пов’язаних зі штучним інтелектом, дедалі охочіше купують стабільний бізнес, як-от постачальників електрики й води. Після звіту про робочі місця довгострокові ставки в США знизилися. Таким компаніям це на користь, адже вони беруть позики й платять дивіденди. Ми помилимося, якщо 31 грудня 2026 року фонд закриється нижче, ніж 4 грудня 2026 року, наприклад, якщо зміняться погляди на те, скільки електрики потребує штучний інтелект і скільки енергокомпанії будуватимуть для дата-центрів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日收盘时，美国电力和供水公司股票会高于2026年12月4日收盘时的水平。",
+     "why": "离开AI股票的投资者更想买电力、供水这类经营稳定的公司，需求在上升。就业报告公布后，美国长期借款利率下降。这些公司借款多，又派发股息，利率下降对它们的股价有推升作用。如果2026年12月31日这只基金的收盘价低于2026年12月4日的水平，我们就猜错了，比如市场不再那么看好AI的用电需求，以及电力公司为数据中心进行的建设。"
+    }
+   }
+  }
+ }
+}
