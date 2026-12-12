@@ -453,6 +453,51 @@ faults of the code that day found, its own verdicts left as measured:
   (SPY, UST10Y, UST2Y; "two" before the results' review counted them).
   The readers' different directions on two notes stand.
 
+
+*Amended 2026-12-12, after row 4a's results and before row 4b, by the owner*
+([why](../decisions.md#2026-12-12-step-96s-part-2-on-a-guess-loosened-twice-by-the-owner)):
+- **The language** a reader names passes when it is the text's language or that language's name
+  without its qualifier ("Chinese" for Simplified Chinese); any other fails, English included.
+- **A point's direction** fails only when the reader reads the opposite way (`up` against `down`)
+  or `missing`; `none` against a way, or a way against `none`, passes.
+- **Known gap of the second:** a text giving a direction to a point the extractor left without
+  one ("the split in OPEC+ pushes prices up") passes part 2; `extra` does not catch it, as the
+  point is among the notes. And a text in another Chinese script whose reader answers "Chinese"
+  passes the language. Accepted by the owner with the change.
+- **Re-judged on 4a's second day** (2026-12-05, from its saved forms, no new call): 2 of 18 guesses
+  held under the loosened part 2, against 12 as measured: BRN in all languages on "third", and XLE
+  in Chinese and Ukrainian on one point read the opposite way.
+- **4b's job** (`scripts/release-day.sh draft`): after the front page's proposal is copied in, the
+  step runs `fortuneteller languages --day <day>`, so its front pairs are the proposal's, and the
+  `langs/` file goes in the front pull request's one commit with `front.csv` (`open_pr` commits
+  every path in `files`). On either exit where the draft proposes no front pull request (the
+  proposal is the page as it stands; an earlier front pull request was added to), the file goes in
+  its own `langs-<day>` pull request, merged on passing checks as the guesses' is. A run that fails
+  is reported by a new `notice`, which opens the issue and pops up as `report` does but does not
+  exit, and the front pull request opens without the file. The draft's timeout
+  (`scripts/systemd/fortuneteller-draft.service`) goes from 40 to 60 minutes: the draft took 22
+  minutes on 2026-12-10, the guesses' checks included, and 4a's runs about 5. The installed units
+  are reloaded after the merge.
+- **The hash test** requires every ledger pair current, its `en_hash` and English the ledger's;
+  a front pair whose row the owner has since reworded or deleted stands, its own `en_hash` matching
+  its own English, as the page shows that card's English, marked: English never waits. The owner
+  may run `fortuneteller languages --day <day>` by hand after rewording, to rewrite it.
+- **The two evenings** are the first two after 4b's merge whose draft writes at least 12 guesses,
+  as 4a's days were chosen; an evening with fewer is run and recorded, not counted.
+- **End to end,** for each: `systemctl --user show fortuneteller-draft.service -p
+  ExecMainStartTimestamp,ExecMainStatus` read that evening shows the timer's start at 14:00 New
+  York and status 0; the front (or `langs-`) pull request's commit holds `langs/<day>.json`, made
+  before 18:00 New York; and the published page's `langs/<day>.json` is that file. The pull
+  requests are linked in Results.
+- **4b's bars:** each evening at most 36 calls, under 30 minutes for the `languages` run, and its
+  file committed before 18:00; part 1, the planted tests and the hash test passing; the nine
+  readers on each evening's History cards (History shows a published day's guesses, open ones
+  included; Today only open ones), unchanged from 4a, where they missed by one card.
+- **Expected outcome:** both evenings end to end within the calls and minutes; at most one guess
+  held back over the two (the re-judge above gave 2 on one day, so this may miss); the round bar,
+  at most one a language over both evenings, expected to miss, as 4a's every language but German
+  rewrote on both days.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -482,7 +527,7 @@ faults of the code that day found, its own verdicts left as measured:
 - Modify: `predicts.html` (render from catalogs; the bold before `:` taken from data, not the
   text); `stats.html`; `__main__.py` (`stated`, `basket_words`, `usda_lines`, `saying_lines`,
   `kind_rows`, `day_charts`, `write_days`, `write_stats` write facts and keys; new
-  `languages` command; `_guess`'s review); `scripts/release-day.sh` (draft and score);
+  `languages` command; `_guess`'s review); `scripts/release-day.sh` (draft and score); `scripts/systemd/fortuneteller-draft.service` (its timeout, row 4b);
   `tests/test_predicts.py`; `pyproject.toml` and `uv.lock` (Babel, pinned); `docs/schema.md`
   (the catalogs and `langs/` files); the glossary.
 

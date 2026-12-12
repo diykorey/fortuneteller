@@ -227,8 +227,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   readers passing, part 2, part 3 and the one-round bar missed (flags standing with their reason).
   Row 4 split in three (2026-12-11). 4a, the `languages` command and the page, done
   2026-12-12: calls and minutes within their bars on two days run by hand, the guesses held back
-  far over the expected one (5 of 12, 12 of 18), the nine readers missing by one card. Next: 4b,
-  the 14:00 job, after the owner decides on two changes to part 2; 4c, the past guesses.
+  far over the expected one (5 of 12, 12 of 18), the nine readers missing by one card. 4b, the
+  14:00 job, in progress: part 2 loosened twice by the owner (2026-12-12), its amendment
+  written. Next: 4c, the past guesses.
 - **Step 94: a country's stock market after its team wins or loses**
   ([the spec](steps/sports-results.md)): national teams in soccer, ice hockey, basketball and
   baseball, the Super Bowl's Monday and Canada's North American finals, the day after. Chosen
