@@ -13,8 +13,8 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 ## Last completed
 
 **Step 94: a country's stock market after its team wins or loses**
-([the spec](steps/sports-results.md)), done 2026-12-12. 15,213 results in soccer, ice hockey,
-basketball, baseball, Canada's finals and the Super Bowl: no market moved differently after its
+([the spec](steps/sports-results.md)), done 2026-12-12. 4,950 results tested in soccer, ice
+hockey, basketball, baseball, Canada's finals and the Super Bowl: no market moved differently after its
 team's games, but ice hockey's two cells, which do not hold walk-forward. The Studies tab says so
 in nine languages, under All and every country region; a fresh reader got it right.
 
