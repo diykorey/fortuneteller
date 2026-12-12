@@ -201,8 +201,11 @@ Each cell: the answer, the events kept, the chance in brackets.
 - **Against the guesses, written first:** soccer losses do not answer *down* (111 down against
   90 up, chance 0.015, over the 0.01 bar), as expected; the Super Bowl and the Canadian finals
   give no answer, as expected; *no cell answers* was wrong: two do, both ice hockey; none holds
-  walk-forward, as expected, both failing on the 60% bar alone (hockey wins 43 right of 111
-  graded, 39%; losses 229 of 583, 39%); answers on all history 2, against 0.36 by chance, within
+  walk-forward, as expected, both failing the 60% bar (hockey wins 43 right of 111 graded, 39%;
+  losses 229 of 583, 39%) and 10 points above the base too, against the base over all their
+  events (0.34 *about the same* for wins, 0.35 up for losses, section 3; the walk-forward column
+  prints the graded counts, not their own base); *corrected 2026-12-12, the results review: this
+  read "the 60% bar alone"*; answers on all history 2, against 0.36 by chance, within
   the chance line plus 2.
 - **What the hockey answers tested** (part 1's rule, `rates_answer`): *up* on the events that
   moved, against each one's up share among its base's moves: losses 410 up of 669 that moved,
@@ -235,3 +238,29 @@ Each cell: the answer, the events kept, the chance in brackets.
   weekday; a game between two indexed teams in the win and loss cells once each; a shootout a win
   and a loss, a level match a draw.
 
+
+**Step 3, the page,** built 2026-12-12 ([evidence](sports-results.txt), sections 9 and 10). The
+Studies tab gains *Stock markets after a national team wins or loses*: from the table above
+(`follows --event sports`, section 3), the 15,213 results gathered and the 4,950 the cells hold;
+that no group passed the 0.01 bar, with soccer losses' counts and chance; hockey's two answers,
+each with its walk-forward counts (229 right of 583, 43 of 111) against the 60 in 100 asked; and
+that nothing here tells what a market will do after a game. The owner approved the English,
+printed in full in the console, on 2026-12-12, and approved a rewording the same day, after the
+first reader and the results review; it is written in the eight other languages, held by
+`tests/test_languages.py` to the English's numbers, tags and placeholders, read by no reader. It
+shows under All and every country region, the countries whose indexes the table reads (China's
+SSE Composite among them); not under World markets, which says it has no studies yet.
+
+- **No sideways scroll:** `test_the_studies_tab_holds_the_five_sections_under_their_regions`
+  passes at 390, 720 and 1280 px, light and dark (section 10): the section under All, the US,
+  the euro area, the UK, Germany, Canada, Switzerland, Japan and China, none under World
+  markets, which says so. The page's width is checked in each region; the pump table's fit
+  under All and Germany.
+- **The reader:** two fresh no-finance readers, each given the English alone (section 9). The
+  first, on the approved words, said wins and losses did not tell, and why, matching Results;
+  it found hard the definition of *about the same*, *trading day*, the two bases (53% and 35%),
+  how the forward guess was made, and 583 set beside 669 (583 is of the 1,033 losses, not of
+  the 669 that moved). The second, on the rewording, also said no, and why: no group passed its
+  bar, soccer losses' lean turns up by luck 1.5 times in 100, and hockey's guesses were right 39
+  in 100 against 35 and the 60 asked. Met; its hard spots (the bases switching, what *right*
+  means for *about the same*, why 12 groups set the line) stay as the owner approved them.
