@@ -730,6 +730,17 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
   };
   const asCard = (r) => ({ guess: true, market: r.market, made: r.stated, until: r.last,
     direction: r.direction, event: r.statement, why: r.why, source: r.source, withdrawn: r.withdrawn });
+  // Step 96, row 4a: a guess's key in langs/<day>.json, and its text in the chosen language when
+  // the record's English is the English shown, else the English, marked.
+  const guessKey = (r) => [r.market, r.direction, r.last, r.guesser || 'news'].join('|');
+  const inLanguage = (record, kind, en) => {
+    const pair = record && record[kind];
+    const texts = (pair && pair.texts) || {};
+    const same = texts.en && texts.en.statement === en.statement && texts.en.why === en.why;
+    if (LANG === 'en') return Object.assign({ marked: false }, en);
+    if (same && texts[LANG]) return { statement: texts[LANG].statement, why: texts[LANG].why, marked: false };
+    return Object.assign({ marked: true }, en);
+  };
   const open = (p) => !p.until || p.until >= today;
   const long = (iso) => at(iso).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   const monthName = (iso) => at(iso).toLocaleDateString(locale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -764,7 +775,7 @@ const build = (p, tag) => {
   }
   card.appendChild(top);
   if (HINTED.includes(p.market)) card.appendChild(el('p', say('hint.' + p.market), 'hint'));
-  card.appendChild(el('p', p.guess ? p.event : say('card.usually', { outcome: outcome(p) }), 'say'));
+  card.appendChild(el('p', p.guess ? p.event + (p.marked ? ' ' + say('guess.in_english') : '') : say('card.usually', { outcome: outcome(p) }), 'say'));
   const meta = el('div', null, 'meta');
   if (p.until) {
     const when = el('span', '⏳ ');
@@ -781,7 +792,7 @@ const build = (p, tag) => {
   }
   if (p.guess) {
     const why = p.why || '';
-    const cut = why.search(/[.!?](\s|$)/);
+    const cut = why.search(/[.!?](\s|$)|[。！？]/);
     const first = cut >= 0 ? why.slice(0, cut + 1) : why;
     card.appendChild(el('p', say('card.why', { why: first }), 'why'));
     const rest = why.slice(first.length).trim();
@@ -815,11 +826,14 @@ const build = (p, tag) => {
   const toCard = (f, day) => {
     if (f.kind === 'stated') return f.row;
     if (f.kind === 'pick') {
-      return Object.assign(asCard(f.row), f.ledger ? { guesser: f.ledger.guesser, grade: f.ledger.grade } : {});
+      const text = inLanguage(f.ledger && f.ledger.langs, 'front', { statement: f.row.statement, why: f.row.why });
+      return Object.assign(asCard(f.row), { event: text.statement, why: text.why, marked: text.marked },
+        f.ledger ? { guesser: f.ledger.guesser, grade: f.ledger.grade } : {});
     }
     const r = f.row;
+    const text = inLanguage(r.langs, 'ledger', { statement: r.statement, why: r.reasoning });
     return { guess: true, market: r.market, made: day, until: r.last, direction: r.direction,
-      event: r.statement, why: r.reasoning, guesser: r.guesser, grade: r.grade, withdrawn: f.withdrawn };
+      event: text.statement, why: text.why, marked: text.marked, guesser: r.guesser, grade: r.grade, withdrawn: f.withdrawn };
   };
   let todayRun = 0;
   const drawToday = (front, name) => {
@@ -917,8 +931,11 @@ const build = (p, tag) => {
   // History: every guess in the ledger, by day (each day's file loaded when its panel opens) or
   // by market (every day's file loaded when the view opens).
   const loaded = {};
-  const loadDay = (d) => loaded[d] || (loaded[d] = fetch('days/' + d + '.json', { cache: 'no-cache' })
-    .then((r) => (r.ok ? r.json() : [])).then((rows) => rows.map((r) => Object.assign({ stated: d }, r)), () => []));
+  const getJson = (url, none) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : none)).catch(() => none);
+  // Step 96, row 4a: each row with its record from langs/<day>.json, where the day has one.
+  const loadDay = (d) => loaded[d] || (loaded[d] = Promise.all([getJson('days/' + d + '.json', []),
+    (data.langs || []).includes(d) ? getJson('langs/' + d + '.json', {}) : Promise.resolve({})])
+    .then(([rows, langs]) => rows.map((r) => Object.assign({ stated: d, langs: langs[guessKey(r)] || null }, r))));
   const entry = (r) => {
     const li = el('li', null, 'entry');
     if (r.mark) li.appendChild(el('span', say(r.mark === 'changed to' ? (r.direction === 'up' ? 'history.changed_higher' : 'history.changed_lower')
@@ -928,16 +945,17 @@ const build = (p, tag) => {
     li.appendChild(head);
     const guesser = ['news', 'grounded'].includes(r.guesser) ? say('guesser.' + r.guesser) : r.guesser || say('card.our_guess');
     li.appendChild(el('p', say('history.made', { day: short(r.stated), guesser }), 'meta'));
-    if (r.statement) li.appendChild(el('p', r.statement));
+    const text = inLanguage(r.langs, 'ledger', { statement: r.statement, why: r.reasoning });
+    if (text.statement) li.appendChild(el('p', text.statement + (text.marked ? ' ' + say('guess.in_english') : '')));
     const g = r.grade;
     li.appendChild(el('span', say(g === 'came true' ? 'card.came_true' : g === 'did not' ? 'card.did_not' : g ? 'card.not_scored' : 'history.still_open', { day: short(r.last) }),
       'grade' + (g === 'came true' ? ' right' : g === 'did not' ? ' wrong' : '')));
     const happened = whatHappened(r);
     if (happened) li.appendChild(el('p', happened));
-    if (r.reasoning) {
+    if (text.why) {
       const why = el('details', null, 'more');
       why.appendChild(el('summary', say('history.why')));
-      why.appendChild(el('p', r.reasoning));
+      why.appendChild(el('p', text.why));
       li.appendChild(why);
     }
     return li;
