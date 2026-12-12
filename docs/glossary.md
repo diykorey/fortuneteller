@@ -1103,6 +1103,14 @@ Terms are grouped by what they are about, alphabetical within each group.
   number and date of a text on its fact sheet and every count of the sheet in the text; part 2, a
   fresh reader given only the text fills a fixed JSON form, which code compares with the sheet
   field by field. A text failing twice is *held back*: its guess is shown in no language.
+  *Amended 2026-12-12* (row 4a): a held-back text is held in its own language only, where the
+  guess shows in English followed by "(in English)".
+- **Scale word** — *added 2026-12-12* ([step 96](steps/languages.md), row 4a): a word after a
+  number that multiplies it (billion, Milliarden, 亿, 万); part 1 reads the number and its scale
+  word as one value, so "1.858 billion" and "18.58亿" agree.
+- **`langs/` file** — *added 2026-12-12* ([step 96](steps/languages.md), row 4a):
+  `docs/predicts/langs/<day>.json`, a day's guesses' texts in nine languages, each with the
+  English it was written from and that English's `en_hash`, written by `fortuneteller languages`.
 - **Label** — *added 2026-12-09* ([step 96](steps/languages.md)): what kind of forecast a text
   says it is: a *tested forecast* (a stated forecast, as the page names it) or *our guess*.
 - **Hedge** — *added 2026-12-09* ([step 96](steps/languages.md)): how sure a text says it is: a
