@@ -9,6 +9,7 @@ then checked (part 1 by code, part 3 by two fresh readers). Usage:
   write_catalogs.py linereaders OUT LANG... row 3b's nine readers, on the lines as rendered
   write_catalogs.py basketform OUT LANG...   row 3c's part 2, on the food basket's lines
   write_catalogs.py basketreaders OUT LANG... row 3c's nine readers, on the lines as rendered
+  write_catalogs.py guessreaders OUT DAY LANG... row 4a's nine readers, on History's cards
 Every model answer is saved in OUT; nothing is written into the repository. Row 2a: with
 OUT/keys.json (a list of keys), only those keys are sheeted, written and read, and each
 language's file in OUT is its catalog in the repository with them merged in."""
@@ -746,6 +747,92 @@ def basketform(step: str, out: Path, langs: list[str]) -> None:
             print("   ", b)
 
 
+GUESS_READ = """You read web pages but have no financial education. Each card below is a guess from
+the History tab of a {name} web page about markets, as the page shows it. For each id, fill a form
+from the card alone, in English: "market", the market's code from the list below; "direction",
+"up" if the guess says the market will be higher at its end, else "down"; "label", "our guess" if
+it is the page makers' own guess, "tested forecast" if it presents a pattern tested on past data;
+"hedge", the confidence the card states ("low", "medium", "high") or "none". Answer with one JSON
+object and nothing else: {{"id": {{"market": "...", "direction": "...", "label": "...",
+"hedge": "..."}}, ...}}.
+
+The markets, by code:
+{markets}
+
+{cards}
+"""
+
+
+def guess_cards(day: str, lang: str) -> list[str]:
+    """Row 4a: History's cards of ``day`` in ``lang``, as headless Chrome renders the page with the
+    ledger, front.csv and langs/ files of the repository, each card's text."""
+    import html as html_lib
+    import tempfile
+
+    import test_predicts
+
+    predicts = Path(__file__).parent.parent / "docs" / "predicts"
+    ledger = cli._read_rows(predicts / "our-guesses.csv")
+    front = cli._read_rows(predicts / "front.csv")
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder)
+        (tmp / "langs").mkdir()
+        for f in (predicts / "langs").glob("*.json"):
+            (tmp / "langs" / f.name).write_text(f.read_text())
+        dom = test_predicts._render(
+            tmp,
+            1280,
+            [],
+            front,
+            "#all-history",
+            True,
+            ledger=[r for r in ledger if r["stated"] == day],
+            extra={"langs": sorted(f.stem for f in (tmp / "langs").glob("*.json"))},
+            query=f"?lang={lang}",
+        )
+    days = dom[dom.index('id="days"') : dom.index('id="markets"')]
+    entries = re.findall(r'<li class="entry">(.*?)</li>', days, re.S)
+    return [" ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", e)).split()) for e in entries]
+
+
+def guessreaders(out: Path, day: str, langs: list[str]) -> None:
+    """Row 4a's nine readers: each language's History cards of ``day`` read by a fresh reader,
+    the eight matched with the English card by card on market, direction, label and hedge."""
+    forms = {}
+    for lang in ["en", *[x for x in langs if x != "en"]]:
+        name = NAMES.get(lang, ("English", "English"))[0]
+        cards = guess_cards(day, lang)
+        listed = "\n\n".join(f"{i}: {c}" for i, c in enumerate(cards))
+        prompt = GUESS_READ.format(name=name, markets=cli.market_list(), cards=listed)
+        form = answer_json(cli._run_model(prompt, web=False))
+        forms[lang] = form
+
+        def seen(f: object) -> list[str]:
+            f = f if isinstance(f, dict) else {}
+            market = str(f.get("market", "")).strip()
+            codes = [line.split(": ")[0] for line in cli.market_list().splitlines()]
+            market = next((c for c in codes if c.split(" / ")[0] == market), market)
+            return [
+                market,
+                *(str(f.get(k, "")).strip().lower() for k in ("direction", "label", "hedge")),
+            ]
+
+        bad = []
+        if lang != "en":
+            english = forms["en"]
+            if len(cards) != len(english):
+                bad.append(f"{len(cards)} cards, the English {len(english)}")
+            for i in range(len(cards)):
+                if seen(form.get(str(i))) != seen(english.get(str(i))):
+                    bad.append(f"{i}: {seen(form.get(str(i)))} not {seen(english.get(str(i)))}")
+        (out / f"{day}.readers-{lang}.json").write_text(
+            json.dumps({"cards": cards, "form": form, "bad": bad}, ensure_ascii=False, indent=1)
+        )
+        print(f"{day} {lang}: {len(cards)} cards, {len(cards) - len(bad)} as the English")
+        for b in bad:
+            print("   ", b)
+
+
 def _country(market: str) -> str:
     for code, prefix in (
         ("uk", "UK: "),
@@ -776,6 +863,17 @@ def main() -> None:
         return
     if step in ("basketform", "basketreaders"):
         basketform(step, out, sys.argv[3:])
+        return
+    if step == "guessreaders":
+        guessreaders(out, sys.argv[3], sys.argv[4:])
+        return
+    if step == "guesscards":
+        for lang in sys.argv[4:]:
+            cards = guess_cards(sys.argv[3], lang)
+            (out / f"{sys.argv[3]}.cards-{lang}.json").write_text(
+                json.dumps(cards, ensure_ascii=False, indent=1)
+            )
+            print(f"{sys.argv[3]} {lang}: {len(cards)} cards")
         return
     if step in ("studyform", "readers"):
         studyform(step, out, sys.argv[3:])
