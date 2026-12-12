@@ -217,8 +217,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 95: a country's stock market when it hosts the Olympics or the World Cup**
   ([the spec](steps/hosting.md)): the host's index over the month, quarter and year after the
   host vote, the quarter before the opening and the year after. Chosen 2026-12-08 by the owner.
-  Step 1, the sources, done 2026-12-12: 96 rows, every row checked against a second source; each
-  cell 23 to 27 events, so none can hold. Next: step 2, the table.
+  Step 1, the sources, done 2026-12-12. Step 2, the table, done 2026-12-13: no cell answers (23
+  to 27 events each, chances 0.18 to 0.41), as guessed. Next: step 3, the page.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.
