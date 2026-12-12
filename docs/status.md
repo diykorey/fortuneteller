@@ -214,6 +214,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 95: a country's stock market when it hosts the Olympics or the World Cup**
+  ([the spec](steps/hosting.md)): the host's index over the month, quarter and year after the
+  host vote, the quarter before the opening and the year after. Chosen 2026-12-08 by the owner.
+  The spec in review; by arithmetic no cell can hold.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.
@@ -367,7 +371,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-Step 95, hosting the Olympics and the World Cup. The remaining
+The remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
 ([why](decisions.md#2026-12-05-germanys-shop-price-after-chinas-kinds-of-food-by-the-owner));
