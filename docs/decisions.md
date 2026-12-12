@@ -11,6 +11,13 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-12: Hosting read on the host vote and the opening, by the owner
+
+**What:** step 95 reads a host's index after the host vote (the month, quarter and year) as well
+as over the quarter before the opening and the year after, chosen over the opening alone. **Why:**
+the vote is the news; the opening is known some seven years ahead. **Retires:** nothing.
+**Where:** [step 95](steps/hosting.md).
+
 ## 2026-12-12: The day's guesses kept through an outage, by the owner
 
 **What:** the 14:00 draft no longer stops when GitHub cannot be reached: it makes the guesses,
