@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-12 | Step 94: a country's stock market after its team wins or loses: no cell holds walk-forward over 15,213 results, ice hockey's two answers on many games a day; the Studies tab says so in nine languages | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
 | 2026-12-12 | Step 100: the draft through a network outage: guesses it cannot publish kept on the laptop and published by the next run that reaches GitHub, retried every 15 minutes until 23:00 New York | [#655](https://github.com/diykorey/fortuneteller/pull/655) |
 | 2026-12-12 | Step 96, row 4a: `fortuneteller languages` writes a day's guesses in eight more languages and checks them; the page and stats sub-page show them, else the English marked; two days run by hand, calls and minutes within their bars, the held-back bar missed | [#653](https://github.com/diykorey/fortuneteller/pull/653) |
 | 2026-12-11 | Step 99: a light and dark switch on the page and its stats sub-page, the choice kept; the soft charcoal dark theme, the owner's choice; part 3 missed in Chinese | [#652](https://github.com/diykorey/fortuneteller/pull/652) |

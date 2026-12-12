@@ -335,6 +335,11 @@ ol#predictions, ol.cards { gap: 28px; }
       <p class="hint" data-t="study.layoffs.hint"></p>
       <ul class="said" data-t-html="study.layoffs.said"></ul>
     </section>
+    <section id="sports" class="basket" hidden>
+      <h2 data-t="study.sports.title"></h2>
+      <p class="hint" data-t="study.sports.hint"></p>
+      <ul class="said" data-t-html="study.sports.said"></ul>
+    </section>
     <section id="depumptoday" class="basket" hidden>
       <h2 data-t="study.depumptoday.title"></h2>
       <p class="hint" data-t="study.depumptoday.hint"></p>
@@ -898,7 +903,7 @@ const build = (p, tag) => {
     const name = say('region.' + state.region);
     drawToday(front, name);
     const shown = [drawSayings(state.region), drawMortgage(state.region), drawGermanyPump(state.region),
-      drawGermanyPumpToday(state.region),
+      drawSports(state.region), drawGermanyPumpToday(state.region),
       drawOfgem(state.region),
       drawBasket(state.region)].some(Boolean);
     const none = document.getElementById('nostudies');
@@ -1100,6 +1105,14 @@ const build = (p, tag) => {
   function drawMortgage(region) {
     const shown = region === 'all' || region === 'us';
     ['mortgage', 'pump', 'sweets', 'softs', 'layoffs'].forEach((id) => { document.getElementById(id).hidden = !shown; });
+    return shown;
+  }
+  // Step 94, stock markets after a national team's games: under All and the regions of the
+  // countries it measures.
+  const SPORTS = ['all', 'us', 'euro', 'uk', 'germany', 'canada', 'switzerland', 'china', 'japan'];
+  function drawSports(region) {
+    const shown = SPORTS.includes(region);
+    document.getElementById('sports').hidden = !shown;
     return shown;
   }
   // Step 91, German pump prices after OPEC+: under Germany and All.
