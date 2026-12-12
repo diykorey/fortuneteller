@@ -793,7 +793,10 @@ FRONT_ROW = {
     "withdrawn": "",
 }
 POINTS = {
-    "BTC": [{"note": "Bitcoin's move today, 5.5 in 100", "way": "down"}],
+    "BTC": [
+        {"note": "Bitcoin's move today, 5.5 in 100", "way": "down"},
+        {"note": "rate moves this year, 2 times", "way": "up"},
+    ],
     "ITB": [{"note": "interest rates", "way": "up"}],
 }
 
@@ -1033,3 +1036,41 @@ def test_every_written_day_holds_the_english_it_was_written_from() -> None:
                 assert all(
                     t["statement"].strip() and t["why"].strip() for t in pair["texts"].values()
                 )
+
+
+def test_an_extraction_that_drops_a_number_is_redone_with_its_reason() -> None:
+    # given an extractor whose first notes for Bitcoin drop the English's "two times"
+    calls: list[str] = []
+    prompts: list[str] = []
+
+    def run(prompt: str) -> str:
+        prompts.append(prompt)
+        if prompt.startswith("Below are texts") and calls.count("points") == 0:
+            calls.append("points")
+            return json.dumps({"0": POINTS["BTC"][:1], "1": POINTS["ITB"], "2": POINTS["ITB"]})
+        return _stub(prompt, calls)
+
+    # when the day's languages are run
+    done = cli.languages_day(GUESS_ROWS, [FRONT_ROW], "2026-12-10", run=run)
+
+    # then the English fails part 1 on the missing 2, the extraction is redone for it alone with
+    # that reason, and Bitcoin is written from the second notes
+    assert calls.count("points") == 2 and calls.count("read en") == 2
+    again = next(p for p in prompts[1:] if p.startswith("Below are texts"))
+    assert "A first try at 0 failed a check: numbers: [2.0] not on the sheet, [] missing" in again
+    assert "ITB" not in again.split("\n\n", 1)[1]
+    assert "fr" in done.record["BTC|down|2027-02-12|news"]["ledger"]["texts"]
+
+
+def test_a_market_read_by_its_codes_first_part_passes_and_zero_is_a_number() -> None:
+    # given a sheet for SPY / ES, a form naming SPY, and an English rate "at zero"
+    sheet = {"market": "SPY / ES", "direction": "up", "from": "2026-12-10", "last": "2027-01-22"}
+    sheet |= {"label": "our guess", "hedge": "low", "points": []}
+    form = {k: v for k, v in sheet.items() if k != "points"} | {"market": "SPY", "points": []}
+
+    # when part 2 compares the form and part 1 reads the English
+    bad = cli.guess_form_bad(form | {"hedge": "none", "language": "German"}, sheet, "de")
+    zero = cli.guess_numbers("Switzerland left its rate at zero.", "en")
+
+    # then both pass
+    assert bad == [] and zero == [0.0]
