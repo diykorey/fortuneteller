@@ -77,7 +77,8 @@ bars above were revised at 22:03, after the goldfish review and before anything 
 start-right and odd-states bars, the contrast numbers, part 3's counts); and two tests changed in
 the build, each disclosed in Results: the stats sub-page's width test pinned the old dark
 background, `rgb(18,18,18)`, and now pins the new, by the palette amendment; and the "no words
-outside the catalogs" test reads the `<head>` script as script, not as page text.
+outside the catalogs" test reads the `<head>` script as script, not as page text (its HTML parser sets script text aside, after CodeQL flagged a first version that did it by
+regular expression).
 - **Expected outcome:** every test above passes on the first CI run of the built branch; part 3
   passes in at least 6 of the 8 at its first reading (a two-word label, simpler than step 96's
   sentences) and in all 8 after the one round.
