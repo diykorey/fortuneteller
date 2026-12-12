@@ -1,0 +1,92 @@
+Step 96, row 4a: a day's guesses in nine languages. Evidence.
+Every model answer and prompt was saved by `fortuneteller languages --day D --save DIR` as
+DIR/<day>.calls.json; the nine readers' by `scripts/write_catalogs.py guessreaders OUT DAY LANG...`.
+No native speaker read the eight languages.
+
+1. The new strings and code
+   guess.in_english in all nine catalogs: en (in English), fr (en anglais), de (auf Englisch),
+   it (in inglese), es (en inglés), nl (in het Engels), zh-Hans （英文）, ja （英語）, uk (англійською).
+   Code: fortuneteller languages (src/fortuneteller/__main__.py: guess_pairs, guess_numbers, guess_part1,
+   guess_form_bad, languages_day); the page (predicts.html: guessKey, inLanguage, loadDay); the stats
+   sub-page (guess_text, read_langs).
+
+2. The hand-run days: the ledger's two most recent with at least 12 guesses as 4a started
+   (origin/main 84e92d3: 2026-12-10, 12 guesses; 2026-12-05, 18; 12-06 to 12-09 have 3 to 9).
+   2026-12-10 (first day, before the second amendment):
+     12 guesses, 17 English texts (5 front page, the rest ledger)
+     calls: 36, in order: points 1, read en 1, points 2, read en 2, zh-Hans, fr, uk, ja, nl, de, it, es, nl, de, it, es, fr, ja, uk, zh-Hans, nl, zh-Hans, fr, es, uk, it, de, ja, nl, fr, de, it, zh-Hans, es, uk, ja
+     held: SPY / ES 2027-01-22 fr numbers: [] not on the sheet, [2.0] missing
+     held: SPY / ES 2027-01-22 de numbers: [] not on the sheet, [2.0] missing; market 'SPY' not 'SPY / ES'
+     held: UST10Y / ZN 2027-01-08 de market 'UST10Y' not 'UST10Y / ZN'
+     held: UST10Y / ZN 2027-01-08 de market 'UST10Y' not 'UST10Y / ZN'
+     held: UST2Y / ZT 2027-05-28 de market 'UST2Y' not 'UST2Y / ZT'
+     held: SPY / ES 2027-01-22 es numbers: [] not on the sheet, [2.0] missing; points ['down', 'none', 'up', 'none', 'down', 'up', 'up', 'down'] not ['down', 'down', 'up', 'none', 'down', 'up', 'up', 'down']
+     held: SPY / ES 2027-01-22 nl numbers: [] not on the sheet, [2.0] missing
+     held: SPY / ES 2027-01-22 zh-Hans numbers: [] not on the sheet, [2.0] missing
+     held: SPY / ES 2027-01-22 uk numbers: [] not on the sheet, [2.0] missing
+     held: DXY 2026-12-18 uk numbers: [0.0] not on the sheet, [] missing
+     held: DXY 2026-12-18 uk numbers: [0.0] not on the sheet, [] missing
+     held: BRN 2027-09-30 uk points ['down', 'down', 'up', 'up', 'down', 'up', 'down', 'down', 'down', 'down', 'up'] not ['down', 'down', 'up', 'up', 'down', 'up', 'down', 'down', 'none', 'down', 'up']
+     guesses with a text held back in at least one language: 5 of 12; texts in all nine: 10 of 17
+   2026-12-05 (second day, after it):
+     18 guesses, 23 English texts (5 front page, the rest ledger)
+     calls: 34, in order: points 1, read en 1, points 2, read en 2, write zh-Hans, write es, write it, write fr, write uk, write nl, write ja, write de, read es, read nl, read fr, read it, read ja, read zh-Hans, read de, read uk, rewrite it, rewrite es, rewrite fr, rewrite nl, rewrite uk, rewrite ja, rewrite zh-Hans, read again es, read again uk, read again it, read again fr, read again nl, read again ja, read again zh-Hans
+     held: SMI 2026-12-31 all points ['up', 'none', 'none', 'down'] not ['up', 'none', 'up', 'down']
+     held: USDJPY 2027-02-26 all points ['up', 'none', 'none', 'down', 'up', 'up'] not ['up', 'none', 'up', 'down', 'up', 'up']
+     held: USDJPY 2027-02-26 all points ['up', 'none', 'none', 'down', 'up', 'up'] not ['up', 'none', 'up', 'down', 'up', 'up']
+     held: ITA 2026-12-31 all points ['down', 'none', 'down', 'down', 'up'] not ['down', 'up', 'down', 'down', 'up']
+     held: BRN 2027-03-05 all numbers: [] not on the sheet, [3.0] missing
+     held: COMP 2026-12-18 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: VIX 2026-12-31 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: VIX 2026-12-31 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: DAX 2027-06-30 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: UKX 2026-12-18 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: UNG 2026-12-31 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: UNG 2026-12-31 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: BTC 2026-12-31 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: BTC 2026-12-31 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: TSX 2026-12-31 zh-Hans language 'Chinese' not 'Simplified Chinese'
+     held: XLE 2027-02-26 zh-Hans language 'Chinese' not 'Simplified Chinese'; points ['down', 'up', 'up', 'down', 'down', 'down', 'down', 'down', 'up'] not ['down', 'down', 'up', 'down', 'down', 'down', 'down', 'down', 'up']
+     held: XLE 2027-02-26 uk points ['down', 'up', 'up', 'down', 'down', 'down', 'down', 'down', 'up'] not ['down', 'down', 'up', 'down', 'down', 'down', 'down', 'down', 'up']
+     guesses with a text held back in at least one language: 12 of 18; texts in all nine: 7 of 23
+   Minutes, as the command printed them: 2026-12-10 5.0; 2026-12-05 4.6.
+   On 2026-12-10 the call log named the eight writes, readings and rewrites by language alone; from
+   2026-12-05 they are named write, read, rewrite and read again.
+
+3. Rounds: one rewrite call per failing language each day.
+   2026-12-10: all eight (fr, de, it, es, nl, zh-Hans, ja, uk). 2026-12-05: seven (fr, it, es, nl, zh-Hans, ja, uk).
+
+4. The nine readers, on History's cards as headless Chrome renders the page in each language
+   2026-12-10 en: 12 cards, 12 as the English
+   2026-12-10 fr: 12 cards, 12 as the English
+   2026-12-10 de: 12 cards, 12 as the English
+   2026-12-10 it: 12 cards, 12 as the English
+   2026-12-10 es: 12 cards, 12 as the English
+   2026-12-10 nl: 12 cards, 12 as the English
+   2026-12-10 zh-Hans: 12 cards, 11 as the English; 11: ['BRN', 'down', 'our guess', 'low'] not ['BRN', 'down', 'our guess', 'none']
+   2026-12-10 ja: 12 cards, 12 as the English
+   2026-12-10 uk: 12 cards, 12 as the English
+   2026-12-05 en: 18 cards, 18 as the English
+   2026-12-05 fr: 18 cards, 18 as the English
+   2026-12-05 de: 18 cards, 18 as the English
+   2026-12-05 it: 18 cards, 18 as the English
+   2026-12-05 es: 18 cards, 18 as the English
+   2026-12-05 nl: 18 cards, 18 as the English
+   2026-12-05 zh-Hans: 18 cards, 18 as the English
+   2026-12-05 ja: 18 cards, 18 as the English
+   2026-12-05 uk: 18 cards, 18 as the English
+   The Chinese miss, card 11 of 2026-12-10 (BRN to 2027-09-30, the grounded guesser), as rendered:
+   原油 ▼ 会跌（2027年9月30日当天） 12月10日 预测 · 依据新闻及以往同类事件 我们预计,到2027年9月30日收盘时,布伦特原油价格会低于2026年12月10日收盘时的水平。 ⏳ 尚无结果，将于 2027年9月30日 后核对 猜测理由 我们预计在2027年的大部分时间里,油价会走低。布伦特原油今天跌到每桶约89美元,低于此前2周多的收盘价。美国的石油供应增加。美元走强。战争风险溢价,也就是油价中因为担心中东供应减少而多出来的那部分,正在缩小。法国兴业银行认为,到2027年全年,全球石油供应都会多于需求。7月时布伦特原油价格更低,接近72美元,而当时霍尔木兹海峡的航运也不顺畅。油价还有下跌的空间。从基准概率看,布伦特原油在一年里上涨的情况,每100次中有50次,不指向任何一边。预计供应会过剩,这让下跌的可能性比基准概率更大一些。如果布伦特原油在2027年9月30日高于89美元,比如因为霍尔木兹海峡航运受阻或者OPEC+减产,就说明我们猜错了。
+   Cards shown in English (a guess held back in that language), counted by its "(in English)" mark:
+   2026-12-10 of 12: fr 1, de 3, it 0, es 1, nl 1, zh-Hans 1, ja 0, uk 3
+   2026-12-05 of 18: fr 4, de 4, it 4, es 4, nl 4, zh-Hans 12, ja 4, uk 5
+
+5. Part 3 on guess.in_english (scripts/write_catalogs.py check OUT <lang>, 16 calls)
+   fr: part 1 0 problems; part 3 1 of 1 the same; not: []
+   de: part 1 0 problems; part 3 1 of 1 the same; not: []
+   it: part 1 0 problems; part 3 1 of 1 the same; not: []
+   es: part 1 0 problems; part 3 1 of 1 the same; not: []
+   nl: part 1 0 problems; part 3 1 of 1 the same; not: []
+   zh-Hans: part 1 0 problems; part 3 1 of 1 the same; not: []
+   ja: part 1 0 problems; part 3 1 of 1 the same; not: []
+   uk: part 1 0 problems; part 3 1 of 1 the same; not: []
