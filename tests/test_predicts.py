@@ -1003,6 +1003,34 @@ WIDE_PROBE = (
 )
 
 
+def _width_langs(
+    tmp_path: Path, ledger: list[dict[str, str]], front: list[dict[str, str]]
+) -> list[str]:
+    """Row 4a: a langs/ file for each of the fixture's days, every guess's texts taken from the
+    longest written for 2026-12-10, but every third left out, so it shows in English, marked."""
+    written = json.loads((REPO / "docs" / "predicts" / "langs" / "2026-12-10.json").read_text())
+    texts = [p["texts"] for k in written.values() for p in k.values() if len(p["texts"]) == 9]
+    longest = {
+        lang: max((t[lang] for t in texts), key=lambda t: len(t["why"])) for lang in cli.LANGUAGES
+    }
+    (tmp_path / "langs").mkdir(exist_ok=True)
+    days = sorted({r["stated"] for r in ledger})
+    for day in days:
+        pairs = cli.guess_pairs([r for r in ledger if r["stated"] == day], front, day)
+        record = {
+            key: {
+                kind: {
+                    "en_hash": cli.en_hash(en),
+                    "texts": {"en": en} | ({} if n % 3 == 2 else longest),
+                }
+                for kind, en in kinds.items()
+            }
+            for n, (key, kinds) in enumerate(pairs.items())
+        }
+        (tmp_path / "langs" / f"{day}.json").write_text(json.dumps(record))
+    return days
+
+
 @pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
 @pytest.mark.parametrize("dark", [False, True])
 @pytest.mark.parametrize("width", [390, 720, 1280])
@@ -1037,7 +1065,7 @@ def test_each_language_fits_the_width_and_shows_its_own_words(
         script=WIDE_PROBE,
         query=f"?lang={lang}",
         kinds=[(k, ledger) for k in cli.KINDS],
-        extra=lines,
+        extra=lines | {"langs": _width_langs(tmp_path, ledger, front)},
     )
 
     # then the page is in that language, its chips hidden, and nothing is wider than its box

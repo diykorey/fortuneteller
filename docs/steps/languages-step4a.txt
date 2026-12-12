@@ -75,6 +75,11 @@ No native speaker read the eight languages.
    2026-12-05 zh-Hans: 18 cards, 18 as the English
    2026-12-05 ja: 18 cards, 18 as the English
    2026-12-05 uk: 18 cards, 18 as the English
+   The Chinese miss, card 11 of 2026-12-10 (BRN to 2027-09-30, the grounded guesser), as rendered:
+   原油 ▼ 会跌（2027年9月30日当天） 12月10日 预测 · 依据新闻及以往同类事件 我们预计,到2027年9月30日收盘时,布伦特原油价格会低于2026年12月10日收盘时的水平。 ⏳ 尚无结果，将于 2027年9月30日 后核对 猜测理由 我们预计在2027年的大部分时间里,油价会走低。布伦特原油今天跌到每桶约89美元,低于此前2周多的收盘价。美国的石油供应增加。美元走强。战争风险溢价,也就是油价中因为担心中东供应减少而多出来的那部分,正在缩小。法国兴业银行认为,到2027年全年,全球石油供应都会多于需求。7月时布伦特原油价格更低,接近72美元,而当时霍尔木兹海峡的航运也不顺畅。油价还有下跌的空间。从基准概率看,布伦特原油在一年里上涨的情况,每100次中有50次,不指向任何一边。预计供应会过剩,这让下跌的可能性比基准概率更大一些。如果布伦特原油在2027年9月30日高于89美元,比如因为霍尔木兹海峡航运受阻或者OPEC+减产,就说明我们猜错了。
+   Cards shown in English (a guess held back in that language), counted by its "(in English)" mark:
+   2026-12-10 of 12: fr 1, de 3, it 0, es 1, nl 1, zh-Hans 1, ja 0, uk 3
+   2026-12-05 of 18: fr 4, de 4, it 4, es 4, nl 4, zh-Hans 12, ja 4, uk 5
 
 5. Part 3 on guess.in_english (scripts/write_catalogs.py check OUT <lang>, 16 calls)
    fr: part 1 0 problems; part 3 1 of 1 the same; not: []

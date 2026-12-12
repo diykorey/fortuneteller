@@ -816,7 +816,7 @@ def _written(lang: str, market: str, again: bool) -> dict[str, str]:
 
 def _stub(prompt: str, calls: list[str]) -> str:
     """The model's answers: points, texts and forms read from the prompt's ids and sheets; French
-    reads ITB as a tested forecast and Japanese finds an extra line in Bitcoin until rewritten."""
+    reads ITB as a tested forecast and Japanese finds an extra line in Bitcoin, each every time."""
     ids = re.findall(r"^(\d+):", prompt, re.M)
     if prompt.startswith("Below are texts"):
         calls.append("points")
@@ -849,18 +849,14 @@ def _stub(prompt: str, calls: list[str]) -> str:
             "hedge": "none",
             "language": cli.LANG_NAMES[lang],
             "points": [p["way"] for p in POINTS[market]],
-            "extra": lang == "ja"
-            and market == "BTC"
-            and "again" not in block
-            and "5.5" in block
-            and calls.count("read ja") == 1,
+            "extra": lang == "ja" and market == "BTC",
         }
     return json.dumps(forms)
 
 
 def test_a_days_guesses_are_written_checked_and_held_back_per_language() -> None:
     # given a day of two guesses, one on the front page, and a model whose German changes a
-    # number, whose French reader loses a label and whose Japanese reader finds an extra line once
+    # number, whose French reader loses a label and whose Japanese reader finds an extra line
     calls: list[str] = []
 
     # when the day's languages are run
@@ -875,13 +871,14 @@ def test_a_days_guesses_are_written_checked_and_held_back_per_language() -> None
         "rewrite ja",
     ]
     assert done.calls == 1 + 1 + 8 + 8 + 3 + 3 == len(calls)
-    # and German's Bitcoin and French's ITB pairs are held back in that language only, Japanese's
-    # Bitcoin passing on its rewrite
-    assert sorted(h.split(" ")[3] for h in done.held) == ["de", "fr", "fr"]
+    # and German's and Japanese's Bitcoin and French's ITB pairs are held back in that language
+    # only, each for its planted fault, the other languages shown
+    assert sorted(h.split(" ")[3] for h in done.held) == ["de", "fr", "fr", "ja"]
     assert any(h.startswith("held: BTC 2027-02-12 de numbers") for h in done.held)
     assert all("label" in h for h in done.held if " fr " in h)
+    assert any(h.startswith("held: BTC 2027-02-12 ja extra") for h in done.held)
     btc = done.record["BTC|down|2027-02-12|news"]["ledger"]
-    assert set(btc["texts"]) == set(cli.LANGUAGES) - {"de"}
+    assert set(btc["texts"]) == set(cli.LANGUAGES) - {"de", "ja"}
     assert btc["en_hash"] == cli.en_hash(
         {"statement": GUESS_ROWS[0]["statement"], "why": GUESS_ROWS[0]["reasoning"]}
     )
