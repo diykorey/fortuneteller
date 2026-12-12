@@ -412,6 +412,32 @@ shown. Settled now, for all three:
   18:00 bar judged in 4b.
 This amendment is committed and pushed alone before 4a's code and its first model call.
 
+*Amended 2026-12-12, before 4a's code and its first model call,* on what reading the ledger
+showed:
+- **Two English texts per guess.** Today's card of a guess on the front page shows `front.csv`'s
+  `statement` and `why`; History and the stats sub-page show the ledger's `statement` and
+  `reasoning`, in other words. The record of a guess in `langs/<day>.json` holds a `ledger` pair
+  and, when `front.csv` has a row paired with it the page's way (the first unused ledger row of
+  the day with its market, direction and end), a `front` pair, each with its English, its
+  `en_hash` (SHA-256 of the statement, a line break and the reasoning) and its texts. Both are
+  sheeted, written and read in the same calls, so the calls bar is unchanged. A language shows a
+  text only where its English is the English the card shows.
+- **Part 1 on a guess** compares each text's digits with its English's, a thousands separator of
+  any language joined, as the key test does, and a number followed by a scale word (million,
+  billion; Million, Milliarde; million, milliard; milione, miliardo; millón, mil millones;
+  miljoen, miljard; мільйон, мільярд, млн, млрд; 万, 亿; 万, 億; each language's thousand too)
+  read as one value first, so "1.858 billion" and "18.58亿" agree; a scale word after digits is
+  not a number word.
+- **Part 2's reader** gets each text and the sheet's points as neutral notes without their
+  directions. From the text it names `market`, `direction`, `first`, `last`, `label`, `hedge`
+  and `language`; for each point, its direction as the text says it, or `missing`; `extra`, true
+  if the text claims something not among the points. `hedge` is the confidence the text states,
+  or `none`, and passes when it is `none` or the sheet's.
+- **Chinese and Japanese reasoning** is cut after its first sentence at 。！？ as well, so the
+  card's *why* and its *full reasoning* split as in the others.
+- **The calls run eight writes at once, then nine checks at once,** for the minutes bar.
+- **A guess held back** is held in the language that failed only: the others show their texts.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
