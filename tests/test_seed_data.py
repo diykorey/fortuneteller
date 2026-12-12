@@ -110,6 +110,7 @@ def test_seed_dir_has_no_unexpected_csvs() -> None:
         "de_pump.csv",
         "layoff_filings.csv",
         "sports.csv",
+        "hosting.csv",
         "floods.csv",
         "dow.csv",
         "earnings.csv",

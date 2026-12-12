@@ -1,0 +1,97 @@
+day,games,country,kind
+1970-05-12,1976 Summer Olympics,Canada,chosen
+1973-02-04,1976 Winter Olympics,Austria,chosen
+1974-10-23,1980 Summer Olympics,Soviet Union,chosen
+1974-10-23,1980 Winter Olympics,United States,chosen
+1978-05-18,1984 Summer Olympics,United States,chosen
+1978-05-18,1984 Winter Olympics,Yugoslavia,chosen
+1981-09-30,1988 Summer Olympics,South Korea,chosen
+1981-09-30,1988 Winter Olympics,Canada,chosen
+1983-05-20,1986 World Cup,Mexico,chosen
+1984-05-19,1990 World Cup,Italy,chosen
+1986-10-17,1992 Summer Olympics,Spain,chosen
+1986-10-17,1992 Winter Olympics,France,chosen
+1988-07-04,1994 World Cup,United States,chosen
+1988-09-15,1994 Winter Olympics,Norway,chosen
+1990-09-18,1996 Summer Olympics,United States,chosen
+1991-06-15,1998 Winter Olympics,Japan,chosen
+1992-07-01,1998 World Cup,France,chosen
+1993-09-23,2000 Summer Olympics,Australia,chosen
+1995-06-16,2002 Winter Olympics,United States,chosen
+1996-05-31,2002 World Cup,Japan,chosen
+1996-05-31,2002 World Cup,South Korea,chosen
+1997-09-05,2004 Summer Olympics,Greece,chosen
+1999-06-19,2006 Winter Olympics,Italy,chosen
+2000-07-06,2006 World Cup,Germany,chosen
+2001-07-13,2008 Summer Olympics,China,chosen
+2003-07-02,2010 Winter Olympics,Canada,chosen
+2004-05-15,2010 World Cup,South Africa,chosen
+2005-07-06,2012 Summer Olympics,Great Britain,chosen
+2007-07-04,2014 Winter Olympics,Russia,chosen
+2007-10-30,2014 World Cup,Brazil,chosen
+2009-10-02,2016 Summer Olympics,Brazil,chosen
+2010-12-02,2018 World Cup,Russia,chosen
+2010-12-02,2022 World Cup,Qatar,chosen
+2011-07-06,2018 Winter Olympics,South Korea,chosen
+2013-09-07,2020 Summer Olympics,Japan,chosen
+2015-07-31,2022 Winter Olympics,China,chosen
+2017-09-13,2024 Summer Olympics,France,chosen
+2017-09-13,2028 Summer Olympics,United States,chosen
+2018-06-13,2026 World Cup,Canada,chosen
+2018-06-13,2026 World Cup,Mexico,chosen
+2018-06-13,2026 World Cup,United States,chosen
+2019-06-24,2026 Winter Olympics,Italy,chosen
+2021-07-21,2032 Summer Olympics,Australia,chosen
+2024-07-24,2030 Winter Olympics,France,chosen
+2024-07-24,2034 Winter Olympics,United States,chosen
+2024-12-11,2030 World Cup,Morocco,chosen
+2024-12-11,2030 World Cup,Portugal,chosen
+2024-12-11,2030 World Cup,Spain,chosen
+2024-12-11,2034 World Cup,Saudi Arabia,chosen
+1970-05-31,1970 World Cup,Mexico,held
+1972-02-03,1972 Winter Olympics,Japan,held
+1972-08-26,1972 Summer Olympics,West Germany,held
+1974-06-13,1974 World Cup,Germany,held
+1976-02-04,1976 Winter Olympics,Austria,held
+1976-07-17,1976 Summer Olympics,Canada,held
+1978-06-01,1978 World Cup,Argentina,held
+1980-02-13,1980 Winter Olympics,United States,held
+1980-07-19,1980 Summer Olympics,Soviet Union,held
+1982-06-13,1982 World Cup,Spain,held
+1984-02-08,1984 Winter Olympics,Yugoslavia,held
+1984-07-28,1984 Summer Olympics,United States,held
+1986-05-31,1986 World Cup,Mexico,held
+1988-02-13,1988 Winter Olympics,Canada,held
+1988-09-17,1988 Summer Olympics,South Korea,held
+1990-06-08,1990 World Cup,Italy,held
+1992-02-08,1992 Winter Olympics,France,held
+1992-07-25,1992 Summer Olympics,Spain,held
+1994-02-12,1994 Winter Olympics,Norway,held
+1994-06-17,1994 World Cup,United States,held
+1996-07-19,1996 Summer Olympics,United States,held
+1998-02-07,1998 Winter Olympics,Japan,held
+1998-06-10,1998 World Cup,France,held
+2000-09-15,2000 Summer Olympics,Australia,held
+2002-02-08,2002 Winter Olympics,United States,held
+2002-05-31,2002 World Cup,Japan,held
+2002-05-31,2002 World Cup,South Korea,held
+2004-08-13,2004 Summer Olympics,Greece,held
+2006-02-10,2006 Winter Olympics,Italy,held
+2006-06-09,2006 World Cup,Germany,held
+2008-08-08,2008 Summer Olympics,China,held
+2010-02-12,2010 Winter Olympics,Canada,held
+2010-06-11,2010 World Cup,South Africa,held
+2012-07-27,2012 Summer Olympics,Great Britain,held
+2014-02-07,2014 Winter Olympics,Russia,held
+2014-06-12,2014 World Cup,Brazil,held
+2016-08-05,2016 Summer Olympics,Brazil,held
+2018-02-09,2018 Winter Olympics,South Korea,held
+2018-06-14,2018 World Cup,Russia,held
+2021-07-23,2020 Summer Olympics,Japan,held
+2022-02-04,2022 Winter Olympics,China,held
+2022-11-20,2022 World Cup,Qatar,held
+2024-07-26,2024 Summer Olympics,France,held
+2026-02-06,2026 Winter Olympics,Italy,held
+2026-06-11,2026 World Cup,Canada,held
+2026-06-11,2026 World Cup,Mexico,held
+2026-06-11,2026 World Cup,United States,held
