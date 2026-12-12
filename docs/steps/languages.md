@@ -438,6 +438,20 @@ showed:
 - **The calls run eight writes at once, then nine checks at once,** for the minutes bar.
 - **A guess held back** is held in the language that failed only: the others show their texts.
 
+*Amended 2026-12-12, after the first hand-run day (2026-12-10) and before the second,* on two
+faults of the code that day found, its own verdicts left as measured:
+- **The sheet's numbers** were read from the English, which the writers never see; their notes
+  had dropped one ("Two worries drove it", split into two notes), so six writers failed a number
+  they could not know, and part 1 on the English, comparing it with itself, could not catch it.
+  The sheet's numbers are now the statement's and the notes', shown to the writers; part 1 on the
+  English compares it with them, so notes that drop a number fail the English and the extraction
+  is redone with the reason given.
+- **"zero"** is an English number word; the Swiss rate "at zero" was missed, and a Ukrainian 0
+  failed.
+- **A market named by its code's first part** (`SPY` for `SPY / ES`) passes: each first part is
+  one code's alone. This loosens part 2; the German reader's two such answers held two guesses.
+  The readers' different directions on two notes stand.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.

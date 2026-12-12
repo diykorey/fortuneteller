@@ -6454,6 +6454,7 @@ DECIMAL_COMMA = {"fr", "de", "it", "es", "nl", "uk"}
 # The English guessers' number words, read as numbers in the English (its "two more rate
 # increases" is the 2 a German text writes); in any other language a number word fails.
 EN_NUMBER_WORDS = {
+    "zero": 0,
     "two": 2,
     "three": 3,
     "four": 4,
@@ -6612,8 +6613,9 @@ the market, the guess's direction, the day whose close it compares with ("from")
 expect", "we are wrong if"), and its points in order, each a note with its way. For each id write
 two texts: "statement", one sentence saying the market will be higher or lower at its end day than
 at the close of its from day; "why", the points in order, each saying its way. Use every number in
-the notes, in digits, with the same value (a scale word such as million or billion may follow its
-digits); write no other number, and never spell a number as a word ("one" and "a" may be words).
+"numbers" (they are in the notes and the statement's dates and close), in digits, with the same
+value (a scale word such as million or billion may follow its digits); write no other number, and
+never spell a number as a word ("one" and "a" may be words).
 Write each date with its day and year in digits and its month as {name} usually writes it. Say
 nothing the points do not say, state no confidence, and add no link. Answer with one JSON object
 and nothing else: {{"id": {{"statement": "...", "why": "..."}}, ...}}.
@@ -6626,7 +6628,7 @@ The markets, by code:
 
 GUESS_REWRITE = """You wrote the {name} texts below for a page of market guesses from their fact
 sheets, and a check failed each for the reason given. Write each again in {name} from its sheet,
-following the same rules: native {name} phrasing; every number in the notes in digits with the
+following the same rules: native {name} phrasing; every number in "numbers" in digits with the
 same value, no other number, no number spelled as a word ("one" and "a" may be words); each date's
 day and year in digits; nothing the points do not say; no confidence; no link. Answer with one
 JSON object and nothing else: {{"id": {{"statement": "...", "why": "..."}}, ...}}.
@@ -6676,7 +6678,10 @@ def guess_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[st
         return ["no form"]
     bad = []
     for f in ("market", "direction", "from", "last", "label"):
-        if str(form.get(f, "")).strip() != str(sheet[f]):
+        got = str(form.get(f, "")).strip()
+        if f == "market" and got == str(sheet[f]).split(" / ")[0]:
+            got = str(sheet[f])  # SPY for SPY / ES: each code's first part is its own
+        if got != str(sheet[f]):
             bad.append(f"{f} {form.get(f)!r} not {sheet[f]!r}")
     hedge = str(form.get("hedge", "none")).strip().lower()
     if hedge not in ("none", str(sheet["hedge"])):
@@ -6723,9 +6728,9 @@ def languages_day(
         log.append({"call": name, "prompt": prompt, "answer": answer})
         return _answer_object(answer)
 
-    def parallel(jobs: dict[str, str]) -> dict[str, dict[str, object]]:
+    def parallel(step: str, jobs: dict[str, str]) -> dict[str, dict[str, object]]:
         with ThreadPoolExecutor(max_workers=9) as pool:
-            done = {k: pool.submit(call, k, p) for k, p in jobs.items()}
+            done = {k: pool.submit(call, f"{step} {k}", p) for k, p in jobs.items()}
             return {k: f.result() for k, f in done.items()}
 
     others = [code for code in LANGUAGES if code != "en"]
@@ -6752,7 +6757,7 @@ def languages_day(
                 "label": "our guess",
                 "hedge": r.get("confidence") or "none",
                 "english": pair,
-                "numbers": guess_numbers(f"{pair['statement']}\n{pair['why']}", "en"),
+                "numbers": [],
             }
     held: list[str] = []
     held_keys: set[str] = set()
@@ -6773,7 +6778,7 @@ def languages_day(
             return "\n\n".join(out)
 
         def sheet_text(ids: Sequence[str]) -> str:
-            shown = ("market", "direction", "from", "last", "label", "hedge", "points")
+            shown = ("market", "direction", "from", "last", "label", "hedge", "numbers", "points")
             return "\n\n".join(
                 f"{i}: " + json.dumps({f: sheets[i][f] for f in shown}, ensure_ascii=False)
                 for i in ids
@@ -6803,8 +6808,16 @@ def languages_day(
         ids = list(sheets)
         failing = ids
         en_texts = {i: sheets[i]["english"] for i in ids}
+        bad_en: dict[str, list[str]] = {}
         for attempt in range(2):
-            found = call(f"points {attempt + 1}", GUESS_POINTS.format(texts=english(failing)))
+            missed = "".join(
+                f"\nA first try at {i} failed a check: {'; '.join(bad_en[i])}."
+                for i in failing
+                if i in bad_en
+            )
+            found = call(
+                f"points {attempt + 1}", GUESS_POINTS.format(texts=english(failing)) + missed
+            )
             for i in failing:
                 pts = found.get(i)
                 sheets[i]["points"] = [
@@ -6812,6 +6825,10 @@ def languages_day(
                     for p in (pts if isinstance(pts, list) else [])
                     if isinstance(p, dict)
                 ]
+                # The sheet's numbers: the statement's (its dates, its close) and the notes'.
+                notes = " ".join(p["note"] for p in sheets[i]["points"])
+                said = guess_numbers(sheets[i]["english"]["statement"], "en")
+                sheets[i]["numbers"] = sorted(set(said) | set(guess_numbers(notes, "en")))
             forms = call(f"read en {attempt + 1}", read("en", failing, en_texts))
             bad_en = judge("en", failing, en_texts, forms)
             failing = list(bad_en)
@@ -6825,36 +6842,38 @@ def languages_day(
         texts: dict[str, dict[str, Any]] = {"en": dict(en_texts)}
         if good:
             written = parallel(
+                "write",
                 {
                     lang: GUESS_WRITE.format(
                         name=LANG_NAMES[lang], markets=market_list(), sheets=sheet_text(good)
                     )
                     for lang in others
-                }
+                },
             )
             texts.update({lang: {i: written[lang].get(i) for i in good} for lang in others})
-            forms_by = parallel({lang: read(lang, good, texts[lang]) for lang in others})
+            forms_by = parallel("read", {lang: read(lang, good, texts[lang]) for lang in others})
             bad = {lang: judge(lang, good, texts[lang], forms_by[lang]) for lang in others}
             again = {lang: list(b) for lang, b in bad.items() if b}
             if again:
                 redone = parallel(
+                    "rewrite",
                     {
                         lang: GUESS_REWRITE.format(
                             name=LANG_NAMES[lang],
                             markets=market_list(),
                             items="\n\n".join(
-                                f"{i}: sheet {json.dumps({f: sheets[i][f] for f in ('market', 'direction', 'from', 'last', 'label', 'hedge', 'points')}, ensure_ascii=False)}\n"
+                                f"{i}: sheet {json.dumps({f: sheets[i][f] for f in ('market', 'direction', 'from', 'last', 'label', 'hedge', 'numbers', 'points')}, ensure_ascii=False)}\n"
                                 f"wrote {json.dumps(texts[lang].get(i), ensure_ascii=False)}\nfailed: {'; '.join(bad[lang][i])}"
                                 for i in failing_ids
                             ),
                         )
                         for lang, failing_ids in again.items()
-                    }
+                    },
                 )
                 for lang, failing_ids in again.items():
                     texts[lang].update({i: redone[lang].get(i) for i in failing_ids})
                 forms_again = parallel(
-                    {lang: read(lang, again[lang], texts[lang]) for lang in again}
+                    "read again", {lang: read(lang, again[lang], texts[lang]) for lang in again}
                 )
                 for lang, failing_ids in again.items():
                     still = judge(lang, failing_ids, texts[lang], forms_again[lang])
