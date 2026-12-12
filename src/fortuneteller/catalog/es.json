@@ -71,6 +71,7 @@
   "guess.news": "Nuestra predicción, a partir de las noticias",
   "guess.grounded": "Nuestra predicción, a partir de las noticias y de casos parecidos del pasado",
   "guess.oil": "Predicción de nuestro asistente de IA especializado en petróleo",
+  "guess.in_english": "(en inglés)",
   "guesser.news": "según las noticias",
   "guesser.grounded": "según las noticias y casos anteriores",
   "card.higher": "▲ Subirá",

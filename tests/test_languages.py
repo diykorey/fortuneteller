@@ -756,3 +756,318 @@ def test_python_words_every_month_as_the_page_does() -> None:
 
     # then every month is the same, any space character counting as one
     assert [re.sub(r"\s", " ", str(p)) for p in page] == [re.sub(r"\s", " ", p) for p in python]  # type: ignore[union-attr]
+
+
+# Row 4a: a day's guesses in nine languages, the model stubbed.
+GUESS_ROWS = [
+    {
+        "stated": "2026-12-10",
+        "market": "BTC",
+        "direction": "down",
+        "first": "2026-12-11",
+        "last": "2027-02-12",
+        "statement": "Bitcoin will be cheaper on February 12, 2027 than on December 10, 2026.",
+        "reasoning": "It fell about 5.5 in 100 today. Rates rose two times this year.",
+        "confidence": "low",
+        "guesser": "news",
+    },
+    {
+        "stated": "2026-12-10",
+        "market": "ITB",
+        "direction": "down",
+        "first": "2026-12-11",
+        "last": "2027-02-12",
+        "statement": "US homebuilder stocks will close lower on February 12, 2027 than on December 10, 2026.",
+        "reasoning": "Rates rose.",
+        "confidence": "",
+        "guesser": "news",
+    },
+]
+FRONT_ROW = {
+    "stated": "2026-12-10",
+    "market": "ITB",
+    "direction": "down",
+    "last": "2027-02-12",
+    "statement": "Homebuilder shares will be lower on February 12, 2027 than on December 10, 2026.",
+    "why": "Interest rates went up.",
+    "withdrawn": "",
+}
+POINTS = {
+    "BTC": [
+        {"note": "Bitcoin's move today, 5.5 in 100", "way": "down"},
+        {"note": "rate moves this year, 2 times", "way": "up"},
+    ],
+    "ITB": [{"note": "interest rates", "way": "up"}],
+}
+
+
+def _written(lang: str, market: str, again: bool) -> dict[str, str]:
+    """A stub's text: the sheet's numbers in ``lang``'s way, German's Bitcoin a wrong number."""
+    dec = "," if lang in cli.DECIMAL_COMMA else "."
+    if lang in ("zh-Hans", "ja"):
+        dates = "2027年2月12日 / 2026年12月10日"
+    else:
+        dates = "12 / 2027 / 10 / 2026"
+    if market == "BTC":
+        n = "5,7" if lang == "de" else f"5{dec}5"
+        return {"statement": f"{lang} {market} {dates}", "why": f"{n} / 100, 2 ×."}
+    return {"statement": f"{lang} {market} {dates}", "why": f"{lang} {'again' if again else ''}"}
+
+
+def _stub(prompt: str, calls: list[str]) -> str:
+    """The model's answers: points, texts and forms read from the prompt's ids and sheets; French
+    reads ITB as a tested forecast and Japanese finds an extra line in Bitcoin, each every time."""
+    ids = re.findall(r"^(\d+):", prompt, re.M)
+    if prompt.startswith("Below are texts"):
+        calls.append("points")
+        markets = re.findall(r"^\d+:\n(\w+)", prompt, re.M)
+        return json.dumps(
+            {i: POINTS["BTC" if m == "Bitcoin" else "ITB"] for i, m in zip(ids, markets)}
+        )
+    if prompt.startswith(("You write in", "You wrote the")):
+        lang = next(
+            c
+            for c, n in cli.LANG_NAMES.items()
+            if f" in {n} " in prompt[:60] or f"the {n} texts" in prompt[:60]
+        )
+        again = prompt.startswith("You wrote")
+        calls.append(("rewrite " if again else "write ") + lang)
+        markets = re.findall(r'^(\d+): (?:sheet )?\{"market": "([^"]+)"', prompt, re.M)
+        return json.dumps({i: _written(lang, m, again) for i, m in markets})
+    lang = next(c for c, n in cli.LANG_NAMES.items() if f"from a {n} web page" in prompt)
+    calls.append("read " + lang)
+    forms = {}
+    for i in ids:
+        block = prompt.split(f"\n{i}:\n", 1)[1].split("\n\n", 1)[0]
+        market = "BTC" if "Bitcoin" in block or "BTC" in block else "ITB"
+        forms[i] = {
+            "market": market,
+            "direction": "down",
+            "from": "2026-12-10",
+            "last": "2027-02-12",
+            "label": "tested forecast" if lang == "fr" and market == "ITB" else "our guess",
+            "hedge": "none",
+            "language": cli.LANG_NAMES[lang],
+            "points": [p["way"] for p in POINTS[market]],
+            "extra": lang == "ja" and market == "BTC",
+        }
+    return json.dumps(forms)
+
+
+def test_a_days_guesses_are_written_checked_and_held_back_per_language() -> None:
+    # given a day of two guesses, one on the front page, and a model whose German changes a
+    # number, whose French reader loses a label and whose Japanese reader finds an extra line
+    calls: list[str] = []
+
+    # when the day's languages are run
+    done = cli.languages_day(GUESS_ROWS, [FRONT_ROW], "2026-12-10", run=lambda p: _stub(p, calls))
+
+    # then one extraction, one English reading, eight writes, eight readings, and one rewrite and
+    # reading for each language that failed: German, French and Japanese
+    assert calls.count("points") == 1 and calls.count("read en") == 1
+    assert sorted(c for c in calls if c.startswith("rewrite")) == [
+        "rewrite de",
+        "rewrite fr",
+        "rewrite ja",
+    ]
+    assert done.calls == 1 + 1 + 8 + 8 + 3 + 3 == len(calls)
+    # and German's and Japanese's Bitcoin and French's ITB pairs are held back in that language
+    # only, each for its planted fault, the other languages shown
+    assert sorted(h.split(" ")[3] for h in done.held) == ["de", "fr", "fr", "ja"]
+    assert any(h.startswith("held: BTC 2027-02-12 de numbers") for h in done.held)
+    assert all("label" in h for h in done.held if " fr " in h)
+    assert any(h.startswith("held: BTC 2027-02-12 ja extra") for h in done.held)
+    btc = done.record["BTC|down|2027-02-12|news"]["ledger"]
+    assert set(btc["texts"]) == set(cli.LANGUAGES) - {"de", "ja"}
+    assert btc["en_hash"] == cli.en_hash(
+        {"statement": GUESS_ROWS[0]["statement"], "why": GUESS_ROWS[0]["reasoning"]}
+    )
+    itb = done.record["ITB|down|2027-02-12|news"]
+    assert set(itb) == {"ledger", "front"}
+    assert set(itb["front"]["texts"]) == set(cli.LANGUAGES) - {"fr"}
+    assert itb["front"]["texts"]["en"] == {
+        "statement": FRONT_ROW["statement"],
+        "why": FRONT_ROW["why"],
+    }
+    assert done.held_keys == {"BTC|down|2027-02-12|news", "ITB|down|2027-02-12|news"}
+
+
+def test_a_kept_pair_with_its_english_unchanged_is_not_redone() -> None:
+    # given a day already written, then its front page's ITB reworded
+    first = cli.languages_day(GUESS_ROWS, [FRONT_ROW], "2026-12-10", run=lambda p: _stub(p, []))
+    reworded = dict(FRONT_ROW, why="Interest rates went up again.")
+    calls: list[str] = []
+
+    # when the day is run again
+    done = cli.languages_day(
+        GUESS_ROWS, [reworded], "2026-12-10", first.record, run=lambda p: _stub(p, calls)
+    )
+
+    # then only the reworded pair is redone, and the others are kept as they were
+    assert done.record["BTC|down|2027-02-12|news"] == first.record["BTC|down|2027-02-12|news"]
+    assert (
+        done.record["ITB|down|2027-02-12|news"]["ledger"]
+        == first.record["ITB|down|2027-02-12|news"]["ledger"]
+    )
+    assert (
+        done.record["ITB|down|2027-02-12|news"]["front"]["texts"]["en"]["why"]
+        == "Interest rates went up again."
+    )
+    assert calls.count("points") == 1
+
+
+@pytest.mark.parametrize(
+    ("lang", "text"),
+    [
+        ("en", "about 1.858 billion bushels, 60,000 dollars, two more, on 2027-03-05; 1.6 in 100"),
+        (
+            "de",
+            "etwa 1,858 Milliarden Scheffel, 60.000 Dollar, 2 weitere, am 5. März 2027; 1,6 von 100",
+        ),
+        ("fr", "environ 1,858 milliard, 60 000 dollars, 2 autres, le 5 mars 2027 ; 1,6 sur 100"),
+        ("zh-Hans", "约18.58亿蒲式耳，6万美元，再2次，2027年3月5日；每100下跌1.6"),
+        ("ja", "約18億5800万ブッシェル、6万ドル、あと2回、2027年3月5日、100のうち1.6"),
+        ("uk", "близько 1,858 млрд бушелів, 60 000 доларів, ще 2, 5 березня 2027; 1,6 зі 100"),
+    ],
+)
+def test_a_guess_number_reads_the_same_in_every_language(lang: str, text: str) -> None:
+    # given the same numbers written in a language's way, a scale word after digits
+
+    # when part 1 reads them
+    found = cli.guess_numbers(text, lang)
+
+    # then they are the English's values
+    assert found == [1.6, 2.0, 5.0, 100.0, 2027.0, 60000.0, 1858000000.0]
+
+
+def test_part_1_on_a_guess_fails_a_number_word_a_wrong_number_and_a_link() -> None:
+    # given texts with a spelled number, a changed number and a link
+    numbers = cli.guess_numbers("It fell 5.5 in 100.", "en")
+
+    # when part 1 reads each
+    word = cli.guess_part1(
+        {"statement": "Er fiel um 5,5 von 100.", "why": "zwei Mal."}, numbers, "de"
+    )
+    wrong = cli.guess_part1({"statement": "Il a chuté de 5,7 sur 100.", "why": "x"}, numbers, "fr")
+    link = cli.guess_part1({"statement": "5.5 / 100", "why": "https://example.com"}, numbers, "en")
+
+    # then each fails for its reason
+    assert word == ["number words ['zwei']"]
+    assert wrong and wrong[0].startswith("numbers: [5.7]")
+    assert link == ["a link"]
+
+
+def test_two_guessers_on_one_market_keep_two_keys_and_the_front_row_pairs_the_first() -> None:
+    # given two guessers' EURUSD guesses with one end, and a front row for it
+    rows = [
+        dict(GUESS_ROWS[0], market="EURUSD", guesser=g, reasoning=g) for g in ("news", "grounded")
+    ]
+    front = [dict(FRONT_ROW, market="EURUSD", direction="down", last=rows[0]["last"])]
+
+    # when the day's English pairs are built
+    pairs = cli.guess_pairs(rows, front, "2026-12-10")
+
+    # then each guesser has its key, and only the first, as the page pairs, has the front pair
+    assert set(pairs) == {"EURUSD|down|2027-02-12|news", "EURUSD|down|2027-02-12|grounded"}
+    assert set(pairs["EURUSD|down|2027-02-12|news"]) == {"ledger", "front"}
+    assert set(pairs["EURUSD|down|2027-02-12|grounded"]) == {"ledger"}
+
+
+def test_the_stats_page_shows_a_guess_in_its_language_and_marks_english_otherwise(
+    tmp_path: Path,
+) -> None:
+    # given two guesses of one day, the first written in German, the second's German held back,
+    # and a third guess of a day with no file
+    one = _guess("SPY / ES", "", "", stated="2026-12-10", statement="Up.", reasoning="Because.")
+    two = _guess("KC", "", "", stated="2026-12-10", statement="Down.", reasoning="Since.")
+    three = _guess("GC / XAU", "", "", stated="2026-12-09", statement="Gold.", reasoning="So.")
+    record = {
+        cli.guess_key(r): {
+            "ledger": {
+                "en_hash": cli.en_hash({"statement": r["statement"], "why": r["reasoning"]}),
+                "texts": {"de": {"statement": "Höher.", "why": "Weil."}} if r is one else {},
+            }
+        }
+        for r in (one, two)
+    }
+    (tmp_path / "langs").mkdir()
+    (tmp_path / "langs" / "2026-12-10.json").write_text(json.dumps(record))
+    path = tmp_path / "stats" / "index.html"
+
+    # when the stats page is written, and again after the first guess is reworded in English
+    cli.write_stats(path, [one, two, three], set(), [one, two, three])
+    german = (path.parent / "de" / "index.html").read_text()
+    reworded = [dict(one, statement="Up, reworded."), two, three]
+    cli.write_stats(path, reworded, set(), reworded)
+    stale = (path.parent / "de" / "index.html").read_text()
+
+    # then German shows the first in German, and the others, and the reworded one, in English,
+    # marked; English is unmarked
+    assert "Höher." in german and "Weil." in german and "Up." not in german
+    assert "Down. (auf Englisch)" in german and "Gold. (auf Englisch)" in german
+    assert "Up, reworded. (auf Englisch)" in stale and "Höher." not in stale
+    assert "(in English)" not in path.read_text()
+
+
+def test_every_written_day_holds_the_english_it_was_written_from() -> None:
+    # given every day with a langs/ file, and the ledger and front page as they stand
+    predicts = Path(__file__).parent.parent / "docs" / "predicts"
+    ledger = cli._read_rows(predicts / "our-guesses.csv")
+    front = cli._read_rows(predicts / "front.csv")
+
+    for path in sorted((predicts / "langs").glob("*.json")):
+        # when the day's English pairs are built again
+        day = path.stem
+        pairs = cli.guess_pairs([r for r in ledger if r["stated"] == day], front, day)
+        record = json.loads(path.read_text())
+
+        # then each record is a guess of the day, its English and hash the English it shows,
+        # and every text is in one of the nine languages with both its parts
+        assert set(record) <= set(pairs), day
+        for key, kinds in record.items():
+            for kind, pair in kinds.items():
+                english = pairs[key][kind]
+                assert pair["en_hash"] == cli.en_hash(english), (day, key, kind)
+                assert pair["texts"]["en"] == english, (day, key, kind)
+                assert set(pair["texts"]) <= set(cli.LANGUAGES)
+                assert all(
+                    t["statement"].strip() and t["why"].strip() for t in pair["texts"].values()
+                )
+
+
+def test_an_extraction_that_drops_a_number_is_redone_with_its_reason() -> None:
+    # given an extractor whose first notes for Bitcoin drop the English's "two times"
+    calls: list[str] = []
+    prompts: list[str] = []
+
+    def run(prompt: str) -> str:
+        prompts.append(prompt)
+        if prompt.startswith("Below are texts") and calls.count("points") == 0:
+            calls.append("points")
+            return json.dumps({"0": POINTS["BTC"][:1], "1": POINTS["ITB"], "2": POINTS["ITB"]})
+        return _stub(prompt, calls)
+
+    # when the day's languages are run
+    done = cli.languages_day(GUESS_ROWS, [FRONT_ROW], "2026-12-10", run=run)
+
+    # then the English fails part 1 on the missing 2, the extraction is redone for it alone with
+    # that reason, and Bitcoin is written from the second notes
+    assert calls.count("points") == 2 and calls.count("read en") == 2
+    again = next(p for p in prompts[1:] if p.startswith("Below are texts"))
+    assert "A first try at 0 failed a check: numbers: [2.0] not on the sheet, [] missing" in again
+    assert "ITB" not in again.split("\n\n", 1)[1]
+    assert "fr" in done.record["BTC|down|2027-02-12|news"]["ledger"]["texts"]
+
+
+def test_a_market_read_by_its_codes_first_part_passes_and_zero_is_a_number() -> None:
+    # given a sheet for SPY / ES, a form naming SPY, and an English rate "at zero"
+    sheet = {"market": "SPY / ES", "direction": "up", "from": "2026-12-10", "last": "2027-01-22"}
+    sheet |= {"label": "our guess", "hedge": "low", "points": []}
+    form = {k: v for k, v in sheet.items() if k != "points"} | {"market": "SPY", "points": []}
+
+    # when part 2 compares the form and part 1 reads the English
+    bad = cli.guess_form_bad(form | {"hedge": "none", "language": "German"}, sheet, "de")
+    zero = cli.guess_numbers("Switzerland left its rate at zero.", "en")
+
+    # then both pass
+    assert bad == [] and zero == [0.0]

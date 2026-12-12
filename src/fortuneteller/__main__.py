@@ -28,7 +28,7 @@ from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from importlib.resources import files
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 import duckdb
 
@@ -5701,12 +5701,15 @@ def write_stats(
 ) -> None:
     """The stats page in every language: the tally, the record by kind, and every guess with its
     grade and review; English at ``path``, each other language at ``<code>/index.html`` beside
-    it (step 96, row 2b). Each guess's statement, reasoning and review stay as written (row 4)."""
+    it (step 96, row 2b). Each guess's statement and reasoning in the language from
+    ``langs/<day>.json`` where its English is unchanged, else in English, marked (row 4a); the
+    review as written (row 4c)."""
     page = files("fortuneteller").joinpath("stats.html").read_text()
+    langs = read_langs(path.parent.parent / "langs")
     for lang in LANGUAGES:
         out = path if lang == "en" else path.parent / lang / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        body = _stats_body(lang, path, rows, promoted, ledger)
+        body = _stats_body(lang, path, rows, promoted, ledger, langs)
         out.write_text(
             page.replace('<html lang="en">', f'<html lang="{lang}">')
             .replace("__STATS_TITLE__", _attr(say(lang, "sub.title")))
@@ -5723,12 +5726,33 @@ def _attr(text: str) -> str:
     return escape(text)
 
 
+def read_langs(folder: Path) -> dict[str, Any]:
+    """Step 96, row 4a: every day's ``langs/<day>.json``, by day."""
+    if not folder.is_dir():
+        return {}
+    return {p.stem: json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))}
+
+
+def guess_text(
+    lang: str, r: Mapping[str, str], langs: Mapping[str, Any], kind: str = "ledger"
+) -> tuple[str, str, bool]:
+    """A ledger guess's statement and reasoning in ``lang`` from its day's ``langs`` record, when
+    its English there is the ledger's; else the English, and true."""
+    pair = {"statement": r.get("statement") or "", "why": r.get("reasoning") or ""}
+    found = langs.get(r.get("stated", ""), {}).get(guess_key(r), {}).get(kind) or {}
+    text = found.get("texts", {}).get(lang) if found.get("en_hash") == en_hash(pair) else None
+    if not text:
+        return pair["statement"], pair["why"], True
+    return str(text["statement"]), str(text["why"]), False
+
+
 def _stats_body(
     lang: str,
     path: Path,
     rows: Sequence[Mapping[str, str]],
     promoted: set[str],
     ledger: Sequence[Mapping[str, str]],
+    langs: Mapping[str, Any] | None = None,
 ) -> str:
     """One language's stats page body; every word a catalog key but the guesses' own texts."""
     from html import escape
@@ -5765,6 +5789,8 @@ def _stats_body(
 
     def item(r: Mapping[str, str]) -> str:
         grade = r.get("grade") or "open"
+        statement, reasoning, english = guess_text(lang, r, langs or {})
+        marked = " " + escape(say(lang, "guess.in_english")) if english and lang != "en" else ""
         market = r["market"]
         named = say(lang, f"plain.{market}") if market in PLAIN_MARKETS else market
         move = ""
@@ -5786,10 +5812,10 @@ def _stats_body(
                 )
             )
             + f" · <b>{escape(say(lang, 'sub.grade', g=_slug(grade)))}</b>{move}</div>",
-            f"<p class='statement'>{escape(r.get('statement') or '')}</p>",
+            f"<p class='statement'>{escape(statement)}{marked}</p>",
         ]
-        if r.get("reasoning"):
-            parts.append(f"<p>{say(lang, 'sub.reasoning', text=escape(r['reasoning']))}</p>")
+        if reasoning:
+            parts.append(f"<p>{say(lang, 'sub.reasoning', text=escape(reasoning))}</p>")
         if r.get("review"):
             parts.append(f"<p>{say(lang, 'sub.review', text=escape(r['review']))}</p>")
         if r.get("source"):
@@ -5928,6 +5954,7 @@ def stated_forecasts(
         "usda": usda_lines(),
         "sayings": _page_sayings(con),
         "days": write_days(ledger, kept_path.parent / "days"),
+        "langs": sorted(q.stem for q in (kept_path.parent / "langs").glob("*.json")),
         "kinds": kind_rows(kinds),
         "charts": day_section(kinds),
     }
@@ -6395,6 +6422,514 @@ def _big_moves(_args: argparse.Namespace) -> int:
     return 0
 
 
+# Step 96, row 4a (docs/steps/languages.md): a day's guesses in eight more languages, written
+# natively from fact sheets, checked by code (part 1) and a fresh reader (part 2), kept in
+# docs/predicts/langs/<day>.json.
+LANG_NAMES = {
+    "en": "English",
+    "fr": "French",
+    "de": "German",
+    "it": "Italian",
+    "es": "Spanish",
+    "nl": "Dutch",
+    "zh-Hans": "Simplified Chinese",
+    "ja": "Japanese",
+    "uk": "Ukrainian",
+}
+# A number followed by one of these is read as one value: "1.858 billion" and "18.58亿" agree.
+SCALES: dict[str, dict[str, float]] = {
+    "en": {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12},
+    "fr": {"mille": 1e3, "millions?": 1e6, "milliards?": 1e9},
+    "de": {"Tausend": 1e3, "Mio\\.": 1e6, "Millionen": 1e6, "Million": 1e6, "Mrd\\.": 1e9}
+    | {"Milliarden": 1e9, "Milliarde": 1e9, "Billionen": 1e12, "Billion": 1e12},
+    "it": {"mila": 1e3, "milion[ei]": 1e6, "miliard[oi]": 1e9},
+    "es": {"mil millones": 1e9, "mil": 1e3, "millones": 1e6, "millón": 1e6},
+    "nl": {"duizend": 1e3, "miljoen": 1e6, "miljard": 1e9},
+    "uk": {"тис\\.": 1e3, "тисяч[аі]?": 1e3, "млн": 1e6, "мільйон(?:а|ів)?": 1e6}
+    | {"млрд": 1e9, "мільярд(?:а|ів)?": 1e9},
+    "zh-Hans": {"万亿": 1e12, "百万": 1e6, "千万": 1e7, "万": 1e4, "亿": 1e8, "千": 1e3},
+    "ja": {"兆": 1e12, "百万": 1e6, "千万": 1e7, "万": 1e4, "億": 1e8, "千": 1e3},
+}
+DECIMAL_COMMA = {"fr", "de", "it", "es", "nl", "uk"}
+# The English guessers' number words, read as numbers in the English (its "two more rate
+# increases" is the 2 a German text writes); in any other language a number word fails.
+EN_NUMBER_WORDS = {
+    "zero": 0,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "twenty": 20,
+    "dozen": 12,
+    "hundred": 100,
+    "thousand": 1e3,
+    "million": 1e6,
+    "billion": 1e9,
+}
+
+
+def guess_key(r: Mapping[str, str]) -> str:
+    return "|".join((r["market"], r["direction"], r["last"], r.get("guesser") or "news"))
+
+
+def guess_pairs(
+    rows: Sequence[Mapping[str, str]], front: Sequence[Mapping[str, str]], day: str
+) -> dict[str, dict[str, dict[str, str]]]:
+    """Each of the day's ledger guesses' English: its ``ledger`` pair (History, the stats sub-page)
+    and, when ``front.csv`` has a row paired with it the page's way, its ``front`` pair (Today)."""
+
+    def key(r: Mapping[str, str]) -> tuple[str, str, str]:
+        return (r["market"], r["direction"], r["last"])
+
+    out: dict[str, dict[str, dict[str, str]]] = {}
+    for r in rows:
+        out[guess_key(r)] = {"ledger": {"statement": r["statement"], "why": r["reasoning"]}}
+    used: set[int] = set()
+    for p in (p for p in front if p.get("stated") == day and not p.get("withdrawn")):
+        at = next((i for i, r in enumerate(rows) if i not in used and key(r) == key(p)), None)
+        if at is not None:
+            used.add(at)
+            out[guess_key(rows[at])]["front"] = {"statement": p["statement"], "why": p["why"]}
+    return out
+
+
+def en_hash(pair: Mapping[str, str]) -> str:
+    import hashlib
+
+    return hashlib.sha256(f"{pair['statement']}\n{pair['why']}".encode()).hexdigest()
+
+
+def guess_from(r: Mapping[str, str]) -> str:
+    """The day whose close a guess compares with: the last weekday on or before the day it was
+    stated, and before its first close."""
+
+    def back(d: date) -> date:
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+        return d
+
+    first = date.fromisoformat(r["first"])
+    return min(back(date.fromisoformat(r["stated"])), back(first - timedelta(days=1))).isoformat()
+
+
+def guess_numbers(text: str, lang: str) -> list[float]:
+    """Every number in ``text``, read in ``lang``'s way: a thousands separator joined, a scale word
+    after it multiplied in, a date's month left out (an ISO date's, a CJK 12月); in English its
+    number words too."""
+    text = re.sub(r"\b(\d{4})-\d{2}-(\d{2})\b", r"\2 \1", text)
+    text = re.sub(r"\d+(?=(?:\s*[〜~～\-–]\s*\d+)?\s*月)", "", text)
+    dec, group = (
+        (",", r"[.\u00a0\u202f\u2009 ]")
+        if lang in DECIMAL_COMMA
+        else (".", r"[,\u00a0\u202f\u2009 ]")
+    )
+    if lang == "fr" or lang == "uk":
+        group = r"[\u00a0\u202f\u2009 ]"
+    scales = SCALES.get(lang, {})
+    scale = "|".join(sorted(scales, key=len, reverse=True))
+    number = (
+        rf"\d{{1,3}}(?:{group}\d{{3}})+(?:{re.escape(dec)}\d+)?(?!\d)|\d+(?:{re.escape(dec)}\d+)?"
+    )
+    end = "" if lang in ("zh-Hans", "ja") else r"(?!\w)"
+    pattern = rf"({number})" + (rf"(?:\s*({scale}){end})?" if scale else "")
+    found: list[float] = []
+    last_end, last_scale = -1, 0.0
+    for m in re.finditer(pattern, text):
+        raw = re.sub(group, "", m.group(1)).replace(dec, ".")
+        value, size = float(raw), 1.0
+        if scale and m.group(2):
+            size = next(v for s, v in scales.items() if re.fullmatch(s, m.group(2)))
+            value *= size
+        if end == "" and m.start() == last_end and size < last_scale:
+            found[-1] += value  # 18億5800万, one number
+        else:
+            found.append(value)
+        last_end, last_scale = m.end(), size
+    if lang == "en":
+        rest = re.sub(pattern, " ", text)
+        for w, v in EN_NUMBER_WORDS.items():
+            found += [float(v)] * len(re.findall(rf"\b{w}s?\b", rest, re.I))
+    return sorted({round(v, 6) for v in found})
+
+
+def guess_part1(pair: Mapping[str, str], numbers: Sequence[float], lang: str) -> list[str]:
+    """Part 1 on one text: its numbers, read in its language, are the sheet's, both ways; no number
+    word of its language outside a number's scale; no link."""
+    text = f"{pair.get('statement', '')}\n{pair.get('why', '')}"
+    bad = []
+    if not str(pair.get("statement", "")).strip() or not str(pair.get("why", "")).strip():
+        return ["missing"]
+    got = guess_numbers(text, lang)
+    if got != list(numbers):
+        extra = [n for n in got if n not in numbers]
+        lost = [n for n in numbers if n not in got]
+        bad.append(f"numbers: {extra} not on the sheet, {lost} missing")
+    if lang != "en":
+        scale = "|".join(SCALES.get(lang, {}))
+        plain = re.sub(rf"\d[\d.,\u00a0\u202f\u2009 ]*\s*(?:{scale})", " ", text) if scale else text
+        plain = re.sub(r"[一二三四五六七八九十]+月|三文鱼", " ", plain)
+        listed: Any = catalogs()[lang].get("check.number_words", [])
+        words = [str(w) for w in listed]
+        hits = [
+            w
+            for w in words
+            if (
+                w in plain
+                if re.match(r"[　-鿿]", w)
+                else re.search(rf"(?<!\w){w}(?!\w)", plain, re.I)
+            )
+        ]
+        if hits:
+            bad.append(f"number words {hits}")
+    if re.search(r"https?://|www\.", text):
+        bad.append("a link")
+    return bad
+
+
+GUESS_POINTS = """Below are texts from a web page of market guesses, each a guess's statement and its
+reasoning, in English. For each id, list the points the text makes, in order, each as a neutral
+note in plain English that names what the point is about and keeps every number the text gives,
+in digits (write a number the text spells as a word, such as "two", in digits; leave "one" and
+"a" as words), but does not say which way it goes, and its "way": "up" if the point says
+something is or goes higher, "down" if lower, else "none". The statement's own claim (the market
+higher or lower on its end date than at a close) is not a point. Answer with one JSON object and
+nothing else: {{"id": [{{"note": "...", "way": "..."}}, ...], ...}}.
+
+{texts}
+"""
+
+GUESS_WRITE = """You write in {name} for a free public web page of market guesses read by people
+with no financial education, as a native {name} writer would, in {name}'s usual phrasing and its
+markets' usual names, never sentence by sentence from English. Each guess below is a fact sheet:
+the market, the guess's direction, the day whose close it compares with ("from") and its end day
+("last"), its label (the makers' own guess, not a tested forecast; write it as their guess, "we
+expect", "we are wrong if"), and its points in order, each a note with its way. For each id write
+two texts: "statement", one sentence saying the market will be higher or lower at its end day than
+at the close of its from day; "why", the points in order, each saying its way. Use every number in
+"numbers" (they are in the notes and the statement's dates and close), in digits, with the same
+value (a scale word such as million or billion may follow its digits); write no other number, and
+never spell a number as a word ("one" and "a" may be words).
+Write each date with its day and year in digits and its month as {name} usually writes it. Say
+nothing the points do not say, state no confidence, and add no link. Answer with one JSON object
+and nothing else: {{"id": {{"statement": "...", "why": "..."}}, ...}}.
+
+The markets, by code:
+{markets}
+
+{sheets}
+"""
+
+GUESS_REWRITE = """You wrote the {name} texts below for a page of market guesses from their fact
+sheets, and a check failed each for the reason given. Write each again in {name} from its sheet,
+following the same rules: native {name} phrasing; every number in "numbers" in digits with the
+same value, no other number, no number spelled as a word ("one" and "a" may be words); each date's
+day and year in digits; nothing the points do not say; no confidence; no link. Answer with one
+JSON object and nothing else: {{"id": {{"statement": "...", "why": "..."}}, ...}}.
+
+The markets, by code:
+{markets}
+
+{items}
+"""
+
+GUESS_FORM = """Each text below is a guess from a {language_name} web page about markets, given
+with the notes of the points it should make (their directions left out). Fill a form for each id
+from the text alone, in English: "market", its code from the list below; "direction", "up" if it
+says the market will be higher at the end, else "down"; "from", the day whose close it compares
+with, and "last", its end day, each as YYYY-MM-DD; "label", "our guess" if it is the writers' own
+guess, "tested forecast" if it presents a pattern tested on past data; "hedge", the confidence it
+states ("low", "medium", "high") or "none"; "language", the language it is written in, in
+English; "points", for each note in order, "up", "down" or "none" as the text says it, or
+"missing" if the text does not make it; "extra", true if the text claims anything not among the
+notes and the statement, else false. Answer with one JSON object and nothing else:
+{{"id": {{"market": "...", "direction": "...", "from": "...", "last": "...", "label": "...",
+"hedge": "...", "language": "...", "points": [...], "extra": false}}, ...}}.
+
+The markets, by code:
+{markets}
+
+{items}
+"""
+
+
+def _answer_object(text: str) -> dict[str, object]:
+    """The first JSON object in ``text``; empty if there is none."""
+    decoder = json.JSONDecoder()
+    for at in (i for i, ch in enumerate(text) if ch == "{"):
+        try:
+            found, _ = decoder.raw_decode(text, at)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(found, dict):
+            return found
+    return {}
+
+
+def guess_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[str]:
+    """Part 2 on one text: the reader's form against the sheet, field by field."""
+    if not isinstance(form, dict):
+        return ["no form"]
+    bad = []
+    for f in ("market", "direction", "from", "last", "label"):
+        got = str(form.get(f, "")).strip()
+        if f == "market" and got == str(sheet[f]).split(" / ")[0]:
+            got = str(sheet[f])  # SPY for SPY / ES: each code's first part is its own
+        if got != str(sheet[f]):
+            bad.append(f"{f} {form.get(f)!r} not {sheet[f]!r}")
+    hedge = str(form.get("hedge", "none")).strip().lower()
+    if hedge not in ("none", str(sheet["hedge"])):
+        bad.append(f"hedge {hedge!r} not {sheet['hedge']!r}")
+    if str(form.get("language", "")).strip().lower() != LANG_NAMES[lang].lower():
+        bad.append(f"language {form.get('language')!r} not {LANG_NAMES[lang]!r}")
+    ways = [str(p["way"]) for p in sheet["points"]]
+    seen = [str(w).strip().lower() for w in form.get("points") or []]
+    if seen != ways:
+        bad.append(f"points {seen} not {ways}")
+    if form.get("extra"):
+        bad.append("extra")
+    return bad
+
+
+class LanguagesRun(NamedTuple):
+    record: dict[str, dict[str, dict[str, object]]]
+    held: list[str]
+    held_keys: set[str]
+    calls: int
+
+
+def languages_day(
+    rows: Sequence[Mapping[str, str]],
+    front: Sequence[Mapping[str, str]],
+    day: str,
+    kept: Mapping[str, dict[str, dict[str, object]]] | None = None,
+    run: Callable[[str], str] | None = None,
+    save: Path | None = None,
+) -> LanguagesRun:
+    """Step 96, row 4a: the day's guesses' texts in nine languages. One extraction and one English
+    reading; the eight written at once and the nine read at once; a failing text rewritten and read
+    once more, then held back. A pair already in ``kept`` with its English unchanged is kept."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    ask = run or (lambda prompt: _run_model(prompt, web=False))
+    calls = 0
+    log: list[dict[str, str]] = []
+
+    def call(name: str, prompt: str) -> dict[str, object]:
+        nonlocal calls
+        calls += 1
+        answer = ask(prompt)
+        log.append({"call": name, "prompt": prompt, "answer": answer})
+        return _answer_object(answer)
+
+    def parallel(step: str, jobs: dict[str, str]) -> dict[str, dict[str, object]]:
+        with ThreadPoolExecutor(max_workers=9) as pool:
+            done = {k: pool.submit(call, f"{step} {k}", p) for k, p in jobs.items()}
+            return {k: f.result() for k, f in done.items()}
+
+    others = [code for code in LANGUAGES if code != "en"]
+    pairs = guess_pairs(rows, front, day)
+    by_key = {guess_key(r): r for r in rows}
+    record: dict[str, dict[str, dict[str, object]]] = {}
+    sheets: dict[str, dict[str, Any]] = {}
+    for key, kinds in pairs.items():
+        r = by_key[key]
+        for kind, pair in kinds.items():
+            old = (kept or {}).get(key, {}).get(kind)
+            if old and old.get("en_hash") == en_hash(pair):
+                record.setdefault(key, {})[kind] = old
+                continue
+            ident = f"{len(sheets)}"
+            sheets[ident] = {
+                "key": key,
+                "kind": kind,
+                "market": r["market"],
+                "direction": r["direction"],
+                "first": r["first"],
+                "from": guess_from(r),
+                "last": r["last"],
+                "label": "our guess",
+                "hedge": r.get("confidence") or "none",
+                "english": pair,
+                "numbers": [],
+            }
+    held: list[str] = []
+    held_keys: set[str] = set()
+    if sheets:
+
+        def english(ids: Sequence[str]) -> str:
+            return "\n\n".join(
+                f"{i}:\n{sheets[i]['english']['statement']}\n{sheets[i]['english']['why']}"
+                for i in ids
+            )
+
+        def items(ids: Sequence[str], texts: Mapping[str, Any]) -> str:
+            out = []
+            for i in ids:
+                t = texts.get(i) or {}
+                notes = "\n".join(f"- {p['note']}" for p in sheets[i]["points"])
+                out.append(f"{i}:\n{t.get('statement', '')}\n{t.get('why', '')}\nNotes:\n{notes}")
+            return "\n\n".join(out)
+
+        def sheet_text(ids: Sequence[str]) -> str:
+            shown = ("market", "direction", "from", "last", "label", "hedge", "numbers", "points")
+            return "\n\n".join(
+                f"{i}: " + json.dumps({f: sheets[i][f] for f in shown}, ensure_ascii=False)
+                for i in ids
+            )
+
+        def read(lang: str, ids: Sequence[str], texts: Mapping[str, object]) -> str:
+            return GUESS_FORM.format(
+                language_name=LANG_NAMES[lang], markets=market_list(), items=items(ids, texts)
+            )
+
+        def judge(
+            lang: str, ids: Sequence[str], texts: Mapping[str, object], forms: Mapping[str, object]
+        ) -> dict[str, list[str]]:
+            out = {}
+            for i in ids:
+                t = texts.get(i)
+                bad = (
+                    guess_part1(t, sheets[i]["numbers"], lang)
+                    if isinstance(t, dict)
+                    else ["missing"]
+                )
+                bad += guess_form_bad(forms.get(i), sheets[i], lang)
+                if bad:
+                    out[i] = bad
+            return out
+
+        ids = list(sheets)
+        failing = ids
+        en_texts = {i: sheets[i]["english"] for i in ids}
+        bad_en: dict[str, list[str]] = {}
+        for attempt in range(2):
+            missed = "".join(
+                f"\nA first try at {i} failed a check: {'; '.join(bad_en[i])}."
+                for i in failing
+                if i in bad_en
+            )
+            found = call(
+                f"points {attempt + 1}", GUESS_POINTS.format(texts=english(failing)) + missed
+            )
+            for i in failing:
+                pts = found.get(i)
+                sheets[i]["points"] = [
+                    {"note": str(p.get("note", "")), "way": str(p.get("way", "none"))}
+                    for p in (pts if isinstance(pts, list) else [])
+                    if isinstance(p, dict)
+                ]
+                # The sheet's numbers: the statement's (its dates, its close) and the notes'.
+                notes = " ".join(p["note"] for p in sheets[i]["points"])
+                said = guess_numbers(sheets[i]["english"]["statement"], "en")
+                sheets[i]["numbers"] = sorted(set(said) | set(guess_numbers(notes, "en")))
+            forms = call(f"read en {attempt + 1}", read("en", failing, en_texts))
+            bad_en = judge("en", failing, en_texts, forms)
+            failing = list(bad_en)
+            if not failing:
+                break
+        for i in failing:
+            s = sheets[i]
+            held.append(f"held: {s['market']} {s['last']} all {'; '.join(bad_en[i])}")
+            held_keys.add(str(s["key"]))
+        good = [i for i in ids if i not in failing]
+        texts: dict[str, dict[str, Any]] = {"en": dict(en_texts)}
+        if good:
+            written = parallel(
+                "write",
+                {
+                    lang: GUESS_WRITE.format(
+                        name=LANG_NAMES[lang], markets=market_list(), sheets=sheet_text(good)
+                    )
+                    for lang in others
+                },
+            )
+            texts.update({lang: {i: written[lang].get(i) for i in good} for lang in others})
+            forms_by = parallel("read", {lang: read(lang, good, texts[lang]) for lang in others})
+            bad = {lang: judge(lang, good, texts[lang], forms_by[lang]) for lang in others}
+            again = {lang: list(b) for lang, b in bad.items() if b}
+            if again:
+                redone = parallel(
+                    "rewrite",
+                    {
+                        lang: GUESS_REWRITE.format(
+                            name=LANG_NAMES[lang],
+                            markets=market_list(),
+                            items="\n\n".join(
+                                f"{i}: sheet {json.dumps({f: sheets[i][f] for f in ('market', 'direction', 'from', 'last', 'label', 'hedge', 'numbers', 'points')}, ensure_ascii=False)}\n"
+                                f"wrote {json.dumps(texts[lang].get(i), ensure_ascii=False)}\nfailed: {'; '.join(bad[lang][i])}"
+                                for i in failing_ids
+                            ),
+                        )
+                        for lang, failing_ids in again.items()
+                    },
+                )
+                for lang, failing_ids in again.items():
+                    texts[lang].update({i: redone[lang].get(i) for i in failing_ids})
+                forms_again = parallel(
+                    "read again", {lang: read(lang, again[lang], texts[lang]) for lang in again}
+                )
+                for lang, failing_ids in again.items():
+                    still = judge(lang, failing_ids, texts[lang], forms_again[lang])
+                    for i, reasons in still.items():
+                        s = sheets[i]
+                        held.append(f"held: {s['market']} {s['last']} {lang} {'; '.join(reasons)}")
+                        held_keys.add(str(s["key"]))
+                        texts[lang].pop(i, None)
+        for i in ids:
+            s = sheets[i]
+            english_pair = dict(s["english"])
+            shown = {"en": english_pair}
+            if i in good:
+                shown |= {
+                    lang: {
+                        "statement": str(texts[lang][i]["statement"]),
+                        "why": str(texts[lang][i]["why"]),
+                    }
+                    for lang in others
+                    if isinstance(texts[lang].get(i), dict)
+                }
+            record.setdefault(str(s["key"]), {})[str(s["kind"])] = {
+                "en_hash": en_hash(english_pair),
+                "texts": shown,
+            }
+    if save is not None:
+        save.mkdir(parents=True, exist_ok=True)
+        (save / f"{day}.calls.json").write_text(
+            json.dumps({"calls": log, "sheets": sheets, "held": held}, ensure_ascii=False, indent=1)
+        )
+    return LanguagesRun(record, held, held_keys, calls)
+
+
+def _languages(args: argparse.Namespace) -> int:
+    folder = settings.scoreboard_dir.parent / "predicts"
+    day = args.day.isoformat()
+    rows = [r for r in _read_rows(folder / "our-guesses.csv") if r["stated"] == day]
+    if not rows:
+        print(f"languages: no guesses on {day}")
+        return 1
+    path = folder / "langs" / f"{day}.json"
+    kept = json.loads(path.read_text()) if path.exists() else None
+    started = time.monotonic()
+    done = languages_day(rows, _read_rows(folder / "front.csv"), day, kept, save=args.save)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(done.record, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    for line in done.held:
+        print(line)
+    minutes = (time.monotonic() - started) / 60
+    print(
+        f"languages: {day}, {len(rows)} guesses, {done.calls} calls, {minutes:.1f} minutes, "
+        f"{len(done.held_keys)} held"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     # Each flow's short name on the command line, read when the parser is built.
     event_names = [flow.cli_name for flow in flows.EVENT_FLOWS]
@@ -6652,6 +7187,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--replies", type=Path, help="read saved FRED replies, <id>.json and <id>.info.json"
     )
     p_shop.set_defaults(func=_shop_after_world)
+
+    p_languages = sub.add_parser(
+        "languages",
+        help="a day's guesses written in eight more languages and checked, in langs/DAY.json; step 96",
+    )
+    p_languages.add_argument("--day", type=date.fromisoformat, required=True, help="the day stated")
+    p_languages.add_argument(
+        "--save", type=Path, help="save every prompt and answer as DAY.calls.json in this folder"
+    )
+    p_languages.set_defaults(func=_languages)
 
     p_scoreboard = sub.add_parser(
         "scoreboard",

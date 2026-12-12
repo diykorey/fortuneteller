@@ -71,6 +71,7 @@
   "guess.news": "ニュースにもとづく私たちの予想",
   "guess.grounded": "ニュースと過去の似た事例にもとづく私たちの予想",
   "guess.oil": "原油専門のAIアシスタントによる予想",
+  "guess.in_english": "（英語）",
   "guesser.news": "ニュースから",
   "guesser.grounded": "ニュース＋過去の事例から",
   "card.higher": "▲ 上がる",
