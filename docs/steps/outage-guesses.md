@@ -40,7 +40,7 @@ All days and times are New York's, as the script's `day` is.
   was notified; a retry that would notify the same again is silent.
 - **Tried again:** the draft's unit restarts it 15 minutes after an exit 75 (`RestartForceExitStatus=75`,
   `RestartSec=15min`, `StartLimitIntervalSec=0`). systemd refuses a restart setting on a oneshot
-  unit, so the unit becomes `Type=exec`, its 40 minutes a run kept as `RuntimeMaxSec=40min`. A run that finds `kept-<day>` does not guess
+  unit, so the unit becomes `Type=exec`, its 60 minutes a run kept as `RuntimeMaxSec=60min`. A run that finds `kept-<day>` does not guess
   again: it publishes it (below), then goes on to the front page's proposal.
 - **Publishing a kept branch:** on a fresh `origin/main`, a new `guesses-<day>` branch takes the
   ledger rows the kept commit added, appended to `main`'s `our-guesses.csv` (the evening rewrites

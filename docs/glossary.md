@@ -1102,9 +1102,12 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Fact check** — *added 2026-12-09* ([step 96](steps/languages.md)): part 1, code finds every
   number and date of a text on its fact sheet and every count of the sheet in the text; part 2, a
   fresh reader given only the text fills a fixed JSON form, which code compares with the sheet
-  field by field. A text failing twice is *held back*: its guess is shown in no language.
-  *Amended 2026-12-12* (row 4a): a held-back text is held in its own language only, where the
-  guess shows in English followed by "(in English)".
+  field by field. A text failing twice is *held back* in its language, where its guess shows in
+  English followed by "(in English)" (*amended 2026-12-12*, row 4a: before, in no language).
+- **Ledger pair, front pair** — *added 2026-12-12* ([step 96](steps/languages.md), row 4a): a
+  guess's two English texts, the ledger's statement and reasoning (History, the stats sub-page)
+  and, when the front page carries it, `front.csv`'s statement and why (Today), each written and
+  checked in nine languages with its own `en_hash`, the SHA-256 of the English it came from.
 - **Scale word** — *added 2026-12-12* ([step 96](steps/languages.md), row 4a): a word after a
   number that multiplies it (billion, Milliarden, 亿, 万); part 1 reads the number and its scale
   word as one value, so "1.858 billion" and "18.58亿" agree.

@@ -1021,14 +1021,18 @@ def test_every_written_day_holds_the_english_it_was_written_from() -> None:
         pairs = cli.guess_pairs([r for r in ledger if r["stated"] == day], front, day)
         record = json.loads(path.read_text())
 
-        # then each record is a guess of the day, its English and hash the English it shows,
-        # and every text is in one of the nine languages with both its parts
+        # then each record is a guess of the day, each ledger pair's English and hash the English
+        # it shows; a front pair reworded or deleted since stands (row 4b: English never waits, the
+        # page shows its English, marked); every text in one of the nine languages with both its parts
         assert set(record) <= set(pairs), day
         for key, kinds in record.items():
             for kind, pair in kinds.items():
-                english = pairs[key][kind]
-                assert pair["en_hash"] == cli.en_hash(english), (day, key, kind)
-                assert pair["texts"]["en"] == english, (day, key, kind)
+                english = pairs[key].get(kind)
+                if kind == "ledger":
+                    assert english is not None, (day, key, kind)
+                    assert pair["en_hash"] == cli.en_hash(english), (day, key, kind)
+                    assert pair["texts"]["en"] == english, (day, key, kind)
+                assert pair["en_hash"] == cli.en_hash(pair["texts"]["en"]), (day, key, kind)
                 assert set(pair["texts"]) <= set(cli.LANGUAGES)
                 assert all(
                     t["statement"].strip() and t["why"].strip() for t in pair["texts"].values()
@@ -1071,3 +1075,30 @@ def test_a_market_read_by_its_codes_first_part_passes_and_zero_is_a_number() -> 
 
     # then both pass
     assert bad == [] and zero == [0.0]
+
+
+@pytest.mark.parametrize(
+    ("language", "points", "passes"),
+    [
+        ("Chinese", ["up", "none"], True),
+        ("Simplified Chinese", ["none", "down"], True),
+        ("English", ["up", "down"], False),
+        ("Chinese", ["down", "down"], False),
+        ("Chinese", ["up", "missing"], False),
+        ("Chinese", ["up"], False),
+    ],
+)
+def test_part_2_passes_a_languages_base_name_and_none_but_not_a_turned_or_lost_point(
+    language: str, points: list[str], passes: bool
+) -> None:
+    # given a Chinese text's sheet with an up point and a down point, and a reader's form
+    sheet = {"market": "BTC", "direction": "down", "from": "2026-12-10", "last": "2027-02-12"}
+    sheet |= {"label": "our guess", "hedge": "low"}
+    sheet["points"] = [{"note": "a", "way": "up"}, {"note": "b", "way": "down"}]  # type: ignore[assignment]
+    form = {k: v for k, v in sheet.items() if k != "points"} | {"hedge": "none"}
+
+    # when part 2 compares the form naming the language and the points
+    bad = cli.guess_form_bad(form | {"language": language, "points": points}, sheet, "zh-Hans")
+
+    # then the base name and a "none" pass, English, a turned point, a lost one and a short list fail
+    assert (bad == []) is passes, bad
