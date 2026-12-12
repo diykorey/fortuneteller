@@ -14,7 +14,7 @@ owner* marks a choice the owner made over another on the table.
 ## 2026-12-12: The day's guesses kept through an outage, by the owner
 
 **What:** the 14:00 draft no longer stops when GitHub cannot be reached: it makes the guesses,
-keeps them in a local commit when it cannot publish them, and is restarted every 15 minutes until
+keeps them in a local commit (`kept-<day>`) when it cannot publish them, and is restarted every 15 minutes until
 23:00 New York; the next run that reaches GitHub publishes what was kept. **Why:** on 2026-12-11
 the network was down at 14:00 and the day has no guesses; the owner: "If we cannot publish
 predictions we must store them locally". **Retires:** the draft's stop after three minutes

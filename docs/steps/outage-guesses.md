@@ -18,64 +18,90 @@ On 2026-12-11 the network was down at 14:00 New York: the draft tried GitHub for
 reported a failure it could not deliver (the issue needs GitHub too) and stopped before guessing.
 That day has no guesses. Making a guess needs the network as well (the Subscription LLM and its
 news search), so in a full outage nothing can be kept; what can be done is to try again later the
-same New York day, when a guess is still dated that day and still made before its span starts
-(its first close is the next one after it is made, [step 56](our-guesses.md)).
+same New York day. A guess's `stated` is the New York day `guess` runs on, and its span starts at
+the first close after its `made` time ([step 56](honest-page.md)), so a guess made later that day
+is still that day's and still made before its span.
 
 ## The way to reach it
 
+All days and times are New York's, as the script's `day` is.
+
 - **The draft does not stop on a failed fetch.** It tries GitHub for three minutes as now; then it
   goes on from the job's tree as it stands (the last `main` it fetched) and makes the guesses.
+  *GitHub unreachable* means that fetch failing, or a later push or `gh` call in the draft failing
+  after guesses are made.
 - **Guesses made, GitHub unreachable:** the ledger and the proposal are committed on a local branch
-  `guesses-<day>` in the job's tree, not pushed; a notification says they are kept on the laptop;
-  the draft exits 75 (a temporary failure).
-- **Nothing made** (the guess fails, or writes no row, with the network down): nothing is kept, a
+  `kept-<day>` in the job's tree, never pushed under that name; a notification says the guesses are
+  kept on the laptop; the draft exits 75 (a temporary failure). A `kept-` branch is a local branch
+  only this path makes, so it is never confused with a pushed `guesses-<day>` branch.
+- **Nothing made** (the guess fails or writes no row with GitHub unreachable): nothing is kept, a
   notification says so, and the draft exits 75.
-- **Tried again:** the draft's unit restarts it 15 minutes after an exit 75, as long as it takes,
-  with no start limit. A run that finds a local `guesses-<day>` branch the remote lacks does not
-  guess again: it pushes that branch, opens and merges its pull request as the draft does now, and
-  goes on to the front page's proposal. From 23:00 New York a run that still cannot make or
-  publish the day's guesses stops trying: it exits 0, notifies, and leaves an issue for the next
-  run that reaches GitHub. A local branch from an earlier day is pushed by the next run of any
-  step that reaches GitHub, its `made` times showing the guesses were made in time.
-- **The evening and the morning** push a local `guesses-<day>` branch the same way before their
-  own work, so a branch kept late at night is published by 08:30 or 18:00 at the latest.
+- **One notification of each kind a day:** a note `$FT_JOB_TREE.outage` records the day and what
+  was notified; a retry that would notify the same again is silent.
+- **Tried again:** the draft's unit restarts it 15 minutes after an exit 75 (`RestartForceExitStatus=75`,
+  `RestartSec=15min`, `StartLimitIntervalSec=0`). A run that finds `kept-<day>` does not guess
+  again: it publishes it (below), then goes on to the front page's proposal.
+- **Publishing a kept branch:** on a fresh `origin/main`, the kept commit is cherry-picked onto a new
+  `guesses-<day>` branch, so a `main` that moved since is kept (the commit only adds the day's rows
+  to `our-guesses.csv` and writes `front-next.csv`); the pull request is opened and merged on
+  passing checks as the draft does now, and `kept-<day>` is deleted. A cherry-pick that conflicts is
+  left as it is, `kept-<day>` kept, and reported (an issue: GitHub is up by then).
+- **The cut-off, 23:00:** a run from 23:00 that still cannot make or publish the day's guesses exits
+  0 and notifies; the note records the miss, and the next run of any step that reaches GitHub opens
+  the issue for it and clears the note. A `kept-` branch from an earlier day is published by the
+  next run of any step that reaches GitHub, its `made` times showing the guesses were made in time.
+- **The evening (18:00) publishes a kept branch before its scoring; the morning (`live`, 08:30)
+  after its call,** so the time-critical call never waits on it. Each push and `gh` call there is
+  given 120 seconds (`timeout 120`); a failure leaves the branch for the next run.
 
 ## The rule, fixed before measuring
 
 The step measures nothing from data; it passes on these, each in `tests/test_evening_prs.py`, the
 real script run against a local origin with `gh`, `uv`, `git push` and `notify-send` stood in for,
-as that file's tests do:
+as that file's tests do, and the stand-ins able to fail the fetch, the push or `gh` on demand:
 
-1. GitHub unreachable, the guess working: the ledger is committed on a local `guesses-<day>`
-   branch, nothing is pushed, one notification names the kept guesses, the exit is 75.
-2. The next run, GitHub back: the branch is pushed and its pull request opened and merged; `guess`
-   is not run again; the front page's proposal is opened as on any day.
-3. The network down altogether (the guess failing): nothing committed, a notification, exit 75.
-4. From 23:00 New York, still failing: exit 0, a notification, no further restart.
-5. The evening with a local `guesses-<day>` branch: it is pushed and merged before the scoring.
-6. A day with the network up: the draft runs exactly as before (the existing draft tests pass
+1. GitHub unreachable, the guess working: the ledger is committed on a local `kept-<day>` branch,
+   nothing is pushed, one notification names the kept guesses, the exit is 75.
+2. The next run, GitHub back and `main` moved meanwhile (another file changed and another day's
+   row added to `our-guesses.csv`): `guess` is not run again; `guesses-<day>` is pushed with
+   `main`'s new content and the kept rows, byte for byte as kept (the stand-in's rows carry a
+   `made` time), its pull request opened and merged, `kept-<day>` deleted; the front page's
+   proposal opened as on any day.
+3. A merged day's local `guesses-<day>` branch left in the tree, the next day's draft: it is not
+   pushed again.
+4. The network down altogether (the guess failing): nothing committed, a notification, exit 75; a
+   second such run the same day sends no second notification.
+5. From 23:00 (the stand-in clock), still failing: exit 0, a notification, the note holding the
+   miss; the next run that reaches GitHub opens one issue and clears it.
+6. The evening with a `kept-` branch: it is published before the scoring; the morning: after the
+   call.
+7. A day with GitHub up: the draft runs exactly as before (the existing draft tests pass
    unchanged).
 
-And: the unit `scripts/systemd/fortuneteller-draft.service` carries `RestartForceExitStatus=75`,
-`RestartSec=15min` and `StartLimitIntervalSec=0`, read with `systemctl --user show` after the
-installed units are reloaded.
+And the unit: after the change is merged, the installed units are reloaded
+(`XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user daemon-reload`) and `systemctl --user show
+fortuneteller-draft.service -p RestartForceExitStatus,RestartUSec,StartLimitIntervalUSec` shows
+75, 15min and 0. That a oneshot unit restarts on 75 is systemd's behaviour, checked once by a
+drill: a transient unit (`systemd-run --user`) with the same three settings, `RestartSec=5s`, whose
+script exits 75 twice then 0, is seen to run three times.
 
-**Expected outcome:** all six tests pass and the installed unit shows the three settings. The first
-real outage after the merge is recorded in Results, with its log, when it happens.
+**Expected outcome:** all seven tests pass, the installed unit shows the three settings, and the
+drill runs three times. The first real outage after the merge is recorded in Results with its log,
+whenever it happens; until then that part stays open.
 
 ## The steps
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The draft through an outage | The six tests pass in CI; the unit's settings shown installed; the owner told what changed. |
+| 1 | The draft through an outage | The seven tests pass in CI; after the merge, the unit's three settings shown installed and the drill's three runs, both in Results. |
 
 ## How you know it is right
 
-- **A day's guesses made twice:** test 2 requires `guess` not to run when the day's local branch
-  exists.
-- **Guesses published late but dated wrong:** the ledger's `stated` and `made` are written by
-  `guess` when it runs; a pushed branch carries them unchanged (test 2 compares the rows).
-- **The job looping past midnight into the next day's guesses:** test 4.
+- **A day's guesses made twice:** test 2, `guess` not run when `kept-<day>` exists.
+- **Guesses published late but dated wrong, or a stale branch overwriting `main`:** test 2, the
+  kept rows byte for byte on a `main` that moved.
+- **An ordinary day's branch published again:** test 3.
+- **The job looping past midnight into the next day's guesses:** test 5.
 
 ## What this step does not do
 
@@ -86,7 +112,8 @@ real outage after the merge is recorded in Results, with its log, when it happen
 
 ## Technical details
 
-`scripts/release-day.sh` (the fetch, the draft, a `push_kept` function the three steps call);
+`scripts/release-day.sh` (the fetch, the draft, a `publish_kept` function the draft, `score`
+and `live` steps call, the outage note);
 `scripts/systemd/fortuneteller-draft.service`; `tests/test_evening_prs.py`; the glossary
 (*kept guesses*).
 
