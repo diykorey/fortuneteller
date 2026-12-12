@@ -36,6 +36,14 @@ report() {
     exit 1
 }
 
+# As report, but the script goes on: a step whose failure must not hold the rest (step 96, row 4b:
+# English never waits on the languages).
+notice() {
+    printf '%s: %s\n' "$title" "$1"
+    popup "$title" "$1"
+    gh issue create -R "$repo" --title "$title" --body-file "$out" || true
+}
+
 # The front page's proposal of the day, still open at 16:00 New York, is shown again; it needs
 # neither the store nor the job's tree, so it takes no lock.
 if [ "$step" = remind ]; then
@@ -235,8 +243,27 @@ if [ "$step" = draft ]; then
         report "fetching main for the front page's guesses"
     cp "$proposal" "$job_tree/docs/predicts/front.csv"
     rm -f "$proposal"
+    # The day's guesses in nine languages, their front pairs the proposal's (step 96, row 4b); a run
+    # that fails is reported and the front page's proposal opens without its file.
+    langs=docs/predicts/langs
+    uv run --directory "$job_tree" fortuneteller languages --day "$day" ||
+        { notice "fortuneteller languages exited $?"; git -C "$job_tree" checkout -q -- "$langs" 2>/dev/null; langs=; }
+    # With no front pull request today, the file goes in its own, merged on passing checks.
+    langs_alone() {
+        [ -n "$langs" ] && [ -n "$(git -C "$job_tree" status --porcelain -- "$langs")" ] || return 0
+        git -C "$job_tree" checkout -q -- docs/predicts/front.csv
+        files=$langs
+        open_pr "The guesses of $day in nine languages" "langs-$day" \
+            "Written by the draft's \`fortuneteller languages\` at $(date -u +%H:%M:%SZ)."
+        if checks_pass "langs-$day"; then
+            merge_pr "langs-$day"
+        else
+            notice "the checks of langs-$day did not pass"
+        fi
+    }
     if git -C "$job_tree" diff --quiet -- docs/predicts/front.csv; then
         echo "front: the proposal is the page as it stands; nothing to approve"
+        langs_alone
         exit 0
     fi
     busy=
@@ -251,9 +278,10 @@ if [ "$step" = draft ]; then
     if [ -n "$busy" ]; then
         git -C "$job_tree" checkout -q -- docs/predicts/front.csv
         echo "front: an earlier front pull request was added to; today proposes nothing"
+        langs_alone
         exit 0
     fi
-    files=docs/predicts/front.csv
+    files="docs/predicts/front.csv $langs"
     open_pr "The front page's guesses, $day" "front-$day" \
         "Today's proposal for the front page's guesses. Reword \`statement\` or \`why\`, or delete a row; the other columns are locked. Merge it, or run \`fortuneteller approve\`; at 18:00 New York the evening publishes it as it stands, once it is 3 hours old."
     popup "The front page's guesses, $day" \
