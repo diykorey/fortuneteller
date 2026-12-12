@@ -618,5 +618,6 @@
   "basket.no.not_often": "Geen voorspelling: getest op {called, plural, one {# eerder jaar} other {# eerdere jaren}}, {right, plural, one {# keer} other {# keer}} goed en {wrong, plural, one {# keer} other {# keer}} fout. Dat is niet vaak genoeg goed.",
   "basket.rose.price": "De prijs steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
   "basket.rose.prices": "De prijzen stegen in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
-  "basket.rose.index": "De index steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}."
+  "basket.rose.index": "De index steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
+  "theme.dark": "Donker thema"
 }

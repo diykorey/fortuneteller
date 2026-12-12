@@ -619,5 +619,6 @@
   "basket.no.not_often": "Nessuna previsione: verificato su {called, plural, one {# anno passato} many {# anni passati} other {# anni passati}}, il pronostico ha indovinato {right, plural, one {# volta} many {# volte} other {# volte}} e sbagliato {wrong, plural, one {# volta} many {# volte} other {# volte}}, non abbastanza spesso per fare una previsione.",
   "basket.rose.price": "Il prezzo è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}.",
   "basket.rose.prices": "I prezzi sono saliti in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}.",
-  "basket.rose.index": "L'indice è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}."
+  "basket.rose.index": "L'indice è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}.",
+  "theme.dark": "Tema scuro"
 }

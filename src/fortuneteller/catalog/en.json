@@ -621,5 +621,6 @@
   "basket.no.not_often": "No forecast: tested on {called, plural, other {#}} past years, the guess was right {right, plural, other {#}} times and wrong {wrong, plural, other {#}} times: not often enough to say.",
   "basket.rose.price": "Its price rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
   "basket.rose.prices": "Its prices rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
-  "basket.rose.index": "It rose in {up, plural, other {#}} of {years, plural, other {#}} past years."
+  "basket.rose.index": "It rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
+  "theme.dark": "Dark theme"
 }

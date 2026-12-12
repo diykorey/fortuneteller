@@ -619,5 +619,6 @@
   "basket.no.not_often": "Прогнозу немає: на {called, plural, one {# минулому році} few {# минулих роках} many {# минулих роках} other {# минулих роках}} така оцінка справдилася {right, plural, one {# раз} few {# рази} many {# разів} other {# раза}} і не справдилася {wrong, plural, one {# раз} few {# рази} many {# разів} other {# раза}}, а це замало.",
   "basket.rose.price": "За {years, plural, one {# минулий рік} few {# минулі роки} many {# минулих років} other {# року}} ціна зростала {up, plural, one {# раз} few {# рази} many {# разів} other {# раза}}.",
   "basket.rose.prices": "За {years, plural, one {# минулий рік} few {# минулі роки} many {# минулих років} other {# року}} ціни зростали {up, plural, one {# раз} few {# рази} many {# разів} other {# раза}}.",
-  "basket.rose.index": "За {years, plural, one {# минулий рік} few {# минулі роки} many {# минулих років} other {# року}} індекс зростав {up, plural, one {# раз} few {# рази} many {# разів} other {# раза}}."
+  "basket.rose.index": "За {years, plural, one {# минулий рік} few {# минулі роки} many {# минулих років} other {# року}} індекс зростав {up, plural, one {# раз} few {# рази} many {# разів} other {# раза}}.",
+  "theme.dark": "Темна тема"
 }
