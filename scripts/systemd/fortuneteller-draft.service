@@ -1,12 +1,19 @@
 [Unit]
 Description=FortuneTeller draft: the day's guesses and the front page's proposal, with a notification
 
+# Step 100 (docs/steps/outage-guesses.md): an outage's exit 75 is tried again every 15 minutes,
+# with no limit; the script stops at 23:00 New York. systemd refuses that on a oneshot unit, so the
+# unit is exec and its 40 minutes a run are RuntimeMaxSec.
+StartLimitIntervalSec=0
+
 [Service]
-Type=oneshot
+Type=exec
 Environment=PATH=%h/.local/bin:/snap/bin:/usr/local/bin:/usr/bin:/bin
 Environment=FT_MAIN_CHECKOUT=%h/WorkVolume/work/projects/pet/fortuneteller
 Environment=FT_JOB_TREE=%h/.local/share/fortuneteller/release-day
 # The desktop's message bus, for the notification; a timer's run is not given it otherwise.
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
 ExecStart=%h/WorkVolume/work/projects/pet/fortuneteller/scripts/job-start.sh draft
-TimeoutStartSec=40min
+RuntimeMaxSec=40min
+RestartForceExitStatus=75
+RestartSec=15min

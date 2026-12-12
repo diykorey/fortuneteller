@@ -36,6 +36,14 @@ report() {
     exit 1
 }
 
+# As report, but the script goes on: a step whose failure must not hold the rest (step 96, row 4b:
+# English never waits on the languages).
+notice() {
+    printf '%s: %s\n' "$title" "$1"
+    popup "$title" "$1"
+    gh issue create -R "$repo" --title "$title" --body-file "$out" || true
+}
+
 # The front page's proposal of the day, still open at 16:00 New York, is shown again; it needs
 # neither the store nor the job's tree, so it takes no lock.
 if [ "$step" = remind ]; then
@@ -60,7 +68,14 @@ for _ in $(seq 12); do
     fi
     sleep 15
 done
-[ -n "$fetched" ] || report "git fetch"
+# The draft goes on without GitHub (docs/steps/outage-guesses.md): it makes the guesses from the
+# tree as it stands and keeps them on the laptop; every other step reports as before.
+offline=
+if [ -z "$fetched" ]; then
+    [ "$step" = draft ] || report "git fetch"
+    offline=1
+    echo "draft: GitHub cannot be reached; going on from the last main fetched"
+fi
 if [ ! -d "$job_tree" ]; then
     git -C "$main_checkout" worktree add -q --detach "$job_tree" origin/main ||
         report "git worktree add"
@@ -76,6 +91,66 @@ export FT_DB_WAIT=1800
 # rest of .env stays out of the job's environment.
 FT_FRED_API_KEY=$(sed -n 's/^FT_FRED_API_KEY=//p' "$main_checkout/.env" 2>/dev/null | head -1)
 export FT_FRED_API_KEY
+
+# Step 100 (docs/steps/outage-guesses.md): the hour in New York (FT_NY_HOUR stands in for it in
+# the tests), and a note of what an outage already notified, and of a day missed.
+hour=${FT_NY_HOUR:-$(TZ=America/New_York date +%H)}
+note="$job_tree.outage"
+notify_once() {
+    grep -qx "$day $1" "$note" 2>/dev/null && return 0
+    echo "$day $1" >>"$note"
+    popup "$2" "$3"
+}
+# An outage's exit: 75, so the unit tries again in 15 minutes; from 23:00, 0, the day's miss noted
+# for the next run that reaches GitHub to report.
+outage_exit() {
+    if [ "$hour" -ge 23 ]; then
+        echo "$day missed: $1" >>"$note"
+        popup "The guesses of $day: $1" "The draft stops trying for today; an issue follows once GitHub is back."
+        exit 0
+    fi
+    exit 75
+}
+# Kept guesses (step 100): each local kept-<day> branch goes onto a fresh main as guesses-<day>:
+# the ledger rows it added are appended to main's ledger, which the evening may have rewritten
+# since, and its proposal taken as it is; pushed, its pull request opened and merged on passing
+# checks; the kept branch deleted once its pull request is open. A day missed is reported. Any
+# failure leaves it for the next run; the tree goes back to main either way.
+ledger=docs/predicts/our-guesses.csv
+published_today=
+kept_proposal=$(mktemp)
+publish_kept() {
+    local b d
+    if grep -q ' missed: ' "$note" 2>/dev/null; then
+        timeout 120 gh issue create -R "$repo" --title "The guesses' draft missed a day" \
+            --body "$(grep ' missed: ' "$note")" && sed -i '/ missed: /d' "$note"
+    fi
+    for b in $(git -C "$job_tree" for-each-ref --format='%(refname:short)' 'refs/heads/kept-*'); do
+        d=${b#kept-}
+        timeout 120 git -C "$main_checkout" fetch -q origin || break
+        git -C "$job_tree" switch -q --discard-changes -C "guesses-$d" origin/main || break
+        git -C "$job_tree" show "$b:$ledger" | grep -vxFf <(git -C "$job_tree" show "$b^:$ledger") \
+            >>"$job_tree/$ledger"
+        # An earlier day's proposal is past; main's stands.
+        [ "$d" != "$day" ] ||
+            git -C "$job_tree" show "$b:docs/predicts/front-next.csv" >"$kept_proposal"
+        [ "$d" != "$day" ] || cp "$kept_proposal" "$job_tree/docs/predicts/front-next.csv"
+        git -C "$job_tree" commit -q -m "The guesses of $d" -- docs/predicts || break
+        timeout 120 git -C "$job_tree" -c credential.helper= -c credential.helper='!gh auth git-credential' \
+            push -q -f "https://github.com/$repo.git" "guesses-$d" &&
+            timeout 120 gh pr create -R "$repo" --base main --head "guesses-$d" --title "The guesses of $d" \
+                --body "Kept on the laptop through an outage and published at $(date -u +%H:%M:%SZ); their made times are when they were made." ||
+            break
+        git -C "$job_tree" branch -q -D "$b"
+        [ "$d" != "$day" ] || published_today=1
+        if checks_pass "guesses-$d"; then
+            merge_pr "guesses-$d"
+        else
+            notice "the checks of guesses-$d did not pass"
+        fi
+    done
+    git -C "$job_tree" switch -q --discard-changes --detach origin/main
+}
 
 # Commits $files as $1 on branch $2 and opens its pull request with body $3. A run repeated on
 # the same day, after a failed push or a morning catch-up, finds the branch the first run made:
@@ -180,6 +255,7 @@ if [ "$step" = live ]; then
         echo "live: the runner logged $day's calls: $runner"
         popup "The runner logged $day's calls" "$runner"
         pump_today
+        publish_kept
         exit 0
     fi
     FT_CALLS_PATH="$job_tree/$file" uv run --directory "$job_tree" fortuneteller live
@@ -206,6 +282,7 @@ $kept"
     previews=$(grep '^preview: ' "$out" | sed 's/^preview: //')
     [ -z "$previews" ] || popup "A statement today, $day" "$previews"
     pump_today
+    publish_kept
     [ "$live" -eq 0 ] || report "fortuneteller live exited $live"
     exit 0
 fi
@@ -217,14 +294,47 @@ fi
 # closed when it holds only the job's commit; one the owner or anyone else has added to is left
 # open and today proposes nothing.
 if [ "$step" = draft ]; then
-    uv run --directory "$job_tree" fortuneteller guess || report "fortuneteller guess exited $?"
-    uv run --directory "$job_tree" fortuneteller draft || report "fortuneteller draft exited $?"
+    # Kept guesses first (step 100): today's, once published, are not made again; kept and still
+    # offline, the run waits for the next try.
+    [ -n "$offline" ] || publish_kept
+    if git -C "$job_tree" rev-parse -q --verify "refs/heads/kept-$day" >/dev/null; then
+        echo "draft: the guesses of $day are kept on the laptop; GitHub still cannot be reached"
+        outage_exit "kept on the laptop, not published"
+    fi
+    if [ -z "$published_today" ]; then
+        uv run --directory "$job_tree" fortuneteller guess
+        status=$?
+        if [ "$status" -ne 0 ]; then
+            [ -n "$offline" ] || report "fortuneteller guess exited $status"
+            notify_once nothing "No guesses on $day yet" "GitHub and the guesses cannot be reached; the draft tries again in 15 minutes."
+            outage_exit "no guesses made"
+        fi
+        uv run --directory "$job_tree" fortuneteller draft || report "fortuneteller draft exited $?"
+    fi
     proposal=$(mktemp)
-    cp "$job_tree/docs/predicts/front-next.csv" "$proposal"
-    if [ -n "$(git -C "$job_tree" status --porcelain -- docs/predicts)" ]; then
+    if [ -n "$published_today" ]; then
+        cp "$kept_proposal" "$proposal"
+    else
+        cp "$job_tree/docs/predicts/front-next.csv" "$proposal"
+    fi
+    if [ -z "$published_today" ] && [ -n "$(git -C "$job_tree" status --porcelain -- docs/predicts)" ]; then
         files=docs/predicts
-        open_pr "The guesses of $day" "guesses-$day" \
-            "Made by the draft at $(date -u +%H:%M:%SZ), before their spans start."
+        # shellcheck disable=SC2086
+        git -C "$job_tree" switch -q -C "guesses-$day" && git -C "$job_tree" add -- $files &&
+            git -C "$job_tree" commit -q -m "The guesses of $day" -- $files ||
+            report "committing the guesses of $day"
+        # GitHub unreachable, before or now (step 100): the commit is kept on the laptop.
+        if [ -n "$offline" ] ||
+            ! timeout 120 git -C "$job_tree" -c credential.helper= -c credential.helper='!gh auth git-credential' \
+                push -q "https://github.com/$repo.git" "guesses-$day"; then
+            git -C "$job_tree" branch -q -f "kept-$day" HEAD
+            notify_once kept "The guesses of $day are kept on the laptop" \
+                "GitHub cannot be reached; they are published by the next run that reaches it."
+            outage_exit "kept on the laptop, not published"
+        fi
+        gh pr create -R "$repo" --base main --head "guesses-$day" --title "The guesses of $day" \
+            --body "Made by the draft at $(date -u +%H:%M:%SZ), before their spans start." ||
+            report "opening the pull request for guesses-$day"
         if checks_pass "guesses-$day"; then
             merge_pr "guesses-$day"
         else
@@ -309,6 +419,7 @@ watch_morning() {
     rm -f "$runs"
 }
 
+publish_kept
 file=data/score.txt
 # A triggers' pull request left open for a person does not hold the evening (docs/steps/trigger-file.md,
 # amended 2026-11-26): the next one is cut from main and fills the open one's rows again.

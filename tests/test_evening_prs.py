@@ -2,7 +2,8 @@
 pull requests of their own, the pages' merged, so the evening's guesses never wait with the log.
 Step 58 (docs/steps/publishing-schedule.md): the draft at 14:00 New York, the reminder at 16:00,
 and the evening publishing the day's front pull request. Step 92 (docs/steps/germany-pump-today.md):
-the release-day job reading German pump prices after the day's call. The real script runs against a local
+the release-day job reading German pump prices after the day's call. Step 100 (docs/steps/
+outage-guesses.md): the draft through a network outage. The real script runs against a local
 origin, with gh, uv, git push and notify-send stood in for."""
 
 import os
@@ -11,6 +12,7 @@ import subprocess
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import NamedTuple
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -48,7 +50,9 @@ case "$5" in
     scoreboard) echo '{"written": "tonight"}' > "$dir/docs/scoreboard/data.json" ;;
     score) echo "nothing to score" ;;
     big-moves) [ -z "${BIG:-}" ] || echo "day,market" > "$dir/data/big-moves.csv" ;;
-    guess) echo "BTC,a guess" >> "$dir/docs/predicts/our-guesses.csv" ;;
+    guess)
+        [ -z "${GUESS_FAILS:-}" ] || exit 1
+        echo "BTC,a guess${MADE:+,$MADE}" >> "$dir/docs/predicts/our-guesses.csv" ;;
     draft) printf 'stated,market\ntoday,BTC\n' > "$dir/docs/predicts/front-next.csv" ;;
 esac
 exit 0
@@ -56,7 +60,11 @@ exit 0
 
 GIT_STUB = f"""#!/usr/bin/env bash
 for a in "$@"; do
-    if [ "$a" = push ]; then echo "git $*" >> "$CALLS"; exit 0; fi
+    if [ "$a" = fetch ] && [ -n "${{FETCH_FAILS:-}}" ]; then exit 128; fi
+    if [ "$a" = push ]; then
+        [ -z "${{PUSH_FAILS:-}}" ] || exit 128
+        echo "git $*" >> "$CALLS"; exit 0
+    fi
 done
 exec {GIT} "$@"
 """
@@ -125,6 +133,7 @@ def _job(tmp_path: Path) -> Job:
         "CALLS": str(calls),
         "FT_MAIN_CHECKOUT": str(checkout),
         "FT_JOB_TREE": str(job),
+        "FT_NY_HOUR": "14",
     }
     return Job(origin, job, calls, env)
 
@@ -140,6 +149,41 @@ def _run(job: Job, step: str, **extra: str) -> str:
     log = job.calls.read_text()
     assert run.returncode == 0, run.stdout + log
     return run.stdout + log
+
+
+def _run_code(job: Job, step: str, **extra: str) -> tuple[int, str]:
+    run = subprocess.run(
+        ["bash", str(SCRIPT), step],
+        env=job.env | extra,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    return run.returncode, run.stdout + job.calls.read_text()
+
+
+def _today() -> str:
+    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def _branches(job: Job, pattern: str) -> list[str]:
+    checkout = Path(job.env["FT_MAIN_CHECKOUT"])
+    refs = _git(checkout, "for-each-ref", "--format=%(refname:short)", f"refs/heads/{pattern}")
+    return refs.split()
+
+
+def _main_moves(job: Job, tmp_path: Path, ledger: str, other: bool = False) -> None:
+    """Origin's main gets a new ledger (and another file), as an evening or another job does."""
+    owner = tmp_path / "owner"
+    if not owner.exists():
+        subprocess.run([GIT, "clone", "-q", str(job.origin), str(owner)], check=True)
+    _git(owner, "pull", "-q")
+    (owner / "docs/predicts/our-guesses.csv").write_text(ledger)
+    if other:
+        (owner / "docs/other.txt").write_text("another job's file\n")
+    _git(owner, "add", ".")
+    subprocess.run([GIT, "-C", str(owner), "commit", "-qm", "main moves"], check=True, env=job.env)
+    _git(owner, "push", "-q", "origin", "main")
 
 
 def _ago(hours: float) -> str:
@@ -387,3 +431,125 @@ def test_an_earlier_day_s_open_pump_pull_request_is_closed(tmp_path: Path) -> No
     # then yesterday's is closed and today's opened
     assert "gh pr close -R diykorey/fortuneteller --delete-branch pump-2026-12-07" in log
     assert "--head pump-" in log
+
+
+def test_guesses_made_while_github_cannot_be_reached_are_kept_on_the_laptop(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins, GitHub unreachable and the guess working
+    job = _job(tmp_path)
+
+    # when the draft runs
+    code, log = _run_code(job, "draft", FETCH_FAILS="1")
+
+    # then the ledger is committed on a local kept branch, nothing is pushed, one notification
+    # names the kept guesses, and the exit asks for another try
+    day = _today()
+    assert code == 75, log
+    assert _branches(job, "kept-*") == [f"kept-{day}"]
+    kept = _git(
+        Path(job.env["FT_MAIN_CHECKOUT"]), "show", f"kept-{day}:docs/predicts/our-guesses.csv"
+    )
+    assert kept == "market,statement\nBTC,a guess\n"
+    assert "git " not in log.replace("git fetch", "")
+    assert log.count("notify ") == 1 and "kept on the laptop" in log
+
+
+def test_the_next_run_publishes_the_kept_guesses_on_a_main_that_moved_without_guessing_again(
+    tmp_path: Path,
+) -> None:
+    # given guesses kept on a main holding an older row, then main rewriting that row and adding a
+    # file while the laptop was offline
+    job = _job(tmp_path)
+    _main_moves(job, tmp_path, "market,statement\nETH,old guess\n")
+    _git(Path(job.env["FT_MAIN_CHECKOUT"]), "fetch", "-q")
+    code, _ = _run_code(job, "draft", FETCH_FAILS="1", MADE="2026-12-12T19:00:00Z")
+    assert code == 75
+    _main_moves(job, tmp_path, "market,statement\nETH,old guess,right\n", other=True)
+    job.calls.write_text("")
+
+    # when the next run reaches GitHub
+    log = _run(job, "draft", MADE="2026-12-12T21:00:00Z")
+
+    # then guess is not run again; the day's branch holds main's new content and the kept row as
+    # kept, its pull request is opened and merged, the kept branch is gone, and the front proposed
+    day = _today()
+    assert "uv guess" not in log
+    checkout = Path(job.env["FT_MAIN_CHECKOUT"])
+    ledger = _git(checkout, "show", f"guesses-{day}:docs/predicts/our-guesses.csv")
+    assert ledger == "market,statement\nETH,old guess,right\nBTC,a guess,2026-12-12T19:00:00Z\n"
+    assert _git(checkout, "show", f"guesses-{day}:docs/other.txt") == "another job's file\n"
+    assert f"--head guesses-{day}" in log and f"--merge guesses-{day}" in log
+    assert _branches(job, "kept-*") == []
+    assert (
+        _git(checkout, "show", f"front-{day}:docs/predicts/front.csv")
+        == "stated,market\ntoday,BTC\n"
+    )
+
+
+def test_a_merged_day_s_branch_left_on_the_laptop_is_not_pushed_again(tmp_path: Path) -> None:
+    # given an earlier day's guesses branch left in the job's repository, as every merged day leaves
+    job = _job(tmp_path)
+    checkout = Path(job.env["FT_MAIN_CHECKOUT"])
+    _git(checkout, "branch", "guesses-2026-01-02")
+
+    # when the draft runs
+    log = _run(job, "draft")
+
+    # then that branch is not pushed or proposed again
+    assert "guesses-2026-01-02" not in log
+
+
+def test_with_the_network_down_altogether_nothing_is_kept_and_it_is_said_once(
+    tmp_path: Path,
+) -> None:
+    # given GitHub unreachable and the guess failing
+    job = _job(tmp_path)
+
+    # when the draft runs twice
+    first, log = _run_code(job, "draft", FETCH_FAILS="1", GUESS_FAILS="1")
+    second, log = _run_code(job, "draft", FETCH_FAILS="1", GUESS_FAILS="1")
+
+    # then nothing is committed, each exit asks for another try, one notification in all
+    assert (first, second) == (75, 75)
+    assert _branches(job, "kept-*") == []
+    assert log.count("notify ") == 1 and "No guesses" in log
+
+
+def test_from_23_00_the_draft_stops_trying_and_the_next_run_online_reports_the_miss(
+    tmp_path: Path,
+) -> None:
+    # given the network down at 23:00 New York
+    job = _job(tmp_path)
+
+    # when the draft runs, then a run reaches GitHub
+    code, log = _run_code(job, "draft", FETCH_FAILS="1", GUESS_FAILS="1", FT_NY_HOUR="23")
+    note = Path(job.env["FT_JOB_TREE"] + ".outage")
+    missed = note.read_text()
+    after = _run(job, "draft", FT_NY_HOUR="23")
+
+    # then the draft exits without another try, noting the miss; the next run opens one issue and
+    # clears it
+    assert code == 0, log
+    assert " missed: no guesses made" in missed
+    assert after.count("issue create") == 1 and "missed a day" in after
+    assert " missed: " not in note.read_text()
+
+
+@pytest.mark.parametrize(("step", "first"), [("score", True), ("live", False)])
+def test_the_evening_publishes_kept_guesses_before_scoring_and_the_morning_after_its_call(
+    tmp_path: Path, step: str, first: bool
+) -> None:
+    # given guesses kept on the laptop
+    job = _job(tmp_path)
+    code, _ = _run_code(job, "draft", FETCH_FAILS="1")
+    assert code == 75
+    job.calls.write_text("")
+
+    # when the evening or the morning reaches GitHub
+    log = _run(job, step)
+
+    # then the kept guesses are published, before the evening's scoring, after the morning's call
+    day = _today()
+    published = log.index(f"--head guesses-{day}")
+    own = log.index("uv score" if step == "score" else "uv live")
+    assert (published < own) == first
+    assert _branches(job, "kept-*") == []
