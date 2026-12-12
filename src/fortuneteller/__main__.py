@@ -6686,11 +6686,17 @@ def guess_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[st
     hedge = str(form.get("hedge", "none")).strip().lower()
     if hedge not in ("none", str(sheet["hedge"])):
         bad.append(f"hedge {hedge!r} not {sheet['hedge']!r}")
-    if str(form.get("language", "")).strip().lower() != LANG_NAMES[lang].lower():
+    # Row 4b, by the owner: the language or its name without a qualifier ("Chinese" for
+    # Simplified Chinese); a point fails on the opposite way or missing, not on "none".
+    named = str(form.get("language", "")).strip().lower()
+    if named not in (LANG_NAMES[lang].lower(), LANG_NAMES[lang].split()[-1].lower()):
         bad.append(f"language {form.get('language')!r} not {LANG_NAMES[lang]!r}")
     ways = [str(p["way"]) for p in sheet["points"]]
     seen = [str(w).strip().lower() for w in form.get("points") or []]
-    if seen != ways:
+    turned = {("up", "down"), ("down", "up")}
+    if len(seen) != len(ways) or any(
+        g == "missing" or (g, w) in turned for g, w in zip(seen, ways)
+    ):
         bad.append(f"points {seen} not {ways}")
     if form.get("extra"):
         bad.append("extra")
