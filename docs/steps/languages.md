@@ -453,6 +453,28 @@ faults of the code that day found, its own verdicts left as measured:
   (SPY, UST10Y, UST2Y; "two" before the results' review counted them).
   The readers' different directions on two notes stand.
 
+
+*Amended 2026-12-12, after row 4a's results and before row 4b, by the owner*
+([why](../decisions.md#2026-12-12-step-96s-part-2-on-a-guess-loosened-twice-by-the-owner)):
+- **The language** a reader names passes when it is the text's language or that language's
+  first word ("Chinese" for Simplified Chinese); any other fails, English included.
+- **A point's direction** fails only when the reader reads the opposite way (`up` against `down`)
+  or `missing`; `none` against a way, or a way against `none`, passes.
+- **4b's job:** the draft step runs `fortuneteller languages --day <day>` after the front page's
+  proposal is in place, so its front pairs are the proposal's, and its `langs/` file goes in the
+  front pull request's one commit; on a day the draft proposes no front pull request, in its own
+  `langs-<day>` pull request, merged on passing checks as the guesses' is. A run that fails is
+  reported, and the front pull request opens without the file. The draft's timeout goes from 40 to
+  60 minutes, for the calls; the installed units are reloaded.
+- **The hash test** requires every ledger pair current, and lets a front pair stand whose English
+  the owner has since reworded, as the page shows it in English, marked: English never waits. The
+  owner may run `fortuneteller languages --day <day>` by hand after rewording, to rewrite it.
+- **4b's bars:** two evenings end to end, as the 2026-12-11 amendment defines them, their pull
+  requests linked; each at most 36 calls and its file committed before 18:00; at most one guess
+  held back over the two evenings and at most one round of rewrites a language over both, both
+  judged on the loosened part 2; part 1, the planted tests and the nine readers on each evening's
+  History cards as in 4a.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.

@@ -11,6 +11,18 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-12: Step 96's part 2 on a guess loosened twice, by the owner
+
+**What:** before row 4b, part 2 of the fact check on a guess changes twice: the language a reader
+names passes when it is the text's language or its base ("Chinese" for Simplified Chinese), and a
+point's direction fails only when the reader reads the opposite way (up against down) or finds it
+missing, not when one of the two is "none". **Why:** on row 4a's second hand-run day these two
+held 11 of the 12 guesses held back, none for a wrong text: the reader naming Chinese "Chinese",
+and readers reading a direction into a neutral note ("the split in OPEC+") where the extractor gave
+none, or the reverse. **Retires:** the exact language name and the exact direction per point.
+Both loosen a check after seeing results, so the held-back bar is judged again on 4b's two
+evenings. **Where:** [step 96](steps/languages.md), the amendment before row 4b.
+
 ## 2026-12-11: A light and dark switch, by the owner
 
 **What:** the predictions page and its stats sub-page get a button that switches between light
