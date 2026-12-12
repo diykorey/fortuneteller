@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Step 99: the reader's kept theme, set before the page is painted. */
+try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept === 'dark') document.documentElement.setAttribute('data-theme', kept); } catch (e) { /* the device's theme */ }
+</script>
 <title></title>
 <meta name="description" content="" data-t-content="page.description">
 <meta property="og:title" content="" data-t-content="page.title">
@@ -33,18 +36,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121212; --card: #121212; --line: #3d3d3d; --rule: #ededed; --ink: #ededed;
-    --text: #d4d4d4; --muted: #b0b0b0; --accent: #8fb8f0; --accent-soft: #1e1e1e; --guess: #b0b0b0;
-    --guess-soft: transparent; --hunch: #1e1e1e; --chip: #1e1e1e; --up: #6fcf8c; --up-soft: #1e1e1e;
-    --down: #ff9c90; --down-soft: #1e1e1e; --shadow: none;
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
     --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
   }
 }
 :root[data-theme="dark"] {
-    --bg: #121212; --card: #121212; --line: #3d3d3d; --rule: #ededed; --ink: #ededed;
-    --text: #d4d4d4; --muted: #b0b0b0; --accent: #8fb8f0; --accent-soft: #1e1e1e; --guess: #b0b0b0;
-    --guess-soft: transparent; --hunch: #1e1e1e; --chip: #1e1e1e; --up: #6fcf8c; --up-soft: #1e1e1e;
-    --down: #ff9c90; --down-soft: #1e1e1e; --shadow: none;
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
     --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
 }
 * { box-sizing: border-box; }
@@ -207,6 +210,8 @@ h1, h2, h3, .market, .say, .entry h3, .kindcard h3, section.basket h2, section.b
 i, em { font-style: normal; }
 p, .sub, .why, .hint, .entry p { max-width: 70ch; }
 .masthead { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.theme { flex: none; margin-left: auto; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line);
+  border-radius: 50%; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
 .masthead svg { flex: none; width: clamp(44px, 10vw, 64px); height: auto; color: var(--ink); }
 h1 { font-weight: 700; letter-spacing: -0.01em; margin: 0; line-height: 1.1; }
 h1 span { color: var(--ink); font-weight: 400; }
@@ -255,8 +260,8 @@ ol#predictions, ol.cards { gap: 28px; }
 /* Step 97, amended 2026-12-10 after the second blind reading: each card on a very light
    ground again, so the cards stay apart; every text on it is tested at 7:1 like the page. */
 :root { --card-ground: #fafafa; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --card-ground: #1c1c1c; } }
-:root[data-theme="dark"] { --card-ground: #1c1c1c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --card-ground: #222222; } }
+:root[data-theme="dark"] { --card-ground: #222222; }
 .card, .card.guess { background: var(--card-ground); border-radius: 0 0 8px 8px; padding: 18px 16px 10px; }
 </style>
 </head>
@@ -264,7 +269,8 @@ ol#predictions, ol.cards { gap: 28px; }
 <main>
   <nav class="chips" id="langs" data-t-aria="aria.language" hidden></nav>
   <div class="masthead">__LOGO__
-  <h1 data-t-html="head.h1"></h1></div>
+  <h1 data-t-html="head.h1"></h1>
+  <button type="button" class="theme" id="theme" data-t-aria="theme.dark"></button></div>
   <p class="sub" data-t="head.sub"></p>
   <details class="how">
     <summary data-t="how.summary"></summary>
@@ -1138,6 +1144,20 @@ const build = (p, tag) => {
   kindButtons.forEach((b) => b.addEventListener('click', () => showKind(b.dataset.kind)));
   if (kindButtons.length) showKind(kindButtons[0].dataset.kind);
   if (charts.firstChild) charts.insertBefore(el('p', say('stats.charts_hint'), 'hint'), charts.children[1] || null);
+})();
+</script>
+<script>/* Step 99: the light and dark switch, the choice kept for the next visit. */
+(function () {
+  const button = document.getElementById('theme'); if (!button) return;
+  const root = document.documentElement; const device = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : device.matches);
+  const show = () => { const on = dark(); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? '\u2600' : '\u263E'; };
+  button.addEventListener('click', () => {
+    const theme = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* kept for this visit only */ }
+    show();
+  });
+  device.addEventListener('change', show); show();
 })();
 </script>
 </body>
