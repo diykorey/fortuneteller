@@ -71,6 +71,7 @@
   "guess.news": "Our guess from the news",
   "guess.grounded": "Our guess from the news and past events",
   "guess.oil": "Predicted by our AI oil expert",
+  "guess.in_english": "(in English)",
   "guesser.news": "From the news",
   "guesser.grounded": "From the news and past events",
   "card.higher": "▲ Higher",
