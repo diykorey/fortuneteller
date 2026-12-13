@@ -6,7 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
-| 2026-12-13 | The predictions page's day-by-day charts written into the page when it is built, not turned into HTML by the page: CodeQL's js/xss-through-dom alert had held every evening's pages since 2026-12-10, so the published page lacked steps 97 and 99 | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-13 | The predictions page's day-by-day charts written into the page when it is built, not turned into HTML by the page: CodeQL's js/xss-through-dom alert had held every evening's pages since 2026-12-10, so the published page lacked steps 97 and 99 | [#672](https://github.com/diykorey/fortuneteller/pull/672) |
 | 2026-12-13 | Step 71, step 2: the first week of `news-2`: 44 of 52 guesses rest on an item of that evening's Bloomberg feeds (bar 18, met); 9 sources link Bloomberg, 8 where a search found a free report of the same news (bar 0, missed) | [#667](https://github.com/diykorey/fortuneteller/pull/667) |
 | 2026-12-13 | Step 76, step 2: the oil expert's guesses join the day's five on the front page, signed on the card and in History in nine languages; a fresh reader read the card right | [#666](https://github.com/diykorey/fortuneteller/pull/666) |
 | 2026-12-13 | Step 95: a country's stock market when it hosts the Olympics or the World Cup: no host's market did better or worse than its own usual over 23 to 27 votes or openings a span, as guessed; the Studies tab says so in nine languages | [#665](https://github.com/diykorey/fortuneteller/pull/665) |
