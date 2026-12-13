@@ -81,6 +81,36 @@ the gap the test needs became about 30 points, computed in the spec's evidence.
 
 ## Results
 
+**Step 2, 2026-12-13: done; the headlines part met, the link part missed.** Read on 2026-12-13
+over the first five evenings, 2026-12-02 to 2026-12-06. The judgements are in
+[`bloomberg-headlines-week1.csv`](bloomberg-headlines-week1.csv), one row a guess with the item it
+rests on and the words of its reasoning that name it. The check is in
+[`bloomberg-headlines-step2.txt`](bloomberg-headlines-step2.txt), with its script.
+
+- **The first part, met: 44 of 52 rest on a Bloomberg item, against a bar of 18.** That is a
+  third of 52, rounded up. 9 rest on one by their `source` and 35 by their reasoning; 8 rest on
+  none. `bb_week_check.py` (part 1) prints the counts. For every row it checks four things, with
+  0 faults:
+  - the market is the ledger's;
+  - the item is in that evening's saved feeds;
+  - a `source` row's source is the item's link;
+  - a reasoning row's words are in the guess's reasoning, word for word.
+- **The limit the rule names, seen:** 10 of the 35 by reasoning rest on an item about the US
+  jobs report of 2026-12-04, the week's widest news, most naming it in passing. Without them it is 34 of 52, still over 18.
+- **The second part, missed: 9 sources are bloomberg.com links, 7 distinct.** A search for each
+  found a free report of the same news, such as swissinfo.ch for Swiss inflation and cbc.ca for
+  Canada's jobs (part 2). Two of the seven matched in part only, as part 2 says: the Lockheed
+  video's own words were not compared, and the free report of the Nvidia hearing does not name
+  the senator the video does.
+- **The prompt is not changed here,** as the rule says. Rewording the link rule would be a step
+  of its own.
+- **Graded so far** (part 3): `news-2` none of 107; `news-1` 5 of 110 (2 came true, 3 did not).
+  Step 3 waits for 30 graded in each.
+- **What it means in plain words:** in its first week the evening's guesser mostly started from
+  Bloomberg's headlines: 44 of 52 guesses named a story from that evening's feeds. But 9 times it
+  gave a Bloomberg link that readers cannot open. A free report of the same news could have been
+  linked each time.
+
 **Step 1, 2026-12-02: done; the headlines are in the prompt, one line per item of the 24 hours.**
 Everything below is in [`bloomberg-headlines-step1.txt`](bloomberg-headlines-step1.txt), with
 its scripts. Bloomberg's text itself, the saved replies and the prompt lines, stays on this
