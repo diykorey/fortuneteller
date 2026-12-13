@@ -184,3 +184,344 @@ held before: 27 with 1260 closes before; 13 fewer, 7 no index, 0 span past the l
   1980 United States, 1984 United States, 1988 Canada, 1994 United States, 1996 United States, 1998 Japan, 1998 France, 2000 Australia, 2002 United States, 2002 Japan, 2002 South Korea, 2004 Greece, 2006 Italy, 2006 Germany, 2008 China, 2010 Canada, 2012 Great Britain, 2014 Brazil, 2016 Brazil, 2018 South Korea, 2020 Japan, 2022 China, 2024 France, 2026 Italy, 2026 Canada, 2026 Mexico, 2026 United States
 held after: 23 with 1260 closes before; 13 fewer, 7 no index, 4 span past the last close
   1980 United States, 1984 United States, 1988 Canada, 1994 United States, 1996 United States, 1998 Japan, 1998 France, 2000 Australia, 2002 United States, 2002 Japan, 2002 South Korea, 2004 Greece, 2006 Italy, 2006 Germany, 2008 China, 2010 Canada, 2012 Great Britain, 2014 Brazil, 2016 Brazil, 2018 South Korea, 2020 Japan, 2022 China, 2024 France
+
+== 4. Spans per index under part 1's gap and under 10 days, by span_moves, 2026-12-13 ==
+Share of each index's spans dropped as holes (month 21, quarter 63, year 252 closes); spans
+only, no move read. Under part 1's 4 days (^AXJO read after the price reader's fix):
+^GSPC       21:0% 63:1% 252:5%
+^GSPTSE     21:5% 63:16% 252:65%
+^FTSE       21:15% 63:43% 252:99%
+^GDAXI      21:13% 63:39% 252:98%
+^FCHI       21:13% 63:39% 252:98%
+^IBEX       21:12% 63:34% 252:98%
+^N225       21:16% 63:47% 252:100%
+^KS11       21:19% 63:50% 252:94%
+^BVSP       21:14% 63:33% 252:99%
+^MXX        21:10% 63:30% 252:98%
+^AXJO       21:14% 63:42% 252:98%
+000001.SS   21:31% 63:78% 252:100%
+GD.AT       21:16% 63:42% 252:100%
+FTSEMIB.MI  21:10% 63:28% 252:72%
+PSI20.LS    21:12% 63:34% 252:99%
+OSEBX.OL    21:16% 63:42% 252:100%
+^ATX        21:14% 63:42% 252:99%
+Under 10 days (HOST_GAP_DAYS), with each gap of over 10 days (the first four where more):
+^GSPC       21:0% 63:0% 252:0%   none
+^GSPTSE     21:0% 63:0% 252:0%   none
+^FTSE       21:0% 63:0% 252:0%   none
+^GDAXI      21:0% 63:0% 252:0%   none
+^FCHI       21:0% 63:0% 252:0%   none
+^IBEX       21:0% 63:0% 252:0%   none
+^N225       21:0% 63:0% 252:2%   2019-04-26 to 2019-05-07
+^KS11       21:0% 63:1% 252:4%   2017-09-29 to 2017-10-10
+^BVSP       21:0% 63:0% 252:0%   none
+^MXX        21:0% 63:0% 252:0%   none
+^AXJO       21:0% 63:0% 252:0%   none
+000001.SS   21:4% 63:13% 252:41% 1998-01-23 to 02-09, 1999-02-09 to 03-01, 2000-01-28 to 02-14, 2001-01-19 to 02-05
+GD.AT       21:0% 63:1% 252:4%   2015-06-26 to 2015-08-03
+FTSEMIB.MI  21:0% 63:0% 252:0%   none
+PSI20.LS    21:0% 63:0% 252:0%   none
+OSEBX.OL    21:0% 63:0% 252:0%   none
+^ATX        21:0% 63:0% 252:0%   none
+
+== 5. The table, by fortuneteller follows --event hosting --each, 2026-12-13 ==
+Run twice: on Yahoo's live replies, and on the same replies saved to disk through
+hosting_follows(fetch=...), which the recount reads; table and lines identical in both.
+
+follows: 96 host votes and openings 1970-05-12 … 2026-06-11
+  Argentina      no index on the table
+  Australia      ^AXJO       S&P/ASX 200 [XJO]
+  Austria        ^ATX        ATX
+  Brazil         ^BVSP       IBOVESPA
+  Canada         ^GSPTSE     S&P/TSX Composite index
+  China          000001.SS   SSE Composite Index
+  France         ^FCHI       CAC 40
+  Germany        ^GDAXI      DAX P
+  Great Britain  ^FTSE       FTSE 100
+  Greece         GD.AT       COMPOSITE INDEX
+  Italy          FTSEMIB.MI  FTSE MIB Index
+  Japan          ^N225       Nikkei 225
+  Mexico         ^MXX        IPC MEXICO
+  Morocco        no index on the table
+  Norway         OSEBX.OL    Oslo Børs Benchmark Index_GI
+  Portugal       PSI20.LS    PSI
+  Qatar          no index on the table
+  Russia         no index on the table
+  Saudi Arabia   no index on the table
+  South Africa   no index on the table
+  South Korea    ^KS11       KOSPI Composite Index
+  Soviet Union   no index on the table
+  Spain          ^IBEX       IBEX 35
+  United States  ^GSPC       S&P 500
+  West Germany   ^GDAXI      DAX P
+  Yugoslavia     no index on the table
+kind   span           market        n  up same down  out/hole  base up/same/down  answer          chance  placebo  short/no index/open  walk-forward
+chosen month          own index     25  10   11    4      0/0  0.42/0.33/0.25     can't say       0.1780  -        16/8/0               0: 0 right, too few
+chosen quarter        own index     25  14    7    4      0/0  0.46/0.33/0.21     can't say       0.2337  -        16/8/0               0: 0 right, too few
+chosen year           own index     24  10    9    5      1/1  0.50/0.33/0.17     can't say       0.1955  -        15/8/0               0: 0 right, too few
+held   quarter before own index     27  11    8    8      0/0  0.42/0.33/0.24     can't say       0.4108  -        13/7/0               0: 0 right, too few
+held   year after     own index     23  11    8    4      0/0  0.44/0.33/0.23     can't say       0.2308  -        13/7/4               0: 0 right, too few
+by chance: about 0.15 answers on all history, 0.00 holds walk-forward
+
+The --each lines, one per event and span (241; sha256 begins 9e27367e3d2a83a7):
+1970-05-12 1976 Summer Olympics Canada         chosen ^GSPTSE     month          short
+1973-02-04 1976 Winter Olympics Austria        chosen ^ATX        month          short
+1974-10-23 1980 Summer Olympics Soviet Union   chosen -           month          no index
+1974-10-23 1980 Winter Olympics United States  chosen ^GSPC       month          1974-10-23 71.0300 1974-11-21 68.1800 -0.040124 short
+1978-05-18 1984 Summer Olympics United States  chosen ^GSPC       month          1978-05-18 98.6200 1978-06-19 97.4900 -0.011458 kept cut 0.018190 about the same
+1978-05-18 1984 Winter Olympics Yugoslavia     chosen -           month          no index
+1981-09-30 1988 Summer Olympics South Korea    chosen ^KS11       month          short
+1981-09-30 1988 Winter Olympics Canada         chosen ^GSPTSE     month          1981-09-30 1883.4000 1981-10-30 1842.6000 -0.021663 short
+1983-05-20 1986 World Cup       Mexico         chosen ^MXX        month          short
+1984-05-19 1990 World Cup       Italy          chosen FTSEMIB.MI  month          short
+1986-10-17 1992 Summer Olympics Spain          chosen ^IBEX       month          short
+1986-10-17 1992 Winter Olympics France         chosen ^FCHI       month          short
+1988-07-04 1994 World Cup       United States  chosen ^GSPC       month          1988-07-01 271.7800 1988-08-02 272.0600 +0.001030 kept cut 0.018149 about the same
+1988-09-15 1994 Winter Olympics Norway         chosen OSEBX.OL    month          short
+1990-09-18 1996 Summer Olympics United States  chosen ^GSPC       month          1990-09-18 318.6000 1990-10-17 298.7600 -0.062272 kept cut 0.022589 down
+1991-06-15 1998 Winter Olympics Japan          chosen ^N225       month          1991-06-14 25093.8906 1991-07-15 23459.0391 -0.065149 kept cut 0.023299 down
+1992-07-01 1998 World Cup       France         chosen ^FCHI       month          1992-07-01 1880.9000 1992-08-03 1784.4000 -0.051305 short
+1993-09-23 2000 Summer Olympics Australia      chosen ^AXJO       month          1993-09-23 1884.5000 1993-10-22 2015.4000 +0.069461 short
+1995-06-16 2002 Winter Olympics United States  chosen ^GSPC       month          1995-06-16 539.8300 1995-07-18 558.4600 +0.034511 kept cut 0.012325 up
+1996-05-31 2002 World Cup       Japan          chosen ^N225       month          1996-05-31 21956.1895 1996-07-01 22455.4902 +0.022741 kept cut 0.026258 about the same
+1996-05-31 2002 World Cup       South Korea    chosen ^KS11       month          short
+1997-09-05 2004 Summer Olympics Greece         chosen GD.AT       month          1997-09-05 1541.0000 1997-10-06 1779.6400 +0.154860 short
+1999-06-19 2006 Winter Olympics Italy          chosen FTSEMIB.MI  month          1999-06-18 37312.0000 1999-07-19 37444.0000 +0.003538 short
+2000-07-06 2006 World Cup       Germany        chosen ^GDAXI      month          2000-07-06 6951.0898 2000-08-04 7016.5898 +0.009423 kept cut 0.027325 about the same
+2001-07-13 2008 Summer Olympics China          chosen 000001.SS   month          2001-07-13 2161.3401 2001-08-13 1955.1000 -0.095422 short
+2003-07-02 2010 Winter Olympics Canada         chosen ^GSPTSE     month          2003-07-02 6990.2998 2003-07-31 7257.8999 +0.038282 kept cut 0.024585 up
+2004-05-15 2010 World Cup       South Africa   chosen -           month          no index
+2005-07-06 2012 Summer Olympics Great Britain  chosen ^FTSE       month          2005-07-06 5229.6001 2005-08-04 5315.5000 +0.016426 kept cut 0.016627 about the same
+2007-07-04 2014 Winter Olympics Russia         chosen -           month          no index
+2007-10-30 2014 World Cup       Brazil         chosen ^BVSP       month          2007-10-30 64383.0000 2007-12-03 63200.0000 -0.018374 kept cut 0.040067 about the same
+2009-10-02 2016 Summer Olympics Brazil         chosen ^BVSP       month          2009-10-02 61172.0000 2009-11-04 63913.0000 +0.044808 kept cut 0.040919 up
+2010-12-02 2018 World Cup       Russia         chosen -           month          no index
+2010-12-02 2022 World Cup       Qatar          chosen -           month          no index
+2011-07-06 2018 Winter Olympics South Korea    chosen ^KS11       month          2011-07-06 2171.1899 2011-08-04 2018.4700 -0.070339 kept cut 0.028633 down
+2013-09-07 2020 Summer Olympics Japan          chosen ^N225       month          2013-09-06 13860.8096 2013-10-09 14037.8398 +0.012772 kept cut 0.030836 about the same
+2015-07-31 2022 Winter Olympics China          chosen 000001.SS   month          2015-07-31 3663.7261 2015-08-31 3205.9861 -0.124938 kept cut 0.027477 down
+2017-09-13 2024 Summer Olympics France         chosen ^FCHI       month          2017-09-13 5217.5898 2017-10-12 5360.8101 +0.027449 kept cut 0.018962 up
+2017-09-13 2028 Summer Olympics United States  chosen ^GSPC       month          2017-09-13 2498.3701 2017-10-12 2550.9299 +0.021038 kept cut 0.012237 up
+2018-06-13 2026 World Cup       Canada         chosen ^GSPTSE     month          2018-06-13 16265.7998 2018-07-13 16561.0996 +0.018155 kept cut 0.012592 up
+2018-06-13 2026 World Cup       Mexico         chosen ^MXX        month          2018-06-13 46760.5781 2018-07-12 48696.3008 +0.041396 kept cut 0.014522 up
+2018-06-13 2026 World Cup       United States  chosen ^GSPC       month          2018-06-13 2775.6299 2018-07-13 2801.3101 +0.009252 kept cut 0.012803 about the same
+2019-06-24 2026 Winter Olympics Italy          chosen FTSEMIB.MI  month          2019-06-24 21284.0000 2019-07-23 21955.0000 +0.031526 kept cut 0.023518 up
+2021-07-21 2032 Summer Olympics Australia      chosen ^AXJO       month          2021-07-21 7308.7002 2021-08-19 7464.6001 +0.021331 kept cut 0.012327 up
+2024-07-24 2030 Winter Olympics France         chosen ^FCHI       month          2024-07-24 7513.7300 2024-08-22 7524.1099 +0.001381 kept cut 0.019245 about the same
+2024-07-24 2034 Winter Olympics United States  chosen ^GSPC       month          2024-07-24 5427.1299 2024-08-22 5570.6401 +0.026443 kept cut 0.024833 up
+2024-12-11 2030 World Cup       Morocco        chosen -           month          no index
+2024-12-11 2030 World Cup       Portugal       chosen PSI20.LS    month          2024-12-11 6352.0098 2025-01-14 6376.8198 +0.003906 kept cut 0.016891 about the same
+2024-12-11 2030 World Cup       Spain          chosen ^IBEX       month          2024-12-11 11789.2998 2025-01-14 11752.0996 -0.003155 kept cut 0.019008 about the same
+2024-12-11 2034 World Cup       Saudi Arabia   chosen -           month          no index
+1970-05-12 1976 Summer Olympics Canada         chosen ^GSPTSE     quarter        short
+1973-02-04 1976 Winter Olympics Austria        chosen ^ATX        quarter        short
+1974-10-23 1980 Summer Olympics Soviet Union   chosen -           quarter        no index
+1974-10-23 1980 Winter Olympics United States  chosen ^GSPC       quarter        1974-10-23 71.0300 1975-01-23 72.0700 +0.014642 short
+1978-05-18 1984 Summer Olympics United States  chosen ^GSPC       quarter        1978-05-18 98.6200 1978-08-17 105.0800 +0.065504 kept cut 0.028194 up
+1978-05-18 1984 Winter Olympics Yugoslavia     chosen -           quarter        no index
+1981-09-30 1988 Summer Olympics South Korea    chosen ^KS11       quarter        short
+1981-09-30 1988 Winter Olympics Canada         chosen ^GSPTSE     quarter        1981-09-30 1883.4000 1982-01-04 1956.3000 +0.038707 short
+1983-05-20 1986 World Cup       Mexico         chosen ^MXX        quarter        short
+1984-05-19 1990 World Cup       Italy          chosen FTSEMIB.MI  quarter        short
+1986-10-17 1992 Summer Olympics Spain          chosen ^IBEX       quarter        short
+1986-10-17 1992 Winter Olympics France         chosen ^FCHI       quarter        short
+1988-07-04 1994 World Cup       United States  chosen ^GSPC       quarter        1988-07-01 271.7800 1988-09-30 271.9100 +0.000478 kept cut 0.034082 about the same
+1988-09-15 1994 Winter Olympics Norway         chosen OSEBX.OL    quarter        short
+1990-09-18 1996 Summer Olympics United States  chosen ^GSPC       quarter        1990-09-18 318.6000 1990-12-17 326.0200 +0.023289 kept cut 0.034737 about the same
+1991-06-15 1998 Winter Olympics Japan          chosen ^N225       quarter        1991-06-14 25093.8906 1991-09-11 22504.7891 -0.103177 kept cut 0.049532 down
+1992-07-01 1998 World Cup       France         chosen ^FCHI       quarter        1992-07-01 1880.9000 1992-09-30 1736.7000 -0.076665 short
+1993-09-23 2000 Summer Olympics Australia      chosen ^AXJO       quarter        1993-09-23 1884.5000 1993-12-21 2007.5000 +0.065269 short
+1995-06-16 2002 Winter Olympics United States  chosen ^GSPC       quarter        1995-06-16 539.8300 1995-09-15 583.3500 +0.080618 kept cut 0.017327 up
+1996-05-31 2002 World Cup       Japan          chosen ^N225       quarter        1996-05-31 21956.1895 1996-08-28 20709.8105 -0.056767 kept cut 0.047366 down
+1996-05-31 2002 World Cup       South Korea    chosen ^KS11       quarter        short
+1997-09-05 2004 Summer Olympics Greece         chosen GD.AT       quarter        1997-09-05 1541.0000 1997-12-04 1550.3101 +0.006042 short
+1999-06-19 2006 Winter Olympics Italy          chosen FTSEMIB.MI  quarter        1999-06-18 37312.0000 1999-09-15 35751.0000 -0.041836 short
+2000-07-06 2006 World Cup       Germany        chosen ^GDAXI      quarter        2000-07-06 6951.0898 2000-10-04 6823.4302 -0.018365 kept cut 0.056650 about the same
+2001-07-13 2008 Summer Olympics China          chosen 000001.SS   quarter        2001-07-13 2161.3401 2001-10-17 1643.0660 -0.239793 short
+2003-07-02 2010 Winter Olympics Canada         chosen ^GSPTSE     quarter        2003-07-02 6990.2998 2003-10-01 7509.7002 +0.074303 kept cut 0.037884 up
+2004-05-15 2010 World Cup       South Africa   chosen -           quarter        no index
+2005-07-06 2012 Summer Olympics Great Britain  chosen ^FTSE       quarter        2005-07-06 5229.6001 2005-10-04 5494.3999 +0.050635 kept cut 0.025180 up
+2007-07-04 2014 Winter Olympics Russia         chosen -           quarter        no index
+2007-10-30 2014 World Cup       Brazil         chosen ^BVSP       quarter        2007-10-30 64383.0000 2008-02-08 59076.0000 -0.082429 kept cut 0.074897 down
+2009-10-02 2016 Summer Olympics Brazil         chosen ^BVSP       quarter        2009-10-02 61172.0000 2010-01-08 70263.0000 +0.148614 kept cut 0.079755 up
+2010-12-02 2018 World Cup       Russia         chosen -           quarter        no index
+2010-12-02 2022 World Cup       Qatar          chosen -           quarter        no index
+2011-07-06 2018 Winter Olympics South Korea    chosen ^KS11       quarter        2011-07-06 2171.1899 2011-10-10 1766.4399 -0.186419 kept cut 0.043667 down
+2013-09-07 2020 Summer Olympics Japan          chosen ^N225       quarter        2013-09-06 13860.8096 2013-12-10 15611.3096 +0.126291 kept cut 0.057319 up
+2015-07-31 2022 Winter Olympics China          chosen 000001.SS   quarter        2015-07-31 3663.7261 2015-11-06 3590.0320 -0.020115 kept cut 0.055810 about the same
+2017-09-13 2024 Summer Olympics France         chosen ^FCHI       quarter        2017-09-13 5217.5898 2017-12-11 5386.8301 +0.032436 kept cut 0.029899 up
+2017-09-13 2028 Summer Olympics United States  chosen ^GSPC       quarter        2017-09-13 2498.3701 2017-12-12 2664.1101 +0.066339 kept cut 0.026626 up
+2018-06-13 2026 World Cup       Canada         chosen ^GSPTSE     quarter        2018-06-13 16265.7998 2018-09-13 16001.7002 -0.016236 kept cut 0.031738 about the same
+2018-06-13 2026 World Cup       Mexico         chosen ^MXX        quarter        2018-06-13 46760.5781 2018-09-10 48848.7383 +0.044656 kept cut 0.024656 up
+2018-06-13 2026 World Cup       United States  chosen ^GSPC       quarter        2018-06-13 2775.6299 2018-09-12 2888.9199 +0.040816 kept cut 0.026739 up
+2019-06-24 2026 Winter Olympics Italy          chosen FTSEMIB.MI  quarter        2019-06-24 21284.0000 2019-09-20 22123.0000 +0.039419 kept cut 0.035356 up
+2021-07-21 2032 Summer Olympics Australia      chosen ^AXJO       quarter        2021-07-21 7308.7002 2021-10-18 7381.1001 +0.009906 kept cut 0.027114 about the same
+2024-07-24 2030 Winter Olympics France         chosen ^FCHI       quarter        2024-07-24 7513.7300 2024-10-21 7536.2300 +0.002995 kept cut 0.039530 about the same
+2024-07-24 2034 Winter Olympics United States  chosen ^GSPC       quarter        2024-07-24 5427.1299 2024-10-22 5851.2002 +0.078139 kept cut 0.049952 up
+2024-12-11 2030 World Cup       Morocco        chosen -           quarter        no index
+2024-12-11 2030 World Cup       Portugal       chosen PSI20.LS    quarter        2024-12-11 6352.0098 2025-03-13 6722.0000 +0.058248 kept cut 0.028399 up
+2024-12-11 2030 World Cup       Spain          chosen ^IBEX       quarter        2024-12-11 11789.2998 2025-03-13 12821.2998 +0.087537 kept cut 0.030707 up
+2024-12-11 2034 World Cup       Saudi Arabia   chosen -           quarter        no index
+1970-05-12 1976 Summer Olympics Canada         chosen ^GSPTSE     year           short
+1973-02-04 1976 Winter Olympics Austria        chosen ^ATX        year           short
+1974-10-23 1980 Summer Olympics Soviet Union   chosen -           year           no index
+1974-10-23 1980 Winter Olympics United States  chosen ^GSPC       year           1974-10-23 71.0300 1975-10-22 90.7100 +0.277066 short
+1978-05-18 1984 Summer Olympics United States  chosen ^GSPC       year           1978-05-18 98.6200 1979-05-17 99.9400 +0.013385 kept cut 0.097974 about the same
+1978-05-18 1984 Winter Olympics Yugoslavia     chosen -           year           no index
+1981-09-30 1988 Summer Olympics South Korea    chosen ^KS11       year           short
+1981-09-30 1988 Winter Olympics Canada         chosen ^GSPTSE     year           1981-09-30 1883.4000 1982-10-05 1583.1000 -0.159446 short
+1983-05-20 1986 World Cup       Mexico         chosen ^MXX        year           short
+1984-05-19 1990 World Cup       Italy          chosen FTSEMIB.MI  year           short
+1986-10-17 1992 Summer Olympics Spain          chosen ^IBEX       year           short
+1986-10-17 1992 Winter Olympics France         chosen ^FCHI       year           short
+1988-07-04 1994 World Cup       United States  chosen ^GSPC       year           1988-07-01 271.7800 1989-06-30 317.9800 +0.169990 kept cut 0.122314 up
+1988-09-15 1994 Winter Olympics Norway         chosen OSEBX.OL    year           short
+1990-09-18 1996 Summer Olympics United States  chosen ^GSPC       year           1990-09-18 318.6000 1991-09-17 385.5000 +0.209981 kept cut 0.121919 up
+1991-06-15 1998 Winter Olympics Japan          chosen ^N225       year           1991-06-14 25093.8906 1992-06-23 16106.9902 -0.358131 kept cut 0.193401 down
+1992-07-01 1998 World Cup       France         chosen ^FCHI       year           1992-07-01 1880.9000 1993-07-05 1925.4000 +0.023659 short
+1993-09-23 2000 Summer Olympics Australia      chosen ^AXJO       year           1993-09-23 1884.5000 1994-09-22 1967.8000 +0.044203 short
+1995-06-16 2002 Winter Olympics United States  chosen ^GSPC       year           1995-06-16 539.8300 1996-06-14 665.8500 +0.233444 kept cut 0.057453 up
+1996-05-31 2002 World Cup       Japan          chosen ^N225       year           1996-05-31 21956.1895 1997-06-06 20485.7500 -0.066972 kept cut 0.095012 about the same
+1996-05-31 2002 World Cup       South Korea    chosen ^KS11       year           short
+1997-09-05 2004 Summer Olympics Greece         chosen GD.AT       year           1997-09-05 1541.0000 1998-09-10 2210.3601 +0.434367 short
+1999-06-19 2006 Winter Olympics Italy          chosen FTSEMIB.MI  year           1999-06-18 37312.0000 2000-06-06 45675.0000 +0.224137 short
+2000-07-06 2006 World Cup       Germany        chosen ^GDAXI      year           2000-07-06 6951.0898 2001-07-04 6015.7202 -0.134564 kept cut 0.222587 about the same
+2001-07-13 2008 Summer Olympics China          chosen 000001.SS   year           hole
+2003-07-02 2010 Winter Olympics Canada         chosen ^GSPTSE     year           2003-07-02 6990.2998 2004-06-30 8545.5996 +0.222494 kept cut 0.127180 up
+2004-05-15 2010 World Cup       South Africa   chosen -           year           no index
+2005-07-06 2012 Summer Olympics Great Britain  chosen ^FTSE       year           2005-07-06 5229.6001 2006-07-05 5826.7002 +0.114177 kept cut 0.106781 up
+2007-07-04 2014 Winter Olympics Russia         chosen -           year           no index
+2007-10-30 2014 World Cup       Brazil         chosen ^BVSP       year           2007-10-30 64383.0000 2008-11-06 36362.0000 -0.435224 kept cut 0.294480 down
+2009-10-02 2016 Summer Olympics Brazil         chosen ^BVSP       year           2009-10-02 61172.0000 2010-10-13 71675.0000 +0.171696 kept cut 0.288485 about the same
+2010-12-02 2018 World Cup       Russia         chosen -           year           no index
+2010-12-02 2022 World Cup       Qatar          chosen -           year           no index
+2011-07-06 2018 Winter Olympics South Korea    chosen ^KS11       year           2011-07-06 2171.1899 2012-07-11 1826.3900 -0.158807 kept cut 0.203242 about the same
+2013-09-07 2020 Summer Olympics Japan          chosen ^N225       year           2013-09-06 13860.8096 2014-09-18 16067.5703 +0.159209 kept cut 0.066855 up
+2015-07-31 2022 Winter Olympics China          chosen 000001.SS   year           2015-07-31 3663.7261 2016-08-11 3002.6379 -0.180441 kept cut 0.080670 down
+2017-09-13 2024 Summer Olympics France         chosen ^FCHI       year           2017-09-13 5217.5898 2018-09-10 5269.6299 +0.009974 kept cut 0.099829 about the same
+2017-09-13 2028 Summer Olympics United States  chosen ^GSPC       year           2017-09-13 2498.3701 2018-09-13 2904.1799 +0.162430 kept cut 0.085126 up
+2018-06-13 2026 World Cup       Canada         chosen ^GSPTSE     year           2018-06-13 16265.7998 2019-06-14 16301.9004 +0.002219 kept cut 0.056684 about the same
+2018-06-13 2026 World Cup       Mexico         chosen ^MXX        year           2018-06-13 46760.5781 2019-06-14 43130.6484 -0.077628 kept cut 0.036495 down
+2018-06-13 2026 World Cup       United States  chosen ^GSPC       year           2018-06-13 2775.6299 2019-06-14 2886.9800 +0.040117 left out
+2019-06-24 2026 Winter Olympics Italy          chosen FTSEMIB.MI  year           2019-06-24 21284.0000 2020-06-24 19163.0000 -0.099652 kept cut 0.115085 about the same
+2021-07-21 2032 Summer Olympics Australia      chosen ^AXJO       year           2021-07-21 7308.7002 2022-07-20 6759.2002 -0.075184 kept cut 0.053653 down
+2024-07-24 2030 Winter Olympics France         chosen ^FCHI       year           2024-07-24 7513.7300 2025-07-21 7798.2202 +0.037863 kept cut 0.078211 about the same
+2024-07-24 2034 Winter Olympics United States  chosen ^GSPC       year           2024-07-24 5427.1299 2025-07-28 6389.7700 +0.177376 kept cut 0.137615 up
+2024-12-11 2030 World Cup       Morocco        chosen -           year           no index
+2024-12-11 2030 World Cup       Portugal       chosen PSI20.LS    year           2024-12-11 6352.0098 2025-12-08 8199.9004 +0.290914 kept cut 0.066647 up
+2024-12-11 2030 World Cup       Spain          chosen ^IBEX       year           2024-12-11 11789.2998 2025-12-08 16712.1992 +0.417574 kept cut 0.095911 up
+2024-12-11 2034 World Cup       Saudi Arabia   chosen -           year           no index
+1970-05-31 1970 World Cup       Mexico         held   ^MXX        quarter before short
+1972-02-03 1972 Winter Olympics Japan          held   ^N225       quarter before 1971-10-28 2253.2800 1972-02-02 2863.5701 +0.270845 short
+1972-08-26 1972 Summer Olympics West Germany   held   ^GDAXI      quarter before short
+1974-06-13 1974 World Cup       Germany        held   ^GDAXI      quarter before short
+1976-02-04 1976 Winter Olympics Austria        held   ^ATX        quarter before short
+1976-07-17 1976 Summer Olympics Canada         held   ^GSPTSE     quarter before short
+1978-06-01 1978 World Cup       Argentina      held   -           quarter before no index
+1980-02-13 1980 Winter Olympics United States  held   ^GSPC       quarter before 1979-11-12 103.5100 1980-02-12 117.9000 +0.139020 kept cut 0.025598 up
+1980-07-19 1980 Summer Olympics Soviet Union   held   -           quarter before no index
+1982-06-13 1982 World Cup       Spain          held   ^IBEX       quarter before short
+1984-02-08 1984 Winter Olympics Yugoslavia     held   -           quarter before no index
+1984-07-28 1984 Summer Olympics United States  held   ^GSPC       quarter before 1984-04-27 159.8900 1984-07-27 151.1900 -0.054412 kept cut 0.033127 down
+1986-05-31 1986 World Cup       Mexico         held   ^MXX        quarter before short
+1988-02-13 1988 Winter Olympics Canada         held   ^GSPTSE     quarter before 1987-11-12 2938.8999 1988-02-12 3070.1001 +0.044643 kept cut 0.033689 up
+1988-09-17 1988 Summer Olympics South Korea    held   ^KS11       quarter before short
+1990-06-08 1990 World Cup       Italy          held   FTSEMIB.MI  quarter before short
+1992-02-08 1992 Winter Olympics France         held   ^FCHI       quarter before 1991-11-07 1838.6000 1992-02-07 1861.6000 +0.012510 short
+1992-07-25 1992 Summer Olympics Spain          held   ^IBEX       quarter before short
+1994-02-12 1994 Winter Olympics Norway         held   OSEBX.OL    quarter before short
+1994-06-17 1994 World Cup       United States  held   ^GSPC       quarter before 1994-03-16 469.4200 1994-06-16 461.9300 -0.015956 kept cut 0.018374 about the same
+1996-07-19 1996 Summer Olympics United States  held   ^GSPC       quarter before 1996-04-18 643.6100 1996-07-18 643.5600 -0.000078 kept cut 0.019212 about the same
+1998-02-07 1998 Winter Olympics Japan          held   ^N225       quarter before 1997-10-31 16458.9395 1998-02-06 17040.0605 +0.035307 kept cut 0.044488 about the same
+1998-06-10 1998 World Cup       France         held   ^FCHI       quarter before 1998-03-04 3381.3000 1998-06-09 4201.8599 +0.242676 kept cut 0.040860 up
+2000-09-15 2000 Summer Olympics Australia      held   ^AXJO       quarter before 2000-06-19 3151.1001 2000-09-14 3344.6001 +0.061407 kept cut 0.025777 up
+2002-02-08 2002 Winter Olympics United States  held   ^GSPC       quarter before 2001-11-06 1118.8600 2002-02-07 1080.1700 -0.034580 kept cut 0.040737 about the same
+2002-05-31 2002 World Cup       Japan          held   ^N225       quarter before 2002-02-26 10202.6299 2002-05-30 11770.0303 +0.153627 kept cut 0.054310 up
+2002-05-31 2002 World Cup       South Korea    held   ^KS11       quarter before 2002-02-27 822.1100 2002-05-30 815.6100 -0.007906 kept cut 0.093072 about the same
+2004-08-13 2004 Summer Olympics Greece         held   GD.AT       quarter before 2004-05-14 2467.0300 2004-08-12 2255.3401 -0.085808 kept cut 0.071347 down
+2006-02-10 2006 Winter Olympics Italy          held   FTSEMIB.MI  quarter before 2005-11-14 33690.0000 2006-02-09 37071.0000 +0.100356 kept cut 0.034748 up
+2006-06-09 2006 World Cup       Germany        held   ^GDAXI      quarter before 2006-03-08 5673.3599 2006-06-08 5383.2798 -0.051130 kept cut 0.051859 about the same
+2008-08-08 2008 Summer Olympics China          held   000001.SS   quarter before 2008-05-09 3613.4939 2008-08-07 2727.5769 -0.245169 kept cut 0.081979 down
+2010-02-12 2010 Winter Olympics Canada         held   ^GSPTSE     quarter before 2009-11-11 11439.7998 2010-02-11 11435.5000 -0.000376 kept cut 0.039411 about the same
+2010-06-11 2010 World Cup       South Africa   held   -           quarter before no index
+2012-07-27 2012 Summer Olympics Great Britain  held   ^FTSE       quarter before 2012-04-24 5709.5000 2012-07-26 5573.2002 -0.023872 kept cut 0.042698 about the same
+2014-02-07 2014 Winter Olympics Russia         held   -           quarter before no index
+2014-06-12 2014 World Cup       Brazil         held   ^BVSP       quarter before 2014-03-11 45698.0000 2014-06-11 55102.0000 +0.205786 kept cut 0.052033 up
+2016-08-05 2016 Summer Olympics Brazil         held   ^BVSP       quarter before 2016-05-06 51718.0000 2016-08-04 57594.0000 +0.113616 kept cut 0.065122 up
+2018-02-09 2018 Winter Olympics South Korea    held   ^KS11       quarter before 2017-11-07 2545.4399 2018-02-08 2407.6201 -0.054144 kept cut 0.021165 down
+2018-06-14 2018 World Cup       Russia         held   -           quarter before no index
+2021-07-23 2020 Summer Olympics Japan          held   ^N225       quarter before 2021-04-19 29685.3691 2021-07-21 27548.0000 -0.072001 kept cut 0.036942 down
+2022-02-04 2022 Winter Olympics China          held   000001.SS   quarter before 2021-11-01 3544.4800 2022-01-28 3361.4399 -0.051641 kept cut 0.023418 down
+2022-11-20 2022 World Cup       Qatar          held   -           quarter before no index
+2024-07-26 2024 Summer Olympics France         held   ^FCHI       quarter before 2024-04-26 8088.2402 2024-07-25 7427.0200 -0.081751 kept cut 0.037240 down
+2026-02-06 2026 Winter Olympics Italy          held   FTSEMIB.MI  quarter before 2025-11-03 43223.0000 2026-02-05 45820.0000 +0.060084 kept cut 0.037652 up
+2026-06-11 2026 World Cup       Canada         held   ^GSPTSE     quarter before 2026-03-11 33119.8008 2026-06-10 34151.3008 +0.031145 kept cut 0.025635 up
+2026-06-11 2026 World Cup       Mexico         held   ^MXX        quarter before 2026-03-09 66890.2734 2026-06-10 64821.6094 -0.030926 kept cut 0.028528 down
+2026-06-11 2026 World Cup       United States  held   ^GSPC       quarter before 2026-03-11 6775.7998 2026-06-10 7266.9902 +0.072492 kept cut 0.041157 up
+1970-05-31 1970 World Cup       Mexico         held   ^MXX        year after     short
+1972-02-03 1972 Winter Olympics Japan          held   ^N225       year after     1972-02-02 2863.5701 1973-02-09 4843.5400 +0.691434 short
+1972-08-26 1972 Summer Olympics West Germany   held   ^GDAXI      year after     short
+1974-06-13 1974 World Cup       Germany        held   ^GDAXI      year after     short
+1976-02-04 1976 Winter Olympics Austria        held   ^ATX        year after     short
+1976-07-17 1976 Summer Olympics Canada         held   ^GSPTSE     year after     short
+1978-06-01 1978 World Cup       Argentina      held   -           year after     no index
+1980-02-13 1980 Winter Olympics United States  held   ^GSPC       year after     1980-02-12 117.9000 1981-02-11 128.2400 +0.087701 kept cut 0.050677 up
+1980-07-19 1980 Summer Olympics Soviet Union   held   -           year after     no index
+1982-06-13 1982 World Cup       Spain          held   ^IBEX       year after     short
+1984-02-08 1984 Winter Olympics Yugoslavia     held   -           year after     no index
+1984-07-28 1984 Summer Olympics United States  held   ^GSPC       year after     1984-07-27 151.1900 1985-07-26 192.4000 +0.272571 kept cut 0.117534 up
+1986-05-31 1986 World Cup       Mexico         held   ^MXX        year after     short
+1988-02-13 1988 Winter Olympics Canada         held   ^GSPTSE     year after     1988-02-12 3070.1001 1989-02-10 3594.7000 +0.170874 kept cut 0.086230 up
+1988-09-17 1988 Summer Olympics South Korea    held   ^KS11       year after     short
+1990-06-08 1990 World Cup       Italy          held   FTSEMIB.MI  year after     short
+1992-02-08 1992 Winter Olympics France         held   ^FCHI       year after     1992-02-07 1861.6000 1993-02-11 1905.6000 +0.023636 short
+1992-07-25 1992 Summer Olympics Spain          held   ^IBEX       year after     short
+1994-02-12 1994 Winter Olympics Norway         held   OSEBX.OL    year after     short
+1994-06-17 1994 World Cup       United States  held   ^GSPC       year after     1994-06-16 461.9300 1995-06-15 537.1200 +0.162774 kept cut 0.071990 up
+1996-07-19 1996 Summer Olympics United States  held   ^GSPC       year after     1996-07-18 643.5600 1997-07-17 931.6100 +0.447588 kept cut 0.063016 up
+1998-02-07 1998 Winter Olympics Japan          held   ^N225       year after     1998-02-06 17040.0605 1999-02-15 14054.7197 -0.175195 kept cut 0.083654 down
+1998-06-10 1998 World Cup       France         held   ^FCHI       year after     1998-06-09 4201.8599 1999-06-10 4380.9902 +0.042631 kept cut 0.087863 about the same
+2000-09-15 2000 Summer Olympics Australia      held   ^AXJO       year after     2000-09-14 3344.6001 2001-09-13 3126.3999 -0.065240 kept cut 0.074373 about the same
+2002-02-08 2002 Winter Olympics United States  held   ^GSPC       year after     2002-02-07 1080.1700 2003-02-07 829.6900 -0.231889 kept cut 0.128848 down
+2002-05-31 2002 World Cup       Japan          held   ^N225       year after     2002-05-30 11770.0303 2003-06-06 8785.8701 -0.253539 kept cut 0.150483 down
+2002-05-31 2002 World Cup       South Korea    held   ^KS11       year after     2002-05-30 815.6100 2003-06-10 649.7500 -0.203357 kept cut 0.293281 about the same
+2004-08-13 2004 Summer Olympics Greece         held   GD.AT       year after     2004-08-12 2255.3401 2005-08-12 3277.7300 +0.453320 kept cut 0.229386 up
+2006-02-10 2006 Winter Olympics Italy          held   FTSEMIB.MI  year after     2006-02-09 37071.0000 2007-02-07 42868.0000 +0.156376 kept cut 0.130696 up
+2006-06-09 2006 World Cup       Germany        held   ^GDAXI      year after     2006-06-08 5383.2798 2007-06-06 7730.0498 +0.435937 kept cut 0.183087 up
+2008-08-08 2008 Summer Olympics China          held   000001.SS   year after     2008-08-07 2727.5769 2009-08-19 2785.5840 +0.021267 kept cut 0.567255 about the same
+2010-02-12 2010 Winter Olympics Canada         held   ^GSPTSE     year after     2010-02-11 11435.5000 2011-02-14 13910.7998 +0.216458 kept cut 0.109918 up
+2010-06-11 2010 World Cup       South Africa   held   -           year after     no index
+2012-07-27 2012 Summer Olympics Great Britain  held   ^FTSE       year after     2012-07-26 5573.2002 2013-07-25 6588.0000 +0.182086 kept cut 0.090033 up
+2014-02-07 2014 Winter Olympics Russia         held   -           year after     no index
+2014-06-12 2014 World Cup       Brazil         held   ^BVSP       year after     2014-06-11 55102.0000 2015-06-18 54239.0000 -0.015662 kept cut 0.061324 about the same
+2016-08-05 2016 Summer Olympics Brazil         held   ^BVSP       year after     2016-08-04 57594.0000 2017-08-09 67671.0000 +0.174966 kept cut 0.061634 up
+2018-02-09 2018 Winter Olympics South Korea    held   ^KS11       year after     2018-02-08 2407.6201 2019-02-25 2232.5601 -0.072711 kept cut 0.025069 down
+2018-06-14 2018 World Cup       Russia         held   -           year after     no index
+2021-07-23 2020 Summer Olympics Japan          held   ^N225       year after     2021-07-21 27548.0000 2022-08-03 27741.9004 +0.007039 kept cut 0.117866 about the same
+2022-02-04 2022 Winter Olympics China          held   000001.SS   year after     2022-01-28 3361.4399 2023-02-17 3224.0200 -0.040881 kept cut 0.064421 about the same
+2022-11-20 2022 World Cup       Qatar          held   -           year after     no index
+2024-07-26 2024 Summer Olympics France         held   ^FCHI       year after     2024-07-25 7427.0200 2025-07-22 7744.4102 +0.042735 kept cut 0.078071 about the same
+2026-02-06 2026 Winter Olympics Italy          held   FTSEMIB.MI  year after     open
+2026-06-11 2026 World Cup       Canada         held   ^GSPTSE     year after     open
+2026-06-11 2026 World Cup       Mexico         held   ^MXX        year after     open
+2026-06-11 2026 World Cup       United States  held   ^GSPC       year after     open
+
+== 6. The recount, by scripts/hosting_recount.py, 2026-12-13 ==
+uv run python -I scripts/hosting_recount.py data/seed/hosting.csv <saved replies> 2026-12-13
+prints 241 lines (sha256 begins 9e27367e3d2a83a7); diff against the --each lines of section 5 prints nothing.
+
+== 7. Three events by hand, 2026-12-13 ==
+Yahoo's history page (finance.yahoo.com/quote/<ticker>/history) now opens the quote's summary
+instead, so each close is read off Yahoo's chart reply for that one day in the browser
+(query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=<day>&period2=<next day>&interval=1d),
+then --each's line:
+- London's vote of 2005-07-06, the month: FTSE 100 (^FTSE) 2005-07-06 close 5229.60009765625;
+  2005-08-04 close 5315.5.
+  2005-07-06 2012 Summer Olympics Great Britain  chosen ^FTSE       month          2005-07-06 5229.6001 2005-08-04 5315.5000 +0.016426 kept cut 0.016627 about the same
+- Atlanta's opening of 1996-07-19, the year after: S&P 500 (^GSPC) 1996-07-18 close
+  643.5599975585938; 1997-07-17 close 931.6099853515625.
+  1996-07-19 1996 Summer Olympics United States  held   ^GSPC       year after     1996-07-18 643.5600 1997-07-17 931.6100 +0.447588 kept cut 0.063016 up
+- Brazil's 2014 World Cup, the quarter before its opening of 2014-06-12: IBOVESPA (^BVSP)
+  2014-03-11 close 45698.0; 2014-06-11 close 55102.0.
+  2014-06-12 2014 World Cup       Brazil         held   ^BVSP       quarter before 2014-03-11 45698.0000 2014-06-11 55102.0000 +0.205786 kept cut 0.052033 up
+All six closes equal, to the cent.

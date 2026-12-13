@@ -1415,6 +1415,95 @@ def sports_each(
     return lines
 
 
+def hosting_follows(
+    fetch: Callable[[str], bytes] | None = None,
+) -> tuple[
+    list[study.HostEvent],
+    dict[str, list[sources.DailyClosingPrice]],
+    dict[str, str],
+    list[tuple[str, str, study.HostCell]],
+]:
+    """Step 95 (docs/steps/hosting.md): the seed's host votes and openings, each host's index's
+    closes and Yahoo's name for it, and the record per kind and span; raises
+    ``FollowsUnavailable`` with the reason."""
+    events = study.host_events(settings.seed_dir)
+    closes: dict[str, list[sources.DailyClosingPrice]] = {}
+    names: dict[str, str] = {}
+    tickers = {study.SPORT_INDEXES[e.country] for e in events if e.country in study.SPORT_INDEXES}
+    for ticker in sorted(tickers):
+        try:
+            payload = (fetch or sources.fetch_daily_bars)(ticker)
+            closes[ticker] = sources.parse_daily_bars(
+                payload, weekends=ticker in study.SPORT_WEEKENDS
+            )
+            meta = json.loads(payload)["chart"]["result"][0]["meta"]
+            names[ticker] = meta.get("longName") or meta.get("shortName") or ""
+        except (sources.YahooError, ValueError, KeyError) as exc:
+            raise FollowsUnavailable(f"{ticker}: {exc}") from exc
+        if not closes[ticker]:
+            raise FollowsUnavailable(f"{ticker}: no closes")
+    return events, closes, names, study.follow_hosting(events, closes)
+
+
+def describe_hosting(
+    events: Sequence[study.HostEvent],
+    names: Mapping[str, str],
+    cells: Sequence[tuple[str, str, study.HostCell]],
+) -> list[str]:
+    """``follows --event hosting``' table: each host's index as Yahoo names it, a row per kind and
+    span with the events left out, the years and games that alone make an answer, and what chance
+    alone would give."""
+    hosts = sorted({e.country for e in events})
+    lines = [f"follows: {len(events)} host votes and openings {events[0].day} … {events[-1].day}"]
+    for host in hosts:
+        ticker = study.SPORT_INDEXES.get(host)
+        index = f"{ticker:<11} {names.get(ticker, '')}" if ticker else "no index on the table"
+        lines.append(f"  {host:<14} {index}")
+    lines.append(
+        f"{'kind':<6} {'span':<14} market        n  up same down  out/hole  base up/same/down  "
+        "answer          chance  placebo  short/no index/open  walk-forward"
+    )
+    for kind, span, cell in cells:
+        f = cell.follow
+        walk = f"{f.graded}: {f.right} right, {f.verdict}"
+        left = f"{cell.count(study.SHORT)}/{cell.count(study.NO_INDEX)}/{cell.count(study.OPEN)}"
+        lines.append(f"{follow_row(kind, span, 'own index', f, 6, 14)}{left:<20} {walk}")
+        if cell.one_year:
+            lines.append(f"  one year: {', '.join(map(str, cell.one_year))}")
+        if cell.one_games:
+            lines.append(f"  one games: {', '.join(cell.one_games)}")
+    answered = sum(c.follow.answer != study.TOO_FEW for *_, c in cells)
+    walked = sum(c.follow.graded >= study.MIN_PREDICTIONS for *_, c in cells)
+    lines.append(
+        f"by chance: about {answered * len(study.OUTCOMES) * study.FOLLOW_P_BAR:.2f} answers on "
+        f"all history, {walked * study.FOLLOW_P_BAR:.2f} holds walk-forward"
+    )
+    return [line.rstrip() for line in lines]
+
+
+def hosting_each(cells: Sequence[tuple[str, str, study.HostCell]]) -> list[str]:
+    """A line per event and span: its day, games, country, kind, index and span, the close before
+    and the end close with the move between, its status, and a kept one's cut and outcome."""
+    lines = []
+    for _kind, _span, cell in cells:
+        for line in sorted(cell.lines, key=lambda line: (line.event, line.ticker or "")):
+            e = line.event
+            head = f"{e.day} {e.games:<20} {e.country:<14} {e.kind:<6} {line.ticker or '-':<11}"
+            head += f" {line.span:<14}"
+            if line.before is None or line.end is None:
+                lines.append(f"{head} {line.status}")
+                continue
+            move = study.release_move(line.before, line.end, "pct")
+            text = (
+                f"{head} {line.before.day} {line.before.price:.4f} {line.end.day}"
+                f" {line.end.price:.4f} {move:+.6f} {line.status}"
+            )
+            if line.kept is not None:
+                text += f" cut {line.kept.base.cut:.6f} {line.kept.outcome}"
+            lines.append(text)
+    return lines
+
+
 def layoffs_each(
     kinds: Sequence[tuple[date, str | None]],
     counts: Mapping[date, int],
@@ -1499,6 +1588,33 @@ def _follows(args: argparse.Namespace) -> int:
         if args.each:
             print()
             for line in sports_each(sport, closes):
+                print(line)
+        return 0
+    if args.event == "hosting":
+        if (
+            args.long
+            or args.after_the_day
+            or args.mortgage
+            or args.pump
+            or args.net
+            or args.country != "us"
+        ):
+            print(
+                "follows: hosting is measured on each host's own index over its own spans, without"
+                " --long, --after-the-day, --mortgage, --pump, --country or --net",
+                file=sys.stderr,
+            )
+            return 1
+        try:
+            host, _closes, names, host_cells = hosting_follows()
+        except FollowsUnavailable as exc:
+            print(f"follows: {exc}", file=sys.stderr)
+            return 1
+        for line in describe_hosting(host, names, host_cells):
+            print(line)
+        if args.each:
+            print()
+            for line in hosting_each(host_cells):
                 print(line)
         return 0
     if args.event == "layoffs":
@@ -7034,11 +7150,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_follows.add_argument(
         "--event",
-        choices=[*FOLLOWS_NOUNS, "softs", "layoffs", "sports"],
+        choices=[*FOLLOWS_NOUNS, "softs", "layoffs", "sports", "hosting"],
         default="fomc",
         help="the events (default: fomc); softs: step 90, Florida's orange forecasts, hurricanes "
         "and freezes and the world sugar report, against Yahoo's soft futures; layoffs: step 93, months of Item 2.05 "
-        "8-Ks against the unemployment rate",
+        "8-Ks against the unemployment rate; sports: step 94, national teams' games against "
+        "their country's index; hosting: step 95, host votes and openings against the host's index",
     )
     p_follows.add_argument(
         "--after-the-day",

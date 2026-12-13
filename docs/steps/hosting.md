@@ -101,6 +101,25 @@ Written 2026-12-12.
     not hosts here; none has an index on the table.
   - **Counted** (section 3): the *chosen* cells 25 events each with 1,260 closes before them,
     *held* quarter before 27 and year after 23; every cell under 40, so **none can hold**.
+  *Amended 2026-12-13, step 2, before any move was measured:*
+  - **A holiday is not a hole.** Part 1 makes a span with over 4 days between two closes a hole;
+    over a month or more that drops every span holding a holiday closure (Christmas in Europe,
+    24 to 29 December; Golden Week; the Lunar New Year). Seen first, spans only, no move read:
+    that rule drops 94 to 100% of the year spans and 30 to 78% of the quarter spans on every host
+    index but the S&P 500 (5% and 1%), the TSX (65%, 16%) and Milan (72%, 28%), so the year cells
+    would be the United States'. This step's hole is a gap of over 10 days instead
+    (`HOST_GAP_DAYS`, the weekly series' `WEEKLY_GAP_DAYS`), for the keys, the spans, the bases
+    and the placebo alike; then no index loses over 4% of its year spans but Shanghai (41%, its
+    Spring Festival closures of over 10 days to 2001). Real closures stay holes: Athens's of
+    June and July 2015, Tokyo's of 2019, Seoul's of 2017.
+  - **Yahoo's repeated bar.** On 2026-12-12 Yahoo sent ^AXJO's and ^NZ50's bar of 2026-12-11
+    twice, the second later that day with the same close. The price reader now drops a bar
+    repeating its day's close and still refuses two different closes on one day.
+  - **Counted under this rule** (`host_lines`, statuses only): *chosen* month and quarter 25 kept
+    each, year 24 (the 2026 World Cup's vote for the United States, 2018-06-13, left out within a
+    year of Los Angeles's, 2017-09-13; Beijing's of 2001 a hole, over Shanghai's 2002 Spring
+    Festival, and short too); *held* quarter before 27, year after 23 (four 2026 openings open).
+    Every cell at least 10, under 40: each can answer, none can hold.
 - **If the outcome differs,** Results says so plainly and the page states what the code gives.
 
 ## The steps
@@ -108,7 +127,7 @@ Written 2026-12-12.
 | # | Step | Done when |
 | --- | --- | --- |
 | 1 | The sources | `hosting.py` writes the seed; the evidence, `docs/steps/hosting.txt`, prints each kind's rows by count against the source list's; `diff` of the seed against the second source's dates and hosts prints nothing; each host's index with its first close; each cell's count of events with 1,260 closes before them. Anything found amends the spec with a date. |
-| 2 | The table | Tests with made-up events and closes: a vote on a Saturday keyed on Monday's close; a quarter before an opening ending on the last close before it; an event with under 1,260 closes before it left out and counted; two co-hosts on two indexes, two events; a second event of a kind on one index within a year left out of the year cell only; a year span past the last close neither counted nor left out. `follows --event hosting` prints each cell's counts, answer, chance, placebo and walk-forward, the chance line, and `--each` a line per event (day, games, country, kind, index, span, close before, end close, move). A recount, `hosting_recount.py`, reads the seed and the same Yahoo replies with its own code; `diff` against `--each` prints nothing. The leave-one-year-out and leave-one-games-out checks, tested on made-up events where one year makes the answer. Three events read by hand off Yahoo's page, each close equal to the cent: London's vote of 2005-07-06 over the month, Atlanta's opening of 1996-07-19 over the year after, Brazil's 2014 World Cup over the quarter before. Results, status, changelog and roadmap in the same change. |
+| 2 | The table | Tests with made-up events and closes: a vote on a Saturday keyed on Monday's close; a quarter before an opening ending on the last close before it; an event with under 1,260 closes before it left out and counted; two co-hosts on two indexes, two events; a second event of a kind on one index within a year left out of the year cell only; a year span past the last close neither counted nor left out. `follows --event hosting` prints each cell's counts, answer, chance, placebo and walk-forward, the chance line, and `--each` a line per event (day, games, country, kind, index, span, close before, end close, move). A recount, `hosting_recount.py`, reads the seed and the same Yahoo replies with its own code; `diff` against `--each` prints nothing. The leave-one-year-out and leave-one-games-out checks, tested on made-up events where one year makes the answer. Three events read by hand off Yahoo's page (*amended 2026-12-13:* off Yahoo's chart reply for each one day, the history page now opening the summary), each close equal to the cent: London's vote of 2005-07-06 over the month, Atlanta's opening of 1996-07-19 over the year after, Brazil's 2014 World Cup over the quarter before. Results, status, changelog and roadmap in the same change. |
 | 3 | The page | The Studies tab gains a section saying, from Results, what holds or that nothing does, with its counts. At 390, 720 and 1280 px, light and dark, no sideways scroll; a fresh no-finance reader says whether hosting told what markets did and why, an answer right when it matches Results; the owner approves the English, printed in full; the eight other languages held by `tests/test_languages.py` to the English's numbers, tags and placeholders. |
 
 ## How you know it is right
@@ -137,3 +156,52 @@ Written 2026-12-12.
   step 94's index table (`SPORT_INDEXES`) and per-event rule (`follow_kept`). `__main__.py`: `follows --event hosting`, with `--each`;
   refused with the options `--event sports` refuses.
 - Tests in `tests/test_hosting.py`.
+
+## Results
+
+Step 2 measured 2026-12-13 ([evidence](hosting.txt): spans per index under each gap, section 4;
+the table and each event's lines by `follows --event hosting --each`, section 5; the recount by
+`hosting_recount.py`, section 6; three events by hand, section 7).
+
+**In plain words:** for the hosts measured (mostly rich countries' markets, listed below), we
+can't say whether hosting moves a host's stock market. Over the month, quarter and year after a
+host vote (25, 25 and 24 votes), and the quarter before and year after an opening (27 and 23
+openings), the hosts' markets rose, held or fell a little more or less often than over the same
+span in their own five years before, but with so few events gaps that size are what chance often
+gives, so no span answers. Nothing here can be forecast: with these counts nothing could have held.
+
+| Cell | Events | Up / about the same / down | Base up / same / down | Answer | Chance |
+| --- | --- | --- | --- | --- | --- |
+| *chosen*, month | 25 | 10 / 11 / 4 | 0.42 / 0.33 / 0.25 | can't say | 0.1780 |
+| *chosen*, quarter | 25 | 14 / 7 / 4 | 0.46 / 0.33 / 0.21 | can't say | 0.2337 |
+| *chosen*, year | 24 | 10 / 9 / 5 | 0.50 / 0.33 / 0.17 | can't say | 0.1955 |
+| *held*, quarter before | 27 | 11 / 8 / 8 | 0.42 / 0.33 / 0.24 | can't say | 0.4108 |
+| *held*, year after | 23 | 11 / 8 / 4 | 0.44 / 0.33 / 0.23 | can't say | 0.2308 |
+
+- **Each verdict against the bars:** every cell has at least 10 events, so it could answer; each
+  chance is 0.01 or more, so each is *can't say*. With no answer, the placebo, the
+  leave-one-year-out and the leave-one-games-out checks have nothing to test. The walk-forward
+  grades nothing in any cell (no earlier events ever answered) and could not have reached 30:
+  every cell is under 40 events. All counts and chances from `follows --event hosting`
+  (section 5).
+- **Against the expected outcome:** as guessed, no cell answers: 0 answers against a chance line
+  of 0.15 (`follows --event hosting`'s *by chance* line), within the chance line plus 2; and none
+  can hold, by arithmetic.
+- **Each host's index** as Yahoo names it (`follows --event hosting`'s head, section 5) is the
+  table's: S&P 500, S&P/TSX Composite, FTSE 100, DAX, CAC 40, IBEX 35, FTSE MIB, Nikkei 225,
+  KOSPI, SSE Composite, IBOVESPA, IPC Mexico, S&P/ASX 200, Athens's Composite, ATX, PSI and the
+  Oslo Børs Benchmark.
+- **Left out** (`follows --event hosting --each`'s lines, section 5): hosts with no index on the table: the Soviet Union (1980),
+  Yugoslavia (1984), Argentina (1978's opening), South Africa (2010), Russia (2014, 2018), Qatar
+  (2022), Morocco (2030's vote) and Saudi Arabia (2034's vote). Hosts whose index has under 1,260
+  closes before: the votes for Montreal, Innsbruck 1976, Lake Placid, Seoul, Calgary, Mexico
+  1986, Italy 1990, Barcelona, Albertville, Lillehammer, France 1998, Sydney, Korea 2002, Athens,
+  Turin and Beijing 2008 (also a hole in the year cell); the openings from 1970 to 1994 but Los
+  Angeles 1984, Lake Placid, Calgary and the United States' 1994 World Cup. The year after a vote
+  leaves out the United States' 2026 World Cup vote (2018-06-13), within a year of Los Angeles's
+  (2017-09-13); four 2026 openings have no year after yet. The answer is for the hosts measured:
+  mostly the United States, Canada, western Europe, Japan, Korea, China, Brazil, Mexico and
+  Australia.
+- **The recount** (`hosting_recount.py`) equals `--each` on all 241 lines (section 6); the three events read by hand
+  equal it to the cent (section 7). *Amended 2026-12-13:* Yahoo's history page now opens the
+  quote's summary, so the hand reads are off Yahoo's chart reply for each one day, in the browser.
