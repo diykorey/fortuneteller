@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 102: the Stats charts fixed**
+([the spec](steps/chart-fixes.md)), done 2026-12-14. All seven bars met: chart text 15.24 px or
+more on a phone, waiting drawn as an outline, one blue and orange pair in both themes, and the
+second chart a sentence until 30 outcomes are known. The owner approved the screenshots.
+
 **Step 95: a country's stock market when it hosts the Olympics or the World Cup**
 ([the spec](steps/hosting.md)), done 2026-12-13. 49 host votes and 47 openings since 1970, 23 to
 27 measured in each of five spans: no host's market did better or worse than its own usual, and
@@ -220,9 +225,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 102: the Stats charts fixed** ([the spec](steps/chart-fixes.md)): the *Day by day*
-  charts read on a phone, in both themes and by a colour-blind reader. Asked 2026-12-13 by the
-  owner, after an audit of the charts. The spec in review; next, step 1, the fixes built.
 - **Step 101: free links for the evening's guesses** ([the spec](steps/free-links.md)): the
   news guesser keeps no guess linking a paywalled bloomberg.com page; its guesses kept as
   `news-3`. Asked 2026-12-13 by the owner, after step 71's first week. Step 1 done 2026-12-13:

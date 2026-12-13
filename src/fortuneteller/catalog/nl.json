@@ -227,7 +227,7 @@
   "chart.share_so_far": "deel goed tot nu toe",
   "chart.percent": "{v}%",
   "chart.dot_tip": "{day}: {right} van {decided} uitgekomen; tot nu toe {so_far} van {total}",
-  "chart.few": "Er zijn pas weinig voorspellingen gecontroleerd, dus er staat nog weinig in deze grafiek.",
+  "chart.few_table": "<b>Naar de dag waarop bleek of het uitkwam:</b> nog geen grafiek. Tot nu toe {n, plural, one {heeft pas # van deze voorspellingen een uitkomst} other {hebben pas # van deze voorspellingen een uitkomst}}, te weinig voor een eerlijk beeld; de grafiek verschijnt vanaf 30. Tik hieronder op ‘Bekijk de cijfers in een tabel’ om {n, plural, one {die} other {die #}} te zien.",
   "chart.of": "{right} van {total}",
   "chart.known": "Bekend op",
   "chart.right_day": "Goed die dag",

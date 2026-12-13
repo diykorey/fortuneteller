@@ -227,7 +227,7 @@
   "chart.share_so_far": "aciertos acumulados",
   "chart.percent": "{v} %",
   "chart.dot_tip": "{day}: {right} de {decided} acertadas ese día; en total, {so_far} de {total}",
-  "chart.few": "Por ahora se han comprobado pocas predicciones, así que el gráfico aún muestra poco.",
+  "chart.few_table": "<b>Según el día en que supimos si se cumplió:</b> aún no hay gráfico. Por ahora {n, plural, one {solo # de estas predicciones tiene resultado} other {solo # de estas predicciones tienen resultado}}, demasiado pocas para una imagen justa; el gráfico aparecerá a partir de 30. Pulsa «Ver en tabla» justo debajo para {n, plural, one {verla} other {verlas}}.",
   "chart.of": "{right} de {total}",
   "chart.known": "Fecha del resultado",
   "chart.right_day": "Aciertos del día",

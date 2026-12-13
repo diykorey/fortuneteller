@@ -227,7 +227,7 @@
   "chart.share_so_far": "累計の的中率",
   "chart.percent": "{v}%",
   "chart.dot_tip": "{day}：この日は{decided}件中{right}件が的中（累計 {total}件中{so_far}件）",
-  "chart.few": "答え合わせが済んだ予想はまだ少ないため、グラフにはあまり表示されていません。",
+  "chart.few_table": "<b>結果がわかった日ごと：</b>グラフはまだありません。この種類の予想で結果が出たのはまだ {n, plural, other {# 件}}だけで、公平に判断するには少なすぎます。30 件になったらグラフを表示します。すぐ下の「表で見る」を押すと、その {n, plural, other {# 件}}を確認できます。",
   "chart.of": "{right}/{total}",
   "chart.known": "結果が出た日",
   "chart.right_day": "その日の当たり",

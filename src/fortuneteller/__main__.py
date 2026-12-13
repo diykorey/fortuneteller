@@ -5654,6 +5654,21 @@ def day_by_day(
     return bars, points, len(rows) - len(kept)
 
 
+# Step 102: the second chart is drawn from 30 outcomes known, the page's floor for telling.
+CHART_FLOOR = 30
+
+
+def _label_every(n: int) -> int:
+    """How many marks apart the date labels go: at most five on a 360-wide drawing."""
+    return max(1, -(-n // 5))
+
+
+def _labelled(i: int, n: int, every: int) -> bool:
+    """Whether mark ``i`` of ``n`` carries its date: the first and the last always, between them
+    every ``every``-th, none crowding the last."""
+    return i in (0, n - 1) or (i % every == 0 and n - 1 - i >= max(2, every))
+
+
 def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
     """One kind's two charts as inline SVG, with their numbers in a table beneath; every word is a
     catalog key the page fills in its language."""
@@ -5664,10 +5679,13 @@ def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
     )
     if not bars:
         return head + f"<p{_t('chart.none_yet')}></p></section>"
-    w, h, left, bottom, top = 480, 220, 38, 28, 12
+    # Step 102 (docs/steps/chart-fixes.md): a drawing 360 wide, so its 16-unit text shows at 15 px
+    # or more on a 390 px phone; the page shows it at most 480 px wide.
+    w, h, left, bottom, top = 360, 210, 46, 32, 12
     most = max(a + b + c for _, a, b, c in bars)
     step = (w - left - 8) / len(bars)
-    width = max(min(step - 4, 40), 2)
+    width = max(min(step - 3, 32), 2)
+    unit = (h - top - bottom) / most
 
     def y(v: float, top_v: float) -> float:
         return top + (h - top - bottom) * (1 - v / top_v)
@@ -5678,20 +5696,29 @@ def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
         for v in sorted({0, most // 2, most})
     )
     marks, labels = [], []
-    every = max(1, len(bars) // 6)
+    every = _label_every(len(bars))
     for i, (day, a, b, c) in enumerate(bars):
         x = left + i * step + (step - width) / 2
-        base = 0
+        floor: float = h - bottom
         tip = _t("chart.bar_tip", day=day, right=a, wrong=b, waiting=c)
-        for count, cls in ((a, "true"), (b, "false"), (c, "wait")):
+        # The results sit on the baseline, each at least 3.5 units tall however few; the waiting
+        # are an outline over them, so the volume shows without hiding the results.
+        for count, cls in ((a, "true"), (b, "false")):
             if count:
-                y0, y1 = y(base, most), y(base + count, most)
+                tall = max(count * unit, 5.5)
                 marks.append(
-                    f"<rect class='{cls}' x='{x:.1f}' y='{y1 + 1:.1f}' width='{width:.1f}'"
-                    f" height='{max(y0 - y1 - 2, 1):.1f}' rx='2'><title{tip}></title></rect>"
+                    f"<rect class='{cls}' x='{x:.1f}' y='{floor - tall + 1:.1f}' width='{width:.1f}'"
+                    f" height='{tall - 2:.1f}' rx='2'><title{tip}></title></rect>"
                 )
-                base += count
-        if i == len(bars) - 1 or (i % every == 0 and len(bars) - 1 - i >= max(2, every)):
+                floor -= tall
+        if c:
+            tall = max((a + b + c) * unit - (h - bottom - floor), 3.0)
+            marks.append(
+                f"<rect class='wait' x='{x + 0.75:.1f}' y='{floor - tall + 1.75:.1f}'"
+                f" width='{max(width - 1.5, 0.5):.1f}' height='{max(tall - 3.5, 0.5):.1f}' rx='2'>"
+                f"<title{tip}></title></rect>"
+            )
+        if _labelled(i, len(bars), every):
             labels.append(
                 f"<text class='tick' x='{x + width / 2:.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
             )
@@ -5734,6 +5761,23 @@ def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
     )
     if not points:
         return out + f"<p class='meta'{_t('chart.known_none', 't-html')}></p></section>"
+    known = points[-1][4]
+    rows2 = "".join(
+        f"<tr><td>{day}</td><td{_t('chart.of', right=rd, total=nd)}></td>"
+        f"<td{_t('chart.of', right=r, total=n)}></td></tr>"
+        for day, rd, nd, r, n in points
+    )
+    table2 = (
+        table
+        + "".join(
+            f"<th{_t(k)}></th>" for k in ("chart.known", "chart.right_day", "chart.right_so_far")
+        )
+        + "</tr>"
+        + rows2
+        + "</table></div></details></section>"
+    )
+    if known < CHART_FLOOR:
+        return out + f"<p class='meta'{_t('chart.few_table', 't-html', n=known)}></p>" + table2
     step2 = (w - left - 24) / max(len(points) - 1, 1)
 
     def px(i: int) -> float:
@@ -5749,13 +5793,13 @@ def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
         f"{px(i):.1f},{y(100 * r / n, 100):.1f}" for i, (_, _, _, r, n) in enumerate(points)
     )
     dots, labels2 = [], []
-    every2 = max(1, len(points) // 6)
+    every2 = _label_every(len(points))
     for i, (day, rd, nd, r, n) in enumerate(points):
         tip = _t("chart.dot_tip", day=day, right=rd, decided=nd, so_far=r, total=n)
         dots.append(
             f"<circle class='day' cx='{px(i):.1f}' cy='{y(100 * rd / nd, 100):.1f}' r='4'><title{tip}></title></circle>"
         )
-        if i == len(points) - 1 or (i % every2 == 0 and len(points) - 1 - i >= max(2, every2)):
+        if _labelled(i, len(points), every2):
             labels2.append(
                 f"<text class='tick' x='{px(i):.1f}' y='{h - 8}' text-anchor='middle'>{day[5:]}</text>"
             )
@@ -5767,28 +5811,12 @@ def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
         + "".join(labels2)
         + "</svg>"
     )
-    rows2 = "".join(
-        f"<tr><td>{day}</td><td{_t('chart.of', right=rd, total=nd)}></td>"
-        f"<td{_t('chart.of', right=r, total=n)}></td></tr>"
-        for day, rd, nd, r, n in points
-    )
     return (
         out + f"<p class='meta'{_t('chart.by_known', 't-html')}></p>"
         f"<p class='legend'><span class='key dot'></span><span{_t('chart.share_day')}></span>"
         f" <span class='key line'></span><span{_t('chart.share_so_far')}></span></p>"
         + chart2
-        + (
-            f"<p class='meta'{_t('chart.few')}></p>"
-            if sum(a + b for _, a, b, _ in bars) < 30
-            else ""
-        )
-        + table
-        + "".join(
-            f"<th{_t(k)}></th>" for k in ("chart.known", "chart.right_day", "chart.right_so_far")
-        )
-        + "</tr>"
-        + rows2
-        + "</table></div></details></section>"
+        + table2
     )
 
 

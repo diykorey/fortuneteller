@@ -227,7 +227,7 @@
   "chart.share_so_far": "share right, all days so far",
   "chart.percent": "{v}%",
   "chart.dot_tip": "{day}: {right} of {decided} came true that day; {so_far} of {total} so far",
-  "chart.few": "Few are checked yet, so this chart is mostly empty.",
+  "chart.few_table": "<b>By the day we learned whether it came true:</b> no chart yet. Only {n, plural, one {# of these predictions has a result} other {# of these predictions have a result}} so far, too few for a fair picture; this chart appears once 30 do. Press “Show the numbers in a table” just below to see {n, plural, one {it} other {those #}}.",
   "chart.of": "{right} of {total}",
   "chart.known": "Outcome known",
   "chart.right_day": "Right that day",

@@ -227,7 +227,7 @@
   "chart.share_so_far": "Anteil richtig bis heute",
   "chart.percent": "{v} %",
   "chart.dot_tip": "{day}: {right} von {decided} eingetroffen; bisher insgesamt {so_far} von {total}",
-  "chart.few": "Bisher wurden erst wenige Prognosen überprüft, deshalb zeigt das Diagramm noch nicht viel.",
+  "chart.few_table": "<b>Nach dem Tag, an dem feststand, ob es eintraf:</b> noch kein Diagramm. Bisher {n, plural, one {hat erst # dieser Prognosen ein Ergebnis} other {haben erst # dieser Prognosen ein Ergebnis}}, zu wenige für ein faires Bild; das Diagramm erscheint ab 30. Tippen Sie direkt darunter auf „Zahlen als Tabelle anzeigen“, um {n, plural, one {sie} other {diese #}} zu sehen.",
   "chart.of": "{right} von {total}",
   "chart.known": "Ergebnis am",
   "chart.right_day": "Richtig an diesem Tag",

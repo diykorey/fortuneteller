@@ -227,7 +227,7 @@
   "chart.share_so_far": "réussite cumulée",
   "chart.percent": "{v} %",
   "chart.dot_tip": "{day} · ce jour-là : {right} réalisés sur {decided} · cumul : {so_far} sur {total}",
-  "chart.few": "Peu de pronostics ont été vérifiés jusqu'ici, le graphique est donc encore bien vide.",
+  "chart.few_table": "<b>Selon le jour où l'on a su si c'était juste :</b> pas encore de graphique. {n, plural, one {Seul # de ces pronostics a un résultat} other {Seuls # de ces pronostics ont un résultat}} pour l'instant, trop peu pour donner une image fidèle ; le graphique apparaîtra à partir de 30. Touchez « Voir les chiffres » juste en dessous pour {n, plural, one {le voir} other {les voir}}.",
   "chart.of": "{right} sur {total}",
   "chart.known": "Connu le",
   "chart.right_day": "Réalisés ce jour",
