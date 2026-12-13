@@ -81,6 +81,40 @@ the gap the test needs became about 30 points, computed in the spec's evidence.
 
 ## Results
 
+**Step 2, 2026-12-13: done; the headlines part met, the link part missed.** Read on 2026-12-13
+over the first five evenings, 2026-12-02 to 2026-12-06. The judgements are in
+[`bloomberg-headlines-week1.csv`](bloomberg-headlines-week1.csv), one row a guess with the item it
+rests on and the words of its reasoning that name it. The check is in
+[`bloomberg-headlines-step2.txt`](bloomberg-headlines-step2.txt), with its script.
+
+- **The first part, met: 44 of 52 rest on a Bloomberg item, against a bar of 18.** That is a
+  third of 52, rounded up. 9 rest on one by their `source` and 35 by their reasoning; 8 rest on
+  none. `bb_week_check.py` (part 1) prints the counts. For every row it checks four things, with
+  0 faults:
+  - the market is the ledger's;
+  - the item is in that evening's saved feeds;
+  - a `source` row's source is the item's link;
+  - a reasoning row's words are in the guess's reasoning, word for word.
+- **The limit the rule names, seen:** 10 of the 35 by reasoning rest on one of three items about
+  the US jobs report of 2026-12-04, the week's widest news (part 1 counts the rows per item: 2, 6
+  and 2). Without them it is 34 of 52, still over 18. A match is by words: it shows that a guess
+  names an item's event, not that the guess started from it.
+- **The second part, missed: 9 sources are bloomberg.com links, 7 distinct.** Each item's
+  headline was searched on 2026-12-13 (part 2). For 6 of the 7 links, covering 8 sources, the
+  search found a free report of the same news, four under the same headline, such as
+  swissinfo.ch for Swiss inflation. The seventh, a video interview with one senator about
+  Nvidia's chief, matched only in part: free reports cover the hearing, not the interview. The
+  search ran days later, so a free report may not have been up on the evening; the dated ones
+  in part 2 were.
+- **The prompt is not changed here,** as the rule says. Rewording the link rule would be a step
+  of its own.
+- **Graded so far** (part 3): `news-2` none of 107; `news-1` 5 of 110 (2 came true, 3 did not).
+  Step 3 waits for 30 graded in each.
+- **What it means in plain words:** in its first week, 44 of the evening guesser's 52 guesses
+  named a story from that evening's Bloomberg headlines, 10 of them the same jobs report. But 9
+  times it gave a Bloomberg link, which readers cannot open without paying. For 8 of those 9 a
+  free report of the same news turned up when searched a week later.
+
 **Step 1, 2026-12-02: done; the headlines are in the prompt, one line per item of the 24 hours.**
 Everything below is in [`bloomberg-headlines-step1.txt`](bloomberg-headlines-step1.txt), with
 its scripts. Bloomberg's text itself, the saved replies and the prompt lines, stays on this
