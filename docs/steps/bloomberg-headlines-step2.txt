@@ -1,5 +1,6 @@
 Step 71, step 2: the first five evenings of news-2, 2026-12-02 to 2026-12-06. Read 2026-12-13.
-Bloomberg's text (titles, summaries) is not printed; each item is named by its link only.
+Bloomberg's text (summaries) is not printed; each item is named by its link, and in part 2 by
+its headline, the search's words as the rule asks.
 
 == Part 1: each judgement checked, python3 -I bb_week_check.py docs/predicts/our-guesses.csv data/bloomberg docs/steps/bloomberg-headlines-week1.csv
 2026-12-02 #01 SPY / ES | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss
@@ -60,37 +61,51 @@ sources on bloomberg.com: 9, distinct links 7
   2026-12-04 #08 UKX https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment
   2026-12-04 #09 SMI https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment
   2026-12-06 #03 ITA https://www.bloomberg.com/news/videos/2026-12-06/nvidia-ceo-faces-bipartisan-scrutiny-over-china-video
+reasoning rows per item, two or more:
+  6 2026-12-05 https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+  3 2026-12-02 https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers
+  2 2026-12-02 https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss
+  2 2026-12-03 https://www.bloomberg.com/news/articles/2026-12-03/big-banks-see-treasury-rebound-in-2027-as-fed-concludes-hikes
+  2 2026-12-03 https://www.bloomberg.com/news/articles/2026-12-02/-stock-market-today-dow-s-p-live-updates
+  2 2026-12-04 https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls
+  2 2026-12-04 https://www.bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey
+  2 2026-12-04 https://www.bloomberg.com/news/articles/2026-12-04/middle-east-oil-recovery-suffers-setback-from-attacks-on-tankers
+  2 2026-12-06 https://www.bloomberg.com/news/videos/2026-12-06/weak-jobs-data-unlikely-to-deter-fed-rate-hike-video
 faults 0
 
-== Part 2: each Bloomberg link searched by hand, 2026-12-13 (a web search, bloomberg.com left out)
-The search's words, then a free report of the same news it found.
+== Part 2: each Bloomberg link searched by hand on 2026-12-13, by its item's headline (bloomberg.com left out)
+The headline searched, then a free report of the same news among the results, with its date
+where the page or its address gives one. The search ran on 2026-12-13, not on the evening.
 - swiss-inflation-slowed-in-november-for-first-time-in-four-months (2026-12-02 #06 SMI)
-  "Swiss inflation slows first time in four months November 2026"
-  free: https://www.swissinfo.ch/eng/swiss-inflation-slowed-in-november-for-first-time-in-four-months/92472579
+  "Swiss Inflation Slows for the First Time in Four Months"
+  free: https://www.swissinfo.ch/eng/swiss-inflation-slows-for-the-first-time-in-four-months/92472579 (the same story, same headline)
 - japan-s-katayama-says-will-take-bold-action-on-fx-if-necessary (2026-12-02 #09 USDJPY)
-  "Katayama bold action FX if necessary December 2 2026 yen"
-  free: https://www.nippon.com/en/articles/-/58799 ; https://www.japantimes.co.jp/business/2026/12/02/markets/yen-weak-july-intervention-risk/
+  "Japan's Katayama Says Will Take Bold FX Action If Necessary"
+  free: https://khanlist.com/story/japans-katayama-says-will-take-bold-fx-action-if-necessary-d9da9ba5 (same headline);
+        https://www.japantimes.co.jp/business/2026/12/02/markets/yen-weak-july-intervention-risk/ (2026-12-02)
 - lockheed-martin-intends-to-build-new-missile-in-europe-video (2026-12-03 #09 ITA)
-  "Lockheed Martin intends to build new missile in Europe December 2026"
-  free: https://defence-blog.com/lockheed-unveils-ground-launched-jassm-for-europe/ (the missile and its European assembly; the video's own words not compared)
+  "Lockheed Martin Intends to Build New Missile in Europe"
+  free: https://www.marketscreener.com/news/lockheed-martin-intends-to-build-new-missile-in-europe-ce7851dddd8cf523 (same headline);
+        https://www.cnbc.com/2026/12/03/lockheed-martin-missile-patriots-defense.html (2026-12-03)
 - canada-employment-up-23-900-in-november-jobless-rate-falls (2026-12-04 #01 USDCAD)
-  "Canada employment up 23,900 November 2026 jobless rate falls Bank of Canada hike"
-  free: https://www.cbc.ca/news/business/canada-jobs-unemployment-november-9.7447796
+  "Canada Rate Hike Near Certain After Unemployment Rate Drops"
+  free: https://www.canadianmortgagetrends.com/2026/12/bank-of-canada-rate-hike-near-certain-after-unemployment-rate-drops/ (same headline)
 - bitcoin-slides-below-50-000-on-ai-driven-encryption-fears (2026-12-04 #04 BTC, #05 ETH)
-  "Bitcoin drops below $50,000 encryption quantum fears December 4 2026"
-  free: https://www.foxbusiness.com/markets/bitcoin-falls-below-50000-nsa-quantum-computing-warning-rattles-crypto-markets
+  "Bitcoin Drops Below $50,000 on AI-Driven Encryption Fears"
+  free: https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html (2026-12-04)
 - european-stocks-fall-as-openai-slowdown-hits-tech-sentiment (2026-12-04 #08 UKX, #09 SMI)
-  "FTSE 100 hits record December 4 2026 defensive stocks"
-  free: https://www.cityam.com/ftse-100-hits-record-high-as-investors-shelter-from-tech-stocks/
+  "FTSE 100 Hits Record as Defensive Market Extends Outperformance"
+  free: https://www.marketscreener.com/news/ftse-100-hits-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout-ce7851d2da89f323 (the same record, 2026-12-04)
 - nvidia-ceo-faces-bipartisan-scrutiny-over-china-video (2026-12-06 #03 ITA)
-  "Nvidia CEO bipartisan scrutiny China Senator Cramer December 2026"
-  free: https://thehill.com/policy/technology/6258115-nvidia-ceo-senate-hearing-bipartisan/ (the bipartisan scrutiny; the senator the video names not in it)
-Each of the 7 links: free report of the same news found. Bar "no source a bloomberg.com link where
-a free report exists": missed, 9 of 52 sources.
+  "Nvidia CEO Faces Bipartisan Scrutiny Over China"
+  in part: https://thehill.com/policy/technology/6258115-nvidia-ceo-senate-hearing-bipartisan/ (the senators'
+        bipartisan scrutiny; the video is one senator's interview, which no free result carried)
+Of the 7 links: 6 a free report of the same news found; 1 in part. Bar "no source a bloomberg.com
+link where the search finds the same news free elsewhere": missed, by at least 8 sources (6 links).
 
-== Part 3: the grades so far, from docs/predicts/our-guesses.csv on 2026-12-13
-news-1 110 guesses: came true 2, did not 3, ungraded 105
-news-2 107 guesses: all ungraded
+== Part 3: the grades so far, python3 -I bb_grades.py docs/predicts/our-guesses.csv (2026-12-13)
+news-1: 110 guesses; came true 2, did not 3, ungraded 105
+news-2: 107 guesses; ungraded 107
 
 == bb_week_check.py
 """Step 71.2: check the first week's judgements against the ledger and the saved feeds.
@@ -171,8 +186,25 @@ def main() -> None:
           f"{len({s for _, s in bloomberg_sources})}")
     for where, s in bloomberg_sources:
         print(f"  {where} {s}")
+    per_item = Counter((r["stated"], r["item"]) for r in rows if r["basis"] == "reasoning")
+    print("reasoning rows per item, two or more:")
+    for (day, item), n in sorted(per_item.items(), key=lambda kv: -kv[1]):
+        if n > 1:
+            print(f"  {n} {day} {item}")
     print(f"faults {faults}")
 
 
 if __name__ == "__main__":
     main()
+
+== bb_grades.py
+"""Step 71.2, part 3: each news guesser version's grades. Usage: python3 -I bb_grades.py <our-guesses.csv>"""
+import csv
+import sys
+from collections import Counter
+
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+for version in ("news-1", "news-2"):
+    mine = [r for r in rows if r["prompt"] == version]
+    grades = Counter(r["grade"] or "ungraded" for r in mine)
+    print(f"{version}: {len(mine)} guesses; " + ", ".join(f"{k} {v}" for k, v in sorted(grades.items())))
