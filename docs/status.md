@@ -12,6 +12,12 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 95: a country's stock market when it hosts the Olympics or the World Cup**
+([the spec](steps/hosting.md)), done 2026-12-13. 49 host votes and 47 openings since 1970, 23 to
+27 measured in each of five spans: no host's market did better or worse than its own usual, and
+with so few events nothing could have held. The Studies tab says so in nine languages, under All
+and the regions of the hosts measured; a fresh reader got it right.
+
 **Step 94: a country's stock market after its team wins or loses**
 ([the spec](steps/sports-results.md)), done 2026-12-12. 4,950 results tested in soccer, ice
 hockey, basketball, baseball, Canada's finals and the Super Bowl: no market moved differently after its
@@ -214,11 +220,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 95: a country's stock market when it hosts the Olympics or the World Cup**
-  ([the spec](steps/hosting.md)): the host's index over the month, quarter and year after the
-  host vote, the quarter before the opening and the year after. Chosen 2026-12-08 by the owner.
-  Step 1, the sources, done 2026-12-12. Step 2, the table, done 2026-12-13: no cell answers (23
-  to 27 events each, chances 0.18 to 0.41), as guessed. Next: step 3, the page.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.

@@ -525,3 +525,35 @@ then --each's line:
   2014-03-11 close 45698.0; 2014-06-11 close 55102.0.
   2014-06-12 2014 World Cup       Brazil         held   ^BVSP       quarter before 2014-03-11 45698.0000 2014-06-11 55102.0000 +0.205786 kept cut 0.052033 up
 All six closes equal, to the cent.
+
+== 8. The page's reader, 2026-12-13 ==
+A fresh reader with no financial education, given only the section's first English draft and
+asked: did hosting tell what markets did, and why; where did you get lost; what did you not trust.
+Its answer, shortened only where it quoted the draft back:
+
+1. No. Markets in host countries rose, stayed flat or fell about as often as they normally do. The
+   page also says there were too few cases to detect anything but a big effect.
+2. Places where I got lost:
+   - "47 openings from 1970 to 2026, one for each host country": I couldn't tell how 49 votes
+     become 47 openings, or why this adds up to 96.
+   - The definition of "about the same": I had to reread it several times and couldn't tell
+     whether the cutoff is a percentage or something else.
+   - "We compared that with how often the same index went up, stayed about the same or went down
+     over that length of time in those five years": it isn't clear that this is the "usual" rate.
+   - "Luck alone" is abstract, though I could follow it.
+   - "A lean that big turns up by luck alone about 18 times in 100": which lean is meant, and how
+     was 18 worked out?
+   - "Tested in order, event by event, on at least 30 events, which takes at least 40 to start
+     with": I didn't understand it, or why 40 events are needed to get 30.
+   - Athens and 1997: the vote was in 1997, so I had to work out why that rules Athens out.
+   - "23 to 27 events for each of the five checks": how the five checks relate to the 96
+     moments, and why the counts differ between checks.
+   - "Moved" and "went up" are not tied to any measure, such as price or percentage.
+3. Doubts:
+   - "No sign of it" and "Too few to tell" are two different claims; the headline could mislead
+     readers into thinking the test proved there is no effect.
+   - 10 up, 11 about the same, 4 down against 42 and 25 in 100 looks like a lean; I'd want the
+     usual flat rate.
+   - The page excludes Athens and never says what it found on the vote day itself.
+   - "Nothing here tells what a host's market will do" is strong for results the page admits are
+     too weak to show anything.

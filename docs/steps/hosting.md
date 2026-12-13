@@ -205,3 +205,21 @@ gives, so no span answers. Nothing here can be forecast: with these counts nothi
 - **The recount** (`hosting_recount.py`) equals `--each` on all 241 lines (section 6); the three events read by hand
   equal it to the cent (section 7). *Amended 2026-12-13:* Yahoo's history page now opens the
   quote's summary, so the hand reads are off Yahoo's chart reply for each one day, in the browser.
+
+**Step 3, the page,** built 2026-12-13 ([evidence](hosting.txt), sections 8 and 9). The Studies
+tab gains *Stock markets in countries that host the Olympics or the World Cup*: from the table
+above, that no span answers, with the month after a vote's counts, its base and its chance, why
+no span could hold walk-forward, and that nothing here tells what a host's market will do. The
+owner approved the English, printed in full, on 2026-12-13; it is written in the eight other
+languages, each holding the English's digits and tags (`tests/test_languages.py`). It shows under
+All and the regions of the hosts measured (the United States, the euro area, the UK, Germany,
+Canada, China and Japan); not under Switzerland or World markets, which hold no host measured.
+
+- **No sideways scroll:** `test_the_studies_tab_holds_the_five_sections_under_their_regions`
+  passes at 390, 720 and 1280 px, light and dark (section 9).
+- **The reader:** a fresh no-finance reader, given the first English draft alone, said hosting did
+  not tell: host markets rose, held or fell about as often as usual, and there were too few cases
+  to find anything but a large effect (section 8). That matches Results: met. It found hard how 49
+  votes and 47 openings relate, the definition of *about the same*, what *usual* is, the lean's
+  chance, the walk-forward's 30 and 40, why 1997 leaves Athens out, and why the checks count 23 to
+  27; each is reworded in the English the owner approved.
