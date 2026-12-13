@@ -166,9 +166,10 @@ the table and each event's lines by `follows --event hosting --each`, section 5;
 **In plain words:** for the hosts measured (mostly rich countries' markets, listed below), we
 can't say whether hosting moves a host's stock market. Over the month, quarter and year after a
 host vote (25, 25 and 24 votes), and the quarter before and year after an opening (27 and 23
-openings), the hosts' markets rose, held or fell a little more or less often than over the same
-span in their own five years before, but with so few events gaps that size are what chance often
-gives, so no span answers. Nothing here can be forecast: with these counts nothing could have held.
+openings), the hosts' markets rose, stayed about the same or fell more or less often than over
+the same span in their own five years before, by up to 11 points in 100, but with so few events
+gaps that size come by chance 18 to 41 times in 100, so no span answers. Nothing here can be
+forecast: with these counts no span could have passed the walk-forward test.
 
 | Cell | Events | Up / about the same / down | Base up / same / down | Answer | Chance |
 | --- | --- | --- | --- | --- | --- |
@@ -202,12 +203,15 @@ gives, so no span answers. Nothing here can be forecast: with these counts nothi
   (2017-09-13); four 2026 openings have no year after yet. The answer is for the hosts measured:
   mostly the United States, Canada, western Europe, Japan, Korea, China, Brazil, Mexico and
   Australia.
+- **The tests on made-up events** (`uv run pytest -v tests/test_hosting.py`, section 9): all
+  nine pass, the leave-one-year-out and leave-one-games-out checks among them.
 - **The recount** (`hosting_recount.py`) equals `--each` on all 241 lines (section 6); the three events read by hand
   equal it to the cent (section 7). *Amended 2026-12-13:* Yahoo's history page now opens the
   quote's summary, so the hand reads are off Yahoo's chart reply for each one day, in the browser.
 
-**Step 3, the page,** built 2026-12-13 ([evidence](hosting.txt), sections 8 and 9). The Studies
-tab gains *Stock markets in countries that host the Olympics or the World Cup*: from the table
+**Step 3, the page,** built 2026-12-13 ([evidence](hosting.txt), sections 8 and 10). The Studies
+tab gains *Stock markets in countries that host the Olympics or the World Cup*: the 49 votes and
+47 openings `hosting.py seed` wrote (section 1) and, from the table
 above, that no span answers, with the month after a vote's counts, its base and its chance, why
 no span could hold walk-forward, and that nothing here tells what a host's market will do. The
 owner approved the English, printed in full, on 2026-12-13; it is written in the eight other
@@ -216,10 +220,14 @@ All and the regions of the hosts measured (the United States, the euro area, the
 Canada, China and Japan); not under Switzerland or World markets, which hold no host measured.
 
 - **No sideways scroll:** `test_the_studies_tab_holds_the_five_sections_under_their_regions`
-  passes at 390, 720 and 1280 px, light and dark (section 9).
+  passes at 390, 720 and 1280 px, light and dark, by `uv run pytest -v tests/test_predicts.py -k
+  the_studies_tab` (section 10).
 - **The reader:** a fresh no-finance reader, given the first English draft alone, said hosting did
   not tell: host markets rose, held or fell about as often as usual, and there were too few cases
   to find anything but a large effect (section 8). That matches Results: met. It found hard how 49
   votes and 47 openings relate, the definition of *about the same*, what *usual* is, the lean's
   chance, the walk-forward's 30 and 40, why 1997 leaves Athens out, and why the checks count 23 to
-  27; each is reworded in the English the owner approved.
+  27; each is reworded in the English the owner approved. Of its three doubts, the first
+  finding's heading now says only a large effect could have shown; the hint now says the vote day
+  itself is not measured; and *Nothing here tells what a host's market will do* stays, as every
+  study's last line where nothing holds.
