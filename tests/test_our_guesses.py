@@ -88,6 +88,10 @@ def test_a_guesser_that_raises_a_type_error_keeps_the_evening_s_rows(
         (_g(tag="vibes"), "a tag not listed"),
         (_g(confidence="certain"), "a confidence not low, medium or high"),
         (_g(source="http://example.com"), "no https link to its news"),
+        (_g(source="https://bloomberg.com/news/a"), "a paywalled source"),
+        (_g(source="https://www.bloomberg.com/news/articles/a"), "a paywalled source"),
+        (_g(source="https://feeds.bloomberg.com/markets/news.rss"), "a paywalled source"),
+        (_g(source="https://WWW.Bloomberg.com/news/a"), "a paywalled source"),
         (_g(["SPX"]), "market not text"),
         (_g(direction=["up"]), "direction not text"),
         (_g(confidence=2), "confidence not text"),
@@ -100,6 +104,24 @@ def test_each_check_refuses_its_case(guess: dict[str, object], why: str) -> None
 
     # then it is not kept, and the reason is given
     assert kept == [] and dropped == [f"{guess['market']} to {guess['end']}: {why}"]
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "https://notbloomberg.com/news/a",
+        "https://example.com/bloomberg-says-oil-falls",
+        "https://www.bnnbloomberg.ca/business/a",
+        "https://example.com/?via=www.bloomberg.com",
+    ],
+)
+def test_a_free_link_that_only_names_bloomberg_is_kept(source: str) -> None:
+    # given a guess whose free link has "bloomberg" in it, but not as its host (step 101)
+    # when it is checked
+    kept, dropped = cli.keep_guesses(_answer(_g(source=source)), [], FRIDAY)
+
+    # then it is kept
+    assert [r["source"] for r in kept] == [source] and dropped == []
 
 
 def test_a_repeat_is_refused_and_a_guess_a_week_apart_is_kept() -> None:
@@ -594,7 +616,7 @@ def test_the_evening_asks_both_and_a_failed_grounded_call_keeps_the_news_guesses
     # then both were asked, and the news guess is kept as the news guesser's
     rows = cli._read_rows(tmp_path / "predicts" / "our-guesses.csv")
     assert code == 0 and asked == ["news", "grounded", "oil"]
-    assert [(r["market"], r["guesser"], r["prompt"]) for r in rows] == [("BRN", "news", "news-2")]
+    assert [(r["market"], r["guesser"], r["prompt"]) for r in rows] == [("BRN", "news", "news-3")]
 
 
 def test_a_stored_row_without_a_guesser_is_the_news_guessers() -> None:
