@@ -53,7 +53,9 @@ case "$5" in
     big-moves) [ -z "${BIG:-}" ] || echo "day,market" > "$dir/data/big-moves.csv" ;;
     guess)
         [ -z "${GUESS_FAILS:-}" ] || exit 1
-        echo "BTC,a guess${MADE:+,$MADE}" >> "$dir/docs/predicts/our-guesses.csv" ;;
+        echo "BTC,a guess${MADE:+,$MADE}" >> "$dir/docs/predicts/our-guesses.csv"
+        echo "guess: news: dropped BRN to 2027-01-15: a paywalled source" >&2
+        echo "guess: news: 1 kept, 1 dropped" ;;
     draft)
         if [ -n "${NO_FRONT:-}" ]; then printf 'stated,market\n'; else printf 'stated,market\ntoday,BTC\n'; fi \
             > "$dir/docs/predicts/front-next.csv" ;;
@@ -270,6 +272,24 @@ def test_the_draft_keeps_the_guesses_then_proposes_the_front_and_says_so(tmp_pat
     assert front == "stated,market\ntoday,BTC\n"
     assert "--merge front-" not in log
     assert log.count("notify ") == 1
+
+
+def test_each_draft_run_is_kept_in_the_laptop_s_log_one_block_a_run(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins, the guess command printing what it kept and dropped
+    job = _job(tmp_path)
+
+    # when the draft runs twice on one New York date (step 101: the laptop keeps no journal)
+    _run(job, "draft")
+    _run_code(job, "draft")
+
+    # then the main checkout's log for the day holds two blocks, each opening with its run line,
+    # the guess command's dropped and kept lines in the first
+    log_file = Path(job.env["FT_MAIN_CHECKOUT"]) / "data" / "logs" / f"draft-{_today()}.log"
+    lines = log_file.read_text().splitlines()
+    assert [line.split()[:2] for line in lines if line.startswith("run ")] == [["run", "draft"]] * 2
+    assert lines[0].startswith("run draft ")
+    assert "guess: news: dropped BRN to 2027-01-15: a paywalled source" in lines
+    assert "guess: news: 1 kept, 1 dropped" in lines
 
 
 def test_the_draft_proposes_nothing_while_an_earlier_front_the_owner_changed_is_open(

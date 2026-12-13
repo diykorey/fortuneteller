@@ -35,12 +35,16 @@ Its guesses are kept as prompt version `news-3`, apart from `news-2`'s.
   Bloomberg in Canada, are free and are not matched. The headlines stay in the prompt; only the
   link changes.
 - **The record.** A guess dropped for any reason is printed on stderr today, and the job keeps no
-  log. From this step on, the guess command also appends one block per run to
-  `data/guesses/dropped-YYYY-MM-DD.txt`, named for New York's date. The block opens with a line
-  `run <time in UTC>`, then holds one line per dropped guess in the form it prints today,
-  `news: <market> to <end>: <reason>`, and closes with `news: N kept, M dropped`. The file stays
-  on this machine, as step 71's feeds do. It holds only our own guesses' words, so step 2's
-  evidence prints its lines in full, and the counts can be checked there.
+  log. *Amended 2026-12-13, before the build, by the owner:* the record is the job's whole
+  output, not a file of the guess command's own. Each run of the evening job
+  (`scripts/release-day.sh`) appends everything it printed to
+  `data/logs/<step>-YYYY-MM-DD.log` in the main checkout, named for New York's date, one block a
+  run. The block opens with `run draft <time in UTC>`. Among its lines, the guess command's are in
+  the form it prints today: `guess: news: dropped <market> to <end>: <reason>` for each dropped
+  guess, and `guess: news: N kept, M dropped`. The `languages` command's summary of calls and
+  minutes is kept the same way, which step 96's row 4b could not read on 2026-12-13. The file
+  stays on this machine, as step 71's feeds do. Step 2's evidence prints the guess lines in full,
+  since they are our own guesses' words, so the counts can be checked there.
 - **An evening** is one New York date's 14:00 draft, with every run of it on that date. The
   first evening of `news-3` is the first such date after this merges.
 - **Kept apart:** `news-3` starts on that evening, in the guess ledger's
@@ -76,7 +80,7 @@ answered with, whether kept or dropped for any reason. `news-2`'s first five eve
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The rule built | These tests pass. A guess with a `source` on bloomberg.com, on www.bloomberg.com or on feeds.bloomberg.com is dropped as "a paywalled source". A guess on notbloomberg.com, or on example.com with "bloomberg" only in the path, is kept. The prompt holds the new rule, and the words "only where none does" are not in it. A kept guess carries `news-3`. Two runs on one date append two blocks, each opening with `run` and closing with `news: N kept, M dropped`. |
+| 1 | The rule built | These tests pass. A guess with a `source` on bloomberg.com, on www.bloomberg.com or on feeds.bloomberg.com is dropped as "a paywalled source". A guess on notbloomberg.com, or on example.com with "bloomberg" only in the path, is kept. The prompt holds the new rule, and the words "only where none does" are not in it. A kept guess carries `news-3`. Two draft runs on one date append two blocks to that date's `draft-` log, each opening with `run draft`, the guess command's dropped and kept lines among them. |
 | 2 | The first five evenings | Bars 1 to 5 each printed as met or missed with their counts, by the script in `free-links-step2.txt`. |
 
 ## How you know it is right
@@ -85,7 +89,8 @@ answered with, whether kept or dropped for any reason. `news-2`'s first five eve
   so the rule does not drop free reports that merely quote Bloomberg.
 - **Two counts that do not share code:** for each evening, step 2's script counts the kept
   `news-3` rows in the ledger, which is read apart from the guess command, and the "kept"
-  numbers summed over that date's blocks in the `dropped-` file, which the guess command printed.
+  numbers summed over that date's `guess: news: N kept` lines in the `draft-` log, which the guess
+  command printed.
   The two must agree. A bug in the guess command's own count shows up as a difference.
 - **Losing guesses shows:** Bar 3 fails if the guesser, unable to find free links, comes back
   with far fewer guesses than before, even when Bar 2 is met.
@@ -102,11 +107,28 @@ answered with, whether kept or dropped for any reason. `news-2`'s first five eve
 
 - **Code:** `src/fortuneteller/__main__.py`: `_why_not` gains the host check with
   `urllib.parse.urlsplit`. `NEWS_PROMPT`, the version each kept news guess carries, becomes
-  `news-3`. The guess command appends its dropped lines and the line
-  "N kept, M dropped" to `data/guesses/dropped-<day>.txt`. `src/fortuneteller/guess_prompt.txt`, the news guesser's prompt: the link rule.
-- **Tests:** in `tests/test_our_guesses.py`, with `# given` / `# when` / `# then`.
+  `news-3`. `src/fortuneteller/guess_prompt.txt`, the news guesser's prompt: the link rule.
+  `scripts/release-day.sh`: its exit trap appends the run's output to the log; `data/logs/` is
+  ignored by git.
+- **Tests:** in `tests/test_our_guesses.py`, `tests/test_bloomberg_headlines.py` and, for the
+  log, `tests/test_evening_prs.py`, with `# given` / `# when` / `# then`.
 - **Evidence:** `free-links-step1.txt` and `free-links-step2.txt`, with their scripts.
 
 ## Results
 
-Not yet measured.
+**Step 1, 2026-12-13: done; the rule is built.** The tests are in
+[`free-links-step1.txt`](free-links-step1.txt), printed by the `uv run pytest -v` line at its top:
+28 passed.
+
+- **Dropped:** a guess linking bloomberg.com, www.bloomberg.com, feeds.bloomberg.com, or the same
+  host in capitals, as "a paywalled source".
+- **Kept:** a guess linking notbloomberg.com, BNN Bloomberg's bnnbloomberg.ca, or a free page
+  with "bloomberg" only in its path or its query.
+- **The prompt:** it holds the new rule, and "only where none does" is gone. A kept guess carries
+  `news-3`.
+- **The log:** two draft runs on one date leave two `run draft` blocks in that date's log, with
+  the guess command's dropped and kept lines.
+- **What it means in plain words:** from the next evening, no guess on the page links a Bloomberg
+  article. The evening job also keeps what it printed on the laptop, so a run can be read
+  afterwards. Step 2 counts the first five evenings.
+

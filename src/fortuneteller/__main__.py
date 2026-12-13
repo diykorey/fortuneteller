@@ -29,6 +29,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from importlib.resources import files
 from typing import Any, NamedTuple
+from urllib.parse import urlsplit
 
 import duckdb
 
@@ -4485,7 +4486,7 @@ def _guess_fields(today: date, rows: Sequence[Mapping[str, str]], lessons: str) 
     }
 
 
-NEWS_PROMPT = "news-2"
+NEWS_PROMPT = "news-3"
 
 
 def news_prompt(
@@ -4739,6 +4740,10 @@ def _why_not(
         return "a confidence not low, medium or high"
     if not source.startswith("https://") or " " in source:
         return "no https link to its news"
+    # Step 101 (docs/steps/free-links.md): a link our readers cannot open without paying.
+    host = (urlsplit(source).hostname or "").lower()
+    if host == "bloomberg.com" or host.endswith(".bloomberg.com"):
+        return "a paywalled source"
     group = GUESS_TWINS.get(str(market), str(market))
     for r in _open(_mine(kept, guesser)):
         near = abs(
