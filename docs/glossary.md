@@ -755,6 +755,13 @@ Terms are grouped by what they are about, alphabetical within each group.
   a short summary, a link and a time. The articles behind the links are paywalled.
 - **Paywalled** — *added 2026-12-13* ([step 101](steps/free-links.md)): a page that a reader
   can open only by paying or signing in, as Bloomberg's articles are.
+- **Contrast ratio** — *added 2026-12-13* ([step 102](steps/chart-fixes.md)): how far a
+  colour stands out from what is behind it, from 1:1 (the same) to 21:1 (black on white), by
+  WCAG's formula. Text needs 4.5:1 or 7:1 by its size; a chart's mark needs 3:1.
+- **WCAG** (Web Content Accessibility Guidelines) — *added 2026-12-13*: the web's standard
+  rules for pages people with poor sight or other needs can use.
+- **CVD** (colour vision deficiency) — *added 2026-12-13*: colour blindness, most often of
+  red and green; about 1 man in 12 has some form.
 - **ERS** (Economic Research Service) — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)):
   the US Department of Agriculture's research agency; it publishes the *Food Price Outlook*.
 - **Food Price Outlook** — *added 2026-12-03*: ERS's monthly forecasts of the change of food
