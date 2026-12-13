@@ -131,6 +131,27 @@ the other four evenings.
   on them prints nothing); `keep_guesses` and `guess_as` take the markets and the count as new
   arguments, unchanged where not given.
 
+**Step 2, the page, 2026-12-13: built.** The oil card itself was already on the page from
+[step 96](languages.md)'s row 1: "💭 Predicted by our AI oil expert" heads an `oil` guess's card
+in Today, in all nine languages. This step adds what was missing:
+
+- **The day's pool:** `draft_front` picks the day's five from the news and the oil guessers'
+  guesses (`FRONT_GUESSERS`), ranked together by step 70's order; the grounded guesser's stay
+  off the page. Test: `uv run pytest tests/test_publishing_schedule.py -k news_and_oil` (a day of
+  the three guessers proposes the news and the oil guess, not the grounded one).
+- **The folded line:** an `oil` guess's line in History read the bare guesser name; it now reads
+  "Made *day* · From our AI oil expert", in nine languages (`guesser.oil` in the catalogs; their
+  digits, tags and placeholders held by `tests/test_languages.py`).
+- **No overflow:** `uv run pytest tests/test_predicts.py -k oil_guess_is_signed`, at 390 and
+  1280 px, light and dark: the card and the History line found, `scrollWidth` at most
+  `clientWidth`, and no element of either wider than its box by more than 1 px; 4 pass.
+- **The reader:** a fresh no-finance reader, given the 2026-12-12 `XLE` oil card and its History
+  line as the page shows them, said an AI oil expert made it, that XLE will close below 58.82
+  dollars on 2027-09-24, and that it is a guess ("predicted", "our confidence is low"): all three
+  right. It found unexplained *XLE*, *Brent*, *close*, *a quarter*, and the IEA's figure, all
+  in the guess's own text, which the evening's model writes; and "AI oil expert" vague, whether a
+  person or a program. The words are the owner's, approved with this step.
+
 ## How you know it is right
 
 - **The brief against its sources:** steps 1 and 3 check six evenings' briefs, number by number,

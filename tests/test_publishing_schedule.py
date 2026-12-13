@@ -92,6 +92,29 @@ def test_the_draft_proposes_what_the_evening_proposed_on_the_same_files(tmp_path
     assert cli._read_rows(folder / "front-next.csv") == proposal
 
 
+def test_the_draft_picks_from_the_news_and_oil_guessers_and_never_the_grounded(
+    tmp_path: Path,
+) -> None:
+    # given a day's open guesses from the three guessers, each on a market of its own area
+    folder = tmp_path / "predicts"
+    folder.mkdir()
+    ledger = [
+        _row("2026-11-24", "GC / XAU", grade=""),
+        _row("2026-11-24", "UGA", grade="", guesser="oil", prompt="oil-1"),
+        _row("2026-11-24", "USDJPY", grade="", guesser="grounded", prompt="grounded-1"),
+    ]
+    cli._write_rows(
+        folder / "our-guesses.csv", cli.GUESS_FIELDS, [cli._ledger_row(r) for r in ledger]
+    )
+    cli._write_rows(folder / "front.csv", cli.FRONT_FIELDS, [])
+
+    # when the draft runs
+    proposal = cli.draft_front(folder, TODAY)
+
+    # then the news and the oil guesses are proposed, the grounded one not
+    assert sorted(r["market"] for r in proposal) == ["GC / XAU", "UGA"]
+
+
 CARDS = (
     "stated,market,direction,last,statement,why,source,withdrawn\n"
     '2026-11-25,BRN,down,2026-12-04,"Oil, lower by Dec 4.",OPEC adds supply.,https://example.com/a,\n'

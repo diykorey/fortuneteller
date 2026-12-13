@@ -960,7 +960,7 @@ const build = (p, tag) => {
     const head = el('h3', marketName(r.market, r.market));
     head.appendChild(el('small', say('card.way_on', { way: say(r.direction === 'up' ? 'card.higher' : 'card.lower'), day: short(r.last) })));
     li.appendChild(head);
-    const guesser = ['news', 'grounded'].includes(r.guesser) ? say('guesser.' + r.guesser) : r.guesser || say('card.our_guess');
+    const guesser = GUESSERS_KNOWN.includes(r.guesser) ? say('guesser.' + r.guesser) : r.guesser || say('card.our_guess');
     li.appendChild(el('p', say('history.made', { day: short(r.stated), guesser }), 'meta'));
     const text = inLanguage(r.langs, 'ledger', { statement: r.statement, why: r.reasoning });
     if (text.statement) li.appendChild(el('p', text.statement + (text.marked ? ' ' + say('guess.in_english') : '')));
