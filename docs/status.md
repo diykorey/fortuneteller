@@ -269,7 +269,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1
   done: the day's headlines in the prompt (41 on 2026-12-02). Step 2 done 2026-12-13: 44 of
-  the first week's 52 guesses rest on a Bloomberg item (bar 18), but 9 link Bloomberg where a
+  the first week's 52 guesses rest on a Bloomberg item (bar 18), but 9 link Bloomberg, 8 where a
   free report existed (bar 0). Next: step 3, when each version has 30 graded guesses.
 - **Step 70: five new guesses a day** ([the spec](steps/five-a-day.md)): each day the public
   page gets five new guesses of the day, in five areas where it can, and the earlier open ones
