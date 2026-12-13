@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-13: The Stats charts fixed, by the owner
+
+**What:** step 102 fixes what an audit of the Stats tab's *Day by day* charts failed: axis text
+too small on a phone, a waiting grey that cannot be seen, an orange under 3:1, one result in two
+colours, a chart mostly of open predictions, and a line drawn through two points. This was
+chosen over also adding charts to the *Every number* sub-page, and over waiting. **Why:** the
+owner asked for better charts; with 5 news guesses graded, charts on the sub-page would be mostly
+empty until spring. **Retires:** the green and red of the count tiles' *came true* and *did not*.
+**Where:** [step 102](steps/chart-fixes.md).
+
 ## 2026-12-13: Free links for the evening's guesses, by the owner
 
 **What:** the news guesser never keeps a guess whose source is a bloomberg.com link. The prompt
