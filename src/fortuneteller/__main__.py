@@ -5085,6 +5085,8 @@ def guess_as(
 
 FRONT_FIELDS = ("stated", "market", "direction", "last", "statement", "why", "source", "withdrawn")
 FRONT_LOCKED = ("stated", "market", "direction", "last", "source")
+# The guessers whose guesses the front page picks from (step 70; the oil guesser from step 76).
+FRONT_GUESSERS = ("news", "oil")
 
 
 def front_rows(
@@ -6124,7 +6126,9 @@ def draft_front(folder: Path, today: date) -> list[dict[str, str]]:
     if ledger:
         _write_rows(ledger_path, GUESS_FIELDS, ledger)
     guesses = [g for g in ledger if g["guesser"] == "news"]
-    proposal = front_proposal(approved, guesses, ledger, promoted_tags(guesses), today)
+    # Step 76, step 2 (docs/steps/oil-expert.md): the oil guesser's guesses join the day's pool.
+    pool = [g for g in ledger if g["guesser"] in FRONT_GUESSERS]
+    proposal = front_proposal(approved, pool, ledger, promoted_tags(guesses), today)
     _write_rows(folder / "front-next.csv", FRONT_FIELDS, proposal)
     return proposal
 

@@ -262,7 +262,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 76: the oil expert** ([the spec](steps/oil-expert.md)): a third evening guesser for oil,
   handed an oil brief, graded apart; signed on the page as the AI oil expert. Chosen 2026-12-03
   by the owner. Spec merged (#554). Step 1 done: built, the brief read right on the day's data;
-  the first evening 2026-12-04. Next: step 2, the page.
+  the first evening 2026-12-04. Step 2 done 2026-12-13: its guesses join the day's five, signed
+  on the card and in History in nine languages; a fresh reader read the card right. Next: step 3,
+  the first five evenings read.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1

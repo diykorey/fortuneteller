@@ -461,6 +461,41 @@ def test_today_shows_four_then_the_day_and_older_days_one_click_each(
     assert days[2].count("📊 The usual way, from the market's history · made Nov 21, 2098") == 2
 
 
+OVERFLOW = (
+    "setTimeout(() => { const over = [...document.querySelectorAll("
+    "'#predictions li.card *, #days li.entry *')].filter((e) => e.scrollWidth > e.clientWidth + 1);"
+    " document.body.appendChild(Object.assign(document.createElement('i'),"
+    " { id: 'over', textContent: 'over ' + over.length })) }, 900);"
+)
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("width", [390, 1280])
+def test_an_oil_guess_is_signed_by_the_oil_expert_on_its_card_and_its_history_line(
+    tmp_path: Path, width: int, dark: bool
+) -> None:
+    # given the front page's pick of the day an oil guesser's guess on US petrol, in the ledger
+    day = "2098-12-04"
+    front = [_front(day, "UGA")]
+    ledger = [
+        _ledger(day, "UGA", "down", guesser="oil", last="2099-11-25", source="https://example.com/")
+    ]
+
+    # when Chrome renders Today and History, by day, every day opened
+    today = _render(tmp_path, width, [], front, "#us-today", True, dark, ledger, script=OVERFLOW)
+    history = _render(tmp_path, width, [], [], "#us-history", True, dark, ledger, script=OVERFLOW)
+
+    # then the card is signed by the oil expert and the History line names it, no element of
+    # either wider than its box, and no sideways scroll
+    assert "💭 Predicted by our AI oil expert · made" in _text(today, 'id="today"', 'id="history"')
+    assert "· From our AI oil expert" in _text(history, 'id="days"', 'id="markets"')
+    for dom in (today, history):
+        assert 'id="over">over 0<' in dom
+        scroll, inner, _ = _numbers(dom)
+        assert scroll <= inner
+
+
 @pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
 def test_a_region_change_starts_again_from_its_newest_day(tmp_path: Path) -> None:
     # given step 87's fixture and a second Japan day
