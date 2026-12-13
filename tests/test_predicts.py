@@ -81,7 +81,7 @@ def _render(
         "charts": cli.day_section(kinds or []),
         **(extra or {}),
     }
-    template = cli.predicts_template()
+    template = cli.predicts_page(page_data)
     template = re.sub(
         r'<script defer src="https://cloud\.umami\.is.*?</script>', "", template, flags=re.S
     )
@@ -95,11 +95,7 @@ def _render(
         " document.querySelectorAll('#predictions li.card').length].join(' ') }, 600) }, 500) },"
         " 1200)</script></body>"
     )
-    (tmp_path / "index.html").write_text(
-        template.replace(
-            cli.PREDICTS_DATA_MARK, json.dumps(page_data).replace("<", "\\u003c")
-        ).replace("</body>", probe)
-    )
+    (tmp_path / "index.html").write_text(template.replace("</body>", probe))
     # Chrome's window is 500 pixels wide at least, so a phone's width is a frame of that width
     (tmp_path / "frame.html").write_text(
         f"<iframe id='f' src='index.html{query}{hash_}' style='width:{width}px;height:900px;border:0'></iframe>"
@@ -1145,7 +1141,7 @@ def _built(out: Path) -> None:
     data = re.search(r'<script id="data" type="application/json">(.*?)</script>', published, re.S)
     assert data is not None
     probe = f"<script>setTimeout(() => {{ {AUDIT.read_text()} }}, 1500)</script></body>"
-    page = cli.predicts_template().replace(cli.PREDICTS_DATA_MARK, data.group(1))
+    page = cli.predicts_page(json.loads(data.group(1)))
     (out / "predicts" / "index.html").write_text(UMAMI.sub("", page).replace("</body>", probe))
     cli.write_page_files(out / "predicts")
     ledger = cli._read_rows(REPO / "docs" / "predicts" / "our-guesses.csv")
@@ -1544,3 +1540,22 @@ def test_the_switch_turns_the_theme_and_keeps_it(tmp_path: Path, dark: bool) -> 
     assert (seen["blue"]["bg"], seen["blue"]["theme"]) == (device, None)
     # and with storage blocked, as in a private window, a press still turns it for the visit
     assert (seen["blocked"]["bg"], seen["blocked"]["pressed"]) == (other, str(not dark).lower())
+
+
+def test_the_charts_are_written_into_the_page_never_turned_into_html_by_it() -> None:
+    # given the page's data with the day-by-day charts' markup
+    told = {
+        "written": "2026-12-13",
+        "charts": '<section class="kind" data-kind="guess">x</section>',
+    }
+
+    # when the page is written
+    page = cli.predicts_page(told)
+
+    # then the charts sit in their slot as markup, the data no longer holds them, and no script
+    # of the page sets innerHTML from the data (CodeQL's js/xss-through-dom held the evening's
+    # pages from 2026-12-10 to 2026-12-13)
+    assert '<div id="charts"><section class="kind" data-kind="guess">x</section></div>' in page
+    data = re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S)
+    assert data is not None and "charts" not in json.loads(data.group(1))
+    assert "innerHTML = data." not in page
