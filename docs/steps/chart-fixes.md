@@ -30,7 +30,7 @@ At the end, the charts that `day_charts` draws meet the checks of a data-visuali
      bars show how many were made each day, and the results are slivers at the bottom.
   6. **The second chart** draws a line through two points, with the first point undated. (Its
      dot for each day and its running line are different shares by design,
-     [step 79's day by day](day-by-day.md); that is not a fault.)
+     [step 66's day by day](day-by-day.md); that is not a fault.)
 - **Words used here.** A *kind* is a kind of prediction, one of the five the Stats tab's
   switch shows (quick guesses from the news, guesses checked against the past, long-run
   forecasts, food prices, report-day calls), not a kind of event. An *outcome known* is a
