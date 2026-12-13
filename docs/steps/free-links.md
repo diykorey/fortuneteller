@@ -61,7 +61,9 @@ answered with, whether kept or dropped for any reason. `news-2`'s first five eve
   code makes this so, and the check shows that it ran on real evenings.
 - **Bar 2, the prompt did its part:** guesses dropped as "a paywalled source" are fewer than a
   tenth of those offered. `news-2` linked Bloomberg in 12 of its 107 guesses, about 11 in 100.
-  Expected: met, with about 0 to 5 dropped of about 50 to 60 offered. If it is missed, Results gives the
+  Expected: met, with about 0 to 5 dropped of about 50 to 60 offered (*amended 2026-12-13, before
+  any evening, with step 1's review:* "about 50" was kept guesses, and offered ones include the
+  dropped). If it is missed, Results gives the
   counts, the rule stays, and asking the model a second time for a free link becomes a question
   for the owner.
 - **Bar 3, guesses not lost:** the five evenings keep at least 40 guesses, against `news-2`'s
