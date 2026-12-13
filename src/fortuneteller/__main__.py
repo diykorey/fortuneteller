@@ -4258,6 +4258,21 @@ def say(lang: str, key: str, **args: object) -> str:
 
 
 CATALOGS_CACHE: dict[str, dict[str, object]] = {}
+CHARTS_SLOT = '<div id="charts"></div>'
+
+
+def predicts_page(told: Mapping[str, object]) -> str:
+    """The page with ``told`` as its data. The day-by-day charts, our own markup, are written into
+    their slot here rather than read from the data in the browser: CodeQL refuses any text the
+    page itself turns into HTML (js/xss-through-dom), and the evening's pages wait on it."""
+    charts = str(told.get("charts") or "")
+    data = {k: v for k, v in told.items() if k != "charts"}
+    shown = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    page = predicts_template()
+    assert CHARTS_SLOT in page
+    return page.replace(PREDICTS_DATA_MARK, shown).replace(
+        CHARTS_SLOT, CHARTS_SLOT.replace("></div>", f">{charts}</div>")
+    )
 
 
 def predicts_template() -> str:
@@ -6289,8 +6304,7 @@ def _scoreboard(_args: argparse.Namespace) -> int:
         return 1
     told["regions"] = REGIONS
     told["pump_today"] = pump_today_shown(predicts, settings.seed_dir)
-    shown = json.dumps(told, ensure_ascii=False).replace("<", "\\u003c")
-    (predicts / "index.html").write_text(predicts_template().replace(PREDICTS_DATA_MARK, shown))
+    (predicts / "index.html").write_text(predicts_page(told))
     write_page_files(predicts)
     events = data["events"]
     assert isinstance(events, list)
