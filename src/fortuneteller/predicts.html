@@ -1177,9 +1177,9 @@ const build = (p, tag) => {
     document.getElementById('basket').hidden = !any;
     return any;
   }
-  // The day-by-day charts, written by the evening job for every region; their switch is wired here.
+  // The day-by-day charts, written into the page by the evening job for every region; their
+  // switch is wired here.
   const charts = document.getElementById('charts');
-  charts.innerHTML = data.charts || '';
   translate(charts);
   const kindButtons = [...charts.querySelectorAll('.switch button')];
   const showKind = (k) => {
