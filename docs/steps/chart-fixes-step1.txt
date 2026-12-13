@@ -1,0 +1,248 @@
+Step 102, step 1 (docs/steps/chart-fixes.md): the fixes built, measured 2026-12-14.
+The page: the predictions page as published on 2026-12-12 (PR #663's build), its charts drawn
+again by this branch's day_section from the committed ledgers (cf-build.py, below), with no
+outside fetch. The before (Bar 6) is the same page with its charts as published.
+
+== Part 1, the colours (Bars 2, 3, 4): cf-colours.sh src/fortuneteller/predicts.html validate_palette.js
+light: true #257de0 false #e0661f wait #868b94 ink #121212 ground #ffffff
+dark:  true #338ced false #e76624 wait #7d8390 ink #e8e8e8 ground #191919
+== Bar 2, light
+
+Palette (light, surface #ffffff, categorical): 2 slots
+  [PASS] Lightness band         all 2 inside L 0.43–0.78
+  [PASS] Chroma floor           all 2 >= 0.1
+  [PASS] CVD separation         worst adjacent #e0661f↔#257de0 ΔE 27.1 (protan) · tritan 31.6
+  [PASS] Normal-vision floor    worst adjacent #e0661f↔#257de0 ΔE 33.6 (normal)
+  [PASS] Contrast vs surface    all 2 >= 3:1
+
+  → ALL CHECKS PASS  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  scope: categorical palettes only. For a lone status/text color check text contrast with this script's apca() or contrast(); for a sequential ramp, lightness monotonicity.
+
+== Bar 2, dark
+
+Palette (dark, surface #191919, categorical): 2 slots
+  [PASS] Lightness band         all 2 inside L 0.48–0.7
+  [PASS] Chroma floor           all 2 >= 0.1
+  [PASS] CVD separation         worst adjacent #e76624↔#338ced ΔE 27.5 (protan) · tritan 32.9
+  [PASS] Normal-vision floor    worst adjacent #e76624↔#338ced ΔE 33.3 (normal)
+  [PASS] Contrast vs surface    all 2 >= 3:1
+
+  → ALL CHECKS PASS  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  scope: categorical palettes only. For a lone status/text color check text contrast with this script's apca() or contrast(); for a sequential ramp, lightness monotonicity.
+
+Bar 3, waiting outline, light: #868b94 on #ffffff 3.42:1, needs >= 3: met
+Bar 3, waiting outline, dark: #7d8390 on #191919 4.62:1, needs >= 3: met
+Bar 4, tile digits (ink), light: #121212 on #ffffff 18.73:1, needs >= 7: met
+Bar 4, tile digits (ink), dark: #e8e8e8 on #191919 14.35:1, needs >= 7: met
+
+== Part 2, Chrome, each theme, width and language (Bars 1, 3b): cf-measure.py <page dir>
+A width is an iframe of that width, as tests/test_predicts.py does: Chrome's window is 500 px at least.
+light  390 en      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 fr      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 de      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 it      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 es      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 nl      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 zh-Hans charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 ja      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light  390 uk      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+light 1280 en      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 fr      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 de      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 it      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 es      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 nl      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 zh-Hans charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 ja      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+light 1280 uk      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark   390 en      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 fr      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 de      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 it      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 es      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 nl      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 zh-Hans charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 ja      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark   390 uk      charts 5  drawn 343 px wide  smallest text 15.24 px  smallest result part 3.33 px
+dark  1280 en      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 fr      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 de      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 it      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 es      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 nl      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 zh-Hans charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 ja      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+dark  1280 uk      charts 5  drawn 480 px wide  smallest text 21.33 px  smallest result part 4.67 px
+Bar 1: smallest chart text 15.24 px, needs >= 15: met
+Bar 3b: smallest result part at 390 px 3.33 px, needs >= 3: met
+
+== Part 3, the tables under the charts, before and after (Bar 6): cf-rows.py <before> <after>
+rows before 54, after 54, equal: True
+Bar 6: met
+
+== Part 4, the outcomes known per kind (Bar 5), printed by cf-build.py
+news: 218 rows, 5 outcomes known
+grounded: 97 rows, 1 outcomes known
+long_run: 3 rows, 0 outcomes known
+food: 35 rows, 0 outcomes known
+report_day: 12 rows, 10 outcomes known
+
+== cf-build.py
+"""Step 102: the predictions page as published on 2026-12-12, its charts drawn again by the code under
+test from the committed ledgers, with no outside fetch. Usage (from the worktree):
+uv run python cf-build.py <published index.html> <predicts dir> <scoreboard data.json> <out dir> [old]
+With ``old``, the charts are kept as published (the before for Bar 6)."""
+
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import fortuneteller.__main__ as cli
+
+published, predicts, board, out = (Path(a) for a in sys.argv[1:5])
+told = json.loads(
+    re.search(r'<script id="data" type="application/json">(.*?)</script>', published.read_text(), re.S).group(1)
+)
+ledger = cli._read_rows(predicts / "our-guesses.csv")
+calls = json.loads(board.read_text()).get("calls") or []
+grades = {"right": cli.CAME_TRUE, "wrong": cli.DID_NOT, "void": "void"}
+live = [
+    {"stated": c["day"], "last": c["day"], "market": c.get("market") or "", "grade": grades.get(c.get("grade") or "", "")}
+    for c in calls
+    if c.get("direction")
+]
+kinds = list(
+    zip(
+        cli.KINDS,
+        (
+            [g for g in ledger if g["guesser"] == "news"],
+            [g for g in ledger if g["guesser"] == "grounded"],
+            cli._read_rows(predicts / "forecasts.csv"),
+            cli._read_rows(predicts / "basket.csv"),
+            live,
+        ),
+    )
+)
+if sys.argv[5:] != ["old"]:
+    told["charts"] = cli.day_section(kinds)
+if out.exists():
+    shutil.rmtree(out)
+shutil.copytree(predicts, out)
+(out / "index.html").write_text(cli.predicts_page(told))
+for k, rows in kinds:
+    known = sum(1 for r in rows if r.get("grade") in (cli.CAME_TRUE, cli.DID_NOT))
+    print(f"{k}: {len(rows)} rows, {known} outcomes known")
+
+== cf-measure.py
+"""Step 102's measurements (docs/steps/chart-fixes.md): Bars 1 and 3b in Chrome, for each width,
+theme and language. Usage: cf-measure.py <predicts dir>  (serves it on 127.0.0.1:8766)."""
+
+import json
+import re
+import subprocess
+import sys
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+root = Path(sys.argv[1])
+page = (root / "index.html").read_text()
+page = re.sub(r'<script defer src="https://cloud\.umami\.is.*?</script>', "", page, flags=re.S)
+PROBE = """<script>setTimeout(() => { document.getElementById('tab-stats').click(); setTimeout(() => {
+const out = [];
+document.querySelectorAll('#charts section.kind').forEach((s) => {
+  s.hidden = false; s.style.display = 'block';
+  s.querySelectorAll('svg').forEach((svg, n) => {
+    const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+    let small = 1e9, part = 1e9;
+    svg.querySelectorAll('text').forEach((t) => { small = Math.min(small, parseFloat(getComputedStyle(t).fontSize) * k); });
+    svg.querySelectorAll('rect.true, rect.false').forEach((r) => { part = Math.min(part, r.height.baseVal.value * k); });
+    out.push([s.dataset.kind, n + 1, +small.toFixed(2), part === 1e9 ? null : +part.toFixed(2), +(svg.getBoundingClientRect().width).toFixed(0)]);
+  });
+});
+document.title = 'M' + JSON.stringify(out);
+}, 900) }, 900)</script></body>"""
+for theme in ("light", "dark"):
+    (root / f"m-{theme}.html").write_text(
+        page.replace('<html lang="en">', f'<html lang="en" data-theme="{theme}">').replace("</body>", PROBE)
+    )
+srv = ThreadingHTTPServer(("127.0.0.1", 8766), partial(SimpleHTTPRequestHandler, directory=str(root)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+LANGS = ("en", "fr", "de", "it", "es", "nl", "zh-Hans", "ja", "uk")
+worst_text, worst_part, lines = 1e9, 1e9, []
+for theme in ("light", "dark"):
+    for width in (390, 1280):
+        for lang in LANGS:
+            # Chrome's window is 500 pixels wide at least, so a width is a frame of that width
+            (root / "frame.html").write_text(
+                f"<iframe id='f' src='m-{theme}.html?lang={lang}' style='width:{width}px;height:2000px;border:0'></iframe>"
+                "<script>setTimeout(() => { document.title = document.getElementById('f').contentDocument.title }, 5000)</script>"
+            )
+            dom = subprocess.run(
+                ["google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox", "--virtual-time-budget=9000",
+                 "--window-size=1400,1000", "--dump-dom", "http://127.0.0.1:8766/frame.html"],
+                capture_output=True, text=True, timeout=120,
+            ).stdout
+            got = re.search(r"<title>M(.*?)</title>", dom)
+            rows = json.loads(got.group(1).replace("&quot;", '"')) if got else []
+            small = min((r[2] for r in rows), default=None)
+            part = min((r[3] for r in rows if r[3] is not None), default=None)
+            lines.append(f"{theme:5} {width:4} {lang:7} charts {len(rows)}  drawn {min((r[4] for r in rows), default=None)} px wide  smallest text {small} px  smallest result part {part} px")
+            if small is not None:
+                worst_text = min(worst_text, small)
+            if part is not None and width == 390:
+                worst_part = min(worst_part, part)
+srv.shutdown()
+print("\n".join(lines))
+print(f"Bar 1: smallest chart text {worst_text} px, needs >= 15: {'met' if worst_text >= 15 else 'missed'}")
+print(f"Bar 3b: smallest result part at 390 px {worst_part} px, needs >= 3: {'met' if worst_part >= 3 else 'missed'}")
+
+== cf-colours.sh
+#!/usr/bin/env bash
+# Step 102's colour checks (docs/steps/chart-fixes.md), Bars 2, 3 and 4. Usage: cf-colours.sh <predicts.html> <validate_palette.js>
+set -u
+P=$1; V=$2
+tok() { grep -m"$2" -o -- "--$1: #[0-9a-f]\{6\}" "$P" | tail -1 | grep -o '#.*'; }
+LT=$(tok true 1); LF=$(tok false 1); LW=$(tok wait 1); LI=$(tok ink 1); LB=$(tok bg 1)
+DT=$(tok true 2); DF=$(tok false 2); DW=$(tok wait 2); DI=$(tok ink 2); DB=$(tok bg 2)
+echo "light: true $LT false $LF wait $LW ink $LI ground $LB"
+echo "dark:  true $DT false $DF wait $DW ink $DI ground $DB"
+echo "== Bar 2, light"; node "$V" "$LT,$LF" --mode light --surface "$LB"
+echo "== Bar 2, dark"; node "$V" "$DT,$DF" --mode dark --surface "$DB"
+python3 -I - "$LW" "$LB" "$DW" "$DB" "$LI" "$DI" <<'EOF'
+import sys
+def lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+def ratio(a, b):
+    lo, hi = sorted((lum(a), lum(b)))
+    return (hi + 0.05) / (lo + 0.05)
+lw, lb, dw, db, li, di = sys.argv[1:]
+for name, a, b, need in (("Bar 3, waiting outline, light", lw, lb, 3), ("Bar 3, waiting outline, dark", dw, db, 3),
+                         ("Bar 4, tile digits (ink), light", li, lb, 7), ("Bar 4, tile digits (ink), dark", di, db, 7)):
+    r = ratio(a, b)
+    print(f"{name}: {a} on {b} {r:.2f}:1, needs >= {need}: {'met' if r >= need else 'missed'}")
+EOF
+
+== cf-rows.py
+"""Step 102, Bar 6: every table row under the charts, before and after. Usage: cf-rows.py <before> <after>"""
+import re, sys
+from pathlib import Path
+def rows(p):
+    page = Path(p).read_text()
+    charts = page[page.index('<div id="charts">'):]
+    out, kind = [], None
+    for m in re.finditer(r"data-kind='(\w+)'><h3|<tr><td>(.*?)</tr>", charts):
+        if m.group(1): kind = m.group(1)
+        else: out.append(f"{kind} {m.group(2)}")
+    return out
+before, after = rows(sys.argv[1]), rows(sys.argv[2])
+print(f"rows before {len(before)}, after {len(after)}, equal: {before == after}")
+print("Bar 6: " + ("met" if before == after else "missed"))
+
+== Part 5, the page's tests: uv run pytest -q -n auto tests/test_day_by_day.py tests/test_predicts.py tests/test_languages.py
+352 passed in 359.13s (0:05:59)

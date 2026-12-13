@@ -222,7 +222,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 - **Step 102: the Stats charts fixed** ([the spec](steps/chart-fixes.md)): the *Day by day*
   charts read on a phone, in both themes and by a colour-blind reader. Asked 2026-12-13 by the
-  owner, after an audit of the charts. The spec in review; next, step 1, the fixes built.
+  owner, after an audit of the charts. Step 1, the fixes built: bars 1 to 6 met; next, step 2,
+  the owner's look at four screenshots.
 - **Step 101: free links for the evening's guesses** ([the spec](steps/free-links.md)): the
   news guesser keeps no guess linking a paywalled bloomberg.com page; its guesses kept as
   `news-3`. Asked 2026-12-13 by the owner, after step 71's first week. Step 1 done 2026-12-13:

@@ -227,7 +227,7 @@
   "chart.share_so_far": "quota di previsioni giuste finora",
   "chart.percent": "{v}%",
   "chart.dot_tip": "{day}: {right} azzeccate su {decided}; finora {so_far} su {total}",
-  "chart.few": "Finora sono state verificate poche previsioni, quindi il grafico è ancora quasi vuoto.",
+  "chart.few_table": "<b>Secondo il giorno in cui si è saputo se si è avverata:</b> ancora nessun grafico. Finora {n, plural, one {solo # di queste previsioni ha un esito} other {solo # di queste previsioni hanno un esito}}, troppo poche per un quadro onesto; il grafico comparirà da 30 in su. Tocca «Mostra i dati in tabella» qui sotto per {n, plural, one {vederla} other {vederle}}.",
   "chart.of": "{right} su {total}",
   "chart.known": "Esito il",
   "chart.right_day": "Azzeccate nel giorno",
