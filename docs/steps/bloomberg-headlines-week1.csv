@@ -1,0 +1,53 @@
+stated,n,market,basis,item,named
+2026-12-02,1,SPY / ES,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss,"buyers moved into banks, healthcare and industrial companies instead of selling stocks"
+2026-12-02,2,DAX,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers,"the stress in French government debt is not spreading much"
+2026-12-02,3,UKX,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss,"investors are buying as they move out of US tech"
+2026-12-02,4,SXXP,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers,"the ECB's chief economist said the French debt stress is causing only limited problems"
+2026-12-02,5,SX5E,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers,"The ECB's chief economist said the stress in French government debt is causing only limited problems"
+2026-12-02,6,SMI,source,https://www.bloomberg.com/news/articles/2026-12-02/swiss-inflation-slowed-in-november-for-first-time-in-four-months,
+2026-12-02,7,EURUSD,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/france-s-lecornu-expects-2027-growth-to-be-below-1-forecast,"France's prime minister expects 2027 growth below 1 in 100"
+2026-12-02,8,DXY,none,,
+2026-12-02,9,USDJPY,source,https://www.bloomberg.com/news/articles/2026-12-02/japan-s-katayama-says-will-take-bold-action-on-fx-if-necessary,
+2026-12-02,10,BRN,none,,
+2026-12-02,11,ITB,none,,
+2026-12-02,12,UST10Y / ZN,reasoning,https://www.bloomberg.com/news/newsletters/2026-12-02/wall-street-economists-call-peak-for-ai-with-smaller-boost-for-2027,"Wall Street economists already expect growth to cool in 2027 as spending on AI peaks"
+2026-12-03,1,SPY / ES,reasoning,https://www.bloomberg.com/news/articles/2026-12-03/us-service-sector-grows-by-most-in-nine-months-on-strong-demand,"service businesses grew at their fastest pace in nine months"
+2026-12-03,2,UST10Y / ZN,reasoning,https://www.bloomberg.com/news/articles/2026-12-03/big-banks-see-treasury-rebound-in-2027-as-fed-concludes-hikes,"Big banks expect US government bonds to recover in 2027"
+2026-12-03,3,UST2Y / ZT,reasoning,https://www.bloomberg.com/news/articles/2026-12-03/us-companies-announce-most-november-job-cuts-in-four-years,"November's announced job cuts were the most for a November since 2022"
+2026-12-03,4,UST5Y / ZF,reasoning,https://www.bloomberg.com/news/articles/2026-12-03/big-banks-see-treasury-rebound-in-2027-as-fed-concludes-hikes,"Big banks expect US government bonds to recover in 2027"
+2026-12-03,5,BTC,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/-stock-market-today-dow-s-p-live-updates,"encryption that can withstand quantum computers"
+2026-12-03,6,ETH,reasoning,https://www.bloomberg.com/news/articles/2026-12-02/-stock-market-today-dow-s-p-live-updates,"warnings that quantum computers may threaten the encryption"
+2026-12-03,7,USDJPY,reasoning,https://www.bloomberg.com/news/articles/2026-12-03/bessent-katayama-discuss-markets-in-call-after-latest-yen-drop,"the US Treasury Secretary and Japan's finance minister talked about the yen's fall"
+2026-12-03,8,USDCAD,reasoning,https://www.bloomberg.com/news/articles/2026-12-03/labor-productivity-falls-in-canada-as-hours-worked-rise,"Canada's weak productivity"
+2026-12-03,9,ITA,source,https://www.bloomberg.com/news/videos/2026-12-03/lockheed-martin-intends-to-build-new-missile-in-europe-video,
+2026-12-04,1,USDCAD,source,https://www.bloomberg.com/news/articles/2026-12-04/canada-employment-up-23-900-in-november-jobless-rate-falls,
+2026-12-04,2,UST10Y / ZN,reasoning,https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls,"US employers unexpectedly cut 6,000 jobs"
+2026-12-04,3,GC / XAU,reasoning,https://www.bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey,"Economists expect at least two more US rate increases"
+2026-12-04,4,BTC,source,https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears,
+2026-12-04,5,ETH,source,https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears,
+2026-12-04,6,XLE,reasoning,https://www.bloomberg.com/news/articles/2026-12-04/middle-east-oil-recovery-suffers-setback-from-attacks-on-tankers,"Oil flows from the Middle East had already returned to pre-war levels before the November tanker attacks"
+2026-12-04,7,BRN,reasoning,https://www.bloomberg.com/news/articles/2026-12-04/middle-east-oil-recovery-suffers-setback-from-attacks-on-tankers,"new reports of mines and tanker attacks near the Strait of Hormuz"
+2026-12-04,8,UKX,source,https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment,
+2026-12-04,9,SMI,source,https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment,
+2026-12-04,10,NKY,reasoning,https://www.bloomberg.com/news/articles/2026-12-04/nvidia-slides-after-openai-fears-slow-10-q-weigh-on-investors,"OpenAI's growth slowed and that Nvidia ... delayed a required financial report"
+2026-12-04,11,T5YIE,reasoning,https://www.bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey,"economists expect at least two more increases"
+2026-12-04,12,UST5Y / ZF,reasoning,https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls,"US employers cut 6,000 jobs in November, earlier months were revised down"
+2026-12-05,1,COMP,reasoning,https://www.bloomberg.com/news/videos/2026-12-05/what-the-nvidia-saga-means-for-corporate-governance-video,"Nvidia delayed its quarterly report ... the Nvidia inquiry"
+2026-12-05,2,UST10Y / ZN,reasoning,https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november,"US employers cut 6,000 jobs in November"
+2026-12-05,3,UST5Y / ZF,reasoning,https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november,"The surprise drop in jobs"
+2026-12-05,4,UST2Y / ZT,reasoning,https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november,"November showed job losses and weaker earlier months"
+2026-12-05,5,VIX,reasoning,https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november,"the weak jobs report"
+2026-12-05,6,DAX,none,,
+2026-12-05,7,UKX,none,,
+2026-12-05,8,SMI,none,,
+2026-12-05,9,UNG,none,,
+2026-12-05,10,USDJPY,reasoning,https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november,"Weak US jobs figures"
+2026-12-05,11,BTC,reasoning,https://www.bloomberg.com/news/articles/2026-12-05/old-bitcoin-wallets-move-1-2-billion-rattling-crypto-market,"some of the oldest bitcoin wallets moved about 1.2 billion dollars"
+2026-12-05,12,ITA,reasoning,https://www.bloomberg.com/news/videos/2026-12-05/trump-s-defense-vision-meets-a-divided-congress-video,"President Trump urged the Senate to pass a 1.5 trillion dollar military budget. Congress is divided"
+2026-12-05,13,XLU,reasoning,https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november,"after the weak jobs report"
+2026-12-05,14,TSX,reasoning,https://www.bloomberg.com/news/newsletters/2026-12-04/higher-employment-makes-the-boc-s-job-easier-canada-daily,"Canada added about 24,000 jobs in November"
+2026-12-06,1,UST2Y / ZT,reasoning,https://www.bloomberg.com/news/videos/2026-12-06/weak-jobs-data-unlikely-to-deter-fed-rate-hike-video,"the economy lost 6,000 jobs in November"
+2026-12-06,2,DAX,none,,
+2026-12-06,3,ITA,source,https://www.bloomberg.com/news/videos/2026-12-06/nvidia-ceo-faces-bipartisan-scrutiny-over-china-video,
+2026-12-06,4,USDJPY,reasoning,https://www.bloomberg.com/news/videos/2026-12-06/weak-jobs-data-unlikely-to-deter-fed-rate-hike-video,"Friday's weak US jobs report"
+2026-12-06,5,USDCNY,reasoning,https://www.bloomberg.com/news/articles/2026-12-06/emerging-market-investors-are-getting-less-afraid-of-the-dollar,"investors in emerging markets are staying put even as the dollar rises"

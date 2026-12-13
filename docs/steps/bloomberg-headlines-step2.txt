@@ -1,0 +1,210 @@
+Step 71, step 2: the first five evenings of news-2, 2026-12-02 to 2026-12-06. Read 2026-12-13.
+Bloomberg's text (summaries) is not printed; each item is named by its link, and in part 2 by
+its headline, the search's words as the rule asks.
+
+== Part 1: each judgement checked, python3 -I bb_week_check.py docs/predicts/our-guesses.csv data/bloomberg docs/steps/bloomberg-headlines-week1.csv
+2026-12-02 #01 SPY / ES | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss
+2026-12-02 #02 DAX | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers
+2026-12-02 #03 UKX | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss
+2026-12-02 #04 SXXP | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers
+2026-12-02 #05 SX5E | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers
+2026-12-02 #06 SMI | source | https://www.bloomberg.com/news/articles/2026-12-02/swiss-inflation-slowed-in-november-for-first-time-in-four-months
+2026-12-02 #07 EURUSD | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/france-s-lecornu-expects-2027-growth-to-be-below-1-forecast
+2026-12-02 #09 USDJPY | source | https://www.bloomberg.com/news/articles/2026-12-02/japan-s-katayama-says-will-take-bold-action-on-fx-if-necessary
+2026-12-02 #12 UST10Y / ZN | reasoning | https://www.bloomberg.com/news/newsletters/2026-12-02/wall-street-economists-call-peak-for-ai-with-smaller-boost-for-2027
+2026-12-03 #01 SPY / ES | reasoning | https://www.bloomberg.com/news/articles/2026-12-03/us-service-sector-grows-by-most-in-nine-months-on-strong-demand
+2026-12-03 #02 UST10Y / ZN | reasoning | https://www.bloomberg.com/news/articles/2026-12-03/big-banks-see-treasury-rebound-in-2027-as-fed-concludes-hikes
+2026-12-03 #03 UST2Y / ZT | reasoning | https://www.bloomberg.com/news/articles/2026-12-03/us-companies-announce-most-november-job-cuts-in-four-years
+2026-12-03 #04 UST5Y / ZF | reasoning | https://www.bloomberg.com/news/articles/2026-12-03/big-banks-see-treasury-rebound-in-2027-as-fed-concludes-hikes
+2026-12-03 #05 BTC | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/-stock-market-today-dow-s-p-live-updates
+2026-12-03 #06 ETH | reasoning | https://www.bloomberg.com/news/articles/2026-12-02/-stock-market-today-dow-s-p-live-updates
+2026-12-03 #07 USDJPY | reasoning | https://www.bloomberg.com/news/articles/2026-12-03/bessent-katayama-discuss-markets-in-call-after-latest-yen-drop
+2026-12-03 #08 USDCAD | reasoning | https://www.bloomberg.com/news/articles/2026-12-03/labor-productivity-falls-in-canada-as-hours-worked-rise
+2026-12-03 #09 ITA | source | https://www.bloomberg.com/news/videos/2026-12-03/lockheed-martin-intends-to-build-new-missile-in-europe-video
+2026-12-04 #01 USDCAD | source | https://www.bloomberg.com/news/articles/2026-12-04/canada-employment-up-23-900-in-november-jobless-rate-falls
+2026-12-04 #02 UST10Y / ZN | reasoning | https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls
+2026-12-04 #03 GC / XAU | reasoning | https://www.bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey
+2026-12-04 #04 BTC | source | https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears
+2026-12-04 #05 ETH | source | https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears
+2026-12-04 #06 XLE | reasoning | https://www.bloomberg.com/news/articles/2026-12-04/middle-east-oil-recovery-suffers-setback-from-attacks-on-tankers
+2026-12-04 #07 BRN | reasoning | https://www.bloomberg.com/news/articles/2026-12-04/middle-east-oil-recovery-suffers-setback-from-attacks-on-tankers
+2026-12-04 #08 UKX | source | https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment
+2026-12-04 #09 SMI | source | https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment
+2026-12-04 #10 NKY | reasoning | https://www.bloomberg.com/news/articles/2026-12-04/nvidia-slides-after-openai-fears-slow-10-q-weigh-on-investors
+2026-12-04 #11 T5YIE | reasoning | https://www.bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey
+2026-12-04 #12 UST5Y / ZF | reasoning | https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls
+2026-12-05 #01 COMP | reasoning | https://www.bloomberg.com/news/videos/2026-12-05/what-the-nvidia-saga-means-for-corporate-governance-video
+2026-12-05 #02 UST10Y / ZN | reasoning | https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+2026-12-05 #03 UST5Y / ZF | reasoning | https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+2026-12-05 #04 UST2Y / ZT | reasoning | https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+2026-12-05 #05 VIX | reasoning | https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+2026-12-05 #10 USDJPY | reasoning | https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+2026-12-05 #11 BTC | reasoning | https://www.bloomberg.com/news/articles/2026-12-05/old-bitcoin-wallets-move-1-2-billion-rattling-crypto-market
+2026-12-05 #12 ITA | reasoning | https://www.bloomberg.com/news/videos/2026-12-05/trump-s-defense-vision-meets-a-divided-congress-video
+2026-12-05 #13 XLU | reasoning | https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+2026-12-05 #14 TSX | reasoning | https://www.bloomberg.com/news/newsletters/2026-12-04/higher-employment-makes-the-boc-s-job-easier-canada-daily
+2026-12-06 #01 UST2Y / ZT | reasoning | https://www.bloomberg.com/news/videos/2026-12-06/weak-jobs-data-unlikely-to-deter-fed-rate-hike-video
+2026-12-06 #03 ITA | source | https://www.bloomberg.com/news/videos/2026-12-06/nvidia-ceo-faces-bipartisan-scrutiny-over-china-video
+2026-12-06 #04 USDJPY | reasoning | https://www.bloomberg.com/news/videos/2026-12-06/weak-jobs-data-unlikely-to-deter-fed-rate-hike-video
+2026-12-06 #05 USDCNY | reasoning | https://www.bloomberg.com/news/articles/2026-12-06/emerging-market-investors-are-getting-less-afraid-of-the-dollar
+
+evenings 5: 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06
+guesses 52; on a Bloomberg item 44 (by source 9, by reasoning 35); none 8
+bar: a third rounded up = 18; met True
+sources on bloomberg.com: 9, distinct links 7
+  2026-12-02 #06 SMI https://www.bloomberg.com/news/articles/2026-12-02/swiss-inflation-slowed-in-november-for-first-time-in-four-months
+  2026-12-02 #09 USDJPY https://www.bloomberg.com/news/articles/2026-12-02/japan-s-katayama-says-will-take-bold-action-on-fx-if-necessary
+  2026-12-03 #09 ITA https://www.bloomberg.com/news/videos/2026-12-03/lockheed-martin-intends-to-build-new-missile-in-europe-video
+  2026-12-04 #01 USDCAD https://www.bloomberg.com/news/articles/2026-12-04/canada-employment-up-23-900-in-november-jobless-rate-falls
+  2026-12-04 #04 BTC https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears
+  2026-12-04 #05 ETH https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-slides-below-50-000-on-ai-driven-encryption-fears
+  2026-12-04 #08 UKX https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment
+  2026-12-04 #09 SMI https://www.bloomberg.com/news/articles/2026-12-04/european-stocks-fall-as-openai-slowdown-hits-tech-sentiment
+  2026-12-06 #03 ITA https://www.bloomberg.com/news/videos/2026-12-06/nvidia-ceo-faces-bipartisan-scrutiny-over-china-video
+reasoning rows per item, two or more:
+  6 2026-12-05 https://www.bloomberg.com/news/articles/2026-12-05/world-economy-latest-us-employers-cut-jobs-unexpectedly-in-november
+  3 2026-12-02 https://www.bloomberg.com/news/articles/2026-12-02/ecb-s-lane-says-france-debt-stress-causing-limited-spillovers
+  2 2026-12-02 https://www.bloomberg.com/news/articles/2026-12-02/nasdaq-futures-fall-with-chips-under-pressure-after-marvell-miss
+  2 2026-12-03 https://www.bloomberg.com/news/articles/2026-12-03/big-banks-see-treasury-rebound-in-2027-as-fed-concludes-hikes
+  2 2026-12-03 https://www.bloomberg.com/news/articles/2026-12-02/-stock-market-today-dow-s-p-live-updates
+  2 2026-12-04 https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls
+  2 2026-12-04 https://www.bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey
+  2 2026-12-04 https://www.bloomberg.com/news/articles/2026-12-04/middle-east-oil-recovery-suffers-setback-from-attacks-on-tankers
+  2 2026-12-06 https://www.bloomberg.com/news/videos/2026-12-06/weak-jobs-data-unlikely-to-deter-fed-rate-hike-video
+faults 0
+
+== Part 2: each Bloomberg link searched by hand on 2026-12-13, by its item's headline (bloomberg.com left out)
+The headline searched, then a free report of the same news among the results, with its date
+where the page or its address gives one. The search ran on 2026-12-13, not on the evening.
+- swiss-inflation-slowed-in-november-for-first-time-in-four-months (2026-12-02 #06 SMI)
+  "Swiss Inflation Slows for the First Time in Four Months"
+  free: https://www.swissinfo.ch/eng/swiss-inflation-slows-for-the-first-time-in-four-months/92472579 (the same story, same headline)
+- japan-s-katayama-says-will-take-bold-action-on-fx-if-necessary (2026-12-02 #09 USDJPY)
+  "Japan's Katayama Says Will Take Bold FX Action If Necessary"
+  free: https://khanlist.com/story/japans-katayama-says-will-take-bold-fx-action-if-necessary-d9da9ba5 (same headline);
+        https://www.japantimes.co.jp/business/2026/12/02/markets/yen-weak-july-intervention-risk/ (2026-12-02)
+- lockheed-martin-intends-to-build-new-missile-in-europe-video (2026-12-03 #09 ITA)
+  "Lockheed Martin Intends to Build New Missile in Europe"
+  free: https://www.marketscreener.com/news/lockheed-martin-intends-to-build-new-missile-in-europe-ce7851dddd8cf523 (same headline);
+        https://www.cnbc.com/2026/12/03/lockheed-martin-missile-patriots-defense.html (2026-12-03)
+- canada-employment-up-23-900-in-november-jobless-rate-falls (2026-12-04 #01 USDCAD)
+  "Canada Rate Hike Near Certain After Unemployment Rate Drops"
+  free: https://www.canadianmortgagetrends.com/2026/12/bank-of-canada-rate-hike-near-certain-after-unemployment-rate-drops/ (same headline)
+- bitcoin-slides-below-50-000-on-ai-driven-encryption-fears (2026-12-04 #04 BTC, #05 ETH)
+  "Bitcoin Drops Below $50,000 on AI-Driven Encryption Fears"
+  free: https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html (2026-12-04)
+- european-stocks-fall-as-openai-slowdown-hits-tech-sentiment (2026-12-04 #08 UKX, #09 SMI)
+  "FTSE 100 Hits Record as Defensive Market Extends Outperformance"
+  free: https://www.marketscreener.com/news/ftse-100-hits-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout-ce7851d2da89f323 (the same record, 2026-12-04)
+- nvidia-ceo-faces-bipartisan-scrutiny-over-china-video (2026-12-06 #03 ITA)
+  "Nvidia CEO Faces Bipartisan Scrutiny Over China"
+  in part: https://thehill.com/policy/technology/6258115-nvidia-ceo-senate-hearing-bipartisan/ (the senators'
+        bipartisan scrutiny; the video is one senator's interview, which no free result carried)
+Of the 7 links: 6 a free report of the same news found; 1 in part. Bar "no source a bloomberg.com
+link where the search finds the same news free elsewhere": missed, by at least 8 sources (6 links).
+
+== Part 3: the grades so far, python3 -I bb_grades.py docs/predicts/our-guesses.csv (2026-12-13)
+news-1: 110 guesses; came true 2, did not 3, ungraded 105
+news-2: 107 guesses; ungraded 107
+
+== bb_week_check.py
+"""Step 71.2: check the first week's judgements against the ledger and the saved feeds.
+
+Usage: python3 -I bb_week_check.py <our-guesses.csv> <bloomberg dir> <week1.csv>
+
+For each judged row: the ledger's news-2 guess of that evening at that place has that market; a
+"source" row's source is the item's link; a "reasoning" row's named words (parts split at " ... ")
+are in the guess's reasoning, word for word; and the item's link is in that evening's saved feeds.
+Prints only links and counts, never Bloomberg's text.
+"""
+
+import csv
+import math
+import sys
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
+
+
+def feed_links(folder: Path, day: str) -> set[str]:
+    out = set()
+    for feed in ("markets", "economics", "businessweek"):
+        path = folder / f"{day}-{feed}.rss"
+        if path.exists():
+            out |= {(i.findtext("link") or "").strip() for i in ET.parse(path).getroot().iter("item")}
+    return out
+
+
+def main() -> None:
+    ledger, folder, judged = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
+    rows = [r for r in csv.DictReader(open(judged, encoding="utf-8"))]
+    days = sorted({r["stated"] for r in rows})
+    guesses = [
+        g
+        for g in csv.DictReader(open(ledger, encoding="utf-8"))
+        if g["prompt"] == "news-2" and g["guesser"] == "news" and days[0] <= g["stated"] <= days[-1]
+    ]
+    by_day: dict[str, list[dict[str, str]]] = {}
+    for g in guesses:
+        by_day.setdefault(g["stated"], []).append(g)
+    faults = 0
+    if len(guesses) != len(rows):
+        print(f"FAULT: {len(guesses)} guesses in the ledger, {len(rows)} judged")
+        faults += 1
+    links = {d: feed_links(folder, d) for d in days}
+    bloomberg_sources = []
+    for r in rows:
+        g = by_day[r["stated"]][int(r["n"]) - 1]
+        where = f"{r['stated']} #{int(r['n']):02d} {r['market']}"
+        if g["market"] != r["market"]:
+            print(f"FAULT {where}: the ledger has {g['market']}")
+            faults += 1
+        if "bloomberg.com" in g["source"]:
+            bloomberg_sources.append((where, g["source"]))
+        if r["basis"] == "none":
+            continue
+        if r["item"] not in links[r["stated"]]:
+            print(f"FAULT {where}: item not in that evening's saved feeds")
+            faults += 1
+        if r["basis"] == "source" and g["source"] != r["item"]:
+            print(f"FAULT {where}: source is not the item")
+            faults += 1
+        if r["basis"] == "reasoning":
+            for part in r["named"].split(" ... "):
+                if part not in g["reasoning"]:
+                    print(f"FAULT {where}: '{part}' not in the reasoning")
+                    faults += 1
+        print(f"{where} | {r['basis']} | {r['item']}")
+    count = Counter(r["basis"] for r in rows)
+    based = count["source"] + count["reasoning"]
+    bar = math.ceil(len(rows) / 3)
+    print(f"\nevenings {len(days)}: {', '.join(days)}")
+    print(f"guesses {len(rows)}; on a Bloomberg item {based} (by source {count['source']}, "
+          f"by reasoning {count['reasoning']}); none {count['none']}")
+    print(f"bar: a third rounded up = {bar}; met {based >= bar}")
+    print(f"sources on bloomberg.com: {len(bloomberg_sources)}, distinct links "
+          f"{len({s for _, s in bloomberg_sources})}")
+    for where, s in bloomberg_sources:
+        print(f"  {where} {s}")
+    per_item = Counter((r["stated"], r["item"]) for r in rows if r["basis"] == "reasoning")
+    print("reasoning rows per item, two or more:")
+    for (day, item), n in sorted(per_item.items(), key=lambda kv: -kv[1]):
+        if n > 1:
+            print(f"  {n} {day} {item}")
+    print(f"faults {faults}")
+
+
+if __name__ == "__main__":
+    main()
+
+== bb_grades.py
+"""Step 71.2, part 3: each news guesser version's grades. Usage: python3 -I bb_grades.py <our-guesses.csv>"""
+import csv
+import sys
+from collections import Counter
+
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+for version in ("news-1", "news-2"):
+    mine = [r for r in rows if r["prompt"] == version]
+    grades = Counter(r["grade"] or "ungraded" for r in mine)
+    print(f"{version}: {len(mine)} guesses; " + ", ".join(f"{k} {v}" for k, v in sorted(grades.items())))
