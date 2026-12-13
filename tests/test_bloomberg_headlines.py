@@ -90,12 +90,14 @@ def test_the_news_prompt_holds_the_headlines_and_the_link_rule() -> None:
     # when the news guesser's prompt is built
     prompt = cli.news_prompt(date(2026, 12, 2), [], "", line)
 
-    # then it lists the headline before the open guesses, with the rule on paywalled links
+    # then it lists the headline before the open guesses, with the rule on paywalled links (step
+    # 101: a Bloomberg link is never kept, and the old leave to give one is gone)
     assert prompt.index(line) < prompt.index("Guesses still open:")
-    assert "a Bloomberg link only where none does" in prompt
+    assert "a bloomberg.com link is not kept" in prompt
+    assert "only where none does" not in prompt
 
 
-def test_the_news_guessers_rows_carry_news_2() -> None:
+def test_the_news_guessers_rows_carry_news_3() -> None:
     # given the version the evening's news guesser runs under
     # when a guess is kept under it
     rows, _ = cli.keep_guesses(
@@ -112,5 +114,5 @@ def test_the_news_guessers_rows_carry_news_2() -> None:
         datetime(2026, 12, 2, 16, 0, tzinfo=sources.NEW_YORK),
     )
 
-    # then it carries news-2
-    assert [r["prompt"] for r in rows] == ["news-2"]
+    # then it carries news-3 (step 101; news-2 from step 71 until then)
+    assert [r["prompt"] for r in rows] == ["news-3"]

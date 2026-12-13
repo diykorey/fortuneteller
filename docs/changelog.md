@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-13 | Step 101, step 1: the news guesser keeps no guess linking a paywalled bloomberg.com page, its guesses kept as `news-3`; each evening job's output kept on the laptop in `data/logs/` | [#671](https://github.com/diykorey/fortuneteller/pull/671) |
 | 2026-12-13 | Step 71, step 2: the first week of `news-2`: 44 of 52 guesses rest on an item of that evening's Bloomberg feeds (bar 18, met); 9 sources link Bloomberg, 8 where a search found a free report of the same news (bar 0, missed) | [#667](https://github.com/diykorey/fortuneteller/pull/667) |
 | 2026-12-13 | Step 76, step 2: the oil expert's guesses join the day's five on the front page, signed on the card and in History in nine languages; a fresh reader read the card right | [#666](https://github.com/diykorey/fortuneteller/pull/666) |
 | 2026-12-13 | Step 95: a country's stock market when it hosts the Olympics or the World Cup: no host's market did better or worse than its own usual over 23 to 27 votes or openings a span, as guessed; the Studies tab says so in nine languages | [#665](https://github.com/diykorey/fortuneteller/pull/665) |

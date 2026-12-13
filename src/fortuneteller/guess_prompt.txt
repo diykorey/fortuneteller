@@ -26,8 +26,10 @@ Bloomberg's headlines of the last 24 hours, newest first (time | feed | headline
 {headlines}
 
 Start from these headlines, then search the web as you need; a guess need not rest on them.
-Bloomberg's articles are paywalled for our readers: a guess's "source" is a free report of the
-same news wherever one exists, and a Bloomberg link only where none does.
+A guess's "source" must be a page our readers can open free. Bloomberg's articles are
+paywalled, and a guess whose source is a bloomberg.com link is not kept: give a free report of the
+same news instead (a wire service, the company's or the agency's own release, a newspaper without
+a paywall). If there is none, rest the guess on other news or leave it out.
 
 Guesses still open:
 {open}
