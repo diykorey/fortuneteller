@@ -753,6 +753,8 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Bloomberg's RSS feeds** — *added 2026-12-02* ([step 71](steps/bloomberg-headlines.md)):
   Bloomberg's free lists of its latest stories (Markets, Economics, Businessweek), each a headline,
   a short summary, a link and a time. The articles behind the links are paywalled.
+- **Paywalled** — *added 2026-12-13* ([step 101](steps/free-links.md)): a page that a reader
+  can open only by paying or signing in, as Bloomberg's articles are.
 - **ERS** (Economic Research Service) — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)):
   the US Department of Agriculture's research agency; it publishes the *Food Price Outlook*.
 - **Food Price Outlook** — *added 2026-12-03*: ERS's monthly forecasts of the change of food
