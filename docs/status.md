@@ -222,8 +222,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 - **Step 101: free links for the evening's guesses** ([the spec](steps/free-links.md)): the
   news guesser keeps no guess linking a paywalled bloomberg.com page; its guesses kept as
-  `news-3`. Asked 2026-12-13 by the owner, after step 71's first week. The spec in review; next,
-  step 1, the rule built.
+  `news-3`. Asked 2026-12-13 by the owner, after step 71's first week. Step 1 done 2026-12-13:
+  the rule built, and each evening job's output kept on the laptop (the owner's fold-in). Next:
+  step 2, the first five evenings counted.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. The spec in review; built by 2027-04-30.
