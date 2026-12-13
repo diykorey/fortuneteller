@@ -12,7 +12,7 @@ setup:
 
 # run the test suite
 test:
-    uv run pytest
+    uv run pytest -n auto
 
 # lint
 lint:
