@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-13: Free links for the evening's guesses, by the owner
+
+**What:** the news guesser never keeps a guess whose source is a bloomberg.com link. The prompt
+asks for a free report of the same news, and the code drops a guess that still links Bloomberg.
+Its guesses are kept as `news-3`. This was chosen over leaving the prompt as it was to keep step
+71's comparison clean. **Why:** step 71 found that 9 of the first week's 52 guesses linked a
+Bloomberg article that readers cannot open, and that for 8 of them a free report of the same news
+existed; `news-2` already has 107 guesses for the comparison. **Retires:** the prompt's leave to
+link Bloomberg "only where none does". **Where:** [step 101](steps/free-links.md).
+
 ## 2026-12-12: Hosting read on the host vote and the opening, by the owner
 
 **What:** step 95 reads a host's index after the host vote (the month, quarter and year) as well
