@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-13 | Step 76, step 2: the oil expert's guesses join the day's five on the front page, signed on the card and in History in nine languages; a fresh reader read the card right | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
 | 2026-12-13 | Step 95: a country's stock market when it hosts the Olympics or the World Cup: no host's market did better or worse than its own usual over 23 to 27 votes or openings a span, as guessed; the Studies tab says so in nine languages | [#665](https://github.com/diykorey/fortuneteller/pull/665) |
 | 2026-12-13 | CI runs the tests on all the runner's cores (pytest-xdist): the suite took about 26 minutes in one process; on 4 workers locally 10:54 against 24:31, all 1,537 passing | [#664](https://github.com/diykorey/fortuneteller/pull/664) |
 | 2026-12-13 | Step 95, step 2: `follows --event hosting`; no cell answers, as guessed; a holiday is no hole in a long span (gap over 10 days); the price reader drops Yahoo's repeated bar | [#662](https://github.com/diykorey/fortuneteller/pull/662) |
