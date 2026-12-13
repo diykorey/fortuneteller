@@ -25,6 +25,7 @@ dev = [
     "mypy",
     "pytest",
     "pytest-cov",
+    "pytest-xdist>=3.9.0",
 ]
 
 [tool.hatch.build.targets.wheel]
