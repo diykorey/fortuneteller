@@ -1,0 +1,112 @@
+# Free links for the evening's guesses
+
+> Step 101 of the [Roadmap](../roadmap.md). The owner's choice of 2026-12-13
+> ([why](../decisions.md#2026-12-13-free-links-for-the-evenings-guesses-by-the-owner)).
+> Terms are in the [Glossary](../glossary.md): *news guesser*, *our guess*, *paywalled*.
+
+## The goal
+
+**In plain words:** every guess on the page links news that a reader can open without paying.
+
+At the end, the news guesser never keeps a guess whose `source` is a bloomberg.com link. The
+prompt asks for a free report of the same news. A guess that still gives a Bloomberg link is
+dropped, and the evening's dropped ones are written down on the laptop so they can be counted.
+Its guesses are kept as prompt version `news-3`, apart from `news-2`'s.
+
+## The way to reach it
+
+- **Why.** [Step 71](bloomberg-headlines.md#results), step 2, found that 9 of the 52 guesses in
+  `news-2`'s first week linked a Bloomberg article, which readers cannot open without paying.
+  For 8 of the 9, a search for the headline found a free report of the same news. Over all 107
+  `news-2` guesses to 2026-12-13, 12 sources are bloomberg.com links. No other paywalled site
+  appears among those 107.
+- **What makes it hard.** The prompt already says to give a Bloomberg link "only where none
+  does" exist free, and the guesser broke that rule 9 times in 52. Wording alone is not
+  enough, so a rule in the code backs it.
+- **The prompt.** The Bloomberg lines are replaced by this rule: a guess's `source` must be a page
+  a reader can open free. A bloomberg.com link is never kept, so the guesser must find a free
+  report of the same news (a wire service, the company's or the agency's own release, a newspaper
+  without a paywall). If there is none, the guess rests on other news or is left out. This
+  retires the old line, "a Bloomberg link only where none does" exist free.
+- **The code.** The guess command (`fortuneteller guess`, run by the evening job at 14:00 New
+  York) checks each guess the model offers in `_why_not`, its list of reasons to drop one. A
+  guess whose `source` host is bloomberg.com or ends in ".bloomberg.com" is dropped with the
+  reason "a paywalled source". Other Bloomberg-named sites on their own domains, such as BNN
+  Bloomberg in Canada, are free and are not matched. The headlines stay in the prompt; only the
+  link changes.
+- **The record.** A guess dropped for any reason is printed on stderr today, and the job keeps no
+  log. From this step on, the guess command also appends one block per run to
+  `data/guesses/dropped-YYYY-MM-DD.txt`, named for New York's date. The block opens with a line
+  `run <time in UTC>`, then holds one line per dropped guess in the form it prints today,
+  `news: <market> to <end>: <reason>`, and closes with `news: N kept, M dropped`. The file stays
+  on this machine, as step 71's feeds do. It holds only our own guesses' words, so step 2's
+  evidence prints its lines in full, and the counts can be checked there.
+- **An evening** is one New York date's 14:00 draft, with every run of it on that date. The
+  first evening of `news-3` is the first such date after this merges.
+- **Kept apart:** `news-3` starts on that evening, in the guess ledger's
+  `prompt` column. Step 71's comparison of `news-1` and `news-2` is untouched: `news-2` already
+  has 107 guesses waiting for grades.
+
+## The rule, fixed before anything is measured
+
+Written 2026-12-13. Counted over `news-3`'s first five evenings. If an evening's draft does not
+run, the next evening that does run takes its place. An **offered** guess is one the model
+answered with, whether kept or dropped for any reason. `news-2`'s first five evenings kept 52.
+
+- **Bar 1, no Bloomberg link kept:** 0 kept `news-3` guesses have a bloomberg.com `source`. The
+  code makes this so, and the check shows that it ran on real evenings.
+- **Bar 2, the prompt did its part:** guesses dropped as "a paywalled source" are fewer than a
+  tenth of those offered. `news-2` linked Bloomberg in 12 of its 107 guesses, about 11 in 100.
+  Expected: met, with about 0 to 4 dropped of about 50 offered. If it is missed, Results gives the
+  counts, the rule stays, and asking the model a second time for a free link becomes a question
+  for the owner.
+- **Bar 3, guesses not lost:** the five evenings keep at least 40 guesses, against `news-2`'s
+  52. Expected: met.
+- **Bar 4, no other paywall:** no kept `news-3` source is on wsj.com, ft.com, nytimes.com,
+  economist.com, barrons.com or washingtonpost.com, the paywalled news sites best known for
+  markets. Expected: met. Any found is named in Results, and a later step would block it the
+  same way.
+- **Bar 5, the links work, by hand:** five kept `news-3` sources open with no paywall and no
+  sign-in. They are drawn by `random.Random(101).sample` from the sorted list of the five
+  evenings' kept sources. A page fails if its article's text is not shown without an account,
+  or if it does not carry the event the guess's reasoning names (the same company, country or
+  figure, and the same news). One failure misses the bar. Expected: met.
+
+## The steps
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | The rule built | These tests pass. A guess with a `source` on bloomberg.com, on www.bloomberg.com or on feeds.bloomberg.com is dropped as "a paywalled source". A guess on notbloomberg.com, or on example.com with "bloomberg" only in the path, is kept. The prompt holds the new rule, and the words "only where none does" are not in it. A kept guess carries `news-3`. Two runs on one date append two blocks, each opening with `run` and closing with `news: N kept, M dropped`. |
+| 2 | The first five evenings | Bars 1 to 5 each printed as met or missed with their counts, by the script in `free-links-step2.txt`. |
+
+## How you know it is right
+
+- **The host, not the text:** the test with "bloomberg" only in the link's path keeps the guess,
+  so the rule does not drop free reports that merely quote Bloomberg.
+- **Two counts that do not share code:** for each evening, step 2's script counts the kept
+  `news-3` rows in the ledger, which is read apart from the guess command, and the "kept"
+  numbers summed over that date's blocks in the `dropped-` file, which the guess command printed.
+  The two must agree. A bug in the guess command's own count shows up as a difference.
+- **Losing guesses shows:** Bar 3 fails if the guesser, unable to find free links, comes back
+  with far fewer guesses than before, even when Bar 2 is met.
+
+## What this step does not do
+
+- It does not change `news-1` or `news-2` rows already kept. Nor does it change the grounded or
+  oil guessers (the Glossary's *guesser*), whose prompts do not hold Bloomberg's headlines.
+- It does not block other paywalled sites. None appear in the 107 `news-2` sources; Bar 4 looks
+  for six of them, and a later one would be blocked the same way.
+- It does not ask the guesser a second time for a free link.
+
+## Technical details
+
+- **Code:** `src/fortuneteller/__main__.py`: `_why_not` gains the host check with
+  `urllib.parse.urlsplit`. `NEWS_PROMPT`, the version each kept news guess carries, becomes
+  `news-3`. The guess command appends its dropped lines and the line
+  "N kept, M dropped" to `data/guesses/dropped-<day>.txt`. `src/fortuneteller/guess_prompt.txt`, the news guesser's prompt: the link rule.
+- **Tests:** in `tests/test_our_guesses.py`, with `# given` / `# when` / `# then`.
+- **Evidence:** `free-links-step1.txt` and `free-links-step2.txt`, with their scripts.
+
+## Results
+
+Not yet measured.
