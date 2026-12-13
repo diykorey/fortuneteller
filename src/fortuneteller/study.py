@@ -32,6 +32,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from decimal import ROUND_HALF_UP, Decimal
 from datetime import UTC, date, datetime, time, timedelta
+from functools import partial
 from pathlib import Path
 from statistics import median, quantiles
 from typing import NamedTuple, cast
@@ -4911,4 +4912,182 @@ def follow_sports(
             kept, overlapped, holes, no_index, one_index, before = sport_keys(mine, closes)
             follow = follow_kept(kept, overlapped, holes, SPORTS_PLACEBO_SHIFT, weekday=True)
             cells.append((name, kind, SportCell(follow, no_index, one_index, before)))
+    return cells
+
+
+# Step 95 (docs/steps/hosting.md): a host vote and an opening, on the host's own index.
+HOSTING = "hosting.csv"
+HOST_BASE_CLOSES = 1260
+# A holiday closure is no hole in a span of a month or more; one of over ten days is (step 95,
+# amended 2026-12-13): the keys, the spans and the bases alike.
+HOST_GAP_DAYS = WEEKLY_GAP_DAYS
+HOST_SPANS = {
+    "chosen": {"month": 21, "quarter": 63, "year": 252},
+    "held": {"quarter before": 63, "year after": 252},
+}
+HOST_GAMES = ("Summer Olympics", "Winter Olympics", "World Cup")
+SHORT, OPEN, NO_INDEX = "short", "open", "no index"
+
+
+class HostEvent(NamedTuple):
+    day: date
+    games: str
+    country: str
+    kind: str
+
+    @property
+    def type(self) -> str:
+        """Summer Olympics, Winter Olympics or World Cup."""
+        return self.games.split(" ", 1)[1]
+
+
+def host_events(seed_dir: Path) -> list[HostEvent]:
+    """The seed's rows, oldest first."""
+    with (seed_dir / HOSTING).open(newline="", encoding="utf-8") as handle:
+        rows = [
+            HostEvent(date.fromisoformat(r["day"]), r["games"], r["country"], r["kind"])
+            for r in csv.DictReader(handle)
+        ]
+    return sorted(rows)
+
+
+class HostLine(NamedTuple):
+    """One event over one span: kept, left out, a hole, short of closes before it, open or no
+    index; a priced one's close before and end close, and a kept one's record entry."""
+
+    event: HostEvent
+    span: str
+    ticker: str | None
+    status: str
+    before: DailyClosingPrice | None = None
+    end: DailyClosingPrice | None = None
+    kept: Scandal | None = None
+
+
+def host_key(event: HostEvent, span: str, closes: Sequence[DailyClosingPrice], c: int) -> date:
+    """The day ``kept_keys`` keys ``event`` on: the day after a vote, so the first close on a day
+    after it; an opening's own day for the year after; for the quarter before, the close ``c`` - 1
+    before the last one before the opening (the index's first close when there are too few)."""
+    if event.kind == "chosen":
+        return event.day + timedelta(days=1)
+    if span == "year after":
+        return event.day
+    last = bisect_left(closes, event.day, key=lambda close: close.day) - 1
+    return closes[max(last - c + 1, 0)].day
+
+
+def host_lines(
+    events: Sequence[HostEvent],
+    closes: Mapping[str, Sequence[DailyClosingPrice]],
+    span: str,
+    c: int,
+) -> list[HostLine]:
+    """``events``, of one kind, over ``span`` of ``c`` closes on each host's index, walked as
+    ``kept_keys`` walks them per index; a kept one gets its base from the ``HOST_BASE_CLOSES``
+    closes before its key close. In the seed's order, by index."""
+    lines: list[HostLine] = []
+    by_ticker: dict[str, list[tuple[date, HostEvent]]] = {}
+    for e in events:
+        ticker = SPORT_INDEXES.get(e.country)
+        if ticker is None:
+            lines.append(HostLine(e, span, None, NO_INDEX))
+        else:
+            by_ticker.setdefault(ticker, []).append((host_key(e, span, closes[ticker], c), e))
+    for ticker, keyed in sorted(by_ticker.items()):
+        index = closes[ticker]
+        spans = span_moves(index, "pct", c, HOST_GAP_DAYS)
+        keyed.sort()
+        walk, reacted = kept_keys(
+            [(k, SCANDAL) for k, _ in keyed], index, spans, c, gap=HOST_GAP_DAYS
+        )
+        for (key, e), each in zip(keyed, walk, strict=True):
+            k = each.reaction
+            if k is None:
+                status = OPEN if key > index[-1].day else SHORT if key <= index[0].day else HOLE
+                lines.append(HostLine(e, span, ticker, status))
+                continue
+            before, end = (index[k - 1], index[k + c - 1]) if k + c <= len(index) else (None, None)
+            if each.open:
+                lines.append(HostLine(e, span, ticker, OPEN))
+            elif each.status == HOLE:
+                lines.append(HostLine(e, span, ticker, HOLE))
+            elif each.status == LEFT_OUT:
+                lines.append(HostLine(e, span, ticker, LEFT_OUT, before, end))
+            elif k < HOST_BASE_CLOSES:
+                lines.append(HostLine(e, span, ticker, SHORT, before, end))
+            elif (base := host_base(spans, index, k)) is None:
+                lines.append(HostLine(e, span, ticker, HOLE, before, end))
+            else:
+                kept = Scandal(index, spans, reacted, k, base)
+                lines.append(HostLine(e, span, ticker, KEPT, before, end, kept))
+    return lines
+
+
+def host_base(
+    spans: Mapping[date, Span], closes: Sequence[DailyClosingPrice], k: int
+) -> Base | None:
+    """``event_base`` over the ``HOST_BASE_CLOSES`` closes ending at the close before
+    ``closes[k]``, the span's first close."""
+    first, last = closes[k - HOST_BASE_CLOSES].day, closes[k - 1].day
+    return base_of([s.move for s in spans.values() if s.start >= first and s.end <= last])
+
+
+@dataclass(frozen=True)
+class HostCell:
+    """One kind and span's record, its lines, and the calendar years and games each of which,
+    left out alone, loses the answer."""
+
+    follow: Follow
+    lines: list[HostLine]
+    one_year: tuple[int, ...]
+    one_games: tuple[str, ...]
+
+    def count(self, status: str) -> int:
+        return sum(line.status == status for line in self.lines)
+
+
+def host_cell(lines: list[HostLine], c: int) -> HostCell:
+    """The record of ``lines``' kept events, the placebo ``c`` closes either way (part 1's 10
+    if longer), and, for an answer, each year's and each games' events left out in turn."""
+    kept = sorted(
+        (line for line in lines if line.kept is not None),
+        key=lambda line: line.kept.span.start if line.kept else date.min,
+    )
+    entries = [line.kept for line in kept if line.kept is not None]
+    holes = sum(line.status == HOLE for line in lines)
+    left_out = sum(line.status == LEFT_OUT for line in lines)
+    follow = follow_kept(entries, left_out, holes, max(PLACEBO_SHIFT, c))
+    years: tuple[int, ...] = ()
+    games: tuple[str, ...] = ()
+    if follow.answer in OUTCOMES:
+
+        def loses(keep: Callable[[HostEvent], bool]) -> bool:
+            rest = [line.kept for line in kept if line.kept is not None and keep(line.event)]
+            outcomes = [s.outcome for s in rest]
+            return rates_answer(outcomes, [s.base for s in rest])[0] != follow.answer
+
+        every_year = sorted({line.event.day.year for line in kept})
+        years = tuple(y for y in every_year if loses(partial(_not_year, y)))
+        games = tuple(g for g in HOST_GAMES if loses(partial(_not_games, g)))
+    return HostCell(follow, lines, years, games)
+
+
+def _not_year(year: int, event: HostEvent) -> bool:
+    return event.day.year != year
+
+
+def _not_games(games: str, event: HostEvent) -> bool:
+    return event.type != games
+
+
+def follow_hosting(
+    events: Sequence[HostEvent], closes: Mapping[str, Sequence[DailyClosingPrice]]
+) -> list[tuple[str, str, HostCell]]:
+    """Each kind and span's record, each event on its host's own index against that index's own
+    spans of the length in the five years before."""
+    cells = []
+    for kind, spans in HOST_SPANS.items():
+        mine = [e for e in events if e.kind == kind]
+        for span, c in spans.items():
+            cells.append((kind, span, host_cell(host_lines(mine, closes, span, c), c)))
     return cells

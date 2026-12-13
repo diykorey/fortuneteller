@@ -127,6 +127,25 @@ def test_two_bars_on_one_date_are_rejected() -> None:
         parse_daily_bars(payload)
 
 
+def test_a_repeated_bar_with_the_same_close_is_dropped() -> None:
+    # given 2022-09-13's bar sent again later that day with the same close, as Yahoo sent
+    # ^AXJO's and ^NZ50's of 2026-12-11
+    def repeat(chart: dict[str, Any]) -> None:
+        result = chart["result"][0]
+        quote = result["indicators"]["quote"][0]
+        result["timestamp"][1] = result["timestamp"][2] - 3600
+        quote["close"][1] = quote["close"][2]
+
+    payload = _payload(GSPC_2022, repeat)
+
+    # when the bars are parsed
+    closes = parse_daily_bars(payload)
+
+    # then the day is kept once, with that close
+    assert [c.day for c in closes].count(date(2022, 9, 13)) == 1
+    assert {c.day: c.price for c in closes}[date(2022, 9, 13)] == pytest.approx(3932.69)
+
+
 def test_todays_unfinished_bar_is_dropped() -> None:
     # given the S&P 500 bars up to 2022-09-14, parsed while 2022-09-14 is still trading
     payload = GSPC_2022.read_bytes()
