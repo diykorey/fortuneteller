@@ -17,9 +17,10 @@ At the end, the charts that `day_charts` draws meet the checks of a data-visuali
 - **Why.** The owner asked for better charts on 2026-12-13. An audit of the 2026-12-12 page
   (Stats tab, light and dark, 390 and 1280 px wide) against a published chart method found
   these, each with its number:
-  1. **Axis text** is 14 px in a drawing 480 units wide. On a 390 px phone the drawing is about
-     358 px wide, so the text shows at about 10 px. Step 97 exempted these labels from its 15 px
-     floor ([page restyle](page-restyle.md)); they are still hard to read.
+  1. **Axis text** is 14 px in the page's stylesheet (step 97 recorded 13), in a drawing 480
+     units wide. On a 390 px phone the drawing is about 358 px wide, so the text shows at about
+     10 px. Step 97 exempted these labels from its 15 px floor ([page restyle](page-restyle.md));
+     they are still hard to read.
   2. **The grey "still waiting" bars** stand at 1.47:1 against the white page, and at 2.21:1
      against the dark one. A chart mark needs 3:1 to be seen.
   3. **The orange "did not"** is 2.88:1 against white, under 3:1.
@@ -27,20 +28,40 @@ At the end, the charts that `day_charts` draws meet the checks of a data-visuali
      and red; the charts show them in blue and orange.
   5. **The first chart is mostly grey.** 213 of the 218 news guesses are still open, so the
      bars show how many were made each day, and the results are slivers at the bottom.
-  6. **The second chart** draws a line through two points. The day's dot sits at 50% while the
-     running line ends near 40%, and the first point has no date.
+  6. **The second chart** draws a line through two points, with the first point undated. (Its
+     dot for each day and its running line are different shares by design,
+     [step 79's day by day](day-by-day.md); that is not a fault.)
+- **Words used here.** A *kind* is a kind of prediction, one of the five the Stats tab's
+  switch shows (quick guesses from the news, guesses checked against the past, long-run
+  forecasts, food prices, report-day calls), not a kind of event. An *outcome known* is a
+  prediction of that kind graded *came true* or *did not*; void ones are not counted. The
+  *ground* is the page's background colour (`--bg`: #ffffff in light, #191919 in dark), and the
+  *ink* its text colour (`--ink`). The *count tiles* are the four numbers above each kind's
+  charts (in all, still open, came true, did not).
+- **Where the charts come from.** `day_section` and `day_charts` in `__main__.py` draw them as
+  SVG; `fortuneteller scoreboard` writes them into the predictions page (since 2026-12-13,
+  [#672](https://github.com/diykorey/fortuneteller/pull/672)).
 - **What makes it hard.** SVG text scales with the drawing, so a size that reads on a phone is
-  too big on a desktop. The drawing is narrowed to fit a phone's width, and capped on a desktop
-  so it does not grow past what reads well.
+  too big on a desktop. The plan: a drawing 360 units wide, its text 16 units, shown at most
+  480 px wide. That gives about 15.9 px on a 390 px phone and about 21 px on a desktop.
   Waiting predictions are a neutral fact, not a third result. Making their grey strong enough to
   see would make the volume louder still. So they become an outline, which shows the count
-  without filling the chart.
+  without filling the chart, its line 1.5 units wide.
   Red and green are the pair a colour-blind reader confuses most, so the tiles take the charts'
   blue and orange as a small key beside each label, and their digits stay in the page's ink.
-- **The method.** The colour checks are computed, not judged: the colour checker
-  (`validate_palette.js`, from the data-visualisation method used for the audit) prints PASS,
-  WARN or FAIL for lightness, colour strength, separation under simulated colour blindness, and
-  contrast against the page.
+- **The method.** The colour checks are computed, not judged. The colour checker
+  (`validate_palette.js`, from the data-visualisation method used for the audit; run as
+  `node validate_palette.js "<came true>,<did not>" --mode light --surface "#ffffff"`, and with
+  `--mode dark --surface "#191919"`) prints PASS, WARN or FAIL for each of five checks:
+  - lightness, OKLCH L within 0.43 to 0.78 in light and 0.48 to 0.70 in dark;
+  - colour strength, OKLCH C of 0.10 or more, below which a colour reads as grey;
+  - separation under simulated red-green colour blindness, OKLab ΔE ×100 of 8 or more;
+  - separation in normal vision, 15 or more;
+  - contrast against the ground, 3:1 or more (a WARN below).
+
+  Its output is printed in full in the evidence. Today's values: light #257de0 and #f47230;
+  dark #338ced and #e76624. The audit's run gave a contrast WARN for the light orange (2.88:1)
+  and PASS on everything else for these two.
 
 ## The rule, fixed before anything is built
 
@@ -55,17 +76,25 @@ languages.
   dark ground.
 - **Bar 3, waiting:** waiting predictions are drawn as an outline, its line at 3:1 or more
   against the ground in both themes, and the legend's key is drawn the same way.
+- **Bar 3b, results seen:** in the first chart, every day's *came true* and *did not* parts are
+  filled from the baseline, under the waiting outline. Each part that is not zero is drawn at
+  least 3 px tall at 390 px, measured in Chrome. A day with 1 result among 30 waiting still shows
+  it.
 - **Bar 4, one pair:** the count tiles' *came true* and *did not* carry a key in the charts'
-  two colours. Their digits are in the page's ink, at 7:1 or more, step 97's text bar.
+  two colours, which Bar 2 holds at 3:1 or more. Their digits are in the page's ink, at 7:1 or
+  more, step 97's text bar.
 - **Bar 5, the second chart:** with fewer than 30 outcomes known for a kind, the chart is not
   drawn. In its place one sentence says so and points to the table. From 30, the chart is drawn
-  with its first and last dates labelled.
-- **Bar 6, nothing lost:** every number the charts showed is still in their tables, and the
-  page's existing tests pass.
+  with its first and last dates labelled. 30 is the page's own floor: each kind's tiles already
+  say "Too early to tell: N checked, 30 needed". On 2026-12-13 every kind is under 30 (the news
+  guesses have 5), so every kind shows the sentence until it has 30.
+- **Bar 6, nothing lost:** for the same ledger, a script reads every table row under the charts
+  before and after the change, and the two lists are equal. The page's existing tests pass, and
+  any test that named the old green and red is changed and listed in the evidence.
 - **Bar 7, the owner:** the four screenshots (light and dark, 390 and 1280 px) are approved by
-  the owner.
-- **Expected outcome:** all seven met. Bar 2 may take one change of the orange in light, to a
-  darker step of the same hue.
+  the owner, who either approves or names what to change. A change goes back to step 1.
+- **Expected outcome:** all met. Bar 2 may take one change of the orange in light, to a darker
+  step of the same hue; dark is expected to pass as it stands.
 - **Public words:** the one new sentence (Bar 5) goes to a reader with no finance background,
   its English is printed in full for the owner's approval, and it is then written natively in
   the eight other languages, as every page string is.
@@ -74,7 +103,7 @@ languages.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The fixes built | Bars 1 to 6, each printed as met or missed by the scripts in `chart-fixes-step1.txt`: the checker's output for Bar 2; the contrast numbers for Bars 3 and 4; Chrome's measured smallest text for Bar 1, for each width, theme and language; the test run for Bars 5 and 6. |
+| 1 | The fixes built | Bars 1 to 6, each printed as met or missed by the scripts in `chart-fixes-step1.txt`: the checker's output for Bar 2; the contrast numbers for Bars 3 and 4; Chrome's measured smallest chart text (SVG text only; the legend is HTML at the page's 15 px) for Bar 1, for each width, theme and language; the smallest result part for Bar 3b; the before-and-after table rows and the test run for Bars 5 and 6. |
 | 2 | The owner's look | The four screenshots shown, and the owner's answer recorded for Bar 7. |
 
 ## How you know it is right
