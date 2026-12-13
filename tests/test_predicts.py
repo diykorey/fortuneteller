@@ -582,6 +582,7 @@ STUDIES = {
     "softs": "Orange juice and sugar after the news",
     "layoffs": "Unemployment after layoff news",
     "sports": "Stock markets after a national team wins or loses",
+    "hosting": "Stock markets in countries that host the Olympics or the World Cup",
     "depumptoday": "German pump prices today",
     "depump": "German pump prices after OPEC+",
     "ofgem": "The UK's energy price cap",
@@ -633,9 +634,10 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
     everything, us, uk, japan = page("all"), page("us"), page("uk"), page("japan")
     germany, china, world = page("germany"), page("china"), page("world")
 
-    # then All has the eleven, the US its eight, Germany its pump prices, the UK the cap and its
-    # basket, the sports study every country region, Japan and China with them, World markets none and
-    # says so; no Today holds one; and no sideways scroll
+    # then All has the twelve, the US its nine, Germany its pump prices, the UK the cap and its
+    # basket, the sports study every country region, the hosting study every host's region, Japan
+    # and China with them, World markets none and says so; no Today holds one; and no sideways
+    # scroll
     assert all(_shown(everything, s) for s in STUDIES)
     assert [s for s in STUDIES if _shown(us, s)] == [
         "sayings",
@@ -645,18 +647,25 @@ def test_the_studies_tab_holds_the_five_sections_under_their_regions(
         "softs",
         "layoffs",
         "sports",
+        "hosting",
         "basket",
     ]
-    assert [s for s in STUDIES if _shown(uk, s)] == ["sports", "ofgem", "basket"]
-    assert [s for s in STUDIES if _shown(germany, s)] == ["sports", "depumptoday", "depump"]
+    assert [s for s in STUDIES if _shown(uk, s)] == ["sports", "hosting", "ofgem", "basket"]
+    assert [s for s in STUDIES if _shown(germany, s)] == [
+        "sports",
+        "hosting",
+        "depumptoday",
+        "depump",
+    ]
     pump = _text(germany, 'id="depumptoday"', 'id="depump"')
     assert "€1.75" in pump
     assert all(p in pump for p in ("Berlin", "Hamburg", "Munich", "Cologne", "Frankfurt"))
     assert all('data-fits="true"' in dom for dom in (everything, germany))
-    assert [s for s in STUDIES if _shown(japan, s)] == ["sports"]
-    assert [s for s in STUDIES if _shown(china, s)] == ["sports"]
-    for region in ("euro", "canada", "switzerland"):
-        assert [s for s in STUDIES if _shown(page(region), s)] == ["sports"]
+    assert [s for s in STUDIES if _shown(japan, s)] == ["sports", "hosting"]
+    assert [s for s in STUDIES if _shown(china, s)] == ["sports", "hosting"]
+    for region in ("euro", "canada"):
+        assert [s for s in STUDIES if _shown(page(region), s)] == ["sports", "hosting"]
+    assert [s for s in STUDIES if _shown(page("switzerland"), s)] == ["sports"]
     assert 'data-display="none"' in japan and 'data-display="none"' in china
     assert not any(_shown(world, s) for s in STUDIES)
     assert "No studies for World markets yet." in _text(world, 'id="studies"', 'id="stats"')

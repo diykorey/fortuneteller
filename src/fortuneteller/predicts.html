@@ -340,6 +340,11 @@ ol#predictions, ol.cards { gap: 28px; }
       <p class="hint" data-t="study.sports.hint"></p>
       <ul class="said" data-t-html="study.sports.said"></ul>
     </section>
+    <section id="hosting" class="basket" hidden>
+      <h2 data-t="study.hosting.title"></h2>
+      <p class="hint" data-t="study.hosting.hint"></p>
+      <ul class="said" data-t-html="study.hosting.said"></ul>
+    </section>
     <section id="depumptoday" class="basket" hidden>
       <h2 data-t="study.depumptoday.title"></h2>
       <p class="hint" data-t="study.depumptoday.hint"></p>
@@ -903,7 +908,8 @@ const build = (p, tag) => {
     const name = say('region.' + state.region);
     drawToday(front, name);
     const shown = [drawSayings(state.region), drawMortgage(state.region), drawGermanyPump(state.region),
-      drawSports(state.region), drawGermanyPumpToday(state.region),
+      drawSports(state.region), drawHosting(state.region),
+      drawGermanyPumpToday(state.region),
       drawOfgem(state.region),
       drawBasket(state.region)].some(Boolean);
     const none = document.getElementById('nostudies');
@@ -1113,6 +1119,14 @@ const build = (p, tag) => {
   function drawSports(region) {
     const shown = SPORTS.includes(region);
     document.getElementById('sports').hidden = !shown;
+    return shown;
+  }
+  // Step 95, stock markets of the countries chosen to host the Olympics or the World Cup: under
+  // All and the regions of the hosts it measures.
+  const HOSTING = ['all', 'us', 'euro', 'uk', 'germany', 'canada', 'china', 'japan'];
+  function drawHosting(region) {
+    const shown = HOSTING.includes(region);
+    document.getElementById('hosting').hidden = !shown;
     return shown;
   }
   // Step 91, German pump prices after OPEC+: under Germany and All.
