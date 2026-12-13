@@ -1,5 +1,7 @@
 """Step 66, day by day (docs/steps/day-by-day.md): each kind counted by the day made and decided."""
 
+import json
+import re
 from html import escape
 
 import fortuneteller.__main__ as cli
@@ -59,7 +61,43 @@ def test_the_section_has_a_switch_button_and_charts_per_kind() -> None:
     # when the section is written
     html = cli.day_section(kinds)
 
-    # then each kind has a button and two charts, and the point's counts are on hover
-    assert html.count("<button") == 2 and html.count("<svg") == 4
-    tip = '{"day": "2026-11-30", "right": 1, "decided": 1, "so_far": 1, "total": 1}'
-    assert f"data-t='chart.dot_tip' data-t-args='{escape(tip)}'" in html
+    # then each kind has a button and its first chart; with 1 known, the second is a sentence
+    assert html.count("<button") == 2 and html.count("<svg") == 2
+    assert html.count("data-t-html='chart.few_table'") == 2
+    assert f"data-t-html-args='{escape(json.dumps({'n': 1}))}'" in html
+
+
+def test_the_second_chart_is_drawn_from_30_known_with_its_first_and_last_day_named() -> None:
+    # given 29 decided rows over two days, then one more on a third day (step 102)
+    rows = [_row("2026-11-23", "2026-11-30", "came true") for _ in range(20)]
+    rows += [_row("2026-11-24", "2026-12-01", "did not") for _ in range(9)]
+    more = [*rows, _row("2026-11-25", "2026-12-02", "came true")]
+
+    # when the charts are drawn for each
+    few, enough = cli.day_charts("news", rows), cli.day_charts("news", more)
+
+    # then 29 draw only the first chart and the sentence, and 30 draw both, naming 11-30 and 12-02
+    assert few.count("<svg") == 1 and "chart.few_table" in few
+    assert enough.count("<svg") == 2 and "chart.few_table" not in enough
+    second = enough[enough.rindex("<svg") :]
+    assert ">11-30</text>" in second and ">12-02</text>" in second
+    assert few.count("<tr><td>2026-1") == enough.count("<tr><td>2026-1") - 2
+
+
+def test_one_result_among_many_waiting_still_shows_and_waiting_is_an_outline() -> None:
+    # given a day with 1 came true and 200 still waiting (step 102)
+    rows = [_row("2026-11-23", "2026-11-30", "came true")]
+    rows += [_row("2026-11-23", "2026-12-30", "") for _ in range(200)]
+
+    # when its first chart is drawn
+    html = cli.day_charts("news", rows)
+
+    # then the result's part is at least 3.5 units tall, on the baseline, under the waiting part
+    shown = re.search(
+        r"<rect class='true' x='[\d.]+' y='([\d.]+)' width='[\d.]+' height='([\d.]+)'", html
+    )
+    wait = re.search(r"<rect class='wait' x='[\d.]+' y='([\d.]+)'", html)
+    assert shown and wait
+    assert float(shown.group(2)) >= 3.5
+    assert float(wait.group(1)) < float(shown.group(1))
+    assert float(shown.group(1)) + float(shown.group(2)) == 210 - 32 - 1

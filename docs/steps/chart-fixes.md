@@ -66,7 +66,10 @@ At the end, the charts that `day_charts` draws meet the checks of a data-visuali
 ## The rule, fixed before anything is built
 
 Written 2026-12-13. The page measured is the one `fortuneteller scoreboard` writes, with the
-ledger as of the build. It is checked in light and dark, at 390 and 1280 px, in all nine
+ledger as of the build. *Amended 2026-12-14:* `fortuneteller scoreboard` fetches food prices from
+outside sources and did not finish in 15 minutes, so the page measured is the published 2026-12-12
+page with its charts drawn again by the code under test from the committed ledgers (`cf-build.py`
+in the evidence). The charts are the same either way; only the fetch is skipped. It is checked in light and dark, at 390 and 1280 px, in all nine
 languages.
 
 - **Bar 1, text:** every text in the *Day by day* charts shows at 15 px or more, measured in
@@ -88,6 +91,9 @@ languages.
   with its first and last dates labelled. 30 is the page's own floor: each kind's tiles already
   say "Too early to tell: N checked, 30 needed". On 2026-12-13 every kind is under 30 (the news
   guesses have 5), so every kind shows the sentence until it has 30.
+  *Amended 2026-12-14, by the owner:* a kind with no outcome known keeps step 66's line, "none known
+  yet"; the sentence is for 1 to 29. "Only 0 of these predictions" told the reader nothing the line
+  did not.
 - **Bar 6, nothing lost:** for the same ledger, a script reads every table row under the charts
   before and after the change, and the two lists are equal. The page's existing tests pass, and
   any test that named the old green and red is changed and listed in the evidence.
@@ -136,4 +142,59 @@ languages.
 
 ## Results
 
-Not yet measured.
+### Step 1, 2026-12-14: the fixes built
+
+**In plain words:** on a phone the charts' smallest text is now about 15 px, up from the audit's
+estimate of 10. The results show as small blue and orange marks at the foot of each day's bar,
+with a grey outline above them for the waiting. No kind has 30 outcomes known yet, so no second
+chart is drawn: three kinds show the new sentence, and the two with none known keep "none known
+yet".
+
+The page is the 2026-12-12 build with its charts drawn again by this branch. Every number comes from
+`chart-fixes-step1.txt`, which prints each part with its command.
+
+- **Bar 1, met.** The smallest chart text is 15.24 px at 390 px and 21.33 px at 1280 px, alike in
+  both themes and all nine languages; the legends' and notes' HTML text is 16 px (Part 2,
+  `cf-measure.py`). The drawing shows 343 px wide on the phone, not the 358 px the plan assumed, so
+  the text is 15.24 px, not the planned 15.9. No second chart is drawn on this page; it uses the
+  same drawing width and text class, so its text is the same size, but that is not measured.
+- **Bar 2, met.** The checker passes all five checks, with no WARN, for came true #257de0 and did
+  not #e0661f in light, and #338ced and #e76624 in dark. The light orange is one step darker than
+  the audit's #f47230, as expected; dark is unchanged (Part 1, `cf-colours.sh`).
+- **Bar 3, met.** The waiting outline is #868b94 in light at 3.42:1 and #7d8390 in dark at
+  4.62:1 (Part 1). Its line is 1.5 units wide and the legend's key a 1.5 px border in the same
+  colour (Part 6, `cf-styles.sh`).
+- **Bar 3b, met.** The smallest result part at 390 px is 3.33 px tall (Part 2). The test
+  `test_one_result_among_many_waiting_still_shows_and_waiting_is_an_outline` draws 1 result among
+  200 waiting and checks that it sits on the baseline, under the waiting outline (Part 5).
+- **Bar 4, met.** The tiles' *came true* and *did not* carry a 3 px top line in `--true` and
+  `--false`, the charts' blue and orange, in place of the green and red digits; the digits are in
+  `--ink` (Part 6), at 18.73:1 in light and 14.35:1 in dark (Part 1). A swatch before the label was tried first, and dropped: it pushed
+  *Came true* onto two lines at 390 px.
+- **Bar 5, met.** Outcomes known by kind are news 5, grounded 1, long-run 0, food 0, report-day 10
+  (Part 4). The three with 1 to 29 show the sentence; the two with 0 keep step 66's "none known
+  yet", as amended above. `test_the_second_chart_is_drawn_from_30_known_with_its_first_and_last_day_named` draws 29
+  (the sentence) and 30 (the chart, 11-30 and 12-02 named).
+- **Bar 6, met.** The 54 table rows under the charts are equal before and after (Part 3). One
+  existing test changed: `test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll` now
+  counts 2 charts where it counted 4, the second charts being sentences under 30; no test named the
+  old green and red (Part 6). The page's tests: 352 passed (Part 5).
+- **The sentence**, approved by the owner on 2026-12-13 and amended by the owner on 2026-12-14
+  from "these guesses" to "these predictions", because three of the five kinds are not guesses:
+  "**By the day we learned whether it came true:** no chart yet. Only 5 of these predictions have
+  a result so far, too few for a fair picture; this chart appears once 30 do. Press “Show the
+  numbers in a table” just below to see those 5." It was read by two readers with no finance
+  background before approval.
+- **Not checked by a bar:** with the drawing at most 480 px wide, the desktop chart is smaller than
+  before, 600 px (Part 6).
+- **Expected outcome:** held. Bars 1 to 6 met, with the one darker orange in light that it allowed.
+
+The screenshots for Bar 7: `chart-fixes-step1-light-390.png`, `-dark-390.png`, `-light-1280.png`,
+`-dark-1280.png`.
+
+### Step 2, 2026-12-14: the owner's look
+
+- **Bar 7, met.** The owner approved the four screenshots on 2026-12-14, with no change.
+
+**Verdict:** all bars met, as expected. The *Day by day* charts read on a phone, in both themes and
+by a colour-blind reader, and the second chart waits for 30 outcomes known.

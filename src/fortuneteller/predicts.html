@@ -32,7 +32,7 @@ try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept ===
   --text: #2a2a2a; --muted: #4d4d4d; --accent: #1a4a80; --accent-soft: #f5f5f5; --guess: #4d4d4d;
   --guess-soft: transparent; --hunch: #f5f5f5; --chip: #f5f5f5; --up: #0a5c2b; --up-soft: #f5f5f5;
   --down: #a3201f; --down-soft: #f5f5f5; --shadow: none;
-  --true: #257de0; --false: #f47230; --wait: #d1d5db; --share: #6a4ce2;
+  --true: #257de0; --false: #e0661f; --wait: #868b94; --share: #6a4ce2;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -40,7 +40,7 @@ try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept ===
     --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
     --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
     --down: #ff9c90; --down-soft: #262626; --shadow: none;
-    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+    --true: #338ced; --false: #e76624; --wait: #7d8390; --share: #9887ef;
   }
 }
 :root[data-theme="dark"] {
@@ -48,7 +48,7 @@ try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept ===
     --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
     --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
     --down: #ff9c90; --down-soft: #262626; --shadow: none;
-    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+    --true: #338ced; --false: #e76624; --wait: #7d8390; --share: #9887ef;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -167,7 +167,7 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
 .counts div { background: var(--chip); border-radius: 10px; padding: 8px 6px; text-align: center; }
 .counts b { display: block; font-size: 24px; line-height: 1.1; color: var(--ink); }
 .counts span { font-size: 13px; color: var(--muted); }
-.counts .right b { color: var(--up); } .counts .wrong b { color: var(--down); }
+.counts .right b, .counts .wrong b { color: var(--ink); }
 .verdict { font-weight: 700; color: var(--ink) !important; }
 #charts .switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
 #charts .switch button { font-family: inherit; font-size: 15px; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 44px; }
@@ -177,10 +177,10 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
 #charts .meta { display: block; margin: 4px 0; }
 #charts p { font-size: 15px; color: var(--text); }
 #charts section.kind h3 { margin: 18px 0 2px; font-size: 18px; }
-#charts svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 4px 0 8px; overflow: visible; }
+#charts svg { width: 100%; max-width: 480px; height: auto; display: block; margin: 4px 0 8px; overflow: visible; }
 #charts svg .grid { stroke: var(--line); stroke-width: 1; }
-#charts svg .tick { fill: var(--muted); font-size: 14px; }
-#charts svg .true { fill: var(--true); } #charts svg .false { fill: var(--false); } #charts svg .wait { fill: var(--wait); }
+#charts svg .tick { fill: var(--muted); font-size: 16px; }
+#charts svg .true { fill: var(--true); } #charts svg .false { fill: var(--false); } #charts svg .wait { fill: none; stroke: var(--wait); stroke-width: 1.5; }
 #charts svg .so-far { fill: none; stroke: var(--share); stroke-width: 2; }
 #charts svg .day { fill: var(--card); stroke: var(--share); stroke-width: 2; }
 #charts .legend { font-size: 14px; color: var(--muted); margin: 4px 0; }
@@ -196,7 +196,7 @@ ol.thread .entry::before { content: ''; position: absolute; left: -26px; top: 16
 #charts details summary { color: var(--accent); font-weight: 700; cursor: pointer; min-height: 40px; display: flex; align-items: center; }
 #charts .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
 #charts .key:first-child { margin-left: 0; }
-#charts .key.true { background: var(--true); } #charts .key.false { background: var(--false); } #charts .key.wait { background: var(--wait); }
+#charts .key.true { background: var(--true); } #charts .key.false { background: var(--false); } #charts .key.wait { background: none; border: 1.5px solid var(--wait); }
 #charts .key.dot { border: 2px solid var(--share); border-radius: 50%; background: var(--card); }
 #charts .key.line { height: 2px; vertical-align: 4px; background: var(--share); border-radius: 0; }
 .grade.wrong { background: var(--down-soft); color: var(--down); }
@@ -231,6 +231,7 @@ h2.part, #charts h2, section.basket h2 { font-weight: 700; font-size: 26px; bord
 #charts p, #charts .legend, #charts .meta, #charts table, #depumptoday th { font-size: 16px; }
 .counts span, .mark, #charts svg + .legend { font-size: 15px; }
 .counts div { background: none; border-top: 1px solid var(--line); border-radius: 0; }
+.counts div.right { box-shadow: 0 -3px 0 var(--true); } .counts div.wrong { box-shadow: 0 -3px 0 var(--false); }
 .grade, .grade.right, .grade.wrong { background: none; border-radius: 0; padding: 0; }
 .kindcard, details.day, section.basket li, .empty { border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; }
 details.day > summary, section.basket li { padding-left: 0; padding-right: 32px; }
