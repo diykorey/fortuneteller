@@ -227,7 +227,7 @@
   "chart.share_so_far": "累计猜中率",
   "chart.percent": "{v}%",
   "chart.dot_tip": "{day}：当日揭晓 {decided} 条，猜中 {right} 条；累计揭晓 {total} 条，猜中 {so_far} 条",
-  "chart.few": "目前核对过的预测还很少，所以图表内容不多。",
+  "chart.few_table": "<b>按得知结果的日期：</b>暂无图表。这类预测目前只有 {n, plural, other {# 条}}有了结果，太少，还不足以说明问题；满 30 条后才会显示此图。点击下方的“查看数据表”即可查看这 {n, plural, other {# 条}}。",
   "chart.of": "{right}/{total}",
   "chart.known": "揭晓日期",
   "chart.right_day": "当日猜中",

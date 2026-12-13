@@ -136,4 +136,43 @@ languages.
 
 ## Results
 
-Not yet measured.
+### Step 1, 2026-12-14: the fixes built
+
+**In plain words:** on a phone the charts' smallest text is now about 15 px, up from the audit's
+estimate of 10. The results show as small blue and orange marks at the foot of each day's bar,
+under a grey outline for the waiting. No kind has 30 outcomes known yet, so the second chart is a
+sentence for now.
+
+The page is the 2026-12-12 build with its charts drawn again by this branch. Every number comes from
+`chart-fixes-step1.txt`, which prints each part with its command.
+
+- **Bar 1, met.** The smallest chart text is 15.24 px at 390 px and 21.33 px at 1280 px, alike in
+  both themes and all nine languages. The drawing shows 343 px wide on the phone (Part 2,
+  `cf-measure.py`).
+- **Bar 2, met.** The checker passes all five checks, with no WARN, for came true #257de0 and did
+  not #e0661f in light, and #338ced and #e76624 in dark. The light orange is one step darker than
+  the audit's #f47230, as expected; dark is unchanged (Part 1, `cf-colours.sh`).
+- **Bar 3, met.** The waiting outline is #868b94 in light at 3.42:1 and #7d8390 in dark at
+  4.62:1, its line 1.5 units wide; the legend's key is drawn the same way (Part 1).
+- **Bar 3b, met.** The smallest result part at 390 px is 3.33 px tall (Part 2). The test
+  `test_one_result_among_many_waiting_still_shows_and_waiting_is_an_outline` draws 1 result among
+  200 waiting.
+- **Bar 4, met.** The tiles' *came true* and *did not* carry a 3 px top line in the charts' blue
+  and orange, in place of the green and red digits. The digits are in the ink, at 18.73:1 in light
+  and 14.35:1 in dark (Part 1). A swatch before the label was tried first, and dropped: it pushed
+  *Came true* onto two lines at 390 px.
+- **Bar 5, met.** Outcomes known by kind are news 5, grounded 1, long-run 0, food 0, report-day 10
+  (Part 4). Every kind with 1 to 29 shows the sentence; a kind with 0 keeps step 66's "none known
+  yet". `test_the_second_chart_is_drawn_from_30_known_with_its_first_and_last_day_named` draws 29
+  (the sentence) and 30 (the chart, 11-30 and 12-02 named).
+- **Bar 6, met.** The 54 table rows under the charts are equal before and after (Part 3). One test
+  changed: `test_stats_shows_each_kinds_counts_apart_without_a_sideways_scroll` now counts 2 charts
+  where it counted 4, the second charts being sentences under 30. No test named the old green and
+  red. Part 5 is the run of the page's tests.
+- **The sentence** names "these predictions", not the approved "these guesses". Three of the five
+  kinds are not guesses; the owner is asked in the pull request.
+- **Not checked by a bar:** with the drawing at most 480 px wide, the desktop chart is smaller than
+  before (600 px).
+
+The screenshots for Bar 7: `chart-fixes-step1-light-390.png`, `-dark-390.png`, `-light-1280.png`,
+`-dark-1280.png`.
