@@ -95,21 +95,25 @@ rests on and the words of its reasoning that name it. The check is in
   - the item is in that evening's saved feeds;
   - a `source` row's source is the item's link;
   - a reasoning row's words are in the guess's reasoning, word for word.
-- **The limit the rule names, seen:** 10 of the 35 by reasoning rest on an item about the US
-  jobs report of 2026-12-04, the week's widest news, most naming it in passing. Without them it is 34 of 52, still over 18.
-- **The second part, missed: 9 sources are bloomberg.com links, 7 distinct.** A search for each
-  found a free report of the same news, such as swissinfo.ch for Swiss inflation and cbc.ca for
-  Canada's jobs (part 2). Two of the seven matched in part only, as part 2 says: the Lockheed
-  video's own words were not compared, and the free report of the Nvidia hearing does not name
-  the senator the video does.
+- **The limit the rule names, seen:** 10 of the 35 by reasoning rest on one of three items about
+  the US jobs report of 2026-12-04, the week's widest news (part 1 counts the rows per item: 2, 6
+  and 2). Without them it is 34 of 52, still over 18. A match is by words: it shows that a guess
+  names an item's event, not that the guess started from it.
+- **The second part, missed: 9 sources are bloomberg.com links, 7 distinct.** Each item's
+  headline was searched on 2026-12-13 (part 2). For 6 of the 7 links, covering 8 sources, the
+  search found a free report of the same news, four under the same headline, such as
+  swissinfo.ch for Swiss inflation. The seventh, a video interview with one senator about
+  Nvidia's chief, matched only in part: free reports cover the hearing, not the interview. The
+  search ran days later, so a free report may not have been up on the evening; the dated ones
+  in part 2 were.
 - **The prompt is not changed here,** as the rule says. Rewording the link rule would be a step
   of its own.
 - **Graded so far** (part 3): `news-2` none of 107; `news-1` 5 of 110 (2 came true, 3 did not).
   Step 3 waits for 30 graded in each.
-- **What it means in plain words:** in its first week the evening's guesser mostly started from
-  Bloomberg's headlines: 44 of 52 guesses named a story from that evening's feeds. But 9 times it
-  gave a Bloomberg link that readers cannot open. A free report of the same news could have been
-  linked each time.
+- **What it means in plain words:** in its first week, 44 of the evening guesser's 52 guesses
+  named a story from that evening's Bloomberg headlines, 10 of them the same jobs report. But 9
+  times it gave a Bloomberg link, which readers cannot open without paying. For 8 of those 9 a
+  free report of the same news turned up when searched a week later.
 
 **Step 1, 2026-12-02: done; the headlines are in the prompt, one line per item of the 24 hours.**
 Everything below is in [`bloomberg-headlines-step1.txt`](bloomberg-headlines-step1.txt), with
