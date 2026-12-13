@@ -131,3 +131,32 @@ day,market,symbol,move,link,model
 2026-12-09,Melrose Industries shares,,closes up 22% on a takeover bid,https://mlq.ai/news/melrose-closes-up-22-on-bid-nexans-down-20-as-europe-gains-before-fed/,claude-opus-5-5
 2026-12-09,Nexans shares,,"plunge more than 20%, the steepest fall in the SBF 120",https://www.ideal-investisseur.fr/en/stock-news/nexans-shares-plunge-more-than-20-and-post-the-steepest-decline-in-the-sbf-120/31347.html,claude-opus-5-5
 2026-12-09,Coinbase,COIN,crypto stocks propelled higher as bitcoin retakes $50K,https://seekingalpha.com/news/4680835-bitcoin-retakes-50k-ether-rebounds-propelling-crypto-stocks-higher?feed_item_type=news,claude-opus-5-5
+2026-12-10,S&P 500,SPY / ES,"down 2.9% (""tumble"")",https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/,claude-opus-5-5
+2026-12-10,Nasdaq Composite,COMP,"down about 3% (""tank"")",https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-10-dow-sp-500-nasdaq-cpi-report-jensen-huang-135446470.html,claude-opus-5-5
+2026-12-10,Dow Jones Industrial Average,,"down 1,586.58 points (3.13%), worst day since early November",https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html,claude-opus-5-5
+2026-12-10,VIX volatility index,VIX,spike to a two-week high,https://www.roic.ai/news/vix-spikes-to-two-week-high-as-ai-fears-and-inflation-jitters-ignite-1-trillion-selloff-12-10-2026,claude-opus-5-5
+2026-12-10,US Dollar Index,DXY,up 1.1% to 105.76; other reports call it the biggest one-day gain since May 2025,https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-10,claude-opus-5-5
+2026-12-10,euro against the US dollar,EURUSD,"down 1.25% to 1.0758, lowest since April 2025",https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-10,claude-opus-5-5
+2026-12-10,gold,GC / XAU,"down 3.91% (""plunges nearly 4%"")",https://www.kitco.com/news/article/2026-12-10/gold-plunges-nearly-4-silver-drops-8-amid-fed-fears-and-equity-selloff,claude-opus-5-5
+2026-12-10,silver,,"down 7.98% (""drops 8%"")",https://www.kitco.com/news/article/2026-12-10/gold-plunges-nearly-4-silver-drops-8-amid-fed-fears-and-equity-selloff,claude-opus-5-5
+2026-12-10,S&P/TSX Composite,TSX,"down 833.59 points (2.34%) (""tumbles"")",https://thelibraryestate.com/canada-markets-closing-report-tsx-tumbles-834-points-as-gold-and-materials-lead-a-broad-rout-dec-10-2026/,claude-opus-5-5
+2026-12-10,Bitcoin,BTC,"down about 6%, back below $50,000",https://www.fool.com/coverage/stock-market-today/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-below-usd50-000-as-sticky-inflation-and-quantum-computing-fears-rattle-crypto/,claude-opus-5-5
+2026-12-10,Coinbase shares,COIN,down 6.5%,https://www.alertachart.com/news/2026-12-10-large-us-stocks-fall-95bcf0,claude-opus-5-5
+2026-12-10,Birkenstock shares,,down about 23% to a record low,https://qz.com/birkenstock-stock-record-low-2027-forecast-121026,claude-opus-5-5
+2026-12-10,Caterpillar shares,,down 7.77%,https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/,claude-opus-5-5
+2026-12-10,Hindustan Aeronautics (HAL) shares,,up as much as 4.7% to a 52-week high,https://upstox.com/news/market-news/stocks/hal-eternal-coforge-nykaa-20-stocks-in-nifty-500-hit-52-week-high-on-december-10/article-204826/,claude-opus-5-5
+2026-12-10,Eternal shares,,up as much as 1.9% to a record high,https://upstox.com/news/market-news/stocks/hal-eternal-coforge-nykaa-20-stocks-in-nifty-500-hit-52-week-high-on-december-10/article-204826/,claude-opus-5-5
+2026-12-11,Brent crude oil,BRN,"down 6% to $84.77, lowest since August",https://thelibraryestate.com/futures-options-market-report-oil-settles-about-6-lower-lowest-since-august-as-iran-war-vote-and-israel-leadership-change-strip-out-the-risk-premium-dec-11-2026/,claude-opus-5-5
+2026-12-11,WTI crude oil,,tumbled 6.06% to $76.95,https://ceoeconomy.com/article/markets-wrap-2026-12-11,claude-opus-5-5
+2026-12-11,Taiex (Taiwan),,"plunged 2,066 points (5.31%), 6th-largest daily point loss",https://focustaiwan.tw/business/202612110012,claude-opus-5-5
+2026-12-11,KOSPI (South Korea),,"plunged 5.36% to 5,064.32",https://en.sedaily.com/market/2026/12/11/kospi-plunges-5-percent-to-5060-as-foreigners-dump-25,claude-opus-5-5
+2026-12-11,SK hynix,,down 8.12%,https://en.sedaily.com/market/2026/12/11/kospi-plunges-5-percent-to-5060-as-foreigners-dump-25,claude-opus-5-5
+2026-12-11,Samsung Electronics,,down 5.89%,https://en.sedaily.com/market/2026/12/11/kospi-plunges-5-percent-to-5060-as-foreigners-dump-25,claude-opus-5-5
+2026-12-11,Nikkei 225,NKY,"down 2,249 points (3.7%)",https://longbridge.com/en/news/308455054,claude-opus-5-5
+2026-12-11,S&P 500,SPY / ES,down 2.91% in Thursday's (Dec 10) selloff,https://www.nasdaq.com/articles/stock-market-news-dec-11-2026,claude-opus-5-5
+2026-12-11,VIX,VIX,up about 26.5% to 26.23 on Thursday (Dec 10),https://www.nasdaq.com/articles/stock-market-news-dec-11-2026,claude-opus-5-5
+2026-12-11,Bitcoin,BTC,down 7% in Thursday's (Dec 10) selloff,https://www.kitco.com/opinion/2026-12-11/bitcoin-drops-7-ether-holds-better-thursdays-selloff,claude-opus-5-5
+2026-12-11,Philippine peso,,record intraday low of 64.25 per dollar,https://tribune.net.ph/2026/12/11/peso-wilts-to-6425-as-external-gap-widens,claude-opus-5-5
+2026-12-11,Broadcom,,jumped nearly 9%,https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/,claude-opus-5-5
+2026-12-11,GameStop,,"down as much as 14%, biggest tumble in four months",https://www.bloomberg.com/news/articles/2026-12-11/gamestop-shares-plummet-on-plans-to-offer-600-million-shares,claude-opus-5-5
+2026-12-11,United Airlines,,jumped almost 11%,https://stockanalysis.com/news/airlines-rally-energy-stocks-fall-oil-four-month-low/,claude-opus-5-5
