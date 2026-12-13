@@ -61,7 +61,7 @@ answered with, whether kept or dropped for any reason. `news-2`'s first five eve
   code makes this so, and the check shows that it ran on real evenings.
 - **Bar 2, the prompt did its part:** guesses dropped as "a paywalled source" are fewer than a
   tenth of those offered. `news-2` linked Bloomberg in 12 of its 107 guesses, about 11 in 100.
-  Expected: met, with about 0 to 4 dropped of about 50 offered. If it is missed, Results gives the
+  Expected: met, with about 0 to 5 dropped of about 50 to 60 offered. If it is missed, Results gives the
   counts, the rule stays, and asking the model a second time for a free link becomes a question
   for the owner.
 - **Bar 3, guesses not lost:** the five evenings keep at least 40 guesses, against `news-2`'s
@@ -116,19 +116,29 @@ answered with, whether kept or dropped for any reason. `news-2`'s first five eve
 
 ## Results
 
-**Step 1, 2026-12-13: done; the rule is built.** The tests are in
-[`free-links-step1.txt`](free-links-step1.txt), printed by the `uv run pytest -v` line at its top:
-28 passed.
+Step 2, the first five evenings, and Bars 1 to 5 are not measured yet.
 
-- **Dropped:** a guess linking bloomberg.com, www.bloomberg.com, feeds.bloomberg.com, or the same
-  host in capitals, as "a paywalled source".
-- **Kept:** a guess linking notbloomberg.com, BNN Bloomberg's bnnbloomberg.ca, or a free page
+**Step 1, 2026-12-13: done; the rule is built.** The tests are in
+[`free-links-step1.txt`](free-links-step1.txt): 28 passed. The command at its top runs the three
+test files with `-p no:randomly` and a `-k` filter by name. The filter picks this step's new tests,
+the table of drop reasons it extends, and the two step 71 tests it changes. Each bullet below names
+the test whose assertions show it.
+
+- **Dropped** (`test_each_check_refuses_its_case`, four of its cases): a guess linking
+  bloomberg.com, www.bloomberg.com, feeds.bloomberg.com, or the same host in capitals, as "a
+  paywalled source".
+- **Kept** (`test_a_free_link_that_only_names_bloomberg_is_kept`): a guess linking notbloomberg.com, BNN Bloomberg's bnnbloomberg.ca, or a free page
   with "bloomberg" only in its path or its query.
-- **The prompt:** it holds the new rule, and "only where none does" is gone. A kept guess carries
-  `news-3`.
-- **The log:** two draft runs on one date leave two `run draft` blocks in that date's log, with
-  the guess command's dropped and kept lines.
-- **What it means in plain words:** from the next evening, no guess on the page links a Bloomberg
-  article. The evening job also keeps what it printed on the laptop, so a run can be read
-  afterwards. Step 2 counts the first five evenings.
+- **The prompt** (`test_the_news_prompt_holds_the_headlines_and_the_link_rule`): it holds the new
+  rule, and "only where none does" is gone. A kept guess carries `news-3`
+  (`test_the_news_guessers_rows_carry_news_3`).
+- **The log** (`test_each_draft_run_is_kept_in_the_laptop_s_log_one_block_a_run`): in a test
+  run of the real job script, with stand-ins for the commands it calls, two draft runs on one
+  date leave two `run draft` blocks in that date's log, with the guess command's dropped and kept
+  lines.
+- **What it means in plain words:** once this is merged, the news guesser can no longer keep a
+  new guess that links a Bloomberg article. Guesses kept before stay as they are. The other
+  guessers are not given Bloomberg's headlines and are not changed. The evening job will also keep
+  what it printed on the laptop, so a run can be read afterwards. Step 2 counts the first five
+  evenings.
 
