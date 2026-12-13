@@ -12,9 +12,13 @@ main_checkout=${FT_MAIN_CHECKOUT:?the checkout whose database and cache the job 
 job_tree=${FT_JOB_TREE:?the worktree the job works in}
 day=$(TZ=America/New_York date +%F)
 out=$(mktemp)
-# Everything goes to $out, the issue's body if the run fails; the journal gets it at the end.
+# Everything goes to $out, the issue's body if the run fails; the journal gets it at the end,
+# and so does the laptop's log, data/logs/<step>-<day>.log in the main checkout, one block a run
+# (step 101, docs/steps/free-links.md): this laptop keeps no user journal.
 exec 3>&1 >>"$out" 2>&1
-trap 'cat "$out" >&3; rm -f "$out"' EXIT
+printf 'run %s %s\n' "$step" "$(date -u +%FT%TZ)"
+trap 'mkdir -p "$main_checkout/data/logs" && cat "$out" >>"$main_checkout/data/logs/$step-$day.log"
+cat "$out" >&3; rm -f "$out"' EXIT
 
 case $step in
     live) title="Release-day job failed on $day" ;;
