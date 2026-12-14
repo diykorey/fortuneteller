@@ -1,0 +1,29 @@
+Step 96, row 4d: the reviews in nine languages. Evidence.
+No native speaker read the eight languages.
+
+1. The run: uv run fortuneteller languages --reviews --save data/logs/4d, on origin/main eb41a2b's
+   ledger with 4d's code (the main checkout's data/logs/, not committed). Its output:
+   languages: reviews, 20 reviews, 20 calls, 3.2 minutes, 0 held
+   Its calls, in order (data/logs/4d/reviews.calls.json):
+   points 1, read en 1, write es, write it, write uk, write fr, write de, write nl, write zh-Hans, write ja, read es, read nl, read de, read it, read fr, read ja, read uk, read zh-Hans, rewrite zh-Hans, read again zh-Hans
+   One round: Chinese, rewritten once and passing.
+
+2. The nine readers: uv run python scripts/write_catalogs.py reviewreaders OUT en fr de it es nl
+   zh-Hans ja uk, 9 calls, each language's reviews as the stats sub-page shows them (review_text):
+   reviews en: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews fr: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews de: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews it: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews es: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews nl: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews zh-Hans: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews ja: 20 reviews, 0 in English, 20 of 20 as the English
+   reviews uk: 20 reviews, 0 in English, 20 of 20 as the English
+
+3. The tests: uv run pytest tests/test_languages.py: 56 passed, among them the planted review test
+   (a wrong number in German, a lost grade in French, flipped reasons in Spanish, an extra line in
+   Japanese, each held in its language only), the review shown in English when its English
+   changed, and the hash test over docs/predicts/reviews.json.
+
+4. The evening: the first draft after the merge that writes a new review, read from its log in
+   data/logs/; recorded when it comes (within 7 evenings, else not measured).
