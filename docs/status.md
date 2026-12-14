@@ -258,8 +258,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   14:00 job, done 2026-12-14: on its first two evenings the file was in the front pull request
   within 10.3 and 11.5 minutes, before 18:00 New York; 7 guesses held back against one expected, the nine
   readers missed (all eight dropped "our confidence is low" on four cards of 2026-12-13, which
-  part 2 passes), the calls and rounds not measured (the output was not kept). Next: part 2's
-  confidence rule, in a dated amendment, then 4c, the past guesses.
+  part 2 passes), the calls and rounds not measured (the output was not kept). The confidence
+  rule changed 2026-12-14: the writers had been told to state none; a translation now states the
+  confidence its English states, and part 2 holds it to that. Judged on the first full evening
+  after it merges. Next: 4c, the past guesses.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
