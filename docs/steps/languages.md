@@ -1021,3 +1021,45 @@ cannot be judged: the job's output on these two evenings was not kept, as the lo
   cannot be read.
 - **Not measured, by the owner's choice:** see the amendment of 2026-12-14 after these results.
 - 18 calls for the nine readers (`scripts/write_catalogs.py guessreaders`), nine an evening.
+
+### Row 4c, the past guesses (2026-12-14)
+
+**In plain words:** every guess made from 2026-11-22 to 2026-12-13, 395 in all, now has its text
+in the eight other languages where it passed the checks, and the language chips are shown. Each
+day stayed within the calls and the minutes. More guesses were held back than expected: 42 as
+first run, 35 in the files after 2026-11-22 and 2026-11-26 were run again under the from-day
+amendment, against at most 30. Most (26 of the 35) are held in every language because their
+English failed: the ledger's first two rows are headlines with no dates, and numbers or dates the
+English reader read otherwise. A held guess shows in English, marked. The nine readers found no
+translation with a different market, direction or label. They found 6 to 8 cards a language with
+a different confidence, all one way: the translation says "low" where the readers' English reader
+found no confidence. On those cards the English only hints at it ("close to a coin toss"); the
+run's English reader read that as low, so the writers were told to state it, and did. Seven
+languages are within their bar; Chinese misses it by one card. A model call that fails ends the
+whole day's run: nine days were run again after the account's usage limit, and 2026-12-13 twice.
+No native speaker read the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Calls, at most 36 a day | Met: 20 to 36; 638 in all over the 23 finished runs | `uv run fortuneteller languages --day D --save data/logs/4c/D`; [evidence](languages-step4c.txt) section 2 |
+| Minutes, under 30 a day | Met: 1.1 to 11.1 | same |
+| The hash test over all 21 files | Passes, with the amendment's change for the two rows with no reasoning | `uv run pytest tests/test_languages.py`; evidence section 6 |
+| Readers: at most 1 card in 50 a language with a different confidence | **Missed in Chinese:** 8 of 366 (bar 7.3). Met in the others: French, Italian, Spanish, Dutch, Japanese and Ukrainian 6, German 7, of 366 to 369 | `uv run python scripts/write_catalogs.py guessreaders OUT D <lang>…`; evidence section 5 |
+| Readers: at most 1 in 50 with a different market, direction or label | Met: 0 in every language | same |
+| The width check with the chips shown | Passes | `uv run pytest tests/test_predicts.py`; evidence section 6 |
+| Expected: about 22 held, at most 30 | **Missed:** 42 as first run, 35 in the final files (26 in all eight) | `python -I held4c.py`; evidence section 3 |
+| Expected: no day with over a quarter held | **Missed:** 2026-11-22 5 of 12 and 2026-11-26 9 of 17 as first run; in the final files 2026-12-07, 1 of 3 | same |
+| Expected: 0 to 3 confidence differences a language | **Missed:** 6 to 8 | evidence section 5 |
+| Expected: 0 to 2 other differences | Met: 0 | same |
+| Expected: rounds missing on at least 15 of 21 days | As expected: a round on 20 of 21 days | evidence section 7 |
+
+- **Expected outcome:** missed on the held guesses and the confidence differences; met on the
+  calls, minutes and other differences.
+- **The re-runs** (by the owner, after the from-day amendment): 2026-11-22 from 5 held to 3 (the
+  two headline rows and COIN, a market not in the readers' list), 2026-11-26 from 9 to 4.
+- **The confidence differences** come from two readings of one English, not from the writers:
+  the run's English reader sets the sheet's confidence, and the readers bar's English reader,
+  another call, read the same hints as none. A further gap, not a fix made here.
+- **A failed call ends the day's run;** retrying a failed call once is a change for a later step.
+- 827 calls: 638 for the runs that finished, 189 for the readers, and those of the runs that
+  failed, not saved.
