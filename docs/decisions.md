@@ -11,6 +11,19 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-14: Step 96's row 4c split, the written days redone, by the owner
+
+**What:** row 4c writes every past ledger day in the eight languages and then shows the language
+chips; the reviews written at grading move to a new row 4d. The four days written before the
+confidence rule changed (2026-12-05, 2026-12-10, 2026-12-12, 2026-12-13) are written again. The
+chips stay hidden until 4c is done, though a visitor's browser language already picks the page's.
+This was chosen over keeping the four days as written, over one bigger 4c with the reviews, and
+over showing the chips now. **Why:** before 4c only 157 of 395 guesses have their texts, so most
+History cards would show in English, marked; the four days dropped "our confidence is low" under
+the old prompt; the reviews are not guesses and need their own check and a step in the score job.
+**Retires:** the reviews in 4c. **Where:** [step 96](steps/languages.md), the amendment of
+2026-12-14 before 4c's runs.
+
 ## 2026-12-13: The Stats charts fixed, by the owner
 
 **What:** step 102 fixes what an audit of the Stats tab's *Day by day* charts failed: axis text
