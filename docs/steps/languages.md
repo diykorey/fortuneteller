@@ -853,3 +853,44 @@ speaker read the eight.
   check`).
 - **The Chinese reader's one miss:** the card's last sentences say a fall is somewhat more likely
   than the base rate, read as a low confidence (evidence section 4, the saved card).
+
+### Row 4b, the evening job (2026-12-14)
+
+**In plain words:** the evening job now writes the day's guesses in the eight other languages and
+puts the file in the front page's pull request. On its first two evenings, 2026-12-12 and
+2026-12-13, it did so within about 10 and 11 minutes, hours before the 18:00 New York merge, and
+the page published those files. It held back more guesses than expected: 3 of 59 and 4 of 68, 7
+in all against at most one. The nine readers missed on both evenings, and the second evening's
+miss is a fault of the check. On 2026-12-13, four English cards end with "our confidence is low"
+and all eight translations leave that out, so a reader in any other language sees a firm guess.
+Part 2 passes a text whose confidence reads as none, by the rule as written, so nothing held them.
+On 2026-12-12 the German made one guess firmer ("fest", firmly) and the Chinese read one as medium
+against low. The calls, the rounds and each held text's reason cannot be judged: the job's output
+on these two evenings was not kept, as the logs in `data/logs/` began a day later (step 101).
+No native speaker read the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| The two evenings | 2026-12-12 (59 guesses) and 2026-12-13 (68), the first two after 4b's merge (#654, 2026-12-12 10:26Z) | `gh pr view 654 --json mergedAt`; [evidence](languages-step4b.txt) section 1 |
+| End to end, 2026-12-12 | **Not measured in full:** the file committed in the front pull request [#660](https://github.com/diykorey/fortuneteller/pull/660) at 14:36 New York and published unchanged; `systemctl --user show` was not read that evening, and the next morning shows only the latest run | `git log -- docs/predicts/langs/2026-12-12.json`; evidence section 2 |
+| End to end, 2026-12-13 | Met: start 14:00:42 New York, status 0; the file committed in [#670](https://github.com/diykorey/fortuneteller/pull/670) at 14:34 New York and published unchanged | `systemctl --user show fortuneteller-draft.service -p ExecMainStartTimestamp,ExecMainExitTimestamp,ExecMainStatus`; evidence section 2 |
+| Minutes, under 30 | Met: at most 10.3 and 11.5, from the guesses' merge (#659, #668) to the file's commit | `gh pr view N --json mergedAt`; `git log`; evidence section 2 |
+| File committed before 18:00 New York | Met: 14:36 and 14:34 | same |
+| Calls, at most 36 an evening | **Not measured:** the call log went to the unit's output, not kept | evidence section 4 |
+| Part 1, the planted tests and the hash test | Pass: 41 passed, the hash test over both evenings' files | `uv run pytest tests/test_languages.py`; evidence section 6 |
+| The nine readers | **Missed on both evenings.** 2026-12-12: German 57 of 59 (UNG twice, "high" against none), Chinese 58 of 59 (XLE, medium against low), the other six all 59. 2026-12-13: all eight 64 of 68, the same four cards (gold twice, coffee, XLE), each read with no confidence against the English's low | `uv run python scripts/write_catalogs.py guessreaders OUT DAY <lang>…`; evidence section 5 |
+| Expected: at most one guess held back over the two | **Missed:** 7. 2026-12-12: GBPUSD in all eight, NKY and XLE in Japanese; 2026-12-13: BTC and SPY / ES in all eight, ETH and EURUSD in Japanese. Their reasons are not known | `python -I held.py docs/predicts/langs/<day>.json`; evidence section 3 |
+| Expected: the round bar missed | **Not measured:** as the calls | evidence section 4 |
+
+- **Expected outcome:** missed; the job, the minutes and the 18:00 bar held, the guesses held back
+  did not, and the calls and rounds were not measured.
+- **The dropped confidence:** the writers' sheet carries it (its `hedge`, from the ledger's
+  `confidence`), and part 2 passes a text whose reader finds `none` or the sheet's
+  (`guess_form_bad`), as the amendment before 4a's code set it. So a translation that leaves out
+  "our confidence is low" passes. The English of these cards states it, in the `langs/` file as in
+  the ledger (evidence section 5). Changing the rule, so that a text must state the sheet's
+  confidence where the sheet has one, is a change to part 2 made after seeing these results. It
+  needs its own dated amendment before 4c.
+- **Not measured, by the owner's choice (2026-12-14):** these two evenings stand as measured, the
+  calls and rounds not judged; they are not re-run on later evenings.
+- 18 calls for the nine readers (`scripts/write_catalogs.py guessreaders`), nine an evening.
