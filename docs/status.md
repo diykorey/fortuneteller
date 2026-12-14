@@ -392,11 +392,13 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   round. The two release days since 2026-11-06 were missed or late; the causes and fixes are in
   [Decisions](decisions.md) (2026-11-10, 2026-11-11) and PRs #280 and #290.
 
+- **Step 103: found online** ([the spec](steps/found-online.md)): every page saying what it is
+  before its script runs, the predictions page at its own address in each language, the
+  translations linked, a sitemap and `llms.txt`, all held by a test. Asked 2026-12-14 by the
+  owner. The spec in review.
+
 ## Next
 
-Step 103, found online: an audit of how search engines and AI tools find the predictions page,
-and the fixes, after step 96's translations are all in place
-([why](decisions.md#2026-12-14-found-online-by-search-and-ai-answers-after-the-languages-by-the-owner)).
 The remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
