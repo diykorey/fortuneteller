@@ -390,6 +390,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
+Step 103, found online: an audit of how search engines and AI tools find the predictions page,
+and the fixes, after step 96's translations are all in place
+([why](decisions.md#2026-12-14-found-online-by-search-and-ai-answers-after-the-languages-by-the-owner)).
 The remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
 Germany's shop price from Open Prices, its place not yet set
