@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-14 | Step 96, row 4d: the reviews written at grading in nine languages on the stats sub-page, and the evening draft writing each new one; 20 reviews in 20 calls, none held, the readers matching on all | [#683](https://github.com/diykorey/fortuneteller/pull/683) |
 | 2026-12-14 | Step 96, row 4c: the 395 guesses of 2026-11-22 to 2026-12-13 in nine languages, and the language chips shown. Each day within its calls and minutes; 35 guesses held back, shown in English, marked (at most 30 expected); a guess's from-day now read from its English, which a holiday had broken | [#681](https://github.com/diykorey/fortuneteller/pull/681) |
 | 2026-12-14 | Google Search Console's verification file on the site, to see the searches that lead to it; Umami stays the only visitor counter, by the owner | [#678](https://github.com/diykorey/fortuneteller/pull/678) |
 | 2026-12-14 | Step 96: a guess's confidence follows its English. The writers had been told to state no confidence, so on 2026-12-13 all eight languages dropped "our confidence is low" on four cards; they are now asked for the confidence the English states, and part 2 fails a translation that drops or adds one | [#677](https://github.com/diykorey/fortuneteller/pull/677) |

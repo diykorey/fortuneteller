@@ -10,6 +10,7 @@ then checked (part 1 by code, part 3 by two fresh readers). Usage:
   write_catalogs.py basketform OUT LANG...   row 3c's part 2, on the food basket's lines
   write_catalogs.py basketreaders OUT LANG... row 3c's nine readers, on the lines as rendered
   write_catalogs.py guessreaders OUT DAY LANG... row 4a's nine readers, on History's cards
+  write_catalogs.py reviewreaders OUT LANG... row 4d's nine readers, on the reviews as shown
 Every model answer is saved in OUT; nothing is written into the repository. Row 2a: with
 OUT/keys.json (a list of keys), only those keys are sheeted, written and read, and each
 language's file in OUT is its catalog in the repository with them merged in."""
@@ -833,6 +834,60 @@ def guessreaders(out: Path, day: str, langs: list[str]) -> None:
             print("   ", b)
 
 
+REVIEW_READ = """Below are short reviews from a {name} web page about market guesses, each looking
+back at a guess after it was graded. From each text alone, fill a form in English: "market", its
+code from the list below; "grade", "came true" if the review says the guess came true, else "did
+not"; "reasons", "held" if it says the guess's reasoning held, "partly" if only in part, "did not"
+if it did not, or "none" if it does not say. Answer with one JSON object and nothing else:
+{{"id": {{"market": "...", "grade": "...", "reasons": "..."}}, ...}}.
+
+The markets, by code:
+{markets}
+
+{reviews}
+"""
+
+
+def reviewreaders(out: Path, langs: list[str]) -> None:
+    """Row 4d's nine readers: each language's reviews as the stats sub-page shows them, read by a
+    fresh reader, the eight matched with the English on market, grade and reasons; a review shown
+    in English, marked, is left out of its language's count."""
+    predicts = Path(__file__).parent.parent / "docs" / "predicts"
+    rows = [r for r in cli._read_rows(predicts / "our-guesses.csv") if r.get("review")]
+    reviews = json.loads((predicts / "reviews.json").read_text())
+    forms = {}
+    for lang in ["en", *[x for x in langs if x != "en"]]:
+        name = NAMES.get(lang, ("English", "English"))[0]
+        shown = [cli.review_text(lang, r, reviews) for r in rows]
+        listed = "\n\n".join(f"{i}: {text}" for i, (text, _) in enumerate(shown))
+        prompt = REVIEW_READ.format(name=name, markets=cli.market_list(), reviews=listed)
+        form = answer_json(cli._run_model(prompt, web=False))
+        forms[lang] = form
+
+        def seen(f: object) -> list[str]:
+            f = f if isinstance(f, dict) else {}
+            market = str(f.get("market", "")).strip()
+            codes = [line.split(": ")[0] for line in cli.market_list().splitlines()]
+            market = next((c for c in codes if c.split(" / ")[0] == market), market)
+            return [market, *(str(f.get(k, "")).strip().lower() for k in ("grade", "reasons"))]
+
+        bad = []
+        english = [i for i, (_, marked) in enumerate(shown) if marked]
+        if lang != "en":
+            for i in range(len(shown)):
+                if i not in english and seen(form.get(str(i))) != seen(forms["en"].get(str(i))):
+                    bad.append(f"{i}: {seen(form.get(str(i)))} not {seen(forms['en'].get(str(i)))}")
+        (out / f"reviews.readers-{lang}.json").write_text(
+            json.dumps({"shown": shown, "form": form, "bad": bad}, ensure_ascii=False, indent=1)
+        )
+        own = len(shown) - len(english) if lang != "en" else len(shown)
+        print(
+            f"reviews {lang}: {len(shown)} reviews, {len(english)} in English, {own - len(bad)} of {own} as the English"
+        )
+        for b in bad:
+            print("   ", b)
+
+
 def _country(market: str) -> str:
     for code, prefix in (
         ("uk", "UK: "),
@@ -863,6 +918,9 @@ def main() -> None:
         return
     if step in ("basketform", "basketreaders"):
         basketform(step, out, sys.argv[3:])
+        return
+    if step == "reviewreaders":
+        reviewreaders(out, sys.argv[3:])
         return
     if step == "guessreaders":
         guessreaders(out, sys.argv[3], sys.argv[4:])

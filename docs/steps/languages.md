@@ -618,6 +618,50 @@ from-day follows its English.
   COMP and gold) have no reasoning, so their English has none. A text may now lack a `why` only
   where its English has none.
 
+*Amended 2026-12-14, after row 4c's results and before row 4d's code:* row 4d, the reviews.
+- **What a review is:** a guess is graded, and its review written, by the 14:00 draft's
+  `fortuneteller guess` (`grade_guesses`, then `review_guesses`), not by the score job as 4c's
+  amendment says: the model's look back at the guess's reasoning, at most 80 words, in the
+  ledger's `review` column, saying whether the guess came true and whether for its reasons
+  ("Right direction, partly for its reasons"). The stats sub-page shows it as "Looking back: …"
+  (`sub.review`, a catalog key in all nine). 20 guesses have one (the ledger on `origin/main`
+  eb41a2b), about 72 words each.
+- **Their file:** `docs/predicts/reviews.json` (outside `langs/`, whose files are days), keyed
+  `stated|market|direction|last|guesser`, each with `en_hash` (SHA-256 of the English review) and
+  `texts` by language, English included. A review is shown in a language where its `en_hash`
+  matches the ledger's review; else in English, marked "(in English)" (`guess.in_english`).
+- **The command:** `fortuneteller languages --reviews` writes every review the file lacks or whose
+  English changed, in one batch, as a day's guesses: one extraction call for all of them (a sheet
+  per review: its market, its grade from the ledger, the numbers in its notes, its points as
+  neutral notes with their ways), one English reading, the eight written at once and read at
+  once, a failing text rewritten once and then held in that language. A review whose English
+  fails part 1 or 2, after the extraction is redone once, is held in all eight.
+- **Part 2's form for a review:** `market`; `grade` ("came true" or "did not"), compared with the
+  ledger's; `reasons` ("held", "partly" or "did not": whether the review says the guess's
+  reasoning held), for the eight compared with what the English reader found, as a guess's
+  confidence follows its English; `language`; each point's way or `missing`; and `extra`.
+- **The job:** `scripts/release-day.sh draft` runs it after `languages --day`;
+  `docs/predicts/reviews.json` goes in the same commit as the day's file, or in the `langs-` pull
+  request. A run that fails is reported by `notice` and the English stays shown.
+- **Tests:** a planted wrong number, a lost grade, a flipped `reasons` and an extra line, the model
+  stubbed, each held in its language only; a review whose English changed since shown in English,
+  marked; the hash test over `reviews.json`: every key a ledger guess with a review, each `en_hash`
+  that of its English, and its English the ledger's.
+- **The bars:** the run over the 20 reviews at most 36 calls and under 30 minutes (from the
+  command's start to its end, as it prints); the tests above passing; the nine readers on the
+  stats sub-page's reviews in each language, naming market, grade and `reasons`, at most 1 review
+  a language different from the English reader's, reviews shown in English left out and their
+  number stated; and the first evening after the merge whose draft writes a new review, end to
+  end as 4b's: the unit's status 0, `reviews.json` committed before 18:00 New York, its run
+  within 36 calls, read from `data/logs/`. If none comes within 7 evenings, that bar is recorded
+  as not measured.
+- **Expected outcome:** within the calls and minutes; about 2 of the 20 reviews held in some
+  language and at most 4 (4c's rate, 35 of 395, 9 in 100); the readers within their bar; rounds
+  recorded, not a bar, expected in most languages as in 4a to 4c.
+- **Known gaps:** a translation's length is not checked (the prompt asks for at most 90 words);
+  a meaning the form does not name passes, as for guesses.
+- **Calls:** at most 36 for the run and 9 for the readers.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -1070,3 +1114,25 @@ No native speaker read the eight.
 - *A test changed after it failed (2026-12-14):* the theme test read the page's first link's
   colour, which with the chips shown is a chip; it now reads the first link outside them. Not a
   bar of 4c.
+
+### Row 4d, the reviews (2026-12-14)
+
+**In plain words:** the 20 reviews written when guesses were graded ("Looking back: …" on the
+stats sub-page) are now in all nine languages, and the evening draft is set to write each new one
+after the day's guesses, which its first evening with a new review will show. The one run took 20 calls and 3.2 minutes and held none back; only Chinese
+needed a rewrite, fewer rounds than the expected "most languages". The nine readers named the same market, grade and verdict on the reasoning as
+the English reader on all 20 reviews in every language. The evening bar waits for the first draft
+after the merge that writes a new review. No native speaker read the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Calls, at most 36 | Met: 20 | `uv run fortuneteller languages --reviews --save data/logs/4d`; [evidence](languages-step4d.txt) section 1 |
+| Minutes, under 30 | Met: 3.2 | same |
+| The tests (planted faults, English changed, hash test) | Pass: 56 | `uv run pytest tests/test_languages.py`; evidence section 3 |
+| Readers: at most 1 review a language different | Met: 0 in every language: each prints "20 of 20 as the English" and lists no differing review; 20 shown in each language, none in English | `uv run python scripts/write_catalogs.py reviewreaders OUT en fr de it es nl zh-Hans ja uk`, OUT a folder for the answers, one call a language; evidence section 2 |
+| The first evening with a new review, end to end | To come: the unit's status 0, `reviews.json` committed before 18:00 New York, its run within 36 calls, read from its log within 7 evenings of the merge | evidence section 4 |
+| Expected: about 2 held, at most 4 | Met, better: 0 | evidence section 1 |
+| Rounds, recorded; expected in most languages | One, Chinese: fewer than expected | the run's calls as listed from `data/logs/4d/reviews.calls.json`; evidence section 1 |
+
+- 29 calls: 20 for the run (its printed line) and 9 for the readers (one per language, by
+  `reviewreaders`).
