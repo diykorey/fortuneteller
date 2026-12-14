@@ -4,7 +4,8 @@ No native speaker read the eight languages.
 1. The run: uv run fortuneteller languages --reviews --save data/logs/4d, on origin/main eb41a2b's
    ledger with 4d's code (the main checkout's data/logs/, not committed). Its output:
    languages: reviews, 20 reviews, 20 calls, 3.2 minutes, 0 held
-   Its calls, in order (data/logs/4d/reviews.calls.json):
+   Its calls, in order: python -c "import json; print([c['call'] for c in
+   json.load(open('data/logs/4d/reviews.calls.json'))['calls']])":
    points 1, read en 1, write es, write it, write uk, write fr, write de, write nl, write zh-Hans, write ja, read es, read nl, read de, read it, read fr, read ja, read uk, read zh-Hans, rewrite zh-Hans, read again zh-Hans
    One round: Chinese, rewritten once and passing.
 
