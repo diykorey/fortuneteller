@@ -1,0 +1,314 @@
+{
+ "COMP|down|2027-01-15|grounded": {
+  "ledger": {
+   "en_hash": "abea7dfec49838f803658cd8730404a906381d9007ea1d4d8040ded2334f2756",
+   "texts": {
+    "de": {
+     "statement": "Wir vermuten, dass die US-Technologieaktien am 15. Januar 2027 niedriger stehen als zum Handelsschluss am 9. Dezember 2026.",
+     "why": "Wir erwarten, dass Technologieaktien in den nächsten 5 Wochen nachgeben. Dagegen spricht die Statistik: Über etwa einen Monat gesehen ist der Nasdaq in 61 von 100 Fällen gestiegen. Im Blick steht Nvidia, der größte Chipkonzern und ein Schwergewicht im Index, und zwar wegen der Frist für seinen Quartalsbericht. Es geht auch um die Aussage des Konzerns dazu, ob auf die bisherigen Kontrollen seiner eigenen Buchführung Verlass ist. Die Nvidia-Aktie liegt rund 42 Prozent unter ihrem Rekord vom Oktober. Die US-Notenbank Fed hebt ihren Leitzins an. Die Preise sind binnen eines Jahres um etwa 3,8 Prozent gestiegen. Die Zahl der Arbeitsplätze in den USA ist im November um 6.000 gesunken. Zinserhöhungen der Fed drücken Technologieaktien gewöhnlich. Falsch liegen wir, wenn Nvidia rasch einen einwandfreien Bericht vorlegt und der Index am 15. Januar 2027 über seinem Stand vom 9. Dezember 2026 liegt."
+    },
+    "en": {
+     "statement": "US tech stocks (the Nasdaq Composite) will close lower on January 15, 2027 than at their close on December 9, 2026.",
+     "why": "We expect tech stocks to sag over the next five weeks. Over about a month, the Nasdaq has risen 61 in 100 times, so a fall goes against the usual drift. Nvidia, the largest chip company and a big weight in the index, missed the deadline for its quarterly report. It also said its past checks on its own bookkeeping should no longer be relied on, and its shares are about 42 in 100 below their October record. At the same time, the Fed is raising its key interest rate while prices rise about 3.8 in 100 a year and the economy lost 6,000 jobs in November. Higher rates usually weigh hardest on tech stocks. We are wrong if Nvidia files a clean report quickly and the index closes above its December 9 level on January 15."
+    },
+    "es": {
+     "statement": "Creemos que las acciones tecnológicas de Estados Unidos estarán más bajas el 15 de enero de 2027 que al cierre del 9 de diciembre de 2026.",
+     "why": "Esperamos que las tecnológicas bajen en las próximas 5 semanas. El historial apunta en sentido contrario: en periodos de alrededor de un mes, el Nasdaq ha subido 61 de cada 100 veces. Estamos pendientes de Nvidia, la mayor empresa de chips y una de las que más pesan en el índice, y del plazo para presentar su informe trimestral. También cuenta lo que la empresa ha dicho sobre si se puede confiar en los controles que hizo en el pasado de su propia contabilidad. Sus acciones han caído unos 42 dólares por cada 100 que valían en su récord de octubre. Además, la Reserva Federal, el banco central de Estados Unidos, está subiendo su tipo de interés. Los precios han subido en un año unos 3,8 dólares por cada 100, mientras que en noviembre se perdieron 6000 empleos en el país. Las subidas de tipos suelen perjudicar a las tecnológicas. Nos equivocaremos si Nvidia presenta pronto un informe sin problemas y el índice está el 15 de enero de 2027 por encima de su nivel del 9 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que les valeurs technologiques américaines, mesurées par l'indice Nasdaq, seront plus basses le 15 janvier 2027 qu'à la clôture du 9 décembre 2026.",
+     "why": "Nous attendons une baisse des valeurs technologiques au cours des 5 prochaines semaines. L'histoire plaide pourtant pour une hausse : sur environ un mois, le Nasdaq a monté 61 fois sur 100. L'attention se porte sur Nvidia, la plus grande entreprise de puces, qui pèse lourd dans l'indice, et sur la date limite de publication de son rapport trimestriel. L'entreprise s'est aussi exprimée sur la confiance que l'on peut accorder aux contrôles passés de sa propre comptabilité. Son action se trouve environ 42 % sous son record d'octobre. La Fed, la banque centrale américaine, relève son taux directeur. Les prix ont augmenté d'environ 3,8 % sur un an. Les États-Unis ont perdu 6 000 emplois en novembre. D'habitude, les hausses de taux de la Fed font baisser les valeurs technologiques. Nous aurons tort si Nvidia publie vite un rapport sans mauvaise surprise et si l'indice dépasse, le 15 janvier, son niveau du 9 décembre."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 15 gennaio 2027 i titoli tecnologici americani, misurati dall'indice Nasdaq, siano più in basso rispetto alla chiusura del 9 dicembre 2026.",
+     "why": "Ci aspettiamo che i titoli tecnologici scendano nelle prossime 5 settimane. È vero che in passato, nell'arco di circa un mese, il Nasdaq è salito 61 volte su 100. Al centro dell'attenzione c'è però Nvidia, la più grande società di chip, che pesa molto sull'indice, con la scadenza per la sua relazione trimestrale. C'è anche la sua dichiarazione sull'affidabilità dei controlli fatti in passato sui propri conti. Le azioni Nvidia sono scese di circa il 42% dal record di ottobre. Il tasso di riferimento della Fed, la banca centrale americana, è in aumento. I prezzi al consumo sono saliti di circa il 3,8% in un anno. A novembre gli Stati Uniti hanno perso 6.000 posti di lavoro. Di solito i rialzi dei tassi della Fed fanno scendere i titoli tecnologici. Ci sbagliamo se Nvidia pubblica presto una relazione senza problemi e il 15 gennaio 2027 l'indice è sopra il livello del 9 dicembre 2026."
+    },
+    "ja": {
+     "statement": "米国のハイテク株(ナスダック総合指数)は、2027年1月15日の時点で、2026年12月9日の終値より安くなると私たちは予想しています。",
+     "why": "米国のハイテク株は、これからの5週間で下がっていくと私たちはみています。過去の値動きだけを見れば、ナスダックはひと月ほどの間に100回のうち61回値上がりしており、上がることの方が多い指数です。ただ、いま注目されているのは、半導体企業として最大で、指数に占める割合も大きいエヌビディアの決算報告書の提出期限です。同社は、自社の経理に対する過去の点検結果が信頼できるものかどうかについても説明を出しています。エヌビディアの株価は、10月につけた最高値を約42%下回っています。米国の中央銀行にあたるFRBの政策金利は上がっており、物価も前年より約3.8%上昇しています。その反面、11月の米国の雇用は6,000人減りました。利上げは、ハイテク株の値下がりにつながるのが普通です。この予想が外れるのは、エヌビディアが問題のない決算報告書を早く提出し、1月15日の指数が12月9日の水準を上回った場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat Amerikaanse techaandelen op 15 januari 2027 lager staan dan bij het slot van 9 december 2026.",
+     "why": "We verwachten dat techaandelen de komende 5 weken dalen. Daar staat tegenover dat de Nasdaq, de beursindex met veel techbedrijven, in het verleden over ongeveer een maand in 61 van de 100 gevallen steeg. Belangrijk is de deadline voor het kwartaalbericht van Nvidia, het grootste chipbedrijf en een zwaargewicht in de index. Ook telt wat Nvidia zegt over de vraag of de eerdere controles op zijn eigen boekhouding betrouwbaar zijn. Het aandeel Nvidia staat ongeveer 42 procent lager dan het record van oktober. De Fed, de Amerikaanse centrale bank, heeft de rente verhoogd. De prijzen in de VS zijn in een jaar tijd met ongeveer 3,8 procent gestegen. In november gingen er in de VS 6.000 banen verloren. Renteverhogingen van de Fed drukken techaandelen meestal. We zitten ernaast als Nvidia snel met een kwartaalbericht zonder problemen komt en de index op 15 januari 2027 hoger staat dan op 9 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року акції технологічних компаній США (індекс Nasdaq) будуть нижчими, ніж на закритті торгів 9 грудня 2026 року.",
+     "why": "Ми очікуємо, що впродовж наступних 5 тижнів акції технологічних компаній дешевшатимуть. Щоправда, історія свідчить про інше: приблизно за місяць Nasdaq зростав у 61 випадку зі 100. У центрі уваги — термін подання квартального звіту Nvidia, найбільшої компанії з виробництва чипів, яка має велику вагу в індексі. Важлива й заява Nvidia про те, чи можна покладатися на її минулі перевірки власної бухгалтерії. Акції компанії вже приблизно на 42 % нижчі за жовтневий рекорд. ФРС тим часом підвищує ключову ставку. Ціни у США за рік зросли приблизно на 3,8 %. Кількість робочих місць у країні в листопаді скоротилася на 6 тисяч. Коли ФРС підвищує ставку, акції технологічних компаній зазвичай дешевшають. Ми помилимося, якщо Nvidia швидко подасть звіт без зауважень, а індекс 15 січня 2027 року буде вищим, ніж 9 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日收盘时，美国科技股会低于2026年12月9日收盘时的水平。",
+     "why": "我们预计，科技股在未来5周会走低。不过从以往看，在大约一个月的时间里，纳斯达克指数每100次中有61次上涨，这一点对科技股有利。英伟达是最大的芯片公司，在指数中占很大比重，它的季度报告期限值得留意。同样值得留意的，是英伟达就自己过去的账目检查是否可信所作的说明。英伟达股价比2026年10月的最高纪录低了约42%。美联储的关键利率在上升，物价一年来上涨了约3.8%，而美国11月的就业岗位减少了6000个。美联储加息通常会压低科技股。如果英伟达很快交出一份没有问题的报告，并且指数在2027年1月15日高于2026年12月9日的水平，我们的判断就错了。"
+    }
+   }
+  }
+ },
+ "CORN|down|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "3bb5522662893d3c5d306f17a244e45a71b198aad892e3e02a306189bd0fd65e",
+   "texts": {
+    "de": {
+     "statement": "Wir vermuten, dass der Maisfonds Teucrium Corn Fund am 31. Dezember 2026 niedriger steht als zum Handelsschluss am 9. Dezember 2026.",
+     "why": "Im US-Senat knüpfen 6 Republikaner ihre Zustimmung zu einem Agrargesetz an eine Bedingung bei den Ethanolregeln; zu ihnen gehört auch, wer in der Führung der Kammer direkt hinter der Spitze steht. Damit sinken die Chancen für den Plan, Benzin mit höherem Ethanolanteil (E15) ganzjährig zu erlauben. Käme E15 das ganze Jahr über, würde die Nachfrage nach Mais steigen. Der Ölpreis ist gefallen, und dadurch lohnt es sich weniger, dem Kraftstoff Ethanol beizumischen. Bis zum Jahresende erwarten wir den Maisfonds deshalb niedriger. Falsch liegen wir, wenn sich die Abgeordneten und Senatoren schnell auf ein Gesetz einigen, das E15 ganzjährig zulässt. Falsch liegen wir auch, wenn das Wetter in Südamerika die dortige Maisernte schmälert."
+    },
+    "en": {
+     "statement": "Corn (Teucrium Corn Fund) will be cheaper on December 31, 2026 than at the December 9, 2026 close.",
+     "why": "Six Republican senators, including the chamber's second-highest leader, say they will not back a farm bill unless it addresses rules that push more corn-based ethanol into gasoline. That puts at risk a plan to allow fuel with more ethanol (E15) all year, which would have raised demand for corn. Cheaper oil also makes ethanol less attractive to blend into fuel. We expect the corn fund to drift lower by year end. We would be wrong if lawmakers quickly strike a deal that includes year-round E15, or if bad weather in South America threatens corn harvests there."
+    },
+    "es": {
+     "statement": "Creemos que el fondo de maíz Teucrium Corn Fund valdrá menos el 31 de diciembre de 2026 que al cierre del 9 de diciembre de 2026.",
+     "why": "Un grupo de 6 senadores republicanos, entre ellos quien sigue en rango al líder de la cámara, ha puesto una condición sobre las normas del etanol para apoyar una ley agrícola. El plan de permitir todo el año la gasolina con más etanol, llamada E15, tiene ahora menos posibilidades de salir adelante. Ese plan haría subir la demanda de maíz. Además, el petróleo baja, y eso resta atractivo a mezclar etanol con el combustible. Por todo ello, esperamos que el fondo de maíz baje de aquí a fin de año. Nos equivocaremos si los legisladores llegan pronto a un acuerdo que incluya la E15 durante todo el año. También si el mal tiempo en Sudamérica reduce allí las cosechas de maíz."
+    },
+    "fr": {
+     "statement": "Nous pensons que le fonds Teucrium Corn Fund, qui suit le prix du maïs, sera plus bas le 31 décembre 2026 qu'à la clôture du 9 décembre 2026.",
+     "why": "Aux États-Unis, 6 sénateurs républicains, dont l'un des plus hauts responsables du Sénat, posent une condition sur les règles de l'éthanol pour soutenir une loi agricole. Les chances de voir autorisée toute l'année la vente d'E15, un carburant plus riche en éthanol, diminuent. Ce projet ferait pourtant augmenter la demande de maïs. Le pétrole baisse, ce qui rend l'éthanol moins intéressant à mélanger au carburant. Nous attendons donc un recul du fonds d'ici la fin de l'année. Nous aurons tort si les parlementaires trouvent vite un accord qui autorise l'E15 toute l'année. Nous aurons tort aussi si le mauvais temps en Amérique du Sud y réduit les récoltes de maïs."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 dicembre 2026 il mais, misurato dal fondo Teucrium Corn Fund, valga meno rispetto alla chiusura del 9 dicembre 2026.",
+     "why": "Un gruppo di 6 senatori repubblicani, tra cui il più alto in grado dopo il leader dell'aula, lega il proprio sostegno alla legge agricola a una condizione sulle regole per l'etanolo, il carburante ricavato dal mais. Si riducono così le possibilità che passi il piano per consentire tutto l'anno la benzina con più etanolo (E15). Quel piano farebbe aumentare la domanda di mais. Inoltre il petrolio è in calo, e questo rende meno conveniente aggiungere etanolo ai carburanti. Ci aspettiamo quindi che il fondo sul mais scenda entro fine anno. Ci sbagliamo se i parlamentari trovano in fretta un accordo che comprenda l'E15 tutto l'anno. Ci sbagliamo anche se il maltempo in Sud America riduce i raccolti di mais."
+    },
+    "ja": {
+     "statement": "トウモロコシ価格に連動するファンド(Teucrium Corn Fund)は、2026年12月31日の時点で、2026年12月9日の終値より安くなると私たちは予想しています。",
+     "why": "米国では、上院で最高位に次ぐ地位の幹部を含む共和党の上院議員6人が、農業法案に賛成する条件として、エタノールに関する規則を挙げています。エタノールを多めに混ぜた燃料「E15」を年間を通じて販売できるようにする計画は、実現の見通しが遠のいています。この計画が実現すれば、エタノールの原料になるトウモロコシの需要は増えるはずです。さらに、原油価格が下がっているため、燃料に混ぜるエタノールの魅力も薄れています。こうしたことから、このファンドは年末に向けて値下がりすると私たちはみています。この予想が外れるのは、E15の通年販売を盛り込んだ合意が議員の間で早くまとまった場合です。南米の天候が悪化し、現地のトウモロコシの収穫が減った場合も、予想は外れます。"
+    },
+    "nl": {
+     "statement": "We verwachten dat het maïsfonds Teucrium Corn Fund op 31 december 2026 lager staat dan bij het slot van 9 december 2026.",
+     "why": "In de Amerikaanse Senaat willen 6 Republikeinen, onder wie de op een na hoogste leider, de landbouwwet alleen steunen als aan hun voorwaarde over de ethanolregels is voldaan. De kans dat brandstof met meer ethanol (E15) het hele jaar door verkocht mag worden, is daarmee kleiner geworden. Dat plan zou juist voor meer vraag naar maïs zorgen. Ook is de olieprijs gedaald, waardoor het minder aantrekkelijk is om ethanol door brandstof te mengen. Daarom verwachten we dat het maïsfonds tegen het einde van het jaar lager staat. We zitten ernaast als politici snel een akkoord sluiten waarin E15 het hele jaar is toegestaan. Dat geldt ook als slecht weer in Zuid-Amerika de maïsoogst daar kleiner maakt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року кукурудза (фонд Teucrium Corn Fund) коштуватиме менше, ніж на закритті торгів 9 грудня 2026 року.",
+     "why": "6 сенаторів-республіканців, серед яких і посадовець, вище за якого в керівництві Сенату лише його лідер, висунули умову щодо правил для етанолу, від якої залежить їхня підтримка аграрного законопроєкту. Шанси на те, що пальне з більшою часткою етанолу (E15) дозволять продавати цілий рік, зменшуються. А саме цілорічний продаж E15 збільшив би попит на кукурудзу. До того ж нафта дешевшає, тому додавати етанол до пального стає менш вигідно. Ми очікуємо, що до кінця року фонд кукурудзи подешевшає. Ми помилимося, якщо законодавці швидко домовляться і угода включатиме цілорічний продаж E15. Ми також помилимося, якщо погода в Південній Америці зменшить тамтешній урожай кукурудзи."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日收盘时，玉米基金（Teucrium Corn Fund）的价格会低于2026年12月9日收盘时的水平。",
+     "why": "有6名共和党参议员就支持农业法案提出了条件，条件与乙醇规则有关，其中包括在参议院地位仅次于最高领导人的那位。全年销售高乙醇汽油（E15）的计划因此更难通过。这项计划如果实施，本来会增加玉米需求。油价也在下跌，往燃料里掺乙醇就没那么划算了。我们预计，玉米基金到年底会走低。如果议员们很快达成协议，并把全年销售E15写进去，我们的判断就错了。如果南美天气不好，导致当地玉米减产，我们同样会判断错误。"
+    }
+   }
+  }
+ },
+ "GC / XAU|down|2027-03-31|grounded": {
+  "ledger": {
+   "en_hash": "7365659cf1726b1570ffcf50312c3f49516a9dbed9e03d69f5bb8bb3ef14342b",
+   "texts": {
+    "de": {
+     "statement": "Wir vermuten, dass der Goldpreis am 31. März 2027 niedriger liegt als zum Handelsschluss am 9. Dezember 2026.",
+     "why": "Wir erwarten, dass Gold bis zum Frühjahr billiger wird. Dagegen spricht die Statistik: Über ein Quartal gesehen ist der Goldpreis in 63 von 100 Fällen gestiegen. Die US-Notenbank Fed hat ihren Leitzins jedoch angehoben, auf rund 4 bis 4,25 Dollar im Jahr je 100 Dollar. Für 2027 rechnen die Märkte mit mindestens 2 weiteren Erhöhungen. US-Staatsanleihen mit 10 Jahren Laufzeit bringen etwa 5 Dollar im Jahr je 100 Dollar. Gold wirft dagegen keine Zinsen ab und verliert an Reiz, wenn es anderswo welche gibt. Eine Unze kostet bereits rund 430 Dollar weniger als vor einem Jahr. Falsch liegen wir, wenn die Fed ein Ende ihrer Zinserhöhungen signalisiert. Falsch liegen wir auch, wenn neue Kriegsangst die Goldkäufe anschiebt und der Preis am 31. März 2027 über 3.780 Dollar je Unze liegt."
+    },
+    "en": {
+     "statement": "The price of gold will be lower on March 31, 2027 than at the close on December 9, 2026, when it was near 3,780 dollars per ounce.",
+     "why": "We expect gold to keep slipping into spring. Over a quarter, gold has risen 63 in 100 times, so a fall goes against the usual pattern. Here is why we expect one anyway. The Fed (the US central bank) is raising its key interest rate again, to about 4 to 4.25 dollars a year per 100 dollars, and markets expect at least two more raises in 2027. The 10-year government bond now pays about 5 dollars a year per 100 dollars. Gold pays nothing, so high, rising interest makes it less attractive, and gold is already about 430 dollars per ounce below where it was a year ago. We are wrong if the Fed signals it will stop raising rates, or if a new war scare sends buyers to gold, lifting it above 3,780 dollars per ounce on March 31."
+    },
+    "es": {
+     "statement": "Creemos que el precio del oro será más bajo el 31 de marzo de 2027 que al cierre del 9 de diciembre de 2026.",
+     "why": "Esperamos que el oro baje de aquí a la primavera. El historial juega en contra de nuestra apuesta: en periodos de un trimestre, el oro ha subido 63 de cada 100 veces. Pero la Reserva Federal, el banco central de Estados Unidos, está subiendo su tipo de interés, que ya equivale a entre 4 y 4,25 dólares al año por cada 100 dólares. Los mercados esperan al menos 2 subidas más en 2027. Los bonos del Gobierno de Estados Unidos a 10 años pagan unos 5 dólares al año por cada 100 dólares. Como el oro no paga nada y otras inversiones sí dan intereses, pierde atractivo. De hecho, la onza cuesta unos 430 dólares menos que hace un año. Nos equivocaremos si la Reserva Federal da señales de que dejará de subir los tipos. También si un nuevo temor a una guerra dispara las compras de oro y la onza supera los 3780 dólares el 31 de marzo de 2027."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix de l'or sera plus bas le 31 mars 2027 qu'à la clôture du 9 décembre 2026.",
+     "why": "Nous attendons un recul de l'or d'ici le printemps. L'histoire joue pourtant en sa faveur : sur un trimestre, il a monté 63 fois sur 100. Mais la Fed, la banque centrale américaine, a relevé son taux directeur, qui rapporte environ 4 à 4,25 dollars par an pour 100 dollars. Les marchés attendent au moins 2 autres hausses en 2027. Les obligations de l'État américain à 10 ans rapportent environ 5 dollars par an pour 100 dollars. L'or, lui, ne verse aucun intérêt : il attire donc moins quand d'autres placements en versent. L'once vaut environ 430 dollars de moins qu'il y a un an. Nous aurons tort si la Fed laisse entendre qu'elle va arrêter de relever ses taux. Nous aurons tort aussi si de nouvelles craintes de guerre relancent les achats d'or et portent l'once au-dessus de 3 780 dollars le 31 mars."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 il prezzo dell'oro sia più basso rispetto alla chiusura del 9 dicembre 2026.",
+     "why": "Ci aspettiamo che l'oro scenda da qui alla primavera. È vero che in passato, nell'arco di un trimestre, l'oro è salito 63 volte su 100. Ma il tasso di riferimento della Fed, la banca centrale americana, è salito: ora rende tra circa 4 e 4,25 dollari l'anno ogni 100 dollari. Per il 2027 i mercati si aspettano almeno altri 2 rialzi. I titoli di Stato americani a 10 anni rendono circa 5 dollari l'anno ogni 100 dollari. L'oro invece non paga interessi, e quindi attira meno quando altrove si viene pagati. Il prezzo è già più basso di un anno fa, di circa 430 dollari l'oncia. Ci sbagliamo se la Fed segnala che smetterà di alzare i tassi. Ci sbagliamo anche se nuovi timori di guerra fanno aumentare gli acquisti di oro e il 31 marzo 2027 il prezzo è sopra i 3.780 dollari l'oncia."
+    },
+    "ja": {
+     "statement": "金の価格は、2027年3月31日の時点で、2026年12月9日の終値より安くなると私たちは予想しています。",
+     "why": "金の価格は、春にかけて下がっていくと私たちはみています。過去の値動きだけを見れば、金は同じくらいの長さの期間に100回のうち63回値上がりしており、上がることの方が多い資産です。しかし、米国の中央銀行にあたるFRBの政策金利は年4〜4.25%ほどに上がっています。市場は、2027年に少なくともあと2回の利上げがあると見込んでいます。米国の10年国債の利回りは年5%ほどです。金は持っていても利息がつかないため、ほかで利息を受け取れるときには魅力が薄れます。実際、金の価格は前年の同じ時期よりオンスあたり約430ドル安くなっています。この予想が外れるのは、FRBが利上げを止める合図を出した場合です。戦争への不安が新たに高まって金を買う動きが増え、3月31日の価格がオンスあたり3,780ドルを上回った場合も、予想は外れます。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de goudprijs op 31 maart 2027 lager staat dan bij het slot van 9 december 2026.",
+     "why": "We verwachten dat goud richting het voorjaar goedkoper wordt. Daar staat tegenover dat de goudprijs in het verleden over een kwartaal in 63 van de 100 gevallen steeg. De Fed, de Amerikaanse centrale bank, heeft de belangrijkste rente verhoogd naar ongeveer 4 tot 4,25 dollar per jaar op elke 100 dollar. Voor 2027 rekenen de markten op nog minstens 2 verhogingen. Een Amerikaanse staatslening van 10 jaar levert ongeveer 5 dollar per jaar op voor elke 100 dollar. Goud levert geen rente op en wordt dus minder aantrekkelijk als je elders wel rente krijgt. De goudprijs ligt ook al ongeveer 430 dollar per ounce lager dan een jaar geleden. We zitten ernaast als de Fed laat weten dat ze stopt met de renteverhogingen. Dat geldt ook als nieuwe oorlogsangst mensen meer goud laat kopen en de prijs op 31 maart 2027 boven de 3.780 dollar per ounce staat."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року золото коштуватиме менше, ніж на закритті торгів 9 грудня 2026 року.",
+     "why": "Ми очікуємо, що до весни золото дешевшатиме. Щоправда, історія свідчить про інше: за квартал воно дорожчало в 63 випадках зі 100. Але ФРС підвищує ключову ставку, і тепер вона становить приблизно 4–4,25 долара на рік із кожних 100 доларів. На 2027 рік ринки чекають щонайменше ще 2 підвищень. 10-річні державні облігації США приносять близько 5 доларів на рік із кожних 100 доларів. Саме золото не дає жодного доходу, тож коли відсотки платять деінде, воно менш привабливе. Унція золота вже коштує приблизно на 430 доларів менше, ніж рік тому. Ми помилимося, якщо ФРС дасть знак, що припиняє підвищувати ставку. Ми також помилимося, якщо нова загроза війни змусить людей активніше купувати золото і 31 березня 2027 року унція коштуватиме понад 3780 доларів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日收盘时，黄金价格会低于2026年12月9日收盘时的水平。",
+     "why": "我们预计，从现在到春天，金价会走低。不过从以往看，在一个季度的时间里，黄金每100次中有63次上涨，这一点对金价有利。美联储已经提高关键利率，现在大约相当于每100美元一年付4到4.25美元利息。市场预计，美联储在2027年至少还会再加息2次。美国10年期国债每100美元一年大约付5美元利息。黄金本身不付利息，而钱放在别处能拿到利息，所以黄金的吸引力会下降。现在的金价每盎司比一年前低了约430美元。如果美联储发出停止加息的信号，我们的判断就错了。如果新的战争恐慌让更多人买入黄金，使金价在2027年3月31日高于每盎司3780美元，我们同样会判断错误。"
+    }
+   }
+  }
+ },
+ "SPY / ES|up|2027-01-15|news": {
+  "ledger": {
+   "en_hash": "cb493da4fcb86b8d6f6fde9dd5b940aafc7b265c43eaaa241450d12c673b5b33",
+   "texts": {
+    "de": {
+     "statement": "Wir vermuten, dass der US-Aktienmarkt am 15. Januar 2027 höher steht als zum Handelsschluss am 9. Dezember 2026.",
+     "why": "Das Angstbarometer der Börse ist von rund 40 am 20. November 2026 innerhalb weniger Tage auf unter 20 gefallen. Berichten zufolge war das einer der schnellsten Rückgänge seit 36 Jahren. Nach solchen Rückgängen sind die Aktienkurse in der Vergangenheit oft gestiegen. Die Zinserhöhung der US-Notenbank Fed in dieser Woche ist fast vollständig erwartet worden und dürfte die Börse nicht lange belasten, was die Kurse stützt. Bis Mitte Januar erwarten wir den S&P 500 deshalb höher. Falsch liegen wir, wenn der morgige Inflationsbericht oder die Hinweise der Fed auf 2027 die Aktien fallen lassen. Falsch liegen wir auch, wenn die Angst um KI-Aktien den Index unter rund 7.250 Punkte drückt."
+    },
+    "en": {
+     "statement": "The US stock market (S&P 500) will close higher on January 15, 2027 than it closes on December 9, 2026, when it was near 7,250 points.",
+     "why": "The stock market's fear gauge dropped from about 40 on November 20 to under 20 within days. Reports called it one of the fastest drops in fear in 36 years, and in the past such drops have often come before steady gains. This week's Fed rate rise was almost fully expected, so it should not shock stocks for long. We expect the index to be higher by mid-January. We would be wrong if tomorrow's inflation report or the Fed's hints about 2027 set off a new sell-off, or if fear about AI company stocks comes back and keeps the index below about 7,250 points."
+    },
+    "es": {
+     "statement": "Creemos que la bolsa de Estados Unidos estará más alta el 15 de enero de 2027 que al cierre del 9 de diciembre de 2026.",
+     "why": "El llamado índice del miedo de la bolsa ha caído con fuerza: pasó de cerca de 40 el 20 de noviembre de 2026 a menos de 20 en cuestión de días. Según se ha publicado, es una de las bajadas más rápidas en 36 años. En el pasado, después de caídas así, las acciones a menudo han subido. La subida de tipos de la Reserva Federal de esta semana se daba casi por segura y no se ve como un golpe duradero para las acciones, lo que también juega a favor de la bolsa. Por eso esperamos que el índice S&P 500 esté más alto a mediados de enero. Nos equivocaremos si las acciones caen tras el dato de inflación de mañana o por lo que la Reserva Federal dé a entender sobre 2027. También si el miedo en torno a las empresas de inteligencia artificial hace bajar el índice de unos 7250 puntos."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse américaine, mesurée par l'indice S&P 500, sera plus haute le 15 janvier 2027 qu'à la clôture du 9 décembre 2026.",
+     "why": "L'indice de la peur, qui mesure la nervosité des marchés, est tombé d'environ 40 le 20 novembre à moins de 20 en quelques jours. Cette chute est présentée comme l'une des plus rapides en 36 ans. Par le passé, les actions ont souvent monté après un tel repli. La hausse des taux de la Fed, la banque centrale américaine, cette semaine est presque entièrement attendue, et elle ne devrait pas peser longtemps sur les actions. Nous attendons donc un indice plus haut à la mi-janvier. Nous aurons tort si les actions chutent après les chiffres de l'inflation publiés demain, ou après les indications de la Fed sur 2027. Nous aurons tort aussi si les craintes autour des entreprises de l'intelligence artificielle font passer l'indice sous les 7 250 points environ."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 15 gennaio 2027 la Borsa americana, misurata dall'indice S&P 500, sia più in alto rispetto alla chiusura del 9 dicembre 2026.",
+     "why": "L'indice della paura, che misura il nervosismo in Borsa, è sceso da circa 40 il 20 novembre 2026 a meno di 20 nel giro di pochi giorni. Viene descritto come uno dei cali più rapidi degli ultimi 36 anni. In passato, dopo discese di questo tipo, le azioni sono spesso salite. Il rialzo dei tassi deciso questa settimana dalla Fed, la banca centrale americana, era atteso quasi da tutti e non sembra destinato a scuotere a lungo le azioni. Per questo ci aspettiamo un indice più alto entro metà gennaio. Ci sbagliamo se le azioni scendono dopo i dati sull'inflazione di domani o dopo le indicazioni della Fed sul 2027. Ci sbagliamo anche se i timori sulle società dell'intelligenza artificiale trascinano l'indice sotto i 7.250 punti circa."
+    },
+    "ja": {
+     "statement": "米国株(S&P500)は、2027年1月15日の時点で、2026年12月9日の終値より高くなると私たちは予想しています。",
+     "why": "株式市場の「恐怖指数」と呼ばれるVIXは、11月20日の約40から、わずか数日で20を下回るまで下がりました。この下がり方は、過去36年でも有数の速さだったと報じられています。過去を振り返ると、恐怖指数がこのように急低下した後、株価は上がることが多くありました。米国の中央銀行にあたるFRBの今週の利上げは、ほぼ完全に予想されていたもので、株式市場への打撃が長引くとはみられていません。そのため、株価指数は1月中旬までに今より上がると私たちは予想しています。この予想が外れるのは、明日の物価統計や、2027年についてFRBが示す手がかりを受けて株が売られた場合です。AI関連株への不安が広がり、指数が7,250ポイント前後を割り込んだ場合も、予想は外れます。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse aandelenmarkt op 15 januari 2027 hoger staat dan bij het slot van 9 december 2026.",
+     "why": "De angstmeter van de beurs zakte van ongeveer 40 op 20 november 2026 in een paar dagen tot onder de 20. Dat geldt als een van de snelste dalingen in 36 jaar. Na zo'n scherpe daling van de angstmeter zijn aandelen in het verleden vaak gestegen. De renteverhoging van de Fed, de Amerikaanse centrale bank, van deze week was bijna volledig verwacht, en we denken niet dat aandelen daar lang last van houden. Daarom verwachten we dat de S&P 500, de bekendste Amerikaanse beursindex, halverwege januari hoger staat. We zitten ernaast als aandelen dalen door het inflatiecijfer van morgen of door wat de Fed laat doorschemeren over 2027. Dat geldt ook als de angst rond AI-aandelen de index onder de ongeveer 7.250 punten duwt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року американський ринок акцій (індекс S&P 500) буде вищим, ніж на закритті торгів 9 грудня 2026 року.",
+     "why": "Індекс страху на фондовому ринку за лічені дні впав приблизно з 40 пунктів 20 листопада 2026 року до менш ніж 20. Повідомляють, що це одне з найшвидших його падінь за 36 років. У минулому після таких різких спадів страху акції часто зростали. Цього тижня ФРС підвищує ставку, але ринок майже повністю до цього готовий, і тривалим потрясінням для акцій це не вважають, тож вони можуть зростати й далі. Тому до середини січня ми чекаємо вищого рівня індексу. Ми помилимося, якщо акції впадуть після завтрашнього звіту про інфляцію або через натяки ФРС щодо 2027 року. Ми також помилимося, якщо страх за акції компаній, що працюють зі штучним інтелектом, опустить індекс нижче приблизно 7250 пунктів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日收盘时，美国股市会高于2026年12月9日收盘时的水平。",
+     "why": "衡量股市恐慌情绪的“恐慌指数”在2026年11月20日约为40，几天之内就降到了20以下。据报道，这是36年来最快的回落之一。过去恐慌指数这样快速回落之后，股市往往会上涨。美联储本周加息几乎完全在市场预料之中，大家并不认为它会长期冲击股市，这对股市是利好。我们预计，标普500指数到2027年1月中旬会走高。如果明天的通胀报告或美联储对2027年的暗示引发股市下跌，我们的判断就错了。如果对人工智能公司股票的担忧拖累大盘，使指数跌破约7250点，我们同样会判断错误。"
+    }
+   }
+  }
+ },
+ "T5YIE|down|2027-02-26|news": {
+  "ledger": {
+   "en_hash": "1f23632ac0853eb47a6320d3de3f5dd8499c5d96725e07e13904c5dd44cfeee5",
+   "texts": {
+    "de": {
+     "statement": "Wir vermuten, dass die Inflation, die Anleger für die nächsten 5 Jahre erwarten, am 26. Februar 2027 niedriger liegt als zum Handelsschluss am 9. Dezember 2026.",
+     "why": "Der Preis für Brent-Öl ist 4 Handelstage in Folge gefallen. Die Sorge um Öllieferungen durch die Straße von Hormus hat nachgelassen. In China sind die Preise ab Werk und im Laden gegenüber dem Vormonat gesunken. Auch die Waren, die China in alle Welt verkauft, werden billiger. Die US-Notenbank Fed reagiert auf die Inflation mit höheren Zinsen. Zusammen dürften diese 3 Faktoren die Inflationserwartungen der Anleger drücken. Falsch liegen wir, wenn der Ölpreis wieder über rund 100 Dollar je Barrel steigt. Falsch liegen wir auch, wenn die nächsten US-Preisdaten höher ausfallen als vorhergesagt und die Anleger stärker daran zweifeln, dass die Fed die Preise in den Griff bekommt."
+    },
+    "en": {
+     "statement": "The inflation investors expect over the next 5 years will be lower on February 26, 2027 than at the December 9, 2026 close.",
+     "why": "Brent crude oil fell for four sessions in a row as fears about supply through the Strait of Hormuz eased. China's factory and shop prices both turned down from the month before, so China is selling cheaper goods to the world. The Fed (the US central bank) is raising interest rates to fight inflation. All three should slowly pull down the inflation investors expect. We would be wrong if oil climbs back above roughly 100 dollars a barrel, or if the next US price reports keep coming in hotter than forecast and investors start to doubt the Fed can tame prices."
+    },
+    "es": {
+     "statement": "Creemos que la inflación que los inversores esperan para los próximos 5 años en Estados Unidos será más baja el 26 de febrero de 2027 que al cierre del 9 de diciembre de 2026.",
+     "why": "El petróleo Brent lleva 4 sesiones seguidas a la baja. También disminuye el temor a que falle el suministro de crudo que pasa por el estrecho de Ormuz. En China, los precios de fábrica y los de las tiendas han bajado respecto al mes anterior, y también se abaratan los productos que el país vende al resto del mundo. Además, la Reserva Federal, el banco central de Estados Unidos, está subiendo los tipos de interés para responder a la inflación. En conjunto, estos 3 factores empujan a la baja la inflación que esperan los inversores. Nos equivocaremos si el petróleo sube por encima de unos 100 dólares el barril. También si los próximos datos de precios de Estados Unidos salen más altos de lo previsto y crecen las dudas de los inversores sobre la capacidad de la Reserva Federal para controlar los precios."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'inflation attendue par les investisseurs pour les 5 prochaines années sera plus basse le 26 février 2027 qu'à la clôture du 9 décembre 2026.",
+     "why": "Le prix du Brent, le pétrole de référence en Europe, a baissé 4 séances de suite. Les craintes pour l'approvisionnement en pétrole par le détroit d'Ormuz s'apaisent. En Chine, les prix à la sortie des usines et dans les magasins ont reculé par rapport au mois précédent. Les produits que la Chine vend au reste du monde coûtent eux aussi moins cher. Face à l'inflation, la Fed, la banque centrale américaine, relève ses taux d'intérêt. Ensemble, ces 3 facteurs devraient faire baisser l'inflation attendue par les investisseurs. Nous aurons tort si le pétrole repasse au-dessus de 100 dollars le baril environ. Nous aurons tort aussi si les prochains chiffres des prix américains dépassent les prévisions et si les investisseurs doutent davantage de la capacité de la Fed à maîtriser les prix."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 26 febbraio 2027 l'inflazione prevista dagli investitori per i prossimi 5 anni sia più bassa rispetto alla chiusura del 9 dicembre 2026.",
+     "why": "Il petrolio Brent è in calo da 4 sedute di fila. Si sono attenuati i timori per le forniture di petrolio che passano dallo Stretto di Hormuz. In Cina i prezzi alla produzione e quelli al consumo sono scesi rispetto al mese precedente. È sceso anche il prezzo delle merci che la Cina vende al resto del mondo. La Fed, la banca centrale americana, alza i tassi per rispondere all'inflazione. Nel complesso, ci aspettiamo che questi 3 fattori spingano verso il basso l'inflazione prevista dagli investitori. Ci sbagliamo se il petrolio risale oltre i 100 dollari circa al barile. Ci sbagliamo anche se i prossimi dati sui prezzi negli Stati Uniti superano le previsioni e tra gli investitori crescono i dubbi sulla capacità della Fed di frenare i rincari."
+    },
+    "ja": {
+     "statement": "投資家が見込む米国の今後5年間の物価上昇率(期待インフレ率)は、2027年2月26日の時点で、2026年12月9日の終値より低くなると私たちは予想しています。",
+     "why": "原油の国際指標であるブレント原油は、4営業日続けて値下がりしました。ホルムズ海峡を通る原油の供給が滞るのではないかという不安も和らいでいます。中国では工場出荷価格と店頭価格がどちらも前月より下がり、中国が世界に売る製品の値段も下がっています。米国の中央銀行にあたるFRBは、物価高を抑えるために金利を引き上げています。これら3つの要因が合わさって、投資家が見込む物価上昇率は下がっていくと私たちはみています。この予想が外れるのは、原油価格がバレルあたり100ドル前後を超えて上がった場合です。また、今後発表される米国の物価統計が予想を上回り、FRBは物価高を抑えられないのではという投資家の疑いが強まった場合も、予想は外れます。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de inflatie waar beleggers voor de komende 5 jaar op rekenen, op 26 februari 2027 lager is dan bij het slot van 9 december 2026.",
+     "why": "De prijs van Brentolie is 4 handelsdagen op rij gedaald. De angst dat de olieaanvoer door de Straat van Hormuz in gevaar komt, is afgenomen. In China liggen de fabrieksprijzen en de winkelprijzen lager dan een maand eerder. Ook de spullen die China aan de rest van de wereld verkoopt, worden goedkoper. De Fed, de Amerikaanse centrale bank, verhoogt intussen de rente om de inflatie te bestrijden. Deze 3 factoren samen drukken volgens ons de inflatie die beleggers verwachten. We zitten ernaast als de olieprijs weer boven de grofweg 100 dollar per vat stijgt. Dat geldt ook als de volgende Amerikaanse inflatiecijfers hoger uitvallen dan voorspeld en beleggers er meer aan gaan twijfelen of de Fed de prijzen in bedwang krijgt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 26 лютого 2027 року інфляція, яку інвестори закладають на найближчі 5 років, буде нижчою, ніж на закритті торгів 9 грудня 2026 року.",
+     "why": "Нафта Brent дешевшає 4 торгові сесії поспіль. Побоювання щодо постачання нафти через Ормузьку протоку слабшають. У Китаї ціни виробників і ціни в магазинах знизилися порівняно з попереднім місяцем. Дешевшають і товари, які Китай продає світові. ФРС у відповідь на інфляцію підвищує ставки. На нашу думку, разом усі 3 чинники тягнуть очікувану інвесторами інфляцію вниз. Ми помилимося, якщо нафта подорожчає і коштуватиме понад 100 доларів за барель або близько того. Ми також помилимося, якщо наступні дані про ціни у США виявляться вищими за прогнози, а інвестори дедалі більше сумніватимуться, що ФРС здатна приборкати ціни."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月26日收盘时，投资者对美国未来5年通胀的预期会低于2026年12月9日收盘时的水平。",
+     "why": "布伦特原油价格已经连续4个交易日下跌。市场对霍尔木兹海峡石油供应的担忧也在减退。中国的工厂出厂价格和商店里的消费价格都比上个月有所下降，中国卖往世界各地的商品也在变便宜。为了应对通胀，美联储正在提高利率。我们认为，油价、中国物价和美联储加息这3个因素合在一起，会把投资者的通胀预期往下拉。如果油价涨到每桶约100美元以上，我们的判断就错了。如果接下来公布的美国物价数据高于预测，投资者越来越怀疑美联储能否压住物价，我们同样会判断错误。"
+    }
+   }
+  }
+ },
+ "UGA|down|2026-12-31|oil": {
+  "ledger": {
+   "en_hash": "7b8d5c54f43570705ed521d5f44497958ddd53ea7d951397911833d7d05553cb",
+   "texts": {
+    "en": {
+     "statement": "On 2026-12-31, the US gasoline price fund UGA will close below 114.16 dollars, its close on 2026-12-07.",
+     "why": "We expect gasoline to keep easing through year-end. UGA has fallen over a month only about 44 in 100 times, so this guess has to beat its usual rise. The news points down. US stocks of gasoline and diesel grew in the latest weekly count. The average pump price fell 5 cents a gallon in the week to 12-04. Winter is the slow driving season. Crude oil, the main input for gasoline, is under pressure from expected oversupply. UGA has already dropped from 128.26 dollars on 11-06 to 114.16 dollars. We are wrong if a refinery outage, a cold snap or a jump in crude from Gulf tanker attacks lifts UGA above 114.16 dollars on 12-31."
+    }
+   }
+  }
+ },
+ "UNG|down|2027-02-26|grounded": {
+  "ledger": {
+   "en_hash": "6f1dabd708a890214ec73db534b251d395372b883804e8db3e0961e1ffc91d88",
+   "texts": {
+    "de": {
+     "statement": "Wir vermuten, dass der Preis für US-Erdgas, gemessen am Erdgasfonds UNG, am 26. Februar 2027 niedriger liegt als zum Handelsschluss am 9. Dezember 2026.",
+     "why": "Wir erwarten, dass die Gaspreise im weiteren Verlauf des Winters sinken. Über etwa ein Quartal gesehen ist der Fonds nur in 34 von 100 Fällen gestiegen, in 66 von 100 Fällen ging es abwärts. Bis Mitte Dezember sagen die Wetterberichte für den größten Teil der USA höhere Temperaturen als üblich voraus. Deshalb wird weniger Gas zum Heizen verbrannt. In den Speichern liegen 96 Milliarden Kubikfuß mehr als im Durchschnitt der letzten 5 Jahre. Auch die Förderung ist gestiegen und kann sich mit ihrem Rekord messen. Die US-Energiebehörde erwartet von November bis März einen Durchschnittspreis von rund 2,87 Dollar je Einheit und damit weniger als die etwa 3,2 bis 3,5 Dollar, die zuletzt gezahlt wurden. Falsch liegen wir, wenn eine lange, strenge Kältewelle im Januar oder Februar die Speicher leert und den Fonds über seinen Schlusskurs vom 9. Dezember 2026 treibt."
+    },
+    "en": {
+     "statement": "The US natural gas fund (UNG) will close lower on February 26, 2027 than at its close on December 9, 2026.",
+     "why": "We expect gas prices to drift lower through the rest of winter. Over about a quarter, this fund has risen only 34 in 100 times, so falling is already the usual path (66 in 100). The news should push that further. Weather forecasts show most of the US warmer than normal through mid-December, which means less gas burned for heat. Gas in storage is 96 billion cubic feet above the five-year average, and production is near a record. The US energy agency expects gas to average about 2.87 dollars per unit from November to March, below the roughly 3.2 to 3.5 dollars seen recently. We are wrong if a long, hard cold spell in January or February drains storage and lifts the fund above its December 9 close."
+    },
+    "es": {
+     "statement": "Creemos que el precio del gas natural en Estados Unidos, medido por el fondo que lo sigue, será más bajo el 26 de febrero de 2027 que al cierre del 9 de diciembre de 2026.",
+     "why": "Esperamos que el gas se abarate durante lo que queda de invierno. En periodos de alrededor de un trimestre, el fondo ha subido 34 de cada 100 veces y ha bajado 66 de cada 100. Hasta mediados de diciembre se prevén temperaturas más altas de lo normal en la mayor parte de Estados Unidos, así que se quema menos gas para calefacción. El gas almacenado supera en 96.000 millones de pies cúbicos la media de 5 años, y la producción va al alza, en niveles de récord. La agencia de energía de Estados Unidos espera un precio medio de unos 2,87 dólares por unidad de noviembre a marzo, por debajo de los aproximadamente 3,2 a 3,5 dólares vistos hace poco. Nos equivocaremos si una ola de frío larga e intensa en enero o febrero reduce las reservas y lleva el fondo por encima de su cierre del 9 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix du gaz naturel aux États-Unis, mesuré par le fonds UNG, sera plus bas le 26 février 2027 qu'à la clôture du 9 décembre 2026.",
+     "why": "Nous attendons une baisse des prix du gaz pendant le reste de l'hiver. Sur une période d'environ un trimestre, le fonds n'a monté que 34 fois sur 100, contre 66 fois sur 100 où il a baissé. La météo annonce des températures supérieures à la normale dans la plus grande partie des États-Unis jusqu'à la mi-décembre. On brûle donc moins de gaz pour se chauffer. Les stocks de gaz dépassent de 96 milliards de pieds cubes leur moyenne sur 5 ans. La production est en hausse, à un niveau record. L'agence américaine de l'énergie prévoit un prix moyen d'environ 2,87 dollars par unité de novembre à mars, plus bas que les 3,2 à 3,5 dollars environ vus récemment. Nous aurons tort si une longue vague de grand froid en janvier ou en février fait fondre les stocks et pousse le fonds au-dessus de sa clôture du 9 décembre."
+    },
+    "it": {
+     "statement": "La nostra ipotesi è che il 26 febbraio 2027 il prezzo del gas naturale americano, misurato dal fondo UNG, sia più basso rispetto alla chiusura del 9 dicembre 2026.",
+     "why": "Ci aspettiamo che il prezzo del gas scenda nel resto dell'inverno. In passato, su periodi di circa un trimestre, il fondo è sceso più spesso di quanto sia salito: 66 volte su 100 è andato giù e solo 34 volte su 100 è andato su. Fino a metà dicembre le previsioni indicano temperature sopra la norma in gran parte degli Stati Uniti. Di conseguenza si brucia meno gas per il riscaldamento. Le scorte di gas superano di 96 miliardi di piedi cubi la media degli ultimi 5 anni. Anche la produzione è alta, su livelli da record. L'agenzia americana per l'energia prevede da novembre a marzo un prezzo medio di circa 2,87 dollari per unità, più basso dei valori visti di recente, tra circa 3,2 e 3,5 dollari. L'ipotesi si rivelerà sbagliata se a gennaio o febbraio un'ondata di gelo lunga e intensa ridurrà le scorte e porterà il fondo sopra la chiusura del 9 dicembre 2026."
+    },
+    "ja": {
+     "statement": "米国の天然ガス価格に連動するファンド(UNG)は、2027年2月26日の時点で、2026年12月9日の終値より安くなると私たちは予想しています。",
+     "why": "天然ガスの価格は、この冬の終わりにかけて下がっていくと私たちはみています。このファンドはもともと値下がりすることの方が多く、過去の同じくらいの長さの期間では、100回のうち66回で下落し、上昇したのは34回だけでした。天気予報によると、12月中旬までは米国の大部分で気温が平年より高くなる見込みです。そのため、暖房に使われるガスの量は減ります。ガスの在庫は過去5年の平均を960億立方フィート上回り、生産量も過去最高を超える水準に増えています。米国のエネルギー当局は、11月から3月までの平均価格を取引単位あたり約2.87ドルと見込んでおり、これは最近の3.2〜3.5ドル前後を下回ります。この予想が外れるのは、1月か2月に厳しい寒波が長く続いて在庫が大きく減り、ファンドの価格が12月9日の終値を上回った場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat het fonds dat de Amerikaanse aardgasprijs volgt, op 26 februari 2027 lager staat dan bij het slot van 9 december 2026.",
+     "why": "We verwachten dat de gasprijs de rest van de winter daalt. Over een periode van ongeveer een kwartaal steeg het fonds in het verleden in 34 van de 100 gevallen, tegenover 66 van de 100 gevallen waarin het daalde. Tot halverwege december wordt het in het grootste deel van de VS warmer dan normaal, zo blijkt uit de weersverwachting. Daardoor wordt er minder gas verstookt voor verwarming. In de opslag zit 96 miljard kubieke voet meer gas dan gemiddeld over 5 jaar. De gasproductie is opgelopen tot rond het record. Het Amerikaanse energieagentschap rekent van november tot en met maart op een gemiddelde gasprijs van ongeveer 2,87 dollar per eenheid, lager dan de grofweg 3,2 tot 3,5 dollar van de afgelopen tijd. We zitten ernaast als een lange, strenge kou in januari of februari de voorraden flink laat slinken en het fonds boven het slot van 9 december 2026 uitkomt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 26 лютого 2027 року ціни на природний газ у США (фонд UNG) будуть нижчими, ніж на закритті торгів 9 грудня 2026 року.",
+     "why": "Ми очікуємо, що до кінця зими газ дешевшатиме. Приблизно за квартал цей фонд зростав лише в 34 випадках зі 100, а в 66 зі 100 було навпаки. Прогнози обіцяють, що до середини грудня на більшій частині США буде тепліше, ніж зазвичай. Отже, на опалення спалюватимуть менше газу. У сховищах його на 96 мільярдів кубічних футів більше, ніж у середньому за 5 років. Видобуток газу зріс до рекордного рівня. Енергетичне відомство США очікує, що з листопада до березня газ коштуватиме в середньому близько 2,87 долара за одиницю, тобто менше, ніж нещодавні 3,2–3,5 долара. Ми помилимося, якщо в січні або лютому вдарять тривалі сильні морози, запаси у сховищах швидко танутимуть, а фонд підніметься вище рівня закриття 9 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月26日收盘时，以天然气基金UNG衡量的美国天然气价格会低于2026年12月9日收盘时的水平。",
+     "why": "我们预计，天然气价格在冬季剩下的时间里会走低。从以往看，在大约一个季度的时间里，这只基金每100次中只有34次上涨，另外66次下跌。天气预报显示，到2026年12月中旬，美国大部分地区的气温会高于正常水平，取暖烧掉的天然气也就会减少。天然气库存比5年平均水平高出960亿立方英尺，产量也升到了创纪录的高位。美国能源主管机构预计，2026年11月到2027年3月的平均气价约为每单位2.87美元，低于近期大约3.2到3.5美元的水平。如果2027年1月或2月出现持续很久的严寒，消耗大量库存，把基金价格推到2026年12月9日的收盘价之上，我们的判断就错了。"
+    }
+   }
+  }
+ },
+ "UST2Y / ZT|down|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "8336b0b269bae41b765db860e307a64daba127d6597f5fed563bb01f2363412b",
+   "texts": {
+    "de": {
+     "statement": "Wir vermuten, dass der Zins, den der US-Staat für Kredite mit 2 Jahren Laufzeit zahlt, am 31. März 2027 niedriger liegt als zum Handelsschluss am 9. Dezember 2026.",
+     "why": "Der Zins für 2 Jahre richtet sich vor allem danach, welche Schritte der US-Notenbank Fed die Händler als Nächstes erwarten. Für 2027 rechnen sie mit rund 2 weiteren Zinserhöhungen, zusätzlich zu der in dieser Woche. Im November ist die Zahl der Arbeitsplätze in den USA jedoch um 6.000 gesunken, erwartet worden waren rund 80.000 neue Stellen. Zudem wurden die Zahlen für frühere Monate um etwa 78.000 Stellen nach unten korrigiert. Kanadas Notenbank hat heute ihren Leitzins erhöht. Sie deutete aber auch an, dass es damit vorerst genug sein könnte. Bleiben die US-Arbeitsmarktdaten schwach, dürften die Händler weniger Zinserhöhungen der Fed erwarten, und der Zins für 2 Jahre dürfte bis März sinken. Falsch liegen wir, wenn Anfang 2027 die Inflation anzieht und die Fed die Zinsen weiter anhebt."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 2 years will be lower on March 31, 2027 than at the December 9, 2026 close.",
+     "why": "The 2-year rate mostly follows what traders think the Fed (the US central bank) will do next. Traders already expect about two more Fed rate rises in 2027 on top of this week's. But the economy lost 6,000 jobs in November, when about 80,000 new jobs were expected, and earlier months were revised down by about 78,000 jobs. Canada's central bank raised rates today but hinted it is done for now. If US job numbers stay weak, traders should drop some of the expected rises and the 2-year rate should ease by March. We would be wrong if inflation stays hot and the Fed keeps raising rates in early 2027."
+    },
+    "es": {
+     "statement": "Creemos que el interés que paga el Gobierno de Estados Unidos por pedir dinero prestado a 2 años será más bajo el 31 de marzo de 2027 que al cierre del 9 de diciembre de 2026.",
+     "why": "Este interés depende sobre todo de lo que los operadores creen que hará la Reserva Federal, el banco central de Estados Unidos. Ahora esperan unas 2 subidas de tipos más en 2027, además de la de esta semana, y eso empuja el interés al alza. Pero el empleo flojea: en noviembre Estados Unidos perdió 6000 puestos de trabajo, cuando se esperaba que creara unos 80.000. Además, los datos de meses anteriores se revisaron a la baja en unos 78.000 empleos. El banco central de Canadá ha subido hoy los tipos, aunque ha dado a entender que por ahora no hará más cambios. Si el empleo en Estados Unidos sigue débil, creemos que los operadores contarán con menos subidas de la Reserva Federal y que el interés a 2 años habrá bajado para marzo. Nos equivocaremos si a comienzos de 2027 la inflación repunta y la Reserva Federal sigue subiendo los tipos."
+    },
+    "fr": {
+     "statement": "Nous pensons que le taux d'intérêt que l'État américain paie pour emprunter sur 2 ans sera plus bas le 31 mars 2027 qu'à la clôture du 9 décembre 2026.",
+     "why": "Le taux à 2 ans dépend surtout de ce que les marchés attendent des prochaines décisions de la Fed, la banque centrale américaine. Ils prévoient environ 2 hausses de taux supplémentaires en 2027, en plus de celle de cette semaine. Or les États-Unis ont perdu 6 000 emplois en novembre, alors qu'on attendait environ 80 000 créations. Les chiffres des mois précédents ont aussi été revus en baisse, d'environ 78 000 emplois. La banque centrale du Canada a relevé son taux aujourd'hui. Elle a toutefois laissé entendre qu'elle pourrait en rester là pour l'instant. Si l'emploi américain reste faible, les marchés devraient miser sur moins de hausses de la Fed, et le taux à 2 ans devrait baisser d'ici mars. Nous aurons tort si l'inflation et les taux de la Fed montent encore au début de 2027."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 l'interesse che il governo americano paga per prendere in prestito denaro a 2 anni sia più basso rispetto alla chiusura del 9 dicembre 2026.",
+     "why": "Il tasso a 2 anni segue soprattutto le attese degli operatori sulle prossime mosse della Fed, la banca centrale americana. Per il 2027 gli operatori prevedono circa altri 2 rialzi dei tassi, oltre a quello di questa settimana. A novembre, però, gli Stati Uniti hanno perso 6.000 posti di lavoro, mentre se ne attendevano circa 80.000 in più. Anche i dati dei mesi precedenti sono stati rivisti al ribasso, di circa 78.000 posti. Oggi la banca centrale del Canada ha alzato i tassi. Ha anche lasciato intendere che per ora potrebbe fermarsi. Se i dati sul lavoro americano resteranno deboli, ci aspettiamo che gli operatori mettano in conto meno rialzi della Fed e che entro marzo il tasso a 2 anni scenda. Ci sbagliamo se all'inizio del 2027 l'inflazione sale e la Fed continua ad alzare i tassi."
+    },
+    "ja": {
+     "statement": "米国の2年国債利回り(米国政府が2年間お金を借りるときの金利)は、2027年3月31日の時点で、2026年12月9日の終値より低くなると私たちは予想しています。",
+     "why": "2年国債の利回りは、米国の中央銀行にあたるFRBが次にどう動くかという市場の見方に、おおむね沿って動きます。市場は、今週の利上げに加えて、2027年にもあと2回ほどの利上げを見込んでいます。ところが、11月の米国の雇用は約80,000人の増加が予想されていたのに、実際には6,000人減りました。それより前の月の雇用者数も、合わせて約78,000人下方修正されています。カナダの中央銀行は今日、利上げを決めましたが、利上げは当面これで終わりかもしれないとの含みも持たせました。米国の雇用の弱さが続けば、市場が織り込む利上げの見込みは後退し、2年国債の利回りも3月までに下がると私たちはみています。この予想が外れるのは、2027年の初めに物価の伸びが強まり、FRBがさらに金利を引き上げた場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de rente die de Amerikaanse overheid betaalt om geld te lenen voor 2 jaar, op 31 maart 2027 lager staat dan bij het slot van 9 december 2026.",
+     "why": "Deze rente hangt vooral af van wat handelaren denken dat de Fed, de Amerikaanse centrale bank, gaat doen. Zij rekenen voor 2027 op nog zo'n 2 renteverhogingen, boven op die van deze week. Maar in november gingen er in de VS 6.000 banen verloren, terwijl er ongeveer 80.000 nieuwe banen werden verwacht. De banencijfers van eerdere maanden zijn bovendien met zo'n 78.000 naar beneden bijgesteld. De Canadese centrale bank heeft de rente vandaag verhoogd, maar liet ook doorschemeren dat ze voorlopig klaar is. Blijven de Amerikaanse banencijfers zwak, dan zullen handelaren volgens ons op minder renteverhogingen van de Fed rekenen en zakt deze rente tegen maart. We zitten ernaast als de inflatie begin 2027 oploopt en de Fed de rente verder verhoogt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року ставка, під яку уряд США позичає гроші на 2 роки, буде нижчою, ніж на закритті торгів 9 грудня 2026 року.",
+     "why": "Ця ставка залежить насамперед від того, яких кроків трейдери чекають від ФРС. Зараз вони розраховують, що, крім підвищення цього тижня, ФРС підніме ставку ще приблизно 2 рази у 2027 році. Водночас у листопаді кількість робочих місць у США скоротилася на 6 тисяч, хоча очікували приросту приблизно на 80 тисяч. Дані за попередні місяці теж переглянули вниз, приблизно на 78 тисяч робочих місць. Центральний банк Канади сьогодні підвищив ставку. Водночас він натякнув, що поки що може на цьому зупинитися. Якщо дані про зайнятість у США залишатимуться слабкими, трейдери, за нашим припущенням, закладатимуть менше підвищень ФРС, і до березня ця ставка знизиться. Ми помилимося, якщо на початку 2027 року інфляція та ставки ФРС підуть угору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日收盘时，美国政府借2年期资金要付的利率会低于2026年12月9日收盘时的水平。",
+     "why": "2年期利率主要跟着交易员对美联储下一步行动的看法走。交易员目前预计，除了本周这次加息，美联储在2027年还会再加息约2次。但美国11月的就业岗位减少了6000个，而市场原本预计会新增约8万个。更早几个月的就业人数也被下调了约7.8万个。加拿大央行今天提高了利率，同时暗示加息可能暂时告一段落。我们认为，如果美国就业数据继续疲弱，交易员到2027年3月就会调低对美联储加息的预期，2年期利率也会随之下降。如果2027年初通胀走高，美联储继续提高利率，我们的判断就错了。"
+    }
+   }
+  }
+ }
+}

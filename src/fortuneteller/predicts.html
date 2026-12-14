@@ -118,9 +118,9 @@ main { max-width: 960px; }
 .chips::after { content: ''; flex: none; width: 8px; }
 .chips[hidden] { display: none; }
 @media (max-width: 699px) { .chips { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); } }
-.chips button { flex: none; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; min-height: 44px; }
+.chips button, .chips a { flex: none; display: inline-flex; align-items: center; text-decoration: none; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; min-height: 44px; }
 @media (min-width: 700px) { .chips { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 4px 0 10px; } .chips::after { display: none; } }
-.chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips button[aria-pressed="true"], .chips a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--line); margin: 0 0 16px; }
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 12px 4px; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--muted); cursor: pointer; min-height: 48px; }
 .tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
@@ -236,7 +236,7 @@ h2.part, #charts h2, section.basket h2 { font-weight: 700; font-size: 26px; bord
 .kindcard, details.day, section.basket li, .empty { border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; }
 details.day > summary, section.basket li { padding-left: 0; padding-right: 32px; }
 details.day > ol { padding: 0 0 12px; }
-.chips button { border-width: 1px; border-color: var(--rule); border-radius: 4px; }
+.chips button, .chips a { border-width: 1px; border-color: var(--rule); border-radius: 4px; }
 .views button, #charts .switch button { border-width: 1px; border-radius: 4px; }
 .views button[aria-pressed="true"], #charts .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tabs { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--rule); }
@@ -268,7 +268,7 @@ ol#predictions, ol.cards { gap: 28px; }
 </head>
 <body>
 <main>
-  <nav class="chips" id="langs" data-t-aria="aria.language" hidden></nav>
+  <nav class="chips" id="langs" data-t-aria="aria.language"></nav>
   <div class="masthead">__LOGO__
   <h1 data-t-html="head.h1"></h1>
   <button type="button" class="theme" id="theme" data-t-aria="theme.dark"></button></div>
@@ -439,10 +439,8 @@ ol#predictions, ol.cards { gap: 28px; }
 // Step 80 (docs/steps/new-page.md): the regions, the address and Today's pick, kept free of the
 // page so tests can run them alone.
 const REGION_LIST = ['all', 'world', 'us', 'euro', 'uk', 'germany', 'canada', 'switzerland', 'china', 'japan'];
-// Step 96 (docs/steps/languages.md): the page's languages, the one chosen, and its words. The
-// chips stay hidden until the guesses are written in every language (row 4).
+// Step 96 (docs/steps/languages.md): the page's languages, the one chosen, and its words.
 const LANGS = ['en', 'fr', 'de', 'it', 'es', 'nl', 'zh-Hans', 'ja', 'uk'];
-const LANGUAGES_SHOWN = false;
 let LANG = 'en';
 // The address's choice, else the kept one, else the first of the browser's the page offers,
 // matched on the base language (any Chinese is simplified Chinese), else English.
@@ -700,7 +698,6 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
   };
   translate(document);
   const langs = document.getElementById('langs');
-  langs.hidden = !LANGUAGES_SHOWN;
   langs.replaceChildren(...LANGS.map((code) => {
     const a = document.createElement('a');
     a.textContent = (globalThis.CATALOGS[code] || {})['lang.name'] || code;

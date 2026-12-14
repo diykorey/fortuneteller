@@ -1,0 +1,357 @@
+{
+ "ETH|down|2027-01-29|news": {
+  "ledger": {
+   "en_hash": "a174bf4c49f660d0dac1abf9e52bcb86441ecca4c70e9e5af8389443e945fdd9",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis von Ether am 29. Januar 2027 niedriger liegt als zum Handelsschluss am 27. November 2026, als Ether 1.700 Dollar kostete.",
+     "why": "Anleger ziehen Geld aus den Fonds ab, die Ether halten, bisher mehr als 12 Milliarden Dollar. Die Inflation in den USA ist hoch, und die US-Notenbank Fed hebt ihre Zinsen an. Beides belastet gewöhnlich riskante Anlagen wie Kryptowährungen. In dieser Woche ist Ether zwar leicht gestiegen, an den Abflüssen aus den Fonds hat das aber nichts geändert. Ende Januar sehen wir den Preis deshalb unter 1.700 Dollar. Wir liegen falsch, wenn wieder Geld in diese Fonds fließt. Das Gleiche gilt, wenn die Fed andeutet, dass mit den Zinserhöhungen bald Schluss ist."
+    },
+    "en": {
+     "statement": "Ether will be cheaper on January 29, 2027 than on November 27, 2026, when it traded near 1,700 dollars.",
+     "why": "Investors keep pulling money out of the funds that hold ether, with withdrawals of more than 12 billion dollars so far. Meanwhile US inflation is high and the Fed (the US central bank) is raising interest rates, which usually hurts risky bets like crypto. This week's small bounce has not stopped the money leaving. We expect ether to be below 1,700 dollars at the end of January. The guess fails if money starts flowing back into these funds, or if the Fed hints that the rate rises will stop soon."
+    },
+    "es": {
+     "statement": "Creemos que el precio del ether estará más bajo el 29 de enero de 2027 que al cierre del 27 de noviembre de 2026.",
+     "why": "Los inversores están sacando dinero de los fondos que tienen ether: más de 12.000 millones de dólares hasta ahora. La inflación en Estados Unidos es alta y la Reserva Federal (Fed), el banco central del país, está subiendo los tipos de interés. Esa combinación suele hacer caer las apuestas arriesgadas, como las criptomonedas. El ether ha subido un poco esta semana, pero eso no ha frenado la salida de dinero de los fondos. Por eso esperamos que a finales de enero esté por debajo de los 1.700 dólares. Nos equivocaremos si el dinero vuelve a entrar en estos fondos, o si la Fed insinúa que pronto dejará de subir los tipos."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix de l'ether sera plus bas à la clôture du 29 janvier 2027 qu'à celle du 27 novembre 2026.",
+     "why": "Les investisseurs retirent leur argent des fonds qui détiennent de l'ether : plus de 12 milliards de dollars en sont sortis jusqu'ici. L'inflation américaine est élevée et la banque centrale des États-Unis (Fed) relève ses taux d'intérêt. D'ordinaire, cela pèse sur les placements risqués comme les cryptomonnaies. L'ether a un peu monté cette semaine, mais cela n'a pas arrêté les retraits. Nous nous attendons donc à un prix inférieur à 1 700 dollars fin janvier. Nous aurons tort si l'argent revient dans ces fonds, ou si la Fed laisse entendre que ses hausses de taux s'arrêteront bientôt."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 29 gennaio 2027 il prezzo dell'ether sia più basso rispetto alla chiusura del 27 novembre 2026.",
+     "why": "Gli investitori stanno ritirando soldi dai fondi che detengono ether: finora sono usciti più di 12 miliardi di dollari. Negli Stati Uniti l'inflazione è alta e la Fed, la banca centrale americana, sta alzando i tassi di interesse. Di solito questa combinazione fa scendere gli investimenti rischiosi come le criptovalute. Questa settimana l'ether è salito un po', ma i soldi continuano a uscire dai fondi. Per questo ci aspettiamo che a fine gennaio il prezzo sia sotto i 1.700 dollari. Ci sbagliamo se gli investitori tornano a mettere soldi in questi fondi, oppure se la Fed lascia intendere che presto smetterà di alzare i tassi."
+    },
+    "ja": {
+     "statement": "暗号資産イーサの価格は、2027年1月29日の時点で、2026年11月27日の終値1,700ドルより下がっていると私たちは予想しています。",
+     "why": "イーサを保有するファンドからは投資家のお金が流れ出ており、その額はこれまでに120億ドルを超えています。米国のインフレ率は高く、米国の中央銀行にあたるFRBは利上げを進めています。インフレと利上げが重なると、暗号資産のような値動きの激しい投資先は値下がりしやすいのが普通です。今週、イーサは少し上がりましたが、ファンドからお金が流れ出る状況は変わっていません。こうしたことから、1月末の価格は1,700ドルを下回ると見ています。予想が外れるとすれば、ファンドに再びお金が入り始めた場合や、FRBが利上げをまもなく止めるとほのめかした場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de koers van ether op 29 januari 2027 lager staat dan bij het slot van 27 november 2026.",
+     "why": "Beleggers halen geld weg uit de fondsen die ether bezitten, tot nu toe al meer dan 12 miljard dollar. De inflatie in de VS is hoog. De Fed, de Amerikaanse centrale bank, is bezig de rente te verhogen. Hoge inflatie en renteverhogingen drukken meestal de koers van riskante beleggingen zoals crypto. Ether steeg deze week licht, maar dat heeft niets veranderd aan de uitstroom uit de fondsen. We verwachten dat ether eind januari onder 1.700 dollar staat. We zitten ernaast als er weer geld naar deze fondsen toe stroomt. Ook een hint van de Fed dat ze binnenkort stopt met haar rentestappen is een risico voor onze verwachting."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 29 січня 2027 року ефір буде дешевшим, ніж на закритті торгів 27 листопада 2026 року, коли він коштував 1700 доларів.",
+     "why": "Інвестори виводять гроші з фондів, які тримають ефір: наразі вони забрали вже понад 12 мільярдів доларів. Інфляція у США висока, і ФРС, центральний банк США, підвищує ставки. Зазвичай висока інфляція та зростання ставок тягнуть униз ризикованіші активи, зокрема криптовалюти. Цього тижня ефір трохи подорожчав, але гроші з фондів усе одно йдуть. Тому ми очікуємо, що наприкінці січня він коштуватиме менше ніж 1700 доларів. Ми помилимося, якщо гроші почнуть повертатися в ці фонди. Ми також помилимося, якщо ФРС натякне, що скоро припинить підвищувати ставки."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月29日收盘时，以太币的价格会低于2026年11月27日的收盘价。",
+     "why": "投资者一直在从持有以太币的基金里撤资，到目前为止已撤出超过120亿美元。美国通胀偏高，美联储正在加息。通胀高、利率又上升的时候，加密货币这类高风险投资通常会下跌。本周以太币小幅上涨，但基金资金外流的局面并没有改变。所以我们预计，到1月底，以太币的价格会低于1700美元。如果资金重新流入这些基金，我们就可能猜错；如果美联储暗示很快会停止调整利率，我们也可能猜错。"
+    }
+   }
+  }
+ },
+ "GC / XAU|down|2027-01-29|news": {
+  "ledger": {
+   "en_hash": "f16b8bfd0623030831090098fe802e0bece69f4b617b9fd72c35b864d4a85e32",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Goldpreis am 29. Januar 2027 niedriger liegt als zum Handelsschluss am 27. November 2026, als Gold 3.660 Dollar kostete.",
+     "why": "Die US-Notenbank Fed wird ihre Zinsen am 9. Dezember 2026 so gut wie sicher anheben. Dass im Januar eine weitere Erhöhung folgt, halten Händler für recht wahrscheinlich: Sie sehen die Chance bei etwa 60 von 100. Gold wirft keine Zinsen ab und verliert an Reiz, wenn die Zinsen steigen. Seit Oktober ist der Preis bereits kräftig gefallen. Am Freitag ging es zwar um etwa 3 Prozent nach oben, doch das halten wir für ein kurzes Aufbäumen und nicht für eine Wende. Bis Ende Januar rechnen wir mit einem niedrigeren Goldpreis. Wir liegen falsch, wenn die Fed signalisiert, dass sie mit ihren Zinserhöhungen fertig ist. Auch der Konflikt im Nahen Osten könnte Anleger in Scharen ins Gold treiben und den Preis steigen lassen."
+    },
+    "en": {
+     "statement": "Gold will be cheaper on January 29, 2027 than at its November 27, 2026 close, after Friday's bounce to roughly 3,660 dollars an ounce.",
+     "why": "The Fed (the US central bank) is almost certain to raise interest rates on December 9, and traders give a second rise in January about 60 in 100 odds. Higher rates make gold, which pays no interest, less attractive, and gold has already dropped sharply since October. We read Friday's jump of about 3 in 100 as a short bounce, not a turn, and expect gold to be lower by late January. The guess fails if the Fed signals it is done raising rates, or if the Middle East conflict sends people rushing to buy gold."
+    },
+    "es": {
+     "statement": "Creemos que el precio del oro estará más bajo el 29 de enero de 2027 que al cierre del 27 de noviembre de 2026, que fue de 3.660 dólares.",
+     "why": "Es casi seguro que la Reserva Federal (Fed), el banco central de Estados Unidos, subirá los tipos de interés el 9 de diciembre de 2026. Los inversores calculan además unas 60 posibilidades de cada 100 de que vuelva a subirlos en enero. El oro no paga intereses, así que pierde atractivo cuando los tipos suben. Desde octubre ha caído con fuerza, y la subida del viernes, de alrededor de un 3 por 100, nos parece pasajera y no un cambio de tendencia. Por eso esperamos un precio más bajo a finales de enero. Nos equivocaremos si la Fed da a entender que ya ha terminado de subir los tipos, o si el conflicto en Oriente Medio desata una carrera por comprar oro que haga subir su precio."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix de l'or sera plus bas à la clôture du 29 janvier 2027 qu'à celle du 27 novembre 2026, où il était de 3 660 dollars l'once.",
+     "why": "La banque centrale américaine (Fed) va presque certainement relever ses taux d'intérêt le 9 décembre 2026. Les opérateurs de marché estiment à environ 60 sur 100 les chances d'une nouvelle hausse en janvier. Or, quand les taux montent, l'or attire moins, car il ne rapporte pas d'intérêts. Son prix a d'ailleurs fortement baissé depuis octobre. Il a bien repris environ 3 % vendredi, mais nous y voyons un sursaut passager, pas un retournement. Nous nous attendons donc à un or moins cher fin janvier. Nous aurons tort si la Fed laisse entendre qu'elle en a fini avec les hausses de taux, ou si le conflit au Moyen-Orient provoque une ruée sur l'or qui fait grimper son prix."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 29 gennaio 2027 il prezzo dell'oro sia più basso rispetto alla chiusura del 27 novembre 2026, a 3.660 dollari.",
+     "why": "È quasi certo che il 9 dicembre 2026 la Fed, la banca centrale americana, alzerà i tassi di interesse. Per gli operatori, la probabilità di un altro rialzo a gennaio è di circa 60 su 100. L'oro non paga interessi, quindi quando i tassi salgono diventa meno attraente. Da ottobre il suo prezzo è sceso bruscamente. Venerdì è risalito di circa 3 su 100, ma lo consideriamo un rimbalzo di breve durata e non un'inversione di rotta. Per questo ci aspettiamo un prezzo più basso a fine gennaio. Ci sbagliamo se la Fed fa capire che ha finito di alzare i tassi, oppure se il conflitto in Medio Oriente scatena una corsa all'oro e ne fa salire il prezzo."
+    },
+    "ja": {
+     "statement": "金の価格は、2027年1月29日の時点で、2026年11月27日の終値3,660ドルより下がっていると私たちは予想しています。",
+     "why": "米国の中央銀行にあたるFRBは、2026年12月9日に利上げをすることがほぼ確実です。続けて1月にも利上げがあるとの見方も強く、市場が見込む確率は約60%(100のうち60ほど)です。金は持っていても利息がつかないため、金利が上がると魅力が薄れます。実際、金の価格は10月から大きく下がってきました。金曜日には約3%上がりましたが、私たちはこれを短期的な動きと見ており、流れが上向きに変わったとは考えていません。こうしたことから、金の価格は1月下旬までに下がると見ています。予想が外れるとすれば、FRBが利上げはもう終わりだと示した場合や、中東の紛争を受けて金を買う動きが急に強まり、価格が上がった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de goudprijs op 29 januari 2027 lager staat dan bij het slot van 27 november 2026, toen die 3.660 dollar was.",
+     "why": "De Fed, de Amerikaanse centrale bank, verhoogt op 9 december 2026 vrijwel zeker de rente. Handelaren schatten de kans op nog een verhoging in januari op ongeveer 60 op 100. Een hogere rente maakt goud minder aantrekkelijk, want goud levert geen rente op. Sinds oktober is de goudprijs al scherp gedaald. Vrijdag steeg goud met ongeveer 3 dollar op elke 100 dollar, maar wij zien dat als een korte opleving en niet als een ommekeer. We verwachten dat goud eind januari goedkoper is. We zitten ernaast als de Fed laat merken dat ze klaar is met het aanpassen van de rente. Ook als beleggers door het conflict in het Midden-Oosten massaal goud gaan kopen, kan de prijs juist stijgen."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 29 січня 2027 року золото буде дешевшим, ніж на закритті торгів 27 листопада 2026 року, коли воно коштувало 3660 доларів.",
+     "why": "ФРС, центральний банк США, майже напевно підвищить ставку 9 грудня 2026 року. Імовірність ще одного підвищення в січні трейдери оцінюють приблизно як 60 зі 100. Золото не приносить відсотків, тому за вищих ставок воно менш привабливе. Із жовтня воно різко подешевшало. У п'ятницю золото подорожчало приблизно на 3 долари на кожні 100, але ми вважаємо це короткочасним відскоком, а не розворотом. Тому ми очікуємо, що до кінця січня ціна золота знизиться. Ми помилимося, якщо ФРС дасть зрозуміти, що більше не підвищуватиме ставок. Ми також помилимося, якщо через конфлікт на Близькому Сході люди кинуться купувати золото й воно подорожчає."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月29日收盘时，黄金价格会低于2026年11月27日的收盘价3660美元。",
+     "why": "美联储几乎肯定会在2026年12月9日加息。交易员还认为，1月再次加息的可能性在100次里约占60次。黄金不付利息，利率越高，黄金的吸引力就越小。10月以来，金价已经大幅下跌。2026年11月27日金价有所反弹，每100美元约涨3美元，但我们认为这只是短暂回升，并不是行情反转。所以我们预计，到1月下旬，金价会更低。如果美联储表示利率调整已经结束，我们就可能猜错；如果中东冲突引发抢购黄金，推高金价，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "ITB|down|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "e5f62611d97d967dd29bc5398e4ea027fc95e58586893641db9bbda3898575dd",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Hausbauer, gemessen am Fonds ITB, am 31. März 2027 niedriger stehen als zum Börsenschluss am 27. November 2026.",
+     "why": "Die Inflation in den USA liegt bei 3,8 Prozent im Jahr. Die US-Notenbank Fed dürfte ihre Zinsen demnächst anheben, und im Januar folgt wahrscheinlich eine weitere Erhöhung. Für Kredite mit 10 Jahren Laufzeit zahlt der amerikanische Staat rund 4,9 Dollar Zinsen im Jahr je 100 Dollar. Die Bauzinsen bewegen sich im Gleichschritt mit diesen Staatszinsen. Teure Hypotheken schrecken Käufer neuer Häuser ab. Wir rechnen deshalb damit, dass die Aktien der Hausbauer Ende März niedriger stehen als nach dem breiten Kursanstieg vom Freitag. Wir liegen falsch, wenn die Inflation schnell nachlässt. Das Gleiche gilt, wenn die langfristigen Zinsen deutlich unter 4,5 Prozent im Jahr fallen und Hypotheken dadurch billiger werden."
+    },
+    "en": {
+     "statement": "US homebuilder stocks (ITB fund) will close lower on March 31, 2027 than on November 27, 2026.",
+     "why": "Inflation is running at 3.8 in 100 a year, and the Fed (the US central bank) is about to raise interest rates, with another rise likely in January. The interest on 10-year US government loans is near 4.9 in 100 a year, and mortgage rates move with it. Expensive mortgages keep buyers away from new homes, so we expect homebuilder shares to be lower by the end of March than after Friday's broad market rally. The guess fails if inflation falls quickly and long-term interest drops well below 4.5 in 100 a year, which would make mortgages cheaper."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las constructoras de viviendas de Estados Unidos estarán más bajas el 31 de marzo de 2027 que al cierre del 27 de noviembre de 2026.",
+     "why": "La inflación en Estados Unidos es del 3,8 por 100 anual. La Reserva Federal (Fed), el banco central del país, se dispone a subir los tipos de interés, y es probable que vuelva a hacerlo en enero. El interés que paga el Gobierno estadounidense por sus préstamos a 10 años ronda el 4,9 por 100 anual, y las hipotecas suelen moverse a la par. Con hipotecas caras, menos gente puede comprar una casa nueva. Por eso esperamos que a finales de marzo estas acciones valgan menos que tras la subida general de la bolsa del viernes. Nos equivocaremos si la inflación baja rápido, o si el interés a largo plazo cae muy por debajo del 4,5 por 100 anual y abarata las hipotecas."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions des constructeurs de maisons américains seront plus bas à la clôture du 31 mars 2027 qu'à celle du 27 novembre 2026.",
+     "why": "Aux États-Unis, l'inflation est de 3,8 % par an, soit 3,8 dollars de plus pour 100 dollars d'achats. La banque centrale américaine (Fed) s'apprête à relever ses taux d'intérêt, et une nouvelle hausse est probable en janvier. L'État américain emprunte sur 10 ans à un taux proche de 4,9 % par an, et les taux des crédits immobiliers évoluent dans le même sens que ce taux. Des crédits chers découragent les acheteurs de maisons neuves. Nous nous attendons donc à ce que les actions des constructeurs soient, fin mars, sous leur niveau atteint après la hausse générale de la Bourse vendredi. Nous aurons tort si l'inflation recule rapidement, ou si les taux à long terme descendent nettement sous 4,5 % par an, ce qui rendrait les crédits immobiliers moins chers."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 le azioni dei costruttori di case americani siano più in basso rispetto alla chiusura del 27 novembre 2026.",
+     "why": "Negli Stati Uniti l'inflazione è di 3,8 su 100 l'anno. La Fed, la banca centrale americana, si prepara ad alzare i tassi di interesse, e un altro rialzo è probabile a gennaio. Gli interessi che lo Stato americano paga sui prestiti a 10 anni sono vicini a 4,9 su 100 l'anno, e i tassi dei mutui si muovono di pari passo. Mutui così cari frenano chi vorrebbe comprare una casa nuova. Per questo ci aspettiamo che a fine marzo le azioni dei costruttori siano sotto i livelli raggiunti dopo il rialzo generale dei mercati di venerdì. Ci sbagliamo se l'inflazione scende in fretta, oppure se gli interessi a lungo termine calano ben sotto 4,5 su 100 l'anno e rendono i mutui meno cari."
+    },
+    "ja": {
+     "statement": "米国の住宅建設会社の株価は、2027年3月31日の時点で、2026年11月27日の終値より下がっていると私たちは予想しています。",
+     "why": "米国のインフレ率は年3.8%で、100ドルにつき3.8ドル物価が上がっている計算です。米国の中央銀行にあたるFRBは近く利上げをする見込みで、1月にも追加の利上げがありそうです。米国政府が10年間お金を借りるときの金利は、年4.9%近くです。住宅ローンの金利は、この10年物の金利と連動して動きます。ローンの負担が重いため、新築住宅を買う人は減りそうです。こうしたことから、住宅建設会社の株価は3月末までに、金曜日に株式市場全体が上がった後の水準を下回ると見ています。予想が外れるとすれば、インフレ率が急に下がった場合や、長期の金利が年4.5%を大きく下回り、住宅ローンの負担が軽くなった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de aandelen van Amerikaanse huizenbouwers op 31 maart 2027 lager staan dan bij het slot van 27 november 2026.",
+     "why": "De inflatie in de VS komt neer op 3,8 dollar per jaar op elke 100 dollar. De Fed, de Amerikaanse centrale bank, staat op het punt de rente te verhogen en doet dat in januari waarschijnlijk opnieuw. Op leningen met een looptijd van 10 jaar betaalt de Amerikaanse overheid rond 4,9 dollar rente per jaar op elke 100 dollar. De hypotheekrente beweegt met die rente mee. Hoge hypotheeklasten schrikken kopers van nieuwe huizen af. We verwachten daarom dat de aandelen van huizenbouwers eind maart lager staan dan na de brede koersstijging van vrijdag. We zitten ernaast als de inflatie snel daalt. Dat geldt ook als de langlopende rente ver onder 4,5 dollar per jaar op elke 100 dollar zakt, want dan worden hypotheken goedkoper."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 31 березня 2027 року акції американських забудовників житла будуть дешевшими, ніж на закритті торгів 27 листопада 2026 року.",
+     "why": "Інфляція у США становить 3,8 долара на кожні 100 доларів за рік. ФРС, центральний банк США, незабаром підвищить ставку і, ймовірно, зробить це ще раз у січні. За позиками на 10 років уряд США платить близько 4,9 долара на рік із кожних 100. Ставки за іпотекою рухаються разом із відсотками за цими державними позиками. Дорога іпотека відлякує покупців нових будинків. Тому ми очікуємо, що наприкінці березня акції забудовників коштуватимуть менше, ніж після п'ятничного зростання всього ринку. Ми помилимося, якщо інфляція швидко знизиться. Ми також помилимося, якщо довгострокові ставки впадуть значно нижче 4,5 долара на рік із кожних 100 і іпотека подешевшає."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日收盘时，美国住宅建筑商的股价（以ITB基金计）会低于2026年11月27日的收盘价。",
+     "why": "美国目前的通胀率是：原本100美元的东西，一年后要贵3.8美元。美联储即将加息，1月很可能还会再加。美国政府借10年期的钱，每借100美元，一年要付将近4.9美元利息，而房贷利率通常跟着10年期国债的利率走。房贷成本高，买新房的人就会减少。所以我们预计，到3月底，住宅建筑商的股价会低于2026年11月27日股市普涨之后的水平。如果通胀很快回落，我们就可能猜错；如果长期利率大幅下降，每100美元的年利息远低于4.5美元，带动房贷成本下降，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "SHCOMP|up|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "4c3503fa806c574577b83fabee5f9705e0ec2d11bfcc5b13e1c027ce6cb492d2",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der chinesische Aktienmarkt, gemessen am Shanghai Composite, am 31. März 2027 höher steht als zum Börsenschluss am 27. November 2026, als der Index bei 3.606 Punkten lag.",
+     "why": "Chinas Regierung hat am Freitag zur Mittagszeit zugesagt, den Aktienmarkt zu stützen, ein ungewöhnlicher Schritt. Der Index legte an diesem Tag kräftig zu, um etwa 3,7 Yuan je 100 Yuan. Alle Hilfen zusammen sollen Berichten zufolge mehr als 645 Milliarden Yuan umfassen. Staatsnahe Fonds kaufen gewöhnlich zu, wenn die Kurse nachgeben und Peking sich offen hinter die Börse stellt. Wir rechnen deshalb damit, dass der Index bis Ende März über den Schlussstand vom Freitag steigt. Wir liegen falsch, wenn auf das Versprechen kein echtes Geld folgt und die Kurse wieder abbröckeln. Auch neue US-Zölle gegen China könnten die Aktien nach unten ziehen."
+    },
+    "en": {
+     "statement": "The Chinese stock market (Shanghai Composite) will close higher on March 31, 2027 than on November 27, 2026, when it closed near 3,606 points.",
+     "why": "On Friday China's cabinet made an unusual midday promise to support the stock market, and the index jumped about 3.7 in 100. Reports put China's combined support at more than 645 billion yuan. When Beijing openly backs stocks, state-linked funds usually keep buying when prices dip, so we expect the index to hold above Friday's close by the end of March. The guess fails if the rally fades because no real money follows the promise, or if new US tariffs on China hit stocks."
+    },
+    "es": {
+     "statement": "Creemos que la bolsa china estará más alta el 31 de marzo de 2027 que al cierre del 27 de noviembre de 2026, cuando su índice marcó 3.606 puntos.",
+     "why": "El viernes a mediodía, el Gobierno chino prometió apoyar a la bolsa, un anuncio poco habitual. Ese día el índice subió alrededor de un 3,7 por 100. Según lo publicado, el conjunto de las ayudas de China supera los 645.000 millones de yuanes. Los fondos vinculados al Estado suelen comprar cuando los precios bajan y Pekín respalda abiertamente a la bolsa. Por eso esperamos que a finales de marzo el índice esté por encima del cierre del viernes. Nos equivocaremos si a la promesa no le sigue dinero de verdad y la subida se desinfla, o si nuevos aranceles de Estados Unidos a China hacen caer las acciones."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse chinoise, mesurée par l'indice composite de Shanghai, sera plus haut à la clôture du 31 mars 2027 qu'à celle du 27 novembre 2026, où elle a fini à 3 606 points.",
+     "why": "Vendredi, à la mi-journée, le gouvernement chinois a promis de soutenir la Bourse, une annonce inhabituelle. L'indice a gagné environ 3,7 % ce jour-là, soit environ 3,7 yuans pour 100 yuans placés. L'ensemble des mesures de soutien dépasserait 645 milliards de yuans. Quand les cours baissent et que Pékin soutient ouvertement les actions, les fonds liés à l'État ont l'habitude d'acheter. Nous nous attendons donc à un indice plus élevé fin mars qu'à la clôture de vendredi. Nous aurons tort si la hausse s'essouffle parce que l'argent promis n'arrive pas vraiment, ou si de nouveaux droits de douane américains contre la Chine font baisser les actions."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 la Borsa cinese sia più in alto rispetto alla chiusura del 27 novembre 2026, a 3.606 punti.",
+     "why": "Venerdì, a metà giornata, il governo cinese ha promesso di sostenere la Borsa: un annuncio insolito. Quel giorno l'indice è salito di circa 3,7 su 100. Nel complesso, il sostegno messo in campo dalla Cina supererebbe i 645 miliardi di yuan. Quando Pechino appoggia apertamente le azioni, i fondi legati allo Stato di solito comprano nei momenti di calo dei prezzi. Per questo ci aspettiamo che a fine marzo l'indice sia sopra la chiusura di venerdì. Ci sbagliamo se alla promessa non seguono soldi veri e il rialzo si sgonfia, oppure se nuovi dazi americani sulla Cina fanno scendere le azioni."
+    },
+    "ja": {
+     "statement": "中国の株式市場を代表する上海総合指数は、2027年3月31日の時点で、2026年11月27日の終値3,606より上がっていると私たちは予想しています。",
+     "why": "中国の内閣にあたる国務院は金曜日の昼、株式市場を支えると約束しました。取引日の日中にこうした発表が出るのは異例です。この日の指数は約3.7%(100につき約3.7)上昇しました。報道によると、中国の支援策は合わせて6,450億元を超える規模です。政府がはっきりと株価を支える姿勢を見せているとき、政府系のファンドは株価が下がった場面で買いに入るのが通例です。こうしたことから、3月末の指数は金曜日の終値より高くなると見ています。予想が外れるとすれば、約束に実際の資金が伴わず、上昇分が失われていく場合や、米国の新たな対中関税が株価を押し下げる場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Chinese beurs op 31 maart 2027 hoger staat dan bij het slot van 27 november 2026, toen de index op 3.606 punten eindigde.",
+     "why": "De Chinese regering beloofde vrijdag midden op de dag de aandelenmarkt te steunen, en dat is ongebruikelijk. De index steeg die dag met ongeveer 3,7 punten op elke 100. Alle Chinese steun samen zou meer dan 645 miljard yuan bedragen. Fondsen die aan de staat verbonden zijn, kopen meestal aandelen als de koersen dalen en Peking openlijk achter de beurs gaat staan. We verwachten daarom dat de index eind maart hoger staat dan bij het slot van vrijdag. We zitten ernaast als er na de belofte geen echt geld komt en de koersen weer wegzakken. Ook nieuwe Amerikaanse invoerheffingen op Chinese producten kunnen de aandelen omlaag drukken."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 31 березня 2027 року китайський фондовий ринок буде вищим, ніж на закритті торгів 27 листопада 2026 року, коли індекс становив 3606 пунктів.",
+     "why": "У п'ятницю посеред дня уряд Китаю несподівано пообіцяв підтримати фондовий ринок, що буває нечасто. Того ж дня індекс виріс приблизно на 3,7 пункту на кожні 100. Загальний обсяг підтримки, за повідомленнями, перевищує 645 мільярдів юанів. Коли ціни просідають, а Пекін відкрито підтримує акції, пов'язані з державою фонди зазвичай їх купують. Тому ми очікуємо, що до кінця березня індекс буде вищим, ніж на закритті в п'ятницю. Ми помилимося, якщо за обіцянкою не підуть реальні гроші й ринок розгубить здобуте. Ми також помилимося, якщо нові мита США на китайські товари потягнуть акції вниз."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日收盘时，中国股市的上证指数会高于2026年11月27日的收盘点位3606点。",
+     "why": "2026年11月27日午间，中国国务院罕见地表态，承诺支持股市。当天上证指数大涨，每100点约涨3.7点。据报道，中国各项支持措施合计规模超过6450亿元人民币。以往股价下跌、而北京又公开力挺股市时，有国家背景的资金通常会进场买入。所以我们预计，到3月底，指数会高于11月27日收盘时的水平。如果承诺之后没有真金白银跟进，这轮上涨就可能后继无力、掉头回落，我们就猜错了；如果美国对中国加征新关税，拖累股市下跌，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "UKX|up|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "7deb250e8aed129e7934afc3c54ee434483bf713f07c322c5b79c07afde19d23",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der FTSE 100 am 31. Dezember 2026 höher steht als zum Börsenschluss am 27. November 2026, als der Index bei 10.699 Punkten lag.",
+     "why": "Im Londoner Leitindex haben Öl- und Bergbaukonzerne großes Gewicht. Angriffe auf Tanker und auf saudische Ölanlagen haben den Preis für Brent-Öl auf etwa 96 bis 97 Dollar je Barrel steigen lassen. Der Index gewann am Freitag 0,84 Prozent, angeführt von den Bergbauaktien. Wir rechnen damit, dass das teure Öl und die jüngste Erholung an den Weltbörsen den Index bis zum Jahresende weiter nach oben tragen. Wir liegen falsch, wenn der Ölpreis stark fällt. Das könnte etwa passieren, wenn die Ölförderländer der OPEC+ bei ihrem Treffen am 29. November 2026 beschließen, mehr Öl auf den Markt zu bringen. Auch ein neuer weltweiter Kursrutsch bei Technologieaktien würde gegen unsere Einschätzung sprechen."
+    },
+    "en": {
+     "statement": "Britain's FTSE 100 stock index will close higher on December 31, 2026 than on November 27, 2026, when it closed near 10,699 points.",
+     "why": "London's main index is full of oil and mining companies. Brent oil is near 96 to 97 dollars a barrel because of attacks on tankers and on Saudi oil sites, and mining shares led Friday's gain of 0.84 in 100. High oil prices and the rebound in world markets should help the index finish the year above Friday's close. The guess fails if oil falls sharply, for example if the OPEC+ oil producers' meeting on November 29 adds a lot of supply, or if the global sell-off of technology shares comes back hard."
+    },
+    "es": {
+     "statement": "Creemos que el FTSE 100 estará más alto el 31 de diciembre de 2026 que al cierre del 27 de noviembre de 2026, cuando marcó 10.699 puntos.",
+     "why": "Las petroleras y las mineras pesan mucho en el principal índice de la bolsa de Londres. El petróleo Brent ha subido hasta rondar los 96 o 97 dólares por barril, a causa de los ataques a petroleros y a instalaciones petroleras saudíes. El viernes el índice subió un 0,84 por 100, con las mineras a la cabeza. Esperamos que el petróleo caro y la reciente subida de las bolsas mundiales lo sigan empujando al alza hasta finales de año. Nos equivocaremos si el petróleo cae con fuerza, si los países productores de la OPEP+ deciden aumentar la oferta en su reunión del 29 de noviembre de 2026, o si vuelven las caídas de las tecnológicas en todo el mundo."
+    },
+    "fr": {
+     "statement": "Nous pensons que le FTSE 100, le grand indice de la Bourse de Londres, sera plus haut à la clôture du 31 décembre 2026 qu'à celle du 27 novembre 2026, où il a fini à 10 699 points.",
+     "why": "Les compagnies pétrolières et minières pèsent lourd dans le grand indice londonien. Or le pétrole Brent a grimpé, à environ 96 à 97 dollars le baril, à cause d'attaques contre des pétroliers et des sites pétroliers saoudiens. Vendredi, l'indice a gagné 0,84 %, soit 0,84 livre pour 100 livres placées, grâce surtout aux valeurs minières. Nous nous attendons à ce que le pétrole cher et la récente hausse des marchés mondiaux le poussent encore vers le haut d'ici à la fin de l'année. Nous aurons tort si le pétrole chute brutalement, si les pays producteurs de l'OPEP+ décident d'augmenter leur production lors de leur réunion du 29 novembre 2026, ou si les valeurs technologiques se remettent à baisser dans le monde entier."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 dicembre 2026 il FTSE 100, il principale indice della Borsa di Londra, sia più in alto rispetto alla chiusura del 27 novembre 2026, a 10.699 punti.",
+     "why": "Nel principale indice di Londra pesano molto le società petrolifere e minerarie. Il petrolio Brent è salito fino a circa 96-97 dollari al barile, a causa degli attacchi alle petroliere e agli impianti petroliferi sauditi. Venerdì l'indice ha guadagnato 0,84 su 100, trainato dai titoli minerari. Ci aspettiamo che il petrolio caro e il recente rialzo dei mercati mondiali lo spingano ancora più su entro fine anno. Ci sbagliamo se il petrolio crolla, se nella riunione del 29 novembre 2026 i Paesi produttori dell'OPEC+ decidono di aumentare l'offerta, oppure se in tutto il mondo tornano a scendere i titoli tecnologici."
+    },
+    "ja": {
+     "statement": "私たちの予想では、英国の株価指数FTSE 100は2026年12月31日に、2026年11月27日の水準である10,699を上回ります。",
+     "why": "ロンドン市場を代表するこの指数は、石油会社と鉱山会社の割合が大きいのが特徴です。タンカーやサウジアラビアの石油施設への攻撃を受けて、ブレント原油はバレルあたり96〜97ドル近くまで上がっています。金曜日の指数は、鉱山株にけん引されて0.84%上昇しました。原油高と世界の株式市場の直近の上昇が、年末にかけて指数を押し上げると見ています。この予想が外れる要因としては、原油価格の急落、11月29日のOPECプラス産油国会合で決まる供給量、世界的なハイテク株安の再来が挙げられます。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de FTSE 100 op 31 december 2026 hoger staat dan bij het slot van 27 november 2026, toen de index op 10.699 punten eindigde.",
+     "why": "In de belangrijkste index van Londen wegen olie- en mijnbouwbedrijven zwaar mee. Brentolie is duurder geworden en kost rond 96 tot 97 dollar per vat, door aanvallen op tankers en op Saudische olie-installaties. De index steeg vrijdag met 0,84 punt op elke 100, met de mijnbouwaandelen voorop. We verwachten dat de olieprijs en de recente stijging op de wereldwijde beurzen de index tot het einde van het jaar verder omhoog helpen. We zitten ernaast als de olieprijs scherp daalt. Een ander risico is dat de olielanden van OPEC+ op hun vergadering van 29 november 2026 besluiten meer olie op de markt te brengen. Ook als technologieaandelen wereldwijd opnieuw gaan dalen, kan onze verwachting misgaan."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 31 грудня 2026 року індекс FTSE 100 буде вищим, ніж на закритті торгів 27 листопада 2026 року, коли він становив 10 699 пунктів.",
+     "why": "У головному індексі Лондонської біржі велика частка нафтових і гірничодобувних компаній. Нафта Brent подорожчала приблизно до 96–97 доларів за барель через атаки на танкери та нафтові об'єкти Саудівської Аравії. У п'ятницю індекс виріс на 0,84 пункту на кожні 100, і найбільше його підштовхнули акції гірничодобувних компаній. Ми очікуємо, що дорога нафта й недавнє зростання світових ринків підніматимуть індекс до кінця року. Ми помилимося, якщо нафта різко подешевшає. Ми також помилимося, якщо на зустрічі 29 листопада 2026 року країни ОПЕК+ вирішать збільшити видобуток. Ще один ризик — якщо у світі знову почнуть падати акції технологічних компаній."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日收盘时，英国富时100指数会高于2026年11月27日的收盘点位10699点。",
+     "why": "在伦敦的这个主要股指里，石油和矿业公司占了很大比重。由于油轮和沙特的石油设施遭到袭击，布伦特原油价格已涨到每桶96至97美元附近。2026年11月27日，该指数每100点上涨0.84点，矿业股领涨。我们预计，高油价加上全球股市近期的上涨，会在年底前继续推高这个指数。如果油价大跌，我们就可能猜错；如果“欧佩克+”产油国在2026年11月29日的会议上决定增加供应，或者全球科技股再度下跌，我们也可能猜错。"
+    }
+   }
+  }
+ },
+ "UNG|down|2027-01-08|news": {
+  "ledger": {
+   "en_hash": "0bc9990718dedacb10c32805e75043c393963494f28c46da12af28d5a057f8b2",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Erdgaspreis, gemessen am Fonds UNG, am 8. Januar 2027 niedriger liegt als zum Börsenschluss am 27. November 2026.",
+     "why": "Die Terminkontrakte auf Erdgas sind am Freitag gefallen, und zwar um fast 5 Dollar je 100 Dollar. Für Anfang Dezember sagen die Wetterdienste in weiten Teilen der USA höhere Temperaturen als üblich voraus. Die Haushalte brauchen dann weniger Gas zum Heizen. Zugleich sind die Speicher gut gefüllt: Dort lagern 80 Milliarden Kubikfuß mehr als im Schnitt der letzten 5 Jahre. Hinzu kommt, dass der Fonds jeden Monat von einem Terminkontrakt in den nächsten wechseln muss, und das drückt seinen Wert. Wir rechnen deshalb damit, dass der Fonds bis Anfang Januar unter den Stand vom Freitag fällt. Wir liegen falsch, wenn es Ende Dezember lange und streng kalt wird. Das Gleiche gilt, wenn die Gasvorräte stark schrumpfen."
+    },
+    "en": {
+     "statement": "US natural gas prices (UNG fund) will be lower on January 8, 2027 than at the November 27, 2026 close.",
+     "why": "Gas futures fell nearly 5 in 100 on Friday. Weather forecasters expect a warmer-than-usual early December across much of the country, so homes will need less gas for heating. Stored gas is also 80 billion cubic feet above the five-year average, which means there is plenty in reserve. The fund also tends to lose a little value each month when it rolls from one futures contract to the next. We expect it to stay below Friday's level into early January. A long, hard cold spell in late December, or a sharp drop in stored gas, would prove us wrong."
+    },
+    "es": {
+     "statement": "Creemos que el precio del gas natural en Estados Unidos estará más bajo el 8 de enero de 2027 que al cierre del 27 de noviembre de 2026.",
+     "why": "El viernes, los futuros del gas cayeron casi un 5 por 100. Para principios de diciembre se prevén temperaturas más altas de lo habitual en buena parte del país, así que los hogares necesitarán menos gas para calentarse. Además, hay más gas almacenado de lo normal: 80.000 millones de pies cúbicos por encima de la media de 5 años. El fondo que seguimos también pierde valor cada mes, al pasar de un contrato de futuros al siguiente. Por todo ello, esperamos que a principios de enero su precio esté por debajo del nivel del viernes. Nos equivocaremos si llega una ola de frío larga e intensa a finales de diciembre o si el gas almacenado baja de golpe."
+    },
+    "fr": {
+     "statement": "Nous pensons que le fonds UNG, qui suit le prix du gaz naturel américain, vaudra moins à la clôture du 8 janvier 2027 qu'à celle du 27 novembre 2026.",
+     "why": "Vendredi, les contrats à terme sur le gaz ont perdu près de 5 %, soit près de 5 dollars pour 100 dollars placés. Les prévisions annoncent un début décembre plus doux que d'habitude dans une grande partie du pays. Les ménages auront donc besoin de moins de gaz pour se chauffer. Les stocks de gaz dépassent de 80 milliards de pieds cubes leur moyenne sur 5 ans. De plus, le fonds doit passer chaque mois d'un contrat à terme au suivant, ce qui rogne sa valeur. Nous nous attendons donc à ce que son prix soit, début janvier, inférieur à celui de vendredi. Nous aurons tort si une longue vague de grand froid s'installe fin décembre, ou si les stocks de gaz chutent brutalement."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'8 gennaio 2027 il prezzo del gas naturale negli Stati Uniti sia più basso rispetto alla chiusura del 27 novembre 2026.",
+     "why": "Venerdì i future sul gas, cioè i contratti per comprarlo a una data futura, sono scesi di quasi 5 su 100. Per l'inizio di dicembre le previsioni indicano temperature più alte del solito in gran parte del Paese, quindi per scaldare le case servirà meno gas. Le scorte superano di 80 miliardi di piedi cubi la media degli ultimi 5 anni. Inoltre il fondo che segue il prezzo del gas deve passare ogni mese da un contratto a quello successivo, e questo ne riduce il valore. Per questo ci aspettiamo che a inizio gennaio il prezzo del fondo sia sotto il livello di venerdì. Ci sbagliamo se a fine dicembre arriva un'ondata di freddo lunga e intensa, oppure se le scorte di gas calano bruscamente."
+    },
+    "ja": {
+     "statement": "米国の天然ガス価格は、2027年1月8日の時点で、2026年11月27日の終値より下がっていると私たちは予想しています。",
+     "why": "金曜日の天然ガス先物は、5%近く(100ドルにつき5ドル近く)値下がりしました。12月上旬の気温は、全米の広い範囲で平年より高くなる見通しです。そのため、家庭の暖房に必要なガスの量は減りそうです。ガスの在庫は、5年平均を800億立方フィート上回っています。また、この価格に連動するファンドは毎月、先物を翌月の分に乗り換えており、そのたびに価値が目減りしやすくなります。こうしたことから、ファンドの価格は1月上旬にかけて金曜日の水準を下回ると見ています。予想が外れるとすれば、12月下旬に厳しい寒さが長く続いた場合や、ガスの在庫が急に減った場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse aardgasprijs op 8 januari 2027 lager staat dan bij het slot van 27 november 2026.",
+     "why": "De prijs van gascontracten voor levering op termijn daalde vrijdag met bijna 5 dollar op elke 100 dollar. Begin december wordt het in een groot deel van de VS naar verwachting warmer dan normaal. Huishoudens hebben daardoor minder gas nodig om hun huis te verwarmen. Er ligt ook meer gas in opslag dan gemiddeld over 5 jaar: het verschil is 80 miljard kubieke voet. Daarnaast verliest het fonds dat de gasprijs volgt waarde doordat het elke maand van het ene termijncontract naar het volgende overstapt. Al met al denken we dat het fonds begin januari lager staat dan vrijdag. We zitten ernaast als het eind december lang en streng koud wordt. Ook een scherpe daling van de gasvoorraad kan onze verwachting onderuithalen."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 8 січня 2027 року ціни на природний газ у США будуть нижчими, ніж на закритті торгів 27 листопада 2026 року.",
+     "why": "У п'ятницю ф'ючерси на газ подешевшали майже на 5 доларів із кожних 100. На початку грудня на значній частині країни прогнозують теплішу погоду, ніж зазвичай, тож на опалення будинків піде менше газу. Запаси газу у сховищах на 80 мільярдів кубічних футів більші за середній показник за 5 років. До того ж фонд щомісяця переходить з одного ф'ючерсного контракту на наступний, і це зменшує його вартість. Тому ми очікуємо, що на початку січня ціна фонду буде нижчою, ніж у п'ятницю. Ми помилимося, якщо наприкінці грудня надовго вдарять сильні морози. Ми також помилимося, якщо запаси газу різко скоротяться."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月8日收盘时，美国天然气价格（以UNG基金计）会低于2026年11月27日的收盘价。",
+     "why": "2026年11月27日，天然气期货大跌，每100美元跌去将近5美元。天气预报显示，12月初美国大部分地区会比往年同期暖和，家庭取暖要用的天然气也就会减少。目前天然气库存比5年平均水平高出800亿立方英尺。另外，这只基金每个月都要把快到期的期货合约换成下个月的，这样换来换去会拖低基金的价值。所以我们预计，到1月初，基金价格会低于11月27日的水平。如果12月下旬出现持续时间长的严寒天气，我们就可能猜错；如果天然气库存急剧下降，我们也可能猜错。"
+    }
+   }
+  }
+ },
+ "USDCNY|down|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "7a2226a020861bcb2704a541d4a623f7fc166cdcefc4406cdd3246e7e03cc65a",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Dollar zum chinesischen Yuan am 31. März 2027 niedriger steht als zum Handelsschluss am 27. November 2026.",
+     "why": "Chinas Notenbank legt jeden Morgen einen Referenzkurs für den Yuan fest. Am Freitag setzte sie ihn so hoch an wie seit Juli 2022 nicht mehr. Das zeigt uns, dass Peking mit einem stärkeren Yuan gut leben kann. Nach den neuen Hilfen für die Börse könnte zudem mehr Geld aus dem Ausland nach China fließen, was den Yuan stützen würde. Wir rechnen deshalb damit, dass der Yuan bis Ende März langsam weiter an Wert gewinnt. Wir liegen falsch, wenn China umsteuert und den Yuan schwächer werden lässt, etwa um seinen Exporteuren nach neuen US-Zöllen zu helfen. Das Gleiche gilt, wenn ein Zinsschritt in den USA den Dollar stärkt."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Chinese yuan on March 31, 2027 than on November 27, 2026.",
+     "why": "Each morning China's central bank sets a daily reference rate for the yuan. On Friday it set the yuan at its strongest level since July 2022. That tells us Beijing is comfortable with a stronger currency, and the new support for Chinese stocks may draw in foreign money. We expect the yuan to keep gaining slowly, so one dollar buys fewer yuan by the end of March. The guess fails if China lets the yuan weaken again, for example to help exporters after new US tariffs, or if a US rate rise lifts the dollar strongly."
+    },
+    "es": {
+     "statement": "Creemos que el dólar estará más bajo frente al yuan chino el 31 de marzo de 2027 que al cierre del 27 de noviembre de 2026.",
+     "why": "El banco central de China fija cada mañana un tipo de cambio de referencia para el yuan. El del viernes fue el más alto para la moneda china desde julio de 2022. Pekín parece cómodo con un yuan al alza, y las nuevas ayudas a la bolsa podrían atraer más dinero extranjero a China. Por eso esperamos que el yuan suba poco a poco hasta finales de marzo. Nos equivocaremos si China cambia de rumbo y deja caer el yuan, por ejemplo para ayudar a sus exportadores tras nuevos aranceles de Estados Unidos, o si un movimiento de los tipos de interés estadounidenses hace subir el dólar."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar vaudra moins de yuans chinois à la clôture du 31 mars 2027 qu'à celle du 27 novembre 2026.",
+     "why": "Chaque matin, la banque centrale chinoise fixe un cours de référence pour le yuan. Celui de vendredi était le plus élevé pour la monnaie chinoise depuis juillet 2022. Pékin semble à l'aise avec cette hausse du yuan. Le nouveau soutien à la Bourse pourrait aussi attirer davantage d'argent étranger en Chine. Nous nous attendons donc à ce que le yuan monte lentement d'ici à la fin mars. Nous aurons tort si la Chine décide de faire baisser sa monnaie, par exemple pour aider ses exportateurs après de nouveaux droits de douane américains, ou si un changement des taux d'intérêt aux États-Unis fait monter le dollar."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 il dollaro valga meno contro lo yuan cinese rispetto alla chiusura del 27 novembre 2026.",
+     "why": "Ogni mattina la banca centrale cinese fissa un cambio di riferimento per lo yuan. Quello di venerdì è il più forte per la moneta cinese da luglio 2022, segno che a Pechino va bene uno yuan che si rafforza. Dopo le nuove misure a sostegno della Borsa, inoltre, in Cina potrebbero arrivare più capitali dall'estero. Per questo ci aspettiamo che lo yuan salga lentamente da qui a fine marzo. Ci sbagliamo se la Cina cambia rotta e indebolisce lo yuan, per esempio per aiutare gli esportatori dopo nuovi dazi americani, oppure se una mossa sui tassi negli Stati Uniti fa salire il dollaro."
+    },
+    "ja": {
+     "statement": "ドルは人民元に対して、2027年3月31日の時点で、2026年11月27日の終値より安くなっていると私たちは予想しています。",
+     "why": "中国の中央銀行は毎朝、人民元の取引の目安となる「基準値」を決めています。金曜日の基準値は、2022年7月以来の元高水準でした。中国政府も、元高が進むことを受け入れているようです。新しい株価支援策を受けて、海外から中国に入るお金が増える可能性もあります。こうしたことから、人民元は3月末にかけてゆっくり上がっていくと見ています。予想が外れるとすれば、米国の新たな関税を受けて輸出企業を助けるためなどに、中国が元安へと方針を変えた場合や、米国の金利の動きがドルを押し上げた場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de dollar op 31 maart 2027 lager staat tegenover de Chinese yuan dan bij het slot van 27 november 2026.",
+     "why": "De Chinese centrale bank stelt elke ochtend een richtkoers voor de yuan vast. Vrijdag was de yuan in die richtkoers sterker dan op enig moment sinds juli 2022. Peking lijkt het prima te vinden dat de munt stijgt. Door de nieuwe steun voor aandelen kan er bovendien meer buitenlands geld naar China stromen. We verwachten dat de yuan tot eind maart langzaam verder stijgt. We zitten ernaast als China van koers verandert en de yuan laat dalen, bijvoorbeeld om exporteurs te helpen na nieuwe Amerikaanse invoerheffingen. Ook een rentestap in de VS kan roet in het eten gooien, als de dollar daardoor stijgt."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 31 березня 2027 року долар коштуватиме менше юанів, ніж на закритті торгів 27 листопада 2026 року.",
+     "why": "Центральний банк Китаю щоранку встановлює довідковий курс юаня. У п'ятницю він встановив найвищий для юаня курс із липня 2022 року. Схоже, Пекін влаштовує те, що його валюта міцнішає. Після нових заходів підтримки акцій до Китаю може надійти більше іноземних грошей. Тому ми очікуємо, що до кінця березня юань поволі дорожчатиме. Ми помилимося, якщо Китай розверне курс і почне послаблювати юань, наприклад щоб допомогти експортерам після нових мит США. Ми також помилимося, якщо зміна ставки у США зміцнить долар."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日收盘时，美元兑人民币汇率会低于2026年11月27日的收盘水平，也就是美元走弱、人民币走强。",
+     "why": "中国央行每天早上都会公布人民币中间价，作为当天汇率的参考。2026年11月27日的中间价显示，人民币升到了2022年7月以来最强的水平，可见北京乐于看到人民币走强。中国出台支持股市的新措施后，流入的外资可能增加，这也会推高人民币。所以我们预计，到3月底，人民币会缓慢升值。如果中国改变方向，引导人民币走弱，比如为了在美国加征新关税后帮助出口企业，我们就猜错了；如果美国加息推高美元，我们也可能猜错。"
+    }
+   }
+  }
+ },
+ "USDJPY|down|2026-12-21|grounded": {
+  "ledger": {
+   "en_hash": "9df262392850f0601c2ad94e40fe65ed870325d533b0d65396527eb7925a799d",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Dollar zum japanischen Yen am 21. Dezember 2026 niedriger steht als zum Handelsschluss am 27. November 2026.",
+     "why": "Ein Dollar kostet derzeit fast 160 Yen. Auf diesem Niveau hat Japans Regierung schon früher eingegriffen und Yen gekauft. Am 18. Dezember 2026 entscheidet die japanische Notenbank über ihre Zinsen. Etwa 80 von 100 Händlern erwarten, dass sie den Leitzins anhebt. In Tokio ist die Inflation so hoch wie seit 16 Monaten nicht mehr. Für den Dollar spricht, dass er zum Yen im Lauf eines Monats gewöhnlich etwas häufiger steigt als fällt, nämlich in 53 von 100 Fällen. Schwerer wiegt für uns aber, dass Yen-Käufe der Regierung und eine Zinserhöhung in Japan den Dollar drücken könnten. Wir liegen falsch, wenn die japanische Notenbank abwartet oder sich bei weiteren Zinserhöhungen unsicher zeigt. Im Dezember des vergangenen Jahres klang sie unsicher, und der Yen fiel danach. Das Gleiche gilt, wenn die US-Notenbank ihre Zinsen am 9. Dezember 2026 stärker anhebt als erwartet."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on December 21, 2026 than at today's close on November 27, 2026.",
+     "why": "The dollar buys almost 160 yen. That is the level where Japan's government has stepped in before, buying yen to stop it from weakening. Japan's central bank meets on December 18. About 80 in 100 traders expect it to raise its key borrowing cost, and Tokyo inflation is at its highest in 16 months. Over a month the dollar rises against the yen 53 in 100 times. We think the risk of government buying, plus a Japanese hike, beats that slight upward lean. We are wrong if Japan's central bank holds off or sounds unsure about more hikes, as it did last December when the yen weakened anyway. A larger-than-expected US hike on December 9 would also prove us wrong."
+    },
+    "es": {
+     "statement": "Creemos que el dólar estará más bajo frente al yen japonés el 21 de diciembre de 2026 que al cierre del 27 de noviembre de 2026.",
+     "why": "El dólar se cambia ahora por casi 160 yenes, un nivel en el que el Gobierno de Japón ya ha intervenido otras veces comprando yenes. El banco central japonés se reúne el 18 de diciembre de 2026, y unos 80 de cada 100 inversores esperan que suba su tipo de interés principal. Además, la inflación en Tokio es la más alta de los últimos 16 meses. Es cierto que, en el plazo de un mes, el dólar suele subir frente al yen: lo hace 53 de cada 100 veces. Aun así, creemos que pesa más la posibilidad de que el Gobierno compre yenes y de que suban los tipos en Japón, y eso apunta a un dólar más bajo. Nos equivocaremos si el banco central japonés no actúa o se muestra dudoso sobre nuevas subidas; en diciembre del año pasado sonó dudoso y el yen cayó. También nos equivocaremos si el 9 de diciembre de 2026 Estados Unidos sube los tipos más de lo esperado."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar vaudra moins de yens japonais à la clôture du 21 décembre 2026 qu'à celle du 27 novembre 2026.",
+     "why": "Le dollar s'échange actuellement à presque 160 yens. À ce niveau, le gouvernement japonais est déjà intervenu par le passé en achetant des yens. La banque centrale du Japon se réunit le 18 décembre 2026, et environ 80 opérateurs de marché sur 100 s'attendent à ce qu'elle relève son taux directeur. À Tokyo, l'inflation est au plus haut depuis 16 mois. Certes, sur un mois, le dollar monte d'habitude face au yen 53 fois sur 100. Mais le risque de voir le gouvernement acheter des yens, ajouté à celui d'une hausse des taux au Japon, pèse plus lourd à nos yeux et devrait faire baisser le dollar. Nous aurons tort si la banque centrale japonaise préfère attendre ou paraît hésiter sur de nouvelles hausses : en décembre dernier, le yen avait baissé après qu'elle s'était montrée hésitante. Nous aurons tort aussi si, le 9 décembre 2026, la hausse des taux américains est plus forte que prévu."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 21 dicembre 2026 il dollaro valga meno contro lo yen giapponese rispetto alla chiusura del 27 novembre 2026.",
+     "why": "Oggi un dollaro vale quasi 160 yen. In passato, a questo livello, il governo giapponese è già intervenuto comprando yen. Il 18 dicembre 2026 si riunisce la banca centrale del Giappone, e circa 80 operatori su 100 si aspettano che alzi il suo tasso di riferimento. A Tokyo, intanto, l'inflazione è salita al livello più alto degli ultimi 16 mesi. Di solito, nell'arco di un mese, il dollaro sale contro lo yen 53 volte su 100. A nostro avviso, però, pesa di più la possibilità che il governo compri yen e che i tassi giapponesi salgano, e questo spinge il dollaro verso il basso. Ci sbagliamo se la banca centrale giapponese rinvia il rialzo o si mostra incerta su quelli successivi: lo scorso dicembre, dopo toni incerti, lo yen è sceso. Ci sbagliamo anche se il 9 dicembre 2026 gli Stati Uniti alzano i tassi più del previsto."
+    },
+    "ja": {
+     "statement": "ドルは円に対して、2026年12月21日の時点で、2026年11月27日の終値より安くなっていると私たちは予想しています。",
+     "why": "ドルは現在、160円に迫る水準にあります。日本政府は以前、この水準で円を買う市場介入に踏み切ったことがあります。日本銀行は2026年12月18日に金融政策を決める会合の結果を出す予定で、市場では100人中80人ほどが利上げを予想しています。東京の物価の伸びも、過去16カ月で最も高くなっています。ただ、ひと月ほどの期間で見ると、ドルは円に対して100回中53回と、上がることのほうがやや多いのが普通です。それでも、政府の円買いと日銀の利上げが重なる可能性のほうが重く、ドルは下がると見ています。予想が外れるとすれば、日銀が利上げを見送った場合や、その先の利上げに自信のない様子を見せた場合です。昨年12月には、日銀の迷いが伝わった後に円が下がりました。また、2026年12月9日の米国の利上げ幅が予想より大きかった場合も、予想が外れるおそれがあります。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de dollar op 21 december 2026 lager staat tegenover de Japanse yen dan bij het slot van 27 november 2026.",
+     "why": "De dollar kost nu bijna 160 yen. Rond dit niveau heeft de Japanse regering al eerder ingegrepen door yens te kopen. Op 18 december 2026 vergadert de Japanse centrale bank. Van elke 100 handelaren rekenen er ongeveer 80 op een verhoging van de Japanse beleidsrente. De inflatie in Tokio is bovendien de hoogste in 16 maanden. Daar staat tegenover dat de dollar over een periode van een maand in 53 van de 100 gevallen stijgt tegenover de yen. Toch weegt de kans op yenaankopen door de regering, samen met een Japanse renteverhoging, voor ons zwaarder, en daarom verwachten we een lagere dollar. We zitten ernaast als de Japanse centrale bank nog wacht of twijfel laat doorklinken over verdere rentestappen. In december vorig jaar daalde de yen nadat de bank onzeker had geklonken. Ook als de Amerikaanse rentestap van 9 december 2026 groter uitvalt dan verwacht, kan onze inschatting misgaan."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 21 грудня 2026 року долар коштуватиме менше єн, ніж на закритті торгів 27 листопада 2026 року.",
+     "why": "Зараз за долар дають майже 160 єн. На такому рівні уряд Японії вже втручався й купував єну. 18 грудня 2026 року відбудеться засідання центрального банку Японії. Приблизно 80 зі 100 трейдерів очікують, що він підвищить ключову ставку. Інфляція в Токіо найвища за 16 місяців. Щоправда, зазвичай за місяць долар до єни частіше зростає: так буває у 53 випадках зі 100. Але, на нашу думку, можливе втручання уряду разом із підвищенням ставки в Японії переважить цю звичну тенденцію й потягне долар униз. Ми помилимося, якщо центральний банк Японії не змінить ставку або говоритиме про подальші підвищення невпевнено. Торік у грудні після таких невпевнених заяв єна подешевшала. Ми також помилимося, якщо 9 грудня 2026 року США підвищать ставку більше, ніж очікують."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月21日收盘时，美元兑日元汇率会低于2026年11月27日的收盘水平，也就是美元走弱、日元走强。",
+     "why": "现在美元兑日元的汇率接近160日元。过去汇率到了这个位置时，日本政府曾经出手买入日元。日本央行将在2026年12月18日开会，每100名交易员里约有80名预计它会加息。东京的通胀也升到了16个月以来的最高水平。按以往的规律，以一个月来看，美元兑日元在100次里有53次是上涨的。但我们认为，政府可能买入日元，再加上日本可能加息，这些因素的分量超过了美元平时略偏上涨的倾向，所以美元会下跌。如果日本央行按兵不动，或者对后续加息语气犹豫，我们就可能猜错：去年12月，日本央行语气犹豫之后，日元就下跌了。如果美国在2026年12月9日的加息幅度大于预期，我们也可能猜错。"
+    }
+   }
+  }
+ },
+ "VIX|down|2026-12-04|grounded": {
+  "ledger": {
+   "en_hash": "01b2d73c12b0c2a3398e383e28a15c4b6e70f16a491449db54d4f86be2798a8f",
+   "texts": {
+    "en": {
+     "statement": "The stock market's fear gauge (VIX) will close lower on December 4, 2026 than it did at today's close on November 27, 2026.",
+     "why": "The fear gauge measures how big a swing traders expect in US stocks. It was near 27 points this week after a sharp sell-off in AI stocks. Over any week it falls 53 in 100 times. When it starts this high, it tends to fall back faster, because panic usually fades once the worst selling is over. This week, stocks in Europe and Asia bounced back, China promised to support its stock market, and a December Fed rate hike (the US central bank raising its key borrowing cost) is already about 95 in 100 expected, so it should not shock anyone. We are wrong if the AI sell-off starts again, or if the jobs report on December 4 rattles markets and the gauge ends above today's close."
+    }
+   }
+  }
+ }
+}

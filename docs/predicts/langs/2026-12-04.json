@@ -1,0 +1,852 @@
+{
+ "BRN|down|2027-01-08|oil": {
+  "ledger": {
+   "en_hash": "2c583d016a9b3022e86f98bb62997fc9f3c8e1fc96b127f6dd9f082694ec53d8",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Ölpreis (Brent) zum Handelsschluss am 8. Januar 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Wir rechnen damit, dass Brent in den nächsten 5 Wochen billiger wird. In der Vergangenheit ist der Preis über etwa einen Monat in 45 von 100 Fällen gefallen. Derzeit sprechen aber 3 Dinge für einen niedrigeren Preis. Die Rohölvorräte in den USA sind in der Woche bis zum 27. November 2026 um rund 3,3 Millionen auf 422,2 Millionen Barrel gestiegen. Die US-Ölförderung ist im Vergleich zu früher hoch. Und die Öllieferungen aus der Golfregion lagen im November über 80 Prozent des Vorkriegsniveaus. Der Iran behauptet, Tanker getroffen zu haben, doch das ist nicht bestätigt, und die Händler schenken dem wenig Glauben. Trotz dieser Behauptungen ist Brent am 3. und 4. Dezember gefallen. Ein Risiko ist, dass bestätigte Angriffe die Lieferungen aus der Golfregion verringern. Wir liegen falsch, wenn Brent am 8. Januar 2027 höher schließt als am 4. Dezember 2026."
+    },
+    "en": {
+     "statement": "On 2027-01-08, the price of Brent oil will close below where it closed on 2026-12-04.",
+     "why": "We expect Brent oil to drift lower over the next five weeks. Over spans of about a month in the past, it fell 45 in 100 times. Three things point down now. US crude stocks went up by about 3.3 million barrels in the week to 2026-11-27, reaching 422.2 million barrels. US oil output is at a record. Gulf oil shipments in November stayed above 80 in 100 of their pre-war level. Traders are also starting to doubt Iran's unconfirmed claims of tanker strikes, and the price fell on December 3 and 4 despite them. We are wrong if attacks that can be confirmed cut Gulf shipments sharply, or if Brent closes above its 2026-12-04 level on 2027-01-08."
+    },
+    "es": {
+     "statement": "Creemos que el precio del petróleo será más bajo el 8 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "Esperamos que el petróleo Brent baje en las próximas 5 semanas. En el pasado, en periodos de cerca de un mes, ha bajado 45 de cada 100 veces, pero ahora vemos 3 factores que apuntan a la baja. Las reservas de crudo de EE. UU. aumentaron en unos 3,3 millones de barriles en la semana que terminó el 27 de noviembre de 2026, hasta 422,2 millones. La producción de petróleo de EE. UU. es alta en comparación con su pasado. Y los envíos de petróleo del Golfo superaron en noviembre el 80 por 100 de su nivel de antes de la guerra. Los operadores dan poco crédito a los ataques a petroleros que Irán dice haber realizado y que no están confirmados: pese a esos anuncios, el Brent bajó el 3 y el 4 de diciembre de 2026. Nos equivocaremos si ataques confirmados reducen los envíos del Golfo, o si el Brent cierra el 8 de enero de 2027 por encima de su nivel del 4 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que le pétrole vaudra moins cher à la clôture du 8 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Nous nous attendons à ce que le Brent, le pétrole de référence, baisse au cours des 5 prochaines semaines. Par le passé, il a baissé 45 fois sur 100 sur une période d'environ un mois. Mais 3 éléments plaident aujourd'hui pour une baisse. Les stocks de pétrole brut américains ont augmenté d'environ 3,3 millions de barils au cours de la semaine close le 27 novembre 2026, pour atteindre 422,2 millions de barils. La production américaine est élevée par rapport à son passé. En novembre, les livraisons de pétrole du Golfe ont dépassé 80 % de leur niveau d'avant-guerre. Les marchés croient peu aux frappes contre des pétroliers que l'Iran revendique et que rien ne confirme : malgré ces annonces, le Brent a baissé les 3 et 4 décembre 2026. Nous aurons tort si des attaques confirmées réduisent les livraisons du Golfe. Plus simplement, nous aurons tort si le Brent termine le 8 janvier 2027 au-dessus de son niveau du 4 décembre 2026."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'8 gennaio 2027 il prezzo del petrolio sia più basso che alla chiusura del 4 dicembre 2026.",
+     "why": "Ci aspettiamo che il petrolio Brent scenda nelle prossime 5 settimane. In passato, nell'arco di circa un mese, il Brent è sceso 45 volte su 100. Ora però 3 elementi indicano un calo del prezzo. Nella settimana terminata il 27 novembre 2026 le scorte di greggio USA sono aumentate di circa 3,3 milioni di barili, a 422,2 milioni. La produzione di petrolio USA è alta rispetto al passato. A novembre le spedizioni di petrolio dal Golfo erano sopra quota 80, fatto 100 il livello di prima della guerra. Gli operatori credono poco agli attacchi alle petroliere annunciati dall'Iran e non confermati: nonostante quegli annunci, il 3 e 4 dicembre 2026 il Brent è sceso. Ci sbagliamo se attacchi confermati riducono le spedizioni dal Golfo. Ci sbagliamo anche se l'8 gennaio 2027 il Brent chiude sopra il livello del 4 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月8日の原油価格(北海ブレント原油)が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "私たちは、今後5週間でブレント原油が下がるとみています。過去のおよそひと月ごとの値動きでは、下がったのは100回のうち45回でした。ただ、今は値下がりを示す材料が3つあります。米国の原油在庫は、2026年11月27日までの週に約330万バレル増えて、4億2,220万バレルになりました。米国の産油量も、過去と比べて高い水準です。湾岸地域からの石油の輸送量は、11月に戦争前の80%を上回りました。タンカーを攻撃したというイランの主張は確認されておらず、市場ではあまり信じられていません。この主張にもかかわらず、ブレント原油は2026年12月3日と2026年12月4日に下がりました。予想が外れるとすれば、攻撃が確認されて湾岸地域からの輸送が減る場合です。2027年1月8日の終値が2026年12月4日の水準を上回っていれば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de olieprijs op 8 januari 2027 lager staat dan bij het slot op 4 december 2026.",
+     "why": "We verwachten dat Brentolie de komende 5 weken goedkoper wordt. In het verleden daalde Brent over een periode van ongeveer een maand in 45 van de 100 gevallen. Nu wijzen 3 zaken op een lagere prijs. De Amerikaanse voorraden ruwe olie stegen in de week tot en met 27 november 2026 met ongeveer 3,3 miljoen vaten, tot 422,2 miljoen vaten. De olieproductie in de VS is hoog vergeleken met vroeger. De olietransporten uit de Golf lagen in november boven 80 van elke 100 vaten van vóór de oorlog. Handelaren hechten weinig geloof aan de onbevestigde beweringen van Iran over aanvallen op tankers. Ondanks die beweringen daalde Brent op 3 en 4 december 2026. We zitten ernaast als bevestigde aanvallen de transporten uit de Golf doen afnemen. Concreet hebben we het mis als Brent op 8 januari 2027 hoger sluit dan op 4 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 8 січня 2027 року нафта коштуватиме менше, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Ми очікуємо, що протягом наступних 5 тижнів нафта Brent дешевшатиме. У минулому приблизно за місяць вона дешевшала у 45 випадках зі 100. Зараз, на нашу думку, ціну тягнуть униз 3 чинники. Запаси сирої нафти у США за тиждень до 27 листопада 2026 року зросли приблизно на 3,3 мільйона барелів, до 422,2 мільйона. Видобуток нафти у США високий порівняно з минулим. Постачання нафти з Перської затоки в листопаді перевищило 80% довоєнного рівня. Трейдери мало вірять непідтвердженим заявам Ірану про удари по танкерах: попри ці заяви, 3 і 4 грудня 2026 року Brent дешевшала. Ми помиляємося, якщо підтверджені атаки скоротять постачання із затоки. Ми помиляємося, якщо 8 січня 2027 року Brent закриється вище, ніж 4 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月8日，布伦特原油价格会低于2026年12月4日收盘时的水平。",
+     "why": "我们预计，布伦特原油在今后5周会下跌。从过去看，在一个月左右的时间里，布伦特原油每100次有45次是下跌。眼下有3个因素都指向油价下跌。在截至2026年11月27日的一周里，美国原油库存增加了约330万桶，达到4.222亿桶，美国石油产量也处在历史高位。11月，海湾地区的石油运输量有所回升，战前每运100桶，如今能运80桶以上。伊朗声称袭击了油轮，但消息未经证实，交易者不太相信。尽管有这些说法，布伦特原油在2026年12月3日和4日仍然下跌。如果袭击得到证实，并使海湾地区的运输量减少，我们就可能猜错。如果布伦特原油在2027年1月8日的收盘价高于2026年12月4日的水平，我们就猜错了。"
+    }
+   }
+  }
+ },
+ "BRN|down|2027-03-31|news": {
+  "front": {
+   "en_hash": "ab47e7547df66c4e6ac09c299d1fe3fbe360adf9e7c0f46fee14515d94ac8ca6",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Öl der Sorte Brent wird zum Handelsschluss am 31. März 2027 weniger kosten als zum Handelsschluss am 4. Dezember 2026, als das Barrel für rund 90 bis 91 Dollar gehandelt wurde.",
+     "why": "Der Preis für Brent ist diese Woche gefallen. Aus den USA kommt mehr Öl auf den Markt, und das Gerede über ein weltweites Überangebot nimmt zu. Aus der Gegend um die Straße von Hormus werden neue Minen und Angriffe auf Tanker gemeldet. Die US-Rohöllager haben sich 4 Wochen in Folge weiter gefüllt. Die Zinsen in den USA, Europa und Kanada gehen nach oben, und das dämpft den Kraftstoffverbrauch. Wir gehen deshalb davon aus, dass Öl bis Ende März billiger wird. Wir liegen falsch, wenn der Konflikt mit dem Iran eskaliert. Das gilt auch, wenn über Wochen weniger Tanker fahren."
+    },
+    "en": {
+     "statement": "Brent crude oil will be cheaper on March 31, 2027 than on December 4, 2026, when it traded near 90 to 91 dollars a barrel.",
+     "why": "Brent fell this week as rising US supply and talk of a global surplus outweighed new reports of mines and tanker attacks near the Strait of Hormuz. US crude stockpiles have risen four weeks in a row. Higher interest rates in the US, Europe and Canada also cool demand for fuel. We expect prices to drift lower by the end of March. We would be wrong if the conflict with Iran escalates and blocks tanker traffic for weeks."
+    },
+    "es": {
+     "statement": "Creemos que el petróleo estará más barato el 31 de marzo de 2027 que al cierre del 4 de diciembre de 2026, cuando costaba unos 90 o 91 dólares por barril.",
+     "why": "El Brent ha caído esta semana. EE. UU. está ofreciendo más petróleo, y crecen los comentarios de que hay demasiado crudo en el mundo. Han llegado nuevas informaciones sobre minas y ataques a petroleros cerca del estrecho de Ormuz, que por ahora no marcan una dirección clara. Las reservas de crudo de EE. UU. han aumentado 4 semanas seguidas. Además, los tipos de interés suben en EE. UU., Europa y Canadá, y eso frena la demanda de combustible. Esperamos que el precio del petróleo haya bajado a finales de marzo. Nos equivocaremos si el conflicto con Irán va a más, o si pasan menos petroleros durante varias semanas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le pétrole vaudra moins cher à la clôture du 31 mars 2027 qu'à celle du 4 décembre 2026, où le baril de Brent se situait autour de 90 à 91 dollars.",
+     "why": "Le Brent, le pétrole de référence, a baissé cette semaine. L'offre de pétrole américaine augmente et l'on parle de plus en plus d'un excédent mondial. De nouvelles informations font par ailleurs état de mines et d'attaques de pétroliers près du détroit d'Ormuz, sans que nous en tirions une direction pour les prix. Les stocks de pétrole brut américains ont augmenté pendant 4 semaines d'affilée. Les taux d'intérêt montent aux États-Unis, en Europe et au Canada, ce qui freine la demande de carburant. Nous nous attendons donc à un pétrole moins cher d'ici à la fin de mars. Nous aurons tort si le conflit avec l'Iran s'aggrave. Nous aurons tort aussi si le trafic des pétroliers diminue pendant plusieurs semaines."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 il prezzo del petrolio sia più basso che alla chiusura del 4 dicembre 2026, quando era a circa 90-91 dollari al barile.",
+     "why": "Questa settimana il petrolio Brent è sceso. L'offerta di petrolio USA è in aumento e si parla sempre più di un'offerta mondiale superiore al necessario. Ci sono nuove notizie di mine e di attacchi a petroliere vicino allo Stretto di Hormuz: su questo punto non indichiamo una direzione. Le scorte di greggio USA sono salite per 4 settimane di fila. I tassi di interesse salgono negli Stati Uniti, in Europa e in Canada, e questo frena la domanda di carburante. Ci aspettiamo quindi che il petrolio scenda entro la fine di marzo. Ci sbagliamo se il conflitto con l'Iran si aggrava. Ci sbagliamo anche se il traffico di petroliere cala per settimane."
+    },
+    "ja": {
+     "statement": "私たちは、2027年3月31日の原油価格が、2026年12月4日の終値(バレルあたり約90~91ドル)より下がっていると予想しています。",
+     "why": "国際的な原油価格の目安である北海ブレント原油は、今週下がりました。米国の石油の供給は増えていて、世界的に石油が余るとの声も強まっています。ホルムズ海峡の近くでは、機雷やタンカー攻撃の新たな報告が出ていますが、これが価格をどちらに動かすかはここでは示しません。米国の原油在庫は4週連続で増えました。米国、欧州、カナダでは金利が上がっており、これは燃料の需要を減らす方向に働きます。私たちは、3月の終わりまでに原油価格が下がるとみています。予想が外れるとすれば、イランとの紛争が激しくなる場合や、タンカーの通行が何週間にもわたって減る場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat olie op 31 maart 2027 goedkoper is, en de prijs dus lager staat, dan bij het slot op 4 december 2026, toen Brentolie ongeveer 90 tot 91 dollar per vat kostte.",
+     "why": "De prijs van Brentolie daalde deze week. In de VS neemt het aanbod van olie toe. Ook klinkt vaker dat er wereldwijd te veel olie is. De nieuwe berichten over mijnen en aanvallen op tankers bij de Straat van Hormuz geven voor ons geen richting aan. De voorraden ruwe olie in de VS namen 4 weken op rij toe. In de VS, Europa en Canada stijgt de rente. Daardoor neemt de vraag naar brandstof af. We verwachten dat de olieprijs tegen eind maart lager ligt. We hebben het mis als het conflict met Iran verder escaleert. We hebben het ook mis als het tankerverkeer wekenlang afneemt."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 31 березня 2027 року ціна нафти буде нижчою, ніж на закритті торгів 4 грудня 2026 року, коли за барель Brent давали приблизно 90–91 долар.",
+     "why": "За цей тиждень Brent втратила в ціні. США постачають на ринок більше нафти, а розмов про її світовий надлишок більшає. Є й нові повідомлення про міни та напади на танкери біля Ормузької протоки. Американські запаси сирої нафти ростуть 4 тижні поспіль. У США, Європі та Канаді ставки йдуть угору, і через це попит на пальне слабшає. До кінця березня ми очікуємо дешевшої нафти. Ми помиляємося, якщо протистояння з Іраном посилиться. Інший ризик для нас: танкерів ходитиме менше впродовж кількох тижнів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，油价会低于2026年12月4日收盘时的水平（布伦特原油每桶约90至91美元）。",
+     "why": "布伦特原油本周下跌。美国的石油供应在增加，关于全球石油供过于求的议论也越来越多。霍尔木兹海峡附近又传出水雷和油轮遇袭的消息，这一点我们不判断方向。美国原油库存已经连续4周增加。美国、欧洲和加拿大的利率都在上升，这会压低燃料需求。我们预计，到3月底油价会走低。如果与伊朗的冲突升级，我们就猜错了。如果油轮通行量接连几周减少，我们也会猜错。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "ab47e7547df66c4e6ac09c299d1fe3fbe360adf9e7c0f46fee14515d94ac8ca6",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Ölpreis (Brent) zum Handelsschluss am 31. März 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026, als er bei rund 90 bis 91 Dollar je Barrel stand.",
+     "why": "Brent ist in dieser Woche billiger geworden. Das Ölangebot aus den USA wächst, und es ist immer häufiger von einem weltweiten Überangebot die Rede. Zugleich gibt es neue Berichte über Minen und Angriffe auf Tanker nahe der Straße von Hormus. Die Rohölvorräte in den USA sind 4 Wochen in Folge gestiegen. In den USA, in Europa und in Kanada steigen die Zinsen. Das bremst die Nachfrage nach Kraftstoff. Bis Ende März rechnen wir deshalb mit sinkenden Ölpreisen. Wir liegen falsch, wenn sich der Konflikt mit dem Iran zuspitzt. Falsch liegen wir auch, wenn der Tankerverkehr über Wochen zurückgeht."
+    },
+    "en": {
+     "statement": "Brent crude oil will be cheaper on March 31, 2027 than on December 4, 2026, when it traded near 90 to 91 dollars a barrel.",
+     "why": "Brent fell this week as rising US supply and talk of a global surplus outweighed new reports of mines and tanker attacks near the Strait of Hormuz. US crude stockpiles have risen four weeks in a row. Higher interest rates in the US, Europe and Canada also cool demand for fuel. We expect prices to drift lower by the end of March. We would be wrong if the conflict with Iran escalates and blocks tanker traffic for weeks."
+    },
+    "es": {
+     "statement": "Creemos que el precio del petróleo será más bajo el 31 de marzo de 2027 que al cierre del 4 de diciembre de 2026, cuando estaba en unos 90 o 91 dólares por barril.",
+     "why": "El petróleo Brent ha bajado esta semana. La oferta de petróleo de EE. UU. está aumentando y cada vez se habla más de que sobra crudo en el mundo. Hay nuevas noticias sobre minas y ataques a petroleros cerca del estrecho de Ormuz, pero no apuntan claramente ni al alza ni a la baja. Las reservas de crudo de EE. UU. llevan 4 semanas seguidas subiendo. También suben los tipos de interés en EE. UU., Europa y Canadá, lo que reduce la demanda de combustible. Por todo ello, esperamos un petróleo más barato a finales de marzo. Nos equivocaremos si el conflicto con Irán se agrava, o si el tráfico de petroleros disminuye durante semanas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le pétrole vaudra moins cher à la clôture du 31 mars 2027 qu'à celle du 4 décembre 2026, où le baril de Brent se situait autour de 90 à 91 dollars.",
+     "why": "Le Brent, le pétrole de référence, a baissé cette semaine. L'offre de pétrole américaine augmente et l'on parle de plus en plus d'un excédent mondial. De nouvelles informations font par ailleurs état de mines et d'attaques de pétroliers près du détroit d'Ormuz, sans que nous en tirions une direction pour les prix. Les stocks de pétrole brut américains ont augmenté pendant 4 semaines d'affilée. Les taux d'intérêt montent aux États-Unis, en Europe et au Canada, ce qui freine la demande de carburant. Nous nous attendons donc à un pétrole moins cher d'ici à la fin de mars. Nous aurons tort si le conflit avec l'Iran s'aggrave. Nous aurons tort aussi si le trafic des pétroliers diminue pendant plusieurs semaines."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 il prezzo del petrolio sia più basso che alla chiusura del 4 dicembre 2026, quando era a circa 90-91 dollari al barile.",
+     "why": "Questa settimana il petrolio Brent è sceso. L'offerta di petrolio USA è in aumento e si parla sempre più di un'offerta mondiale superiore al necessario. Ci sono nuove notizie di mine e di attacchi a petroliere vicino allo Stretto di Hormuz: su questo punto non indichiamo una direzione. Le scorte di greggio USA sono salite per 4 settimane di fila. I tassi di interesse salgono negli Stati Uniti, in Europa e in Canada, e questo frena la domanda di carburante. Ci aspettiamo quindi che il petrolio scenda entro la fine di marzo. Ci sbagliamo se il conflitto con l'Iran si aggrava. Ci sbagliamo anche se il traffico di petroliere cala per settimane."
+    },
+    "ja": {
+     "statement": "私たちは、2027年3月31日の原油価格が、2026年12月4日の終値(バレルあたり約90~91ドル)より下がっていると予想しています。",
+     "why": "国際的な原油価格の目安である北海ブレント原油は、今週下がりました。米国の石油の供給は増えていて、世界的に石油が余るとの声も強まっています。ホルムズ海峡の近くでは、機雷やタンカー攻撃の新たな報告が出ていますが、これが価格をどちらに動かすかはここでは示しません。米国の原油在庫は4週連続で増えました。米国、欧州、カナダでは金利が上がっており、これは燃料の需要を減らす方向に働きます。私たちは、3月の終わりまでに原油価格が下がるとみています。予想が外れるとすれば、イランとの紛争が激しくなる場合や、タンカーの通行が何週間にもわたって減る場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de olieprijs op 31 maart 2027 lager staat dan bij het slot op 4 december 2026, toen een vat Brentolie ongeveer 90 tot 91 dollar kostte.",
+     "why": "Brentolie werd deze week goedkoper. Het olieaanbod in de VS groeit. Er wordt ook meer gesproken over een wereldwijd overschot aan olie. Er zijn nieuwe berichten over mijnen en aanvallen op tankers bij de Straat van Hormuz, maar daar leiden we geen richting uit af. De Amerikaanse voorraden ruwe olie stegen 4 weken op rij. De rente gaat omhoog in de VS, Europa en Canada. Een hogere rente remt de vraag naar brandstof. Tegen eind maart verwachten we lagere olieprijzen. We zitten ernaast als het conflict met Iran oplaait. Dat geldt ook als er wekenlang minder tankers varen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року нафта коштуватиме менше, ніж на закритті торгів 4 грудня 2026 року, коли барель Brent торгувався приблизно по 90–91 долару.",
+     "why": "Цього тижня нафта Brent подешевшала. Пропозиція нафти у США зростає, і дедалі більше говорять про її надлишок у світі. Водночас надходять нові повідомлення про міни та атаки на танкери поблизу Ормузької протоки. Запаси сирої нафти у США збільшуються вже 4 тижні поспіль. Ставки у США, Європі та Канаді підвищуються, а це зменшує попит на пальне. Ми очікуємо, що до кінця березня нафта подешевшає. Ми помиляємося, якщо конфлікт з Іраном загостриться. Ми помиляємося і тоді, коли рух танкерів скоротиться на кілька тижнів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，油价会低于2026年12月4日收盘时的水平（布伦特原油每桶约90至91美元）。",
+     "why": "布伦特原油本周下跌。美国的石油供应在增加，关于全球石油供过于求的议论也越来越多。霍尔木兹海峡附近又传出水雷和油轮遇袭的消息，这一点我们不判断方向。美国原油库存已经连续4周增加。美国、欧洲和加拿大的利率都在上升，这会压低燃料需求。我们预计，到3月底油价会走低。如果与伊朗的冲突升级，我们就猜错了。如果油轮通行量接连几周减少，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "BTC|down|2027-01-08|news": {
+  "front": {
+   "en_hash": "8b39b6a6c3c7476fc688d9ef769207b7126d3806adad4cffe401bff56a4a76bb",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Bitcoin wird zum Tagesschluss am 8. Januar 2027 weniger kosten als zum Tagesschluss am 4. Dezember 2026.",
+     "why": "Am Freitag lag Bitcoin unter der Marke von 50.000 Dollar, die viele Händler genau beobachten. Die Furcht, dass fortgeschrittene KI die Schutzcodes von Kryptowährungen knacken könnte, drückt die Kurse. Seit große Wall-Street-Fonds Bitcoin neuen Anlegern zugänglich gemacht haben, war der Kurs gestiegen, doch dieser Gewinn schmilzt dahin. In den USA steigen die Zinsen. Riskante Wetten wie Bitcoin verlieren dadurch an Reiz. Wir gehen davon aus, dass es bis Anfang Januar weiter abwärtsgeht. Wir liegen falsch, wenn der Kurs die 50.000 Dollar wieder überschreitet und darüber bleibt. Das gilt auch, wenn die Angst um die Verschlüsselung abnimmt."
+    },
+    "en": {
+     "statement": "Bitcoin will be cheaper on January 8, 2027 than at the end of December 4, 2026 (New York time), when it traded near 50,000 dollars.",
+     "why": "Bitcoin fell below 50,000 dollars on Friday, a level many traders watch. Fears that advanced AI could break the codes that protect crypto deepened the selloff. Most of the gains since big Wall Street funds opened up bitcoin to new investors are now gone. Higher US interest rates also make risky bets like this less appealing. We expect the selling to continue into early January. We would be wrong if bitcoin quickly climbs back above 50,000 dollars and stays there, or if the encryption fears fade."
+    },
+    "es": {
+     "statement": "Creemos que el bitcoin valdrá menos el 8 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El bitcoin cayó el viernes por debajo de los 50.000 dólares, una cifra en la que se fijan muchos operadores. Preocupa que una inteligencia artificial avanzada llegue a romper los códigos que protegen las criptomonedas, y ese miedo tira de los precios hacia abajo. Cada vez queda menos de la subida que tuvo el bitcoin desde que los grandes fondos de Wall Street lo acercaron a nuevos inversores. Los tipos de interés de EE. UU. suben, y con ello las apuestas arriesgadas como el bitcoin pierden atractivo. Esperamos que la tendencia siga a la baja hasta principios de enero. Nos equivocaremos si el bitcoin recupera los 50.000 dólares y se queda por encima, o si disminuye el miedo en torno al cifrado."
+    },
+    "fr": {
+     "statement": "Nous pensons que le bitcoin vaudra moins cher à la clôture du 8 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Vendredi, le bitcoin est passé sous les 50 000 dollars, un seuil que beaucoup d'investisseurs surveillent. La crainte qu'une IA avancée puisse casser les codes qui protègent les cryptomonnaies pèse sur leurs cours. Les gains accumulés depuis que de grands fonds de Wall Street ont ouvert le bitcoin à de nouveaux investisseurs ont fondu. Les taux d'intérêt américains montent, ce qui rend les paris risqués comme le bitcoin moins attrayants. Nous nous attendons donc à ce que le bitcoin continue de baisser jusqu'au début de janvier. Nous aurons tort si son cours repasse au-dessus de 50 000 dollars et s'y maintient. Nous aurons tort aussi si les craintes sur le chiffrement s'apaisent."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'8 gennaio 2027 il prezzo del bitcoin sia più basso che alla chiusura del 4 dicembre 2026.",
+     "why": "Venerdì il bitcoin era sotto i 50.000 dollari, una soglia che molti operatori tengono d'occhio. Sulle criptovalute pesa il timore che un'intelligenza artificiale avanzata possa violare i codici che le proteggono, e questo spinge i prezzi in basso. Si è ridotto anche il guadagno accumulato da quando i grandi fondi di Wall Street hanno aperto il bitcoin a nuovi investitori. I tassi di interesse USA salgono e rendono meno attraenti le scommesse rischiose come il bitcoin. Ci aspettiamo quindi che il prezzo scenda fino a inizio gennaio. Ci sbagliamo se il bitcoin risale sopra i 50.000 dollari e ci resta. Ci sbagliamo anche se diminuiscono i timori sulla sicurezza dei codici."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月8日のビットコインの価格が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "ビットコインは金曜日、多くの投資家が注目する50,000ドルの節目を下回りました。高度なAIが暗号資産を守る暗号を破るのではないかという不安が、相場を押し下げています。ウォール街の大手のファンドを通じて新しい投資家が買えるようになってからの値上がり分も、残りが少なくなってきました。米国の金利は上がっており、そのことがビットコインのようなリスクの高い投資の魅力を下げています。私たちは、1月の初めにかけて下落が続くとみています。予想が外れるとすれば、ビットコインが50,000ドルを上回ってその水準を保つ場合や、暗号が破られることへの不安が和らぐ場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat een bitcoin op 8 januari 2027 minder waard is, en de koers dus lager staat, dan bij het slot op 4 december 2026.",
+     "why": "Vrijdag lag de bitcoinkoers onder de 50.000 dollar, een niveau dat veel handelaren in de gaten houden. Crypto heeft last van de vrees dat geavanceerde AI de beveiligingscodes kan breken. De winst die bitcoin maakte sinds grote fondsen van Wall Street de munt openstelden voor nieuwe beleggers, is verder geslonken. De rente in de VS gaat omhoog. Dat maakt riskante beleggingen als bitcoin minder aantrekkelijk. Tot begin januari verwachten we een dalende koers. We hebben het mis als bitcoin boven de 50.000 dollar uitkomt en daar blijft. We hebben het ook mis als de vrees rond de versleuteling wegebt."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 8 січня 2027 року ціна біткоїна буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У п'ятницю біткоїн торгувався нижче 50 тисяч доларів, тобто нижче рівня, на який зважає багато трейдерів. Криптовалюти дешевшають через побоювання, що передовий штучний інтелект зламає коди, які їх захищають. Біткоїн втратив те, що здобув, відколи великі фонди з Волл-стрит відкрили до нього шлях новим інвесторам. Ставки у США підвищуються, тож охочих до ризикованих вкладень, таких як біткоїн, меншає. На початок січня ми очікуємо нижчої ціни. Ми помиляємося, якщо біткоїн повернеться вище 50 тисяч доларів і закріпиться там. Інший ризик для нас: побоювання щодо шифрування послабшають."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月8日，比特币价格会低于2026年12月4日收盘时的水平。",
+     "why": "2026年12月4日，比特币跌破了5万美元，这是许多交易者盯着的价位。有人担心先进的AI可能破解加密货币的保护密码，这种担忧正在拖累币价。华尔街大型基金把比特币带给新投资者之后，币价曾经上涨，如今这些涨幅越剩越少。美国利率在上升，让比特币这类高风险投资的吸引力下降。我们预计，到1月上旬，比特币仍会往下走。如果比特币重新涨过5万美元并且站稳，我们就猜错了。如果大家对密码被破解的担忧减轻，我们也会猜错。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "8b39b6a6c3c7476fc688d9ef769207b7126d3806adad4cffe401bff56a4a76bb",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Bitcoin-Kurs zum Tagesschluss am 8. Januar 2027 niedriger liegt als zum Tagesschluss am 4. Dezember 2026.",
+     "why": "Bitcoin ist am Freitag unter 50.000 Dollar gerutscht, eine Marke, die viele Händler im Blick haben. Auf Kryptowährungen lastet die Angst, dass fortgeschrittene KI ihre Verschlüsselung knacken könnte. Von den Kursgewinnen, seit große Wall-Street-Fonds Bitcoin für neue Anleger geöffnet haben, ist immer weniger übrig. Die Zinsen in den USA steigen. Das macht riskante Anlagen wie Bitcoin weniger attraktiv. Bis Anfang Januar rechnen wir deshalb mit weiter fallenden Kursen. Wir liegen falsch, wenn Bitcoin wieder über 50.000 Dollar steigt und sich dort hält. Falsch liegen wir auch, wenn die Sorgen um die Verschlüsselung nachlassen."
+    },
+    "en": {
+     "statement": "Bitcoin will be cheaper on January 8, 2027 than at the end of December 4, 2026 (New York time), when it traded near 50,000 dollars.",
+     "why": "Bitcoin fell below 50,000 dollars on Friday, a level many traders watch. Fears that advanced AI could break the codes that protect crypto deepened the selloff. Most of the gains since big Wall Street funds opened up bitcoin to new investors are now gone. Higher US interest rates also make risky bets like this less appealing. We expect the selling to continue into early January. We would be wrong if bitcoin quickly climbs back above 50,000 dollars and stays there, or if the encryption fears fade."
+    },
+    "es": {
+     "statement": "Creemos que el precio del bitcoin será más bajo el 8 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El viernes, el bitcoin estaba por debajo de los 50.000 dólares, un nivel que vigilan muchos operadores. El temor a que una inteligencia artificial avanzada pueda romper los códigos que protegen las criptomonedas está haciendo bajar sus precios. El bitcoin ha ido perdiendo lo que había ganado desde que los grandes fondos de Wall Street lo abrieron a nuevos inversores. Los tipos de interés de EE. UU. están subiendo, y eso resta atractivo a las apuestas arriesgadas como el bitcoin. Esperamos que siga a la baja hasta principios de enero. Nos equivocaremos si vuelve a superar los 50.000 dólares y se mantiene por encima, o si se calman los temores sobre el cifrado."
+    },
+    "fr": {
+     "statement": "Nous pensons que le bitcoin vaudra moins cher à la clôture du 8 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Vendredi, le bitcoin est passé sous les 50 000 dollars, un seuil que beaucoup d'investisseurs surveillent. La crainte qu'une IA avancée puisse casser les codes qui protègent les cryptomonnaies pèse sur leurs cours. Les gains accumulés depuis que de grands fonds de Wall Street ont ouvert le bitcoin à de nouveaux investisseurs ont fondu. Les taux d'intérêt américains montent, ce qui rend les paris risqués comme le bitcoin moins attrayants. Nous nous attendons donc à ce que le bitcoin continue de baisser jusqu'au début de janvier. Nous aurons tort si son cours repasse au-dessus de 50 000 dollars et s'y maintient. Nous aurons tort aussi si les craintes sur le chiffrement s'apaisent."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'8 gennaio 2027 il prezzo del bitcoin sia più basso che alla chiusura del 4 dicembre 2026.",
+     "why": "Venerdì il bitcoin era sotto i 50.000 dollari, una soglia che molti operatori tengono d'occhio. Sulle criptovalute pesa il timore che un'intelligenza artificiale avanzata possa violare i codici che le proteggono, e questo spinge i prezzi in basso. Si è ridotto anche il guadagno accumulato da quando i grandi fondi di Wall Street hanno aperto il bitcoin a nuovi investitori. I tassi di interesse USA salgono e rendono meno attraenti le scommesse rischiose come il bitcoin. Ci aspettiamo quindi che il prezzo scenda fino a inizio gennaio. Ci sbagliamo se il bitcoin risale sopra i 50.000 dollari e ci resta. Ci sbagliamo anche se diminuiscono i timori sulla sicurezza dei codici."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月8日のビットコインの価格が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "ビットコインは金曜日、多くの投資家が注目する50,000ドルの節目を下回りました。高度なAIが暗号資産を守る暗号を破るのではないかという不安が、相場を押し下げています。ウォール街の大手のファンドを通じて新しい投資家が買えるようになってからの値上がり分も、残りが少なくなってきました。米国の金利は上がっており、そのことがビットコインのようなリスクの高い投資の魅力を下げています。私たちは、1月の初めにかけて下落が続くとみています。予想が外れるとすれば、ビットコインが50,000ドルを上回ってその水準を保つ場合や、暗号が破られることへの不安が和らぐ場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de bitcoinkoers op 8 januari 2027 lager staat dan bij het slot op 4 december 2026.",
+     "why": "Bitcoin stond vrijdag onder de 50.000 dollar, een grens waar veel handelaren op letten. De angst dat geavanceerde AI de beveiligingscodes van crypto kan kraken, drukt de koersen. Van de koerswinst sinds grote fondsen van Wall Street bitcoin toegankelijk maakten voor nieuwe beleggers, blijft steeds minder over. De Amerikaanse rente stijgt. Daardoor worden riskante beleggingen zoals bitcoin minder aantrekkelijk. We verwachten dat de koers tot begin januari verder daalt. We zitten ernaast als bitcoin weer boven de 50.000 dollar komt en daar blijft. Dat geldt ook als de angst rond de versleuteling afneemt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 8 січня 2027 року біткоїн коштуватиме менше, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У п'ятницю біткоїн опустився нижче 50 тисяч доларів, а за цією позначкою стежить багато трейдерів. На криптовалюти тисне страх, що потужний штучний інтелект зможе зламати їхні захисні коди. Зростання, якого біткоїн досяг відтоді, як великі фонди з Волл-стрит відкрили його для нових інвесторів, розтануло. Ставки у США зростають, і через це ризиковані вкладення на кшталт біткоїна стають менш привабливими. Ми очікуємо, що до початку січня біткоїн дешевшатиме. Ми помиляємося, якщо він підніметься вище 50 тисяч доларів і там утримається. Ми помиляємося і тоді, коли страхи щодо шифрування вщухнуть."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月8日，比特币价格会低于2026年12月4日收盘时的水平。",
+     "why": "2026年12月4日，比特币跌破了5万美元，这是许多交易者盯着的价位。有人担心先进的AI可能破解加密货币的保护密码，这种担忧正在拖累币价。华尔街大型基金把比特币带给新投资者之后，币价曾经上涨，如今这些涨幅越剩越少。美国利率在上升，让比特币这类高风险投资的吸引力下降。我们预计，到1月上旬，比特币仍会往下走。如果比特币重新涨过5万美元并且站稳，我们就猜错了。如果大家对密码被破解的担忧减轻，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "ETH|down|2027-01-15|news": {
+  "ledger": {
+   "en_hash": "a240379e15229e6545d3bc7406c3422489d21c0e5f5c8136ef5b47bf71643ded",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Kurs von Ether zum Tagesschluss am 15. Januar 2027 niedriger liegt als zum Tagesschluss am 4. Dezember 2026.",
+     "why": "Ether bewegt sich meist im Gleichschritt mit Bitcoin. Bitcoin ist am Freitag unter 50.000 Dollar gefallen, weil befürchtet wird, dass KI die Verschlüsselung von Kryptowährungen knacken könnte. Ether selbst hatte schon zuvor nachgegeben, ausgehend von rund 1.740 Dollar Ende November. Die Zinsen in den USA steigen, und KI-Aktien haben zuletzt verloren. Anleger haben weniger Lust auf riskante Anlagen. Bis Mitte Januar rechnen wir deshalb mit einem fallenden Ether-Kurs. Wir liegen falsch, wenn sich Kryptowährungen kräftig erholen, etwa weil die Sorgen um die Verschlüsselung nachlassen oder wieder mehr Geld in Kryptofonds fließt."
+    },
+    "en": {
+     "statement": "Ether will be cheaper on January 15, 2027 than at the end of December 4, 2026 (New York time).",
+     "why": "Ether usually moves with bitcoin, and bitcoin fell below 50,000 dollars on Friday on fears that AI could break crypto's encryption. Ether had already fallen from about 1,740 dollars in late November. Rising US interest rates and a selloff in AI stocks are pushing investors away from risky assets. We expect ether to keep sliding into mid-January. We would be wrong if crypto recovers strongly, for example because the encryption worry fades or new money comes back into crypto funds."
+    },
+    "es": {
+     "statement": "Creemos que el precio del ether será más bajo el 15 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El ether suele moverse en la misma dirección que el bitcoin. El viernes, el bitcoin estaba por debajo de los 50.000 dólares, en medio del temor a que la inteligencia artificial (IA) pueda romper el cifrado de las criptomonedas. El ether ya venía bajando desde los cerca de 1740 dólares de finales de noviembre. Los tipos de interés de EE. UU. suben, las acciones de IA han caído en los últimos días y los inversores tienen menos ganas de asumir riesgos. Esperamos que el ether siga a la baja hasta mediados de enero. Nos equivocaremos si las criptomonedas suben con fuerza, por ejemplo porque se calme la preocupación por el cifrado o porque entre más dinero en los fondos de criptomonedas."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'ether vaudra moins cher à la clôture du 15 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "L'ether suit d'ordinaire les mouvements du bitcoin. Or le bitcoin est passé vendredi sous les 50 000 dollars, sur fond de craintes que l'IA puisse casser le chiffrement des cryptomonnaies. L'ether avait déjà baissé depuis son niveau d'environ 1 740 dollars fin novembre. Les taux d'intérêt américains montent, les actions liées à l'IA ont reculé ces derniers temps et les investisseurs ont moins envie de prendre des risques. Nous nous attendons donc à ce que l'ether baisse jusqu'à la mi-janvier. Nous aurons tort si les cryptomonnaies rebondissent fortement, par exemple parce que les craintes sur le chiffrement s'apaisent ou que l'argent afflue vers les fonds spécialisés."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 15 gennaio 2027 il prezzo dell'ether sia più basso che alla chiusura del 4 dicembre 2026.",
+     "why": "Di solito l'ether si muove insieme al bitcoin: questo legame, da solo, non indica una direzione. Venerdì però il bitcoin era sotto i 50.000 dollari, tra i timori che l'intelligenza artificiale possa violare i codici delle criptovalute. L'ether era già sceso dai circa 1.740 dollari di fine novembre. I tassi di interesse USA salgono. Le azioni legate all'intelligenza artificiale sono calate di recente e gli investitori hanno meno voglia di rischiare. Ci aspettiamo quindi che l'ether scenda fino a metà gennaio. Ci sbagliamo se le criptovalute salgono con forza, per esempio perché calano i timori sui codici o perché arriva più denaro nei fondi che investono in criptovalute."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月15日のイーサの価格が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "イーサは普段、ビットコインと連動して動きます。そのビットコインは、AIが暗号資産の暗号を破るのではないかという不安が広がるなか、金曜日に50,000ドルを下回りました。イーサ自体も、11月下旬の約1,740ドルからすでに下がっています。米国の金利は上がり、AI関連株はこのところ下がっていて、リスクのある資産を買おうとする投資家の意欲は弱まっています。私たちは、1月の半ばにかけてイーサの下落が続くとみています。予想が外れるとすれば、暗号への不安が和らいだり、暗号資産のファンドにお金が入ったりして、暗号資産が大きく上がる場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de koers van ether op 15 januari 2027 lager staat dan bij het slot op 4 december 2026.",
+     "why": "Ether beweegt meestal mee met bitcoin; dat verband wijst op zichzelf geen kant op. Bitcoin stond vrijdag onder de 50.000 dollar, terwijl de angst leeft dat AI de versleuteling van crypto kan kraken. Ether zelf was al gedaald vanaf ongeveer 1.740 dollar eind november. De Amerikaanse rente stijgt. AI-aandelen zijn de laatste tijd gedaald. Beleggers hebben minder trek in risico. We verwachten dat ether tot halverwege januari verder daalt. We zitten ernaast als crypto sterk opleeft, bijvoorbeeld doordat de zorgen over de versleuteling afnemen of doordat er meer geld naar cryptofondsen gaat."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року ефір коштуватиме менше, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Ефір зазвичай рухається разом із біткоїном. У п'ятницю біткоїн був нижче 50 тисяч доларів на тлі побоювань, що штучний інтелект зможе зламати шифрування криптовалют. Сам ефір ще раніше почав дешевшати приблизно з 1740 доларів, які за нього давали наприкінці листопада. Ставки у США зростають, акції компаній, пов'язаних зі штучним інтелектом, останнім часом падають, а бажання інвесторів ризикувати слабшає. Ми очікуємо, що до середини січня ефір дешевшатиме. Ми помиляємося, якщо криптовалюти різко подорожчають, наприклад тому, що вщухне тривога щодо шифрування або в криптофонди піде більше грошей."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日，以太币价格会低于2026年12月4日收盘时的水平。",
+     "why": "以太币通常跟着比特币走。2026年12月4日，由于有人担心AI可能破解加密货币的密码，比特币跌破了5万美元。以太币此前已经从11月下旬的约1740美元往下跌。美国利率在上升，AI股票近来在下跌，投资者也越来越不愿意冒险。我们预计，到1月中旬，以太币会继续走低。如果加密货币强劲反弹，比如对密码安全的担忧减轻，或者资金重新流入加密货币基金，我们就猜错了。"
+    }
+   }
+  }
+ },
+ "GC / XAU|down|2027-06-30|news": {
+  "ledger": {
+   "en_hash": "850db38e8f2376aaec5d7bbcd8f8dcdd9a95ceae4a02f199171a6cff16e86b14",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Goldpreis zum Handelsschluss am 30. Juni 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026, als er bei etwa 3.720 bis 3.730 Dollar stand.",
+     "why": "Wer zu Jahresbeginn 100 Dollar in Gold angelegt hat, hat rund 16 Dollar verloren; für Gold ist es das schwächste Jahr seit 2013. Die US-Notenbank Fed erhöht die Zinsen. Der US-Dollar ist diese Woche auf ein 21-Monats-Hoch gestiegen. Höhere Zinsen und ein starker Dollar belasten Gold, denn es wirft selbst keine Zinsen ab. Ökonomen rechnen mit mindestens 2 weiteren Zinserhöhungen in den USA. Am Freitag hat Gold nach dem Arbeitsmarktbericht allerdings leicht zugelegt. Wir liegen falsch, wenn die Fed noch vor Mitte 2027 umschwenkt und die Zinsen senkt. Falsch liegen wir auch, wenn sich eine Krise an den Märkten verschärft und deshalb mehr Anleger Gold kaufen."
+    },
+    "en": {
+     "statement": "Gold will be cheaper on June 30, 2027 than at its December 4, 2026 close, near 3,720 to 3,730 dollars an ounce.",
+     "why": "Gold has lost about 16 in 100 of its value this year and is heading for its worst year since 2013. The Fed is raising rates and the dollar hit a 21-month high this week, and both of those weigh on gold, which pays no interest. Economists expect at least two more US rate increases. Friday's bounce after the weak jobs report was small. We would be wrong if the Fed changes course and starts cutting rates in the first half of 2027, or if a deeper market crisis sends buyers back into gold."
+    },
+    "es": {
+     "statement": "Creemos que el precio del oro será más bajo el 30 de junio de 2027 que al cierre del 4 de diciembre de 2026, cuando estaba entre unos 3720 y 3730 dólares por onza.",
+     "why": "El oro ha caído cerca de un 16 por 100 este año, su peor año desde 2013. La Reserva Federal (Fed), el banco central de EE. UU., está subiendo los tipos de interés, y el dólar ha alcanzado esta semana su nivel más alto en 21 meses. El oro no paga intereses, así que los tipos altos y un dólar fuerte empujan su precio a la baja. Además, los economistas esperan al menos 2 subidas de tipos más en EE. UU. El viernes, tras el informe de empleo, el oro subió solo un poco. Nos equivocaremos si la Fed cambia de rumbo y empieza a bajar los tipos entre enero y junio de 2027, o si una crisis más profunda en los mercados hace que se compre más oro."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'or vaudra moins cher à la clôture du 30 juin 2027 qu'à celle du 4 décembre 2026, où l'once se situait entre 3 720 et 3 730 dollars.",
+     "why": "L'or a perdu environ 16 % cette année, soit 16 dollars pour 100 dollars placés : c'est sa plus mauvaise année depuis 2013. La Fed, la banque centrale américaine, relève ses taux. Le dollar a atteint cette semaine son plus haut niveau en 21 mois. Des taux élevés et un dollar fort font baisser l'or, qui ne rapporte aucun intérêt. Les économistes s'attendent à au moins 2 nouvelles hausses des taux américains. L'or a tout de même légèrement monté vendredi, après le rapport sur l'emploi. Nous aurons tort si la Fed change de cap et baisse ses taux d'ici à la mi-2027. Nous aurons tort aussi si une crise plus profonde sur les marchés pousse les investisseurs à acheter de l'or."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 30 giugno 2027 il prezzo dell'oro sia più basso che alla chiusura del 4 dicembre 2026, quando era tra circa 3.720 e 3.730 dollari l'oncia.",
+     "why": "Quest'anno l'oro ha perso circa 16 dollari ogni 100 di valore: è il calo annuale più forte dal 2013. La Fed, la banca centrale americana, sta alzando i tassi di interesse. Questa settimana il dollaro è salito al massimo da 21 mesi. Tassi alti e dollaro forte spingono in basso l'oro, che non paga interessi. Gli economisti si aspettano almeno altri 2 rialzi dei tassi USA. Venerdì, dopo i dati sul lavoro, l'oro è salito solo di poco. Ci sbagliamo se nella prima parte del 2027, entro giugno, la Fed cambia rotta e abbassa i tassi. Ci sbagliamo anche se una crisi più profonda dei mercati fa aumentare gli acquisti di oro."
+    },
+    "ja": {
+     "statement": "私たちは、2027年6月30日の金の価格が、2026年12月4日の終値(約3,720~3,730ドル)より下がっていると予想しています。",
+     "why": "金は今年、約16%値下がりしました。100ドル分の金が約16ドル値下がりした計算で、2013年以来の大きな下げです。米国の中央銀行にあたるFRBは金利を引き上げており、米ドルは今週、21か月ぶりの高値をつけました。金は持っていても利息がつかないため、金利とドルの上昇は金の値下がりにつながります。経済の専門家は、米国の利上げが少なくともあと2回あるとみています。金曜日は、雇用統計の発表後に金が小幅に上がりました。私たちの予想が外れるとすれば、FRBが2027年前半に方針を変えて利下げに向かう場合や、市場の危機が深まって金を買う動きが強まる場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de goudprijs op 30 juni 2027 lager staat dan bij het slot op 4 december 2026, toen goud ongeveer 3.720 tot 3.730 dollar kostte.",
+     "why": "Goud verloor dit jaar ongeveer 16 dollar op elke 100 dollar aan waarde, de sterkste daling in een jaar sinds 2013. De Fed, de Amerikaanse centrale bank, verhoogt de rente. De Amerikaanse dollar bereikte deze week zijn hoogste stand in 21 maanden. Een hogere rente en een duurdere dollar drukken de goudprijs, want goud levert geen rente op. Economen rekenen op nog minstens 2 renteverhogingen in de VS. Vrijdag ging goud na het banenrapport wel iets omhoog. We zitten ernaast als de Fed in de maanden tot en met juni 2027 van koers verandert en de rente verlaagt. Dat geldt ook als een diepere crisis op de markten ertoe leidt dat er meer goud wordt gekocht."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 червня 2027 року золото коштуватиме менше, ніж на закритті торгів 4 грудня 2026 року, коли його ціна становила приблизно 3720–3730 доларів.",
+     "why": "Цього року золото подешевшало приблизно на 16 доларів із кожних 100, і це його найгірший рік від 2013 року. ФРС підвищує ставки. Долар США цього тижня піднявся до максимуму за 21 місяць. Золото не приносить відсотків, тому високі ставки й дорогий долар тиснуть на його ціну вниз. Економісти очікують щонайменше ще 2 підвищень ставки у США. У п'ятницю, після звіту про зайнятість, золото трохи подорожчало. Ми помиляємося, якщо між січнем і червнем 2027 року ФРС змінить курс і почне знижувати ставки. Ми помиляємося і тоді, коли глибша криза на ринках змусить людей більше купувати золото."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年6月30日，金价会低于2026年12月4日收盘时的水平（每盎司约3720至3730美元）。",
+     "why": "今年以来，金价每100美元跌掉了约16美元，是2013年以来跌得最多的一年。美联储一直在加息，美元本周也升到了21个月来的高位。黄金不付利息，利率走高、美元走强都会压低金价。经济学家预计，美国至少还会加息2次。2026年12月4日就业报告公布后，金价小幅上涨。如果美联储在2027年上半年改变方向、转为降息，我们就猜错了。如果市场危机加深，促使更多人买入黄金，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "NKY|down|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "f4c50ec6ff6a616ee605bc2c4f7c9a26f0c45c1fb2d21855a57bb940773ac154",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Nikkei 225 zum Handelsschluss am 31. März 2027 niedriger steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Im japanischen Leitindex Nikkei haben Chiphersteller und andere Unternehmen mit KI-Bezug ein hohes Gewicht. Gerade diese Firmen sind durch die jüngsten Nachrichten unter Druck geraten. OpenAI wächst langsamer. Im Blick steht auch, wann Nvidia, der größte Hersteller von KI-Chips, einen vorgeschriebenen Finanzbericht vorlegt; eine Richtung leiten wir daraus nicht ab. Am 18. Dezember dürfte die japanische Notenbank die Zinsen erhöhen. Das könnte den Yen stärken. Ein stärkerer Yen mindert den Wert der Gewinne, die japanische Exporteure im Ausland machen. Wir liegen falsch, wenn KI-Aktien kräftig steigen. Falsch liegen wir auch, wenn der Yen weiter nachgibt."
+    },
+    "en": {
+     "statement": "Japan's Nikkei 225 stock index will close lower on March 31, 2027 than on December 4, 2026.",
+     "why": "A large share of the Nikkei sits in chip and AI-linked companies. Those are being hit by news that OpenAI's growth slowed and that Nvidia, the biggest AI chipmaker, delayed a required financial report. The Bank of Japan is also expected to raise rates on December 18. That could strengthen the yen and cut the value of Japanese exporters' overseas profits. We would be wrong if AI stocks recover strongly, or if the yen keeps weakening."
+    },
+    "es": {
+     "statement": "Creemos que el Nikkei 225 estará más bajo el 31 de marzo de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "En el Nikkei pesan mucho las empresas de chips y las ligadas a la inteligencia artificial (IA), y las noticias recientes las están haciendo bajar. El crecimiento de OpenAI se ha frenado. También está pendiente cuándo presentará un informe financiero obligatorio Nvidia, el mayor fabricante de chips para IA, algo que por sí solo no apunta ni al alza ni a la baja. Se espera que el Banco de Japón suba los tipos de interés el 18 de diciembre de 2026, lo que podría fortalecer el yen. Un yen más fuerte reduce el valor de lo que los exportadores japoneses ganan en el extranjero. Nos equivocaremos si las acciones de IA suben con fuerza, o si el yen sigue debilitándose."
+    },
+    "fr": {
+     "statement": "Nous pensons que le Nikkei 225, l'indice de la Bourse de Tokyo, sera plus bas à la clôture du 31 mars 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Les fabricants de puces et les entreprises liées à l'IA pèsent lourd dans le Nikkei, et les nouvelles récentes font baisser leurs actions. La croissance d'OpenAI ralentit. Le calendrier d'un rapport financier obligatoire de Nvidia, le plus grand fabricant de puces pour l'IA, est également à suivre, sans donner de direction à lui seul. La Banque du Japon devrait relever son taux le 18 décembre 2026, ce qui pourrait faire monter le yen. Or un yen plus fort réduit la valeur des bénéfices que les exportateurs japonais réalisent à l'étranger. Nous aurons tort si les actions liées à l'IA rebondissent fortement. Nous aurons tort aussi si le yen continue de baisser."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 il Nikkei 225 sia più basso che alla chiusura del 4 dicembre 2026.",
+     "why": "Nel Nikkei hanno un peso elevato le società di chip e quelle legate all'intelligenza artificiale, e le notizie recenti le spingono in basso. La crescita di OpenAI rallenta. Conta anche la data in cui Nvidia, il maggiore produttore di chip per l'intelligenza artificiale, deve pubblicare un rapporto finanziario obbligatorio, ma su questo punto non indichiamo una direzione. Ci aspettiamo che il 18 dicembre 2026 la Banca del Giappone alzi i tassi di interesse, e questo potrebbe far salire lo yen. Uno yen più forte riduce il valore degli utili che gli esportatori giapponesi ottengono all'estero. Ci sbagliamo se le azioni dell'intelligenza artificiale salgono con forza. Ci sbagliamo anche se lo yen continua a scendere."
+    },
+    "ja": {
+     "statement": "私たちは、2027年3月31日の日経平均株価(日経225)が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "日経平均は、半導体やAIに関連する企業の割合が高い指数です。最近のニュースは、こうした企業の株価を押し下げる方向に働いています。OpenAIの成長も鈍っています。AI向け半導体の最大手エヌビディアが、義務づけられた財務報告をいつ出すかも注目点ですが、株価への影響の向きはここでは示しません。日本銀行は2026年12月18日に利上げをするとみられ、そうなれば円高が進む可能性があります。円高は、日本の輸出企業が海外で稼いだ利益を円に換えたときの金額を減らします。私たちの予想が外れるとすれば、AI関連株が力強く上がる場合や、円安がさらに続く場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Nikkei 225 op 31 maart 2027 lager staat dan bij het slot op 4 december 2026.",
+     "why": "Chipbedrijven en andere bedrijven die met AI te maken hebben, wegen zwaar mee in de Nikkei. Het recente nieuws is ongunstig voor die bedrijven. De groei van OpenAI neemt af. Ook letten we op het moment waarop Nvidia, de grootste maker van AI-chips, een verplicht financieel verslag uitbrengt, maar dat wijst geen kant op. De Japanse centrale bank verhoogt op 18 december 2026 naar verwachting de rente. Daardoor kan de yen stijgen. Een duurdere yen maakt de buitenlandse winst van Japanse exporteurs minder waard. We zitten ernaast als AI-aandelen sterk stijgen. Dat geldt ook als de yen blijft dalen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року японський індекс Nikkei 225 буде нижчим, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У Nikkei велика частка виробників чипів і компаній, пов'язаних зі штучним інтелектом. Останні новини тиснуть на їхні акції вниз. Зростання OpenAI сповільнюється. Інвестори також зважають на те, коли вийде обов'язковий фінансовий звіт Nvidia, найбільшого виробника чипів для штучного інтелекту. Очікується, що 18 грудня 2026 року Банк Японії підвищить ставку, і це може зміцнити єну. Дорожча єна зменшує вартість прибутків, які японські експортери отримують за кордоном. Ми помиляємося, якщо акції, пов'язані зі штучним інтелектом, різко зростуть. Ми помиляємося і тоді, коли єна й далі слабшатиме."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，日经225指数会低于2026年12月4日收盘时的水平。",
+     "why": "在日经指数里，芯片和AI相关公司占的比重很高，而近来的消息对这些公司不利。OpenAI的增长正在放缓。最大的AI芯片公司英伟达有一份必须提交的财务报告，它的提交时间本身不指明涨跌。日本央行预计会在2026年12月18日加息，这可能推高日元。日元走强，会让日本出口企业在海外赚到的利润折算后缩水。如果AI股票强劲反弹，我们就猜错了。如果日元继续走弱，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "SMI|up|2027-06-30|news": {
+  "ledger": {
+   "en_hash": "eee32058c204a2d87f37c5a49c78af6a4c623d210cf34e381bc3bd543ca09c38",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Schweizer Aktienindex SMI zum Handelsschluss am 30. Juni 2027 höher steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Im SMI sind viele Unternehmen mit stabilen Umsätzen vertreten, zum Beispiel Lebensmittel- und Pharmakonzerne. Der Anteil von KI-Chipaktien ist dagegen gering. Der britische Index, in dem ähnlich beständige Unternehmen stecken, steht im Vergleich zu früher hoch. Anleger suchen zunehmend Schutz vor den Schwankungen der KI-Aktien. Dieselbe Bewegung dürfte bis Mitte 2027 auch Schweizer Aktien nach oben bringen. Wir liegen falsch, wenn ein schwerer weltweiter Abschwung alle Börsen nach unten zieht. Ein weiteres Risiko ist, dass der Schweizer Franken noch stärker wird. Das würde die Gewinne schmälern, die Schweizer Unternehmen im Ausland erzielen."
+    },
+    "en": {
+     "statement": "Switzerland's main stock index (SMI) will close higher on June 30, 2027 than on December 4, 2026.",
+     "why": "Switzerland's main index is made up mostly of companies with steady sales, such as food and drug makers, and holds almost no AI chip stocks. Britain's similar steady-company index just hit a record as investors look for shelter from swings in AI stocks. We expect the same move to support Swiss stocks into mid-2027. We would be wrong if a deep global downturn drags every market lower, or if a much stronger Swiss franc hurts the profits Swiss companies earn abroad."
+    },
+    "es": {
+     "statement": "Creemos que la bolsa suiza estará más alta el 30 de junio de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El índice suizo está formado por empresas con ventas estables, como las de alimentación y las farmacéuticas, y los fabricantes de chips para inteligencia artificial (IA) pesan poco en él. El índice británico, que también reúne empresas estables, está en un nivel alto en comparación con su pasado. Cada vez más inversores buscan refugio frente a los vaivenes de las acciones de IA. Esperamos que ese mismo movimiento haga subir las acciones suizas hasta mediados de 2027. Nos equivocaremos si una fuerte recesión mundial hace caer todos los mercados, o si el franco suizo se fortalece, porque eso reduce las ganancias que las empresas suizas obtienen en el extranjero."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse suisse sera plus haute à la clôture du 30 juin 2027 qu'à celle du 4 décembre 2026.",
+     "why": "L'indice suisse réunit des entreprises aux ventes régulières, comme les groupes alimentaires et pharmaceutiques. Les fabricants de puces pour l'IA y pèsent peu. Au Royaume-Uni, l'indice comparable, lui aussi composé d'entreprises stables, se trouve à un niveau élevé par rapport à son passé. Les investisseurs sont de plus en plus nombreux à chercher un abri contre les secousses des actions liées à l'IA. Le même mouvement devrait faire monter les actions suisses jusqu'à la mi-2027. Nous aurons tort si un fort ralentissement mondial fait baisser tous les marchés. Nous aurons tort aussi si le franc suisse se renforce, car cela réduirait les bénéfices que les entreprises suisses réalisent à l'étranger."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 30 giugno 2027 la borsa svizzera sia più alta che alla chiusura del 4 dicembre 2026.",
+     "why": "L'indice svizzero è composto da società con vendite stabili, come quelle alimentari e farmaceutiche: questo, da solo, non indica una direzione. I produttori di chip per l'intelligenza artificiale vi hanno un peso ridotto. L'indice britannico, anch'esso ricco di società stabili, è alto rispetto al suo passato. Sempre più investitori cercano riparo dalle oscillazioni delle azioni legate all'intelligenza artificiale. Ci aspettiamo che lo stesso movimento faccia salire le azioni svizzere fino a metà 2027. Ci sbagliamo se una forte crisi mondiale fa scendere tutti i mercati. Ci sbagliamo anche se il franco svizzero si rafforza, perché un franco forte riduce gli utili che le società svizzere ottengono all'estero."
+    },
+    "ja": {
+     "statement": "私たちは、2027年6月30日のスイスの株価指数SMIが、2026年12月4日の終値より上がっていると予想しています。",
+     "why": "スイスの株価指数には、食品や製薬など、売り上げの安定した企業が多く入っています。AI向け半導体株の割合はわずかです。同じように安定した企業の多い英国の株価指数は、過去と比べて高い水準にあります。AI関連株の激しい値動きを避け、安全な投資先を求める動きが強まっているためです。私たちは、同じ流れが2027年半ばにかけてスイス株も押し上げるとみています。予想が外れるとすれば、世界経済が深く落ち込んで、あらゆる市場が下がる場合です。スイスフラン高が進む場合も同じで、フランが高くなると、スイス企業が海外で稼ぐ利益は目減りします。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Zwitserse beurs op 30 juni 2027 hoger staat dan bij het slot op 4 december 2026.",
+     "why": "De Zwitserse index bestaat uit bedrijven met een stabiele omzet, zoals voedingsbedrijven en medicijnmakers; dat wijst op zichzelf geen kant op. Aandelen van makers van AI-chips hebben er maar een klein aandeel in. De vergelijkbare Britse index, ook met veel stabiele bedrijven, staat hoog vergeleken met het verleden. Beleggers zoeken vaker beschutting tegen de schommelingen van AI-aandelen. We verwachten dat diezelfde beweging Zwitserse aandelen tot medio 2027 omhoog helpt. We zitten ernaast als een diepe wereldwijde neergang alle markten omlaag trekt. Ook een sterkere Zwitserse frank is een risico. Die drukt namelijk de winst die Zwitserse bedrijven in het buitenland maken."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 червня 2027 року швейцарський фондовий ринок буде вищим, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "До швейцарського індексу входять компанії зі стабільними продажами, зокрема виробники продуктів і ліків. Частка виробників чипів для штучного інтелекту в ньому мала. Схожий британський індекс стабільних компаній зараз високий порівняно з минулими роками. Інвестори дедалі активніше шукають прихистку від коливань акцій, пов'язаних зі штучним інтелектом. Ми очікуємо, що до середини 2027 року це підніме й швейцарські акції. Ми помиляємося, якщо глибокий світовий спад потягне вниз усі ринки. Ризиком є й подальше зміцнення швейцарського франка, адже дорогий франк зменшує прибутки, які швейцарські компанії заробляють за кордоном."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年6月30日，瑞士股市会高于2026年12月4日收盘时的水平。",
+     "why": "瑞士股指里有许多销售稳定的公司，比如食品和制药企业，这一点本身不分涨跌。AI芯片股在其中占的比重很低。英国股指同样以稳健的公司为主，目前处在历史高位。AI股票大起大落，越来越多的投资者在寻找避风港。我们预计，到2027年年中，同样的趋势也会推高瑞士股票。如果全球经济严重下滑，拖累所有市场，我们就猜错了。如果瑞士法郎涨得太强，压低瑞士公司在海外赚到的利润，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "T5YIE|down|2027-06-30|news": {
+  "ledger": {
+   "en_hash": "d47d5cd27d056f9aa956a2c60578434c8a63a4f66585322168f984cf5994a66b",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Inflation, mit der Anleger in den USA für die nächsten 5 Jahre rechnen, zum Handelsschluss am 30. Juni 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Die Inflation in den USA ist hoch: Nach dem Maß, das die Notenbank Fed bevorzugt, verteuert sich ein Einkauf für 100 Dollar binnen eines Jahres um 3,8 Dollar. Die Fed erhöht die Zinsen, um den Preisanstieg zu bremsen. Ökonomen erwarten mindestens 2 weitere Zinserhöhungen. Öl ist diese Woche um etwa 5 Dollar je Barrel billiger geworden. Auch der Arbeitsmarkt schwächelt: Im November sind in den USA 6.000 Stellen weggefallen. All das zusammen dürfte die Inflationserwartungen der Anleger sinken lassen. Wir liegen falsch, wenn Angriffe im Nahen Osten den Ölpreis nach oben treiben. Falsch liegen wir auch, wenn die Fed ihre Zinserhöhungen beendet, obwohl sich die Inflation noch nicht normalisiert hat."
+    },
+    "en": {
+     "statement": "The inflation investors expect over the next 5 years will be lower on June 30, 2027 than at the December 4, 2026 close.",
+     "why": "US inflation is high, at 3.8 in 100 a year by the Fed's preferred measure. But the Fed is raising rates to cool it, and economists expect at least two more increases. Oil fell about 5 dollars a barrel this week, and hiring has weakened, with US employers cutting 6,000 jobs in November. Together these should slowly lower the inflation investors expect. We would be wrong if oil spikes again on Middle East attacks, or if the Fed stops raising rates while inflation is still high."
+    },
+    "es": {
+     "statement": "Creemos que la inflación que los inversores esperan para los próximos 5 años en EE. UU. será más baja el 30 de junio de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "La inflación en EE. UU. es alta: un 3,8 por 100 al año, según la medida que prefiere la Reserva Federal (Fed), su banco central. Para frenarla, la Fed está subiendo los tipos de interés, y los economistas esperan al menos 2 subidas más. El petróleo ha bajado unos 5 dólares por barril esta semana. El empleo también flojea en EE. UU., donde se perdieron 6000 puestos de trabajo en noviembre. Esperamos que todo esto junto haga bajar la inflación que prevén los inversores. Nos equivocaremos si los ataques en Oriente Medio encarecen el petróleo, o si la Fed deja de subir los tipos cuando la inflación todavía no ha vuelto a la normalidad."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'inflation attendue par les investisseurs aux États-Unis pour les 5 prochaines années sera plus basse à la clôture du 30 juin 2027 qu'à celle du 4 décembre 2026.",
+     "why": "L'inflation américaine est élevée : 3,8 % par an selon la mesure que préfère la Fed, la banque centrale du pays, soit 3,8 dollars de plus pour des achats qui en coûtaient 100. Pour la combattre, la Fed relève ses taux, et les économistes s'attendent à au moins 2 nouvelles hausses. Le pétrole a perdu environ 5 dollars par baril cette semaine. L'emploi américain faiblit, avec 6 000 postes supprimés en novembre. Tout cela devrait faire baisser l'inflation à laquelle s'attendent les investisseurs. Nous aurons tort si des attaques au Moyen-Orient font monter le prix du pétrole. Nous aurons tort aussi si la Fed cesse de relever ses taux alors que l'inflation est encore au-dessus de la normale."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 30 giugno 2027 l'inflazione che gli investitori prevedono per i prossimi 5 anni sia più bassa che alla chiusura del 4 dicembre 2026.",
+     "why": "L'inflazione USA è alta: secondo la misura preferita dalla Fed, la banca centrale americana, quello che costava 100 dollari un anno fa ne costa 3,8 in più. Per frenarla, la Fed sta alzando i tassi di interesse, e gli economisti si aspettano almeno altri 2 rialzi. Questa settimana il petrolio è sceso di circa 5 dollari al barile. Anche il lavoro negli Stati Uniti si indebolisce: a novembre si sono persi 6.000 posti. Ci aspettiamo che tutto questo, nell'insieme, faccia scendere l'inflazione prevista dagli investitori. Ci sbagliamo se gli attacchi in Medio Oriente fanno salire il prezzo del petrolio. Un altro rischio è che la Fed smetta di alzare i tassi quando l'inflazione è ancora lontana dalla normalità: su questo punto non indichiamo una direzione."
+    },
+    "ja": {
+     "statement": "私たちは、投資家が見込む今後5年間の米国の物価上昇率(期待インフレ率)が、2027年6月30日には2026年12月4日の終値より下がっていると予想しています。",
+     "why": "米国の中央銀行にあたるFRBが重視する指標で見ると、米国の物価は年3.8%のペースで上がっています。100ドルの買い物が、年に3.8ドル高くなる計算です。FRBは物価の上昇を抑えるために金利を引き上げており、経済の専門家は少なくともあと2回の利上げがあるとみています。原油は今週、バレルあたり約5ドル下がりました。米国の雇用も弱く、11月は6,000人減りました。私たちは、これらが合わさって、投資家の見込む物価上昇率が下がるとみています。予想が外れるとすれば、中東での攻撃によって原油価格が上がる場合や、物価の上昇率が普通の水準に戻らないうちにFRBが利上げをやめる場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de inflatie waar beleggers voor de komende 5 jaar op rekenen op 30 juni 2027 lager ligt dan bij het slot op 4 december 2026.",
+     "why": "De Amerikaanse inflatie is hoog: volgens de graadmeter waar de Fed, de Amerikaanse centrale bank, de voorkeur aan geeft, wordt wat 100 dollar kost in een jaar 3,8 dollar duurder. De Fed verhoogt de rente om de inflatie aan te pakken. Economen verwachten nog minstens 2 renteverhogingen. Olie werd deze week ongeveer 5 dollar per vat goedkoper. De Amerikaanse banenmarkt verzwakt: in november verdwenen er 6.000 banen. Alles bij elkaar verwachten we dat beleggers op minder inflatie gaan rekenen. We zitten ernaast als aanvallen in het Midden-Oosten de olieprijs opdrijven. Een ander risico is dat de Fed stopt met renteverhogingen terwijl de inflatie nog niet normaal is."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 червня 2027 року інфляція, яку інвестори закладають на найближчі 5 років, буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Інфляція у США висока: за показником, на який найбільше зважає ФРС, те, що коштувало 100 доларів, за рік дорожчає на 3,8 долара. Щоб її стримати, ФРС підвищує ставки. Економісти очікують щонайменше ще 2 таких підвищень. Нафта цього тижня подешевшала приблизно на 5 доларів за барель. Ринок праці у США слабшає: у листопаді робочих місць поменшало на 6000. Ми очікуємо, що все це разом знизить інфляцію, на яку розраховують інвестори. Ми помиляємося, якщо через атаки на Близькому Сході нафта подорожчає. Ми помиляємося і тоді, коли ФРС припинить підвищувати ставки, хоча інфляція ще не повернеться до норми."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年6月30日，投资者对未来5年美国通胀的预期会低于2026年12月4日收盘时的水平。",
+     "why": "美国通胀仍然偏高：按美联储最看重的指标，原来花100美元的东西，一年后要多花3.8美元。为了压低通胀，美联储一直在加息，经济学家预计至少还会再加2次。本周油价每桶下跌约5美元。美国招聘疲软，11月减少了6000个工作岗位。我们预计，这些因素合在一起，会让投资者预期的通胀下降。如果中东的袭击推高油价，我们就猜错了。如果通胀还没有回到正常水平，美联储就停止加息，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "UGA|down|2027-01-15|oil": {
+  "ledger": {
+   "en_hash": "7e26c1a4bc16b5952b53089048de4f79051f23908bc166d80605c4215a5dc7e0",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Benzinpreis, gemessen am Fonds UGA, zum Handelsschluss am 15. Januar 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Nach dem Anstieg Anfang Dezember rechnen wir wieder mit sinkenden Benzinpreisen in den USA. UGA war von 113,94 Dollar am 30. November auf 120,93 Dollar am 2. Dezember gestiegen. In der Vergangenheit ist der Fonds über etwa einen Monat in 44 von 100 Fällen gefallen. Mehrere Fakten sprechen nun aber gegen den jüngsten Anstieg und für niedrigere Preise. Die Benzinvorräte in den USA haben um rund 1,1 Millionen auf 218,8 Millionen Barrel zugenommen. Das ist mehr als vor einem Jahr, als es 214,4 Millionen Barrel waren. Mitten im Winter fahren die Amerikaner zudem weniger Auto. Rohöl, aus dem Benzin hergestellt wird, ist am 3. und 4. Dezember billiger geworden. Wir liegen falsch, wenn bestätigte Lieferausfälle in der Golfregion den Rohölpreis nach oben treiben. Falsch liegen wir auch, wenn Ausfälle in Raffinerien die Benzinvorräte schrumpfen lassen."
+    },
+    "en": {
+     "statement": "On 2027-01-15, the US gasoline price fund UGA will close below where it closed on 2026-12-04.",
+     "why": "We expect US gasoline prices to give back their early-December jump. UGA rose from 113.94 dollars on November 30 to 120.93 dollars on December 2. Over spans of about a month in the past, UGA fell 44 in 100 times. Several facts point the other way from that jump. US gasoline stocks grew by about 1.1 million barrels to 218.8 million, above the 214.4 million barrels of a year ago. Midwinter is when Americans drive least. Crude oil, which gasoline is made from, slid on December 3 and 4. We are wrong if confirmed Gulf supply cuts push crude oil up, or if refinery outages shrink gasoline stocks."
+    },
+    "es": {
+     "statement": "Creemos que el precio de la gasolina en EE. UU. será más bajo el 15 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "Esperamos que la gasolina baje tras la subida de principios de diciembre. El fondo de gasolina UGA pasó de 113,94 dólares el 30 de noviembre de 2026 a 120,93 dólares el 2 de diciembre de 2026. En el pasado, en periodos de cerca de un mes, ha bajado 44 de cada 100 veces, pero ahora varios datos apuntan a la baja, en contra de esa subida. Las reservas de gasolina de EE. UU. aumentaron en unos 1,1 millones de barriles, hasta 218,8 millones, y son mayores que los 214,4 millones de hace un año. En pleno invierno, los estadounidenses conducen menos. Además, el crudo, del que se obtiene la gasolina, bajó el 3 y el 4 de diciembre de 2026. Nos equivocaremos si se confirman problemas de suministro en el Golfo que encarezcan el crudo, o si las averías en las refinerías reducen las reservas de gasolina."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'essence américaine vaudra moins cher à la clôture du 15 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Après leur hausse du début de décembre, les prix de l'essence américaine devraient baisser. UGA, le fonds qui suit ces prix, est monté de 113,94 dollars le 30 novembre 2026 à 120,93 dollars le 2 décembre 2026. Par le passé, il a baissé 44 fois sur 100 sur une période d'environ un mois. Mais plusieurs éléments plaident cette fois pour un recul après cette hausse. Les stocks d'essence américains ont augmenté d'environ 1,1 million de barils, à 218,8 millions, et dépassent les 214,4 millions de barils d'il y a un an. Les Américains roulent moins au cœur de l'hiver. Le pétrole brut, dont on tire l'essence, a baissé les 3 et 4 décembre 2026. Nous aurons tort si des perturbations confirmées de l'offre du Golfe font monter le pétrole brut. Nous aurons tort aussi si des pannes de raffineries font baisser les stocks d'essence."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 15 gennaio 2027 i prezzi della benzina USA, misurati dal fondo UGA, siano più bassi che alla chiusura del 4 dicembre 2026.",
+     "why": "Dopo il rialzo di inizio dicembre, ci aspettiamo che i prezzi della benzina USA scendano. Il fondo UGA era salito da 113,94 dollari il 30 novembre 2026 a 120,93 dollari il 2 dicembre 2026. In passato, nell'arco di circa un mese, UGA è sceso 44 volte su 100. Ora però diversi elementi vanno contro il rialzo di inizio dicembre e indicano un calo. Le scorte di benzina USA sono aumentate di circa 1,1 milioni di barili, a 218,8 milioni, e superano i 214,4 milioni di un anno fa. In pieno inverno gli americani guidano meno. Il 3 e 4 dicembre 2026 è sceso anche il greggio, da cui si ricava la benzina. Ci sbagliamo se problemi confermati all'offerta dal Golfo fanno salire il greggio. Ci sbagliamo anche se i guasti alle raffinerie fanno calare le scorte di benzina."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月15日の米国のガソリン価格(これに連動する上場投資信託UGA)が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "私たちは、12月の初めに急に上がった米国のガソリン価格が、この先は下がるとみています。UGAは、2026年11月30日の113.94ドルから2026年12月2日の120.93ドルへ上がりました。過去のおよそひと月ごとの値動きでは、UGAが下がったのは100回のうち44回でした。ただ、今は12月初めの上昇とは逆に、値下がりを示す材料がいくつかあります。米国のガソリン在庫は約110万バレル増えて2億1,880万バレルとなり、前年の同じ時期の2億1,440万バレルを上回っています。真冬は、米国の人々が車に乗る機会も減ります。ガソリンの原料である原油も、2026年12月3日と2026年12月4日に下がりました。予想が外れるとすれば、湾岸地域の供給に変化が確認されて原油が上がる場合や、製油所の停止でガソリン在庫が減る場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse benzineprijs, gemeten met het fonds UGA, op 15 januari 2027 lager staat dan bij het slot op 4 december 2026.",
+     "why": "We verwachten dat benzine in de VS na de stijging van begin december weer goedkoper wordt. UGA steeg van 113,94 dollar op 30 november 2026 naar 120,93 dollar op 2 december 2026. In het verleden daalde UGA over een periode van ongeveer een maand in 44 van de 100 gevallen. Verschillende feiten wijzen nu, tegen die stijging in, op een daling. De Amerikaanse benzinevoorraden namen met ongeveer 1,1 miljoen vaten toe, tot 218,8 miljoen. Dat is meer dan de 214,4 miljoen vaten van een jaar geleden. Midden in de winter rijden Amerikanen minder. Ruwe olie, de grondstof voor benzine, daalde op 3 en 4 december 2026 in prijs. We zitten ernaast als bevestigde veranderingen in de aanvoer uit de Golf ruwe olie duurder maken. Dat geldt ook als de benzinevoorraden slinken door storingen bij raffinaderijen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року бензин у США коштуватиме менше, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Ми очікуємо, що після стрибка на початку грудня бензин у США дешевшатиме. Фонд UGA, який стежить за ціною бензину, подорожчав зі 113,94 долара 30 листопада 2026 року до 120,93 долара 2 грудня 2026 року. У минулому приблизно за місяць він дешевшав у 44 випадках зі 100. Проте зараз кілька фактів, на нашу думку, вказують униз, усупереч цьому стрибку. Запаси бензину у США зросли приблизно на 1,1 мільйона барелів, до 218,8 мільйона. Це більше, ніж рік тому, коли вони становили 214,4 мільйона барелів. У розпал зими американці менше їздять. Сира нафта, з якої роблять бензин, 3 і 4 грудня 2026 року дешевшала. Ми помиляємося, якщо підтвердяться перебої з постачанням із Перської затоки й нафта подорожчає. Ми помиляємося і тоді, коли через зупинки нафтопереробних заводів запаси бензину зменшаться."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日，以基金UGA衡量的美国汽油价格会低于2026年12月4日收盘时的水平。",
+     "why": "我们预计，美国汽油价格在12月初上涨之后会回落。基金UGA从2026年11月30日的113.94美元涨到了2026年12月2日的120.93美元。从过去看，在一个月左右的时间里，UGA每100次有44次是下跌。不过，好几个事实都与12月初的涨势相反，指向下跌。美国汽油库存增加了约110万桶，达到2.188亿桶，高于一年前的2.144亿桶。隆冬时节，美国人开车也会减少。汽油由原油制成，而原油价格在2026年12月3日和4日下跌。如果海湾地区的供应变化得到证实，并推高原油价格，我们就可能猜错。如果炼油厂停工使汽油库存减少，我们也可能猜错。"
+    }
+   }
+  }
+ },
+ "UKX|up|2027-09-30|news": {
+  "front": {
+   "en_hash": "edf0ef879c2dfcecf5ec2b8e175d03baaefd06b970a62b9eca48f7a3d5eb75b5",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Der FTSE 100 wird zum Handelsschluss am 30. September 2027 über seinem Stand vom Handelsschluss am 4. Dezember 2026 liegen.",
+     "why": "Am Freitag notierte der FTSE 100 oberhalb von 11.000 Punkten. Der Londoner Index besteht zu großen Teilen aus Firmen mit stabilem Geschäft: Arzneimittelhersteller, Banken, Lebensmittel- und Tabakkonzerne. KI-Unternehmen gibt es darin nur wenige. Das Auf und Ab der KI-Aktien lenkt zusätzliches Geld in solche stabilen Firmen. Hält diese Nachfrage an, dürfte der Index in den kommenden 10 Monaten steigen. Wir liegen falsch, wenn die Weltwirtschaft in eine Rezession gerät und alle Börsen fallen. Das gilt auch, wenn KI-Aktien wieder nach oben drehen und Anleger ihr Geld verstärkt in US-Technologieaktien stecken."
+    },
+    "en": {
+     "statement": "Britain's FTSE 100 stock index will close higher on September 30, 2027 than on December 4, 2026, when it hit a record above 11,000 points.",
+     "why": "The FTSE 100 passed 11,000 points for the first time on Friday. It is full of steady businesses like drug makers, banks, food and tobacco firms, and has few AI companies. Investors are moving money there as AI stocks swing. We expect that steady demand to lift the index further over the next ten months. We would be wrong if a global recession pulls down all stock markets, or if the AI selloff ends and money rushes back into US tech."
+    },
+    "es": {
+     "statement": "Creemos que el FTSE 100 cotizará más alto el 30 de septiembre de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El FTSE 100 superaba el viernes los 11.000 puntos. En él pesan los negocios estables, como farmacéuticas, bancos, empresas de alimentación y tabacaleras, y hay pocas empresas de inteligencia artificial (IA). Con los vaivenés de las acciones de IA, los inversores están poniendo más dinero en ese tipo de negocios. Esperamos que esa demanda sostenida empuje el índice al alza durante los próximos 10 meses. Nos equivocaremos si una recesión mundial arrastra a la baja a todas las bolsas, o si las acciones de IA se recuperan y vuelve a entrar dinero en las tecnológicas de EE. UU."
+    },
+    "fr": {
+     "statement": "Nous pensons que le FTSE 100, l'indice de la Bourse de Londres, sera plus haut à la clôture du 30 septembre 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Vendredi, le FTSE 100 se trouvait au-dessus de 11 000 points. Il réunit surtout des entreprises à l'activité régulière : laboratoires pharmaceutiques, banques, groupes alimentaires et fabricants de tabac. Il compte peu d'entreprises d'IA. Quand les actions liées à l'IA sont secouées, l'argent des investisseurs se dirige vers ces valeurs plus stables. Cette demande régulière devrait faire monter l'indice au cours des 10 prochains mois. Nous aurons tort si une récession mondiale fait baisser toutes les Bourses. Nous aurons tort aussi si les actions liées à l'IA repartent à la hausse et que l'argent afflue de nouveau vers la tech américaine."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 30 settembre 2027 il FTSE 100 sia più alto che alla chiusura del 4 dicembre 2026.",
+     "why": "Venerdì il FTSE 100 era sopra gli 11.000 punti. L'indice è fatto di attività stabili, come case farmaceutiche, banche, aziende alimentari e del tabacco: questo, da solo, non indica una direzione. Le società di intelligenza artificiale al suo interno sono poche. Mentre le azioni legate all'intelligenza artificiale oscillano, aumenta il denaro che gli investitori spostano verso le attività stabili. Ci aspettiamo che questa domanda costante faccia salire l'indice nei prossimi 10 mesi. Ci sbagliamo se una recessione mondiale trascina in basso tutte le borse. Ci sbagliamo anche se le azioni dell'intelligenza artificiale tornano a salire e cresce il denaro diretto verso i titoli tecnologici USA."
+    },
+    "ja": {
+     "statement": "私たちは、2027年9月30日の英国の株価指数FTSE100が、2026年12月4日の終値より上がっていると予想しています。",
+     "why": "FTSE100は金曜日、11,000ポイントを上回りました。この指数には、製薬、銀行、食品、たばこなど、業績の安定した企業が多く入っています。AI企業はわずかしかありません。AI関連株が大きく揺れるなか、投資家のお金は安定した企業へ流れ込んでいます。私たちは、こうした底堅い需要が今後10か月にわたって指数を押し上げるとみています。予想が外れるとすれば、世界的な景気後退であらゆる株式市場が下がる場合や、AI関連株が再び上向いて米国のハイテク株にお金が向かう場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Britse beursindex FTSE 100 op 30 september 2027 een hogere stand heeft dan bij het slot op 4 december 2026.",
+     "why": "Vrijdag noteerde de FTSE 100 boven de 11.000 punten. In de index zitten veel stabiele bedrijven, zoals farmaceuten, banken, voedingsbedrijven en tabaksproducenten; die samenstelling geeft op zichzelf geen richting aan. Het aantal AI-bedrijven in de index is klein. Door de schommelingen van AI-aandelen steken beleggers meer geld in stabiele bedrijven. Als die vraag aanhoudt, stuwt dat de index naar onze verwachting in de komende 10 maanden omhoog. We hebben het mis als een wereldwijde recessie alle aandelenmarkten laat dalen. We hebben het ook mis als AI-aandelen weer in de lift raken en er meer geld naar Amerikaanse techaandelen gaat."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 30 вересня 2027 року індекс FTSE 100 матиме вище значення, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "П'ятничне значення FTSE 100 перевищило 11 тисяч пунктів. Індекс складається зі стабільних компаній, зокрема фармацевтичних, харчових і тютюнових, а також банків. Розробників штучного інтелекту серед них мало. Через різкі коливання акцій, пов'язаних зі штучним інтелектом, гроші інвесторів переходять у стабільний бізнес. На нашу думку, такий рівний попит штовхатиме індекс угору в наступні 10 місяців. Ми помиляємося, якщо почнеться світова рецесія й усі фондові ринки впадуть. Інший ризик для нас: акції, пов'язані зі штучним інтелектом, знову зростатимуть, і більше грошей піде в технологічні компанії США."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年9月30日，英国富时100指数会高于2026年12月4日收盘时的水平。",
+     "why": "2026年12月4日，富时100指数站在11000点上方。这个指数里有许多经营稳健的企业，比如制药、银行、食品和烟草公司，AI公司则很少。AI股票大起大落时，投资者的资金正流向这类稳健的企业。我们预计，在今后10个月里，稳定的需求会推动指数上涨。如果全球经济衰退拖累所有股市，我们就猜错了。如果AI股票重新走强，资金又流回美国科技股，我们也会猜错。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "edf0ef879c2dfcecf5ec2b8e175d03baaefd06b970a62b9eca48f7a3d5eb75b5",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der FTSE 100 zum Handelsschluss am 30. September 2027 höher steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Der britische Leitindex FTSE 100 lag am Freitag über 11.000 Punkten. In ihm stecken viele Unternehmen mit beständigem Geschäft, etwa Pharmahersteller, Banken, Lebensmittel- und Tabakkonzerne. KI-Firmen sind dagegen kaum vertreten. Weil KI-Aktien stark schwanken, stecken Anleger mehr Geld in solche beständigen Unternehmen. Diese stetige Nachfrage dürfte den Index in den nächsten 10 Monaten nach oben tragen. Wir liegen falsch, wenn eine weltweite Rezession alle Aktienmärkte nach unten zieht. Falsch liegen wir auch, wenn KI-Aktien wieder in einen Aufwärtstrend drehen und mehr Geld in US-Technologiewerte fließt."
+    },
+    "en": {
+     "statement": "Britain's FTSE 100 stock index will close higher on September 30, 2027 than on December 4, 2026, when it hit a record above 11,000 points.",
+     "why": "The FTSE 100 passed 11,000 points for the first time on Friday. It is full of steady businesses like drug makers, banks, food and tobacco firms, and has few AI companies. Investors are moving money there as AI stocks swing. We expect that steady demand to lift the index further over the next ten months. We would be wrong if a global recession pulls down all stock markets, or if the AI selloff ends and money rushes back into US tech."
+    },
+    "es": {
+     "statement": "Creemos que el FTSE 100 estará más alto el 30 de septiembre de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El viernes, el FTSE 100 estaba por encima de los 11.000 puntos. Lo forman sobre todo negocios estables, como farmacéuticas, bancos, empresas de alimentación y tabacaleras, y tiene pocas empresas de inteligencia artificial (IA). Mientras las acciones de IA dan bandazos, está entrando más dinero en los negocios estables. Esperamos que esa demanda constante haga subir el índice en los próximos 10 meses. Nos equivocaremos si una recesión mundial hace caer todas las bolsas, o si las acciones de IA vuelven a subir y el dinero regresa a las tecnológicas de EE. UU."
+    },
+    "fr": {
+     "statement": "Nous pensons que le FTSE 100, l'indice de la Bourse de Londres, sera plus haut à la clôture du 30 septembre 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Vendredi, le FTSE 100 se trouvait au-dessus de 11 000 points. Il réunit surtout des entreprises à l'activité régulière : laboratoires pharmaceutiques, banques, groupes alimentaires et fabricants de tabac. Il compte peu d'entreprises d'IA. Quand les actions liées à l'IA sont secouées, l'argent des investisseurs se dirige vers ces valeurs plus stables. Cette demande régulière devrait faire monter l'indice au cours des 10 prochains mois. Nous aurons tort si une récession mondiale fait baisser toutes les Bourses. Nous aurons tort aussi si les actions liées à l'IA repartent à la hausse et que l'argent afflue de nouveau vers la tech américaine."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 30 settembre 2027 il FTSE 100 sia più alto che alla chiusura del 4 dicembre 2026.",
+     "why": "Venerdì il FTSE 100 era sopra gli 11.000 punti. L'indice è fatto di attività stabili, come case farmaceutiche, banche, aziende alimentari e del tabacco: questo, da solo, non indica una direzione. Le società di intelligenza artificiale al suo interno sono poche. Mentre le azioni legate all'intelligenza artificiale oscillano, aumenta il denaro che gli investitori spostano verso le attività stabili. Ci aspettiamo che questa domanda costante faccia salire l'indice nei prossimi 10 mesi. Ci sbagliamo se una recessione mondiale trascina in basso tutte le borse. Ci sbagliamo anche se le azioni dell'intelligenza artificiale tornano a salire e cresce il denaro diretto verso i titoli tecnologici USA."
+    },
+    "ja": {
+     "statement": "私たちは、2027年9月30日の英国の株価指数FTSE100が、2026年12月4日の終値より上がっていると予想しています。",
+     "why": "FTSE100は金曜日、11,000ポイントを上回りました。この指数には、製薬、銀行、食品、たばこなど、業績の安定した企業が多く入っています。AI企業はわずかしかありません。AI関連株が大きく揺れるなか、投資家のお金は安定した企業へ流れ込んでいます。私たちは、こうした底堅い需要が今後10か月にわたって指数を押し上げるとみています。予想が外れるとすれば、世界的な景気後退であらゆる株式市場が下がる場合や、AI関連株が再び上向いて米国のハイテク株にお金が向かう場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de FTSE 100 op 30 september 2027 hoger staat dan bij het slot op 4 december 2026.",
+     "why": "De FTSE 100 stond vrijdag boven de 11.000 punten. De index bestaat voor een groot deel uit stabiele bedrijven, zoals medicijnmakers, banken, voedingsbedrijven en tabaksfabrikanten; dat gegeven wijst op zichzelf geen kant op. Er zitten weinig AI-bedrijven in. Nu AI-aandelen sterk schommelen, gaat er meer geld van beleggers naar stabiele bedrijven. We verwachten dat die aanhoudende vraag de index de komende 10 maanden omhoog helpt. We zitten ernaast als een wereldwijde recessie alle beurzen omlaag trekt. Dat geldt ook als AI-aandelen weer gaan stijgen en er meer geld naar Amerikaanse techbedrijven stroomt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 вересня 2027 року британський індекс FTSE 100 буде вищим, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У п'ятницю FTSE 100 був вище 11 тисяч пунктів. До індексу входять компанії зі стабільним бізнесом: виробники ліків, банки, харчові й тютюнові компанії. Компаній, пов'язаних зі штучним інтелектом, у ньому мало. Поки акції таких компаній лихоманить, інвестори вкладають більше грошей у стабільний бізнес. Ми очікуємо, що цей стійкий попит підніматиме індекс протягом наступних 10 місяців. Ми помиляємося, якщо світова рецесія потягне вниз усі фондові ринки. Ми помиляємося і тоді, коли акції, пов'язані зі штучним інтелектом, знову підуть угору, а гроші потечуть в американські технологічні компанії."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年9月30日，英国富时100指数会高于2026年12月4日收盘时的水平。",
+     "why": "2026年12月4日，富时100指数站在11000点上方。这个指数里有许多经营稳健的企业，比如制药、银行、食品和烟草公司，AI公司则很少。AI股票大起大落时，投资者的资金正流向这类稳健的企业。我们预计，在今后10个月里，稳定的需求会推动指数上涨。如果全球经济衰退拖累所有股市，我们就猜错了。如果AI股票重新走强，资金又流回美国科技股，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "UNG|down|2027-01-08|grounded": {
+  "ledger": {
+   "en_hash": "c314e66e7c0d3d1135d012cc54c2cc391579687a17610ef60334c35fa60077be",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Erdgaspreis, gemessen am Fonds UNG, zum Handelsschluss am 8. Januar 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Wir rechnen mit fallenden Gaspreisen. Im Osten der USA soll es bis zum 2. Januar wärmer bleiben als üblich. Die Haushalte dürften deshalb weniger Gas zum Heizen verbrauchen. Zugleich fördern die USA 3,1 Prozent mehr Gas als vor einem Jahr. In den Speichern liegen 96 Milliarden Kubikfuß mehr als im 5-Jahres-Durchschnitt. Am Freitag ist der Gaspreis auf rund 3,6 Dollar je 1 Million britische Wärmeeinheiten (BTU) gefallen. In der Vergangenheit hat UNG in 59 von 100 Fällen binnen eines Monats nachgegeben. Wetter und Angebot machen einen Rückgang aus unserer Sicht wahrscheinlicher, als dieser Erfahrungswert nahelegt. Ein Risiko ist, dass es im Osten Ende Dezember oder Anfang Januar kälter wird. Wir liegen falsch, wenn UNG am 8. Januar höher schließt."
+    },
+    "en": {
+     "statement": "The US natural gas fund (UNG) will close lower on January 8, 2027 than at its close on December 4, 2026.",
+     "why": "We expect gas prices to keep sliding. Forecasters see warmer-than-normal weather across the eastern US until January 2, so homes will burn less gas for heat. US gas output is 3.1 in 100 higher than a year ago. Gas in storage is 96 billion cubic feet above the five-year average. The gas price fell again on Friday, to about 3.6 dollars per million British thermal units (a standard unit of gas). Over a month, UNG has fallen 59 in 100 times (base rate). Warm weather in the coldest part of the year, plus plenty of supply, should push the odds higher than that. We are wrong if a hard cold spell hits the East in late December or early January and UNG closes higher on January 8."
+    },
+    "es": {
+     "statement": "Creemos que el precio del gas natural en EE. UU. será más bajo el 8 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "Esperamos que el gas baje. Las previsiones apuntan a temperaturas más altas de lo normal en el este de EE. UU. hasta el 2 de enero de 2027, de modo que los hogares quemarán menos gas para calentarse. La producción de gas de EE. UU. es un 3,1 por 100 mayor que hace un año, y el gas almacenado supera en 96.000 millones de pies cúbicos la media de 5 años. El viernes, el precio bajó hasta unos 3,6 dólares por cada 1 millón de unidades térmicas británicas. En el pasado, el fondo de gas UNG ha bajado en periodos de un mes 59 de cada 100 veces, y creemos que el tiempo y la abundancia de gas elevan esa probabilidad. Nos equivocaremos si las temperaturas caen en el este a finales de diciembre o principios de enero, o si el UNG cierra más alto el 8 de enero de 2027."
+    },
+    "fr": {
+     "statement": "Nous pensons que le gaz naturel américain vaudra moins cher à la clôture du 8 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Nous nous attendons à une baisse des prix du gaz. Dans l'est des États-Unis, les prévisions annoncent des températures supérieures à la normale jusqu'au 2 janvier 2027 : les ménages brûleront donc moins de gaz pour se chauffer. La production américaine dépasse de 3,1 % celle d'il y a un an. Les stocks dépassent de 96 milliards de pieds cubes leur moyenne sur 5 ans. Vendredi, le prix du gaz a baissé, à environ 3,6 dollars pour 1 million de BTU, l'unité qui sert à mesurer l'énergie du gaz. Par le passé, UNG, le fonds qui suit le prix du gaz américain, a baissé 59 fois sur 100 sur une période d'un mois. La météo et l'abondance de l'offre rendent cette fois une baisse plus probable que d'habitude. Nous aurons tort si les températures chutent dans l'Est fin décembre ou début janvier. Plus simplement, nous aurons tort si UNG termine plus haut le 8 janvier 2027."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'8 gennaio 2027 i prezzi del gas naturale USA, misurati dal fondo UNG, siano più bassi che alla chiusura del 4 dicembre 2026.",
+     "why": "Ci aspettiamo che il prezzo del gas scenda. Fino al 2 gennaio 2027 le previsioni indicano temperature sopra la norma nell'est degli Stati Uniti, quindi le famiglie useranno meno gas per riscaldarsi. La produzione di gas USA è aumentata: per ogni 100 unità di un anno fa, oggi se ne producono 3,1 in più. Il gas nei depositi supera di 96 miliardi di piedi cubi la media degli ultimi 5 anni. Venerdì il prezzo è sceso a circa 3,6 dollari per 1 milione di unità termiche britanniche, la misura usata per il gas. In passato, nell'arco di un mese, UNG è sceso 59 volte su 100. Il clima e l'offerta abbondante rendono il calo più probabile di quanto dica questo dato storico. Ci sbagliamo se a fine dicembre o a inizio gennaio le temperature nell'est scendono. Ci sbagliamo anche se l'8 gennaio 2027 UNG chiude più in alto."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月8日の米国の天然ガス価格(これに連動する上場投資信託UNG)が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "私たちは、天然ガスの価格が下がるとみています。米国東部では、2027年1月2日まで気温が平年を上回る予報で、家庭が暖房に使うガスの量は減りそうです。米国のガス生産量は前年より3.1%増え、貯蔵量は過去5年の平均を960億立方フィート上回っています。ガス価格は金曜日に下がり、100万BTU(英国熱量単位)あたり約3.6ドルになりました。UNGの過去のひと月ごとの値動きを見ると、100回のうち59回は下がっています。今回は天候と供給の状況から、下がる見込みは過去の割合よりも高まっています。予想が外れるとすれば、12月の終わりから1月の初めに東部の気温が下がる場合です。2027年1月8日のUNGの終値が上がっていれば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse aardgasprijs, gemeten met het fonds UNG, op 8 januari 2027 lager staat dan bij het slot op 4 december 2026.",
+     "why": "We verwachten dat de gasprijs daalt. In het oosten van de VS wordt het volgens de voorspellingen tot 2 januari 2027 warmer dan normaal. Huishoudens verbruiken daardoor minder gas om te stoken. De Amerikaanse gasproductie ligt hoger dan een jaar geleden: op elke 100 eenheden van toen komen er nu 3,1 bij. In de opslag zit 96 miljard kubieke voet gas meer dan het 5-jaarsgemiddelde. De gasprijs daalde vrijdag naar ongeveer 3,6 dollar per 1 miljoen Britse warmte-eenheden (BTU). In het verleden daalde UNG over een periode van een maand in 59 van de 100 gevallen. Door het weer en het ruime aanbod schatten we de kans op een daling nu hoger in dan dat gemiddelde. We zitten ernaast als het eind december of begin januari in het oosten kouder wordt. Concreet hebben we het mis als UNG op 8 januari 2027 hoger sluit."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 8 січня 2027 року природний газ у США коштуватиме менше, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Ми очікуємо, що газ дешевшатиме. За прогнозом, на сході США до 2 січня 2027 року буде тепліше, ніж зазвичай, тож на опалення домівок піде менше газу. Видобуток газу у США на 3,1% більший, ніж рік тому. У сховищах його на 96 мільярдів кубічних футів більше, ніж у середньому за 5 років. У п'ятницю газ подешевшав приблизно до 3,6 долара за 1 мільйон британських теплових одиниць. У минулому фонд UNG, який стежить за ціною газу, за місяць дешевшав у 59 випадках зі 100. Погода й велика пропозиція, на нашу думку, роблять падіння ще ймовірнішим, ніж свідчить ця статистика. Ми помиляємося, якщо наприкінці грудня або на початку січня на сході США похолоднішає. Ми помиляємося, якщо 8 січня 2027 року UNG закриється вище, ніж 4 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月8日，以基金UNG衡量的美国天然气价格会低于2026年12月4日收盘时的水平。",
+     "why": "我们预计天然气价格会下跌。预报显示，到2027年1月2日之前，美国东部的气温会高于正常水平，家庭取暖烧掉的天然气会减少。美国的天然气产量在增加，去年同期每产100份，如今就多产3.1份。库存比5年平均水平高出960亿立方英尺。2026年12月4日，天然气价格跌到每100万英热单位约3.6美元。从过去看，UNG在一个月里的走势，每100次有59次是下跌。我们认为，天气和供应让这次下跌的可能性比以往更高。如果12月下旬或1月上旬东部气温下降，我们就会猜错。如果UNG在2027年1月8日的收盘价更高，我们也就猜错了。"
+    }
+   }
+  }
+ },
+ "USDCAD|down|2027-01-15|news": {
+  "front": {
+   "en_hash": "100734f3a5ce9134e3e16462f674ffa8e4852b72db7c396a07b2036a3905ff4f",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Der US-Dollar wird zum Handelsschluss am 15. Januar 2027 weniger kanadische Dollar wert sein als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Kanadas Arbeitsmarkt hat im November die Erwartungen übertroffen, und die Arbeitslosenquote ist zurückgegangen. Kommende Woche dürfte die kanadische Notenbank die Zinsen erhöhen. In den USA sind dagegen 6.000 Stellen weggefallen. Steigen die Zinsen in Kanada, wird es für Anleger reizvoller, kanadische Dollar zu halten. Auch von der US-Notenbank Fed wird eine Zinserhöhung erwartet. Am Abstand zwischen den Zinsen in den USA und in Kanada dürfte sich deshalb wenig ändern. Wir liegen falsch, wenn die kanadische Notenbank stillhält oder durchblicken lässt, dass keine weiteren Schritte folgen. Das gilt auch, wenn der US-Dollar über sein 21-Monats-Hoch hinaus zulegt."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Canadian dollars on January 15, 2027 than at the December 4, 2026 close.",
+     "why": "Canada added more jobs than expected in November and its jobless rate fell sharply. That all but locks in a rise in interest rates by the Bank of Canada next week. In the US, employers cut 6,000 jobs. Higher Canadian rates tend to make the Canadian dollar more attractive. The US central bank (the Fed) is also expected to raise rates, so the gap may stay small. We would be wrong if the Bank of Canada holds rates or signals it is done, or if the US dollar keeps climbing from its highest level in 21 months."
+    },
+    "es": {
+     "statement": "Creemos que el dólar estadounidense valdrá menos frente al dólar canadiense el 15 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El empleo en Canadá superó las previsiones en noviembre y la tasa de paro bajó. Se espera que el Banco de Canadá suba los tipos de interés la próxima semana. En EE. UU., por el contrario, las empresas eliminaron 6000 empleos. Cuando los tipos canadienses suben, el dólar canadiense resulta más atractivo. También se espera una subida de tipos de la Reserva Federal (Fed), el banco central de EE. UU., por lo que la distancia entre los tipos de EE. UU. y los de Canadá apenas varía. Nos equivocaremos si el Banco de Canadá no toca los tipos o da a entender que ya ha terminado, o si el dólar estadounidense sube todavía más desde su máximo de 21 meses."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar américain vaudra moins face au dollar canadien à la clôture du 15 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Au Canada, les chiffres de l'emploi de novembre ont dépassé les attentes et le taux de chômage a reculé. La Banque du Canada devrait relever son taux directeur la semaine prochaine. Aux États-Unis, au contraire, les employeurs ont supprimé 6 000 emplois. La hausse des taux canadiens rend le dollar canadien plus attrayant. La Fed, la banque centrale américaine, devrait elle aussi relever ses taux, si bien que l'écart entre les taux des États-Unis et du Canada ne devrait pas changer. Nous aurons tort si la Banque du Canada laisse ses taux inchangés ou laisse entendre qu'elle en a terminé. Nous aurons tort aussi si le dollar américain, déjà au plus haut depuis 21 mois, continue de monter."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 15 gennaio 2027 il dollaro USA valga meno, rispetto al dollaro canadese, che alla chiusura del 4 dicembre 2026.",
+     "why": "A novembre i dati sul lavoro in Canada sono stati migliori delle attese e la disoccupazione è scesa. Ci aspettiamo che la prossima settimana la Banca del Canada alzi i tassi di interesse. Negli Stati Uniti, invece, le imprese hanno tagliato 6.000 posti di lavoro. Tassi canadesi più alti rendono più attraente il dollaro canadese. Anche la Fed, la banca centrale americana, dovrebbe alzare i tassi. Conta poi quanto è ampia la distanza tra i tassi americani e quelli canadesi, ma su questo punto non indichiamo una direzione. Ci sbagliamo se la Banca del Canada lascia i tassi fermi o fa capire di aver finito: anche qui non indichiamo una direzione. Ci sbagliamo anche se il dollaro USA, già al massimo da 21 mesi, continua a salire."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月15日の米ドルの対カナダドル相場が、2026年12月4日の終値より下がっている(米ドル安・カナダドル高)と予想しています。",
+     "why": "カナダの11月の雇用は予想を上回る強さで、失業率は下がりました。カナダの中央銀行であるカナダ銀行は、来週、金利を引き上げるとみられています。これに対し、米国では雇用が6,000人減りました。カナダの金利が上がれば、カナダドルの魅力は高まります。ただし、米国の中央銀行にあたるFRBも利上げをするとみられています。米国とカナダの金利差の大きさも関係しますが、どちらに動くかはここでは示しません。カナダ銀行が金利を据え置いたり、利上げはもう終わりだと示唆したりすれば、私たちの予想は外れるおそれがあります。米ドルが21か月ぶりの高値からさらに上がった場合も同じです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse dollar op 15 januari 2027 minder Canadese dollars waard is, en dus lager staat, dan bij het slot op 4 december 2026.",
+     "why": "In Canada waren de banencijfers over november beter dan verwacht en ging de werkloosheid omlaag. De Canadese centrale bank verhoogt volgende week naar verwachting de rente. Amerikaanse werkgevers schrapten daarentegen 6.000 banen. Door een hogere Canadese rente wordt de Canadese dollar aantrekkelijker. Ook de Fed, de Amerikaanse centrale bank, verhoogt naar verwachting de rente. Het verschil tussen de rente in de VS en die in Canada geeft geen duidelijke richting aan. We hebben het mis als de Canadese centrale bank de rente ongemoeid laat of aangeeft dat ze klaar is. We hebben het ook mis als de Amerikaanse dollar verder stijgt vanaf zijn hoogste stand in 21 maanden."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 15 січня 2027 року курс долара США до канадського долара буде нижчим, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У листопаді ринок праці Канади показав кращі результати, ніж очікувалося, а безробіття там зменшилося. Наступного тижня Банк Канади, як очікується, підвищить ставку. У США ж роботодавці скоротили 6000 робочих місць. Що вищі ставки в Канаді, то привабливіший канадський долар. Від ФРС також очікують підвищення ставки, тому різниця між ставками у США та Канаді істотно не змінюється. Ми помиляємося, якщо Банк Канади не змінить ставку або натякне, що на цьому зупиняється. Інший ризик для нас: долар США зростатиме й далі, вище за свій максимум за 21 місяць."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日，美元兑加元会低于2026年12月4日收盘时的水平。",
+     "why": "加拿大11月的就业数据好于预期，失业率也下降了。市场预计加拿大央行下周会加息，而美国的雇主减少了6000个工作岗位。加拿大利率走高，会让加元更有吸引力。不过，美联储预计也会加息，美国和加拿大之间的利率差距看不出明确的变化方向。如果加拿大央行按兵不动，或者暗示加息已经到头，我们就猜错了。如果美元从21个月来的高位继续走强，我们也会猜错。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "100734f3a5ce9134e3e16462f674ffa8e4852b72db7c396a07b2036a3905ff4f",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Dollar zum Handelsschluss am 15. Januar 2027 gegenüber dem kanadischen Dollar niedriger steht als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Die kanadischen Jobzahlen für November sind besser ausgefallen als erwartet, und die Arbeitslosenquote ist gesunken. Für kommende Woche wird mit einer Zinserhöhung der kanadischen Notenbank gerechnet. In den USA haben die Arbeitgeber dagegen 6.000 Stellen abgebaut. Höhere Zinsen in Kanada machen den kanadischen Dollar für Anleger attraktiver. Allerdings dürfte auch die US-Notenbank Fed ihre Zinsen anheben. Der Zinsabstand zwischen den USA und Kanada dürfte deshalb in etwa gleich bleiben. Wir liegen falsch, wenn die kanadische Notenbank die Zinsen doch nicht anrührt oder signalisiert, dass sie fertig ist. Falsch liegen wir auch, wenn der US-Dollar von seinem 21-Monats-Hoch aus weiter steigt."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Canadian dollars on January 15, 2027 than at the December 4, 2026 close.",
+     "why": "Canada added more jobs than expected in November and its jobless rate fell sharply. That all but locks in a rise in interest rates by the Bank of Canada next week. In the US, employers cut 6,000 jobs. Higher Canadian rates tend to make the Canadian dollar more attractive. The US central bank (the Fed) is also expected to raise rates, so the gap may stay small. We would be wrong if the Bank of Canada holds rates or signals it is done, or if the US dollar keeps climbing from its highest level in 21 months."
+    },
+    "es": {
+     "statement": "Creemos que el dólar estadounidense valdrá menos frente al dólar canadiense el 15 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "Los datos de empleo de Canadá de noviembre fueron mejores de lo esperado y la tasa de paro bajó. Se espera que el Banco de Canadá suba los tipos de interés la próxima semana. En cambio, las empresas de EE. UU. recortaron 6000 empleos. Unos tipos más altos en Canadá hacen más atractivo el dólar canadiense. También se espera que suba los tipos la Reserva Federal (Fed), el banco central de EE. UU., así que la diferencia entre los tipos estadounidenses y los canadienses se queda más o menos igual. Nos equivocaremos si el Banco de Canadá mantiene los tipos o da a entender que ya ha terminado, o si el dólar estadounidense sigue subiendo desde su máximo de 21 meses."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar américain vaudra moins face au dollar canadien à la clôture du 15 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Au Canada, les chiffres de l'emploi de novembre ont dépassé les attentes et le taux de chômage a reculé. La Banque du Canada devrait relever son taux directeur la semaine prochaine. Aux États-Unis, au contraire, les employeurs ont supprimé 6 000 emplois. La hausse des taux canadiens rend le dollar canadien plus attrayant. La Fed, la banque centrale américaine, devrait elle aussi relever ses taux, si bien que l'écart entre les taux des États-Unis et du Canada ne devrait pas changer. Nous aurons tort si la Banque du Canada laisse ses taux inchangés ou laisse entendre qu'elle en a terminé. Nous aurons tort aussi si le dollar américain, déjà au plus haut depuis 21 mois, continue de monter."
+    },
+    "it": {
+     "statement": "La nostra ipotesi: il 15 gennaio 2027 il dollaro USA varrà meno, rispetto al dollaro canadese, che alla chiusura del 4 dicembre 2026.",
+     "why": "A novembre i dati sul lavoro in Canada sono stati migliori delle attese e il tasso di disoccupazione è sceso. La prossima settimana è atteso un rialzo dei tassi di interesse da parte della Banca del Canada, e tassi canadesi più alti rendono più attraente il dollaro canadese. Negli Stati Uniti, invece, le imprese hanno tagliato 6.000 posti di lavoro. Anche dalla Fed, la banca centrale americana, è atteso un rialzo dei tassi, quindi conta quanto è ampio il divario tra i tassi statunitensi e quelli canadesi. L'ipotesi può rivelarsi sbagliata se la Banca del Canada lascia i tassi fermi o segnala di aver finito, oppure se il dollaro USA sale dal livello estremo degli ultimi 21 mesi."
+    },
+    "ja": {
+     "statement": "私たちは、2027年1月15日の米ドルの対カナダドル相場が、2026年12月4日の終値より下がっている(米ドル安・カナダドル高)と予想しています。",
+     "why": "カナダの11月の雇用は予想を上回る強さで、失業率は下がりました。カナダの中央銀行であるカナダ銀行は、来週、金利を引き上げるとみられています。これに対し、米国では雇用が6,000人減りました。カナダの金利が上がれば、カナダドルの魅力は高まります。ただし、米国の中央銀行にあたるFRBも利上げをするとみられています。米国とカナダの金利差の大きさも関係しますが、どちらに動くかはここでは示しません。カナダ銀行が金利を据え置いたり、利上げはもう終わりだと示唆したりすれば、私たちの予想は外れるおそれがあります。米ドルが21か月ぶりの高値からさらに上がった場合も同じです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse dollar op 15 januari 2027 lager staat tegenover de Canadese dollar dan bij het slot op 4 december 2026.",
+     "why": "De Canadese banencijfers over november vielen hoger uit dan verwacht en de werkloosheid in Canada daalde. Naar verwachting verhoogt de Canadese centrale bank volgende week de rente. In de VS verdwenen er juist 6.000 banen. Een hogere rente in Canada maakt de Canadese dollar aantrekkelijker. Ook van de Fed, de Amerikaanse centrale bank, wordt een renteverhoging verwacht. Het verschil tussen de Amerikaanse en de Canadese rente wijst geen duidelijke kant op. We zitten ernaast als de Canadese centrale bank de rente gelijk houdt of laat doorschemeren dat ze klaar is. Dat geldt ook als de Amerikaanse dollar, die op zijn hoogste stand in 21 maanden kwam, nog verder stijgt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року долар США коштуватиме менше канадських доларів, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Дані про зайнятість у Канаді за листопад виявилися кращими, ніж очікувалося, а рівень безробіття там знизився. Очікується, що наступного тижня Банк Канади підвищить ставку. Роботодавці у США тим часом скоротили 6000 робочих місць. Вищі ставки в Канаді роблять канадський долар привабливішим. ФРС, як очікується, теж підвищить ставку, тож розрив між ставками у США та Канаді залишається приблизно таким самим. Ми помиляємося, якщо Банк Канади залишить ставку без змін або дасть зрозуміти, що вже закінчив її змінювати. Ми помиляємося і тоді, коли долар США підніметься ще вище від свого максимуму за 21 місяць."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日，美元兑加元会低于2026年12月4日收盘时的水平。",
+     "why": "加拿大11月的就业数据好于预期，失业率也下降了。市场预计加拿大央行下周会加息，而美国的雇主减少了6000个工作岗位。加拿大利率走高，会让加元更有吸引力。不过，美联储预计也会加息，美国和加拿大之间的利率差距看不出明确的变化方向。如果加拿大央行按兵不动，或者暗示加息已经到头，我们就猜错了。如果美元从21个月来的高位继续走强，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "UST10Y / ZN|down|2026-12-18|news": {
+  "front": {
+   "en_hash": "ac0b33139e1e1401fcee454b42d7c520f11e4ec08fba936ae19e8267615479a0",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Der US-Staat wird für 10-jährige Kredite zum Handelsschluss am 18. Dezember 2026 weniger Zinsen zahlen als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Am Freitag ist der Zins für 10-jährige US-Staatsanleihen gesunken. Je 100 geliehene Dollar waren es zunächst rund 5,07 Dollar im Jahr, danach rund 5,01 Dollar und damit kaum mehr als 5 Dollar. Auslöser war auch der Arbeitsmarkt: Unerwartet sind in den USA 6.000 Stellen weggefallen. Dazu kommen die jüngsten Kursverluste bei KI-Aktien. Anleger stecken mehr Geld in US-Staatsanleihen, weil diese als sicher gelten. Kommende Woche dürfte die Fed die Zinsen anheben, aber darauf sind die Märkte schon eingestellt. Der schwache Arbeitsmarkt und die Sorgen um KI sprechen für niedrigere langfristige Zinsen. Wir liegen falsch, wenn der Inflationsbericht für November am 10. Dezember einen starken Preisanstieg zeigt und die Zinsen steigen lässt. Das gilt auch, wenn die Fed mehrere weitere Zinserhöhungen in Aussicht stellt."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 10 years will be lower on December 18, 2026 than at the December 4, 2026 close, near 5 in 100 a year.",
+     "why": "On Friday the 10-year rate fell from about 5.07 to about 5.01 in 100 after US employers unexpectedly cut 6,000 jobs. A selloff in AI stocks also pushed money into government bonds, which are seen as safe. Markets already expect the Fed to raise rates next week, so the rise itself should not surprise anyone. Weak hiring and AI worries can keep long-term rates easing. We would be wrong if the November inflation report on December 10 comes in hot, or if the Fed hints at several more increases."
+    },
+    "es": {
+     "statement": "Creemos que el interés que paga el Gobierno de EE. UU. por pedir dinero prestado a 10 años estará más bajo el 18 de diciembre de 2026 que al cierre del 4 de diciembre de 2026, cuando rondaba el 5 por 100.",
+     "why": "El interés a 10 años cayó el viernes desde cerca del 5,07 por 100 hasta cerca del 5,01 por 100. Por sorpresa, las empresas de EE. UU. eliminaron 6000 empleos, y las acciones de inteligencia artificial (IA) han bajado últimamente. Los inversores están llevando más dinero a los bonos del Gobierno de EE. UU., que se ven como un lugar seguro. Se espera que la Reserva Federal (Fed), el banco central de EE. UU., suba los tipos la próxima semana, aunque los mercados ya lo dan por descontado. La preocupación por el empleo y por la IA hace bajar los intereses a largo plazo. Nos equivocaremos si el informe del 10 de diciembre de 2026 trae una inflación de noviembre más alta, o si la Fed da pistas de varias subidas de tipos más."
+    },
+    "fr": {
+     "statement": "Nous pensons que le taux auquel l'État américain emprunte sur 10 ans sera plus bas à la clôture du 18 décembre 2026 qu'à celle du 4 décembre 2026, où il était proche de 5 %.",
+     "why": "Vendredi, le taux américain à 10 ans est passé d'environ 5,07 % à environ 5,01 %, soit 5,01 dollars d'intérêts par an pour 100 dollars empruntés. Les employeurs américains ont supprimé 6 000 emplois, ce que personne n'attendait. Les actions liées à l'IA ont baissé ces derniers temps. L'argent afflue vers les emprunts d'État américains, jugés sûrs. La Fed, la banque centrale américaine, devrait relever ses taux la semaine prochaine, mais les marchés s'y attendent déjà. Les inquiétudes sur l'emploi et sur l'IA tirent les taux à long terme vers le bas. Nous aurons tort si le rapport du 10 décembre 2026 sur l'inflation de novembre fait monter les taux. Nous aurons tort aussi si la Fed laisse entrevoir plusieurs autres hausses."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 18 dicembre 2026 gli interessi che il governo USA paga per farsi prestare denaro a 10 anni siano più bassi che alla chiusura del 4 dicembre 2026, quando erano a circa 5 dollari l'anno ogni 100 presi in prestito.",
+     "why": "Venerdì il tasso USA a 10 anni è sceso da circa 5,07 a circa 5,01 dollari ogni 100. A sorpresa, le imprese americane hanno tagliato 6.000 posti di lavoro. Di recente sono calate anche le azioni legate all'intelligenza artificiale. Così è aumentato il denaro che va verso i titoli di Stato USA, considerati sicuri. La prossima settimana la Fed, la banca centrale americana, dovrebbe alzare i tassi, ma i mercati se lo aspettano già. I timori per il lavoro e per l'intelligenza artificiale spingono in basso i tassi a lungo termine. Ci sbagliamo se il dato di novembre sull'inflazione, in uscita il 10 dicembre 2026, mostra prezzi in maggiore aumento. Ci sbagliamo anche se la Fed lascia intendere che seguiranno diversi altri rialzi."
+    },
+    "ja": {
+     "statement": "私たちは、米国政府が10年間お金を借りるときの金利(米10年国債利回り)が、2026年12月18日には2026年12月4日の終値(5%台)より下がっていると予想しています。",
+     "why": "米国の10年金利は金曜日、約5.07%から約5.01%へ下がりました。100ドルを借りたときの利息が、年に約5.07ドルから約5.01ドルへ減った計算です。米国の雇用は予想に反して6,000人減り、AI関連株もこのところ下がっています。そのため、安全とされる米国債にお金が流れ込んでいます。米国の中央銀行にあたるFRBは来週利上げをするとみられていますが、市場はすでにそれを見込んでいます。雇用とAIをめぐる不安は、長期の金利を押し下げる方向に働きます。私たちの予想が外れるとすれば、2026年12月10日に発表される11月の物価統計が高い伸びを示した場合や、FRBがこの先何度も利上げをすると示唆した場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse overheid op 18 december 2026 een lagere rente betaalt om voor 10 jaar geld te lenen dan bij het slot op 4 december 2026.",
+     "why": "Vrijdag zakte de Amerikaanse 10-jaarsrente van ongeveer 5,07 naar ongeveer 5,01 dollar per 100 geleende dollars. Afgerond is dat 5 dollar per 100 geleende dollars. Bij Amerikaanse werkgevers verdwenen onverwacht 6.000 banen. Ook AI-aandelen gingen de laatste tijd omlaag. Beleggers steken meer geld in Amerikaanse staatsobligaties, die als veilig worden gezien. De Fed, de Amerikaanse centrale bank, verhoogt volgende week naar verwachting de rente, maar dat hebben de markten al ingecalculeerd. Zorgen over de banenmarkt en AI duwen de lange rente omlaag. We hebben het mis als uit het rapport van 10 december 2026 een hoge inflatie over november blijkt. We hebben het ook mis als de Fed hint op nog meerdere renteverhogingen."
+    },
+    "uk": {
+     "statement": "За нашим припущенням, 18 грудня 2026 року уряд США позичатиме гроші на 10 років під нижчу ставку, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "За п'ятницю ставка опустилася приблизно з 5,07 до 5,01 долара на рік за кожні 100 доларів боргу й тепер лише трохи перевищує 5 доларів. Кількість робочих місць у США несподівано зменшилася на 6000. Акції, пов'язані зі штучним інтелектом, останнім часом падають. Інвестори вкладають більше грошей у державні облігації США, бо вважають їх безпечними. Очікується, що наступного тижня ФРС підвищить ставку, однак ринки це вже врахували. Побоювання через наймання та штучний інтелект штовхають довгострокові ставки вниз. Ми помилимося, якщо листопадовий звіт про інфляцію, запланований на 10 грудня 2026 року, покаже, що вона зросла. Ще один ризик: ФРС дасть зрозуміти, що підвищить ставку ще кілька разів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月18日，美国政府借10年期资金所付的利率会低于2026年12月4日收盘时的水平（当时每借100美元，一年付息约5美元）。",
+     "why": "按每借100美元一年要付的利息算，美国10年期利率在2026年12月4日从约5.07美元降到了约5.01美元。美国的雇主出人意料地减少了6000个工作岗位，AI股票近来也在下跌。资金正流入被视为安全的美国国债。美联储预计下周加息，但市场对此早有预期。招聘疲软，加上对AI的担忧，正在把长期利率往下拉。如果2026年12月10日公布的11月通胀报告偏高，我们就猜错了。如果美联储暗示之后还要加息好几次，我们也会猜错。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "ac0b33139e1e1401fcee454b42d7c520f11e4ec08fba936ae19e8267615479a0",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Zins, den der US-Staat für 10-jährige Kredite zahlt, zum Handelsschluss am 18. Dezember 2026 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Der Zins für 10-jährige US-Staatsanleihen ist am Freitag gefallen: von rund 5,07 auf rund 5,01 Dollar im Jahr je 100 geliehene Dollar. Er liegt damit nur noch knapp über 5 Dollar. Die US-Arbeitgeber haben überraschend 6.000 Stellen abgebaut. Auch KI-Aktien haben zuletzt nachgegeben. Deshalb fließt mehr Geld in US-Staatsanleihen, die als sicher gelten. Die Fed dürfte kommende Woche zwar die Zinsen erhöhen, doch damit rechnen die Märkte bereits. Die Sorgen um den Arbeitsmarkt und um KI drücken die langfristigen Zinsen. Wir liegen falsch, wenn der Inflationsbericht für November am 10. Dezember hoch ausfällt und die Zinsen nach oben treibt. Falsch liegen wir auch, wenn die Fed mehrere weitere Zinserhöhungen andeutet."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 10 years will be lower on December 18, 2026 than at the December 4, 2026 close, near 5 in 100 a year.",
+     "why": "On Friday the 10-year rate fell from about 5.07 to about 5.01 in 100 after US employers unexpectedly cut 6,000 jobs. A selloff in AI stocks also pushed money into government bonds, which are seen as safe. Markets already expect the Fed to raise rates next week, so the rise itself should not surprise anyone. Weak hiring and AI worries can keep long-term rates easing. We would be wrong if the November inflation report on December 10 comes in hot, or if the Fed hints at several more increases."
+    },
+    "es": {
+     "statement": "Creemos que el interés que paga el Gobierno de EE. UU. por pedir dinero prestado a 10 años será más bajo el 18 de diciembre de 2026 que al cierre del 4 de diciembre de 2026, cuando rondaba el 5 por 100.",
+     "why": "El viernes, el interés a 10 años bajó de cerca del 5,07 por 100 a cerca del 5,01 por 100. Las empresas de EE. UU. recortaron 6000 empleos, algo que no se esperaba, y las acciones de inteligencia artificial (IA) han caído en los últimos días. Por eso está entrando dinero en los bonos del Gobierno de EE. UU., que se consideran seguros. Se espera que la Reserva Federal (Fed), el banco central de EE. UU., suba los tipos la próxima semana, pero los mercados ya cuentan con ello. La debilidad del empleo y las dudas sobre la IA empujan a la baja los intereses a largo plazo. Nos equivocaremos si el informe del 10 de diciembre de 2026 muestra una inflación de noviembre más alta, o si la Fed insinúa que habrá varias subidas de tipos más."
+    },
+    "fr": {
+     "statement": "Nous pensons que le taux auquel l'État américain emprunte sur 10 ans sera plus bas à la clôture du 18 décembre 2026 qu'à celle du 4 décembre 2026, où il était proche de 5 %.",
+     "why": "Vendredi, le taux américain à 10 ans est passé d'environ 5,07 % à environ 5,01 %, soit 5,01 dollars d'intérêts par an pour 100 dollars empruntés. Les employeurs américains ont supprimé 6 000 emplois, ce que personne n'attendait. Les actions liées à l'IA ont baissé ces derniers temps. L'argent afflue vers les emprunts d'État américains, jugés sûrs. La Fed, la banque centrale américaine, devrait relever ses taux la semaine prochaine, mais les marchés s'y attendent déjà. Les inquiétudes sur l'emploi et sur l'IA tirent les taux à long terme vers le bas. Nous aurons tort si le rapport du 10 décembre 2026 sur l'inflation de novembre fait monter les taux. Nous aurons tort aussi si la Fed laisse entrevoir plusieurs autres hausses."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 18 dicembre 2026 gli interessi che il governo USA paga per farsi prestare denaro a 10 anni siano più bassi che alla chiusura del 4 dicembre 2026, quando erano a circa 5 dollari l'anno ogni 100 presi in prestito.",
+     "why": "Venerdì il tasso USA a 10 anni è sceso da circa 5,07 a circa 5,01 dollari ogni 100. A sorpresa, le imprese americane hanno tagliato 6.000 posti di lavoro. Di recente sono calate anche le azioni legate all'intelligenza artificiale. Così è aumentato il denaro che va verso i titoli di Stato USA, considerati sicuri. La prossima settimana la Fed, la banca centrale americana, dovrebbe alzare i tassi, ma i mercati se lo aspettano già. I timori per il lavoro e per l'intelligenza artificiale spingono in basso i tassi a lungo termine. Ci sbagliamo se il dato di novembre sull'inflazione, in uscita il 10 dicembre 2026, mostra prezzi in maggiore aumento. Ci sbagliamo anche se la Fed lascia intendere che seguiranno diversi altri rialzi."
+    },
+    "ja": {
+     "statement": "私たちは、米国政府が10年間お金を借りるときの金利(米10年国債利回り)が、2026年12月18日には2026年12月4日の終値(5%台)より下がっていると予想しています。",
+     "why": "米国の10年金利は金曜日、約5.07%から約5.01%へ下がりました。100ドルを借りたときの利息が、年に約5.07ドルから約5.01ドルへ減った計算です。米国の雇用は予想に反して6,000人減り、AI関連株もこのところ下がっています。そのため、安全とされる米国債にお金が流れ込んでいます。米国の中央銀行にあたるFRBは来週利上げをするとみられていますが、市場はすでにそれを見込んでいます。雇用とAIをめぐる不安は、長期の金利を押し下げる方向に働きます。私たちの予想が外れるとすれば、2026年12月10日に発表される11月の物価統計が高い伸びを示した場合や、FRBがこの先何度も利上げをすると示唆した場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de rente die de Amerikaanse overheid betaalt om voor 10 jaar geld te lenen op 18 december 2026 lager staat dan bij het slot op 4 december 2026.",
+     "why": "De Amerikaanse 10-jaarsrente daalde vrijdag van ongeveer 5,07 naar ongeveer 5,01 dollar per 100 geleende dollars. Daarmee ligt de rente rond de 5 dollar per 100 geleende dollars. Amerikaanse werkgevers schrapten onverwacht 6.000 banen. AI-aandelen zijn de laatste tijd gedaald. Er stroomt meer geld naar Amerikaanse staatsobligaties, die als veilig gelden. De Fed, de Amerikaanse centrale bank, verhoogt volgende week naar verwachting de rente, maar daar houden de markten al rekening mee. De zorgen over de banenmarkt en over AI drukken de lange rente. We zitten ernaast als het inflatiecijfer over november, dat op 10 december 2026 verschijnt, hoog uitvalt. Dat geldt ook als de Fed laat doorschemeren dat er nog meerdere renteverhogingen komen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 18 грудня 2026 року ставка, під яку уряд США позичає гроші на 10 років, буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У п'ятницю ця ставка знизилася приблизно з 5,07 до 5,01 долара на рік за кожні 100 доларів боргу, тобто майже до 5 доларів. Роботодавці у США несподівано скоротили 6000 робочих місць. Акції компаній, пов'язаних зі штучним інтелектом, останнім часом дешевшають. Гроші перетікають у державні облігації США, які вважають безпечними. Очікується, що наступного тижня ФРС підвищить свою ставку, але ринки до цього вже готові. Тривога через наймання та штучний інтелект тягне довгострокові ставки вниз. Ми помилимося, якщо звіт про інфляцію за листопад, який вийде 10 грудня 2026 року, покаже її зростання. Ми помилимося і тоді, коли ФРС натякне на ще кілька підвищень ставки."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月18日，美国政府借10年期资金所付的利率会低于2026年12月4日收盘时的水平（当时每借100美元，一年付息约5美元）。",
+     "why": "按每借100美元一年要付的利息算，美国10年期利率在2026年12月4日从约5.07美元降到了约5.01美元。美国的雇主出人意料地减少了6000个工作岗位，AI股票近来也在下跌。资金正流入被视为安全的美国国债。美联储预计下周加息，但市场对此早有预期。招聘疲软，加上对AI的担忧，正在把长期利率往下拉。如果2026年12月10日公布的11月通胀报告偏高，我们就猜错了。如果美联储暗示之后还要加息好几次，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "UST5Y / ZF|down|2027-01-29|news": {
+  "ledger": {
+   "en_hash": "0439370da832c88add8d92b582251d3862604bab9470845fd95cff66b01f1169",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Zins, den der US-Staat für 5-jährige Kredite zahlt, zum Handelsschluss am 29. Januar 2027 niedriger liegt als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Die US-Arbeitgeber haben im November 6.000 Stellen abgebaut. Auch die Jobzahlen für frühere Monate wurden nach unten korrigiert. In Restaurants gingen ebenfalls Stellen verloren. Mit der Zinserhöhung der Fed in der kommenden Woche rechnen die Märkte fast vollständig. Auf die mittelfristigen Zinsen dürfte sie sich deshalb kaum auswirken. Der schwache Arbeitsmarkt macht es wahrscheinlicher, dass die Fed ihre Zinserhöhungen bald beendet. Hört sie auf, dürften die 5-jährigen Zinsen sinken. Wir liegen falsch, wenn der Inflationsbericht am 10. Dezember oder die Daten im Januar die Zinsen nach oben treiben. Falsch liegen wir auch, wenn die Fed für 2027 mehrere weitere Zinserhöhungen signalisiert."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 5 years will be lower on January 29, 2027 than at the December 4, 2026 close.",
+     "why": "US employers cut 6,000 jobs in November, earlier months were revised down, and restaurant jobs are falling. Next week's Fed rate increase is almost fully expected, so it should add little to medium-term borrowing costs. Weaker hiring raises the chance the Fed stops soon, which tends to pull 5-year rates down. We would be wrong if the December 10 inflation report or January data run hot, or if the Fed signals several more increases in 2027."
+    },
+    "es": {
+     "statement": "Creemos que el interés que paga el Gobierno de EE. UU. por pedir dinero prestado a 5 años será más bajo el 29 de enero de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "Las empresas de EE. UU. recortaron 6000 empleos en noviembre, y los datos de empleo de meses anteriores se revisaron a la baja. También se perdieron puestos de trabajo en los restaurantes. Se da casi por segura una subida de tipos de la Reserva Federal (Fed), el banco central de EE. UU., la próxima semana, así que no debería mover el coste de los préstamos a medio plazo. La debilidad del empleo aumenta la posibilidad de que la Fed deje pronto de subir los tipos, y esa pausa haría bajar el interés a 5 años. Nos equivocaremos si el informe de inflación del 10 de diciembre de 2026 o los datos de enero salen más altos, o si la Fed da señales de varias subidas más en 2027."
+    },
+    "fr": {
+     "statement": "Nous pensons que le taux auquel l'État américain emprunte sur 5 ans sera plus bas à la clôture du 29 janvier 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Les employeurs américains ont supprimé 6 000 emplois en novembre. Les chiffres de l'emploi des mois précédents ont été révisés à la baisse, et la restauration a perdu des postes. La Fed, la banque centrale américaine, devrait relever ses taux la semaine prochaine. Les marchés s'y attendent presque entièrement : cette décision ne devrait donc guère faire bouger le coût des emprunts à moyen terme. La faiblesse de l'emploi augmente les chances que la Fed cesse bientôt de relever ses taux, et un tel arrêt ferait baisser les taux à 5 ans. Nous aurons tort si le rapport du 10 décembre 2026 sur l'inflation ou les données de janvier font monter les taux. Nous aurons tort aussi si la Fed annonce plusieurs autres hausses en 2027."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 29 gennaio 2027 gli interessi che il governo USA paga per farsi prestare denaro a 5 anni siano più bassi che alla chiusura del 4 dicembre 2026.",
+     "why": "A novembre le imprese americane hanno tagliato 6.000 posti di lavoro. Anche i dati dei mesi precedenti sono stati rivisti al ribasso, e i posti nella ristorazione sono diminuiti. La prossima settimana la Fed, la banca centrale americana, dovrebbe alzare i tassi: i mercati lo danno quasi per certo, quindi non ci aspettiamo che la mossa spinga in su o in giù il costo dei prestiti a medio termine. Il lavoro debole fa salire la probabilità che la Fed si fermi presto, e una pausa farebbe scendere i tassi a 5 anni. Ci sbagliamo se il dato sull'inflazione del 10 dicembre 2026 o quelli di gennaio mostrano prezzi in maggiore aumento. Ci sbagliamo anche se la Fed segnala diversi altri rialzi nel 2027."
+    },
+    "ja": {
+     "statement": "私たちは、米国政府が5年間お金を借りるときの金利(米5年国債利回り)が、2027年1月29日には2026年12月4日の終値より下がっていると予想しています。",
+     "why": "米国の雇用は11月に6,000人減りました。それより前の月の雇用者数も下方修正され、飲食店の雇用も減っています。米国の中央銀行にあたるFRBは来週利上げをするとみられていますが、市場はこれをほぼ完全に見込んでいます。そのため、来週の利上げが中期の金利を大きく動かすとはみていません。雇用が弱いことで、FRBが近く利上げをやめる可能性は高まっています。利上げが止まれば、5年の金利は下がりやすくなります。私たちの予想が外れるとすれば、2026年12月10日の物価統計や1月に出る経済統計が強い結果になる場合や、FRBが2027年に何度も利上げをすると示唆する場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de rente die de Amerikaanse overheid betaalt om voor 5 jaar geld te lenen op 29 januari 2027 lager staat dan bij het slot op 4 december 2026.",
+     "why": "Amerikaanse werkgevers schrapten in november 6.000 banen. Ook de banencijfers over eerdere maanden zijn naar beneden bijgesteld. In Amerikaanse restaurants daalde het aantal banen. De Fed, de Amerikaanse centrale bank, verhoogt volgende week de rente; daar rekent bijna iedereen al op. Daarom verwachten we van die stap geen duidelijk effect op de rente voor middellange leningen. Door de zwakke banenmarkt wordt de kans groter dat de Fed snel stopt met verhogen. Als de Fed stopt, drukt dat de 5-jaarsrente. We zitten ernaast als het inflatierapport van 10 december 2026 of de cijfers van januari hoog uitvallen. Dat geldt ook als de Fed aangeeft dat er in 2027 nog meerdere renteverhogingen komen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 29 січня 2027 року ставка, під яку уряд США позичає гроші на 5 років, буде нижчою, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "У листопаді роботодавці у США скоротили 6000 робочих місць. Дані про зайнятість за попередні місяці переглянули в бік зменшення. Робочих місць у ресторанах теж поменшало. Наступного тижня ФРС підвищить ставку, і ринки в цьому майже не сумніваються. Тому на вартість позик на середній строк це рішення помітно не вплине. Слабкий ринок праці збільшує шанси, що ФРС незабаром зупиниться, а така зупинка знизила б ставки на 5 років. Ми помиляємося, якщо звіт про інфляцію 10 грудня 2026 року або січневі дані виявляться високими. Ми помиляємося і тоді, коли ФРС дасть зрозуміти, що у 2027 році підвищить ставку ще кілька разів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月29日，美国政府借5年期资金所付的利率会低于2026年12月4日收盘时的水平。",
+     "why": "美国的雇主在11月减少了6000个工作岗位，之前几个月的就业数据也被下调，餐馆的岗位同样在减少。美联储下周加息几乎已在市场的意料之中，所以对中期借款成本应该没有明显影响。招聘疲软，让美联储很快停止加息的可能性上升，而一旦停止加息，5年期利率就会下降。如果2026年12月10日的通胀报告或1月的数据偏高，我们就猜错了。如果美联储暗示2027年还要加息好几次，我们也会猜错。"
+    }
+   }
+  }
+ },
+ "XLE|down|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "24dc2a1a4401c1b3824a2b4ab4901eab1d220bddec2ffa51d67b22f5222356ec",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Energiekonzerne zum Handelsschluss am 31. März 2027 niedriger stehen als zum Handelsschluss am 4. Dezember 2026.",
+     "why": "Öl der Sorte Brent ist in dieser Woche um etwa 5 Dollar je Barrel billiger geworden und kostet nun rund 90 bis 91 Dollar. Die Rohölvorräte in den USA sind die 4. Woche in Folge gestiegen. Händler sprechen zunehmend von einem weltweiten Überangebot an Öl. Vor den Angriffen auf Tanker im November waren die Öllieferungen aus dem Nahen Osten wieder in Richtung Vorkriegsniveau gestiegen. Sinkende Ölpreise schmälern die Gewinne der Energiekonzerne und drücken ihre Aktienkurse. Wir liegen falsch, wenn Angriffe in der Straße von Hormus das Ölangebot verknappen. Falsch liegen wir auch, wenn Brent über 100 Dollar steigt."
+    },
+    "en": {
+     "statement": "US energy company stocks (XLE fund) will close lower on March 31, 2027 than on December 4, 2026.",
+     "why": "Brent oil was heading for a loss of about 5 dollars a barrel this week, to roughly 90 to 91 dollars. US crude stockpiles rose for a fourth week in a row, and traders are talking about too much oil worldwide. Oil flows from the Middle East had already returned to pre-war levels before the November tanker attacks. Lower oil prices usually mean lower energy company profits and share prices. We would be wrong if attacks in the Strait of Hormuz, the narrow sea route for Gulf oil, cut supply again and push Brent back above 100 dollars."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las empresas de energía de EE. UU. estarán más bajas el 31 de marzo de 2027 que al cierre del 4 de diciembre de 2026.",
+     "why": "El petróleo Brent ha bajado unos 5 dólares por barril esta semana, hasta unos 90 o 91 dólares. Las reservas de crudo de EE. UU. llevan 4 semanas seguidas subiendo, y entre los operadores se habla cada vez más de que sobra petróleo en el mundo. Los envíos de petróleo de Oriente Medio venían aumentando y acercándose a los niveles de antes de la guerra, hasta los ataques a petroleros de noviembre. Un petróleo más barato reduce las ganancias de las empresas de energía y hace bajar sus acciones. Nos equivocaremos si los ataques en el estrecho de Ormuz recortan el suministro de petróleo, o si el Brent sube por encima de los 100 dólares."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions des sociétés américaines de l'énergie vaudront moins cher à la clôture du 31 mars 2027 qu'à celle du 4 décembre 2026.",
+     "why": "Le Brent, le pétrole de référence, a perdu environ 5 dollars par baril sur la semaine et se situe autour de 90 à 91 dollars. Les stocks de pétrole brut américains augmentent depuis 4 semaines d'affilée. Sur les marchés, on parle de plus en plus d'un excédent mondial de pétrole. Avant les attaques de pétroliers de novembre, les flux de pétrole du Moyen-Orient remontaient vers leur niveau d'avant-guerre. Un pétrole moins cher réduit les bénéfices des sociétés de l'énergie et fait baisser leurs actions. Nous aurons tort si des attaques dans le détroit d'Ormuz réduisent l'offre de pétrole. Nous aurons tort aussi si le Brent repasse au-dessus de 100 dollars."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 le azioni delle società energetiche USA valgano meno che alla chiusura del 4 dicembre 2026.",
+     "why": "In una settimana il petrolio Brent è sceso di circa 5 dollari al barile, a circa 90-91 dollari. Le scorte di greggio USA sono aumentate per 4 settimane di fila. Tra gli operatori si parla sempre più di un'offerta mondiale di petrolio superiore al necessario. Prima degli attacchi alle petroliere di novembre, i flussi di petrolio dal Medio Oriente erano in risalita verso i livelli di prima della guerra. Il petrolio meno caro spinge in basso gli utili delle società energetiche e il prezzo delle loro azioni. Ci sbagliamo se gli attacchi nello Stretto di Hormuz riducono l'offerta di petrolio. Ci sbagliamo anche se il Brent sale sopra i 100 dollari."
+    },
+    "ja": {
+     "statement": "私たちは、2027年3月31日の米国のエネルギー企業の株価が、2026年12月4日の終値より下がっていると予想しています。",
+     "why": "国際的な原油価格の目安である北海ブレント原油は、この週にバレルあたり約5ドル下がり、およそ90~91ドルになりました。米国の原油在庫は4週連続で増え、市場では世界の石油が供給過剰になるとの声が強まっています。中東からの石油の輸送量は、11月にタンカーが攻撃される前には、戦争前の水準を上回っていました。原油が安くなると、エネルギー企業の利益が減り、株価も下がりやすくなります。私たちの予想が外れるとすれば、ホルムズ海峡での攻撃によって石油の供給が減る場合や、ブレント原油が100ドルを上回る場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de aandelen van Amerikaanse energiebedrijven op 31 maart 2027 lager staan dan bij het slot op 4 december 2026.",
+     "why": "Brentolie werd deze week ongeveer 5 dollar per vat goedkoper en kost nu ruwweg 90 tot 91 dollar. De Amerikaanse voorraden ruwe olie stegen voor de 4e week op rij. Handelaren praten steeds meer over een wereldwijd overschot aan olie. Vóór de aanvallen op tankers in november kwam er uit het Midden-Oosten meer olie dan vóór de oorlog. Lagere olieprijzen drukken de winst en de beurskoersen van energiebedrijven. We zitten ernaast als aanvallen in de Straat van Hormuz het olieaanbod verkleinen. Dat geldt ook als Brentolie boven de 100 dollar uitkomt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року акції енергетичних компаній США коштуватимуть менше, ніж на закритті торгів 4 грудня 2026 року.",
+     "why": "Нафта Brent за тиждень подешевшала приблизно на 5 доларів за барель, до 90–91 долара. Запаси сирої нафти у США зростають 4-й тиждень поспіль. Трейдери дедалі більше говорять про надлишок нафти у світі. До листопадових атак на танкери постачання нафти з Близького Сходу зростало в бік довоєнного рівня. Дешевша нафта зменшує прибутки енергетичних компаній і тягне вниз їхні акції. Ми помиляємося, якщо через атаки в Ормузькій протоці нафти на ринку поменшає. Ми помиляємося і тоді, коли Brent подорожчає понад 100 доларів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，美国能源公司股票会低于2026年12月4日收盘时的水平。",
+     "why": "布伦特原油本周每桶下跌约5美元，降到约90至91美元。美国原油库存连续第4周增加，交易者也越来越多地谈论全球石油供过于求。在11月油轮遇袭之前，中东的石油运输量已经回升，向战前水平靠近。油价下跌会减少能源公司的利润，也会拖累它们的股价。如果霍尔木兹海峡的袭击导致石油供应减少，我们就猜错了。如果布伦特原油涨破100美元，我们也会猜错。"
+    }
+   }
+  }
+ }
+}

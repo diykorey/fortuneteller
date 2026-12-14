@@ -1,0 +1,633 @@
+{
+ "BRN|down|2026-12-31|grounded": {
+  "ledger": {
+   "en_hash": "0833773d166b4d99737c3f8947a80ba09fa785d4cdfe1e79d9a7d3a6abb1b704",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Öl der Sorte Brent am 31. Dezember 2026 weniger kostet als zum Handelsschluss am 26. November 2026.",
+     "why": "Am 26. November 2026 schloss Brent bei rund 93 Dollar je Barrel. Im Oktober hatte der Preis noch über 100 Dollar gelegen, bis er zuvor in dieser Woche auf etwa 89 Dollar fiel. Laut Prognosen wird in diesem Quartal mehr Öl gefördert als verbraucht. Vom Ölbündnis OPEC+ erwarten wir am 29. November 2026 keine Änderung der Fördermenge. Heute ist Brent gestiegen, nachdem Angriffe auf Tanker und eine saudische Raffinerie gemeldet wurden. Solche Schrecken haben den Preis in den vergangenen Wochen aber immer weniger bewegt. Im Rückblick ist Brent binnen eines Monats in 55 von 100 Fällen gestiegen. Wir glauben dennoch, dass das zusätzliche Angebot den Preis drückt. Falsch liegen wir, wenn die Lieferungen aus der Golfregion oder die Schifffahrt durch die Straße von Hormus ernsthaft Schaden nehmen und Brent über 93 Dollar steigt."
+    },
+    "en": {
+     "statement": "The price of Brent oil will be lower on December 31, 2026 than at its close on November 26, 2026, near 93 dollars a barrel.",
+     "why": "Brent fell from over 100 dollars in October to about 89 dollars earlier this week. Forecasters expect more oil to be produced than used this quarter. OPEC+, the group of big oil producers, is expected to leave its output unchanged on November 29. Today's bounce came from reported attacks on tankers and a Saudi refinery, and scares like that have faded in recent weeks. Over a month, Brent has risen 55 in 100 times. We expect the extra supply to pull it back below today's level. We are wrong if real damage to Gulf supply or shipping through the Strait of Hormuz keeps Brent above 93 dollars."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del petróleo cierre el 31 de diciembre de 2026 por debajo de su cierre del 26 de noviembre de 2026.",
+     "why": "El barril de Brent, el petróleo de referencia en Europa, cerró el 26 de noviembre de 2026 cerca de los 93 dólares. Antes había bajado desde más de 100 dólares en octubre hasta unos 89 dólares a comienzos de esta semana. Se prevé que este trimestre se produzca más petróleo del que se consume. La OPEP+ tiene previsto decidir sobre su producción el 29 de noviembre de 2026. Hoy el Brent ha subido tras las informaciones sobre ataques a petroleros y a una refinería saudí, pero en las últimas semanas el efecto de estos sustos en el precio se ha ido apagando. En el pasado, el Brent ha subido en 55 de cada 100 periodos de un mes. Aun así, esperamos que el petróleo sobrante empuje el precio a la baja. Nos equivocaremos si el suministro del Golfo o el tráfico de barcos por el estrecho de Ormuz sufren daños reales y el Brent se mantiene por encima de los 93 dólares."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix du pétrole, mesuré par le Brent, sera plus bas à la clôture du 31 décembre 2026 qu'à celle du 26 novembre 2026.",
+     "why": "Le 26 novembre 2026, le Brent a clôturé près de 93 dollars le baril. Il était tombé de plus de 100 dollars en octobre à environ 89 dollars plus tôt cette semaine. Ce trimestre, la production de pétrole devrait dépasser la consommation. L'OPEP+ devrait laisser sa production inchangée lors de sa décision du 29 novembre. Le Brent monte aujourd'hui, après des informations faisant état d'attaques contre des pétroliers et une raffinerie saoudienne. Mais ces dernières semaines, l'effet de ce genre d'alertes sur les prix s'est estompé. Sur un mois, le Brent est monté 55 fois sur 100. Nous pensons toutefois que le surplus de pétrole fera baisser son prix. Nous nous trompons si la production du Golfe ou le trafic dans le détroit d'Ormuz sont réellement touchés, ce qui maintiendrait le Brent au-dessus de 93 dollars."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 dicembre 2026 il prezzo del petrolio sia più basso rispetto alla chiusura del 26 novembre 2026.",
+     "why": "Il 26 novembre 2026 il Brent, il petrolio di riferimento in Europa, ha chiuso vicino a 93 dollari al barile. Era sceso da oltre 100 dollari in ottobre a circa 89 dollari all'inizio di questa settimana. In questo trimestre si prevede una produzione di petrolio superiore ai consumi. Per il 29 novembre 2026 è attesa la decisione sulla produzione dell'OPEC+, il gruppo dei grandi Paesi produttori. Oggi il Brent è salito dopo le notizie di attacchi a petroliere e a una raffineria saudita, ma nelle ultime settimane l'effetto di questi allarmi sui prezzi si è affievolito. Nell'arco di un mese il Brent è salito 55 volte su 100. Pensiamo comunque che il petrolio in eccesso spinga il prezzo verso il basso. Ci sbagliamo se le forniture del Golfo o il passaggio delle navi nello Stretto di Hormuz subiranno danni reali: in quel caso il Brent resterebbe sopra i 93 dollari."
+    },
+    "nl": {
+     "statement": "We verwachten dat de olieprijs op 31 december 2026 lager staat dan bij het slot van 26 november 2026.",
+     "why": "Een vat Brentolie kostte bij het slot van 26 november 2026 bijna 93 dollar. De prijs was eerder gezakt van meer dan 100 dollar in oktober naar ongeveer 89 dollar eerder deze week. Volgens de voorspellingen wordt er dit kwartaal meer olie geproduceerd dan verbruikt. We verwachten dat de olielanden van OPEC+ hun productie op 29 november ongewijzigd laten. Vandaag steeg de Brentprijs na berichten over aanvallen op tankers en een Saudische raffinaderij, maar het effect van zulke schrikmomenten op de prijs is de laatste weken steeds kleiner geworden. In het verleden steeg Brent over een maand in 55 van de 100 gevallen. Toch verwachten we dat het extra aanbod de prijs nu omlaag duwt. We zitten ernaast als de olieaanvoer uit de Golf of de scheepvaart door de Straat van Hormuz echt schade oploopt en de prijs boven 93 dollar blijft."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року нафта Brent коштуватиме менше, ніж на закритті торгів 26 листопада 2026 року.",
+     "why": "26 листопада 2026 року торги нафтою Brent закрилися близько 93 доларів за барель. У жовтні вона коштувала понад 100 доларів, а раніше цього тижня дешевшала приблизно до 89 доларів. За прогнозами, цього кварталу нафти видобуватимуть більше, ніж споживатимуть. 29 листопада очікується рішення ОПЕК+ щодо видобутку. Сьогодні Brent подорожчала після повідомлень про атаки на танкери та нафтопереробний завод у Саудівській Аравії, але останніми тижнями такі тривоги впливають на ціну дедалі слабше. У минулому Brent за місяць дорожчала у 55 випадках зі 100. Проте ми очікуємо, що надлишок нафти потягне ціну вниз. Ми помилимося, якщо постачання з Перської затоки або судноплавство в Ормузькій протоці справді постраждає і Brent триматиметься вище 93 доларів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日，国际油价（布伦特原油）会低于2026年11月26日的收盘价。",
+     "why": "2026年11月26日，布伦特原油收盘价在每桶93美元附近。油价已经从10月的100美元以上，跌到本周早些时候的约89美元。据预测，本季度的石油产量会高于用量。欧佩克+预计在2026年11月29日作出产量决定。有报道称油轮和沙特一家炼油厂遭到袭击，布伦特油价今天随之上涨，但最近几周，这类惊吓对油价的影响已经越来越弱。从过去的记录看，以一个月为期，100次里有55次是布伦特油价上涨。不过我们预计，多出来的供应会把油价压低。如果海湾地区的供应或霍尔木兹海峡的航运真的受损，油价升到93美元以上，我们就看错了。"
+    }
+   }
+  }
+ },
+ "CORN|down|2027-02-26|news": {
+  "ledger": {
+   "en_hash": "b3dce8dce4fe8ef65e0003266614ca653a7a67ab0ca4123823ab673164b3e2dc",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Maisfonds Teucrium Corn Fund am 26. Februar 2027 niedriger schließt als am 27. November 2026.",
+     "why": "Die US-Regierung sagt für 2026 eine Maisernte von rund 16 Milliarden Scheffel voraus, mehr als bei allen früheren Rekorden. Auch die Restbestände dürften wachsen. Aus dem Ausland wird weniger US-Mais bestellt als im Vorjahr: Auf 100 Scheffel von damals fehlen jetzt 34. Im November lag der Preis bei etwa 4,40 Dollar je Scheffel und damit im unteren Bereich seiner Spanne der vergangenen 3 Monate. Es gibt also viel Mais, aber nur eine schwache Nachfrage. Falsch liegen wir, wenn eine Dürre Südamerika trifft, wenn die Ernteschätzung gesenkt wird oder wenn die Exporte plötzlich anziehen."
+    },
+    "en": {
+     "statement": "Corn (Teucrium Corn Fund) will be cheaper on February 26, 2027 than on November 27, 2026.",
+     "why": "The US government expects a record 2026 corn crop of about 16 billion bushels and large leftover stocks. Foreign orders for US corn are running 34 in 100 below last year, and in November prices sat near three-month lows around 4.40 dollars a bushel. With so much supply and weak demand, we expect corn to keep sliding over the winter. We are wrong if the fund is higher on February 26, for instance because of a drought in South America, a cut to the crop estimate or a sudden rise in exports."
+    },
+    "es": {
+     "statement": "Esperamos que el maíz (fondo Teucrium Corn Fund) cierre el 26 de febrero de 2027 por debajo de su cierre del 27 de noviembre de 2026.",
+     "why": "El Gobierno de Estados Unidos prevé para 2026 una cosecha de maíz de unos 16.000 millones de bushels, por encima de los récords anteriores. También se espera que sobre más maíz en los almacenes. Los pedidos de maíz estadounidense desde el extranjero son un 34 por 100 más bajos que el año pasado. En noviembre, el precio rondaba los 4,40 dólares por bushel, en la parte baja de su rango de 3 meses. En resumen, hay mucha oferta y la demanda es floja. Nos equivocaremos si hay una sequía en Sudamérica, si se rebaja la estimación de la cosecha o si las exportaciones aumentan de golpe."
+    },
+    "fr": {
+     "statement": "Nous pensons que le maïs, suivi ici par le fonds Teucrium Corn Fund, vaudra moins cher à la clôture du 26 février 2027 qu'à celle du 27 novembre 2026.",
+     "why": "Le gouvernement américain prévoit pour 2026 une récolte de maïs d'environ 16 milliards de boisseaux, au-dessus des records passés. Les stocks de maïs non vendus devraient augmenter. Les commandes étrangères de maïs américain sont inférieures de 34 pour 100 à celles de l'an dernier. En novembre, le maïs se négocie autour de 4,40 dollars le boisseau, dans le bas de sa fourchette des 3 derniers mois. L'offre est donc abondante et la demande faible. Nous nous trompons si une sécheresse frappe l'Amérique du Sud, si l'estimation de la récolte est revue à la baisse ou si les exportations bondissent soudainement."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 26 febbraio 2027 il fondo sul mais Teucrium Corn Fund sia più basso rispetto alla chiusura del 27 novembre 2026.",
+     "why": "Il governo degli Stati Uniti prevede per il 2026 un raccolto di mais di circa 16 miliardi di bushel (l'unità di misura usata per i cereali), più alto dei record passati. Ci aspettiamo che crescano anche le scorte di mais non utilizzato. Gli ordini dall'estero di mais americano sono più bassi dell'anno scorso, di 34 su 100. A novembre il prezzo, intorno a 4,40 dollari al bushel, era nella parte bassa dei valori degli ultimi 3 mesi. In breve, l'offerta di mais è abbondante e la domanda è debole. Ci sbagliamo se arriverà una siccità in Sud America, se la stima del raccolto sarà tagliata o se le esportazioni aumenteranno all'improvviso."
+    },
+    "ja": {
+     "statement": "私たちは、トウモロコシの価格に連動するファンド（Teucrium Corn Fund）が、2027年2月26日の終値で2026年11月27日の終値より安くなると予想しています。",
+     "why": "米国政府は、2026年のトウモロコシの収穫量を約160億ブッシェルと予測しており、これは過去の記録を上回る量です。売れ残って積み上がる在庫も増える見通しです。海外から米国産トウモロコシへの注文は、昨年に比べて100につき34の割合で減っています。11月の価格はブッシェルあたり4.40ドル前後で、ここ3か月の値動きの中では低いほうです。つまり、供給は多く、需要は弱いということです。この予想が外れるとすれば、南米で干ばつが起きた場合、収穫量の予測が引き下げられた場合、輸出が急に増えた場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat maïs (Teucrium Corn Fund) op 26 februari 2027 lager staat dan bij het slot van 27 november 2026.",
+     "why": "De Amerikaanse overheid raamt de maïsoogst van 2026 op ongeveer 16 miljard bushels (een Amerikaanse inhoudsmaat voor graan), meer dan de eerdere records. Daardoor blijft er naar verwachting ook meer maïs in voorraad over. Uit het buitenland is juist minder Amerikaanse maïs besteld: 34 op de 100 minder dan vorig jaar. De maïsprijs lag in november met ongeveer 4,40 dollar per bushel laag vergeleken met de prijzen van de afgelopen 3 maanden. Kortom: het aanbod is groot en de vraag is zwak. We zitten ernaast als er droogte komt in Zuid-Amerika, als de oogstraming omlaag gaat of als de export plotseling aantrekt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 26 лютого 2027 року фонд кукурудзи Teucrium Corn Fund коштуватиме менше, ніж на закритті торгів 27 листопада 2026 року.",
+     "why": "Уряд США прогнозує, що врожай кукурудзи 2026 року сягне близько 16 мільярдів бушелів, тобто перевищить попередні рекорди. Залишки кукурудзи на складах, як очікується, зростуть. Іноземні покупці замовили американської кукурудзи менше, ніж торік: різниця становить 34 зі 100. У листопаді ціна трималася близько 4,40 долара за бушель, а це низький рівень як на останні 3 місяці. Отже, кукурудзи багато, а попит на неї слабкий. Ми помилимося, якщо в Південній Америці буде посуха, якщо оцінку врожаю знизять або якщо експорт раптово зросте."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月26日，玉米基金（Teucrium Corn Fund）的价格会低于2026年11月27日的收盘水平。",
+     "why": "美国政府预测，2026年玉米产量约为160亿蒲式耳，高于以往的纪录。预计卖不完而留下的玉米库存也会增加。国外对美国玉米的订单比去年少，去年每订100蒲式耳，今年就少订34蒲式耳。11月玉米价格在每蒲式耳4.40美元左右，处在近3个月价格区间的低位。总的来说，玉米供应多，需求弱。如果南美发生干旱，或者产量预估被下调，或者出口突然大增，我们就看错了。"
+    }
+   }
+  }
+ },
+ "ITB|down|2026-12-31|grounded": {
+  "ledger": {
+   "en_hash": "43af60ac59f8cdf1b5e602f35e1b9065f64006f15b3257cd1bddbc177a807f10",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Hausbauer am 31. Dezember 2026 niedriger stehen als zum Börsenschluss am 25. November 2026.",
+     "why": "Die Stimmung unter den Hausbauern lag im November bei nur 25 Punkten und damit im unteren Bereich ihrer Spanne seit 2012. Von 100 Baufirmen haben 46 ihre Preise gesenkt. Auch die Zahl der Baugenehmigungen ist niedrig, gemessen an ihrer Spanne seit Januar 2023. Am 9. Dezember 2026 dürfte die US-Notenbank Fed ihren Leitzins anheben. Die Hypothekenzinsen sind auf rund 7 Dollar im Jahr je 100 Dollar Kredit gestiegen. Im Rückblick haben Hausbauaktien binnen eines Monats in 55 von 100 Fällen zugelegt. Jetzt aber sind Kredite teuer, und die Nachfrage nach Häusern ist schwach. Falsch liegen wir, wenn die langfristigen Zinsen und die Hypothekenzinsen sinken, zum Beispiel nach einem schwachen Arbeitsmarktbericht."
+    },
+    "en": {
+     "statement": "US homebuilder stocks (the ITB fund) will be lower on December 31, 2026 than at their close on November 25, 2026.",
+     "why": "Builder confidence fell to 25 points in November, its lowest since 2012. 46 in 100 builders cut prices, and building permits fell to their lowest since January 2023. The Fed (the US central bank) is all but sure to raise its key rate on December 9, which keeps mortgage rates near 7 in 100 per year. Over a month, homebuilder stocks have risen 55 in 100 times. We expect higher borrowing costs and weak demand to beat that. We are wrong if long-term rates drop sharply, for example after a weak jobs report, and pull mortgage rates down."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones de las constructoras de viviendas de Estados Unidos cierren el 31 de diciembre de 2026 por debajo de su cierre del 25 de noviembre de 2026.",
+     "why": "La confianza de las constructoras fue de 25 puntos en noviembre, en la zona baja de su rango desde 2012. De cada 100 constructoras, 46 han bajado sus precios. Los permisos de construcción también están en la parte baja de su rango desde enero de 2023. Se espera que la Reserva Federal suba su tipo de interés el 9 de diciembre de 2026, y las hipotecas están caras, cerca del 7 por 100 anual. En el pasado, estas acciones han subido en 55 de cada 100 periodos de un mes. Aun así, pedir dinero prestado sale caro y la demanda de vivienda es floja. Nos equivocaremos si bajan los tipos a largo plazo y los de las hipotecas, por ejemplo tras un mal dato de empleo."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions des constructeurs de maisons américains seront plus basses à la clôture du 31 décembre 2026 qu'à celle du 25 novembre 2026.",
+     "why": "En novembre, la confiance des constructeurs est de 25 points, dans le bas des niveaux observés depuis 2012. Sur 100 constructeurs, 46 ont baissé leurs prix. Les permis de construire sont eux aussi dans le bas de leur fourchette depuis janvier 2023. La banque centrale américaine, la Fed, devrait relever son taux directeur le 9 décembre. Les taux des prêts immobiliers ont monté et avoisinent 7 pour 100 par an. Sur un mois, les actions des constructeurs ont monté 55 fois sur 100. Mais emprunter coûte cher et la demande de logements est faible. Nous nous trompons si les taux à long terme et ceux des prêts immobiliers baissent, par exemple après de mauvais chiffres de l'emploi."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 dicembre 2026 le azioni dei costruttori di case americani siano più basse rispetto alla chiusura del 25 novembre 2026.",
+     "why": "A novembre la fiducia dei costruttori era di 25 punti, un livello basso rispetto ai valori visti dal 2012. Su 100 costruttori, 46 hanno ridotto i prezzi. Anche i permessi di costruzione sono bassi rispetto ai valori visti da gennaio 2023. Il 9 dicembre 2026 è atteso un rialzo del tasso di riferimento della Fed, la banca centrale americana, e i mutui sono cari, con tassi vicini a 7 su 100 all'anno. Nell'arco di un mese queste azioni sono salite 55 volte su 100. Oggi, però, prendere denaro in prestito costa molto e la domanda di case è debole. Ci sbagliamo se i tassi a lungo termine e quelli dei mutui scenderanno, per esempio dopo dati deludenti sul lavoro."
+    },
+    "ja": {
+     "statement": "私たちは、米国の住宅建設会社の株が、2026年12月31日の終値で2026年11月25日の終値より安くなると予想しています。",
+     "why": "住宅建設会社の景況感を示す指数は11月に25ポイントとなり、2012年以降の範囲の中では低い水準です。建設会社の100社のうち46社が値下げをしています。住宅の建設許可の件数も、2023年1月以降の範囲の中で低いほうです。FRB（米国の中央銀行）は2026年12月9日に利上げするとみられています。住宅ローンの金利は年7%近くまで上がっています。過去の記録では、ひと月の間に住宅建設株が上がったのは100回のうち55回です。それでも今は、お金を借りる費用が高く、住宅の需要は弱いとみています。この予想が外れるとすれば、たとえば雇用統計が弱かったあとなどに、長期の金利と住宅ローンの金利が下がった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat aandelen van Amerikaanse huizenbouwers op 31 december 2026 lager staan dan bij het slot van 25 november 2026.",
+     "why": "Het vertrouwen van de huizenbouwers kwam in november uit op 25 punten, laag vergeleken met de standen sinds 2012. Van elke 100 bouwers hebben er 46 hun prijzen verlaagd. Ook het aantal bouwvergunningen is laag vergeleken met de aantallen sinds januari 2023. Naar verwachting verhoogt de Amerikaanse centrale bank (de Fed) op 9 december de rente. De hypotheekrente is hoog: per jaar bijna 7 dollar op elke 100 geleende dollars. In het verleden stegen aandelen van huizenbouwers over een maand in 55 van de 100 gevallen. Nu is lenen echter duur en is de vraag naar huizen zwak. We zitten ernaast als de lange rente en de hypotheekrente dalen, bijvoorbeeld na een zwak banenrapport."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року акції американських забудовників житла коштуватимуть менше, ніж на закритті торгів 25 листопада 2026 року.",
+     "why": "У листопаді індекс настроїв забудовників становив 25 пунктів, а це низький рівень як на період із 2012 року. Ціни знизили 46 зі 100 забудовників. Дозволів на будівництво теж мало, якщо порівнювати з рівнями від січня 2023 року. Очікується, що 9 грудня ФРС підвищить ключову ставку. Іпотека дорога: близько 7 доларів на рік із кожних 100 доларів позики. У минулому акції забудовників за місяць дорожчали у 55 випадках зі 100. Проте зараз позики дорогі, а попит на житло слабкий. Ми помилимося, якщо довгострокові ставки, а з ними й іпотечні, знизяться, наприклад після слабких даних про зайнятість."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日，美国住宅建筑商的股票会低于2026年11月25日的收盘水平。",
+     "why": "11月，建筑商信心指数只有25点，处在2012年以来的低位。每100家建筑商里有46家降了价。建筑许可数量也处在2023年1月以来的低位。预计美联储会在2026年12月9日上调关键利率。房贷利率已经升到每借100美元一年付近7美元利息。从过去的记录看，以一个月为期，住宅建筑商股票100次里有55次上涨。但眼下借钱的成本高，购房需求弱。如果长期利率和房贷利率下降，比如在一份疲弱的就业报告之后，我们就看错了。"
+    }
+   }
+  }
+ },
+ "SMI|up|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "64e3967c175bb4d88e530d47dc12e40a70a71f0b3d0d21dff897991f1513017b",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Schweizer Aktienindex SMI am 31. März 2027 höher schließt als am 26. November 2026.",
+     "why": "Wenn Anleger vor riskanten Technologieaktien zurückschrecken, fließt mehr Geld in beständige Geschäfte wie Medikamente, Lebensmittel und Versicherungen. Solche Unternehmen haben im SMI ein hohes Gewicht. Europas Aktien sind am 26. November 2026 gestiegen, und die Zollpläne der USA fallen milder aus als befürchtet. Wir rechnen damit, dass es mit dem SMI über die 4 Monate aufwärtsgeht. Falsch liegen wir, wenn der Franken stärker wird und dadurch die Exporterlöse der Schweizer Unternehmen sinken."
+    },
+    "en": {
+     "statement": "Switzerland's main stock index (SMI) will close higher on March 31, 2027 than on November 26, 2026.",
+     "why": "When investors are scared of risky tech shares, they often move money into steady businesses such as medicine, food and insurance. Those make up most of the Swiss index. European stocks rose on November 26 after US tariff plans turned out milder than feared. We expect the Swiss index to gain slowly over four months. We are wrong if it closes at or below its November 26 level on March 31, 2027, for instance because a very strong Swiss franc hurts the export earnings of Swiss companies."
+    },
+    "es": {
+     "statement": "Esperamos que la bolsa suiza cierre el 31 de marzo de 2027 por encima de su cierre del 26 de noviembre de 2026.",
+     "why": "Cuando los inversores se asustan de las tecnológicas de más riesgo, entra más dinero en negocios estables como los medicamentos, la alimentación y los seguros. Esos negocios tienen un peso alto en el índice suizo. Además, las bolsas europeas subieron el 26 de noviembre de 2026 y los planes arancelarios de Estados Unidos fueron más suaves de lo que se temía. Esperamos que el índice suizo vaya subiendo a lo largo de 4 meses. Nos equivocaremos si el franco suizo se fortalece y reduce lo que ganan las empresas suizas con sus exportaciones."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse suisse, mesurée par l'indice SMI, sera plus haut à la clôture du 31 mars 2027 qu'à celle du 26 novembre 2026.",
+     "why": "Quand les valeurs technologiques risquées font peur, les investisseurs placent davantage d'argent dans des activités stables comme les médicaments, l'alimentation et l'assurance. Or ces activités pèsent lourd dans l'indice suisse. Les actions européennes ont monté le 26 novembre, et les projets de droits de douane américains sont moins lourds qu'on ne le craignait. Nous attendons donc une progression de l'indice suisse sur 4 mois. Nous nous trompons si le franc suisse se renforce et réduit ce que les entreprises suisses gagnent à l'exportation."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 la Borsa svizzera sia più in alto rispetto alla chiusura del 26 novembre 2026.",
+     "why": "Quando gli investitori hanno paura dei titoli tecnologici più rischiosi, aumenta il denaro che va verso attività stabili come farmaci, alimentari e assicurazioni. Nell'indice svizzero il peso di queste attività è elevato. Il 26 novembre 2026 le azioni europee sono salite e i piani degli Stati Uniti sui dazi sono più leggeri di quanto si temeva. Per l'indice svizzero ci aspettiamo un andamento in salita nell'arco di 4 mesi. Ci sbagliamo se il franco svizzero si rafforzerà e farà scendere i guadagni che le aziende svizzere ottengono dalle esportazioni."
+    },
+    "ja": {
+     "statement": "私たちは、スイスの株式市場が、2027年3月31日の終値で2026年11月26日の終値より高くなると予想しています。",
+     "why": "投資家が値動きの激しいハイテク株を怖がるときには、薬、食品、保険といった安定した事業の会社に入るお金が増えます。スイスの株価指数は、こうした安定した会社の割合が高いのが特徴です。2026年11月26日には欧州株も上がりました。米国の関税案は、心配されていたほど重くありませんでした。スイスの指数は、4か月かけて上がっていくとみています。この予想が外れるとすれば、スイスフランが強くなった場合や、そのフラン高でスイス企業が輸出で得る利益が減った場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Zwitserse beurs op 31 maart 2027 hoger staat dan bij het slot van 26 november 2026.",
+     "why": "Als beleggers bang zijn voor riskante techaandelen, steken ze meer geld in stabiele bedrijven, zoals makers van medicijnen en voeding en verzekeraars. Zulke bedrijven hebben een groot aandeel in de Zwitserse index. De Europese aandelen gingen op 26 november omhoog. De Amerikaanse plannen voor invoerheffingen vielen lager uit dan gevreesd. We verwachten dat de Zwitserse index in de loop van 4 maanden stijgt. We zitten ernaast als de Zwitserse frank sterker wordt en Zwitserse bedrijven daardoor minder verdienen aan hun export."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року швейцарський фондовий ринок (індекс SMI) буде вищим, ніж на закритті торгів 26 листопада 2026 року.",
+     "why": "Коли інвестори бояться ризикованих технологічних акцій, більше грошей іде у стабільний бізнес: ліки, продукти харчування, страхування. У швейцарському індексі частка таких компаній велика. 26 листопада європейські акції подорожчали, а мита, які планують США, виявилися нижчими, ніж побоювалися. Ми очікуємо, що за 4 місяці швейцарський індекс підніметься. Ми помилимося, якщо швейцарський франк зміцниться і через це експортні доходи швейцарських компаній зменшаться."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，瑞士股市会高于2026年11月26日的收盘水平。",
+     "why": "投资者害怕高风险的科技股时，会有更多资金流入医药、食品、保险这类经营稳定的企业，而这类企业在瑞士股指中占比很高。2026年11月26日，欧洲股市上涨。美国的关税方案也比人们担心的温和。我们预计，瑞士股指会在这4个月里逐步走高。如果瑞士法郎走强，压低瑞士企业的出口收入，我们就看错了。"
+    }
+   }
+  }
+ },
+ "SX5E|up|2027-02-26|news": {
+  "ledger": {
+   "en_hash": "19db1d3bc15961163422f7a9ea95de5ad98f773b193692d15db76aa7b50a56c0",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Euro Stoxx 50 am 26. Februar 2027 höher schließt als am 26. November 2026.",
+     "why": "Europas Aktien haben am 26. November 2026 zugelegt. Die neuen Zollpläne der USA fallen milder aus als befürchtet. Der DAX stieg um etwa 2 Punkte je 100 Punkte, und auch andere große Börsenindizes in Europa gewannen. In den europäischen Indizes stecken weniger KI-Firmen als in den amerikanischen. Deshalb belasten die Sorgen über hohe KI-Ausgaben sie auch weniger. Die Erleichterung im Zollstreit hält nach unserer Einschätzung 3 Monate an. Falsch liegen wir, wenn die Zölle am Ende doch höher festgelegt werden oder wenn der Kursrutsch an den US-Börsen noch tiefer geht."
+    },
+    "en": {
+     "statement": "The Euro Stoxx 50, an index of 50 big eurozone companies, will close higher on February 26, 2027 than on November 26, 2026.",
+     "why": "European stocks jumped on November 26 because the new US tariff plans were milder than feared. The DAX rose about 2 in 100 and other big indexes also gained. European indexes hold fewer AI tech companies than US ones, so the worries about AI spending hurt them less. We expect the relief to last for three months. We are wrong if the index closes at or below its November 26 level on February 26, for instance because the tariffs are made final at higher rates or the US stock slide deepens."
+    },
+    "es": {
+     "statement": "Esperamos que el Euro Stoxx 50 cierre el 26 de febrero de 2027 por encima de su cierre del 26 de noviembre de 2026.",
+     "why": "Las bolsas europeas subieron el 26 de noviembre de 2026. Los nuevos planes arancelarios de Estados Unidos resultaron más suaves de lo que se temía. El DAX subió alrededor de un 2 por 100, y también avanzaron otros grandes índices europeos. En los índices europeos hay menos tecnológicas de inteligencia artificial que en los estadounidenses, y la inquietud por el gasto en esa tecnología les hace menos daño. Calculamos que el alivio por los aranceles durará 3 meses. Nos equivocaremos si los aranceles definitivos acaban siendo más altos o si la caída de la bolsa estadounidense se agrava."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'Euro Stoxx 50 sera plus haut à la clôture du 26 février 2027 qu'à celle du 26 novembre 2026.",
+     "why": "Les actions européennes ont monté le 26 novembre. Les nouveaux projets de droits de douane américains sont moins lourds qu'on ne le craignait. Le DAX a gagné environ 2 pour 100, et les autres grands indices européens ont eux aussi progressé. Les indices européens comptent moins d'entreprises technologiques liées à l'IA que les indices américains, et les inquiétudes sur les dépenses dans l'IA les pénalisent moins. Selon nous, le soulagement sur les droits de douane devrait durer 3 mois. Nous nous trompons si les droits de douane définitifs sont fixés à des taux plus élevés, ou si la baisse des actions américaines s'aggrave."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 26 febbraio 2027 l'Euro Stoxx 50 sia più alto rispetto alla chiusura del 26 novembre 2026.",
+     "why": "Il 26 novembre 2026 le azioni europee sono salite. I nuovi piani degli Stati Uniti sui dazi sono più leggeri di quanto si temeva. Il DAX ha guadagnato circa 2 punti su 100 e sono saliti anche gli altri grandi indici europei. Negli indici europei ci sono meno società tecnologiche legate all'intelligenza artificiale che in quelli americani, perciò i timori sulle spese per questa tecnologia li danneggiano meno. Pensiamo che il sollievo sui dazi duri 3 mesi. Ci sbagliamo se i dazi definitivi saranno fissati a livelli più alti o se la discesa delle azioni americane si aggraverà."
+    },
+    "ja": {
+     "statement": "私たちは、ユーロ圏の主要企業の株価を示すユーロ・ストックス50指数が、2027年2月26日の終値で2026年11月26日の終値より高くなると予想しています。",
+     "why": "2026年11月26日、欧州株は上がりました。米国の新しい関税案が、心配されていたほど重くなかったためです。ドイツのDAX指数は100につき約2の割合で上がり、欧州のほかの主要な指数も上昇しました。欧州の指数は米国の指数に比べてAI関連のハイテク企業が少なく、AIへの巨額投資をめぐる不安による打撃も米国より小さくてすんでいます。関税をめぐる安心感がどれだけ続くかについては、3か月とみています。この予想が外れるとすれば、関税が最終的に高い税率で決まった場合や、米国株の下落がさらに深まった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Euro Stoxx 50 op 26 februari 2027 hoger staat dan bij het slot van 26 november 2026.",
+     "why": "De Europese aandelen gingen op 26 november omhoog. De nieuwe Amerikaanse plannen voor invoerheffingen vielen lager uit dan gevreesd. De DAX steeg met ongeveer 2 punten op elke 100, en ook andere grote Europese beurzen gingen omhoog. In de Europese indexen zitten minder techbedrijven die met AI bezig zijn dan in de Amerikaanse. Zorgen over de hoge uitgaven aan AI raken de Europese beurzen daardoor minder hard dan de Amerikaanse. We gaan ervan uit dat de opluchting over de heffingen 3 maanden aanhoudt. We zitten ernaast als de heffingen uiteindelijk hoger worden vastgesteld, of als de Amerikaanse aandelen nog verder wegzakken."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 26 лютого 2027 року індекс Euro Stoxx 50 буде вищим, ніж на закритті торгів 26 листопада 2026 року.",
+     "why": "26 листопада європейські акції подорожчали. Нові плани США щодо мит виявилися м’якшими, ніж побоювалися. Німецький індекс DAX додав приблизно 2 пункти з кожних 100, зросли й інші великі європейські індекси. Технологічних компаній, пов’язаних зі штучним інтелектом, у європейських індексах менше, ніж в американських, тому тривоги через витрати на ШІ шкодять їм менше. Ми очікуємо, що полегшення через мита триватиме 3 місяці. Ми помилимося, якщо остаточні мита виявляться вищими або якщо падіння американських акцій поглибиться."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月26日，欧洲斯托克50指数会高于2026年11月26日的收盘水平。",
+     "why": "2026年11月26日，欧洲股市上涨。美国新的关税方案比人们原先担心的要温和。德国DAX指数上涨，每100点涨了约2点，欧洲其他主要股指也在走高。和美国股指相比，欧洲股指里的人工智能科技公司更少，市场对人工智能支出的担忧给欧洲股指造成的冲击也更小。我们预计，关税带来的这口喘息能维持3个月。如果最终敲定的关税税率更高，或者美股跌得更深，我们就看错了。"
+    }
+   }
+  }
+ },
+ "SXXP|down|2027-01-15|grounded": {
+  "ledger": {
+   "en_hash": "f3a1faef5d5b3147965e9852183d88209f46118b38163f915374c6e7780ca77d",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der STOXX Europe 600 am 15. Januar 2027 niedriger schließt als am 26. November 2026.",
+     "why": "Im Euroraum steigen die Preise kräftig: Was vor einem Jahr 100 Euro kostete, kostet jetzt rund 4 Euro mehr. Die Europäische Zentralbank dürfte deshalb am 17. Dezember 2026 die Zinsen erhöhen, und auch die Bank of England könnte nachziehen. Kredite sind teuer, und der Konflikt um den Iran treibt die Energiekosten. Teure Kredite und teure Energie schmälern die Gewinne europäischer Unternehmen. Zugleich drückt der Ausverkauf bei US-amerikanischen KI-Aktien weltweit auf die Kurse. Im Rückblick ist der Index binnen eines Quartals in 64 von 100 Fällen gestiegen, unsere Vermutung stellt sich also gegen dieses Muster. Falsch liegen wir, wenn die Notenbanken signalisieren, dass nach dem Zinsschritt im Dezember Schluss ist, oder wenn sich die Lage am Golf beruhigt und die Energiepreise sinken."
+    },
+    "en": {
+     "statement": "The STOXX Europe 600 index of large European companies will be lower on January 15, 2027 than at its close on November 26, 2026.",
+     "why": "Eurozone inflation has risen to about 4 in 100 per year. The European Central Bank is expected to raise rates on December 17, and the Bank of England may do the same. Higher borrowing costs and expensive energy from the Iran conflict weigh on European company profits, while the US AI sell-off has hurt stocks worldwide. Over a quarter, this index has risen 64 in 100 times, so this guess goes against a strong upward habit. We are wrong if the central banks signal that December is their last rise, or if a calm in the Gulf lowers energy prices."
+    },
+    "es": {
+     "statement": "Esperamos que el STOXX Europe 600 cierre el 15 de enero de 2027 por debajo de su cierre del 26 de noviembre de 2026.",
+     "why": "La inflación en la zona euro es alta, de alrededor del 4 por 100 anual. Se espera que el Banco Central Europeo suba los tipos de interés el 17 de diciembre de 2026, y el Banco de Inglaterra también podría subirlos. Pedir dinero prestado sale caro, y el conflicto con Irán ha encarecido la energía. Todo ello reduce los beneficios de las empresas europeas. Además, las ventas de acciones de inteligencia artificial en Estados Unidos arrastran a la baja a las bolsas de todo el mundo. En el pasado, el índice ha subido en 64 de cada 100 trimestres, así que nuestra apuesta va en contra de esa costumbre. Nos equivocaremos si los bancos centrales dan a entender que el movimiento de tipos de diciembre es el último, o si el Golfo se calma y baja el precio de la energía."
+    },
+    "fr": {
+     "statement": "Nous pensons que le STOXX Europe 600 sera plus bas à la clôture du 15 janvier 2027 qu'à celle du 26 novembre 2026.",
+     "why": "L'inflation dans la zone euro a monté, à environ 4 pour 100 par an. La Banque centrale européenne devrait relever ses taux le 17 décembre, et la Banque d'Angleterre pourrait faire de même. Emprunter coûte cher, et le conflit lié à l'Iran fait grimper le coût de l'énergie. Ces coûts réduisent les bénéfices des entreprises européennes. La chute des valeurs américaines de l'IA tire aussi vers le bas les actions du monde entier. Sur un trimestre, l'indice a monté 64 fois sur 100 : notre pari va donc contre cette habitude. Nous nous trompons si les banques centrales laissent entendre que la hausse de décembre sera la dernière, ou si les prix de l'énergie baissent grâce à un retour au calme dans le Golfe."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 15 gennaio 2027 lo STOXX Europe 600 sia più basso rispetto alla chiusura del 26 novembre 2026.",
+     "why": "Nell'area euro l'inflazione è alta, circa 4 su 100 all'anno. Il 17 dicembre 2026 è atteso un rialzo dei tassi della Banca centrale europea, e potrebbe alzarli anche la Banca d'Inghilterra. Prendere denaro in prestito costa caro e il conflitto con l'Iran fa salire i costi dell'energia: tutto questo riduce gli utili delle aziende europee. Anche le vendite sui titoli americani dell'intelligenza artificiale spingono in basso le azioni di tutto il mondo. Nell'arco di un trimestre l'indice è salito 64 volte su 100: la nostra ipotesi va contro questa abitudine. Ci sbagliamo se le banche centrali faranno capire che quello di dicembre è l'ultimo rialzo dei tassi, o se nel Golfo tornerà la calma e i prezzi dell'energia scenderanno."
+    },
+    "ja": {
+     "statement": "私たちは、欧州の幅広い企業の株価を示すストックス欧州600指数が、2027年1月15日の終値で2026年11月26日の終値より安くなると予想しています。",
+     "why": "ユーロ圏の物価は、年に約4%の速さで上がっています。欧州中央銀行は2026年12月17日に利上げするとみられ、英国の中央銀行であるイングランド銀行も利上げする可能性があります。お金を借りる費用は高く、イランをめぐる紛争の影響でエネルギーの費用も上がっています。こうした費用は、欧州企業の利益を押し下げます。米国のAI関連株の売りも、世界の株価を押し下げています。過去の記録では、数か月の間にこの指数が上がったのは100回のうち64回で、今回の予想はこの傾向に逆らうものです。この予想が外れるとすれば、各国の中央銀行が12月で利上げを終えると示した場合や、ペルシャ湾岸の情勢が落ち着いてエネルギー価格が下がった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de STOXX Europe 600 op 15 januari 2027 lager staat dan bij het slot van 26 november 2026.",
+     "why": "Het leven in de eurozone wordt duurder: per jaar komt er ongeveer 4 euro bij op elke 100 euro. Naar verwachting verhoogt de Europese Centrale Bank op 17 december de rente, en mogelijk doet de Britse centrale bank dat ook. Lenen is duur, en door het conflict rond Iran zijn ook de energiekosten hoog. Die hoge leen- en energiekosten drukken de winst van Europese bedrijven. De verkoopgolf bij Amerikaanse AI-aandelen trekt aandelen wereldwijd omlaag. In het verleden steeg de index over een kwartaal in 64 van de 100 gevallen; met deze verwachting gaan we dus tegen die gewoonte in. We zitten ernaast als de centrale banken laten weten dat de rentestap van december hun laatste is, of als het rustig wordt in de Golf en de energieprijzen dalen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року індекс STOXX Europe 600 буде нижчим, ніж на закритті торгів 26 листопада 2026 року.",
+     "why": "Ціни в єврозоні зростають: за рік приблизно на 4 євро з кожних 100. Очікується, що 17 грудня Європейський центральний банк підвищить ставку, і Банк Англії теж може це зробити. Позики дорогі, а енергія дорожчає через конфлікт навколо Ірану. Усе це зменшує прибутки європейських компаній. Розпродаж американських акцій, пов’язаних зі штучним інтелектом, тягне вниз акції в усьому світі. У минулому індекс за квартал зростав у 64 випадках зі 100, тож наше припущення йде всупереч цій звичці. Ми помилимося, якщо центральні банки дадуть зрозуміти, що грудневе підвищення ставок останнє, або якщо в Перській затоці стане спокійно й енергія подешевшає."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日，斯托克欧洲600指数会低于2026年11月26日的收盘水平。",
+     "why": "欧元区物价正在上涨，原来花100欧元的东西，一年后要多花约4欧元。预计欧洲央行会在2026年12月17日加息，英国央行也可能加息。借钱的成本处在高位，伊朗冲突又推高了能源成本，这些都会压低欧洲企业的利润。美国人工智能股票遭到抛售，也在拖累全球股市下跌。从过去的记录看，以一个季度为期，这个指数100次里有64次上涨，我们这次的判断与这个惯常走势相反。如果各央行暗示12月是最后一次加息，或者海湾局势平静下来，能源价格下跌，我们就看错了。"
+    }
+   }
+  }
+ },
+ "SXXP|up|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "bc8913c7b891c828e7567fb36c8f422764cc65e33cf0efe0fdd3d9081ac13fe7",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass der STOXX Europe 600 am 31. März 2027 höher steht als zum Börsenschluss am 26. November 2026.",
+     "why": "Der breite europäische Index ist am 26. November 2026 gestiegen. Die Zollpläne der USA sind milder als erwartet. Im Index sind nur wenige KI-Firmen vertreten, und gerade die hohen Ausgaben solcher Firmen machen Anlegern in den USA Sorgen. Wir rechnen damit, dass die Angst vor Zöllen in den nächsten 4 Monaten nachlässt. Falsch liegen wir, wenn ein weltweiter Ausverkauf um sich greift und die Kurse nach unten zieht oder wenn die endgültigen Zölle höher ausfallen als ursprünglich vorgeschlagen."
+    },
+    "en": {
+     "statement": "The STOXX Europe 600, an index of 600 European companies, will close higher on March 31, 2027 than on November 26, 2026.",
+     "why": "This broad European index rallied on November 26 after US tariff plans turned out milder than expected. It holds few of the AI tech companies whose spending has worried investors in the US. We expect Europe to gain over the next four months as tariff fears fade. We are wrong if the index closes at or below its November 26 level on March 31, 2027, for instance because a global sell-off spreads or the tariffs end up harsher than first proposed."
+    },
+    "es": {
+     "statement": "Esperamos que el STOXX Europe 600 cierre el 31 de marzo de 2027 por encima de su cierre del 26 de noviembre de 2026.",
+     "why": "Este índice, que reúne a un amplio grupo de empresas europeas, subió el 26 de noviembre de 2026. Los planes arancelarios de Estados Unidos fueron más suaves de lo previsto. En el índice hay pocas tecnológicas de inteligencia artificial, y lo que preocupa a los inversores estadounidenses es precisamente el gasto de esas empresas. Esperamos que el miedo a los aranceles vaya a menos en los próximos 4 meses. Nos equivocaremos si una oleada mundial de ventas se extiende y arrastra a la baja a las bolsas, o si los aranceles definitivos son más altos que los propuestos al principio."
+    },
+    "fr": {
+     "statement": "Nous pensons que le STOXX Europe 600 sera plus haut à la clôture du 31 mars 2027 qu'à celle du 26 novembre 2026.",
+     "why": "Ce grand indice européen a monté le 26 novembre. Les projets de droits de douane américains sont moins sévères que prévu. L'indice compte peu d'entreprises technologiques liées à l'IA, alors que les dépenses de ces entreprises inquiètent les investisseurs américains. Nous nous attendons à ce que les craintes liées aux droits de douane s'apaisent au cours des 4 prochains mois. Nous nous trompons si une vague de ventes mondiale s'étend et fait chuter les marchés, ou si les droits de douane définitifs dépassent ceux proposés au départ."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 lo STOXX Europe 600 sia più alto rispetto alla chiusura del 26 novembre 2026.",
+     "why": "Il 26 novembre 2026 questo ampio indice europeo è salito. I piani degli Stati Uniti sui dazi sono più leggeri del previsto. Nell'indice ci sono poche società tecnologiche legate all'intelligenza artificiale, e sono proprio le spese di queste società a preoccupare chi investe negli Stati Uniti. Ci aspettiamo che nei prossimi 4 mesi i timori sui dazi si attenuino. Ci sbagliamo se un'ondata di vendite si allargherà alle Borse di tutto il mondo, facendole scendere, o se i dazi definitivi saranno più alti di quelli proposti all'inizio."
+    },
+    "ja": {
+     "statement": "私たちは、欧州の幅広い企業の株価を示すストックス欧州600指数が、2027年3月31日の終値で2026年11月26日の終値より高くなると予想しています。",
+     "why": "2026年11月26日、欧州の幅広い銘柄を含むこの指数は上がりました。米国の関税案は、予想されていたより軽い内容でした。また、この指数にはAI関連のハイテク企業が少ししか入っていません。米国の投資家が気にしているのは、そのAI企業の支出です。関税への不安は、これからの4か月で和らいでいくとみています。この予想が外れるとすれば、世界的な株売りが広がって相場が下がった場合や、最終的な関税が当初の案より高くなった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de STOXX Europe 600 op 31 maart 2027 hoger staat dan bij het slot van 26 november 2026.",
+     "why": "Deze brede Europese index ging op 26 november omhoog. De Amerikaanse plannen voor invoerheffingen vielen lager uit dan verwacht. In de index zitten weinig techbedrijven die met AI bezig zijn, terwijl Amerikaanse beleggers zich juist zorgen maken over de uitgaven van zulke bedrijven. We verwachten dat de angst voor heffingen de komende 4 maanden afneemt. We zitten ernaast als een wereldwijde verkoopgolf om zich heen grijpt en de koersen meetrekt naar beneden, of als de definitieve heffingen hoger worden dan oorspronkelijk voorgesteld."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року індекс STOXX Europe 600 буде вищим, ніж на закритті торгів 26 листопада 2026 року.",
+     "why": "26 листопада цей широкий європейський індекс зріс. Мита, які планують США, виявилися нижчими, ніж очікували. Технологічних компаній, пов’язаних зі штучним інтелектом, в індексі мало, а саме витрати таких компаній непокоять інвесторів у США. Ми очікуємо, що протягом наступних 4 місяців страхи через мита слабшатимуть. Ми помилимося, якщо розпродаж пошириться світом і потягне акції вниз або якщо остаточні мита будуть вищими за ті, що пропонували спочатку."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，斯托克欧洲600指数会高于2026年11月26日的收盘水平。",
+     "why": "2026年11月26日，这个覆盖面很广的欧洲股指上涨。美国的关税方案比预期温和。指数里的人工智能科技公司较少，而美国投资者正在担心的，恰恰是人工智能公司的支出。我们预计，今后4个月里，市场对关税的恐惧会逐渐减轻。如果全球抛售蔓延、拖累股市下跌，或者最终的关税高于最初提出的水平，我们就看错了。"
+    }
+   }
+  }
+ },
+ "TSX|up|2027-02-26|news": {
+  "ledger": {
+   "en_hash": "f3e5e6f8a48dd2a5c04705c3cfabb5f7fbeb75d822674f12e0b024ff8194abc4",
+   "texts": {
+    "en": {
+     "statement": "The Canadian stock market (S&P/TSX Composite) will close higher on February 26, 2027 than on November 27, 2026.",
+     "why": "Canada's market is heavy in banks, oil and mining companies and light in the AI tech firms driving the US sell-off. Oil near 90 to 95 dollars a barrel supports its energy companies. On November 26, markets welcomed US tariff plans that were milder than feared. We expect Canadian stocks to gain over three months. We are wrong if the index closes at or below its November 27 level on February 26, for example because gold keeps falling and drags down mining shares, or because the Canadian economy weakens under higher interest rates."
+    }
+   }
+  }
+ },
+ "UKX|up|2027-01-29|news": {
+  "ledger": {
+   "en_hash": "b84c873e2c2176832e0718100de93f98a43adfcbdfa353a8cc63623a665fb3e3",
+   "texts": {
+    "en": {
+     "statement": "Britain's FTSE 100 stock index will close higher on January 29, 2027 than on November 26, 2026, when it closed near 10,609 points.",
+     "why": "On November 26 the FTSE 100 rose about 1.75 in 100 after new US tariff plans came in milder than feared. The index is full of oil, mining, bank and medicine companies and has little exposure to the AI tech shares that have been falling in the US. Oil near 90 to 95 dollars a barrel helps its big energy companies. We expect it to drift higher over two months. We are wrong if it closes at or below 10,609 points on January 29, for example because the US sell-off spreads worldwide or the tariffs are made harsher."
+    }
+   }
+  }
+ },
+ "UNG|down|2026-12-31|grounded": {
+  "ledger": {
+   "en_hash": "a62716fee6803b09a48911feb82a1f302a96ae1d526dcc542a51227fe06a1d21",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis für US-Erdgas, gemessen am Fonds UNG, am 31. Dezember 2026 niedriger liegt als zum Börsenschluss am 25. November 2026.",
+     "why": "In den US-Speichern liegt mehr Gas als üblich: Auf 100 Einheiten im 5-Jahres-Durchschnitt kommen 2,1 zusätzliche. Das Klimaphänomen El Niño prägt gewöhnlich das Winterwetter in weiten Teilen der USA, und dabei kommt es auch darauf an, wann es seinen Höhepunkt erreicht. Fachleute rechnen bis in den Dezember hinein mit reichlich Gas und recht mildem Wetter. Im Rückblick ist der Fonds binnen eines Monats in 59 von 100 Fällen gefallen und in 41 von 100 Fällen gestiegen. Angebot und Wetter sprechen ebenfalls für fallende Kurse, das passt also zur bisherigen Statistik. Falsch liegen wir, wenn ein Kälteeinbruch im Dezember die Preise hochtreibt, wenn für den Gasexport mehr gebraucht wird oder wenn die Gaspreise steigen."
+    },
+    "en": {
+     "statement": "The US natural gas fund (UNG) will be lower on December 31, 2026 than at its close on November 25, 2026.",
+     "why": "US gas in storage is 2.1 in 100 above its five-year average. El Niño, a Pacific Ocean warming pattern that often brings milder winters to much of the US, is expected to peak around now. Forecasters see downside risk from high supply and mild weather into December. Over a month, this fund has fallen 59 in 100 times (it rose 41 in 100). We think the large supply and mild-weather outlook make a fall more likely than that. We are wrong if a cold snap in December or record demand from gas exports drives prices up."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del gas natural en Estados Unidos, medido por el fondo UNG, cierre el 31 de diciembre de 2026 por debajo de su cierre del 25 de noviembre de 2026.",
+     "why": "Estados Unidos tiene almacenado un 2,1 por 100 más de gas que la media de 5 años. También tenemos en cuenta cuándo llegará El Niño a su punto máximo y su efecto habitual en el invierno de buena parte del país. Los expertos prevén una oferta abundante y un tiempo más suave hasta entrado diciembre. En el pasado, el fondo ha bajado en 59 de cada 100 periodos de un mes y ha subido en 41 de cada 100. La oferta y el tiempo previstos apuntan en la misma dirección que ese historial: a la baja. Nos equivocaremos si una ola de frío en diciembre encarece el gas, si aumenta la demanda para exportarlo o si los precios del gas suben."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix du gaz naturel américain, suivi ici par le fonds UNG, sera plus bas à la clôture du 31 décembre 2026 qu'à celle du 25 novembre 2026.",
+     "why": "Les stocks de gaz américains dépassent de 2,1 pour 100 leur moyenne sur 5 ans. Le moment où El Niño atteint son pic compte aussi, car ce phénomène influence d'habitude le temps hivernal dans une grande partie des États-Unis. Les prévisionnistes voient une offre abondante et un temps plutôt doux jusqu'en décembre. Sur un mois, le fonds a baissé 59 fois sur 100, contre 41 fois sur 100 où il a monté. L'offre et la météo nous font pencher pour une baisse, dans le même sens que ce bilan passé. Nous nous trompons si une vague de froid en décembre fait grimper les prix, si les exportations de gaz tirent fortement la demande ou si les prix du gaz repartent à la hausse."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 dicembre 2026 il prezzo del gas naturale negli Stati Uniti, misurato dal fondo UNG, sia più basso rispetto alla chiusura del 25 novembre 2026.",
+     "why": "Le scorte di gas negli Stati Uniti sono più alte della media degli ultimi 5 anni, di 2,1 su 100. Conta anche il momento in cui El Niño raggiunge il picco, con il suo effetto abituale sul clima invernale in gran parte del Paese. Chi fa le previsioni vede un'offerta abbondante e un clima più mite fino a dicembre. Nell'arco di un mese il fondo è sceso 59 volte su 100 ed è salito 41 volte su 100. Con queste prospettive su offerta e clima ci aspettiamo che scenda ancora, in linea con il passato. Ci sbagliamo se un'ondata di freddo a dicembre spingerà i prezzi verso l'alto, se la domanda di gas per le esportazioni sarà elevata o se il prezzo del gas salirà."
+    },
+    "ja": {
+     "statement": "私たちは、米国の天然ガス価格に連動するファンド（UNG）が、2026年12月31日の終値で2026年11月25日の終値より安くなると予想しています。",
+     "why": "米国の天然ガスの在庫は、過去5年の平均を100につき2.1の割合で上回っています。エルニーニョ現象がいつ頂点を迎えるか、それが米国の多くの地域の冬の天気にふだんどう影響するかも考えに入れました。予報の専門家は、12月にかけて供給は多く、天気も穏やかになるとみています。過去の記録では、ひと月の間にこのファンドが下がったのは100回のうち59回、上がったのは41回です。供給と天気の見通しから考えても、過去の傾向と同じく下がりやすいとみています。この予想が外れるとすれば、12月の寒波が価格を押し上げた場合、ガスの輸出向けの需要が増えた場合、ガス価格が上昇に向かった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse aardgasprijs, gemeten aan het fonds UNG, op 31 december 2026 lager staat dan bij het slot van 25 november 2026.",
+     "why": "In de VS ligt meer gas in opslag dan gemiddeld over 5 jaar: 2,1 op de 100 meer. We kijken ook naar het moment waarop El Niño piekt, want dat weerverschijnsel heeft meestal invloed op de winter in een groot deel van de VS. Voorspellers zien tot in december een ruim aanbod en zacht weer. In het verleden daalde het fonds over een maand in 59 van de 100 gevallen, en in 41 van de 100 gevallen ging het de andere kant op. Met dit aanbod en deze weersverwachting denken we dat het fonds ook nu daalt, in lijn met dat verleden. We zitten ernaast als een koudegolf in december de prijzen opdrijft, als er meer vraag komt vanuit de gasexport of als de gasprijs gaat stijgen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року ціна природного газу в США, за якою ми стежимо через біржовий фонд UNG, буде нижчою, ніж на закритті торгів 25 листопада 2026 року.",
+     "why": "Газу у сховищах США більше за середній рівень за 5 років: перевищення становить 2,1 на кожні 100. Важить і те, коли настане пік Ель-Ніньйо, бо це явище зазвичай впливає на зимову погоду в більшій частині США. Синоптики й аналітики очікують, що газу буде вдосталь, а погода й у грудні буде м’якою. У минулому фонд за місяць дешевшав у 59 випадках зі 100, а дорожчав у 41. Запаси газу та прогноз погоди вказують туди ж, куди й минулі дані: униз. Ми помилимося, якщо грудневі морози піднімуть ціни, якщо попит з боку експортерів газу зросте або якщо газ загалом почне дорожчати."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日，美国天然气价格（以UNG基金衡量）会低于2026年11月25日的收盘水平。",
+     "why": "美国的天然气库存高于5年平均水平，平均每存100份，现在就多出2.1份。我们也考虑了厄尔尼诺的高峰时间，以及它通常对美国大部分地区冬季天气的影响。预报人士认为，进入12月后，供应仍然充足，天气也偏暖。从过去的记录看，以一个月为期，这只基金100次里有59次下跌，41次上涨。供应和天气的前景与过去的记录方向一致，都指向下跌。如果12月的寒潮推高价格，或者天然气出口的需求增加，或者气价转为上涨，我们就看错了。"
+    }
+   }
+  }
+ },
+ "USDCAD|down|2027-03-31|news": {
+  "ledger": {
+   "en_hash": "d83d13aca03d5f564ee72b2d99effc6b21f28fad7cc8d874bd84662deaf84cc3",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Dollar am 31. März 2027 weniger kanadische Dollar kostet als zum Handelsschluss am 26. November 2026.",
+     "why": "Kanadas Notenbank hat ihren Leitzins Ende Oktober angehoben, auf 2,5 Dollar im Jahr je 100 Dollar. Eine solche Erhöhung hatte es seit 2023 nicht mehr gegeben. Höhere Zinsen machen es attraktiver, kanadische Dollar zu halten. Öl, Kanadas wichtigstes Exportgut, kostet rund 90 bis 95 Dollar je Barrel, und auch das stützt die kanadische Währung. Große Banken sagen für den Verlauf des Jahres 2026 einen stärkeren kanadischen Dollar voraus. Falsch liegen wir, wenn Zinserhöhungen in den USA den US-Dollar nach oben treiben oder wenn Handelskonflikte Kanada schaden."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Canadian dollars on March 31, 2027 than on November 26, 2026.",
+     "why": "Canada's central bank raised its interest rate to 2.5 in 100 a year in late October, its first rise since 2023. Higher rates in Canada make the Canadian dollar more attractive to hold. Oil, Canada's main export, is near 90 to 95 dollars a barrel, which also helps the Canadian dollar, and big banks expect it to gain through 2026. We expect the US dollar to buy fewer Canadian dollars by the end of March. We are wrong if it buys as many or more, for example because US rate rises lift the US dollar or trade fights hurt Canada."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar estadounidense cierre el 31 de marzo de 2027 más bajo frente al dólar canadiense que al cierre del 26 de noviembre de 2026.",
+     "why": "A finales de octubre, el banco central de Canadá subió su tipo de interés hasta el 2,5 por 100 anual, algo que no hacía desde 2023. Con tipos más altos, resulta más atractivo tener dólares canadienses. El petróleo, la principal exportación de Canadá, está caro, entre 90 y 95 dólares por barril, y eso da fuerza a su moneda. Los grandes bancos también prevén que el dólar canadiense suba a lo largo de 2026. Nos equivocaremos si las subidas de tipos en Estados Unidos fortalecen al dólar estadounidense o si las disputas comerciales perjudican a Canadá."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar américain vaudra moins cher face au dollar canadien à la clôture du 31 mars 2027 qu'à celle du 26 novembre 2026.",
+     "why": "Fin octobre, la banque centrale du Canada a relevé son taux d'intérêt à 2,5 pour 100 par an, ce qu'elle n'avait pas fait depuis 2023. Des taux canadiens plus élevés rendent le dollar canadien plus intéressant à détenir. Le pétrole, principale exportation du Canada, se vend cher, entre 90 et 95 dollars le baril environ, ce qui soutient la monnaie canadienne. Les grandes banques prévoient une hausse du dollar canadien jusqu'à la fin de 2026. Nous nous trompons si une hausse des taux américains fait monter le dollar américain, ou si les conflits commerciaux pénalisent le Canada."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 il dollaro americano valga meno, rispetto al dollaro canadese, che alla chiusura del 26 novembre 2026.",
+     "why": "A fine ottobre la banca centrale del Canada ha alzato il tasso di interesse a 2,5 su 100 all'anno: un rialzo non si vedeva dal 2023. Tassi canadesi più alti rendono più conveniente tenere dollari canadesi. Il petrolio, la principale esportazione del Canada, è caro, tra 90 e 95 dollari al barile, e questo sostiene la moneta canadese. Anche le grandi banche prevedono un dollaro canadese più forte nel corso del 2026. Ci sbagliamo se negli Stati Uniti i tassi saliranno e rafforzeranno il dollaro americano, o se gli scontri commerciali danneggeranno il Canada."
+    },
+    "ja": {
+     "statement": "私たちは、米ドルがカナダドルに対して、2027年3月31日の終値で2026年11月26日の終値より安くなると予想しています。",
+     "why": "カナダの中央銀行は10月下旬に金利を引き上げ、年2.5%（100につき2.5）にしました。利上げは2023年以来です。カナダの金利が上がると、カナダドルを持つ魅力も高まります。カナダの主な輸出品である原油は、バレルあたり90〜95ドル近くと高く、これもカナダドルを押し上げる材料です。大手銀行も、2026年いっぱいはカナダドルが上がると予想しています。この予想が外れるとすれば、米国の金利の動きが米ドルを押し上げた場合や、貿易をめぐる争いがカナダに打撃を与えた場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse dollar op 31 maart 2027 lager staat tegenover de Canadese dollar dan bij het slot van 26 november 2026.",
+     "why": "De Canadese centrale bank verhoogde eind oktober de rente tot 2,5 dollar per jaar op elke 100 dollar; zo'n verhoging was er sinds 2023 niet meer geweest. Door die hogere rente wordt het aantrekkelijker om Canadese dollars aan te houden. Olie is het belangrijkste exportproduct van Canada, en de hoge olieprijs van zo'n 90 tot 95 dollar per vat steunt de Canadese munt. Grote banken voorspellen dat de Canadese dollar in de loop van 2026 sterker wordt. We zitten ernaast als de Amerikaanse rente stijgt en de Amerikaanse dollar daardoor sterker wordt, of als handelsconflicten Canada schade toebrengen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року долар США коштуватиме менше канадських доларів, ніж на закритті торгів 26 листопада 2026 року.",
+     "why": "Наприкінці жовтня центральний банк Канади підвищив ставку до 2,5 долара на рік із кожних 100 доларів позики, і це перше підвищення з 2023 року. Вищі ставки роблять канадський долар привабливішим для тих, хто тримає в ньому гроші. Нафта, головний експортний товар Канади, коштує близько 90–95 доларів за барель, і це теж підтримує канадський долар. Великі банки прогнозують, що протягом 2026 року він дорожчатиме. Ми помилимося, якщо ставки в США зростуть і зміцнять американський долар або якщо торговельні суперечки зашкодять Канаді."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，美元兑加元会低于2026年11月26日的收盘水平。",
+     "why": "加拿大央行在10月下旬加息，利率升到每100加元一年2.5加元，这是2023年以来的首次加息。利率上升，持有加元就更有吸引力。石油是加拿大最主要的出口商品，油价处在每桶90至95美元附近的高位，也在推高加元。大型银行预测，加元在2026年会一路走强。如果美国加息推高美元，或者贸易争端拖累加拿大，我们就看错了。"
+    }
+   }
+  }
+ },
+ "USDJPY|down|2026-12-31|grounded": {
+  "ledger": {
+   "en_hash": "1374326ea3d09209cd98d2cd609b7958b365a6f94308f749d6928bf28aa12864",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Dollar am 31. Dezember 2026 weniger Yen kostet als zum Handelsschluss am 26. November 2026.",
+     "why": "Am 26. November 2026 kostete ein Dollar etwa 159,15 Yen. Wir rechnen damit, dass der Yen stärker wird. Händler sehen eine Chance von etwa 80 zu 100, dass die Bank of Japan am 18. Dezember 2026 die Zinsen erhöht. Ratsmitglied Tamura hat sogar einen größeren Zinsschritt ins Gespräch gebracht. Nahe 160 Yen hat Japans Regierung in der Vergangenheit Yen gekauft, das lässt dem Dollar kaum Luft nach oben. Im Rückblick ist der Dollar zum Yen binnen eines Monats in 53 von 100 Fällen gestiegen. Weil nahe 160 Yen eine Obergrenze liegt und Japan die Zinsen wohl anhebt, erwarten wir diesmal trotzdem einen fallenden Dollar. Falsch liegen wir, wenn die Bank of Japan abwartet, wenn die Fed mehrere weitere Zinserhöhungen signalisiert oder wenn der Dollar über 160 Yen ausbricht."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on December 31, 2026 than on November 26, 2026, when it bought about 159.15 yen.",
+     "why": "We expect the yen to gain. Traders put the odds of a Bank of Japan rate rise on December 18 at about 80 in 100. Board member Tamura even raised the idea of a bigger step. Near 160 yen, Japan's government has bought yen before to prop it up, so the dollar has limited room to climb. Over a month, the dollar rose against the yen 53 in 100 times. With a ceiling near 160 and a likely rate rise in Japan, we think a fall is more likely than that. We are wrong if the Bank of Japan waits, or if the Fed signals several more rises and the dollar breaks above 160 yen."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar cierre el 31 de diciembre de 2026 más bajo frente al yen japonés que al cierre del 26 de noviembre de 2026.",
+     "why": "El 26 de noviembre de 2026, el dólar valía unos 159,15 yenes. Esperamos que el yen suba. Los operadores ven unas 80 posibilidades de cada 100 de que el Banco de Japón suba los tipos de interés el 18 de diciembre de 2026, y Tamura, miembro de su consejo, plantea una subida de mayor tamaño. El Gobierno japonés ya ha comprado yenes otras veces con el dólar cerca de los 160 yenes, y eso influye en el margen que le queda al dólar. En el pasado, el dólar ha subido frente al yen en 53 de cada 100 periodos de un mes. Aun así, con un techo cerca de 160 y una probable subida de tipos en Japón, creemos que esta vez bajará. Nos equivocaremos si el Banco de Japón decide esperar, si la Reserva Federal da señales de varias subidas de tipos más o si el dólar supera los 160 yenes."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar vaudra moins cher face au yen à la clôture du 31 décembre 2026 qu'à celle du 26 novembre 2026.",
+     "why": "Le 26 novembre 2026, le dollar valait environ 159,15 yens. Nous attendons une hausse du yen. Les opérateurs de marché estiment à environ 80 sur 100 les chances que la Banque du Japon relève son taux le 18 décembre. Tamura, qui siège au conseil de cette banque, envisage même une hausse plus forte. Par le passé, le gouvernement japonais a acheté des yens quand le dollar approchait 160 yens, ce qui limite la marge de progression du dollar. Sur un mois, le dollar est monté face au yen 53 fois sur 100. Mais avec ce plafond proche de 160 yens et une hausse probable des taux au Japon, nous pensons qu'il baissera cette fois, à rebours de cette tendance passée. Nous nous trompons si la Banque du Japon préfère attendre, si la banque centrale américaine, la Fed, annonce plusieurs autres hausses de taux ou si le dollar passe au-dessus de 160 yens."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 dicembre 2026 il dollaro valga meno, rispetto allo yen giapponese, che alla chiusura del 26 novembre 2026.",
+     "why": "Il 26 novembre 2026 un dollaro valeva circa 159,15 yen. Ci aspettiamo che lo yen si rafforzi. Per gli operatori ci sono circa 80 probabilità su 100 che la Banca del Giappone alzi i tassi il 18 dicembre 2026, e Tamura, membro del suo consiglio, pensa a un rialzo più ampio. In passato il governo giapponese ha comprato yen quando il dollaro era vicino a 160 yen, e questo conta per lo spazio che resta al dollaro. Nell'arco di un mese il dollaro è salito sullo yen 53 volte su 100. Questa volta, però, con un tetto vicino a 160 e un probabile rialzo dei tassi in Giappone, lo vediamo in discesa, al contrario di quanto indica il passato. Ci sbagliamo se la Banca del Giappone aspetterà, se la Fed, la banca centrale americana, segnalerà diversi altri rialzi dei tassi o se il dollaro supererà quota 160 yen."
+    },
+    "ja": {
+     "statement": "私たちは、ドルが円に対して、2026年12月31日の終値で2026年11月26日の終値より安くなる（円高・ドル安になる）と予想しています。",
+     "why": "2026年11月26日のドルの値段は約159.15円でした。私たちは、これから円が上がるとみています。市場では、日本銀行が2026年12月18日に利上げする確率は100のうち約80とみられています。日銀の田村審議委員は、利上げの幅を大きくする考えを示しています。日本政府が過去に160円近くで円を買ったことと、それを踏まえてドルにどれだけ上がる余地があるかも考えに入れました。過去の記録では、ひと月の間にドルが円に対して上がったのは100回のうち53回です。それでも今回は、160円近くに天井があり、日本の利上げも見込まれるため、過去の傾向とは逆にドルは下がりやすいとみています。この予想が外れるとすれば、日銀が利上げを見送った場合、FRB（米国の中央銀行）がこの先も何度か利上げすると示した場合、ドルが160円を超えて上がった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de dollar op 31 december 2026 lager staat tegenover de Japanse yen dan bij het slot van 26 november 2026.",
+     "why": "Op 26 november 2026 kostte een dollar ongeveer 159,15 yen. We verwachten dat de yen sterker wordt. Handelaren schatten de kans dat de Japanse centrale bank op 18 december de rente verhoogt op ongeveer 80 op 100. Bestuurslid Tamura van die bank denkt aan een grotere rentestap. De Japanse overheid kocht eerder yens toen de dollar in de buurt van 160 yen kwam, en dat bepaalt mee hoeveel ruimte de dollar nog heeft. In het verleden steeg de dollar over een maand in 53 van de 100 gevallen tegenover de yen. Toch denken we dat hij nu daalt, anders dan dat verleden aangeeft, omdat er rond 160 een plafond ligt en een renteverhoging in Japan waarschijnlijk is. We zitten ernaast als de Japanse centrale bank afwacht, als de Amerikaanse centrale bank (de Fed) laat doorschemeren dat er nog meerdere renteverhogingen komen, of als de dollar door de grens van 160 yen omhoog breekt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року долар США коштуватиме менше японських єн, ніж на закритті торгів 26 листопада 2026 року.",
+     "why": "26 листопада 2026 року долар коштував близько 159,15 єни. Ми очікуємо, що єна зміцниться. Трейдери оцінюють імовірність того, що Банк Японії підвищить ставку 18 грудня, приблизно у 80 зі 100. За ідеєю члена правління банку Тамури, крок може бути й більшим. Раніше уряд Японії вже купував єну, коли долар наближався до 160 єн, тож простору для зростання в долара небагато. У минулому долар за місяць дорожчав до єни у 53 випадках зі 100. Проте зараз, коли біля 160 єн є стеля, а ставка в Японії, ймовірно, зросте, ми вважаємо падіння долара ймовірнішим, ніж підказує минуле. Ми помилимося, якщо Банк Японії вирішить почекати, якщо ФРС дасть зрозуміти, що підвищить ставку ще кілька разів, або якщо долар підніметься вище 160 єн."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日，美元兑日元会低于2026年11月26日的水平。",
+     "why": "2026年11月26日，美元兑日元约为159.15。我们预计日元会走强。交易员认为，日本央行在2026年12月18日加息的可能性约为80%。日本央行审议委员田村还提出，加息的幅度可以更大。日本政府过去曾在美元接近160日元时买入日元，这关系到美元还剩多少上涨空间。从过去的记录看，以月为期，美元兑日元在100次里有53次上涨。不过，美元在160日元附近面临上限，日本又很可能加息，所以我们的判断与过去的记录相反，认为美元会下跌。如果日本央行按兵不动，或者美联储暗示还会多次加息，或者美元向上突破160日元，我们就可能看错。"
+    }
+   }
+  }
+ },
+ "UST5Y / ZF|up|2027-03-31|grounded": {
+  "ledger": {
+   "en_hash": "14328df23ddd15fc4ecd3acaf16359ae048229cb986453d86e8f4f9375bfda5c",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Zins, den der US-Staat für 5-jährige Kredite zahlt, am 31. März 2027 höher liegt als zum Handelsschluss am 25. November 2026.",
+     "why": "Die Preise in den USA sind nach dem Inflationsmaß PCE im Oktober binnen eines Jahres gestiegen: Was 100 Dollar gekostet hatte, kostete 3,8 Dollar mehr. Händler sind sich fast sicher, dass die US-Notenbank Fed ihren Leitzins im Dezember anhebt. Fed-Gouverneur Waller hat über einen größeren Zinsschritt gesprochen. Manche Fachleute sehen den Leitzins Mitte 2027 bei rund 4,5 Dollar im Jahr je 100 Dollar, gegenüber 3,75 bis 4 Dollar. Der 5-Jahres-Zins folgt meist der Richtung, in die der Leitzins steuert. Im Rückblick ist er binnen eines Quartals in 52 von 100 Fällen gestiegen. Wir rechnen für 2027 mit weiteren Erhöhungen des Leitzinses, die auch den 5-Jahres-Zins nach oben ziehen. Falsch liegen wir, wenn KI-Aktien fallen, wenn Arbeitsplätze verloren gehen oder wenn die Fed ihre Zinserhöhungen bis Anfang 2027 beendet."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 5 years will be higher on March 31, 2027 than at the close on November 25, 2026.",
+     "why": "One yearly inflation measure the Fed watches (called PCE) hit 3.8 in 100 in October. Traders are almost certain the Fed will raise its key rate in December. Fed governor Waller has talked about a bigger step, and some forecasters expect the key rate near 4.5 in 100 per year by mid-2027, up from 3.75 to 4. The 5-year rate tends to follow where the key rate is heading. Over a quarter, it has risen 52 in 100 times. We expect more rate rises in 2027 to push it up. We are wrong if the AI stock crash or job losses force the Fed to stop raising rates by early 2027."
+    },
+    "es": {
+     "statement": "Esperamos que el interés que paga el Gobierno de Estados Unidos por endeudarse a 5 años esté el 31 de marzo de 2027 por encima de su nivel al cierre del 25 de noviembre de 2026.",
+     "why": "La inflación anual de Estados Unidos, medida por el índice PCE, subió en octubre hasta el 3,8 por 100. Los operadores dan casi por segura una subida del tipo de interés oficial de la Reserva Federal en diciembre, y Waller, miembro de su junta de gobernadores, ha hablado de una subida de mayor tamaño. Algunos expertos sitúan el tipo oficial cerca del 4,5 por 100 anual a mediados de 2027, por encima del nivel de entre 3,75 y 4. El interés a 5 años suele seguir el rumbo que se espera para el tipo oficial. En el pasado, ha subido en 52 de cada 100 trimestres. Esperamos nuevas subidas del tipo oficial en 2027, que empujarían al alza el interés a 5 años. Nos equivocaremos si caen las acciones de inteligencia artificial, si se pierde empleo o si la Reserva Federal deja de mover los tipos a comienzos de 2027."
+    },
+    "fr": {
+     "statement": "Nous pensons que le taux auquel l'État américain emprunte à 5 ans sera plus élevé à la clôture du 31 mars 2027 qu'à celle du 25 novembre 2026.",
+     "why": "En octobre, l'inflation américaine sur un an, mesurée par l'indice PCE, est montée à 3,8 pour 100. Les opérateurs de marché sont presque certains que la banque centrale américaine, la Fed, relèvera son taux directeur en décembre. Waller, qui siège parmi les gouverneurs de la Fed, a évoqué une hausse plus forte. Certains prévisionnistes voient le taux directeur monter près de 4,5 pour 100 par an à la mi-2027, contre 3,75 à 4 pour 100. Le taux à 5 ans a tendance à suivre la direction que prend le taux directeur. Sur un trimestre, il a monté 52 fois sur 100. Nous attendons d'autres hausses du taux directeur en 2027, qui pousseraient le taux à 5 ans vers le haut. Nous nous trompons si les actions liées à l'IA chutent, si le nombre d'emplois recule ou si la Fed cesse de relever ses taux d'ici le début de 2027."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 marzo 2027 l'interesse che gli Stati Uniti pagano per prendere denaro in prestito a 5 anni sia più alto rispetto alla chiusura del 25 novembre 2026.",
+     "why": "A ottobre l'inflazione annua americana misurata dall'indice PCE è salita a 3,8 su 100. Gli operatori sono quasi certi che a dicembre la Fed, la banca centrale americana, alzerà il tasso di riferimento, e Waller, uno dei suoi governatori, ha parlato di un rialzo più ampio. Per metà 2027 alcuni esperti prevedono un tasso di riferimento vicino a 4,5 su 100 all'anno, più alto della fascia tra 3,75 e 4. Il tasso a 5 anni tende a seguire la direzione del tasso di riferimento. Nell'arco di un trimestre è salito 52 volte su 100. Ci aspettiamo altri rialzi della Fed nel 2027, che spingeranno in alto anche il tasso a 5 anni. Ci sbagliamo se le azioni legate all'intelligenza artificiale scenderanno, se i posti di lavoro diminuiranno o se la Fed fermerà i rialzi entro l'inizio del 2027."
+    },
+    "ja": {
+     "statement": "私たちは、米国政府が5年間お金を借りるときの金利（米5年国債利回り）が、2027年3月31日の終値で2026年11月25日の終値より高くなると予想しています。",
+     "why": "米国の10月の物価は、個人消費支出（PCE）の物価指数で見ると、前の年より3.8%上がりました。市場では、FRB（米国の中央銀行）が12月に政策金利を引き上げるのはほぼ確実とみられています。FRBのウォラー理事は、利上げの幅を大きくすることに触れています。政策金利は現在の年3.75〜4%から、2027年の半ばには年4.5%近くまで上がるとみる専門家もいます。5年の金利は、政策金利が向かう先に沿って動く傾向があります。過去の記録では、数か月の間に5年の金利が上がったのは100回のうち52回です。2027年にも利上げが続き、5年の金利を押し上げるとみています。この予想が外れるとすれば、AI関連の株が下がった場合、働く人の数が減った場合、FRBが2027年のはじめまでに利上げを止めた場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de rente die de Amerikaanse overheid betaalt om voor 5 jaar geld te lenen, op 31 maart 2027 hoger staat dan bij het slot van 25 november 2026.",
+     "why": "Het leven in de VS werd in oktober duurder: volgens de PCE-inflatie kwam er in een jaar 3,8 dollar bij op elke 100 dollar. Handelaren zijn er bijna zeker van dat de Amerikaanse centrale bank (de Fed) in december de rente verhoogt. Fed-bestuurder Waller heeft het over een grotere rentestap. Sommige voorspellers zien de beleidsrente medio 2027 uitkomen op bijna 4,5 dollar per jaar op elke 100 dollar, hoger dan de huidige 3,75 tot 4 dollar. De rente voor 5 jaar volgt meestal de richting waarin de beleidsrente gaat. In het verleden steeg ze over een kwartaal in 52 van de 100 gevallen. We verwachten in 2027 nog meer renteverhogingen, die ook de rente voor 5 jaar omhoog duwen. We zitten ernaast als AI-aandelen dalen, als het aantal banen afneemt of als de Fed begin 2027 al stopt met het aanpassen van de rente."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року ставка, під яку уряд США позичає гроші на 5 років, буде вищою, ніж на закритті торгів 25 листопада 2026 року.",
+     "why": "У жовтні ціни в США, за показником інфляції PCE, були вищими, ніж рік тому: те, що коштувало 100 доларів, подорожчало на 3,8 долара. Трейдери майже впевнені, що в грудні ФРС підвищить ключову ставку. Член Ради керівників ФРС Воллер говорить про більший крок. Дехто з аналітиків очікує, що в середині 2027 року ключова ставка буде близько 4,5 % річних, тоді як зараз вона становить від 3,75 до 4 %. Ставка на 5 років зазвичай рухається туди, куди прямує ключова. У минулому вона за квартал зростала у 52 випадках зі 100. Ми очікуємо, що у 2027 році ФРС підвищуватиме ставку й далі, і це підштовхне вгору ставку на 5 років. Ми помилимося, якщо акції компаній, пов’язаних зі штучним інтелектом, упадуть, якщо робочих місць поменшає або якщо до початку 2027 року ФРС припинить підвищення."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月31日，美国政府借5年期资金的利率会高于2026年11月25日的收盘水平。",
+     "why": "按PCE物价指数计算，10月美国物价比一年前上涨，原来花100美元的东西，现在要多花3.8美元。交易员几乎认定美联储会在12月加息。美联储理事沃勒还谈到，加息的幅度可以更大。一些预测者认为，到2027年年中，关键利率会升到每100美元一年近4.5美元，高于3.75至4美元的水平。5年期利率往往跟着关键利率的走向变动。从过去的记录看，以一个季度为期，5年期利率100次里有52次上升。我们预计，2027年美联储还会继续加息，从而推高5年期利率。如果人工智能股票下跌，或者就业岗位减少，或者美联储在2027年初之前停止加息，我们就看错了。"
+    }
+   }
+  }
+ },
+ "VIX|down|2026-12-04|news": {
+  "ledger": {
+   "en_hash": "902e8ffc3b44934956a42585a28a18469b1a375d0748906b6cd705f2e099ee4b",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der VIX, das Angstbarometer der Börse, am 4. Dezember 2026 niedriger schließt als am 25. November 2026.",
+     "why": "Die US-Aktien haben sich am 25. November 2026 wieder erholt, nachdem es im Tagesverlauf einen Ausschlag von mehr als 3 Punkten je 100 Punkte gegeben hatte. Zum Börsenschluss waren sie fast unverändert. Am 26. November 2026 ging es an Europas Börsen aufwärts. Die Nachrichten zu den Zöllen klingen weniger scharf als zuvor. Rund um Feiertage schwanken die Kurse zudem meist weniger. Falsch liegen wir, wenn der Ausverkauf bei KI-Chipaktien von Neuem beginnt und die Kurse drückt oder wenn Daten zu Arbeitsmarkt und Inflation die Angst vor einem Zinsschritt der Fed verstärken."
+    },
+    "en": {
+     "statement": "The stock market's fear gauge (VIX) will be lower on December 4, 2026 than at its November 25, 2026 close.",
+     "why": "On November 25 US stocks wiped out most of a drop of more than 3 in 100 and closed nearly flat. On November 26 European markets rallied on milder tariff news, and holiday trading tends to be calm. We expect fear to keep easing over the next week. We are wrong if the gauge closes on December 4 at or above its November 25 close, for example because the AI chip sell-off restarts or jobs and inflation data push fears of a Fed (US central bank) rate rise higher."
+    },
+    "es": {
+     "statement": "Esperamos que el VIX, el llamado índice del miedo de la bolsa, cierre el 4 de diciembre de 2026 por debajo de su cierre del 25 de noviembre de 2026.",
+     "why": "El 25 de noviembre de 2026, la bolsa de Estados Unidos repuntó después de haberse movido más de un 3 por 100 durante la sesión, y terminó el día casi sin cambios. Las bolsas europeas subieron el 26 de noviembre de 2026. Las noticias sobre los aranceles tienen un tono más suave que antes. Además, en época de fiestas la bolsa suele tener menos sobresaltos. Nos equivocaremos si vuelven las ventas y caen de nuevo las empresas de chips para inteligencia artificial, o si los datos de empleo e inflación aumentan el temor a un movimiento de tipos de la Reserva Federal."
+    },
+    "fr": {
+     "statement": "Nous pensons que le VIX, l'indice de la peur en Bourse, sera plus bas à la clôture du 4 décembre 2026 qu'à celle du 25 novembre 2026.",
+     "why": "Le 25 novembre, les actions américaines se sont redressées après avoir perdu plus de 3 pour 100 en cours de séance, et elles ont fini la journée presque inchangées. Les marchés européens ont monté le 26 novembre. Le ton des nouvelles sur les droits de douane s'est adouci. En période de fêtes, les marchés bougent d'habitude moins. Nous nous trompons si les valeurs des puces pour l'IA se remettent à chuter, ou si les chiffres de l'emploi et de l'inflation renforcent la crainte d'une hausse des taux de la banque centrale américaine, la Fed."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 4 dicembre 2026 il VIX, l'indice della paura in Borsa, sia più basso rispetto alla chiusura del 25 novembre 2026.",
+     "why": "Il 25 novembre 2026 le azioni americane sono risalite dopo un movimento di oltre 3 punti su 100 durante la giornata, e hanno chiuso quasi invariate. Il 26 novembre 2026 i mercati europei sono saliti. I toni delle notizie sui dazi sono meno duri di quelli precedenti. Nei giorni di festa, poi, le oscillazioni dei mercati sono di solito più ridotte. Ci sbagliamo se ripartiranno le vendite sui produttori di chip per l'intelligenza artificiale, facendone scendere le azioni, o se i dati su lavoro e inflazione faranno crescere i timori di una mossa della Fed, la banca centrale americana, sui tassi."
+    },
+    "ja": {
+     "statement": "私たちは、株式市場の不安の大きさを示す「恐怖指数」（VIX）が、2026年12月4日の終値で2026年11月25日の終値より低くなると予想しています。",
+     "why": "2026年11月25日の米国株は、取引時間中に100につき3を超える大きな値動きがありましたが、その後は上向きました。終値は前日とほぼ変わりませんでした。2026年11月26日には欧州の株式市場も上がりました。関税をめぐるニュースの調子は、以前より穏やかになっています。また、祝日の時期の取引では、相場の揺れはふだん小さくなります。この予想が外れるとすれば、AI向け半導体株の売りが再び始まって株価が下がった場合や、雇用や物価の統計を受けてFRB（米国の中央銀行）の利上げへの不安が強まった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de angstmeter van de beurs (de VIX) op 4 december 2026 lager staat dan bij het slot van 25 november 2026.",
+     "why": "Amerikaanse aandelen krabbelden op 25 november op, nadat de koersen eerder die dag met meer dan 3 punten op elke 100 waren bewogen. Aan het slot stonden ze vrijwel gelijk. De Europese beurzen gingen op 26 november omhoog. Het nieuws over invoerheffingen klinkt minder dreigend dan eerst. Rond feestdagen schommelen de beurzen meestal minder. We zitten ernaast als de aandelen van AI-chipmakers opnieuw onderuitgaan, of als cijfers over banen en inflatie de angst voor een rentestap van de Amerikaanse centrale bank (de Fed) aanwakkeren."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 4 грудня 2026 року «індекс страху» VIX буде нижчим, ніж на закритті торгів 25 листопада 2026 року.",
+     "why": "25 листопада акції США протягом дня втрачали понад 3 пункти з кожних 100, але потім відновилися й закрилися майже без змін. 26 листопада європейські ринки зросли. Новини про мита звучать м’якше, ніж раніше. У святкові дні коливання на ринку зазвичай менші. Ми помилимося, якщо акції виробників чипів для ШІ знову почнуть падати або якщо дані про зайнятість та інфляцію посилять страх, що ФРС підвищить ставку."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月4日，美国股市的恐慌指数（VIX）会低于2026年11月25日的收盘水平。",
+     "why": "2026年11月25日，美股盘中波动一度很大，每100点的变动超过3点，随后股市回升，收盘时几乎持平。2026年11月26日，欧洲股市上涨。关税消息的语气也比之前缓和。节日期间交易时，市场的波动通常较小。如果人工智能芯片股再次遭到抛售而下跌，或者就业和通胀数据加重了人们对美联储调整利率的担忧，我们就看错了。"
+    }
+   }
+  }
+ },
+ "VIX|down|2027-01-08|grounded": {
+  "ledger": {
+   "en_hash": "aa4c939d4d52e91ebe20cf0455e6a3a001c98b9ebd0b78e1f8f375bcc5fc574a",
+   "texts": {
+    "en": {
+     "statement": "The stock market's fear gauge (VIX) will close lower on January 8, 2027 than it did on November 25, 2026.",
+     "why": "The fear gauge measures how big a swing traders expect in US stocks. It jumped after the AI sell-off pushed the S&P 500 more than 10 in 100 below its record, which is what a correction means. Over a span this long, the gauge has fallen 54 in 100 times (it rose 46 in 100 over a month). It usually drops back after a spike, and on November 25 stocks recovered from a 1,000-point fall in the Dow to finish positive. Two things are already expected: the Fed (the US central bank) raising rates on December 9 and the Bank of Japan raising rates on December 18. When nothing is left to surprise, fear tends to ease. We are wrong if AI stocks or Middle East attacks bring a fresh wave of selling."
+    }
+   }
+  }
+ },
+ "XLE|down|2027-01-29|grounded": {
+  "ledger": {
+   "en_hash": "8370029c2b8b166de95616ab741e2d3bb0ae440aa8a11822bb8d961c394ce3fa",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Energiekonzerne am 29. Januar 2027 niedriger stehen als zum Börsenschluss am 25. November 2026.",
+     "why": "US-Öl der Sorte WTI kostete am 25. November 2026 rund 83 Dollar, deutlich weniger als im Oktober, als der Preis über 100 Dollar lag. Laut Prognosen gibt es mehr Öl, als gebraucht wird. Das Ölbündnis OPEC+ dürfte seine Fördermenge unverändert lassen. Die Gewinne der Energiekonzerne hängen am Ölpreis. Dazu fällt der Aktienmarkt insgesamt und zieht die Energiewerte mit nach unten, während die Zinsen steigen. Im Rückblick haben Energieaktien binnen eines Quartals in 59 von 100 Fällen zugelegt. Wir rechnen diesmal jedoch mit schwächeren Ölpreisen. Falsch liegen wir, wenn die Lieferungen aus der Golfregion tatsächlich einbrechen oder wenn der Ölpreis über 100 Dollar steigt."
+    },
+    "en": {
+     "statement": "US energy company stocks (the XLE fund) will be lower on January 29, 2027 than at their close on November 25, 2026.",
+     "why": "US oil (WTI) was near 83 dollars on November 25, well below its October highs above 100 dollars. Forecasts call for more oil supply than demand, and OPEC+ is expected to keep pumping at current levels. Energy company profits follow the oil price. A wider stock sell-off driven by rising rates adds more pressure. Over a quarter, energy stocks have risen 59 in 100 times. We expect weaker oil prices to beat that. We are wrong if Gulf supply is cut off for real and oil climbs back above 100 dollars."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones de las empresas energéticas de Estados Unidos cierren el 29 de enero de 2027 por debajo de su cierre del 25 de noviembre de 2026.",
+     "why": "El petróleo estadounidense (WTI) rondaba los 83 dólares el 25 de noviembre de 2026, por debajo de los más de 100 dólares de octubre. Se prevé que haya más oferta de petróleo que demanda. También cuenta cuánto bombeará la OPEP+ en comparación con los niveles actuales. Los beneficios de las energéticas están ligados al precio del petróleo. La bolsa en general está bajando y arrastra a estas acciones, mientras los tipos de interés van al alza. En el pasado, las acciones energéticas han subido en 59 de cada 100 trimestres. Aun así, esperamos un petróleo más débil. Nos equivocaremos si se corta de verdad el suministro del Golfo y cae la oferta, o si el petróleo vuelve a superar los 100 dólares."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions des compagnies américaines de l'énergie seront plus basses à la clôture du 29 janvier 2027 qu'à celle du 25 novembre 2026.",
+     "why": "Le pétrole américain, le WTI, valait près de 83 dollars le 25 novembre, en baisse par rapport à octobre, où il dépassait 100 dollars. L'offre de pétrole devrait être supérieure à la demande. L'OPEP+ devrait maintenir sa production à son niveau actuel. Les bénéfices des compagnies de l'énergie dépendent du prix du pétrole. Le recul de l'ensemble de la Bourse pèse aussi sur leurs actions, et les taux d'intérêt montent. Sur un trimestre, les actions de l'énergie ont monté 59 fois sur 100. Mais nous nous attendons à un pétrole faible. Nous nous trompons si la production du Golfe est réellement coupée, ou si le pétrole repasse au-dessus de 100 dollars."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 29 gennaio 2027 le azioni delle società energetiche americane siano più basse rispetto alla chiusura del 25 novembre 2026.",
+     "why": "Il 25 novembre 2026 il petrolio americano (WTI) era vicino a 83 dollari, in calo rispetto a ottobre, quando superava i 100 dollari. Si prevede un'offerta di petrolio superiore alla domanda, mentre l'OPEC+, il gruppo dei grandi Paesi produttori, dovrebbe mantenere la produzione ai livelli attuali. Gli utili delle società energetiche sono legati al prezzo del petrolio. Inoltre la Borsa nel suo insieme scende e trascina giù anche i titoli dell'energia, mentre i tassi di interesse salgono. Nell'arco di un trimestre queste azioni sono salite 59 volte su 100, ma questa volta ci aspettiamo un petrolio debole. Ci sbagliamo se le forniture del Golfo diminuiranno per un vero blocco o se il petrolio tornerà sopra i 100 dollari."
+    },
+    "ja": {
+     "statement": "私たちは、米国のエネルギー会社の株が、2027年1月29日の終値で2026年11月25日の終値より安くなると予想しています。",
+     "why": "米国の原油（WTI）の価格は、2026年11月25日に83ドル近くとなり、100ドルを超えていた10月の水準から下がりました。原油の供給は需要を上回ると予測されています。産油国の集まりであるOPECプラスの生産量が、今の水準と比べてどうなるかという見通しも考えに入れました。エネルギー会社の利益は、原油の価格と結びついています。株式市場全体も下がっていて、エネルギー株の重しになっています。金利は上がる方向です。過去の記録では、数か月の間にエネルギー株が上がったのは100回のうち59回です。それでも、原油価格は弱い動きになるとみています。この予想が外れるとすれば、ペルシャ湾岸からの供給が本当に途絶えた場合や、原油価格が100ドルを上回った場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat aandelen van Amerikaanse energiebedrijven op 29 januari 2027 lager staan dan bij het slot van 25 november 2026.",
+     "why": "Amerikaanse olie (WTI) kostte op 25 november bijna 83 dollar per vat, minder dan in oktober, toen de prijs boven 100 dollar lag. Volgens de voorspellingen is er meer aanbod van olie dan vraag. We verwachten dat de olielanden van OPEC+ evenveel blijven oppompen als nu. De winst van energiebedrijven hangt samen met de olieprijs. De beurs als geheel daalt en trekt energieaandelen mee omlaag. De rente stijgt. In het verleden stegen energieaandelen over een kwartaal in 59 van de 100 gevallen. Toch gaan we uit van een daling, want we verwachten dat de olieprijs zwak blijft. We zitten ernaast als de aanvoer uit de Golf echt wegvalt, of als de olieprijs boven 100 dollar uitkomt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 29 січня 2027 року акції американських енергетичних компаній коштуватимуть менше, ніж на закритті торгів 25 листопада 2026 року.",
+     "why": "25 листопада американська нафта WTI коштувала близько 83 доларів за барель, тоді як у жовтні її ціна перевищувала 100 доларів. За прогнозами, пропозиція нафти буде більшою за попит. Очікується, що ОПЕК+ видобуватиме стільки ж, скільки й зараз. Прибутки енергетичних компаній залежать від ціни нафти. Увесь фондовий ринок падає і тисне на енергетичні акції, а відсоткові ставки зростають. У минулому ці акції за квартал дорожчали у 59 випадках зі 100. Проте ми очікуємо, що ціни на нафту будуть слабкими. Ми помилимося, якщо постачання з Перської затоки справді скоротиться або якщо нафта знову коштуватиме понад 100 доларів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月29日，美国能源公司的股票会低于2026年11月25日的收盘水平。",
+     "why": "2026年11月25日，美国原油（WTI）价格在83美元附近，低于10月时100美元以上的水平。据预测，石油供应会多于需求。预计欧佩克+的产量会与目前水平相当。能源公司的利润与油价紧密相连。整个股市下跌，也给能源股带来压力。利率正在上升。从过去的记录看，以一个季度为期，能源股100次里有59次上涨。不过我们预计油价会走弱。如果海湾地区的供应真的被切断而减少，或者油价升到100美元以上，我们就看错了。"
+    }
+   }
+  }
+ },
+ "XLU|up|2027-02-26|news": {
+  "ledger": {
+   "en_hash": "ac9674c1c1c6067ba676db02a1505b29d080ffe6ac23a9a3018f71e2ef0e5a39",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Versorger, also der Strom- und Wasserunternehmen, am 26. Februar 2027 höher stehen als zum Börsenschluss am 27. November 2026.",
+     "why": "Die Gewinne der Versorger bleiben in der Regel stabil, auch wenn die Wirtschaft an Schwung verliert. Schwächeln Technologieaktien, schichten Anleger verstärkt in Versorger um, und derzeit fallen die Technologiewerte. Rechenzentren brauchen immer mehr Strom. Außerdem sind die Zinsen, die der US-Staat für 10-jährige Kredite zahlt, in dieser Woche gesunken. Falsch liegen wir, wenn die Zinsen nach einem Zinsschritt der US-Notenbank Fed steigen oder wenn sich das Tempo beim KI-Ausbau ändert und deshalb weniger Strombedarf erwartet wird."
+    },
+    "en": {
+     "statement": "US power and water company stocks (XLU fund) will close higher on February 26, 2027 than on November 27, 2026.",
+     "why": "Utilities sell power and water, so their earnings stay steady even when the economy slows. Investors often move into them when tech shares fall, as they are doing now. Electricity demand from data centers keeps growing, and US 10-year borrowing costs fell this week. We expect the fund to gain by late February. We are wrong if it closes at or below its November 27 level, for example because borrowing costs jump after the Fed (the US central bank) raises rates, or because fears of slower AI building cut expected power demand."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones de las empresas estadounidenses de electricidad y agua cierren el 26 de febrero de 2027 por encima de su cierre del 27 de noviembre de 2026.",
+     "why": "Tenemos en cuenta la estabilidad de los beneficios de estas empresas cuando la economía se frena. Los inversores suelen comprar más acciones de este tipo cuando las tecnológicas flojean, y ahora las tecnológicas están bajando. La demanda de electricidad de los centros de datos va en aumento. Además, el interés que paga Estados Unidos por endeudarse a 10 años ha bajado esta semana. Nos equivocaremos si los costes de financiación suben tras un movimiento de tipos de la Reserva Federal, o si cambia el ritmo de construcción para la inteligencia artificial y se espera una menor demanda de electricidad."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions des compagnies américaines d'électricité et d'eau seront plus hautes à la clôture du 26 février 2027 qu'à celle du 27 novembre 2026.",
+     "why": "Les bénéfices de ces entreprises restent réguliers quand l'économie ralentit. Les investisseurs se tournent davantage vers elles lorsque les valeurs technologiques faiblissent, et celles-ci baissent en ce moment. Les centres de données consomment de plus en plus d'électricité. Le taux auquel l'État américain emprunte à 10 ans a reculé cette semaine. Nous nous trompons si les taux d'emprunt remontent après une décision de la banque centrale américaine, la Fed, ou si un ralentissement des chantiers liés à l'IA fait baisser la demande d'électricité attendue."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 26 febbraio 2027 le azioni delle società americane di elettricità e acqua siano più alte rispetto alla chiusura del 27 novembre 2026.",
+     "why": "Gli utili di queste società restano stabili quando l'economia rallenta. Quando i titoli tecnologici si indeboliscono, gli investitori comprano di più le azioni di elettricità e acqua, e in questo momento i titoli tecnologici stanno scendendo. Cresce anche la domanda di elettricità dei centri dati. Questa settimana, inoltre, è sceso l'interesse che gli Stati Uniti pagano per prendere denaro in prestito a 10 anni. Ci sbagliamo se il costo dei prestiti salirà dopo una mossa della Fed, la banca centrale americana, sui tassi, o se cambierà il ritmo delle costruzioni per l'intelligenza artificiale e la domanda di energia attesa diminuirà."
+    },
+    "ja": {
+     "statement": "私たちは、米国の電力・水道会社の株が、2027年2月26日の終値で2026年11月27日の終値より高くなると予想しています。",
+     "why": "まず注目したのは、景気が鈍ったときの電力・水道会社の利益の安定ぶりです。ハイテク株が弱くなると、投資家がこうした会社の株に移る動きが増えます。そのハイテク株は今、下がっています。データセンターが使う電力の需要は増えています。米国政府が10年間お金を借りるときの金利も、今週は下がりました。この予想が外れるとすれば、FRB（米国の中央銀行）が金利を動かしたあとに借り入れの金利が上がった場合や、AI関連施設の建設ペースが変わって電力需要の見通しが下がった場合です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat aandelen van Amerikaanse stroom- en waterbedrijven op 26 februari 2027 hoger staan dan bij het slot van 27 november 2026.",
+     "why": "De winsten van stroom- en waterbedrijven blijven stabiel als de economie afkoelt. Beleggers stappen vaker over naar deze aandelen als techaandelen zwakker worden, en techaandelen dalen op dit moment. Datacenters hebben steeds meer stroom nodig. De rente die de Amerikaanse overheid betaalt om voor 10 jaar geld te lenen, is deze week gedaald. We zitten ernaast als lenen duurder wordt na een rentebesluit van de Amerikaanse centrale bank (de Fed), of als het tempo waarin AI wordt uitgebouwd verandert en er daardoor minder vraag naar stroom wordt verwacht."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 26 лютого 2027 року акції американських компаній, які постачають електроенергію та воду, коштуватимуть більше, ніж на закритті торгів 27 листопада 2026 року.",
+     "why": "Прибутки таких компаній лишаються стабільними, навіть коли економіка сповільнюється. Коли технологічні акції слабшають, інвестори охочіше купують акції комунальних компаній, а зараз технологічні акції саме дешевшають. Центри обробки даних споживають дедалі більше електроенергії. Ставка, під яку уряд США позичає гроші на 10 років, цього тижня знизилася. Ми помилимося, якщо після рішення ФРС щодо ставки позики подорожчають або якщо будівництво для ШІ сповільниться й очікуваний попит на електроенергію зменшиться."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月26日，美国公用事业股（电力和供水公司的股票）会高于2026年11月27日的收盘水平。",
+     "why": "经济放缓时，公用事业公司的盈利比较稳定。科技股走弱时，投资者会更多地买入公用事业股，而眼下科技股正在下跌。数据中心的用电需求在增长。本周，美国政府借10年期资金的利率有所下降。如果美联储调整利率后借钱的成本上升，或者人工智能建设的节奏变化，让预期用电需求下降，我们就看错了。"
+    }
+   }
+  }
+ }
+}
