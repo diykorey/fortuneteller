@@ -1118,9 +1118,9 @@ No native speaker read the eight.
 ### Row 4d, the reviews (2026-12-14)
 
 **In plain words:** the 20 reviews written when guesses were graded ("Looking back: …" on the
-stats sub-page) are now in all nine languages, and the evening draft writes each new one after
-the day's guesses. The one run took 20 calls and 3.2 minutes and held none back; only Chinese
-needed a rewrite. The nine readers named the same market, grade and verdict on the reasoning as
+stats sub-page) are now in all nine languages, and the evening draft is set to write each new one
+after the day's guesses, which its first evening with a new review will show. The one run took 20 calls and 3.2 minutes and held none back; only Chinese
+needed a rewrite, fewer rounds than the expected "most languages". The nine readers named the same market, grade and verdict on the reasoning as
 the English reader on all 20 reviews in every language. The evening bar waits for the first draft
 after the merge that writes a new review. No native speaker read the eight.
 
@@ -1129,9 +1129,10 @@ after the merge that writes a new review. No native speaker read the eight.
 | Calls, at most 36 | Met: 20 | `uv run fortuneteller languages --reviews --save data/logs/4d`; [evidence](languages-step4d.txt) section 1 |
 | Minutes, under 30 | Met: 3.2 | same |
 | The tests (planted faults, English changed, hash test) | Pass: 56 | `uv run pytest tests/test_languages.py`; evidence section 3 |
-| Readers: at most 1 review a language different | Met: 0 in every language, 20 of 20 shown in each language, none in English | `uv run python scripts/write_catalogs.py reviewreaders OUT en fr de it es nl zh-Hans ja uk`; evidence section 2 |
-| The first evening with a new review, end to end | To come: recorded from its log within 7 evenings of the merge | evidence section 4 |
+| Readers: at most 1 review a language different | Met: 0 in every language: each prints "20 of 20 as the English" and lists no differing review; 20 shown in each language, none in English | `uv run python scripts/write_catalogs.py reviewreaders OUT en fr de it es nl zh-Hans ja uk`, OUT a folder for the answers, one call a language; evidence section 2 |
+| The first evening with a new review, end to end | To come: the unit's status 0, `reviews.json` committed before 18:00 New York, its run within 36 calls, read from its log within 7 evenings of the merge | evidence section 4 |
 | Expected: about 2 held, at most 4 | Met, better: 0 | evidence section 1 |
-| Rounds, recorded | One: Chinese | evidence section 1 |
+| Rounds, recorded; expected in most languages | One, Chinese: fewer than expected | the run's calls as listed from `data/logs/4d/reviews.calls.json`; evidence section 1 |
 
-- 29 calls: 20 for the run, 9 for the readers.
+- 29 calls: 20 for the run (its printed line) and 9 for the readers (one per language, by
+  `reviewreaders`).
