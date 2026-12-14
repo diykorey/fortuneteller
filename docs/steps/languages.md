@@ -498,6 +498,11 @@ faults of the code that day found, its own verdicts left as measured:
   at most one a language over both evenings, expected to miss, as 4a's every language but German
   rewrote on both days.
 
+*Amended 2026-12-14, after row 4b's results, by the owner:* 4b's two evenings, 2026-12-12 and
+2026-12-13, stand as measured. Their calls and rounds, whose output was not kept, are recorded as
+not measured and are not judged again on later evenings; the evening logs of step 101 keep them
+from 4c on.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -853,3 +858,50 @@ speaker read the eight.
   check`).
 - **The Chinese reader's one miss:** the card's last sentences say a fall is somewhat more likely
   than the base rate, read as a low confidence (evidence section 4, the saved card).
+
+### Row 4b, the evening job (2026-12-14)
+
+**In plain words:** the evening job now writes the day's guesses in the eight other languages and
+puts the file in the front page's pull request. On its first two evenings, 2026-12-12 and
+2026-12-13, the file was committed at most 10.3 and 11.5 minutes after the guesses merged, at
+14:36 and 14:34 New York, before the 18:00 bar, and the page published those files. The job's
+start and status were read for the second evening only, the next morning. It held back more
+guesses than expected: 3 of 59 and 4 of 68, 7 in all against at most one. The nine readers
+missed on both evenings, and the second evening's miss is a gap in the check. Four English cards
+of 2026-12-13 say "our confidence is low"; all eight languages' readers found no confidence in
+their translations, so a reader in another language is not told the guess is unsure. Part 2
+passes a text whose confidence reads as none, by the rule as written, so nothing held them. On
+2026-12-12 the German of two natural gas guesses says "fest" (firmly), and the Chinese reader
+read one XLE guess as medium against low. The calls, the rounds and each held text's reason
+cannot be judged: the job's output on these two evenings was not kept, as the logs in
+`data/logs/` began a day later (step 101). No native speaker read the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| The two evenings | 2026-12-12 (59 guesses) and 2026-12-13 (68), the first two after 4b's merge (#654, 2026-12-12 10:26Z), both over 12 | `gh pr view 654 --json mergedAt`; `held.py`, evidence section 3; [evidence](languages-step4b.txt) section 1 |
+| End to end, 2026-12-12 | **Missed:** `systemctl --user show` was not read that evening, and the next morning shows only the latest run, so the 14:00 start and status 0 are not shown. The file was committed in the front pull request [#660](https://github.com/diykorey/fortuneteller/pull/660) at 14:36 New York, and the published page holds it | `git log -- docs/predicts/langs/2026-12-12.json`; `gh api repos/diykorey/fortuneteller/pages/builds/latest`; evidence section 2 |
+| End to end, 2026-12-13 | Met, the unit read the next morning (12:00 EET), before the next run, not that evening: start 14:00:42 New York, status 0; the file committed in [#670](https://github.com/diykorey/fortuneteller/pull/670) at 14:34 New York, and the published page holds it | `systemctl --user show fortuneteller-draft.service -p ExecMainStartTimestamp,ExecMainExitTimestamp,ExecMainStatus`; same; evidence section 2 |
+| Minutes, under 30 | Met: at most 10.3 and 11.5, from the guesses' merge (#659 at 19:26:02Z, #668 at 19:22:42Z) to the file's commit (19:36:18Z, 19:34:09Z) | `gh pr view N --json mergedAt`; `git log`; evidence section 2 |
+| File committed before 18:00 New York | Met: 14:36 and 14:34 | same |
+| Calls, at most 36 an evening | **Not measured:** the call log went to the unit's output, not kept | evidence section 4 |
+| Part 1, the planted tests and the hash test | Pass: 41 passed, the hash test over both evenings' files | `uv run pytest tests/test_languages.py`; evidence section 6 |
+| The nine readers | **Missed on both evenings.** 2026-12-12: German 57 of 59 (the two UNG guesses ending 2027-03-31, read "high" against none), Chinese 58 of 59 (XLE ending 2027-09-24, medium against low), the other six 59. 2026-12-13: all eight 64 of 68, the same four cards (gold ending 2027-02-26 and 2027-04-30, coffee ending 2027-01-22, XLE ending 2027-04-16), each read with no confidence against the English's low | `uv run python scripts/write_catalogs.py guessreaders OUT DAY <lang>…`; evidence section 5 |
+| Expected: at most one guess held back over the two | **Missed:** 7. 2026-12-12: GBPUSD in all eight, NKY and XLE in Japanese; 2026-12-13: BTC and SPY / ES in all eight, ETH and EURUSD in Japanese. Their reasons are not known | `python -I held.py docs/predicts/langs/<day>.json`, its source in evidence section 3 |
+| Expected: the round bar missed | **Not measured:** as the calls | evidence section 4 |
+
+- **Expected outcome:** missed. End to end is shown for 2026-12-13 only; the minutes and the 18:00
+  bar held on both; the guesses held back did not; the calls and rounds were not measured.
+- **The dropped confidence:** the writers' sheet carries it (its `hedge`, from the ledger's
+  `confidence`), and part 2 passes a text whose reader finds `none` or the sheet's
+  (`guess_form_bad`), as the amendment before 4a's code set it. Each of the four English cards
+  states it in one sentence, in the `langs/` file as in the ledger (evidence section 5, all four
+  quoted). That all eight translations leave it out rests on the eight readers' `none`; the French
+  is quoted. Changing the rule, so that a text must state the sheet's confidence where the sheet
+  has one, is a change to part 2 made after seeing these results. It needs its own dated amendment
+  before 4c.
+- **The German "fest":** the English of both UNG guesses states no confidence. The 2026-12-11
+  amendment's rule that a text stating a confidence fails where the sheet has none was set for 4c's
+  rows; part 2's German reader passed both texts that evening, and with the output lost its form
+  cannot be read.
+- **Not measured, by the owner's choice:** see the amendment of 2026-12-14 after these results.
+- 18 calls for the nine readers (`scripts/write_catalogs.py guessreaders`), nine an evening.
