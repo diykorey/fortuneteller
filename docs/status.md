@@ -261,8 +261,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   part 2 passes), the calls and rounds not measured (the output was not kept). The confidence
   rule changed 2026-12-14: the writers had been told to state none; a translation now states the
   confidence its English states, and part 2 holds it to that. Judged on the first full evening
-  after it merges. 4c, the past guesses, in progress: its amendment (the four written days redone,
-  the reviews moved to a new 4d, the chips shown last). Next: 4d, the reviews.
+  after it merges. 4c, the past guesses, done 2026-12-14: all 395 guesses of 21 days written, the language chips
+  shown; within the calls and minutes, 35 guesses held (at most 30 expected), the readers missed in
+  Chinese by one card. Next: 4d, the reviews.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
