@@ -1,0 +1,446 @@
+{
+ "BRN|down|2027-01-15|grounded": {
+  "ledger": {
+   "en_hash": "62bd260d47dd57d7e1e5cee73a58691d5ac2a5ce7f36dd15151b9db51d3734cc",
+   "texts": {
+    "en": {
+     "statement": "The price of Brent oil will be lower on January 15, 2027 than at its close on December 8, 2026, when it was near 90 dollars a barrel.",
+     "why": "We expect Brent oil to keep sliding over the next five weeks. Over a month, Brent rose 55 times in 100 in the past. On December 8 it fell below 90 dollars for its fourth straight daily loss. OPEC+, the group of big oil-exporting countries, is keeping its output targets unchanged into 2027. The world energy agency (the IEA) expects more oil to be pumped than used. US output is at a record, near 14 million barrels a day. On the other side, Gulf exports are still held back by the conflict near the Strait of Hormuz, a narrow sea lane that much Gulf oil passes through. We are wrong if Brent closes above its December 8 level on January 15. That could happen if shipping through Hormuz gets worse or if Gulf supply is cut again."
+    }
+   }
+  }
+ },
+ "BRN|down|2027-02-12|oil": {
+  "ledger": {
+   "en_hash": "3a6e7e9a20a2a1335cf7bcfc9c070791019c8cd7418c9d97483ec28313089aa6",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Ölpreis am 12. Februar 2027 niedriger liegt als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Das Verhältnis von Angebot und Nachfrage spricht unserer Einschätzung nach für sinkende Ölpreise. Die Fördergrenzen der OPEC+ gelten bis ins Jahr 2027 hinein. Saudi Aramco hat seinen Januar-Preis für Käufer in Asien so weit gesenkt wie seit Jahrzehnten nicht, ein Zeichen dafür, dass die Verkäufer um Kunden konkurrieren. Ein Fass der Ölsorte Brent kostete am 5. November 2026 noch rund 98 Dollar, heute sind es etwa 90 Dollar. In der Vergangenheit fiel der Brent-Preis über etwa ein Quartal in 46 von 100 Fällen. Für unsere Einschätzung muss er nur um weitere 2 Dollar oder so nachgeben. Dass wir gegen die Erfahrungswerte setzen, liegt an den Nachrichten über das Überangebot. Falsch liegen wir, wenn Minenangriffe auf Tanker zur Sperrung der Straße von Hormus führen oder die OPEC+ neue Förderbeschlüsse fasst und Brent am Ende über 88 Dollar steht."
+    },
+    "en": {
+     "statement": "On 2027-02-12, the price of Brent oil will close below 88 dollars a barrel, about 2 dollars below where it traded on 2026-12-08.",
+     "why": "We expect oil to keep sliding as supply outruns demand. OPEC+, the group of big oil-exporting countries, is keeping its current output limits into 2027. Saudi Aramco also cut its January price for Asian buyers to the lowest in decades, a sign that sellers are fighting for buyers. Brent fell from about 98 dollars on 2026-11-05 to about 90 dollars today. Over a span of about one quarter, Brent has fallen only 46 in 100 times, and this guess also asks for a drop of about 2 more dollars. The surplus news is our reason to bet against those odds. We are proven wrong if the mine attacks on tankers in the Strait of Hormuz turn into a real shutdown of shipping, or if OPEC+ announces new cuts and Brent ends above 88 dollars."
+    },
+    "es": {
+     "statement": "Creemos que el precio del petróleo estará más bajo al cierre del 12 de febrero de 2027 que al cierre del 8 de diciembre de 2026.",
+     "why": "Esperamos que el petróleo baje, porque hay más oferta que demanda. Los límites de producción de la OPEP+, que se extienden a 2027, no nos inclinan ni al alza ni a la baja. Saudi Aramco ha rebajado su precio de enero para los compradores asiáticos hasta un nivel que no se veía desde hace décadas, señal de que los vendedores compiten entre sí. El Brent ya ha caído desde unos 98 dólares el 5 de noviembre de 2026 hasta unos 90 dólares ahora. En el pasado, el Brent bajó a lo largo de un trimestre, más o menos, 46 de cada 100 veces. Para que acertemos, basta con que caiga unos 2 dólares más. Las noticias sobre el exceso de petróleo no son una señal añadida, sino el motivo por el que apostamos en contra de lo que sugiere el historial. Nos habremos equivocado si los ataques con minas a petroleros llevan al cierre del estrecho de Ormuz, o si la OPEP+ toma nuevas decisiones de producción que hagan subir el precio, y el Brent termina por encima de los 88 dólares."
+    },
+    "fr": {
+     "statement": "Nous pensons que le pétrole (Brent) vaudra moins cher le 12 février 2027 qu'à la clôture du 8 décembre 2026.",
+     "why": "Vu l'équilibre entre l'offre et la demande, nous nous attendons à une baisse des prix du pétrole. Les limites de production de l'OPEP+ se prolongent en 2027. Saudi Aramco a abaissé son prix de janvier pour les acheteurs asiatiques à un niveau qu'on n'avait pas vu depuis des décennies, signe que les vendeurs se font concurrence. Le Brent est déjà passé d'environ 98 dollars le 5 novembre 2026 à environ 90 dollars aujourd'hui. Par le passé, il a baissé 46 fois sur 100 sur une période d'environ un trimestre. Notre pari ne demande plus qu'un recul d'environ 2 dollars. Ce sont les nouvelles sur l'excédent de pétrole qui nous amènent à parier contre les statistiques du passé. Nous aurons tort si des attaques à la mine contre des pétroliers entraînent la fermeture du détroit d'Ormuz, ou si de nouvelles décisions de l'OPEP+ sur la production font monter les prix, et que le Brent termine au-dessus de 88 dollars."
+    },
+    "it": {
+     "statement": "Secondo noi, il 12 febbraio 2027 il prezzo del petrolio sarà più basso rispetto alla chiusura dell'8 dicembre 2026.",
+     "why": "Visto l'equilibrio tra domanda e offerta, ci aspettiamo che il petrolio scenda. I limiti alla produzione decisi dall'OPEC+, che proseguono nel 2027, per noi non spingono né in su né in giù. Saudi Aramco ha abbassato il prezzo di gennaio per i clienti asiatici a un livello che non si vedeva da decenni: un segno di concorrenza tra venditori, che spinge al ribasso. Il Brent è già sceso da circa 98 dollari il 5 novembre 2026 a circa 90 dollari oggi. In passato, nell'arco di circa un trimestre, il Brent è calato 46 volte su 100. Alla nostra ipotesi basta un ulteriore calo di circa 2 dollari. Le notizie sull'eccesso di petrolio sono il motivo per cui andiamo contro le probabilità del passato, ma non le contiamo come una spinta a parte in una direzione o nell'altra. Ci sbagliamo se attacchi con mine alle petroliere portano alla chiusura dello Stretto di Hormuz, o se nuove decisioni dell'OPEC+ sulla produzione fanno salire i prezzi, e il Brent finisce sopra 88 dollari."
+    },
+    "ja": {
+     "statement": "私たちは、原油価格(ブレント原油)が2026年12月8日の約90ドルから下がり、2027年2月12日の終値は88ドルを下回ると予想しています。",
+     "why": "需要と供給のバランスから見て、原油価格は下がっていくと私たちは予想しています。OPECプラスの生産制限は2027年に入っても続きますが、これは上げ下げどちらの材料とも見ていません。サウジアラムコは、アジア向けの1月の販売価格を、長い年月にわたって見られなかった水準まで引き下げました。売り手どうしが競い合っていることの表れです。ブレント原油は、2026年11月5日の約98ドルから、今日は約90ドルまで下がっています。過去の数か月単位の値動きでも、ブレント原油は100回中46回の割合で値下がりしました。私たちの予想どおりになるには、あと約2ドルの値下がりが必要です。過去の確率に逆らって予想する理由は供給過剰のニュースですが、これは判断の根拠を示すもので、それ自体は値動きの方向を表しません。タンカーへの機雷攻撃でホルムズ海峡が封鎖されたり、OPECプラスが生産量について新たな決定をしたりして、ブレント原油が88ドルより高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de olieprijs op 12 februari 2027 lager staat dan bij het slot van 8 december 2026.",
+     "why": "Gezien de verhouding tussen vraag en aanbod verwachten we dat olie goedkoper wordt. De productiebeperkingen van OPEC+, die doorlopen tot in 2027, geven voor ons geen duidelijke richting. Saudi Aramco verlaagde zijn januariprijs voor Aziatische kopers tot een niveau dat in decennia niet is voorgekomen, een teken dat verkopers elkaar beconcurreren. Brentolie daalde al van ongeveer 98 dollar op 5 november 2026 naar ongeveer 90 dollar nu. In het verleden daalde de Brentprijs over ongeveer een kwartaal in 46 van de 100 gevallen. Voor onze verwachting moet er nog ongeveer 2 dollar van de prijs af. Het nieuws over het overschot is voor ons de reden om tegen de kansen uit het verleden in te gaan; op zichzelf geeft het geen richting aan. We zitten ernaast als aanvallen met mijnen op tankers leiden tot een afsluiting van de Straat van Hormuz, of als OPEC+ nieuwe productiebesluiten neemt, en Brent daardoor boven de 88 dollar eindigt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 12 лютого 2027 року нафта коштуватиме дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "Нафти на ринку більше, ніж потрібно покупцям, тому ми очікуємо, що вона дешевшатиме. Обмеження видобутку, встановлені ОПЕК+, діятимуть і у 2027 році, але самі по собі вони напрямку ціні не задають. Saudi Aramco знизила січневу ціну для азійських покупців до рівня, якого не було десятиліттями, а це ознака того, що продавці змагаються за клієнтів. Нафта Brent уже подешевшала приблизно з 98 доларів 5 листопада 2026 року до близько 90 доларів нині. У минулому приблизно за квартал Brent дешевшала у 46 випадках зі 100. Щоб наша думка справдилася, ціні досить опуститися ще приблизно на 2 долари. Історична статистика не на нашому боці, і йти проти неї нас спонукають саме новини про надлишок нафти. Ми помилимося, якщо через підриви танкерів на мінах перекриють Ормузьку протоку або ОПЕК+ ухвалить нові рішення про скорочення видобутку, і Brent у підсумку коштуватиме більше ніж 88 доларів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月12日收盘时，布伦特原油价格会低于2026年12月8日的收盘水平。",
+     "why": "从供需对比来看，我们预计油价会往下走。欧佩克+的限产安排会延续到2027年，这一点我们看作中性，不偏向涨也不偏向跌。沙特阿美下调了1月份卖给亚洲买家的油价，降到很多年未见的低位，说明卖家之间正在抢生意。布伦特原油已经从2026年11月5日的约98美元跌到目前的约90美元。过去，布伦特原油也常在大约一个季度里下跌，每100次中有46次是跌的。按我们的猜测，油价还要再跌约2美元。我们没有照着过去的概率下判断，理由是供应过剩的消息；这里只是交代理由，不另算涨跌信号。如果油轮遭水雷袭击，导致霍尔木兹海峡关闭，或者欧佩克+作出新的产量决定，推高油价，使布伦特原油最后收在88美元以上，就说明我们猜错了。"
+    }
+   }
+  }
+ },
+ "ITA|down|2026-12-18|news": {
+  "front": {
+   "en_hash": "c8eff05c5e13ca3de6062c860b76a150037d844d60cb1e7e4b466f999cc77919",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: US-Rüstungsaktien werden am 18. Dezember 2026 tiefer notieren als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Aus Fonds, die in Rüstungsaktien investieren, fließt so schnell Geld ab, dass das Tempo als historisch gilt. Dahinter steht die Angst der Anleger vor sinkenden Ausgaben des Pentagons, falls die Demokraten in Washington an Macht gewinnen. Anhaltende Abflüsse lassen die Kurse in der Regel über Tage oder Wochen sinken. Selbst während des Iran-Kriegs früher im Jahr 2026 gaben Rüstungsaktien nach. Für die nächsten 8 Handelstage erwarten wir weitere Verkäufe. Wir irren uns, wenn die Anleger kein Geld mehr abziehen oder ein größerer Angriff mit Beteiligung des Iran die Lage ändert und der Fonds ITA höher schließt als am 8. Dezember."
+    },
+    "en": {
+     "statement": "US defence company stocks (ITA fund) will close lower on December 18, 2026 than on December 8, 2026.",
+     "why": "Investors are pulling money out of defence stock funds at a historic pace. They fear that Democrats gaining power in Washington will mean less Pentagon spending. When money keeps flowing out, it tends to keep pressing prices down for days or weeks. Earlier in 2026, defence stocks also fell despite the Iran war. We expect the selling to continue over the next eight trading days. This guess is wrong if the withdrawals stop, or if a major attack involving Iran sends investors back into defence stocks and ITA closes above its December 8 level."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las empresas de defensa de Estados Unidos estarán más bajas al cierre del 18 de diciembre de 2026 que al cierre del 8 de diciembre de 2026.",
+     "why": "Los inversores están sacando dinero de los fondos de acciones de defensa a un ritmo histórico. Temen que el gasto del Pentágono baje si los demócratas ganan poder en Washington. Cuando las salidas de dinero continúan, lo habitual es que empujen los precios a la baja durante días o semanas. Las acciones de defensa ya cayeron antes en 2026, durante la guerra de Irán. Esperamos que los inversores sigan retirándose en las próximas 8 jornadas bursátiles, lo que también empuja a la baja. Nos habremos equivocado si las retiradas se frenan o se produce un ataque grave relacionado con Irán, y ITA, el fondo que seguimos, cierra por encima de su nivel del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions américaines de la défense (ITA) seront plus bas le 18 décembre 2026 qu'à la clôture du 8 décembre 2026.",
+     "why": "Les investisseurs retirent leur argent des fonds d'actions de la défense à un rythme historique. Ils craignent une baisse des dépenses du Pentagone si les démocrates gagnent du pouvoir à Washington. Quand de tels retraits se poursuivent, ils font d'ordinaire baisser les cours pendant des jours ou des semaines. Plus tôt en 2026, pendant la guerre en Iran, les actions de la défense avaient déjà reculé. Nous nous attendons à ce que les investisseurs restent vendeurs au cours des 8 prochaines séances de Bourse. Nous aurons tort si les retraits s'arrêtent ou si une attaque majeure impliquant l'Iran fait monter ces actions, et qu'ITA clôture au-dessus de son niveau du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 18 dicembre 2026 le azioni americane della difesa siano più basse rispetto alla chiusura dell'8 dicembre 2026.",
+     "why": "Dai fondi che investono in azioni della difesa il denaro sta uscendo a un ritmo storico: è una spinta al ribasso. Gli investitori temono inoltre tagli alla spesa del Pentagono se i Democratici vanno al potere a Washington. Quando le uscite dai fondi proseguono, in genere i prezzi calano per giorni o settimane. Già in precedenza nel 2026, durante la guerra in Iran, i titoli della difesa erano scesi. Pensiamo che anche nelle prossime 8 sedute di Borsa prevarranno le vendite. Ci sbagliamo se il denaro torna verso questi fondi, o se un attacco di grande portata che coinvolge l'Iran spinge in alto i titoli, e alla fine la chiusura supera il livello dell'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、米国の防衛関連株(ITA)の2026年12月18日の終値が、2026年12月8日の終値より低くなると予想しています。",
+     "why": "防衛関連株のファンドからは、歴史的なペースで投資家の資金が流出しています。米国の政治で民主党が力を増せば国防総省の支出が減る、という不安も投資家の間にあります。資金の流出が続くと、数日から数週間にわたって価格が下がるのが普通です。防衛関連株は、2026年のイラン戦争の最中にも下がりました。今後8営業日も、投資家の動きは売りに傾くと私たちは見ています。ただし、資金の流出が流入に転じたり、イランが関わる大きな攻撃が起きたりして、ITAが2026年12月8日の水準より高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de aandelen van Amerikaanse defensiebedrijven op 18 december 2026 lager staan dan bij het slot van 8 december 2026.",
+     "why": "Beleggers halen in een historisch hoog tempo geld weg uit fondsen met defensieaandelen. Ze zijn bang dat het Pentagon minder te besteden krijgt als de Democraten in Washington meer macht krijgen. Als er dagen of weken achtereen geld uit zulke fondsen stroomt, drukt dat meestal de koersen. Eerder in 2026, tijdens de oorlog met Iran, daalden defensieaandelen ook al. We verwachten dat beleggers de koersen ook de komende 8 handelsdagen omlaag drukken. We zitten ernaast als de uitstroom van geld omslaat of als er een grote aanval komt waarbij Iran betrokken is, en de aandelen daardoor hoger sluiten dan op 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 18 грудня 2026 року акції оборонних компаній США коштуватимуть дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "Інвестори виводять гроші з фондів оборонних акцій історично рекордними темпами. Вони побоюються, що видатки Пентагону скоротяться, якщо у Вашингтоні до влади прийдуть демократи. Коли відплив грошей із фондів триває, він зазвичай тисне на ціни вниз протягом днів або й тижнів. Раніше у 2026 році, під час війни з Іраном, оборонні акції теж дешевшали. Ми очікуємо, що протягом наступних 8 торгових днів інвестори й далі продаватимуть ці акції. Ми помилимося, якщо відплив грошей припиниться або станеться велика атака, пов'язана з Іраном, і ці акції закриються вище, ніж 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国国防股（ITA）在2026年12月18日收盘时，会低于2026年12月8日的收盘水平。",
+     "why": "资金正以历史罕见的速度流出国防股基金。投资者担心，如果民主党在华盛顿掌权，美国国防部会削减开支。资金不断流出时，价格通常会在几天到几周内受压走低。2026年早些时候，在伊朗战争期间，国防股同样下跌。我们预计，接下来的8个交易日里，投资者会继续卖出。如果撤资停止或资金回流，或者发生牵涉伊朗的重大袭击，使ITA收在2026年12月8日的水平之上，就说明我们猜错了。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "c8eff05c5e13ca3de6062c860b76a150037d844d60cb1e7e4b466f999cc77919",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Rüstungskonzerne am 18. Dezember 2026 niedriger stehen als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Anleger ziehen in historischem Tempo Geld aus Fonds mit Rüstungsaktien ab. Viele befürchten, dass das Pentagon weniger ausgibt, wenn die Demokraten in Washington an Macht gewinnen. Halten solche Abflüsse an, drücken sie die Kurse üblicherweise über Tage oder Wochen. Schon früher im Jahr 2026, während des Iran-Kriegs, sind Rüstungsaktien gefallen. Wir rechnen damit, dass die Anleger auch in den nächsten 8 Handelstagen weiter verkaufen. Falsch liegen wir, wenn die Abflüsse nachlassen oder es zu einem größeren Angriff mit Beteiligung des Iran kommt und der Fonds ITA über seinem Stand vom 8. Dezember schließt."
+    },
+    "en": {
+     "statement": "US defence company stocks (ITA fund) will close lower on December 18, 2026 than on December 8, 2026.",
+     "why": "Investors are pulling money out of defence stock funds at a historic pace. They fear that Democrats gaining power in Washington will mean less Pentagon spending. When money keeps flowing out, it tends to keep pressing prices down for days or weeks. Earlier in 2026, defence stocks also fell despite the Iran war. We expect the selling to continue over the next eight trading days. This guess is wrong if the withdrawals stop, or if a major attack involving Iran sends investors back into defence stocks and ITA closes above its December 8 level."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las empresas de defensa de Estados Unidos estarán más bajas al cierre del 18 de diciembre de 2026 que al cierre del 8 de diciembre de 2026.",
+     "why": "Los inversores están sacando dinero de los fondos de acciones de defensa a un ritmo histórico. Temen que el gasto del Pentágono baje si los demócratas ganan poder en Washington. Cuando las salidas de dinero continúan, lo habitual es que empujen los precios a la baja durante días o semanas. Las acciones de defensa ya cayeron antes en 2026, durante la guerra de Irán. Esperamos que los inversores sigan retirándose en las próximas 8 jornadas bursátiles, lo que también empuja a la baja. Nos habremos equivocado si las retiradas se frenan o se produce un ataque grave relacionado con Irán, y ITA, el fondo que seguimos, cierra por encima de su nivel del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions américaines de la défense (ITA) seront plus bas le 18 décembre 2026 qu'à la clôture du 8 décembre 2026.",
+     "why": "Les investisseurs retirent leur argent des fonds d'actions de la défense à un rythme historique. Ils craignent une baisse des dépenses du Pentagone si les démocrates gagnent du pouvoir à Washington. Quand de tels retraits se poursuivent, ils font d'ordinaire baisser les cours pendant des jours ou des semaines. Plus tôt en 2026, pendant la guerre en Iran, les actions de la défense avaient déjà reculé. Nous nous attendons à ce que les investisseurs restent vendeurs au cours des 8 prochaines séances de Bourse. Nous aurons tort si les retraits s'arrêtent ou si une attaque majeure impliquant l'Iran fait monter ces actions, et qu'ITA clôture au-dessus de son niveau du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Secondo noi, il 18 dicembre 2026 le azioni delle aziende americane della difesa varranno meno che alla chiusura dell'8 dicembre 2026.",
+     "why": "Gli investitori stanno ritirando denaro dai fondi azionari della difesa a un ritmo storico, e questo spinge verso il basso. Pesa anche il timore che la spesa del Pentagono diminuisca se i Democratici conquistano il potere a Washington. Di solito, quando i ritiri dai fondi continuano, i prezzi scendono nel giro di giorni o settimane. I titoli della difesa erano già calati nel corso del 2026, durante la guerra in Iran. Per le prossime 8 sedute di Borsa ci aspettiamo investitori ancora orientati a vendere. Ci sbagliamo se i ritiri si invertono o se un grave attacco che coinvolge l'Iran fa risalire questi titoli, e la chiusura finale è sopra il livello dell'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、米国の防衛関連株(ITA)の2026年12月18日の終値が、2026年12月8日の終値より低くなると予想しています。",
+     "why": "防衛関連株のファンドからは、歴史的なペースで投資家の資金が流出しています。米国の政治で民主党が力を増せば国防総省の支出が減る、という不安も投資家の間にあります。資金の流出が続くと、数日から数週間にわたって価格が下がるのが普通です。防衛関連株は、2026年のイラン戦争の最中にも下がりました。今後8営業日も、投資家の動きは売りに傾くと私たちは見ています。ただし、資金の流出が流入に転じたり、イランが関わる大きな攻撃が起きたりして、ITAが2026年12月8日の水準より高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de aandelen van Amerikaanse defensiebedrijven op 18 december 2026 lager staan dan bij het slot van 8 december 2026.",
+     "why": "Beleggers halen in een historisch hoog tempo geld weg uit fondsen met defensieaandelen. Ze zijn bang dat het Pentagon minder te besteden krijgt als de Democraten in Washington meer macht krijgen. Als er dagen of weken achtereen geld uit zulke fondsen stroomt, drukt dat meestal de koersen. Eerder in 2026, tijdens de oorlog met Iran, daalden defensieaandelen ook al. We verwachten dat beleggers de koersen ook de komende 8 handelsdagen omlaag drukken. We zitten ernaast als de uitstroom van geld omslaat of als er een grote aanval komt waarbij Iran betrokken is, en de aandelen daardoor hoger sluiten dan op 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 18 грудня 2026 року акції оборонних компаній США коштуватимуть дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "Інвестори виводять гроші з фондів оборонних акцій історично рекордними темпами. Вони побоюються, що видатки Пентагону скоротяться, якщо у Вашингтоні до влади прийдуть демократи. Коли відплив грошей із фондів триває, він зазвичай тисне на ціни вниз протягом днів або й тижнів. Раніше у 2026 році, під час війни з Іраном, оборонні акції теж дешевшали. Ми очікуємо, що протягом наступних 8 торгових днів інвестори й далі продаватимуть ці акції. Ми помилимося, якщо відплив грошей припиниться або станеться велика атака, пов'язана з Іраном, і ці акції закриються вище, ніж 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月18日收盘时，美国国防股（ITA）会低于2026年12月8日的收盘水平。",
+     "why": "投资者正以历史罕见的速度从国防股基金中撤出资金。他们担心，如果民主党在华盛顿掌权，美国国防部的开支会减少。资金持续流出，通常会在几天到几周内把价格往下压。2026年早些时候，在伊朗战争期间，国防股也是下跌的。我们预计，在接下来的8个交易日里，投资者还会继续卖出。如果撤资停止或资金回流，或者发生牵涉伊朗的重大袭击，使ITA收在2026年12月8日的水平之上，就说明我们猜错了。"
+    }
+   }
+  }
+ },
+ "KC|down|2027-02-12|news": {
+  "front": {
+   "en_hash": "8ecfef830a6eaf3779e7df9224d9e7d89a0049b4ee76b1be8b2b3af27889deb7",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Arabica-Kaffee wird am 12. Februar 2027 weniger kosten als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Die Arabica-Vorräte in den Lagerhäusern der Börse sind gestiegen, von rund 186.000 Sack Mitte November, einem 27-Jahres-Tief, auf etwa 336.000 Sack, ein 4,5-Monats-Hoch. Für die Ernte im nächsten Jahr zählt außerdem, wie der Regen der vergangenen Woche in Brasiliens wichtigstem Arabica-Gebiet im Vergleich zum üblichen Maß ausfiel; für sich genommen gibt uns das keine Richtung vor. Vorräte und Wetter in den Anbaugebieten sprechen nach üblichem Muster für sinkende Kaffeepreise. Wir irren uns, wenn die Vorräte wieder schrumpfen oder es in Brasilien länger trocken bleibt und Kaffee am Ende teurer ist als zum Schluss am 8. Dezember."
+    },
+    "en": {
+     "statement": "Arabica coffee (front month) will be cheaper on February 12, 2027 than at its December 8, 2026 close.",
+     "why": "Arabica coffee stored in exchange warehouses has climbed from a 27-year low of about 186,000 bags in mid-November to a 4.5-month high of about 336,000 bags. Rain in Brazil's main arabica region was about normal last week, which helps next year's crop. More coffee in storage and good growing weather usually push prices down. We expect arabica to be cheaper by mid-February. This guess is wrong if warehouse stocks start falling again or a dry spell in Brazil threatens the crop and prices end above the December 8 close."
+    },
+    "es": {
+     "statement": "Creemos que el precio del café arábica estará más bajo al cierre del 12 de febrero de 2027 que al cierre del 8 de diciembre de 2026.",
+     "why": "El café arábica guardado en los almacenes de la bolsa ha aumentado: a mediados de noviembre estaba en su mínimo de 27 años, con unos 186.000 sacos, y ha subido hasta un máximo de 4,5 meses, con unos 336.000 sacos. También miramos cuánto llovió la semana pasada en la principal región productora de arábica de Brasil en comparación con lo normal, y qué supone eso para la cosecha del próximo año, pero este dato no nos inclina ni al alza ni a la baja. Las existencias y el tiempo en las zonas de cultivo suelen influir en el precio del café, y creemos que su efecto será a la baja. Nos habremos equivocado si las existencias de los almacenes vuelven a caer o llega un periodo seco a Brasil, y el precio termina por encima del cierre del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que le café arabica vaudra moins cher le 12 février 2027 qu'à la clôture du 8 décembre 2026.",
+     "why": "Les stocks d'arabica dans les entrepôts de la Bourse ont remonté : tombés à la mi-novembre à environ 186 000 sacs, leur plus bas niveau depuis 27 ans, ils atteignent maintenant environ 336 000 sacs, un plus haut de 4,5 mois. Nous regardons aussi les pluies de la semaine dernière dans la principale région brésilienne d'arabica, par rapport à la normale, et ce qu'elles annoncent pour la récolte de l'an prochain ; ce point n'indique à lui seul ni hausse ni baisse. Le niveau des stocks et la météo des cultures influencent d'habitude le prix du café et, selon nous, ils le poussent ici vers le bas. Nous aurons tort si les stocks des entrepôts se remettent à baisser ou si une période de sécheresse touche le Brésil, et que les prix terminent au-dessus de la clôture du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 12 febbraio 2027 il caffè arabica costi meno che alla chiusura dell'8 dicembre 2026.",
+     "why": "Le scorte di arabica nei magazzini della Borsa merci stanno crescendo: a metà novembre erano al minimo da 27 anni, con circa 186.000 sacchi, poi sono aumentate fino a circa 336.000 sacchi, il livello più alto da 4,5 mesi. Abbiamo guardato anche alle piogge della scorsa settimana nella principale area dell'arabica in Brasile, rispetto al normale, e a ciò che significano per il raccolto del prossimo anno: il quadro resta neutro. In genere, con scorte e meteo di questo tipo, il prezzo del caffè tende a scendere. Ci saremo sbagliati se le scorte nei magazzini diminuiranno di nuovo o se il Brasile attraverserà una fase di siccità, e il prezzo finirà più in alto della chiusura dell'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、コーヒー(アラビカ種の期近先物)の価格が下がり、2027年2月12日の終値は2026年12月8日の終値を下回ると予想しています。",
+     "why": "取引所の倉庫に保管されているアラビカ種の量は、大きく増加しました。27年ぶりの低水準だった2026年11月中旬の約186,000袋から増え続け、4.5か月ぶりの高水準となる約336,000袋に達しています。ブラジルの主なアラビカ産地の先週の雨量を平年と比べ、来年の収穫にとっての意味も考えましたが、ここからは上げ下げどちらの方向も読み取っていません。在庫の水準と生育期の天候は、通常の働き方からすると、コーヒー価格を下げる要因です。倉庫の在庫の動きが変わったり、ブラジルで雨の少ない時期があったりして、価格が2026年12月8日の終値より高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de prijs van arabicakoffie op 12 februari 2027 lager staat dan bij het slot van 8 december 2026.",
+     "why": "De voorraad arabica in de pakhuizen van de koffiebeurs is gegroeid: van ongeveer 186.000 zakken medio november, het laagste peil in 27 jaar, naar ongeveer 336.000 zakken, het hoogste peil in 4,5 maand. We kijken ook naar de regen die vorige week in het belangrijkste arabicagebied van Brazilië viel, vergeleken met normaal, en naar wat die betekent voor de oogst van volgend jaar; op zichzelf geeft dat geen duidelijke richting. Voorraden en groeiweer zoals nu drukken de koffieprijs doorgaans. We zitten ernaast als de voorraden in de pakhuizen weer slinken of als het in Brazilië een tijd droog blijft, en de prijs daardoor hoger eindigt dan bij het slot van 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 12 лютого 2027 року кава арабіка коштуватиме дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "Запаси арабіки на біржових складах зросли: у середині листопада вони були найменшими за 27 років, близько 186 тисяч мішків, а тепер сягнули найвищого рівня за 4,5 місяця, близько 336 тисяч мішків. Ми також зважаємо на те, скільки дощів випало минулого тижня в головному регіоні вирощування арабіки в Бразилії порівняно з нормою і що це означає для врожаю наступного року, але чіткого напрямку цей чинник не дає. Коли запаси на складах ростуть, а погода сприяє врожаю, кава зазвичай дешевшає. Ми помилимося, якщо запаси на складах знову скоротяться або в Бразилії настане посуха, і ціна в підсумку буде вищою, ніж на закритті торгів 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，阿拉比卡咖啡期货价格在2027年2月12日收盘时，会低于2026年12月8日的收盘水平。",
+     "why": "交易所仓库里存放的阿拉比卡咖啡豆越来越多：2026年11月中旬只有约18.6万袋，为27年来最低，之后库存上升到约33.6万袋，为4.5个月来最高。上周巴西阿拉比卡主产区的雨量与常年的对比，以及它对明年收成的意义，我们都看作中性。库存水平和产区天气通常会影响咖啡价格，这次的影响是让价格下跌。如果仓库库存转为减少，或者巴西出现干旱，推动价格上涨，最后高于2026年12月8日的收盘水平，就说明我们猜错了。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "8ecfef830a6eaf3779e7df9224d9e7d89a0049b4ee76b1be8b2b3af27889deb7",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis für Arabica-Kaffee am 12. Februar 2027 niedriger liegt als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "In den Lagerhäusern der Börse liegt wieder mehr Arabica: Mitte November waren es nur etwa 186.000 Sack, der niedrigste Stand seit 27 Jahren, inzwischen sind es rund 336.000 Sack, der höchste Stand seit 4,5 Monaten. Wir achten auch darauf, wie viel Regen vergangene Woche in Brasiliens wichtigstem Arabica-Gebiet im Vergleich zum Normalwert fiel und was das für die Ernte im nächsten Jahr heißt; eine Richtung leiten wir daraus allein nicht ab. Lagerbestände und Anbauwetter zusammen drücken in einer solchen Lage üblicherweise den Kaffeepreis. Falsch liegen wir, wenn die Lagerbestände wieder sinken oder in Brasilien eine Trockenphase einsetzt und der Preis am Ende über dem Schlusskurs vom 8. Dezember liegt."
+    },
+    "en": {
+     "statement": "Arabica coffee (front month) will be cheaper on February 12, 2027 than at its December 8, 2026 close.",
+     "why": "Arabica coffee stored in exchange warehouses has climbed from a 27-year low of about 186,000 bags in mid-November to a 4.5-month high of about 336,000 bags. Rain in Brazil's main arabica region was about normal last week, which helps next year's crop. More coffee in storage and good growing weather usually push prices down. We expect arabica to be cheaper by mid-February. This guess is wrong if warehouse stocks start falling again or a dry spell in Brazil threatens the crop and prices end above the December 8 close."
+    },
+    "es": {
+     "statement": "Creemos que el precio del café arábica estará más bajo al cierre del 12 de febrero de 2027 que al cierre del 8 de diciembre de 2026.",
+     "why": "El café arábica guardado en los almacenes de la bolsa ha aumentado: a mediados de noviembre estaba en su mínimo de 27 años, con unos 186.000 sacos, y ha subido hasta un máximo de 4,5 meses, con unos 336.000 sacos. También miramos cuánto llovió la semana pasada en la principal región productora de arábica de Brasil en comparación con lo normal, y qué supone eso para la cosecha del próximo año, pero este dato no nos inclina ni al alza ni a la baja. Las existencias y el tiempo en las zonas de cultivo suelen influir en el precio del café, y creemos que su efecto será a la baja. Nos habremos equivocado si las existencias de los almacenes vuelven a caer o llega un periodo seco a Brasil, y el precio termina por encima del cierre del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que le café arabica vaudra moins cher le 12 février 2027 qu'à la clôture du 8 décembre 2026.",
+     "why": "Les stocks d'arabica dans les entrepôts de la Bourse ont remonté : tombés à la mi-novembre à environ 186 000 sacs, leur plus bas niveau depuis 27 ans, ils atteignent maintenant environ 336 000 sacs, un plus haut de 4,5 mois. Nous regardons aussi les pluies de la semaine dernière dans la principale région brésilienne d'arabica, par rapport à la normale, et ce qu'elles annoncent pour la récolte de l'an prochain ; ce point n'indique à lui seul ni hausse ni baisse. Le niveau des stocks et la météo des cultures influencent d'habitude le prix du café et, selon nous, ils le poussent ici vers le bas. Nous aurons tort si les stocks des entrepôts se remettent à baisser ou si une période de sécheresse touche le Brésil, et que les prix terminent au-dessus de la clôture du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Secondo noi, il 12 febbraio 2027 il prezzo del caffè arabica sarà più basso rispetto alla chiusura dell'8 dicembre 2026.",
+     "why": "La quantità di arabica conservata nei magazzini della Borsa merci è in netto aumento: è salita da circa 186.000 sacchi a metà novembre, il minimo da 27 anni, a circa 336.000 sacchi, il massimo da 4,5 mesi. Quanto alla pioggia caduta la scorsa settimana nella principale zona brasiliana dell'arabica, il confronto con la norma e le conseguenze per il raccolto del prossimo anno non danno un'indicazione chiara in nessuna direzione. Di solito, livelli delle scorte e condizioni meteo come questi fanno scendere i prezzi del caffè. La nostra ipotesi sarà sbagliata se le scorte nei magazzini torneranno a calare o se in Brasile arriverà un periodo di siccità, e il prezzo salirà sopra la chiusura dell'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、コーヒー(アラビカ種の期近先物)の2027年2月12日の終値が、2026年12月8日の終値より低くなると予想しています。",
+     "why": "取引所の倉庫にあるアラビカ種の在庫は増えています。2026年11月中旬には27年ぶりの低水準の約186,000袋でしたが、そこから約336,000袋まで増加し、4.5か月ぶりの高水準になりました。ブラジルの主なアラビカ産地で先週降った雨を平年と比べ、来年の収穫への影響も見ていますが、これは上げ下げどちらの材料とも見ていません。在庫の水準と産地の天候は、通常の働き方からすると、コーヒー価格を押し下げます。倉庫の在庫の動きが変わったり、ブラジルで乾燥した天気が続いたりして、価格が2026年12月8日の終値より高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de prijs van arabicakoffie op 12 februari 2027 lager staat dan bij het slot van 8 december 2026.",
+     "why": "De voorraad arabica in de pakhuizen van de koffiebeurs is gegroeid: van ongeveer 186.000 zakken medio november, het laagste peil in 27 jaar, naar ongeveer 336.000 zakken, het hoogste peil in 4,5 maand. We kijken ook naar de regen die vorige week in het belangrijkste arabicagebied van Brazilië viel, vergeleken met normaal, en naar wat die betekent voor de oogst van volgend jaar; op zichzelf geeft dat geen duidelijke richting. Voorraden en groeiweer zoals nu drukken de koffieprijs doorgaans. We zitten ernaast als de voorraden in de pakhuizen weer slinken of als het in Brazilië een tijd droog blijft, en de prijs daardoor hoger eindigt dan bij het slot van 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 12 лютого 2027 року кава арабіка коштуватиме дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "Запаси арабіки на біржових складах зросли: у середині листопада вони були найменшими за 27 років, близько 186 тисяч мішків, а тепер сягнули найвищого рівня за 4,5 місяця, близько 336 тисяч мішків. Ми також зважаємо на те, скільки дощів випало минулого тижня в головному регіоні вирощування арабіки в Бразилії порівняно з нормою і що це означає для врожаю наступного року, але чіткого напрямку цей чинник не дає. Коли запаси на складах ростуть, а погода сприяє врожаю, кава зазвичай дешевшає. Ми помилимося, якщо запаси на складах знову скоротяться або в Бразилії настане посуха, і ціна в підсумку буде вищою, ніж на закритті торгів 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月12日收盘时，阿拉比卡咖啡期货价格会低于2026年12月8日的收盘水平。",
+     "why": "交易所仓库里的阿拉比卡咖啡豆库存明显上升：从2026年11月中旬约18.6万袋的27年最低点，增加到约33.6万袋，升至4.5个月来的最高点。至于上周巴西阿拉比卡主产区的雨量与常年的对比，我们看作中性，不据此判断明年的收成是好是坏。按照库存水平和产区天气对咖啡价格的通常影响，价格会往下走。如果仓库库存重新减少，或者巴西出现干旱，推动价格上涨，最后高于2026年12月8日的收盘水平，就说明我们猜错了。"
+    }
+   }
+  }
+ },
+ "SHCOMP|up|2027-03-05|grounded": {
+  "ledger": {
+   "en_hash": "cc54ef4dce9a80d63084cb6d0ce5b63742d7289a27bb37c50b4077a91a617b12",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der chinesische Aktienmarkt, gemessen am Shanghai Composite, am 5. März 2027 höher steht als zum Handelsschluss am 8. Dezember 2026 bei rund 3.640 Punkten.",
+     "why": "Wir rechnen damit, dass chinesische Aktien in den nächsten 3 Monaten steigen. Die Vergangenheit hilft dabei kaum weiter: Über ein Quartal gesehen stieg der Index in 51 von 100 Fällen, was normalerweise für keine Richtung spricht. Das Politbüro versprach am 8. Dezember, den Immobilienmarkt und den Aktienmarkt zu stabilisieren. Chinas Handelsüberschuss ist höher als der bisherige Rekord. Der Index legte am 8. Dezember um rund 1 Prozent auf 3.639,59 Punkte zu. Auf Zusagen der obersten Führung folgen oft Stützungsmaßnahmen, etwa rund um die jährliche Tagung des Parlaments Anfang März. Falsch liegen wir, wenn solche Maßnahmen ausbleiben oder sich der Handelsstreit mit Europa oder den USA verschärft und der Index am 5. März 2027 unter 3.639,59 Punkten schließt."
+    },
+    "en": {
+     "statement": "The Shanghai Composite, China's main stock index, will close higher on March 5, 2027 than on December 8, 2026, when it closed near 3,640 points.",
+     "why": "We expect Chinese stocks to gain over the next three months. Over a quarter, this index rose only 51 times in 100 in the past, so it usually gives no lean either way. On December 8, China's top leaders (the Politburo) promised to steady the property market and the stock market. China also posted a record trade surplus, meaning it sold far more abroad than it bought. The index jumped about 1 in 100 that day, to 3,639.59 points. Such promises from the top often lead to support measures in the following months, like those around the yearly parliament meeting in early March. We are wrong if the index closes below 3,639.59 points on March 5, 2027. That could happen if no support measures follow or if trade fights with Europe or the US get worse."
+    },
+    "es": {
+     "statement": "Creemos que la bolsa china estará más alta al cierre del 5 de marzo de 2027 que al cierre del 8 de diciembre de 2026, cuando el índice rondaba los 3.640 puntos.",
+     "why": "Esperamos que las acciones chinas suban en los próximos 3 meses. El historial no inclina la balanza: en el pasado, el índice se movió en esa dirección a lo largo de un trimestre 51 de cada 100 veces. El 8 de diciembre de 2026, el Politburó prometió estabilizar el mercado inmobiliario y la bolsa, aunque esa promesa por sí sola no apunta ni al alza ni a la baja. El superávit comercial de China, en cambio, ha subido por encima de su récord anterior. Y el índice avanzó cerca de un 1 por 100 el 8 de diciembre de 2026, hasta los 3.639,59 puntos. A las promesas de los máximos dirigentes suelen seguirles medidas de apoyo, por ejemplo en torno a la sesión anual del Parlamento, a comienzos de marzo, pero tampoco esto marca por sí solo una dirección. Nos habremos equivocado si no llegan medidas de apoyo o se agravan las disputas comerciales con Europa o Estados Unidos, y el índice cierra el 5 de marzo de 2027 por debajo de los 3.639,59 puntos."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse chinoise (indice composite de Shanghai) sera plus haut le 5 mars 2027 qu'à la clôture du 8 décembre 2026, soit environ 3 640 points.",
+     "why": "Nous nous attendons à une hausse des actions chinoises au cours des 3 prochains mois. Le passé n'aide guère à trancher : sur un trimestre, l'indice a monté 51 fois sur 100, ce qui ne fait pencher la balance d'aucun côté. Le 8 décembre 2026, le Politburo, l'organe dirigeant du Parti communiste, a promis de stabiliser le marché immobilier et la Bourse. L'excédent commercial de la Chine a dépassé son précédent record. Le 8 décembre 2026, l'indice a gagné environ 1 pour 100, à 3 639,59 points. Les promesses des hauts dirigeants sont souvent suivies de mesures de soutien, par exemple autour de la session annuelle du Parlement, début mars. Nous aurons tort si ces mesures ne viennent pas ou si les conflits commerciaux avec l'Europe ou les États-Unis s'aggravent, et que l'indice clôture sous 3 639,59 points le 5 mars 2027."
+    },
+    "it": {
+     "statement": "Secondo noi, il 5 marzo 2027 la Borsa cinese sarà più in alto rispetto alla chiusura dell'8 dicembre 2026, pari a circa 3.640 punti.",
+     "why": "Ci aspettiamo che le azioni cinesi salgano nei prossimi 3 mesi. I precedenti non aiutano a scegliere: per i movimenti dell'indice nell'arco di un trimestre il conto è di 51 volte su 100, che di solito non fa pendere né verso il rialzo né verso il ribasso. L'8 dicembre 2026 il Politburo ha promesso di stabilizzare il mercato immobiliare e la Borsa, ma di per sé la promessa non indica una direzione. L'avanzo commerciale della Cina, invece, è salito oltre il suo record precedente. Sempre l'8 dicembre 2026 l'indice è cresciuto di circa 1 su 100, fino a 3.639,59 punti. Alle promesse dei vertici seguono spesso misure di sostegno, per esempio intorno alla riunione annuale del parlamento a inizio marzo: neanche questo, però, basta a indicare una direzione. Ci sbagliamo se le misure di sostegno non arrivano o se si aggravano gli scontri commerciali con l'Europa o gli Stati Uniti, e il 5 marzo 2027 l'indice chiude sotto 3.639,59 punti."
+    },
+    "ja": {
+     "statement": "私たちは、中国の株式市場(上海総合指数)の2027年3月5日の終値が、2026年12月8日の終値である約3,640ポイントより高くなると予想しています。",
+     "why": "私たちは、中国株が今後3か月で上がっていくと見ています。過去の同じくらいの長さの期間の値動きを見ると、割合は100回中51回で、普通は上がるとも下がるとも言えません。中国共産党の中央政治局は2026年12月8日、不動産市場と株式市場を安定させると約束しましたが、これだけでは方向は決まりません。中国の貿易黒字は増え、過去の最高記録を上回りました。指数は2026年12月8日に、100に対して約1の割合で上がり、3,639.59ポイントになりました。指導部の約束の後には、3月上旬に毎年開かれる全国人民代表大会の前後などに支援策が出ることがよくありますが、これも方向を決めるものではありません。支援策が出なかったり、欧州や米国との貿易摩擦の状況が変わったりして、2027年3月5日の終値が3,639.59ポイントを下回れば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Chinese beurs op 5 maart 2027 hoger staat dan bij het slot van 8 december 2026, toen de index op ongeveer 3.640 punten eindigde.",
+     "why": "We verwachten dat Chinese aandelen de komende 3 maanden stijgen. Het verleden geeft weinig houvast: met 51 van de 100 keer wijst de beweging van de index over een kwartaal meestal geen duidelijke kant op. Het Politbureau beloofde op 8 december 2026 de huizenmarkt en de beurs te stabiliseren; die belofte alleen geeft nog geen richting. Het Chinese handelsoverschot is wel gestegen tot boven het vorige record. Ook de index ging op 8 december 2026 omhoog, met ongeveer 1 punt op elke 100, tot 3.639,59 punten. Na beloften van de hoogste leiders volgen vaak steunmaatregelen, bijvoorbeeld rond de jaarlijkse parlementszitting begin maart, maar ook dat wijst op zichzelf geen kant op. We zitten ernaast als die steun uitblijft of de handelsconflicten met Europa of de VS oplopen, en de index op 5 maart 2027 lager sluit dan 3.639,59 punten."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 5 березня 2027 року китайський фондовий ринок закриється вище, ніж 8 грудня 2026 року, коли його індекс Shanghai Composite завершив торги на рівні близько 3640 пунктів.",
+     "why": "Ми очікуємо, що протягом наступних 3 місяців китайські акції дорожчатимуть. Історія тут підказки не дає: у минулому за квартал індекс зростав у 51 випадку зі 100, тобто помітної переваги немає. 8 грудня 2026 року Політбюро пообіцяло стабілізувати ринок нерухомості та фондовий ринок, але сама обіцянка ще не визначає напрямку. Торговельний профіцит Китаю перевищив попередній рекорд, і це підтримує ринок. 8 грудня 2026 року індекс піднявся приблизно на 1 пункт із кожних 100, до 3639,59 пункту. Після обіцянок найвищого керівництва влада часто вдається до заходів підтримки, наприклад, близько щорічної сесії парламенту на початку березня, проте й це ще не вказує, куди піде ринок. Ми помилимося, якщо заходів підтримки не буде або загостряться торговельні суперечки з Європою чи США, і 5 березня 2027 року індекс закриється нижче за 3639,59 пункту."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年3月5日收盘时，上证指数会高于2026年12月8日的收盘点位，也就是约3640点。",
+     "why": "我们预计，未来3个月中国股市会走高。从过去看，这个指数在一个季度里的涨跌，每100次中有51次朝同一个方向，基本看不出偏向。中共中央政治局在2026年12月8日承诺稳住楼市和股市，但光凭这个承诺还不能判断涨跌。中国的贸易顺差已经超过以往的最高纪录，这对股市有利。2026年12月8日当天，指数上涨约1%，收于3639.59点。高层作出承诺之后，往往会有支持措施跟进，比如在每年3月初的全国人大会议前后，不过这一点本身也不指明涨跌。如果支持措施迟迟没有出台，或者中国与欧洲或美国的贸易争端恶化，使指数在2027年3月5日收于3639.59点以下，就说明我们猜错了。"
+    }
+   }
+  }
+ },
+ "UGA|down|2027-02-12|news": {
+  "front": {
+   "en_hash": "9d41b9eafae6dcd996e12c47b5156b6035e1b975659d09cd1bed7639c61e1bb0",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Benzin wird in den USA am 12. Februar 2027 billiger sein als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Für 2027 erwartet die US-Energiebehörde an den Tankstellen nur noch 3,52 statt 3,73 Dollar je Gallone; die Prognose senkte sie am 8. Dezember. Beim Großhandelspreis für Benzin kürzte sie ihre Prognose um rund 21 Cent je Gallone. Nach ihrer Erwartung geben die Benzinpreise bis Februar nach. Seit dem Iran-Krieg sind die Sorgen um die Ölversorgung kleiner geworden. Im Winter sind zudem weniger Menschen mit dem Auto unterwegs als in anderen Jahreszeiten. Wir irren uns, wenn iranische Angriffe auf Öltransporte oder Tanker den Ölpreis nach oben treiben und der Fonds UGA am Ende höher notiert als zum Schluss am 8. Dezember."
+    },
+    "en": {
+     "statement": "US gasoline prices (UGA fund) will be lower on February 12, 2027 than at the December 8, 2026 close.",
+     "why": "On December 8 the US energy agency cut its 2027 forecast for pump prices from 3.73 to 3.52 dollars a gallon. It cut its wholesale gasoline forecast by about 21 cents a gallon and expects gasoline to keep falling through February as oil supply worries fade after the Iran war. Winter is also the slowest driving season. We expect UGA to drift lower by mid-February. This guess is wrong if Iran hits oil shipping or tankers and oil prices jump, pushing UGA above its December 8 close."
+    },
+    "es": {
+     "statement": "Creemos que el precio de la gasolina en Estados Unidos estará más bajo al cierre del 12 de febrero de 2027 que al cierre del 8 de diciembre de 2026.",
+     "why": "El 8 de diciembre de 2026, la agencia de energía de Estados Unidos rebajó su previsión del precio de la gasolina en el surtidor para 2027, de 3,73 a 3,52 dólares por galón. También recortó su previsión del precio mayorista, en unos 21 centavos por galón. La agencia espera que la gasolina siga bajando hasta febrero. Además, la preocupación por el suministro de petróleo ha disminuido tras la guerra de Irán. Y en invierno se conduce menos que en otras épocas del año. Nos habremos equivocado si Irán actúa contra el transporte marítimo de petróleo o los petroleros, el crudo sube como reacción y UGA, el fondo que seguimos, termina por encima de su cierre del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'essence américaine (UGA) vaudra moins cher le 12 février 2027 qu'à la clôture du 8 décembre 2026.",
+     "why": "Le 8 décembre 2026, l'agence américaine de l'énergie a abaissé sa prévision du prix à la pompe pour 2027, de 3,73 à 3,52 dollars le gallon. Elle a aussi réduit d'environ 21 cents le gallon sa prévision pour l'essence vendue en gros. Elle s'attend à ce que les prix de l'essence baissent jusqu'en février. Les craintes pour l'approvisionnement en pétrole se sont apaisées après la guerre en Iran. Et l'hiver, les Américains roulent moins qu'aux autres saisons. Nous aurons tort si l'Iran s'en prend au transport maritime du pétrole ou aux pétroliers, si le pétrole monte en réaction et si UGA termine au-dessus de sa clôture du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 12 febbraio 2027 il prezzo della benzina negli Stati Uniti sia più basso rispetto alla chiusura dell'8 dicembre 2026.",
+     "why": "L'agenzia americana per l'energia ha rivisto al ribasso, l'8 dicembre 2026, il prezzo alla pompa che prevede per il 2027: da 3,73 a 3,52 dollari al gallone. Ha tagliato di circa 21 centesimi al gallone anche la stima per la benzina all'ingrosso. Nelle sue previsioni, i prezzi della benzina calano fino a febbraio. Sono diminuite anche le preoccupazioni per le forniture di petrolio, dopo la guerra in Iran. Inoltre in inverno si usa l'auto meno che nel resto dell'anno. Ci sbagliamo se un'azione dell'Iran contro le petroliere o le rotte del petrolio fa salire il greggio e porta la benzina sopra la chiusura dell'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、米国のガソリン価格(UGA)の2027年2月12日の終値が、2026年12月8日の終値より低くなると予想しています。",
+     "why": "米国のエネルギー当局は2026年12月8日、2027年のガソリン店頭価格の予測を、ガロン当たり3.73ドルから3.52ドルに引き下げました。卸売価格の予測も、ガロン当たり約21セント引き下げています。同じ当局は、ガソリン価格が2月にかけて下がっていくと見ています。イラン戦争後の石油供給への不安も和らいでいます。冬は、ほかの季節に比べて車の利用が減ります。ただし、イランが石油の海上輸送やタンカーを妨害する行動に出て原油価格が上がり、UGAが2026年12月8日の終値より高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse benzineprijs op 12 februari 2027 lager staat dan bij het slot van 8 december 2026.",
+     "why": "De Amerikaanse energiedienst verlaagde op 8 december 2026 zijn raming voor de prijs aan de pomp in 2027 van 3,73 naar 3,52 dollar per gallon. Ook de raming voor de groothandelsprijs van benzine ging omlaag, met ongeveer 21 dollarcent per gallon. De dienst rekent erop dat benzine tot en met februari goedkoper wordt. De zorgen over de olieaanvoer zijn na de oorlog met Iran afgenomen. Bovendien wordt er in de winter minder gereden dan in andere seizoenen. We zitten ernaast als Iran olietransporten of tankers aanvalt, de olieprijs daardoor stijgt en de benzineprijs hoger eindigt dan bij het slot van 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 12 лютого 2027 року бензин у США коштуватиме дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "8 грудня 2026 року Управління енергетичної інформації США знизило прогноз ціни бензину на заправках на 2027 рік із 3,73 до 3,52 долара за галон. Прогноз оптової ціни бензину воно теж знизило, приблизно на 21 цент за галон. Відомство очікує, що до кінця лютого бензин дешевшатиме. Побоювання щодо постачання нафти, які виникли через війну з Іраном, послабшали. До того ж узимку люди їздять менше, ніж в інші пори року. Ми помилимося, якщо Іран нападе на танкери чи завадить перевезенню нафти морем, нафта через це подорожчає, а бензин у підсумку коштуватиме більше, ніж на закритті торгів 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月12日收盘时，美国汽油价格（UGA）会低于2026年12月8日的收盘水平。",
+     "why": "美国能源信息署在2026年12月8日下调了对2027年加油站油价的预测，从每加仑3.73美元降到3.52美元。它对汽油批发价的预测也下调了，每加仑约降21美分。按它的预计，到2027年2月，汽油价格会一路走低。伊朗战争过后，市场对石油供应的担忧已经减轻。冬天开车出行也比其他季节少，汽油用量随之下降。如果伊朗对石油运输或油轮采取行动，推动油价上涨，使UGA最后收在2026年12月8日的收盘水平之上，就说明我们猜错了。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "9d41b9eafae6dcd996e12c47b5156b6035e1b975659d09cd1bed7639c61e1bb0",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die US-Benzinpreise am 12. Februar 2027 niedriger liegen als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Die US-Energiebehörde hat am 8. Dezember ihre Prognose für den Preis an der Zapfsäule im Jahr 2027 gesenkt, von 3,73 auf 3,52 Dollar je Gallone. Auch ihre Prognose für den Großhandelspreis von Benzin nahm sie zurück, um etwa 21 Cent je Gallone. Bis in den Februar hinein rechnet die Behörde mit sinkenden Benzinpreisen. Die Sorgen um die Ölversorgung haben nach dem Iran-Krieg nachgelassen. Außerdem wird im Winter weniger Auto gefahren als in anderen Jahreszeiten. Falsch liegen wir, wenn der Iran gegen Öltransporte oder Tanker vorgeht, der Ölpreis daraufhin steigt und der Fonds UGA am Ende über seinem Schlusskurs vom 8. Dezember steht."
+    },
+    "en": {
+     "statement": "US gasoline prices (UGA fund) will be lower on February 12, 2027 than at the December 8, 2026 close.",
+     "why": "On December 8 the US energy agency cut its 2027 forecast for pump prices from 3.73 to 3.52 dollars a gallon. It cut its wholesale gasoline forecast by about 21 cents a gallon and expects gasoline to keep falling through February as oil supply worries fade after the Iran war. Winter is also the slowest driving season. We expect UGA to drift lower by mid-February. This guess is wrong if Iran hits oil shipping or tankers and oil prices jump, pushing UGA above its December 8 close."
+    },
+    "es": {
+     "statement": "Creemos que el precio de la gasolina en Estados Unidos estará más bajo al cierre del 12 de febrero de 2027 que al cierre del 8 de diciembre de 2026.",
+     "why": "El 8 de diciembre de 2026, la agencia de energía de Estados Unidos rebajó su previsión del precio de la gasolina en el surtidor para 2027, de 3,73 a 3,52 dólares por galón. También recortó su previsión del precio mayorista, en unos 21 centavos por galón. La agencia espera que la gasolina siga bajando hasta febrero. Además, la preocupación por el suministro de petróleo ha disminuido tras la guerra de Irán. Y en invierno se conduce menos que en otras épocas del año. Nos habremos equivocado si Irán actúa contra el transporte marítimo de petróleo o los petroleros, el crudo sube como reacción y UGA, el fondo que seguimos, termina por encima de su cierre del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'essence américaine (UGA) vaudra moins cher le 12 février 2027 qu'à la clôture du 8 décembre 2026.",
+     "why": "Le 8 décembre 2026, l'agence américaine de l'énergie a abaissé sa prévision du prix à la pompe pour 2027, de 3,73 à 3,52 dollars le gallon. Elle a aussi réduit d'environ 21 cents le gallon sa prévision pour l'essence vendue en gros. Elle s'attend à ce que les prix de l'essence baissent jusqu'en février. Les craintes pour l'approvisionnement en pétrole se sont apaisées après la guerre en Iran. Et l'hiver, les Américains roulent moins qu'aux autres saisons. Nous aurons tort si l'Iran s'en prend au transport maritime du pétrole ou aux pétroliers, si le pétrole monte en réaction et si UGA termine au-dessus de sa clôture du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Secondo noi, il 12 febbraio 2027 il prezzo della benzina negli Stati Uniti sarà più basso rispetto alla chiusura dell'8 dicembre 2026.",
+     "why": "L'8 dicembre 2026 l'agenzia americana per l'energia ha abbassato la sua previsione sul prezzo alla pompa per il 2027, da 3,73 a 3,52 dollari al gallone. Ha ridotto anche la previsione sul prezzo all'ingrosso della benzina, di circa 21 centesimi al gallone. Sempre secondo l'agenzia, i prezzi della benzina dovrebbero scendere fino a febbraio. Dopo la guerra in Iran si sono attenuati i timori sulle forniture di petrolio. D'inverno, poi, si viaggia meno in auto che nelle altre stagioni. Ci sbagliamo se l'Iran colpisce il trasporto di petrolio via mare o le petroliere, il greggio rincara e la benzina finisce sopra la chiusura dell'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、米国のガソリン価格(UGA)の2027年2月12日の終値が、2026年12月8日の終値より低くなると予想しています。",
+     "why": "米国のエネルギー当局は2026年12月8日、2027年のガソリン店頭価格の予測を、ガロン当たり3.73ドルから3.52ドルに引き下げました。卸売価格の予測も、ガロン当たり約21セント引き下げています。同じ当局は、ガソリン価格が2月にかけて下がっていくと見ています。イラン戦争後の石油供給への不安も和らいでいます。冬は、ほかの季節に比べて車の利用が減ります。ただし、イランが石油の海上輸送やタンカーを妨害する行動に出て原油価格が上がり、UGAが2026年12月8日の終値より高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse benzineprijs op 12 februari 2027 lager staat dan bij het slot van 8 december 2026.",
+     "why": "De Amerikaanse energiedienst verlaagde op 8 december 2026 zijn raming voor de prijs aan de pomp in 2027 van 3,73 naar 3,52 dollar per gallon. Ook de raming voor de groothandelsprijs van benzine ging omlaag, met ongeveer 21 dollarcent per gallon. De dienst rekent erop dat benzine tot en met februari goedkoper wordt. De zorgen over de olieaanvoer zijn na de oorlog met Iran afgenomen. Bovendien wordt er in de winter minder gereden dan in andere seizoenen. We zitten ernaast als Iran olietransporten of tankers aanvalt, de olieprijs daardoor stijgt en de benzineprijs hoger eindigt dan bij het slot van 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 12 лютого 2027 року бензин у США коштуватиме дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "8 грудня 2026 року Управління енергетичної інформації США знизило прогноз ціни бензину на заправках на 2027 рік із 3,73 до 3,52 долара за галон. Прогноз оптової ціни бензину воно теж знизило, приблизно на 21 цент за галон. Відомство очікує, що до кінця лютого бензин дешевшатиме. Побоювання щодо постачання нафти, які виникли через війну з Іраном, послабшали. До того ж узимку люди їздять менше, ніж в інші пори року. Ми помилимося, якщо Іран нападе на танкери чи завадить перевезенню нафти морем, нафта через це подорожчає, а бензин у підсумку коштуватиме більше, ніж на закритті торгів 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年2月12日收盘时，美国汽油价格（UGA）会低于2026年12月8日的收盘水平。",
+     "why": "美国能源信息署在2026年12月8日下调了对2027年加油站油价的预测，从每加仑3.73美元降到3.52美元。它对汽油批发价的预测也下调了，每加仑约降21美分。按它的预计，到2027年2月，汽油价格会一路走低。伊朗战争过后，市场对石油供应的担忧已经减轻。冬天开车出行也比其他季节少，汽油用量随之下降。如果伊朗对石油运输或油轮采取行动，推动油价上涨，使UGA最后收在2026年12月8日的收盘水平之上，就说明我们猜错了。"
+    }
+   }
+  }
+ },
+ "UGA|down|2027-02-12|oil": {
+  "ledger": {
+   "en_hash": "a7db8ceb238fe0dcab70ad765a336a11cf6080c62cec9be4bc3427d80548fbb4",
+   "texts": {
+    "en": {
+     "statement": "On 2027-02-12, the US gasoline price fund UGA will close below 115.70 dollars, its close on 2026-12-04.",
+     "why": "We expect US gasoline prices to drift lower through the quiet winter driving months. In EIA's weekly report, US gasoline stocks rose to 218.8 million barrels in the week to 2026-11-27. That is 4.4 million barrels more than a year earlier, so there is plenty in storage. Today the US government also lowered its forecast for 2027 pump prices. Over a span of about one quarter, UGA has fallen only 42 in 100 times, so this is a bet against its usual rise. Full storage and the weaker official forecast are why we bet against it. We are proven wrong if crude oil jumps on new Hormuz attacks, or if a refinery outage drains gasoline stocks and UGA ends at or above 115.70 dollars."
+    }
+   }
+  }
+ },
+ "UNG|down|2027-01-22|news": {
+  "front": {
+   "en_hash": "728811aba542b48ccd32779517dfe0e993e15d10df59b7a110c437368a2e1d64",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Erdgas wird in den USA am 22. Januar 2027 weniger kosten als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Die Wetterprognosen sehen für den Norden der USA bis etwa 21. Dezember höhere Temperaturen als üblich. Zum Heizen wird daher weniger Gas gebraucht. Die US-Gasförderung liegt höher als vor einem Jahr, und zwar um etwa 2 Einheiten je 100. Laut der Prognose eines Berichts steigt der Überschuss in den Gasspeichern auf das 2-Fache, also auf rund 200 Milliarden Kubikfuß. Am 7. Dezember gab der Terminpreis für Januar-Gas auf etwa 3,49 Dollar je 1 Million britischer Wärmeeinheiten nach. Wir gehen davon aus, dass Angebot und Nachfrage die Preise bis Ende Januar nach unten ziehen. Wir irren uns, wenn es Ende Dezember oder im Januar lange sehr kalt wird oder Europas Gasknappheit die Exportnachfrage steigen lässt und der Fonds UNG am Ende höher steht als am 8. Dezember."
+    },
+    "en": {
+     "statement": "US natural gas prices (UNG fund) will be lower on January 22, 2027 than at the December 8, 2026 close.",
+     "why": "Weather forecasters expect warmer-than-usual days across the northern US through about December 21. That means less gas burned for heating. US output is running about 2 in 100 above a year ago, and one report expects the extra gas held in storage to double to about 200 billion cubic feet. January gas futures fell to about 3.49 dollars per million British thermal units on December 7. We expect plenty of supply and weak demand to keep pulling prices down into late January. This guess is wrong if a long cold snap arrives in late December or January, or if export demand jumps because of Europe's gas crunch, and UNG ends higher than on December 8."
+    },
+    "es": {
+     "statement": "Creemos que el precio del gas natural en Estados Unidos estará más bajo al cierre del 22 de enero de 2027 que al cierre del 8 de diciembre de 2026.",
+     "why": "Hasta alrededor del 21 de diciembre de 2026 se esperan temperaturas más altas de lo habitual en el norte de Estados Unidos. Por eso se quema menos gas para calefacción. Además, el país produce más gas que hace un año, cerca de un 2 por 100 más. Según las previsiones de un informe, el gas sobrante almacenado aumentará: se multiplicará por 2, hasta unos 200.000 millones de pies cúbicos. Los futuros del gas para enero ya bajaron el 7 de diciembre de 2026, hasta unos 3,49 dólares por 1 millón de unidades térmicas británicas. Esperamos que la oferta y la demanda sigan empujando los precios a la baja hasta finales de enero. Nos habremos equivocado si una ola de frío prolongada a finales de diciembre o en enero, o una mayor demanda de exportaciones por la escasez de gas en Europa, hace subir el precio y UNG, el fondo que seguimos, termina por encima de su nivel del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que le gaz naturel américain (UNG) vaudra moins cher le 22 janvier 2027 qu'à la clôture du 8 décembre 2026.",
+     "why": "Jusque vers le 21 décembre 2026, les prévisions annoncent des températures plus élevées que d'habitude dans le nord des États-Unis. On brûle donc moins de gaz pour se chauffer. La production américaine de gaz, elle, dépasse d'environ 2 pour 100 celle d'il y a un an. Selon un rapport, l'excédent de gaz en stock devrait être multiplié par 2, à environ 200 milliards de pieds cubes. Le contrat à terme de janvier a déjà reculé, à environ 3,49 dollars pour 1 million de BTU (l'unité de mesure du gaz) le 7 décembre 2026. Nous nous attendons à ce que l'offre et la demande fassent baisser les prix jusqu'à la fin janvier. Nous aurons tort si une longue vague de froid fin décembre ou en janvier, ou une hausse des exportations liée à la pénurie de gaz en Europe, fait remonter les prix et qu'UNG termine au-dessus de son niveau du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 22 gennaio 2027 il prezzo del gas naturale negli Stati Uniti sia più basso rispetto alla chiusura dell'8 dicembre 2026.",
+     "why": "Fino al 21 dicembre 2026 circa, le previsioni per il nord degli Stati Uniti indicano temperature in rialzo, più alte del solito. La quantità di gas bruciata per riscaldarsi diminuisce. La produzione di gas negli Stati Uniti, invece, cresce: supera di circa 2 su 100 quella di un anno fa. Crescono anche le scorte in eccesso: secondo le previsioni di un rapporto aumenteranno fino a 2 volte il livello attuale, arrivando a circa 200 miliardi di piedi cubi. Il 7 dicembre 2026 i future sul gas di gennaio sono calati a circa 3,49 dollari per 1 milione di unità termiche britanniche (BTU). Secondo noi, fino a gennaio inoltrato l'equilibrio tra domanda e offerta farà scendere i prezzi del gas. Ci saremo sbagliati se arriverà un lungo periodo di freddo intenso a fine dicembre o a gennaio, o se la crisi del gas in Europa farà crescere la domanda di esportazioni, e il prezzo finirà più in alto rispetto all'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、米国の天然ガス価格(UNG)が下がり、2027年1月22日の終値は2026年12月8日の終値を下回ると予想しています。",
+     "why": "予報では、米国北部の気温は2026年12月21日ごろまで平年より高くなります。暖房に使われるガスの量は減少しています。米国のガス生産量は前年と比べて増加し、その増え方は100に対して約2です。貯蔵されているガスの余剰分についても、ある報告書は2倍の約2,000億立方フィートに増えると予測しています。ガス先物の1月物の価格は、2026年12月7日に下落し、100万BTU(英国熱量単位)当たり約3.49ドルになりました。需要と供給の関係から、ガス価格は2027年1月下旬にかけて下がると私たちは考えています。12月下旬か1月に長い寒波が来たり、欧州のガス不足で輸出需要が変わったりして、UNGが2026年12月8日より高い水準で終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse aardgasprijs op 22 januari 2027 lager staat dan bij het slot van 8 december 2026.",
+     "why": "Tot ongeveer 21 december 2026 wordt het in het noorden van de VS naar verwachting warmer dan normaal. Daardoor wordt er minder gas verstookt om huizen en gebouwen te verwarmen. Tegelijk produceren de VS meer gas dan een jaar geleden: ongeveer 2 eenheden extra op elke 100. Volgens de raming in één rapport wordt het overschot aan opgeslagen gas 2 keer zo groot, tot ongeveer 200 miljard kubieke voet. De prijs van gas voor levering in januari zakte op 7 december 2026 al naar ongeveer 3,49 dollar per 1 miljoen Britse thermische eenheden (een maat voor energie). We verwachten dat vraag en aanbod de gasprijs tot eind januari verder omlaag duwen. We zitten ernaast als een lange koudegolf eind december of in januari, of meer vraag naar Amerikaans exportgas door de gascrisis in Europa, de prijs hoger laat eindigen dan op 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 22 січня 2027 року природний газ у США коштуватиме дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "За прогнозами, приблизно до 21 грудня 2026 року на півночі США буде тепліше, ніж зазвичай. Тому газу на опалення спалюють менше. Водночас видобуток газу в США вищий, ніж рік тому: на кожні 100 торішніх кубометрів припадає приблизно 2 додаткові. В одному зі звітів прогноз надлишку газу у сховищах збільшили у 2 рази, приблизно до 200 мільярдів кубічних футів. Січневі ф'ючерси на газ 7 грудня 2026 року подешевшали приблизно до 3,49 долара за 1 мільйон британських теплових одиниць. Ми очікуємо, що таке співвідношення попиту й пропозиції тиснутиме на ціни газу вниз до кінця січня. Ми помилимося, якщо наприкінці грудня чи в січні надовго вдарять морози або якщо через нестачу газу в Європі зросте попит на американський експорт, і газ у підсумку коштуватиме дорожче, ніж 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国天然气价格（UNG）在2027年1月22日收盘时，会低于2026年12月8日的收盘水平。",
+     "why": "预报显示，到2026年12月21日前后，美国北部的气温会高于往年同期。取暖烧掉的天然气因此下降。美国天然气产量比一年前有所增加，每100份大约多出2份。有报告预测，库存中富余的天然气会上升，增加到原来的2倍，达到约2000亿立方英尺。2027年1月交割的天然气期货在2026年12月7日下跌，跌至每100万英热单位约3.49美元。我们预计，这样的供需状况会让气价在2027年1月下旬之前走低。如果2026年12月下旬或2027年1月出现持续较久的寒潮，或者欧洲缺气推高出口需求，使UNG最后收在2026年12月8日的水平之上，就说明我们猜错了。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "728811aba542b48ccd32779517dfe0e993e15d10df59b7a110c437368a2e1d64",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die US-Erdgaspreise am 22. Januar 2027 niedriger liegen als zum Handelsschluss am 8. Dezember 2026.",
+     "why": "Im Norden der USA soll es bis etwa 21. Dezember wärmer bleiben als üblich. Deshalb wird weniger Gas zum Heizen verbrannt. Zugleich fördern die USA mehr Gas als vor einem Jahr: Auf je 100 Einheiten von damals kommen heute etwa 2 hinzu. Ein Bericht sagt voraus, dass der Überschuss in den Gasspeichern auf das 2-Fache wächst, auf rund 200 Milliarden Kubikfuß. Der Terminpreis für Gas zur Lieferung im Januar fiel am 7. Dezember auf etwa 3,49 Dollar je 1 Million britischer Wärmeeinheiten. Angebot und Nachfrage dürften die Gaspreise unserer Einschätzung nach bis Ende Januar weiter drücken. Falsch liegen wir, wenn eine lange Kältewelle Ende Dezember oder im Januar oder eine höhere Exportnachfrage wegen der Gasknappheit in Europa den Fonds UNG über den Stand vom 8. Dezember hebt."
+    },
+    "en": {
+     "statement": "US natural gas prices (UNG fund) will be lower on January 22, 2027 than at the December 8, 2026 close.",
+     "why": "Weather forecasters expect warmer-than-usual days across the northern US through about December 21. That means less gas burned for heating. US output is running about 2 in 100 above a year ago, and one report expects the extra gas held in storage to double to about 200 billion cubic feet. January gas futures fell to about 3.49 dollars per million British thermal units on December 7. We expect plenty of supply and weak demand to keep pulling prices down into late January. This guess is wrong if a long cold snap arrives in late December or January, or if export demand jumps because of Europe's gas crunch, and UNG ends higher than on December 8."
+    },
+    "es": {
+     "statement": "Creemos que el precio del gas natural en Estados Unidos estará más bajo al cierre del 22 de enero de 2027 que al cierre del 8 de diciembre de 2026.",
+     "why": "Hasta alrededor del 21 de diciembre de 2026 se esperan temperaturas más altas de lo habitual en el norte de Estados Unidos. Por eso se quema menos gas para calefacción. Además, el país produce más gas que hace un año, cerca de un 2 por 100 más. Según las previsiones de un informe, el gas sobrante almacenado aumentará: se multiplicará por 2, hasta unos 200.000 millones de pies cúbicos. Los futuros del gas para enero ya bajaron el 7 de diciembre de 2026, hasta unos 3,49 dólares por 1 millón de unidades térmicas británicas. Esperamos que la oferta y la demanda sigan empujando los precios a la baja hasta finales de enero. Nos habremos equivocado si una ola de frío prolongada a finales de diciembre o en enero, o una mayor demanda de exportaciones por la escasez de gas en Europa, hace subir el precio y UNG, el fondo que seguimos, termina por encima de su nivel del 8 de diciembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que le gaz naturel américain (UNG) vaudra moins cher le 22 janvier 2027 qu'à la clôture du 8 décembre 2026.",
+     "why": "Jusque vers le 21 décembre 2026, les prévisions annoncent des températures plus élevées que d'habitude dans le nord des États-Unis. On brûle donc moins de gaz pour se chauffer. La production américaine de gaz, elle, dépasse d'environ 2 pour 100 celle d'il y a un an. Selon un rapport, l'excédent de gaz en stock devrait être multiplié par 2, à environ 200 milliards de pieds cubes. Le contrat à terme de janvier a déjà reculé, à environ 3,49 dollars pour 1 million de BTU (l'unité de mesure du gaz) le 7 décembre 2026. Nous nous attendons à ce que l'offre et la demande fassent baisser les prix jusqu'à la fin janvier. Nous aurons tort si une longue vague de froid fin décembre ou en janvier, ou une hausse des exportations liée à la pénurie de gaz en Europe, fait remonter les prix et qu'UNG termine au-dessus de son niveau du 8 décembre 2026."
+    },
+    "it": {
+     "statement": "Secondo noi, il 22 gennaio 2027 il prezzo del gas naturale negli Stati Uniti sarà più basso rispetto alla chiusura dell'8 dicembre 2026.",
+     "why": "Nel nord degli Stati Uniti le temperature previste salgono sopra la norma fino al 21 dicembre 2026 circa. Il consumo di gas per il riscaldamento è in calo. La produzione americana di gas è in aumento: circa 2 su 100 in più rispetto a un anno fa. Anche il gas in eccesso nelle scorte è in aumento: un rapporto prevede che salga a 2 volte il livello di partenza, fino a circa 200 miliardi di piedi cubi. I future sul gas con scadenza a gennaio sono scesi a circa 3,49 dollari per 1 milione di unità termiche britanniche (BTU) il 7 dicembre 2026. Nel complesso, ci aspettiamo che domanda e offerta spingano i prezzi del gas al ribasso fino a gennaio inoltrato. La nostra ipotesi sarà sbagliata se una lunga ondata di gelo a fine dicembre o a gennaio, oppure un aumento della domanda di esportazioni dovuto alla crisi del gas in Europa, farà salire il prezzo sopra il livello dell'8 dicembre 2026."
+    },
+    "ja": {
+     "statement": "私たちは、米国の天然ガス価格(UNG)の2027年1月22日の終値が、2026年12月8日の終値より低くなると予想しています。",
+     "why": "米国北部の気温は、2026年12月21日ごろまで平年を上回る予報です。暖房で燃やされるガスの量は減っています。米国のガス生産量は前年より増えていて、増加の幅は100に対して約2です。ある報告書は、貯蔵ガスの余剰分が2倍に増え、約2,000億立方フィートに達すると予測しています。ガス先物の1月物は、2026年12月7日に100万BTU(英国熱量単位)当たり約3.49ドルへ値下がりしました。需要と供給のこうした状況から、ガス価格は2027年1月下旬にかけて下がると私たちは見ています。12月下旬か1月に厳しい寒さが長く続いたり、欧州のガス不足で輸出需要が変わったりして、UNGが2026年12月8日より高く終われば、私たちの予想は外れです。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse aardgasprijs op 22 januari 2027 lager staat dan bij het slot van 8 december 2026.",
+     "why": "Tot ongeveer 21 december 2026 wordt het in het noorden van de VS naar verwachting warmer dan normaal. Daardoor wordt er minder gas verstookt om huizen en gebouwen te verwarmen. Tegelijk produceren de VS meer gas dan een jaar geleden: ongeveer 2 eenheden extra op elke 100. Volgens de raming in één rapport wordt het overschot aan opgeslagen gas 2 keer zo groot, tot ongeveer 200 miljard kubieke voet. De prijs van gas voor levering in januari zakte op 7 december 2026 al naar ongeveer 3,49 dollar per 1 miljoen Britse thermische eenheden (een maat voor energie). We verwachten dat vraag en aanbod de gasprijs tot eind januari verder omlaag duwen. We zitten ernaast als een lange koudegolf eind december of in januari, of meer vraag naar Amerikaans exportgas door de gascrisis in Europa, de prijs hoger laat eindigen dan op 8 december 2026."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 22 січня 2027 року природний газ у США коштуватиме дешевше, ніж на закритті торгів 8 грудня 2026 року.",
+     "why": "За прогнозами, приблизно до 21 грудня 2026 року на півночі США буде тепліше, ніж зазвичай. Тому газу на опалення спалюють менше. Водночас видобуток газу в США вищий, ніж рік тому: на кожні 100 торішніх кубометрів припадає приблизно 2 додаткові. В одному зі звітів прогноз надлишку газу у сховищах збільшили у 2 рази, приблизно до 200 мільярдів кубічних футів. Січневі ф'ючерси на газ 7 грудня 2026 року подешевшали приблизно до 3,49 долара за 1 мільйон британських теплових одиниць. Ми очікуємо, що таке співвідношення попиту й пропозиції тиснутиме на ціни газу вниз до кінця січня. Ми помилимося, якщо наприкінці грудня чи в січні надовго вдарять морози або якщо через нестачу газу в Європі зросте попит на американський експорт, і газ у підсумку коштуватиме дорожче, ніж 8 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月22日收盘时，美国天然气价格（UNG）会低于2026年12月8日的收盘水平。",
+     "why": "预报显示，到2026年12月21日前后，美国北部的气温会升到往年同期水平之上。取暖烧掉的天然气随之减少。美国天然气产量在上升，比一年前每100份大约多出2份。有报告预测，库存中富余的天然气会增加，升至原来的2倍，达到约2000亿立方英尺。2027年1月交割的天然气期货在2026年12月7日跌到每100万英热单位约3.49美元。我们预计，到2027年1月下旬，供需状况会压低气价。如果2026年12月下旬或2027年1月出现持续较久的寒潮，或者欧洲缺气带动出口需求上升，使UNG最后收在2026年12月8日的水平之上，就说明我们猜错了。"
+    }
+   }
+  }
+ }
+}
