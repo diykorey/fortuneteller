@@ -1116,14 +1116,14 @@ def test_each_language_fits_the_width_and_shows_its_own_words(
         extra=lines | {"langs": _width_langs(tmp_path, ledger, front)},
     )
 
-    # then the page is in that language, its chips hidden, and nothing is wider than its box
+    # then the page is in that language, its language chips shown, and nothing is wider than its box
     scroll, inner, cards = _numbers(dom)
     assert cards > 0 or view
     assert scroll <= inner
     wide = re.search(r'<pre id="wide" hidden="" data-langs="(\w+)">(.*?)</pre>', dom)
     assert wide is not None
     assert json.loads(html.unescape(wide.group(2))) == [], lang
-    assert wide.group(1) == "none"
+    assert wide.group(1) == "flex"
     tab = re.search(r'id="tab-today"[^>]*>([^<]*)<', dom)
     assert tab is not None and html.unescape(tab.group(1)) == words["tab.today"]
 
