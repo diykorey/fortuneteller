@@ -1114,3 +1114,24 @@ No native speaker read the eight.
 - *A test changed after it failed (2026-12-14):* the theme test read the page's first link's
   colour, which with the chips shown is a chip; it now reads the first link outside them. Not a
   bar of 4c.
+
+### Row 4d, the reviews (2026-12-14)
+
+**In plain words:** the 20 reviews written when guesses were graded ("Looking back: …" on the
+stats sub-page) are now in all nine languages, and the evening draft writes each new one after
+the day's guesses. The one run took 20 calls and 3.2 minutes and held none back; only Chinese
+needed a rewrite. The nine readers named the same market, grade and verdict on the reasoning as
+the English reader on all 20 reviews in every language. The evening bar waits for the first draft
+after the merge that writes a new review. No native speaker read the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Calls, at most 36 | Met: 20 | `uv run fortuneteller languages --reviews --save data/logs/4d`; [evidence](languages-step4d.txt) section 1 |
+| Minutes, under 30 | Met: 3.2 | same |
+| The tests (planted faults, English changed, hash test) | Pass: 56 | `uv run pytest tests/test_languages.py`; evidence section 3 |
+| Readers: at most 1 review a language different | Met: 0 in every language, 20 of 20 shown in each language, none in English | `uv run python scripts/write_catalogs.py reviewreaders OUT en fr de it es nl zh-Hans ja uk`; evidence section 2 |
+| The first evening with a new review, end to end | To come: recorded from its log within 7 evenings of the merge | evidence section 4 |
+| Expected: about 2 held, at most 4 | Met, better: 0 | evidence section 1 |
+| Rounds, recorded | One: Chinese | evidence section 1 |
+
+- 29 calls: 20 for the run, 9 for the readers.
