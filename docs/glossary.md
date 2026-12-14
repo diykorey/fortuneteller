@@ -776,6 +776,12 @@ Terms are grouped by what they are about, alphabetical within each group.
   of a site's pages and their dates that search engines read to find them.
 - **Structured data (JSON-LD)** — *added 2026-12-14* ([found online](steps/found-online.md)): a
   block in a page saying, in a format search engines share (schema.org), what the page is.
+- **Open Graph** — *added 2026-12-15* ([found online](steps/found-online.md)): `og:` tags in a
+  page's head giving the title, description, address and image that a link preview shows.
+- **x-default** — *added 2026-12-15* ([found online](steps/found-online.md)): the `hreflang`
+  value naming the page to show a reader whose language has no page of its own.
+- **Search Console** — *added 2026-12-15* ([found online](steps/found-online.md)): Google's free
+  tool for a site's owner, showing which pages Google has indexed and the searches that showed them.
 - **llms.txt** — *added 2026-12-14* ([found online](steps/found-online.md)): a plain text file at
   a site's root describing the site and its pages for AI tools; a proposal, not a standard.
 - **CVD** (colour vision deficiency) — *added 2026-12-13*: colour blindness, most often of
