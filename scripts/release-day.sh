@@ -354,9 +354,18 @@ if [ "$step" = draft ]; then
     langs=docs/predicts/langs
     uv run --directory "$job_tree" fortuneteller languages --day "$day" ||
         { notice "fortuneteller languages exited $?"; git -C "$job_tree" checkout -q -- "$langs" 2>/dev/null; langs=; }
+    # The reviews written at grading, in nine languages, with the day's file (row 4d).
+    reviews=docs/predicts/reviews.json
+    if uv run --directory "$job_tree" fortuneteller languages --reviews; then
+        langs="${langs:+$langs }$reviews"
+    else
+        notice "fortuneteller languages --reviews exited $?"
+        git -C "$job_tree" checkout -q -- "$reviews" 2>/dev/null || rm -f "$job_tree/$reviews"
+    fi
     # With no front pull request today, the file goes in its own, merged on passing checks.
     langs_alone() {
-        [ -n "$langs" ] && [ -n "$(git -C "$job_tree" status --porcelain -- "$langs")" ] || return 0
+        # shellcheck disable=SC2086 # the day's folder and the reviews' file, two paths
+        [ -n "$langs" ] && [ -n "$(git -C "$job_tree" status --porcelain -- $langs)" ] || return 0
         git -C "$job_tree" checkout -q -- docs/predicts/front.csv
         files=$langs
         open_pr "The guesses of $day in nine languages" "langs-$day" \

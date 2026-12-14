@@ -5870,13 +5870,15 @@ def write_stats(
     grade and review; English at ``path``, each other language at ``<code>/index.html`` beside
     it (step 96, row 2b). Each guess's statement and reasoning in the language from
     ``langs/<day>.json`` where its English is unchanged, else in English, marked (row 4a); the
-    review as written (row 4c)."""
+    review likewise from ``reviews.json`` (row 4d)."""
     page = files("fortuneteller").joinpath("stats.html").read_text()
     langs = read_langs(path.parent.parent / "langs")
+    found = path.parent.parent / "reviews.json"
+    reviews = json.loads(found.read_text()) if found.exists() else {}
     for lang in LANGUAGES:
         out = path if lang == "en" else path.parent / lang / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        body = _stats_body(lang, path, rows, promoted, ledger, langs)
+        body = _stats_body(lang, path, rows, promoted, ledger, langs, reviews)
         out.write_text(
             page.replace('<html lang="en">', f'<html lang="{lang}">')
             .replace("__STATS_TITLE__", _attr(say(lang, "sub.title")))
@@ -5920,6 +5922,7 @@ def _stats_body(
     promoted: set[str],
     ledger: Sequence[Mapping[str, str]],
     langs: Mapping[str, Any] | None = None,
+    reviews: Mapping[str, Any] | None = None,
 ) -> str:
     """One language's stats page body; every word a catalog key but the guesses' own texts."""
     from html import escape
@@ -5984,7 +5987,9 @@ def _stats_body(
         if reasoning:
             parts.append(f"<p>{say(lang, 'sub.reasoning', text=escape(reasoning))}</p>")
         if r.get("review"):
-            parts.append(f"<p>{say(lang, 'sub.review', text=escape(r['review']))}</p>")
+            said, in_english = review_text(lang, r, reviews or {})
+            mark = " " + escape(say(lang, "guess.in_english")) if in_english else ""
+            parts.append(f"<p>{say(lang, 'sub.review', text=escape(said) + mark)}</p>")
         if r.get("source"):
             parts.append(
                 f"<p><a href='{escape(r['source'])}' rel='noopener nofollow'>"
@@ -7115,8 +7120,337 @@ def languages_day(
     return LanguagesRun(record, held, held_keys, calls)
 
 
+REVIEW_POINTS = """Below are short reviews from a web page of market guesses, each looking back at a
+guess after it was graded, in English. For each id, list the points the review makes, in order,
+each as a neutral note in plain English that names what the point is about and keeps every number
+the review gives, in digits (write a number the review spells as a word, such as "two", in digits;
+leave "one" and "a" as words), but does not say which way it goes, and its "way": "up" if the
+point says something is or goes higher, "down" if lower, else "none". Answer with one JSON object
+and nothing else: {{"id": [{{"note": "...", "way": "..."}}, ...], ...}}.
+
+{texts}
+"""
+
+REVIEW_WRITE = """You write in {name} for a free public web page of market guesses read by people
+with no financial education, as a native {name} writer would, in {name}'s usual phrasing and its
+markets' usual names, never sentence by sentence from English. Each item below is the fact sheet
+of a short review looking back at a guess after it was graded: the market, the grade ("came true"
+or "did not", as the guess fared), "reasons" (whether the guess's reasoning held: "held",
+"partly" or "did not"), the numbers, and the review's points in order, each a note with its way.
+For each id write one text, the review: the points in order, each saying its way, in the
+writers' own voice looking back ("we", "our guess"), with its grade and its reasons clear. Use every number in
+"numbers" in digits with the same value (a scale word such as million may follow its digits);
+write no other number, and never spell a number as a word ("one" and "a" may be words). Say
+nothing the points do not say, and add no link. At most 90 words. Answer with one JSON object and
+nothing else: {{"id": "..."}}.
+
+The markets, by code:
+{markets}
+
+{sheets}
+"""
+
+REVIEW_REWRITE = """You wrote the {name} reviews below for a page of market guesses from their fact
+sheets, and a check failed each for the reason given. Write each again in {name} from its sheet,
+following the same rules: native {name} phrasing; every number in "numbers" in digits with the same
+value, no other number, no number spelled as a word ("one" and "a" may be words); nothing the
+points do not say; the grade clear; no link. Answer with one JSON object and nothing else:
+{{"id": "..."}}.
+
+The markets, by code:
+{markets}
+
+{items}
+"""
+
+REVIEW_FORM = """Each text below is a short review from a {language_name} web page about market
+guesses, looking back at a guess after it was graded, given with the notes of the points it should
+make (their directions left out). Fill a form for each id from the text alone, in English:
+"market", its code from the list below; "grade", "came true" if the review says the guess came
+true, else "did not"; "reasons", "held" if it says the guess's reasoning held, "partly" if only in
+part, "did not" if it did not, or "none" if it does not say; "language", the language it is
+written in, in English; "points", for each
+note in order, "up", "down" or "none" as the text says it, or "missing" if the text does not make
+it; "extra", true if the text claims anything not among the notes, else false. Answer with one
+JSON object and nothing else: {{"id": {{"market": "...", "grade": "...", "reasons": "...",
+"language": "...", "points": [...], "extra": false}}, ...}}.
+
+The markets, by code:
+{markets}
+
+{items}
+"""
+
+
+class ReviewsRun(NamedTuple):
+    record: dict[str, dict[str, object]]
+    held: list[str]
+    held_keys: set[str]
+    calls: int
+
+
+def review_key(r: Mapping[str, str]) -> str:
+    """Step 96, row 4d: a review's key, its guess's with the day stated in front."""
+    return f"{r['stated']}|{guess_key(r)}"
+
+
+def review_hash(text: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def review_part1(text: object, numbers: Sequence[float], lang: str) -> list[str]:
+    """Part 1 on a review: a guess's part 1 on the text as its only part."""
+    if not isinstance(text, str) or not text.strip():
+        return ["missing"]
+    return guess_part1({"statement": text, "why": "-"}, numbers, lang)
+
+
+def review_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[str]:
+    """Part 2 on a review: market, grade, language, points and extra, as a guess's."""
+    if not isinstance(form, dict):
+        return ["no form"]
+    bad = []
+    got = str(form.get("market", "")).strip()
+    if got == str(sheet["market"]).split(" / ")[0]:
+        got = str(sheet["market"])
+    if got != str(sheet["market"]):
+        bad.append(f"market {form.get('market')!r} not {sheet['market']!r}")
+    if str(form.get("grade", "")).strip().lower() != str(sheet["grade"]):
+        bad.append(f"grade {form.get('grade')!r} not {sheet['grade']!r}")
+    # The eight state the reasons their English states; English sets them (row 4d).
+    reasons = str(form.get("reasons", "none")).strip().lower()
+    if lang != "en" and reasons != str(sheet["reasons"]):
+        bad.append(f"reasons {reasons!r} not {sheet['reasons']!r}")
+    named = str(form.get("language", "")).strip().lower()
+    if named not in (LANG_NAMES[lang].lower(), LANG_NAMES[lang].split()[-1].lower()):
+        bad.append(f"language {form.get('language')!r} not {LANG_NAMES[lang]!r}")
+    ways = [str(p["way"]) for p in sheet["points"]]
+    seen = [str(w).strip().lower() for w in form.get("points") or []]
+    turned = {("up", "down"), ("down", "up")}
+    if len(seen) != len(ways) or any(
+        g == "missing" or (g, w) in turned for g, w in zip(seen, ways)
+    ):
+        bad.append(f"points {seen} not {ways}")
+    if form.get("extra"):
+        bad.append("extra")
+    return bad
+
+
+def languages_reviews(
+    rows: Sequence[Mapping[str, str]],
+    kept: Mapping[str, dict[str, object]] | None = None,
+    run: Callable[[str], str] | None = None,
+    save: Path | None = None,
+) -> ReviewsRun:
+    """Step 96, row 4d: every review in nine languages, as a day's guesses are written; a review
+    already in ``kept`` with its English unchanged is kept."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    ask = run or (lambda prompt: _run_model(prompt, web=False))
+    calls = 0
+    log: list[dict[str, str]] = []
+
+    def call(name: str, prompt: str) -> dict[str, object]:
+        nonlocal calls
+        calls += 1
+        answer = ask(prompt)
+        log.append({"call": name, "prompt": prompt, "answer": answer})
+        return _answer_object(answer)
+
+    def parallel(step: str, jobs: dict[str, str]) -> dict[str, dict[str, object]]:
+        with ThreadPoolExecutor(max_workers=9) as pool:
+            done = {k: pool.submit(call, f"{step} {k}", p) for k, p in jobs.items()}
+            return {k: f.result() for k, f in done.items()}
+
+    others = [code for code in LANGUAGES if code != "en"]
+    record: dict[str, dict[str, object]] = {}
+    sheets: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        text = (r.get("review") or "").strip()
+        if not text:
+            continue
+        key = review_key(r)
+        old = (kept or {}).get(key)
+        if old and old.get("en_hash") == review_hash(text):
+            record[key] = old
+            continue
+        sheets[str(len(sheets))] = {
+            "key": key,
+            "market": r["market"],
+            "grade": r.get("grade") or "",
+            "reasons": "none",
+            "english": text,
+            "numbers": [],
+            "points": [],
+        }
+    held: list[str] = []
+    held_keys: set[str] = set()
+    if sheets:
+        shown = ("market", "grade", "reasons", "numbers", "points")
+
+        def sheet_text(ids: Sequence[str]) -> str:
+            return "\n\n".join(
+                f"{i}: " + json.dumps({f: sheets[i][f] for f in shown}, ensure_ascii=False)
+                for i in ids
+            )
+
+        def read(lang: str, ids: Sequence[str], texts: Mapping[str, object]) -> str:
+            items = "\n\n".join(
+                f"{i}:\n{texts.get(i) or ''}\nNotes:\n"
+                + "\n".join(f"- {p['note']}" for p in sheets[i]["points"])
+                for i in ids
+            )
+            return REVIEW_FORM.format(
+                language_name=LANG_NAMES[lang], markets=market_list(), items=items
+            )
+
+        def judge(
+            lang: str, ids: Sequence[str], texts: Mapping[str, object], forms: Mapping[str, object]
+        ) -> dict[str, list[str]]:
+            out = {}
+            for i in ids:
+                bad = review_part1(texts.get(i), sheets[i]["numbers"], lang)
+                bad += review_form_bad(forms.get(i), sheets[i], lang)
+                if bad:
+                    out[i] = bad
+            return out
+
+        ids = list(sheets)
+        en_texts = {i: sheets[i]["english"] for i in ids}
+        failing = ids
+        bad_en: dict[str, list[str]] = {}
+        for attempt in range(2):
+            missed = "".join(
+                f"\nA first try at {i} failed a check: {'; '.join(bad_en[i])}."
+                for i in failing
+                if i in bad_en
+            )
+            found = call(
+                f"points {attempt + 1}",
+                REVIEW_POINTS.format(texts="\n\n".join(f"{i}:\n{en_texts[i]}" for i in failing))
+                + missed,
+            )
+            for i in failing:
+                pts = found.get(i)
+                sheets[i]["points"] = [
+                    {"note": str(p.get("note", "")), "way": str(p.get("way", "none"))}
+                    for p in (pts if isinstance(pts, list) else [])
+                    if isinstance(p, dict)
+                ]
+                notes = " ".join(p["note"] for p in sheets[i]["points"])
+                sheets[i]["numbers"] = sorted(set(guess_numbers(notes, "en")))
+            forms = call(f"read en {attempt + 1}", read("en", failing, en_texts))
+            bad_en = judge("en", failing, en_texts, forms)
+            for i in failing:
+                form = forms.get(i)
+                if i not in bad_en and isinstance(form, dict):
+                    said = str(form.get("reasons", "none")).strip().lower()
+                    sheets[i]["reasons"] = said if said in ("held", "partly", "did not") else "none"
+            failing = list(bad_en)
+            if not failing:
+                break
+        for i in failing:
+            held.append(f"held: review {sheets[i]['key']} all {'; '.join(bad_en[i])}")
+            held_keys.add(str(sheets[i]["key"]))
+        good = [i for i in ids if i not in failing]
+        texts: dict[str, dict[str, object]] = {}
+        if good:
+            written = parallel(
+                "write",
+                {
+                    lang: REVIEW_WRITE.format(
+                        name=LANG_NAMES[lang], markets=market_list(), sheets=sheet_text(good)
+                    )
+                    for lang in others
+                },
+            )
+            texts = {lang: {i: written[lang].get(i) for i in good} for lang in others}
+            forms_by = parallel("read", {lang: read(lang, good, texts[lang]) for lang in others})
+            bad = {lang: judge(lang, good, texts[lang], forms_by[lang]) for lang in others}
+            again = {lang: list(b) for lang, b in bad.items() if b}
+            if again:
+                redone = parallel(
+                    "rewrite",
+                    {
+                        lang: REVIEW_REWRITE.format(
+                            name=LANG_NAMES[lang],
+                            markets=market_list(),
+                            items="\n\n".join(
+                                f"{i}: sheet {json.dumps({f: sheets[i][f] for f in shown}, ensure_ascii=False)}\n"
+                                f"wrote {json.dumps(texts[lang].get(i), ensure_ascii=False)}\n"
+                                f"failed: {'; '.join(bad[lang][i])}"
+                                for i in failing_ids
+                            ),
+                        )
+                        for lang, failing_ids in again.items()
+                    },
+                )
+                for lang, failing_ids in again.items():
+                    texts[lang].update({i: redone[lang].get(i) for i in failing_ids})
+                forms_again = parallel(
+                    "read again", {lang: read(lang, again[lang], texts[lang]) for lang in again}
+                )
+                for lang, failing_ids in again.items():
+                    for i, reasons in judge(
+                        lang, failing_ids, texts[lang], forms_again[lang]
+                    ).items():
+                        held.append(f"held: review {sheets[i]['key']} {lang} {'; '.join(reasons)}")
+                        held_keys.add(str(sheets[i]["key"]))
+                        texts[lang].pop(i, None)
+        for i in ids:
+            s = sheets[i]
+            out = {"en": s["english"]}
+            if i in good:
+                out |= {
+                    lang: str(texts[lang][i])
+                    for lang in others
+                    if isinstance(texts[lang].get(i), str)
+                }
+            record[str(s["key"])] = {"en_hash": review_hash(s["english"]), "texts": out}
+    if save is not None:
+        save.mkdir(parents=True, exist_ok=True)
+        (save / "reviews.calls.json").write_text(
+            json.dumps({"calls": log, "sheets": sheets, "held": held}, ensure_ascii=False, indent=1)
+        )
+    return ReviewsRun(record, held, held_keys, calls)
+
+
+def review_text(lang: str, r: Mapping[str, str], reviews: Mapping[str, Any]) -> tuple[str, bool]:
+    """A ledger guess's review in ``lang`` from ``reviews.json`` when its English there is the
+    ledger's; else the English, and true."""
+    english = r.get("review") or ""
+    found = reviews.get(review_key(r)) or {}
+    text = (
+        found.get("texts", {}).get(lang) if found.get("en_hash") == review_hash(english) else None
+    )
+    if not text:
+        return english, lang != "en"
+    return str(text), False
+
+
 def _languages(args: argparse.Namespace) -> int:
     folder = settings.scoreboard_dir.parent / "predicts"
+    if args.reviews:
+        path = folder / "reviews.json"
+        kept = json.loads(path.read_text()) if path.exists() else None
+        started = time.monotonic()
+        revs = languages_reviews(_read_rows(folder / "our-guesses.csv"), kept, save=args.save)
+        path.write_text(
+            json.dumps(revs.record, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+        )
+        for line in revs.held:
+            print(line)
+        minutes = (time.monotonic() - started) / 60
+        print(
+            f"languages: reviews, {len(revs.record)} reviews, {revs.calls} calls, "
+            f"{minutes:.1f} minutes, {len(revs.held_keys)} held"
+        )
+        return 0
+    if args.day is None:
+        print("languages: give --day or --reviews")
+        return 1
     day = args.day.isoformat()
     rows = [r for r in _read_rows(folder / "our-guesses.csv") if r["stated"] == day]
     if not rows:
@@ -7401,7 +7735,12 @@ def build_parser() -> argparse.ArgumentParser:
         "languages",
         help="a day's guesses written in eight more languages and checked, in langs/DAY.json; step 96",
     )
-    p_languages.add_argument("--day", type=date.fromisoformat, required=True, help="the day stated")
+    p_languages.add_argument("--day", type=date.fromisoformat, help="the day stated")
+    p_languages.add_argument(
+        "--reviews",
+        action="store_true",
+        help="every graded guess's review, in reviews.json (row 4d), instead of a day",
+    )
     p_languages.add_argument(
         "--save", type=Path, help="save every prompt and answer as DAY.calls.json in this folder"
     )
