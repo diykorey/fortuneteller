@@ -1,5 +1,5 @@
 {
- "written": "2026-12-13",
+ "written": "2026-12-14",
  "data_until": "2026-12-11",
  "markets": [
   "SPY / ES",
@@ -26824,24 +26824,135 @@
  "guesses": [],
  "bad_guesses": [],
  "handles": [],
- "ahead": [],
- "watch": [
+ "ahead": [
   {
-   "day": "2026-12-14",
+   "day": "2026-12-16",
    "time": "08:30",
-   "event": "cacpi",
-   "label": "CCP",
-   "title": "Inflation Rate YoY",
-   "lesser": true
+   "event": "retail",
+   "label": "RET",
+   "measure": "retail_sales",
+   "consensus": 0.0,
+   "consensus_from": "Nasdaq",
+   "below": -0.3,
+   "above": 0.3,
+   "step": "0.3pp",
+   "shared": [],
+   "links": {
+    "UST10Y / ZN": {
+     "above": "up",
+     "below": "down",
+     "right": 49,
+     "predictions": 72,
+     "always_right": 32,
+     "verdict": "holds"
+    },
+    "DXY": {
+     "above": null,
+     "below": null,
+     "right": 1,
+     "predictions": 2,
+     "always_right": 1,
+     "verdict": "too few"
+    },
+    "EURUSD": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "UST5Y / ZF": {
+     "above": "up",
+     "below": "down",
+     "right": 49,
+     "predictions": 74,
+     "always_right": 33,
+     "verdict": "holds"
+    },
+    "XLU": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "UST2Y / ZT": {
+     "above": null,
+     "below": null,
+     "right": 13,
+     "predictions": 28,
+     "always_right": 6,
+     "verdict": "too few"
+    }
+   }
   },
   {
-   "day": "2026-12-14",
-   "time": "21:00",
-   "event": "cnip",
-   "label": "NIP",
-   "title": "Industrial Production YoY",
-   "lesser": true
-  },
+   "day": "2026-12-17",
+   "time": "08:30",
+   "event": "claims",
+   "label": "CLM",
+   "measure": "initial_claims",
+   "consensus": 195.0,
+   "consensus_from": "Nasdaq",
+   "below": 190.0,
+   "above": 200.0,
+   "step": "5k",
+   "shared": [],
+   "links": {
+    "UST10Y / ZN": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "DXY": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "EURUSD": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "UST5Y / ZF": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "XLU": {
+     "above": null,
+     "below": null,
+     "right": 3,
+     "predictions": 5,
+     "always_right": 1,
+     "verdict": "too few"
+    },
+    "UST2Y / ZT": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    }
+   }
+  }
+ ],
+ "watch": [
   {
    "day": "2026-12-15",
    "time": "05:00",
@@ -193961,17 +194072,6 @@
    "If it misses: down, right 2506 of 3798 replayed."
   ],
   "days": [
-   {
-    "day": "2026-12-14",
-    "reports": [
-     {
-      "symbol": "ORCL",
-      "name": "Oracle Corporation",
-      "time": "after the close",
-      "cap": 292576690000.0
-     }
-    ]
-   },
    {
     "day": "2026-12-15",
     "reports": [
