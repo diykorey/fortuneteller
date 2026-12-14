@@ -506,32 +506,46 @@ from 4c on.
 *Amended 2026-12-14, after row 4b's results and before 4c* ([why](#row-4b-the-evening-job-2026-12-14)):
 a guess's confidence follows its English.
 - **The cause, corrected:** 4b's results say the writers' sheet carries the confidence and the
-  writers left it out. In fact the sheet carries it, but the writers' prompt (`GUESS_WRITE`) and
-  the rewrite prompt (`GUESS_REWRITE`) both say "state no confidence". The eight followed them,
-  and part 2, passing `none`, let it through.
+  writers left it out. In fact the sheet carries it, but the prompt that asks the eight writers
+  for their texts, and the one that asks for a rewrite (`GUESS_WRITE` and `GUESS_REWRITE` in
+  `src/fortuneteller/__main__.py`), both say "state no confidence". The writers followed them,
+  and part 2 (`guess_form_bad`), passing `none`, let it through.
 - **Why not the ledger's confidence:** of the ledger's 395 guesses, 393 have one, but only 89 of
-  their English texts state it (a count of "confiden", "certain" or "sure" in the statement and
-  reasoning). A rule that every text states the ledger's confidence would fail most English texts
+  their English texts state it: a case-blind count of statement and reasoning matching
+  `confiden|certain|sure` in `docs/predicts/our-guesses.csv` on `origin/main` e61862f, a keyword
+  count and so approximate. A rule that every text states the ledger's confidence would fail most English texts
   and so hold their guesses in every language.
 - **The rule:** English keeps its own: its reader's `hedge` passes when it is `none` or the
   ledger's. Once the English passes, its sheet's `hedge` becomes what the English reader found
   (`none` when the English states none). The eight writers state that confidence in their own
   words where it is not `none`, and none where it is. Each of the eight passes part 2's `hedge`
   only when its reader finds exactly the sheet's. So a translation that drops "our confidence is
-  low" fails, and so does one that adds "firmly" to an English that states none.
-- **The tests:** a planted German form with `none` where the English states `low` fails; a form
-  with `high` where the English states none fails; a form matching the English passes; the English
-  with `none` passes against a ledger `low`. Neither writer prompt says "no confidence", and both
-  ask for the sheet's.
-- **Judged on:** the first evening after this merges with at least 12 guesses, by the nine readers
-  on its History cards: no card read with a different confidence from the English's. Calls,
-  minutes and held-back count are recorded from that evening's log in `data/logs/`.
-- **Expected outcome:** the confidence misses gone. A few more texts held back, as the level must
-  now match where the English states one (on 2026-12-12 the Chinese reader read one XLE text as
-  medium against low); within the calls bar, since failing texts are rewritten once as before.
+  low" fails, and so does one that adds "firmly" to an English that states none. Whether a text
+  states a confidence is the reader's judgement, as for every field of part 2; there is no phrase
+  list. The sheet changed is the one in memory for that day's run (saved with `--save`); the
+  `langs/` file and its `en_hash` are unchanged in form.
+- **Known gap, accepted:** where the English reader finds no confidence in an English that hints
+  at one ("somewhat more likely than the base rate"), the eight are asked for none and pass, and
+  the readers agree. The page then says in every language what its English says to its reader.
+- **The tests** (`tests/test_languages.py`, run by `uv run pytest tests/test_languages.py`): a
+  planted German form with `none` where the English states `low` fails; one with `high` where the
+  English states none fails; one matching the English passes; the English with `none` passes
+  against a ledger `low`, and with `high` against `low` fails. Neither writer prompt contains "no
+  confidence;" or "state no confidence,", and both name `"hedge"` and `"none"`.
+- **Judged on:** the first evening after this merges whose draft ran to its end (the unit's status
+  0) with at least 12 guesses. The bars: the nine readers on its History cards, run once each as
+  in 4a and 4b, the English reader the reference, read no card with a different confidence from
+  the English's (0); and 4b's bars unchanged, at most 36 calls, under 30 minutes, the file
+  committed before 18:00 New York, read from that evening's log in `data/logs/`. One evening and
+  one reading each: a reader's own noise can still miss a card, as in 4a.
+- **Expected outcome:** 0 confidence misses; at most 5 guesses held back (4b's evenings held 3 and
+  4, and the level must now match where the English states one: on 2026-12-12 the Chinese reader
+  read one XLE text as medium against low); the calls within 36, as failing texts are rewritten
+  once as before. The round bar is recorded, expected to miss as in 4a and 4b.
 - **The days already written** (2026-12-05, 2026-12-10, 2026-12-12, 2026-12-13, and any evening
   before this merges) keep the old texts until 4c writes the past days. 4c's own amendment says
-  whether it rewrites them.
+  whether it rewrites them. The hash test checks only each text's English and `en_hash`, so they
+  stay green; part 2 is not run on them again.
 
 ## How you know it is right
 
@@ -928,7 +942,8 @@ cannot be judged: the job's output on these two evenings was not kept, as the lo
   quoted). That all eight translations leave it out rests on the eight readers' `none`; the French
   is quoted. Changing the rule, so that a text must state the sheet's confidence where the sheet
   has one, is a change to part 2 made after seeing these results. It needs its own dated amendment
-  before 4c.
+  before 4c. *Corrected 2026-12-14:* the writers were told to state no confidence, by both
+  prompts; the amendment of 2026-12-14 before 4c gives the cause and the change.
 - **The German "fest":** the English of both UNG guesses states no confidence. The 2026-12-11
   amendment's rule that a text stating a confidence fails where the sheet has none was set for 4c's
   rows; part 2's German reader passed both texts that evening, and with the output lost its form
