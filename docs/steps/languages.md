@@ -594,6 +594,30 @@ a guess's confidence follows its English.
 - **Known gap:** a text that states the right confidence in muddled words, and that its reader
   reads as the sheet's, passes; no native speaker reads the eight.
 
+*Amended 2026-12-14, after 4c's 21 runs and before its two re-runs, by the owner:* a guess's
+from-day follows its English.
+- **The fault:** the sheet's `from` was the last weekday on or before the day the guess was
+  stated, and before its first close (`guess_from`). On 2026-11-26, Thanksgiving, US markets were
+  closed: six English statements name the close of 2026-11-25 and three name 2026-11-27, their
+  first close, so the English failed part 2's `from` and nine guesses were held in all eight.
+- **The rule:** the sheet's `from` is the date the English statement names other than its end,
+  on or before its first close (the latest, if several); a statement naming none keeps the old
+  rule. Over the ledger's 395 guesses this changes 14 (`from-check.py`, evidence): the nine of
+  2026-11-26, BTC and ETH of Saturday 2026-11-28 (crypto trades at weekends), and three stated on
+  a Monday to Wednesday that name the close before (2026-12-07's XLE, 2026-12-08's and
+  2026-12-09's UGA).
+- **Tests:** a statement naming the close before a holiday, one naming its first close, an ISO
+  date, a month and year without a day ("since September 2025", not read as a date), and one
+  naming no date.
+- **Re-runs, by the owner:** 2026-11-22 and 2026-11-26 are written again under this rule, their
+  files deleted first. Their first runs stay in Results as measured; the re-runs are reported
+  apart, with their calls (at most 36 each), and the readers read the re-run files.
+- **The other days** keep their files and verdicts as run; the three guesses of 2026-12-07 to
+  2026-12-09 above are counted as they fell.
+- **The hash test** required a `why` in every text; the ledger's first two rows (2026-11-22's
+  COMP and gold) have no reasoning, so their English has none. A text may now lack a `why` only
+  where its English has none.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
