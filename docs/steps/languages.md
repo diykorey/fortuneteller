@@ -619,33 +619,47 @@ from-day follows its English.
   where its English has none.
 
 *Amended 2026-12-14, after row 4c's results and before row 4d's code:* row 4d, the reviews.
-- **What a review is:** when a guess is graded, the 14:00 draft's `fortuneteller guess` writes the
-  model's look back at its reasoning into the ledger's `review` column, at most 80 words; the
-  stats sub-page shows it as "Looking back: …" (`sub.review`). 20 guesses have one (the ledger on
-  `origin/main` eb41a2b), about 72 words each.
-- **Their file:** `docs/predicts/langs/reviews.json`, keyed as a day's guesses are, with the day
-  in front (`stated|market|direction|last|guesser`), each with `en_hash` (SHA-256 of the English
-  review) and `texts` by language, English included. A review is shown in a language only where
-  its `en_hash` matches the ledger's review; else in English, marked "(in English)", as a guess.
+- **What a review is:** a guess is graded, and its review written, by the 14:00 draft's
+  `fortuneteller guess` (`grade_guesses`, then `review_guesses`), not by the score job as 4c's
+  amendment says: the model's look back at the guess's reasoning, at most 80 words, in the
+  ledger's `review` column, saying whether the guess came true and whether for its reasons
+  ("Right direction, partly for its reasons"). The stats sub-page shows it as "Looking back: …"
+  (`sub.review`, a catalog key in all nine). 20 guesses have one (the ledger on `origin/main`
+  eb41a2b), about 72 words each.
+- **Their file:** `docs/predicts/reviews.json` (outside `langs/`, whose files are days), keyed
+  `stated|market|direction|last|guesser`, each with `en_hash` (SHA-256 of the English review) and
+  `texts` by language, English included. A review is shown in a language where its `en_hash`
+  matches the ledger's review; else in English, marked "(in English)" (`guess.in_english`).
 - **The command:** `fortuneteller languages --reviews` writes every review the file lacks or whose
-  English changed, in one batch: a sheet per review (its market, its grade, the numbers in the
-  English, its points as neutral notes with their ways, extracted as for a guess), eight writes,
-  then part 1 (numbers, as for a guess) and part 2 on each text, a failing text rewritten once and
-  then held in that language.
-- **Part 2's form for a review:** `market`, `grade` ("came true" or "did not", as the review says
-  the guess fared), `language`, each point's way or `missing`, and `extra`; it fails as a guess's
-  does on these fields. There is no date, label or confidence to compare.
-- **The job:** `scripts/release-day.sh draft` runs it after `languages --day`, and
-  `langs/reviews.json` goes in the same commit as the day's file; a run that fails is reported
-  by `notice` and leaves the English shown, as for the day's file.
-- **The bars:** one run over the 20 reviews: at most 36 calls and under 30 minutes; the planted
-  test (a wrong number, a lost grade, an extra line, each held in its language only); the hash
-  test over `reviews.json`; the nine readers on the stats sub-page's reviews in each language,
-  naming market and grade, the same as the English reader's on every review shown in that
-  language (cards shown in English left out, their number stated); then one evening of the job
-  with a new review, end to end.
-- **Expected outcome:** within the calls and minutes; at most 2 of the 20 reviews held in any
-  language, as reviews carry fewer dates than guesses; the readers matching on every review.
+  English changed, in one batch, as a day's guesses: one extraction call for all of them (a sheet
+  per review: its market, its grade from the ledger, the numbers in its notes, its points as
+  neutral notes with their ways), one English reading, the eight written at once and read at
+  once, a failing text rewritten once and then held in that language. A review whose English
+  fails part 1 or 2, after the extraction is redone once, is held in all eight.
+- **Part 2's form for a review:** `market`; `grade` ("came true" or "did not"), compared with the
+  ledger's; `reasons` ("held", "partly" or "did not": whether the review says the guess's
+  reasoning held), for the eight compared with what the English reader found, as a guess's
+  confidence follows its English; `language`; each point's way or `missing`; and `extra`.
+- **The job:** `scripts/release-day.sh draft` runs it after `languages --day`;
+  `docs/predicts/reviews.json` goes in the same commit as the day's file, or in the `langs-` pull
+  request. A run that fails is reported by `notice` and the English stays shown.
+- **Tests:** a planted wrong number, a lost grade, a flipped `reasons` and an extra line, the model
+  stubbed, each held in its language only; a review whose English changed since shown in English,
+  marked; the hash test over `reviews.json`: every key a ledger guess with a review, each `en_hash`
+  that of its English, and its English the ledger's.
+- **The bars:** the run over the 20 reviews at most 36 calls and under 30 minutes (from the
+  command's start to its end, as it prints); the tests above passing; the nine readers on the
+  stats sub-page's reviews in each language, naming market, grade and `reasons`, at most 1 review
+  a language different from the English reader's, reviews shown in English left out and their
+  number stated; and the first evening after the merge whose draft writes a new review, end to
+  end as 4b's: the unit's status 0, `reviews.json` committed before 18:00 New York, its run
+  within 36 calls, read from `data/logs/`. If none comes within 7 evenings, that bar is recorded
+  as not measured.
+- **Expected outcome:** within the calls and minutes; about 2 of the 20 reviews held in some
+  language and at most 4 (4c's rate, 35 of 395, 9 in 100); the readers within their bar; rounds
+  recorded, not a bar, expected in most languages as in 4a to 4c.
+- **Known gaps:** a translation's length is not checked (the prompt asks for at most 90 words);
+  a meaning the form does not name passes, as for guesses.
 - **Calls:** at most 36 for the run and 9 for the readers.
 
 ## How you know it is right
