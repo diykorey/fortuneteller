@@ -1,0 +1,95 @@
+Step 96, row 4b: the languages in the evening job. Evidence.
+The job's own output for these two evenings was not kept: it went to the systemd unit's stdout,
+and this laptop keeps no user journal; the logs in data/logs/ start with step 101 (#671, merged
+2026-12-13 22:21 EET, after both evenings). So the calls, the rounds and each held text's reason
+cannot be read; what follows is read from the committed files, the pull requests and the unit.
+No native speaker read the eight languages.
+
+1. The two evenings
+   4b merged 2026-12-12 10:26Z (#654). The first two evenings after it, both writing at least 12
+   guesses: 2026-12-12 (59 guesses in langs/2026-12-12.json) and 2026-12-13 (68). Neither is
+   chosen; they are the first two.
+
+2. End to end
+   2026-12-12:
+     guesses pull request #659 merged 2026-12-12T19:26:02Z (gh pr view 659 --json mergedAt)
+     langs/2026-12-12.json committed in the front pull request #660, commit 8d06b82,
+       2026-12-12T19:36:18Z = 14:36 New York (git log -- docs/predicts/langs/2026-12-12.json)
+     the languages run, from the guesses' merge to the commit: at most 10.3 minutes
+     #660 merged 2026-12-13T08:33:52Z; the published file is 8d06b82's: no later commit touches it
+     systemctl --user show fortuneteller-draft.service was not read that evening, as the spec
+       asks; read the next morning it shows only the latest run, so this part is not measured
+   2026-12-13:
+     guesses pull request #668 merged 2026-12-13T19:22:42Z
+     langs/2026-12-13.json committed in the front pull request #670, commit 25819f9,
+       2026-12-13T19:34:09Z = 14:34 New York
+     the languages run: at most 11.5 minutes
+     #670 merged 2026-12-13T19:57:42Z; the published file is 25819f9's
+     XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user show fortuneteller-draft.service \
+       -p ExecMainStartTimestamp,ExecMainExitTimestamp,ExecMainStatus, read 2026-12-14 12:00 EET,
+       before the next run:
+       ExecMainStartTimestamp=Sun 2026-12-13 21:00:42 EET   (14:00:42 New York)
+       ExecMainExitTimestamp=Sun 2026-12-13 21:34:13 EET
+       ExecMainStatus=0
+
+3. Held back
+   A guess is held in a language when that language's text is missing from its record.
+   python -I held.py docs/predicts/langs/2026-12-12.json docs/predicts/langs/2026-12-13.json
+   (held.py lists, per record, the languages absent from its texts):
+     docs/predicts/langs/2026-12-12.json: 59 guesses, 64 pairs (ledger and front)
+       held back: GBPUSD|down|2027-01-29|grounded {'ledger': ['fr', 'de', 'it', 'es', 'nl', 'zh-Hans', 'ja', 'uk']}
+       held back: NKY|down|2027-03-12|grounded {'ledger': ['ja']}
+       held back: XLE|down|2027-09-24|oil {'ledger': ['ja']}
+     docs/predicts/langs/2026-12-13.json: 68 guesses, 73 pairs (ledger and front)
+       held back: BTC|down|2027-02-26|grounded {'ledger': ['fr', 'de', 'it', 'es', 'nl', 'zh-Hans', 'ja', 'uk']}
+       held back: ETH|down|2027-03-31|grounded {'ledger': ['ja']}
+       held back: EURUSD|down|2027-04-16|grounded {'ledger': ['ja']}
+       held back: SPY / ES|up|2027-03-12|news {'ledger': ['fr', 'de', 'it', 'es', 'nl', 'zh-Hans', 'ja', 'uk']}
+   Guesses held in at least one language: 3 of 59 and 4 of 68, 7 over the two evenings.
+   A guess held in all eight at once most likely failed part 1 or part 2 on its English, which
+   holds it everywhere; with the output lost, that is not shown.
+
+4. Calls and rounds
+   Not measured: the call log went to stdout with the rest of the job's output (above).
+
+5. The nine readers
+   uv run python scripts/write_catalogs.py guessreaders OUT DAY en fr de it es nl zh-Hans ja uk,
+   run 2026-12-14 06:52-06:59 EET from the main checkout at 9b99998, reading History's cards of
+   each day as each language shows it (a held-back text shows in English, marked). Each line
+   compares a language's reading (market, direction, label, confidence) with the English
+   reader's; 18 calls:
+     2026-12-12 en: 59 cards, 59 as the English
+     2026-12-12 fr: 59 cards, 59 as the English
+     2026-12-12 de: 59 cards, 57 as the English
+         24: ['UNG', 'down', 'our guess', 'high'] not ['UNG', 'down', 'our guess', 'none']
+         36: ['UNG', 'down', 'our guess', 'high'] not ['UNG', 'down', 'our guess', 'none']
+     2026-12-12 it: 59 cards, 59 as the English
+     2026-12-12 es: 59 cards, 59 as the English
+     2026-12-12 nl: 59 cards, 59 as the English
+     2026-12-12 zh-Hans: 59 cards, 58 as the English
+         58: ['XLE', 'down', 'our guess', 'medium'] not ['XLE', 'down', 'our guess', 'low']
+     2026-12-12 ja: 59 cards, 59 as the English
+     2026-12-12 uk: 59 cards, 59 as the English
+     2026-12-13 en: 68 cards, 68 as the English
+     2026-12-13 fr, de, it, es, nl, zh-Hans, ja, uk: each 68 cards, 64 as the English, the same four:
+         11: ['GC / XAU', 'down', 'our guess', 'none'] not ['GC / XAU', 'down', 'our guess', 'low']
+         32: ['KC', 'down', 'our guess', 'none'] not ['KC', 'down', 'our guess', 'low']
+         51: ['GC / XAU', 'down', 'our guess', 'none'] not ['GC / XAU', 'down', 'our guess', 'low']
+         67: ['XLE', 'down', 'our guess', 'none'] not ['XLE', 'down', 'our guess', 'low']
+   2026-12-12: the German texts of the UNG guess say "Wir rechnen deshalb fest damit" (we firmly
+   expect it), where the English states no confidence; the Chinese XLE text says "把握要打些折扣"
+   (our certainty takes some discount), read as medium against the English's low.
+   2026-12-13: the English of these guesses states it ("…analysts are split, so our confidence is
+   low."; "Our confidence is low because shares may already reflect much of this."), in the langs
+   file's English as in the ledger; the eight translations leave the sentence out. The French of
+   the gold guess ending 2027-04-30 ends "Nous nous trompons si des investisseurs inquiets se
+   ruent sur l'or, comme on l'a vu plus tôt ce mois-ci. Les analystes sont d'ailleurs partagés sur
+   l'or." The writers' sheet carries the confidence (src/fortuneteller/__main__.py, the sheet's
+   `hedge` from the ledger's `confidence`), and part 2 passes a text whose reader finds `none` or
+   the sheet's (guess_form_bad, `hedge not in ("none", sheet["hedge"])`), as the amendment of
+   2026-12-12 before 4a's code wrote it. So a translation that drops the confidence passes.
+
+6. The tests
+   uv run pytest -q -n auto tests/test_languages.py, on origin/main 9b99998: 41 passed (the
+   planted held-back tests, part 1, and the hash test over every committed langs/ file, these
+   two days' included).
