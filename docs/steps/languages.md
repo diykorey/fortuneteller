@@ -549,33 +549,50 @@ a guess's confidence follows its English.
 
 *Amended 2026-12-14, before row 4c's first model call, by the owner*
 ([why](../decisions.md#2026-12-14-step-96s-row-4c-split-the-written-days-redone-by-the-owner)):
-- **4c's scope:** every ledger day stated before 4c's first run, each written by
-  `fortuneteller languages --day D --save DIR` under the rule of the amendment before it (a
-  guess's confidence follows its English), then the language chips shown. The 17 days with no
-  `langs/` file (2026-11-22 to 2026-12-04, 2026-12-06 to 2026-12-09) and the four written before
-  that rule (2026-12-05, 2026-12-10, 2026-12-12, 2026-12-13), their files deleted first so that no
-  record is kept from the old prompt: 21 days, 395 guesses (`docs/predicts/our-guesses.csv` on
-  `origin/main` 4f7114c, rows by `stated`). Evenings after 4c's first run are the job's.
+- **4c's scope:** the 21 ledger days stated up to 2026-12-13, 395 guesses
+  (`docs/predicts/our-guesses.csv` on `origin/main` 4f7114c, rows counted by `stated`), each
+  written by `fortuneteller languages --day D` under the rule of the amendment before it (a
+  guess's confidence follows its English), then the language chips shown. They are the 17 days
+  with no `langs/` file (2026-11-22 to 2026-12-04, 2026-12-06 to 2026-12-09) and the four written
+  before that rule (2026-12-05, 2026-12-10, 2026-12-12, 2026-12-13), whose files are deleted in
+  4c's branch before their run so that no record is kept from the old prompt. 2026-12-14 and
+  later are the evening job's, under the new rule already.
 - **The reviews** move to a new row **4d**, with its own amendment: their file, their check and
-  the step in the score job. 4c does not write them.
-- **The chips** are shown in 4c's last commit, after every day is written: the `hidden` attribute
-  and `LANGUAGES_SHOWN` go, the chips (links) styled as the region chips, and the width check
-  expects them shown.
-- **Run** by hand over as many sessions as it takes, in date order; each day's printed line
-  (guesses, calls, minutes, held) and its `held:` lines kept in the evidence.
-- **The bars:** each day at most 36 calls and under 30 minutes; the hash test passing over all 21
-  files; the nine readers (`scripts/write_catalogs.py guessreaders`) on each day's History cards,
-  no card read with a different confidence from the English's, and at most one card a day
-  otherwise different (market, direction or label), as 4a's one miss in 30; the width check
-  passing with the chips shown.
-- **Expected outcome:** within the calls and minutes every day; about 22 guesses held back (4b's
-  two evenings held 7 of 127, 5.5 in 100, applied to 395), at most 30; the round bar recorded,
-  expected to miss on most days as in 4a and 4b. A held guess shows in English, marked, in the
-  language that failed.
+  the step in the score job (`scripts/release-day.sh score`, which grades the guesses). 4c does
+  not write them.
+- **Run** by hand from the main checkout, in date order, over as many sessions as it takes:
+  `fortuneteller languages --day D --save data/logs/4c/D`, its printed output kept in
+  `data/logs/4c/D.log`; the line it ends with (guesses, calls, minutes from the command's start to
+  its end, held) and its `held:` lines copied into `docs/steps/languages-step4c.txt`.
+- **The readers:** `scripts/write_catalogs.py guessreaders` on each day's History cards in all
+  nine, as in 4a and 4b. A card shown in English (its guess held in that language) is left out of
+  that language's count, and their number is stated.
+- **The bars:**
+  - each day at most 36 calls and under 30 minutes, the baseline 4a's 36 and 34 calls (4b's not
+    measured);
+  - the hash test passing over all 21 files;
+  - in each language, over all 21 days, at most 1 card in 50 of those it shows in its own
+    language read with a different confidence from the English's, and at most 1 in 50 with a
+    different market, direction or label;
+  - the width check passing with the chips shown.
+- **Expected outcome:**
+  - the calls and minutes within their bars every day;
+  - about 22 guesses held back (4b's two evenings held 7 of 127, 5.5 in 100, applied to 395), at
+    most 30, and no day with more than a quarter of its guesses held;
+  - in each language, 0 to 3 confidence differences, from the readers' own noise (4a: 1 in 30
+    cards), and 0 to 2 others (4a and 4b: none in 157 cards in eight languages);
+  - the round bar recorded, expected to miss on at least 15 of the 21 days, as in 4a and 4b.
+- **The chips** are shown in 4c's last commit, once all 21 files are written and the hash test
+  passes: the `hidden` attribute and `LANGUAGES_SHOWN` go, the chips (links) are styled as the
+  region chips, and the width check expects them shown. A day that misses a bar is recorded as
+  measured, not run again, and does not hold the chips.
 - **Calls:** at most 36 a day for the writing (756 over 21 days) and 9 a day for the readers
   (189): at most 945.
 - **Two early rows with no confidence** (2026-11-22's COMP and gold, the ledger's only two): their
-  sheet's `hedge` is `none`, so the eight state none.
+  sheet's `hedge` is `none`, so the eight state none. Should the English reader find a confidence
+  in either English, the English fails and that guess is held in all eight, counted with the held.
+- **Known gap:** a text that states the right confidence in muddled words, and that its reader
+  reads as the sheet's, passes; no native speaker reads the eight.
 
 ## How you know it is right
 
