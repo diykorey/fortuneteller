@@ -547,6 +547,36 @@ a guess's confidence follows its English.
   whether it rewrites them. The hash test checks only each text's English and `en_hash`, so they
   stay green; part 2 is not run on them again.
 
+*Amended 2026-12-14, before row 4c's first model call, by the owner*
+([why](../decisions.md#2026-12-14-step-96s-row-4c-split-the-written-days-redone-by-the-owner)):
+- **4c's scope:** every ledger day stated before 4c's first run, each written by
+  `fortuneteller languages --day D --save DIR` under the rule of the amendment before it (a
+  guess's confidence follows its English), then the language chips shown. The 17 days with no
+  `langs/` file (2026-11-22 to 2026-12-04, 2026-12-06 to 2026-12-09) and the four written before
+  that rule (2026-12-05, 2026-12-10, 2026-12-12, 2026-12-13), their files deleted first so that no
+  record is kept from the old prompt: 21 days, 395 guesses (`docs/predicts/our-guesses.csv` on
+  `origin/main` 4f7114c, rows by `stated`). Evenings after 4c's first run are the job's.
+- **The reviews** move to a new row **4d**, with its own amendment: their file, their check and
+  the step in the score job. 4c does not write them.
+- **The chips** are shown in 4c's last commit, after every day is written: the `hidden` attribute
+  and `LANGUAGES_SHOWN` go, the chips (links) styled as the region chips, and the width check
+  expects them shown.
+- **Run** by hand over as many sessions as it takes, in date order; each day's printed line
+  (guesses, calls, minutes, held) and its `held:` lines kept in the evidence.
+- **The bars:** each day at most 36 calls and under 30 minutes; the hash test passing over all 21
+  files; the nine readers (`scripts/write_catalogs.py guessreaders`) on each day's History cards,
+  no card read with a different confidence from the English's, and at most one card a day
+  otherwise different (market, direction or label), as 4a's one miss in 30; the width check
+  passing with the chips shown.
+- **Expected outcome:** within the calls and minutes every day; about 22 guesses held back (4b's
+  two evenings held 7 of 127, 5.5 in 100, applied to 395), at most 30; the round bar recorded,
+  expected to miss on most days as in 4a and 4b. A held guess shows in English, marked, in the
+  language that failed.
+- **Calls:** at most 36 a day for the writing (756 over 21 days) and 9 a day for the readers
+  (189): at most 945.
+- **Two early rows with no confidence** (2026-11-22's COMP and gold, the ledger's only two): their
+  sheet's `hedge` is `none`, so the eight state none.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
