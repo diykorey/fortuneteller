@@ -255,9 +255,11 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   Row 4 split in three (2026-12-11). 4a, the `languages` command and the page, done
   2026-12-12: calls and minutes within their bars on two days run by hand, the guesses held back
   far over the expected one (5 of 12, 12 of 18), the nine readers missing by one card. 4b, the
-  14:00 job, in progress: part 2 loosened twice by the owner, the job built and installed
-  ([#654](https://github.com/diykorey/fortuneteller/pull/654), 2026-12-12); its two evenings
-  next. Next: 4c, the past guesses.
+  14:00 job, done 2026-12-14: on its first two evenings the file was in the front pull request
+  within 10.3 and 11.5 minutes, before 18:00 New York; 7 guesses held back against one expected, the nine
+  readers missed (all eight dropped "our confidence is low" on four cards of 2026-12-13, which
+  part 2 passes), the calls and rounds not measured (the output was not kept). Next: part 2's
+  confidence rule, in a dated amendment, then 4c, the past guesses.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
