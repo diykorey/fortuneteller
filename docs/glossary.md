@@ -760,6 +760,14 @@ Terms are grouped by what they are about, alphabetical within each group.
   WCAG's formula. Text needs 4.5:1 or 7:1 by its size; a chart's mark needs 3:1.
 - **WCAG** (Web Content Accessibility Guidelines) — *added 2026-12-13*: the web's standard
   rules for pages people with poor sight or other needs can use.
+- **SEO** (search engine optimisation) — *added 2026-12-14* (step 103): making a page easy for
+  search engines such as Google or Bing to find, read and rank.
+- **AEO** (answer engine optimisation) — *added 2026-12-14* (step 103): making a page the source
+  of a direct answer, such as a search engine's answer box or a voice assistant's reply.
+- **GEO** (generative engine optimisation) — *added 2026-12-14* (step 103): making a page one
+  that AI chat tools, which write answers from the web, read, quote and link.
+- **AIO** (AI optimisation; also AI Overviews) — *added 2026-12-14* (step 103): making a page
+  show in AI-written summaries at the top of search results, such as Google's AI Overviews.
 - **CVD** (colour vision deficiency) — *added 2026-12-13*: colour blindness, most often of
   red and green; about 1 man in 12 has some form.
 - **ERS** (Economic Research Service) — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)):
