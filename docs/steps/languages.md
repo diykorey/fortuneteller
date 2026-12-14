@@ -547,6 +547,77 @@ a guess's confidence follows its English.
   whether it rewrites them. The hash test checks only each text's English and `en_hash`, so they
   stay green; part 2 is not run on them again.
 
+*Amended 2026-12-14, before row 4c's first model call, by the owner*
+([why](../decisions.md#2026-12-14-step-96s-row-4c-split-the-written-days-redone-by-the-owner)):
+- **4c's scope:** the 21 ledger days stated up to 2026-12-13, 395 guesses
+  (`docs/predicts/our-guesses.csv` on `origin/main` 4f7114c, rows counted by `stated`), each
+  written by `fortuneteller languages --day D` under the rule of the amendment before it (a
+  guess's confidence follows its English), then the language chips shown. They are the 17 days
+  with no `langs/` file (2026-11-22 to 2026-12-04, 2026-12-06 to 2026-12-09) and the four written
+  before that rule (2026-12-05, 2026-12-10, 2026-12-12, 2026-12-13), whose files are deleted in
+  4c's branch before their run so that no record is kept from the old prompt. 2026-12-14 and
+  later are the evening job's, under the new rule already.
+- **The reviews** move to a new row **4d**, with its own amendment: their file, their check and
+  the step in the score job (`scripts/release-day.sh score`, which grades the guesses). 4c does
+  not write them.
+- **Run** by hand in 4c's branch, in date order, over as many sessions as it takes:
+  `fortuneteller languages --day D --save data/logs/4c/D`, its printed output kept in
+  `data/logs/4c/D.log` (the main checkout's `data/logs/`, not committed); the line it ends with (guesses, calls, minutes from the command's start to
+  its end, held) and its `held:` lines copied into `docs/steps/languages-step4c.txt`.
+- **The readers:** `scripts/write_catalogs.py guessreaders` on each day's History cards in all
+  nine, as in 4a and 4b. A card shown in English (its guess held in that language) is left out of
+  that language's count, and their number is stated.
+- **The bars:**
+  - each day at most 36 calls and under 30 minutes, the baseline 4a's 36 and 34 calls (4b's not
+    measured);
+  - the hash test passing over all 21 files;
+  - in each language, over all 21 days, at most 1 card in 50 of those it shows in its own
+    language read with a different confidence from the English's, and at most 1 in 50 with a
+    different market, direction or label;
+  - the width check passing with the chips shown.
+- **Expected outcome:**
+  - the calls and minutes within their bars every day;
+  - about 22 guesses held back (4b's two evenings held 7 of 127, 5.5 in 100, applied to 395), at
+    most 30, and no day with more than a quarter of its guesses held;
+  - in each language, 0 to 3 confidence differences, from the readers' own noise (4a: 1 in 30
+    cards), and 0 to 2 others (4a and 4b: none in 157 cards in eight languages);
+  - the round bar recorded, expected to miss on at least 15 of the 21 days, as in 4a and 4b.
+- **The chips** are shown in 4c's last commit, once all 21 files are written and the hash test
+  passes: the `hidden` attribute and `LANGUAGES_SHOWN` go, the chips (links) are styled as the
+  region chips, and the width check expects them shown. A day that misses a bar is recorded as
+  measured, not run again, and does not hold the chips.
+- **Calls:** at most 36 a day for the writing (756 over 21 days) and 9 a day for the readers
+  (189): at most 945.
+- **Two early rows with no confidence** (2026-11-22's COMP and gold, the ledger's only two): their
+  sheet's `hedge` is `none`, so the eight state none. Should the English reader find a confidence
+  in either English, the English fails and that guess is held in all eight, counted with the held.
+- **Known gap:** a text that states the right confidence in muddled words, and that its reader
+  reads as the sheet's, passes; no native speaker reads the eight.
+
+*Amended 2026-12-14, after 4c's 21 runs and before its two re-runs, by the owner:* a guess's
+from-day follows its English.
+- **The fault:** the sheet's `from` was the last weekday on or before the day the guess was
+  stated, and before its first close (`guess_from`). On 2026-11-26, Thanksgiving, US markets were
+  closed: six English statements name the close of 2026-11-25 and three name 2026-11-27, their
+  first close, so the English failed part 2's `from` and nine guesses were held in all eight.
+- **The rule:** the sheet's `from` is the date the English statement names other than its end,
+  on or before its first close (the latest, if several); a statement naming none keeps the old
+  rule. Over the ledger's 395 guesses this changes 14 (`from-check.py`, evidence): the nine of
+  2026-11-26, BTC and ETH of Saturday 2026-11-28 (crypto trades at weekends), and three stated on
+  a Monday to Wednesday that name the close before (2026-12-07's XLE, 2026-12-08's and
+  2026-12-09's UGA).
+- **Tests:** a statement naming the close before a holiday, one naming its first close, an ISO
+  date, a month and year without a day ("since September 2025", not read as a date), and one
+  naming no date.
+- **Re-runs, by the owner:** 2026-11-22 and 2026-11-26 are written again under this rule, their
+  files deleted first. Their first runs stay in Results as measured; the re-runs are reported
+  apart, with their calls (at most 36 each), and the readers read the re-run files.
+- **The other days** keep their files and verdicts as run; the three guesses of 2026-12-07 to
+  2026-12-09 above are counted as they fell.
+- **The hash test** required a `why` in every text; the ledger's first two rows (2026-11-22's
+  COMP and gold) have no reasoning, so their English has none. A text may now lack a `why` only
+  where its English has none.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -950,3 +1021,52 @@ cannot be judged: the job's output on these two evenings was not kept, as the lo
   cannot be read.
 - **Not measured, by the owner's choice:** see the amendment of 2026-12-14 after these results.
 - 18 calls for the nine readers (`scripts/write_catalogs.py guessreaders`), nine an evening.
+
+### Row 4c, the past guesses (2026-12-14)
+
+**In plain words:** every guess made from 2026-11-22 to 2026-12-13, 395 in all, now has its text
+in the eight other languages where it passed the checks, and the language chips are shown. Each
+day stayed within the calls and the minutes. More guesses were held back than expected: 42 as
+first run, 35 in the files after 2026-11-22 and 2026-11-26 were run again under the from-day
+amendment, against at most 30. Most (26 of the 35) are held in every language because their
+English failed part 1 or part 2: the ledger's first two rows are headlines with no dates; numbers,
+dates, points or a confidence the English reader read otherwise; and COIN, a market not in the
+readers' list. Five held guesses fell to the from-day fault on days not run again (2026-11-28's
+BTC and ETH, 2026-12-07's XLE, 2026-12-08's and 2026-12-09's UGA), among them 2026-12-07's one of
+three. A held guess shows in English, marked. The nine readers found no
+translation with a different market, direction or label. They found 6 to 8 cards a language with
+a different confidence, all one way: the translation says "low" where the readers' English reader
+found no confidence. The run's English reader had read a confidence in each of those Englishes,
+so the writers were told to state it, and did; on the one card whose English was read for this
+(2026-12-05's coffee), it only hints at it ("close to a coin toss"). The others were not read. Seven
+languages are within their bar; Chinese misses it by one card. A model call that fails ends the
+whole day's run: nine days were run again after the account's usage limit, and 2026-12-13 twice.
+No native speaker read the eight.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Calls, at most 36 a day | Met by every finished run: 20 to 36; 638 in all over the 23 finished runs. The ten failed runs' calls were not saved, so a day's calls over all its attempts are not known | `uv run fortuneteller languages --day D --save data/logs/4c/D`; [evidence](languages-step4c.txt) section 2 |
+| Minutes, under 30 a day | Met by every finished run: 1.1 to 11.1 | same |
+| The hash test over all 21 files | Passes, with the amendment's change for the two rows with no reasoning | `uv run pytest tests/test_languages.py`; evidence section 6 |
+| Readers: at most 1 card in 50 a language with a different confidence | **Missed in Chinese:** 8 of 366 (bar 7.3). Met in the others: French 6 of 368, German 7 of 368, Italian 6 of 367, Spanish 6 of 369, Dutch 6 of 368, Japanese 6 of 366, Ukrainian 6 of 369 (bars 7.3 to 7.4). Cards shown in English are left out, 26 to 29 a language counted from the files; Dutch's 2026-12-06 Brent card, held in all eight, is one | `uv run python scripts/write_catalogs.py guessreaders OUT D <lang>…`; evidence section 5 |
+| Readers: at most 1 in 50 with a different market, direction or label | Met: 0 in every language | same |
+| The width check with the chips shown | Passes | `uv run pytest tests/test_predicts.py`; evidence section 6 |
+| Expected: about 22 held, at most 30 | **Missed:** 42 as first run, 35 in the final files (26 in all eight) | `python -I held4c.py`; evidence section 3 |
+| Expected: no day with over a quarter held | **Missed:** 2026-11-22 5 of 12 and 2026-11-26 9 of 17 as first run; in the final files 2026-12-07, 1 of 3 | same |
+| Expected: 0 to 3 confidence differences a language | **Missed:** 6 to 8 | evidence section 5 |
+| Expected: 0 to 2 other differences | Met: 0 | same |
+| Expected: rounds missing on at least 15 of 21 days | As expected: 20 of 21 days had a round in their final run. Counted per pull request and language as the 2026-12-11 amendment defines a round, every language had more than one (fr and de 4 days, zh-Hans 19), so the round bar is missed in all eight | evidence section 7 |
+
+- **Expected outcome:** missed on the held guesses and the confidence differences; met on the
+  calls, minutes and other differences.
+- **The re-runs** (by the owner, after the from-day amendment): 2026-11-22 from 5 held to 3 (the
+  two headline rows and COIN, a market not in the readers' list), 2026-11-26 from 9 to 4.
+- **The confidence differences** come from two readings of one English, not from the writers:
+  the run's English reader sets the sheet's confidence, and the readers bar's English reader,
+  another call, read the same hints as none. A further gap, not a fix made here.
+- **A failed call ends the day's run;** retrying a failed call once is a change for a later step.
+- 827 calls saved: 638 for the runs that finished and 189 for the readers; the failed runs' calls
+  come on top, not saved.
+- *A test changed after it failed (2026-12-14):* the theme test read the page's first link's
+  colour, which with the chips shown is a chip; it now reads the first link outside them. Not a
+  bar of 4c.

@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import calendar
 import re
 import math
 import os
@@ -6673,8 +6674,16 @@ def en_hash(pair: Mapping[str, str]) -> str:
     return hashlib.sha256(f"{pair['statement']}\n{pair['why']}".encode()).hexdigest()
 
 
-def guess_from(r: Mapping[str, str]) -> str:
-    """The day whose close a guess compares with: the last weekday on or before the day it was
+STATED_DATE = re.compile(
+    r"\b(\d{4})-(\d{2})-(\d{2})\b|\b(January|February|March|April|May|June|July|August|September|"
+    r"October|November|December) (\d{1,2})(?:st|nd|rd|th)?\b(?:,? (\d{4}))?"
+)
+MONTH_NUMBER = {m: i for i, m in enumerate(calendar.month_name) if m}
+
+
+def guess_from(r: Mapping[str, str], statement: str | None = None) -> str:
+    """The day whose close a guess compares with: the date its English statement names other than
+    its end, on or before its first close; else the last weekday on or before the day it was
     stated, and before its first close."""
 
     def back(d: date) -> date:
@@ -6683,7 +6692,24 @@ def guess_from(r: Mapping[str, str]) -> str:
         return d
 
     first = date.fromisoformat(r["first"])
-    return min(back(date.fromisoformat(r["stated"])), back(first - timedelta(days=1))).isoformat()
+    stated = date.fromisoformat(r["stated"])
+    named = []
+    for m in STATED_DATE.finditer(statement if statement is not None else r.get("statement", "")):
+        if m.group(1):
+            d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        else:
+            year = int(m.group(6)) if m.group(6) else stated.year
+            try:
+                d = date(year, MONTH_NUMBER[m.group(4)], int(m.group(5)))
+            except ValueError:
+                continue
+            if not m.group(6) and d > first:
+                d = d.replace(year=year - 1)
+        if d.isoformat() != r["last"] and d <= first:
+            named.append(d)
+    if named:
+        return max(named).isoformat()
+    return min(back(stated), back(first - timedelta(days=1))).isoformat()
 
 
 def guess_numbers(text: str, lang: str) -> list[float]:
@@ -6929,7 +6955,7 @@ def languages_day(
                 "market": r["market"],
                 "direction": r["direction"],
                 "first": r["first"],
-                "from": guess_from(r),
+                "from": guess_from(r, pair["statement"]),
                 "last": r["last"],
                 "label": "our guess",
                 "hedge": r.get("confidence") or "none",

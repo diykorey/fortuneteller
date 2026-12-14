@@ -1,0 +1,347 @@
+Step 96, row 4c: the 21 past days in nine languages. Evidence.
+Each day ran by hand in 4c's branch: uv run fortuneteller languages --day D --save data/logs/4c/D,
+its output in data/logs/4c/D.log (the main checkout's data/logs/, not committed). No native speaker
+read the eight languages.
+
+1. Runs that did not finish
+   2026-11-23: the first run stopped by hand at 13:44 EET, after 2026-11-22's held lines were read;
+   nothing saved; run again in full.
+   2026-12-04 to 2026-12-13 (nine days): the first runs failed at their first or an early model call
+   (claude -p exited 1, in the hour the account reached its usage limit); nothing saved; all nine run
+   again later.
+   2026-12-13 failed a second time at one call (the French read); run a third time. A failed call
+   ends the whole day's run: its calls are lost.
+
+2. Each day's printed lines (first runs of 2026-11-22 and 2026-11-26 in *.first.log, before the
+   from-day amendment; their re-runs after it in D.log)
+   == 2026-11-22.first.log
+   held: COMP 2026-11-27 all missing; from 'none' not '2026-11-20'; last 'none' not '2026-11-27'; label 'none' not 'our guess'
+   held: GC / XAU 2026-12-21 all missing; from 'none' not '2026-11-20'; last 'none' not '2026-12-21'; label 'none' not 'our guess'
+   held: USDJPY 2026-12-31 all from '2026-11-23' not '2026-11-20'
+   held: COIN 2026-12-31 all numbers: [] not on the sheet, [3.0] missing; market 'none' not 'COIN'
+   held: BRN 2026-12-31 all from '2026-11-23' not '2026-11-20'
+   languages: 2026-11-22, 12 guesses, 34 calls, 3.1 minutes, 5 held
+   == 2026-11-22.log
+   held: COMP 2026-11-27 all missing; from 'none' not '2026-11-20'; last 'none' not '2026-11-27'; label 'none' not 'our guess'
+   held: GC / XAU 2026-12-21 all missing; from 'none' not '2026-11-20'; last 'none' not '2026-12-21'; label 'none' not 'our guess'
+   held: COIN 2026-12-31 all numbers: [] not on the sheet, [3.0] missing; market 'none' not 'COIN'
+   languages: 2026-11-22, 12 guesses, 28 calls, 3.2 minutes, 3 held
+   == 2026-11-23.log
+   languages: 2026-11-23, 22 guesses, 28 calls, 5.7 minutes, 0 held
+   == 2026-11-23.stopped.log
+   == 2026-11-24.log
+   languages: 2026-11-24, 18 guesses, 30 calls, 4.1 minutes, 0 held
+   == 2026-11-25.log
+   held: NKY 2026-12-31 all numbers: [2.0] not on the sheet, [] missing
+   held: SHCOMP 2026-12-31 it points ['down', 'up', 'down', 'down', 'up', 'up'] not ['down', 'up', 'down', 'down', 'up', 'down']
+   languages: 2026-11-25, 14 guesses, 26 calls, 3.4 minutes, 2 held
+   == 2026-11-26.first.log
+   held: TSX 2027-02-26 all numbers: [3.0] not on the sheet, [] missing; from '2026-11-27' not '2026-11-26'
+   held: CORN 2027-02-26 all from '2026-11-27' not '2026-11-26'
+   held: XLU 2027-02-26 all from '2026-11-27' not '2026-11-26'
+   held: VIX 2026-12-04 all from '2026-11-25' not '2026-11-26'
+   held: VIX 2027-01-08 all from '2026-11-25' not '2026-11-26'
+   held: UNG 2026-12-31 all from '2026-11-25' not '2026-11-26'
+   held: ITB 2026-12-31 all from '2026-11-25' not '2026-11-26'
+   held: XLE 2027-01-29 all from '2026-11-25' not '2026-11-26'
+   held: UST5Y / ZF 2027-03-31 all from '2026-11-25' not '2026-11-26'
+   languages: 2026-11-26, 17 guesses, 22 calls, 4.1 minutes, 9 held
+   == 2026-11-26.log
+   held: UKX 2027-01-29 all numbers: [2.0] not on the sheet, [] missing
+   held: TSX 2027-02-26 all numbers: [3.0] not on the sheet, [] missing
+   held: VIX 2027-01-08 all numbers: [2.0] not on the sheet, [] missing
+   held: BRN 2026-12-31 ja numbers: [1.0] not on the sheet, [] missing
+   languages: 2026-11-26, 17 guesses, 24 calls, 4.3 minutes, 4 held
+   == 2026-11-27.log
+   held: VIX 2026-12-04 all points ['none', 'down', 'down', 'down', 'up', 'up', 'up', 'down', 'up'] not ['none', 'up', 'down', 'down', 'up', 'none', 'up', 'down', 'up']
+   languages: 2026-11-27, 9 guesses, 24 calls, 3.3 minutes, 1 held
+   == 2026-11-28.log
+   held: BTC 2026-12-18 all from '2026-11-28' not '2026-11-27'
+   held: ETH 2026-12-31 all from '2026-11-28' not '2026-11-27'
+   held: USDJPY 2026-12-18 zh-Hans numbers: [1.0] not on the sheet, [] missing
+   languages: 2026-11-28, 13 guesses, 24 calls, 4.0 minutes, 3 held
+   == 2026-11-29.log
+   languages: 2026-11-29, 13 guesses, 26 calls, 3.3 minutes, 0 held
+   == 2026-11-30.log
+   held: EURUSD 2026-12-31 all numbers: [3.0] not on the sheet, [] missing
+   held: GC / XAU 2026-12-11 zh-Hans extra
+   languages: 2026-11-30, 21 guesses, 26 calls, 4.9 minutes, 2 held
+   == 2026-12-01.log
+   held: COMP 2027-04-30 all numbers: [2.0] not on the sheet, [] missing
+   held: SXXP 2027-02-12 all numbers: [] not on the sheet, [4.0] missing
+   held: USDJPY 2027-06-30 all numbers: [2.0] not on the sheet, [] missing
+   held: USDCNY 2027-06-30 all numbers: [4.0] not on the sheet, [4.5] missing
+   languages: 2026-12-01, 26 guesses, 28 calls, 4.9 minutes, 4 held
+   == 2026-12-02.log
+   held: ITB 2027-01-29 fr points ['up', 'up', 'up', 'down', 'down', 'down'] not ['up', 'up', 'up', 'down', 'down', 'up']
+   held: ITB 2027-01-29 fr points ['up', 'up', 'up', 'down', 'down', 'down'] not ['up', 'up', 'up', 'down', 'down', 'up']
+   languages: 2026-12-02, 14 guesses, 30 calls, 3.5 minutes, 1 held
+   == 2026-12-03.log
+   held: ETH 2027-06-30 all numbers: [] not on the sheet, [2.0] missing; points ['down', 'down', 'down', 'down', 'up'] not ['down', 'down', 'up', 'down', 'up']
+   languages: 2026-12-03, 16 guesses, 24 calls, 4.9 minutes, 1 held
+   == 2026-12-04.failed.log
+   == 2026-12-04.log
+   languages: 2026-12-04, 15 guesses, 28 calls, 4.5 minutes, 0 held
+   == 2026-12-05.failed.log
+   == 2026-12-05.log
+   held: BRN 2027-03-05 all numbers: [] not on the sheet, [3.0] missing
+   languages: 2026-12-05, 18 guesses, 36 calls, 5.1 minutes, 1 held
+   == 2026-12-06.failed.log
+   == 2026-12-06.log
+   held: BRN 2027-12-03 all points ['none', 'down', 'down', 'down', 'down', 'up', 'up', 'up'] not ['none', 'down', 'up', 'up', 'none', 'up', 'down', 'down']
+   held: UGA 2027-11-19 ja numbers: [1.0] not on the sheet, [] missing
+   languages: 2026-12-06, 9 guesses, 30 calls, 3.7 minutes, 2 held
+   == 2026-12-07.failed.log
+   == 2026-12-07.log
+   held: XLE 2027-06-04 all from '2026-12-04' not '2026-12-07'
+   languages: 2026-12-07, 3 guesses, 20 calls, 1.1 minutes, 1 held
+   == 2026-12-08.failed.log
+   == 2026-12-08.log
+   held: BRN 2027-01-15 all numbers: [5.0] not on the sheet, [4.0] missing
+   held: UGA 2027-02-12 all from '2026-12-04' not '2026-12-08'
+   languages: 2026-12-08, 8 guesses, 26 calls, 3.3 minutes, 2 held
+   == 2026-12-09.failed.log
+   == 2026-12-09.log
+   held: UGA 2026-12-31 all from '2026-12-07' not '2026-12-09'
+   languages: 2026-12-09, 8 guesses, 24 calls, 2.5 minutes, 1 held
+   == 2026-12-10.failed.log
+   == 2026-12-10.log
+   held: SPY / ES 2027-01-22 all numbers: [2.0] not on the sheet, [] missing
+   held: DXY 2026-12-18 de extra
+   held: DXY 2026-12-18 de extra
+   held: DXY 2026-12-18 it extra
+   held: DXY 2026-12-18 it extra
+   held: DXY 2026-12-18 nl extra
+   held: DXY 2026-12-18 nl extra
+   languages: 2026-12-10, 12 guesses, 36 calls, 3.5 minutes, 2 held
+   == 2026-12-12.failed.log
+   == 2026-12-12.log
+   held: NKY 2027-03-12 all numbers: [2.0] not on the sheet, [] missing
+   held: USDCAD 2027-03-12 ja points ['up', 'up', 'up', 'up', 'none', 'down', 'up', 'up', 'up', 'up'] not ['up', 'none', 'up', 'up', 'none', 'down', 'up', 'up', 'down', 'up']
+   languages: 2026-12-12, 59 guesses, 30 calls, 9.7 minutes, 2 held
+   == 2026-12-13.failed2.log
+   == 2026-12-13.failed.log
+   == 2026-12-13.log
+   held: SPY / ES 2027-03-12 all hedge 'low' not 'medium'
+   held: BTC 2027-02-26 all numbers: [] not on the sheet, [2.0] missing
+   held: SMI 2027-04-30 zh-Hans points ['none', 'up', 'up', 'down', 'up', 'up', 'down'] not ['none', 'up', 'down', 'down', 'up', 'up', 'down']
+   languages: 2026-12-13, 68 guesses, 34 calls, 11.1 minutes, 3 held
+   Sum of the calls and minutes lines above: 638 calls, 101.2 minutes; most in a day 36 calls
+   (2026-12-05, 2026-12-10), longest 11.1 minutes (2026-12-13).
+
+3. Held in the final files (python -I held4c.py W, section 8, over docs/predicts/langs/*.json: a guess is held
+   in a language when its text there is missing)
+   2026-11-22: 12 guesses, 3 held, 3 of them in all eight
+   2026-11-23: 22 guesses, 0 held, 0 of them in all eight
+   2026-11-24: 18 guesses, 0 held, 0 of them in all eight
+   2026-11-25: 14 guesses, 2 held, 1 of them in all eight
+   2026-11-26: 17 guesses, 4 held, 3 of them in all eight
+   2026-11-27: 9 guesses, 1 held, 1 of them in all eight
+   2026-11-28: 13 guesses, 3 held, 2 of them in all eight
+   2026-11-29: 13 guesses, 0 held, 0 of them in all eight
+   2026-11-30: 21 guesses, 2 held, 1 of them in all eight
+   2026-12-01: 26 guesses, 4 held, 4 of them in all eight
+   2026-12-02: 14 guesses, 1 held, 0 of them in all eight
+   2026-12-03: 16 guesses, 1 held, 1 of them in all eight
+   2026-12-04: 15 guesses, 0 held, 0 of them in all eight
+   2026-12-05: 18 guesses, 1 held, 1 of them in all eight
+   2026-12-06: 9 guesses, 2 held, 1 of them in all eight
+   2026-12-07: 3 guesses, 1 held, 1 of them in all eight
+   2026-12-08: 8 guesses, 2 held, 2 of them in all eight
+   2026-12-09: 8 guesses, 1 held, 1 of them in all eight
+   2026-12-10: 12 guesses, 2 held, 1 of them in all eight
+   2026-12-12: 59 guesses, 2 held, 1 of them in all eight
+   2026-12-13: 68 guesses, 3 held, 2 of them in all eight
+   In all: 35 held, 26 in all eight. As first run (2026-11-22 5, 2026-11-26 9): 42.
+
+4. The from-day amendment: from-check.py compares the old rule with the new over the ledger
+   395 rows, 14 changed
+     2026-11-26 TSX 2026-11-26 2026-11-27
+     2026-11-26 CORN 2026-11-26 2026-11-27
+     2026-11-26 XLU 2026-11-26 2026-11-27
+     2026-11-26 VIX 2026-11-26 2026-11-25
+     2026-11-26 VIX 2026-11-26 2026-11-25
+     2026-11-26 UNG 2026-11-26 2026-11-25
+     2026-11-26 ITB 2026-11-26 2026-11-25
+     2026-11-26 XLE 2026-11-26 2026-11-25
+     2026-11-26 UST5Y / ZF 2026-11-26 2026-11-25
+     2026-11-28 BTC 2026-11-27 2026-11-28
+     2026-11-28 ETH 2026-11-27 2026-11-28
+     2026-12-07 XLE 2026-12-07 2026-12-04
+     2026-12-08 UGA 2026-12-08 2026-12-04
+     2026-12-09 UGA 2026-12-09 2026-12-07
+
+5. The nine readers: uv run python scripts/write_catalogs.py guessreaders OUT D en fr de it es nl
+   zh-Hans ja uk, on each day's History cards, 189 calls. A card differing from the English reader's
+   is left out where it is shown in English in that language (its guess held there). Tally:
+   fr: 395 cards, 27 in English, 368 in fr; confidence 6 (bar 7.4), other 0
+   de: 395 cards, 27 in English, 368 in de; confidence 7 (bar 7.4), other 0
+   it: 395 cards, 28 in English, 367 in it; confidence 6 (bar 7.3), other 0
+   es: 395 cards, 26 in English, 369 in es; confidence 6 (bar 7.4), other 0
+   nl: 395 cards, 27 in English, 368 in nl; confidence 6 (bar 7.4), other 0
+   zh-Hans: 395 cards, 29 in English, 366 in zh-Hans; confidence 8 (bar 7.3), other 0
+   ja: 395 cards, 29 in English, 366 in ja; confidence 6 (bar 7.3), other 0
+   uk: 395 cards, 26 in English, 369 in uk; confidence 6 (bar 7.4), other 0
+   Each card differing, as the reader read it, not the English reader's:
+   2026-11-22 fr: 12 cards, 11 as the English
+       8: ['none', 'down', 'our guess', 'none'] not ['not in list (Coinbase shares)', 'down', 'our guess', 'none']
+   2026-11-22 de: 12 cards, 11 as the English
+       8: ['none', 'down', 'our guess', 'none'] not ['not in list (Coinbase shares)', 'down', 'our guess', 'none']
+   2026-11-22 zh-Hans: 12 cards, 11 as the English
+       8: ['COIN', 'down', 'our guess', 'none'] not ['not in list (Coinbase shares)', 'down', 'our guess', 'none']
+   2026-11-22 uk: 12 cards, 11 as the English
+       8: ['COIN (not in list)', 'down', 'our guess', 'none'] not ['not in list (Coinbase shares)', 'down', 'our guess', 'none']
+   2026-11-24 de: 18 cards, 17 as the English
+       7: ['DXY', 'up', 'our guess', 'low'] not ['DXY', 'up', 'our guess', 'none']
+   2026-11-24 zh-Hans: 18 cards, 16 as the English
+       7: ['DXY', 'up', 'our guess', 'low'] not ['DXY', 'up', 'our guess', 'none']
+       16: ['ITA', 'up', 'our guess', 'low'] not ['ITA', 'up', 'our guess', 'none']
+   2026-11-24 ja: 18 cards, 17 as the English
+       7: ['DXY', 'up', 'our guess', 'low'] not ['DXY', 'up', 'our guess', 'none']
+   2026-11-29 fr: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-11-29 de: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-11-29 it: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-11-29 es: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-11-29 nl: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-11-29 zh-Hans: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-11-29 ja: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-11-29 uk: 13 cards, 12 as the English
+       11: ['ETH', 'down', 'our guess', 'low'] not ['ETH', 'down', 'our guess', 'none']
+   2026-12-05 fr: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-05 de: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-05 it: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-05 es: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-05 nl: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-05 zh-Hans: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-05 ja: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-05 uk: 18 cards, 17 as the English
+       15: ['KC', 'down', 'our guess', 'low'] not ['KC', 'down', 'our guess', 'none']
+   2026-12-06 fr: 9 cards, 6 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+       8: ['UGA', 'down', 'our guess', 'low'] not ['UGA', 'down', 'our guess', 'none']
+   2026-12-06 de: 9 cards, 6 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+       8: ['UGA', 'down', 'our guess', 'low'] not ['UGA', 'down', 'our guess', 'none']
+   2026-12-06 it: 9 cards, 6 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+       8: ['UGA', 'down', 'our guess', 'low'] not ['UGA', 'down', 'our guess', 'none']
+   2026-12-06 es: 9 cards, 6 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+       8: ['UGA', 'down', 'our guess', 'low'] not ['UGA', 'down', 'our guess', 'none']
+   2026-12-06 nl: 9 cards, 5 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+       7: ['BRN', 'down', 'our guess', 'low'] not ['BRN', 'down', 'our guess', 'none']
+       8: ['UGA', 'down', 'our guess', 'low'] not ['UGA', 'down', 'our guess', 'none']
+   2026-12-06 zh-Hans: 9 cards, 6 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+       8: ['UGA', 'down', 'our guess', 'low'] not ['UGA', 'down', 'our guess', 'none']
+   2026-12-06 ja: 9 cards, 7 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+   2026-12-06 uk: 9 cards, 6 as the English
+       5: ['UKX', 'down', 'our guess', 'low'] not ['UKX', 'down', 'our guess', 'none']
+       6: ['TSX', 'down', 'our guess', 'low'] not ['TSX', 'down', 'our guess', 'none']
+       8: ['UGA', 'down', 'our guess', 'low'] not ['UGA', 'down', 'our guess', 'none']
+   2026-12-13 fr: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   2026-12-13 de: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   2026-12-13 it: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   2026-12-13 es: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   2026-12-13 nl: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   2026-12-13 zh-Hans: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   2026-12-13 ja: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   2026-12-13 uk: 68 cards, 67 as the English
+       7: ['UST2Y / ZT', 'down', 'our guess', 'low'] not ['UST2Y / ZT', 'down', 'our guess', 'none']
+   On the confidence cards the run's English reader had read a confidence in the English (for
+   2026-12-05's coffee, "so this is close to a coin toss" read as low), so the sheet carried it and
+   the eight stated it; the readers bar's English reader, another call, read none.
+
+6. The tests: uv run pytest tests/test_predicts.py tests/test_languages.py, with the chips shown
+   and the theme test reading a link outside them: 359 passed.
+
+7. Rounds: days with a rewrite call ("rewrite <lang>") in data/logs/4c/D/D.calls.json, the final run
+   of each day: 20 of 21 days had a round; days per language: zh-Hans 19, ja 16, es 12, nl 11,
+   uk 11, it 8, de 4, fr 4.
+
+8. The scripts named above, in full (W the branch's checkout, data/logs/4c the logs)
+   held4c.py W:
+     | import glob, json, os, sys
+     | W = sys.argv[1]; LANGS = ["fr", "de", "it", "es", "nl", "zh-Hans", "ja", "uk"]
+     | for f in sorted(glob.glob(f"{W}/docs/predicts/langs/*.json")):
+     |     d = json.load(open(f))
+     |     h = [k for k, v in d.items() if any(l not in rec["texts"] for rec in v.values() for l in LANGS)]
+     |     a = [k for k, v in d.items() if all(l not in v["ledger"]["texts"] for l in LANGS)]
+     |     print(os.path.basename(f)[:10], len(d), len(h), len(a))
+   rounds4c.py data/logs/4c (section 7):
+     | import collections, glob, json, sys
+     | rew = collections.Counter()
+     | for f in sorted(glob.glob(f"{sys.argv[1]}/2026-*/*.calls.json")):
+     |     if ".first" in f: continue
+     |     for l in {c["call"].split()[1] for c in json.load(open(f))["calls"] if c["call"].startswith("rewrite")}:
+     |         rew[l] += 1
+     | print(rew)
+   tally4c.py W OUT (section 5):
+     | import ast, collections, glob, json, os, re, sys
+     | W, O = sys.argv[1:3]
+     | LANGS = ["fr", "de", "it", "es", "nl", "zh-Hans", "ja", "uk"]
+     | cards = collections.Counter(); held = collections.Counter(); conf = collections.Counter(); other = collections.Counter()
+     | heldmk = collections.defaultdict(set)
+     | for f in sorted(glob.glob(f"{W}/docs/predicts/langs/*.json")):
+     |     day = os.path.basename(f)[:10]
+     |     for k, v in json.load(open(f)).items():
+     |         for lang in LANGS:
+     |             if lang not in v["ledger"]["texts"]:
+     |                 held[lang] += 1; heldmk[(day, lang)].add(k.split("|")[0])
+     | for f in sorted(glob.glob(f"{O}/2026-*.txt")):
+     |     day = os.path.basename(f)[:10]; lang = None
+     |     for line in open(f):
+     |         m = re.match(r"\S+ (\S+): (\d+) cards, (\d+) as", line)
+     |         if m:
+     |             lang = m[1]; cards[lang] += int(m[2]); continue
+     |         m = re.match(r"\s+(\d+): (\[.*\]) not (\[.*\])", line)
+     |         if m and lang in LANGS:
+     |             got, want = ast.literal_eval(m[2]), ast.literal_eval(m[3])
+     |             if want[0].startswith("not in list") or got[0] in heldmk[(day, lang)] or want[0] in heldmk[(day, lang)]:
+     |                 continue  # a card shown in English
+     |             (conf if got[:3] == want[:3] else other)[lang] += 1
+     | tot = 0
+     | for lang in LANGS:
+     |     own = cards[lang] - held[lang]
+     |     print(f"{lang}: {cards[lang]} cards, {held[lang]} in English, {own} in {lang}; confidence {conf[lang]} (bar {own/50:.1f}), other {other[lang]}")
+   from-check.py LEDGER FIX (section 4), FIX being the new guess_from as committed:
+     | import calendar, csv, re, sys
+     | from collections.abc import Mapping
+     | from datetime import date, timedelta
+     | exec(open(sys.argv[2]).read())
+     | from fortuneteller.__main__ import guess_from as old
+     | rows = list(csv.DictReader(open(sys.argv[1])))
+     | changed = [(r['stated'], r['market'], old(r), guess_from(r)) for r in rows if old(r) != guess_from(r)]
+     | print(len(rows), 'rows,', len(changed), 'changed')
+     | for c in changed: print(' ', *c)
+   The sums of section 2: grep '^languages' data/logs/4c/*.log | awk '{c+=$5; m+=$7} END {print c, m}'
