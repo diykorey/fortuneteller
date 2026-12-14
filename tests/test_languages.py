@@ -1070,7 +1070,7 @@ def test_a_market_read_by_its_codes_first_part_passes_and_zero_is_a_number() -> 
     form = {k: v for k, v in sheet.items() if k != "points"} | {"market": "SPY", "points": []}
 
     # when part 2 compares the form and part 1 reads the English
-    bad = cli.guess_form_bad(form | {"hedge": "none", "language": "German"}, sheet, "de")
+    bad = cli.guess_form_bad(form | {"language": "German"}, sheet, "de")
     zero = cli.guess_numbers("Switzerland left its rate at zero.", "en")
 
     # then both pass
@@ -1095,10 +1095,49 @@ def test_part_2_passes_a_languages_base_name_and_none_but_not_a_turned_or_lost_p
     sheet = {"market": "BTC", "direction": "down", "from": "2026-12-10", "last": "2027-02-12"}
     sheet |= {"label": "our guess", "hedge": "low"}
     sheet["points"] = [{"note": "a", "way": "up"}, {"note": "b", "way": "down"}]  # type: ignore[assignment]
-    form = {k: v for k, v in sheet.items() if k != "points"} | {"hedge": "none"}
+    form = {k: v for k, v in sheet.items() if k != "points"}
 
     # when part 2 compares the form naming the language and the points
     bad = cli.guess_form_bad(form | {"language": language, "points": points}, sheet, "zh-Hans")
 
-    # then the base name and a "none" pass, English, a turned point, a lost one and a short list fail
+    # then the base name and a point read "none" pass, English, a turned point, a lost one and a short list fail
     assert (bad == []) is passes, bad
+
+
+@pytest.mark.parametrize(
+    ("lang", "sheet_hedge", "read", "passes"),
+    [
+        ("de", "low", "none", False),
+        ("de", "none", "high", False),
+        ("de", "low", "low", True),
+        ("de", "none", "none", True),
+        ("en", "low", "none", True),
+        ("en", "low", "high", False),
+    ],
+)
+def test_part_2_holds_a_translation_to_the_confidence_its_english_states(
+    lang: str, sheet_hedge: str, read: str, passes: bool
+) -> None:
+    # given a sheet whose hedge is the English's stated confidence (for English, the ledger's)
+    sheet = {"market": "GC / XAU", "direction": "down", "from": "2026-12-11", "last": "2027-04-30"}
+    sheet |= {"label": "our guess", "hedge": sheet_hedge, "points": []}
+    form = {k: v for k, v in sheet.items() if k != "points"} | {"points": []}
+    form |= {"hedge": read, "language": cli.LANG_NAMES[lang]}
+
+    # when part 2 compares the reader's confidence
+    bad = cli.guess_form_bad(form, sheet, lang)
+
+    # then a dropped or added confidence fails in a translation; English may state none
+    assert (bad == []) is passes, bad
+
+
+def test_the_writers_are_asked_for_the_sheets_confidence() -> None:
+    # given the two writer prompts
+    prompts = (cli.GUESS_WRITE, cli.GUESS_REWRITE)
+
+    # when they are read
+    joined = " ".join(" ".join(p.split()) for p in prompts)
+
+    # then neither forbids a confidence, and both ask for the sheet's where it is not none
+    assert "no confidence;" not in joined and "state no confidence," not in joined
+    assert all('"hedge"' in p and '"none"' in p for p in prompts)
