@@ -129,7 +129,7 @@ read the eight languages.
    Sum of the calls and minutes lines above: 638 calls, 101.2 minutes; most in a day 36 calls
    (2026-12-05, 2026-12-10), longest 11.1 minutes (2026-12-13).
 
-3. Held in the final files (python -I held4c.py over docs/predicts/langs/*.json: a guess is held
+3. Held in the final files (python -I held4c.py W, section 8, over docs/predicts/langs/*.json: a guess is held
    in a language when its text there is missing)
    2026-11-22: 12 guesses, 3 held, 3 of them in all eight
    2026-11-23: 22 guesses, 0 held, 0 of them in all eight
@@ -288,3 +288,60 @@ read the eight languages.
 7. Rounds: days with a rewrite call ("rewrite <lang>") in data/logs/4c/D/D.calls.json, the final run
    of each day: 20 of 21 days had a round; days per language: zh-Hans 19, ja 16, es 12, nl 11,
    uk 11, it 8, de 4, fr 4.
+
+8. The scripts named above, in full (W the branch's checkout, data/logs/4c the logs)
+   held4c.py W:
+     | import glob, json, os, sys
+     | W = sys.argv[1]; LANGS = ["fr", "de", "it", "es", "nl", "zh-Hans", "ja", "uk"]
+     | for f in sorted(glob.glob(f"{W}/docs/predicts/langs/*.json")):
+     |     d = json.load(open(f))
+     |     h = [k for k, v in d.items() if any(l not in rec["texts"] for rec in v.values() for l in LANGS)]
+     |     a = [k for k, v in d.items() if all(l not in v["ledger"]["texts"] for l in LANGS)]
+     |     print(os.path.basename(f)[:10], len(d), len(h), len(a))
+   rounds4c.py data/logs/4c (section 7):
+     | import collections, glob, json, sys
+     | rew = collections.Counter()
+     | for f in sorted(glob.glob(f"{sys.argv[1]}/2026-*/*.calls.json")):
+     |     if ".first" in f: continue
+     |     for l in {c["call"].split()[1] for c in json.load(open(f))["calls"] if c["call"].startswith("rewrite")}:
+     |         rew[l] += 1
+     | print(rew)
+   tally4c.py W OUT (section 5):
+     | import ast, collections, glob, json, os, re, sys
+     | W, O = sys.argv[1:3]
+     | LANGS = ["fr", "de", "it", "es", "nl", "zh-Hans", "ja", "uk"]
+     | cards = collections.Counter(); held = collections.Counter(); conf = collections.Counter(); other = collections.Counter()
+     | heldmk = collections.defaultdict(set)
+     | for f in sorted(glob.glob(f"{W}/docs/predicts/langs/*.json")):
+     |     day = os.path.basename(f)[:10]
+     |     for k, v in json.load(open(f)).items():
+     |         for lang in LANGS:
+     |             if lang not in v["ledger"]["texts"]:
+     |                 held[lang] += 1; heldmk[(day, lang)].add(k.split("|")[0])
+     | for f in sorted(glob.glob(f"{O}/2026-*.txt")):
+     |     day = os.path.basename(f)[:10]; lang = None
+     |     for line in open(f):
+     |         m = re.match(r"\S+ (\S+): (\d+) cards, (\d+) as", line)
+     |         if m:
+     |             lang = m[1]; cards[lang] += int(m[2]); continue
+     |         m = re.match(r"\s+(\d+): (\[.*\]) not (\[.*\])", line)
+     |         if m and lang in LANGS:
+     |             got, want = ast.literal_eval(m[2]), ast.literal_eval(m[3])
+     |             if want[0].startswith("not in list") or got[0] in heldmk[(day, lang)] or want[0] in heldmk[(day, lang)]:
+     |                 continue  # a card shown in English
+     |             (conf if got[:3] == want[:3] else other)[lang] += 1
+     | tot = 0
+     | for lang in LANGS:
+     |     own = cards[lang] - held[lang]
+     |     print(f"{lang}: {cards[lang]} cards, {held[lang]} in English, {own} in {lang}; confidence {conf[lang]} (bar {own/50:.1f}), other {other[lang]}")
+   from-check.py LEDGER FIX (section 4), FIX being the new guess_from as committed:
+     | import calendar, csv, re, sys
+     | from collections.abc import Mapping
+     | from datetime import date, timedelta
+     | exec(open(sys.argv[2]).read())
+     | from fortuneteller.__main__ import guess_from as old
+     | rows = list(csv.DictReader(open(sys.argv[1])))
+     | changed = [(r['stated'], r['market'], old(r), guess_from(r)) for r in rows if old(r) != guess_from(r)]
+     | print(len(rows), 'rows,', len(changed), 'changed')
+     | for c in changed: print(' ', *c)
+   The sums of section 2: grep '^languages' data/logs/4c/*.log | awk '{c+=$5; m+=$7} END {print c, m}'
