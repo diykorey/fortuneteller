@@ -357,7 +357,7 @@ if [ "$step" = draft ]; then
     # The reviews written at grading, in nine languages, with the day's file (row 4d).
     reviews=docs/predicts/reviews.json
     if uv run --directory "$job_tree" fortuneteller languages --reviews; then
-        langs="${langs:+$langs }$reviews"
+        [ ! -e "$job_tree/$reviews" ] || langs="${langs:+$langs }$reviews"
     else
         notice "fortuneteller languages --reviews exited $?"
         git -C "$job_tree" checkout -q -- "$reviews" 2>/dev/null || rm -f "$job_tree/$reviews"
