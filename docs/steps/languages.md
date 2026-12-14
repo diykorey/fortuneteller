@@ -560,9 +560,9 @@ a guess's confidence follows its English.
 - **The reviews** move to a new row **4d**, with its own amendment: their file, their check and
   the step in the score job (`scripts/release-day.sh score`, which grades the guesses). 4c does
   not write them.
-- **Run** by hand from the main checkout, in date order, over as many sessions as it takes:
+- **Run** by hand in 4c's branch, in date order, over as many sessions as it takes:
   `fortuneteller languages --day D --save data/logs/4c/D`, its printed output kept in
-  `data/logs/4c/D.log`; the line it ends with (guesses, calls, minutes from the command's start to
+  `data/logs/4c/D.log` (the main checkout's `data/logs/`, not committed); the line it ends with (guesses, calls, minutes from the command's start to
   its end, held) and its `held:` lines copied into `docs/steps/languages-step4c.txt`.
 - **The readers:** `scripts/write_catalogs.py guessreaders` on each day's History cards in all
   nine, as in 4a and 4b. A card shown in English (its guess held in that language) is left out of
