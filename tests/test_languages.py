@@ -1171,3 +1171,99 @@ def test_a_guesss_from_day_is_the_one_its_english_names(statement: str, want: st
 
     # then a named close wins; a month without a day, or no date, falls back to the weekday rule
     assert got == want
+
+
+REVIEW_ROW = {
+    "stated": "2026-11-23",
+    "market": "DXY",
+    "direction": "up",
+    "last": "2026-12-11",
+    "guesser": "news",
+    "grade": "came true",
+    "review": "The dollar rose about 1.1, as the rate argument said. Right direction, partly for its reasons.",
+}
+
+
+def _review_stub(prompt: str, calls: list[str]) -> str:
+    """The model's answers for reviews: German writes a wrong number, French's reader loses the
+    grade, Spanish's flips the reasons, Japanese's finds an extra line, each every time."""
+    ids = re.findall(r"^(\d+):", prompt, re.M)
+    if prompt.startswith("Below are short reviews"):
+        calls.append("points")
+        return json.dumps({i: [{"note": "the dollar's rise, 1.1", "way": "up"}] for i in ids})
+    if prompt.startswith(("You write in", "You wrote the")):
+        lang = next(
+            c
+            for c, n in cli.LANG_NAMES.items()
+            if f" in {n} " in prompt[:60] or f"the {n} reviews" in prompt[:60]
+        )
+        calls.append(("rewrite " if prompt.startswith("You wrote") else "write ") + lang)
+        dec = "," if lang in cli.DECIMAL_COMMA else "."
+        n = "1,4" if lang == "de" else f"1{dec}1"
+        return json.dumps({i: f"{lang} {n}" for i in ids})
+    lang = next(c for c, n in cli.LANG_NAMES.items() if f"from a {n} web page" in prompt)
+    calls.append("read " + lang)
+    return json.dumps(
+        {
+            i: {
+                "market": "DXY",
+                "grade": "did not" if lang == "fr" else "came true",
+                "reasons": "held" if lang == "es" else "partly",
+                "language": cli.LANG_NAMES[lang],
+                "points": ["up"],
+                "extra": lang == "ja",
+            }
+            for i in ids
+        }
+    )
+
+
+def test_a_review_is_written_checked_and_held_back_per_language() -> None:
+    # given one graded guess with a review, and a model planting four faults in four languages
+    calls: list[str] = []
+
+    # when the reviews are run
+    done = cli.languages_reviews([REVIEW_ROW], run=lambda p: _review_stub(p, calls))
+
+    # then one extraction, one English reading, eight writes and readings, four rewrites and readings
+    assert calls.count("points") == 1 and calls.count("read en") == 1
+    assert done.calls == 1 + 1 + 8 + 8 + 4 + 4 == len(calls)
+    # and each planted fault holds the review in its language only, the English's reasons kept
+    held = {h.split(" ")[3]: h for h in done.held}
+    assert set(held) == {"de", "fr", "es", "ja"}
+    assert "numbers" in held["de"] and "grade" in held["fr"]
+    assert "reasons 'held' not 'partly'" in held["es"] and "extra" in held["ja"]
+    record = done.record[cli.review_key(REVIEW_ROW)]
+    assert set(record["texts"]) == set(cli.LANGUAGES) - {"de", "fr", "es", "ja"}
+    assert record["en_hash"] == cli.review_hash(REVIEW_ROW["review"])
+
+
+def test_a_review_shows_in_english_marked_when_its_english_changed() -> None:
+    # given a written review, then its English changed in the ledger
+    done = cli.languages_reviews([REVIEW_ROW], run=lambda p: _review_stub(p, []))
+    changed = dict(REVIEW_ROW, review="A different look back.")
+
+    # when the Italian text is asked for, before and after
+    before = cli.review_text("it", REVIEW_ROW, done.record)
+    after = cli.review_text("it", changed, done.record)
+
+    # then the Italian shows while its English is the ledger's, else the English, marked
+    assert before == ("it 1,1", False)
+    assert after == ("A different look back.", True)
+
+
+def test_the_reviews_file_holds_each_ledger_review_it_was_written_from() -> None:
+    # given the committed reviews file, if any, and the ledger
+    predicts = Path(__file__).parent.parent / "docs" / "predicts"
+    path = predicts / "reviews.json"
+    if not path.exists():
+        return
+    ledger = {cli.review_key(r): r for r in cli._read_rows(predicts / "our-guesses.csv")}
+
+    # when each record is read
+    for key, record in json.loads(path.read_text()).items():
+        # then it is a ledger guess with a review, its hash its English's, its English the ledger's
+        assert key in ledger and ledger[key].get("review"), key
+        assert record["texts"]["en"] == ledger[key]["review"], key
+        assert record["en_hash"] == cli.review_hash(record["texts"]["en"]), key
+        assert set(record["texts"]) <= set(cli.LANGUAGES)
