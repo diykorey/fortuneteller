@@ -618,6 +618,36 @@ from-day follows its English.
   COMP and gold) have no reasoning, so their English has none. A text may now lack a `why` only
   where its English has none.
 
+*Amended 2026-12-14, after row 4c's results and before row 4d's code:* row 4d, the reviews.
+- **What a review is:** when a guess is graded, the 14:00 draft's `fortuneteller guess` writes the
+  model's look back at its reasoning into the ledger's `review` column, at most 80 words; the
+  stats sub-page shows it as "Looking back: …" (`sub.review`). 20 guesses have one (the ledger on
+  `origin/main` eb41a2b), about 72 words each.
+- **Their file:** `docs/predicts/langs/reviews.json`, keyed as a day's guesses are, with the day
+  in front (`stated|market|direction|last|guesser`), each with `en_hash` (SHA-256 of the English
+  review) and `texts` by language, English included. A review is shown in a language only where
+  its `en_hash` matches the ledger's review; else in English, marked "(in English)", as a guess.
+- **The command:** `fortuneteller languages --reviews` writes every review the file lacks or whose
+  English changed, in one batch: a sheet per review (its market, its grade, the numbers in the
+  English, its points as neutral notes with their ways, extracted as for a guess), eight writes,
+  then part 1 (numbers, as for a guess) and part 2 on each text, a failing text rewritten once and
+  then held in that language.
+- **Part 2's form for a review:** `market`, `grade` ("came true" or "did not", as the review says
+  the guess fared), `language`, each point's way or `missing`, and `extra`; it fails as a guess's
+  does on these fields. There is no date, label or confidence to compare.
+- **The job:** `scripts/release-day.sh draft` runs it after `languages --day`, and
+  `langs/reviews.json` goes in the same commit as the day's file; a run that fails is reported
+  by `notice` and leaves the English shown, as for the day's file.
+- **The bars:** one run over the 20 reviews: at most 36 calls and under 30 minutes; the planted
+  test (a wrong number, a lost grade, an extra line, each held in its language only); the hash
+  test over `reviews.json`; the nine readers on the stats sub-page's reviews in each language,
+  naming market and grade, the same as the English reader's on every review shown in that
+  language (cards shown in English left out, their number stated); then one evening of the job
+  with a new review, end to end.
+- **Expected outcome:** within the calls and minutes; at most 2 of the 20 reviews held in any
+  language, as reviews carry fewer dates than guesses; the readers matching on every review.
+- **Calls:** at most 36 for the run and 9 for the readers.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
