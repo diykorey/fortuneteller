@@ -1,0 +1,440 @@
+{
+ "BRN|down|2026-12-31|news": {
+  "front": {
+   "en_hash": "e115fb38eca44c0035608aa5937e3f0360bfd1c73d897812da7da2a96259b518",
+   "texts": {
+    "en": {
+     "statement": "Brent crude oil will be cheaper on December 31, 2026 than on November 23, 2026.",
+     "why": "The price of Brent oil fell 4 in 100 last week, as tankers sailed through the Strait of Hormuz in about the same numbers as before the war. In October a barrel cost more than 116 dollars. The Middle East is pumping more oil, and falling stock prices hint that people and businesses will use less. We are wrong if a barrel costs more at year end than on November 23, for example because new attacks in the Iran war stop the tankers again, or OPEC+, the group of big oil producers, decides to pump less at its meeting on November 29."
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "837a345b3dd41d4c118fe256e2709b2b7778b328251f95ead2c24dd0b40c86b4",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass der Ölpreis am 31. Dezember 2026 unter dem Schlusskurs von 92,57 Dollar vom 20. November 2026 liegt.",
+     "why": "Die Ölsorte Brent hat sich vergangene Woche um 4 Prozent verbilligt. Gemessen am Vorkriegsniveau nehmen die Lieferungen durch die Straße von Hormus zu. Schon zuvor war Brent deutlich gefallen, im Oktober hatte der Preis noch bei mehr als 116 Dollar gelegen. Im Nahen Osten wird mehr Öl gefördert. Der Kursrutsch an den Börsen deutet zudem auf eine schwächere Ölnachfrage hin. Falsch liegen wir, wenn es im Iran-Krieg neue Angriffe gibt und dadurch weniger Öl verschifft wird. Ein weiteres Risiko: Die OPEC+ könnte nach ihrem Treffen am 29. November die Förderung kürzen."
+    },
+    "en": {
+     "statement": "Brent crude oil will be cheaper on December 31, 2026 than its November 20 settlement near 92.57 dollars a barrel.",
+     "why": "Brent fell 4 last week as shipments through the Strait of Hormuz returned to roughly pre-war levels, after an earlier drop from above 116 dollars in October. Middle East output is rising, and a stock-market slump points to weaker demand. I am wrong if Brent ends the year above its November 20 settlement, for example because renewed attacks in the Iran war shut shipping again or OPEC+ cuts output at its November 29 meeting."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del petróleo esté más bajo el 31 de diciembre de 2026 que al cierre del 20 de noviembre de 2026, cuando el Brent quedó en 92,57 dólares.",
+     "why": "El Brent, el petróleo de referencia en Europa, bajó un 4 % la semana pasada. Los envíos por el estrecho de Ormuz van al alza en comparación con los niveles previos a la guerra. El Brent ya había caído antes desde los más de 116 dólares que marcó en octubre. La producción de petróleo en Oriente Medio está subiendo. Además, el bache de la bolsa apunta a una demanda de petróleo más baja. Nos equivocamos si se reanudan los ataques en la guerra de Irán y cae el tráfico de barcos. También nos equivocamos si la OPEP+, el grupo de grandes países productores, recorta su producción tras la reunión del 29 de noviembre de 2026."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix du pétrole sera plus bas le 31 décembre 2026 qu'à la clôture du 20 novembre 2026, à 92,57 dollars.",
+     "why": "Le Brent, le pétrole de référence en Europe, a perdu 4 % la semaine dernière. Les livraisons passant par le détroit d'Ormuz remontent vers leurs niveaux d'avant-guerre. Le Brent avait déjà reculé depuis octobre, où il dépassait 116 dollars. La production de pétrole du Moyen-Orient augmente. La chute de la Bourse, elle, laisse présager une baisse de la demande de pétrole. Nous aurons tort si de nouvelles attaques dans la guerre en Iran font reculer le trafic maritime, ou si l'Opep+, qui réunit de grands pays producteurs, réduit sa production après sa réunion du 29 novembre 2026."
+    },
+    "it": {
+     "statement": "Secondo noi, il 31 dicembre 2026 il petrolio Brent chiuderà più in basso rispetto ai 92,57 dollari della chiusura del 20 novembre 2026.",
+     "why": "La settimana scorsa il Brent è sceso del 4%. Nel confronto con i livelli di prima della guerra, i carichi che passano dallo Stretto di Hormuz sono in aumento. Il Brent era già calato dagli oltre 116 dollari di ottobre 2026. La produzione di petrolio in Medio Oriente sta salendo, mentre il calo della borsa fa pensare a una domanda di petrolio più bassa. Sbagliamo se nuovi attacchi nella guerra in Iran faranno diminuire il traffico delle navi, oppure se l'OPEC+, il gruppo dei grandi Paesi produttori, ridurrà la produzione dopo la riunione del 29 novembre 2026."
+    },
+    "ja": {
+     "statement": "原油価格は、2026年12月31日の終値が2026年11月20日の終値である92.57ドルより低くなると、私たちは予想しています。",
+     "why": "国際的な原油価格の目安であるブレント原油は、先週4%下がりました。ホルムズ海峡を通る輸送量は、戦争前の水準と比べて増えています。ブレント原油は2026年10月に116ドルを超えていましたが、そこから値下がりしてきました。中東の原油生産は増えています。株安は、原油の需要が弱まることを示唆しています。予想が外れるとすれば、イランでの戦争で攻撃が再開され、海上輸送が減る場合や、産油国の集まりであるOPECプラスが2026年11月29日の会合のあとに生産を減らす場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de olieprijs op 31 december 2026 lager staat dan bij het slot van 92,57 dollar op 20 november 2026.",
+     "why": "Brentolie werd vorige week 4 procent goedkoper. De scheepvaart door de Straat van Hormuz neemt toe, gemeten aan het niveau van voor de oorlog. In oktober kostte Brent nog meer dan 116 dollar, en sindsdien is de prijs gedaald. Het Midden-Oosten pompt bovendien meer olie op. De koersval op de beurs wijst erop dat de vraag naar olie afneemt. We zitten ernaast als nieuwe aanvallen in de Iranoorlog de scheepvaart weer doen afnemen, of als OPEC+ na de vergadering van 29 november 2026 minder olie gaat produceren."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року нафта Brent буде дешевшою, ніж на закритті торгів 20 листопада 2026 року, коли вона коштувала 92,57 долара за барель.",
+     "why": "Минулого тижня Brent подешевшала на 4%. Перевезення через Ормузьку протоку порівняно з довоєнним рівнем зростають. Ще в жовтні Brent коштувала понад 116 доларів, а відтоді ціна пішла вниз. Видобуток нафти на Близькому Сході збільшується. Падіння фондового ринку натякає, що попит на нафту слабшатиме. Ми помилимося, якщо у війні з Іраном відновляться атаки й перевезення скоротяться. Ще один ризик: ОПЕК+ може зменшити видобуток після засідання 29 листопада 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日收盘时，布伦特原油价格会低于2026年11月20日每桶92.57美元的收盘价。",
+     "why": "布伦特原油上周下跌4%，而在更早之前，油价已经从10月的116美元以上回落。经霍尔木兹海峡运出的石油高于战前水平，中东的石油产量也在增加。股市下跌则意味着石油需求可能减弱。如果伊朗战争中袭击再起，导致航运量下降，或者OPEC+在2026年11月29日的会议后减产，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "BTC|down|2026-12-04|news": {
+  "ledger": {
+   "en_hash": "b333626a8abad1e2eea610409658c3509a9841a1d9d017a3d40466a9133e270c",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass der Bitcoin-Kurs am 4. Dezember 2026 niedriger liegt als zum Handelsschluss am 20. November 2026.",
+     "why": "Der Bitcoin ist 6 Wochen in Folge gefallen und kostet inzwischen weniger als 62.000 Dollar. Aus den US-Bitcoin-Fonds ziehen Anleger Geld ab. Die US-Notenbank Fed dürfte die Zinsen anheben, und der Aktienmarkt gibt nach. Das drückt auf die Kurse riskanter Anlagen. Wir rechnen deshalb damit, dass es mit dem Bitcoin weitere 2 Wochen abwärtsgeht. Falsch liegen wir, wenn die extreme Angst Schnäppchenjäger anlockt und diese verstärkt kaufen. Das gilt auch, wenn sich die Geldströme bei den Bitcoin-Fonds drehen und wieder mehr Geld hineinfließt."
+    },
+    "en": {
+     "statement": "Bitcoin will be cheaper on December 4, 2026 than on November 20, 2026.",
+     "why": "Bitcoin has fallen six weeks in a row and dipped below 62,000 dollars. US bitcoin funds have seen steady withdrawals, and an expected Fed rate hike plus a falling stock market keep risky assets under pressure. I expect the slide to go on for another two weeks. I am wrong if bitcoin is higher on December 4 than on November 20, for example because extreme fear brings in bargain hunters or money starts flowing back into the bitcoin funds."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del bitcoin esté más bajo el 4 de diciembre de 2026 que al cierre del 20 de noviembre de 2026.",
+     "why": "El bitcoin lleva 6 semanas seguidas de caídas y ha bajado de los 62.000 dólares. El dinero está saliendo de los fondos de bitcoin de EE. UU. Esperamos que la Fed, el banco central estadounidense, suba los tipos de interés, y la bolsa va a la baja. Todo ello hace caer los activos de riesgo, es decir, los que más pueden ganar o perder. Por eso esperamos que el bitcoin siga bajando otras 2 semanas. Nos equivocaremos si el miedo extremo hace aumentar las compras de quienes buscan gangas. También nos equivocaremos si el dinero vuelve a entrar en los fondos de bitcoin."
+    },
+    "fr": {
+     "statement": "Nous pensons que le bitcoin sera plus bas le 4 décembre 2026 qu'à la clôture du 20 novembre 2026.",
+     "why": "Le bitcoin vient d'enchaîner 6 semaines de baisse et il est passé sous les 62 000 dollars. Aux États-Unis, l'argent sort des fonds investis en bitcoin. La Fed, la banque centrale américaine, devrait relever ses taux, et la Bourse baisse : l'un et l'autre font reculer les actifs risqués. Nous nous attendons à ce que la baisse du bitcoin se prolonge encore 2 semaines. Nous aurons tort si la peur extrême pousse les chasseurs de bonnes affaires à acheter davantage, ou si l'argent revient dans les fonds en bitcoin."
+    },
+    "it": {
+     "statement": "Secondo noi, il 4 dicembre 2026 il bitcoin chiuderà più in basso rispetto alla chiusura del 20 novembre 2026.",
+     "why": "Il bitcoin è in calo da 6 settimane di fila ed è sceso sotto i 62.000 dollari. I fondi americani in bitcoin stanno perdendo denaro, perché gli investitori ritirano i loro soldi. Ci aspettiamo che la Fed, la banca centrale americana, alzi i tassi, mentre la borsa scende. Insieme, la Fed e la borsa spingono al ribasso gli investimenti rischiosi. Per questo ci aspettiamo che il bitcoin continui a scendere per altre 2 settimane. Sbagliamo se la paura estrema farà aumentare gli acquisti di chi va a caccia di occasioni, oppure se i flussi di denaro verso i fondi in bitcoin torneranno a salire."
+    },
+    "ja": {
+     "statement": "ビットコインの価格は、2026年12月4日の終値が2026年11月20日の終値より低くなると、私たちは予想しています。",
+     "why": "ビットコインは6週連続で値下がりし、62,000ドルを下回っています。米国のビットコイン投資ファンドからは、資金が流出しています。米国の中央銀行にあたるFRBは利上げをすると見込まれ、株式市場も下がっています。この両方が、値動きの大きいリスク資産の価格を押し下げています。そのため、ビットコインはあと2週間は下げが続くと見ています。予想が外れるとすれば、市場の恐怖感が極端に強まり、かえって割安と見た人の買いが増える場合や、ファンドの資金の流れが変わって流入が増える場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de bitcoinkoers op 4 december 2026 lager staat dan bij het slot van 20 november 2026.",
+     "why": "Bitcoin is al 6 weken op rij gedaald en staat onder de 62.000 dollar. Uit de Amerikaanse bitcoinfondsen stroomt geld weg. Wij verwachten dat de Fed, de Amerikaanse centrale bank, de rente verhoogt, en de beurs daalt. Die combinatie drukt de koersen van risicovolle beleggingen. Daarom verwachten we dat bitcoin nog eens 2 weken verder zakt. We zitten ernaast als de extreme angst juist koopjesjagers aantrekt die meer gaan kopen, of als er weer meer geld naar de bitcoinfondsen gaat."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 4 грудня 2026 року біткоїн буде дешевшим, ніж на закритті торгів 20 листопада 2026 року.",
+     "why": "Біткоїн дешевшає вже 6 тижнів поспіль і коштує менше ніж 62 000 доларів. З американських біткоїн-фондів відпливають гроші. Ми очікуємо, що ФРС, центральний банк США, підвищить ставку, а фондовий ринок тим часом падає. Усе це тягне вниз ризикові активи. Тому ми очікуємо, що біткоїн дешевшатиме ще 2 тижні. Ми помилимося, якщо надзвичайно сильний страх на ринку спонукатиме охочих купити дешево купувати більше. Ми також помилимося, якщо гроші знову почнуть надходити до біткоїн-фондів."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月4日收盘时，比特币价格会低于2026年11月20日的收盘水平。",
+     "why": "比特币已经连跌6周，价格跌破了62000美元，资金也在流出美国的比特币基金。我们预计美联储会加息，而股市正在下跌，这些都会压低高风险资产的价格。因此我们预计，比特币在接下来的2周里还会继续下跌。如果极度恐慌反而吸引更多人逢低买入，或者比特币基金转为资金流入，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "COIN|down|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "ac0c497dd715516100250680f0cfa1f2fa332dfa2693d974e3490ae2aad7e07a",
+   "texts": {
+    "en": {
+     "statement": "Coinbase shares will close lower on December 31, 2026 than on November 20, 2026.",
+     "why": "Coinbase closed at its lowest in about a year in mid-November and has lost about 30 in a month. Its third-quarter revenue fell 35 from a year earlier, and crypto prices are still falling while the stock market sells off and the Fed is expected to raise rates. I am wrong if Coinbase ends the year above its November 20 close, for example because bitcoin rebounds strongly in December."
+    }
+   }
+  }
+ },
+ "COMP|down|2026-11-27|news": {
+  "ledger": {
+   "en_hash": "fcb079caa4bfac7b3b1de9977674e44ad0db38a8eeae3994ee3d06274ba1f0ab",
+   "texts": {
+    "en": {
+     "statement": "Tech shares had their worst week since 2020 as fears grew that huge AI spending will not pay off, and Nvidia fell sharply on Friday.",
+     "why": ""
+    }
+   }
+  }
+ },
+ "DXY|up|2026-12-11|news": {
+  "ledger": {
+   "en_hash": "53b20ed9c8960271c74c74f4982143af833ca4fe1475b87c94df0cdf5a5c8a82",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass der US-Dollar am 11. Dezember 2026 höher schließt als am 20. November 2026.",
+     "why": "Der Inflationsbericht für Oktober zeigte einen Anstieg der Teuerung. Am Markt wird die Wahrscheinlichkeit, dass die US-Notenbank Fed am 8. und 9. Dezember die Zinsen anhebt, auf rund 85 bis 88 Prozent geschätzt. Auch Vertreter der Fed wie Waller sprechen sich für höhere Zinsen aus. Steigende US-Zinsen stützen den Dollar. Zusätzlichen Auftrieb bekommt er, weil Anleger bei fallenden Aktienkursen Sicherheit suchen. Falsch liegen könnten wir, wenn die Fed die Zinsen unverändert lässt oder wenn sie signalisiert, dass nach diesem Schritt Schluss ist. Ein weiteres Risiko: Nach schwachen Arbeitsmarktdaten könnten die Wetten auf höhere Zinsen zurückgehen."
+    },
+    "en": {
+     "statement": "The US dollar index will be higher on December 11, 2026 than at the November 20 close, after the Fed's December 8-9 meeting.",
+     "why": "After October's hot inflation report, traders put the odds of a Fed rate hike on December 8-9 at roughly 85 to 88, and Fed officials such as Waller have backed one. Higher US rates and a rush to safety during a stock slump both tend to lift the dollar. I am wrong if the dollar index is lower on December 11, for example because the Fed holds rates or signals that this hike is the last one, or because weak jobs data shift bets toward cuts."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar estadounidense esté más alto el 11 de diciembre de 2026 que al cierre del 20 de noviembre de 2026.",
+     "why": "El informe de inflación de octubre mostró una subida de los precios. Los inversores dan entre un 85 % y un 88 % de probabilidades a que la Fed, el banco central de EE. UU., suba los tipos de interés en su reunión del 8 y 9 de diciembre de 2026. Responsables de la Fed como Waller respaldan esa subida. Unos tipos más altos en EE. UU. empujan el dólar al alza. También lo hace subir la búsqueda de refugio cuando cae la bolsa. Nos equivocamos si la Fed deja los tipos como están, sin subirlos ni bajarlos. También si da a entender que esta subida es la última y que los tipos se quedan ahí. Y también si unos malos datos de empleo hacen que el mercado rebaje sus apuestas sobre los tipos."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar américain sera plus haut le 11 décembre 2026 qu'à la clôture du 20 novembre 2026.",
+     "why": "Le rapport sur l'inflation d'octobre a montré une hausse. Les opérateurs de marché évaluent à environ 85 à 88 % la probabilité que la Fed, la banque centrale américaine, relève ses taux lors de sa réunion des 8 et 9 décembre 2026. Des responsables de la Fed, comme Waller, sont favorables à cette hausse. Des taux américains plus élevés font monter le dollar. La recherche de sécurité, quand la Bourse chute, le soutient aussi. Nous aurons tort si la Fed laisse ses taux inchangés, si elle laisse entendre que cette hausse est la dernière, ou si de mauvais chiffres de l'emploi amènent les marchés à revoir à la baisse leurs paris sur les taux."
+    },
+    "it": {
+     "statement": "Secondo noi, l'11 dicembre 2026 il dollaro americano chiuderà più in alto rispetto alla chiusura del 20 novembre 2026.",
+     "why": "Il rapporto sull'inflazione di ottobre 2026 ha mostrato un rialzo. Gli operatori danno tra l'85% e l'88% circa di probabilità a un aumento dei tassi da parte della Fed, la banca centrale americana, nella riunione dell'8-9 dicembre 2026. A favore del rialzo ci sono anche esponenti della Fed come Waller. Tassi americani più alti spingono il dollaro verso l'alto, e lo stesso fa la ricerca di sicurezza quando la borsa scende. Sbagliamo se la Fed lascerà i tassi fermi, oppure se farà capire che questo rialzo è l'ultimo e che poi i tassi non si muoveranno più. Un altro rischio è che dati deboli sul lavoro facciano calare le scommesse su un aumento dei tassi."
+    },
+    "ja": {
+     "statement": "米ドルは、2026年12月11日の終値が2026年11月20日の終値より高くなると、私たちは予想しています。",
+     "why": "2026年10月の物価統計は、インフレ率の上昇を示しました。市場では、米国の中央銀行にあたるFRBが2026年12月8〜9日の会合で利上げをする確率を、およそ85〜88%と見ています。ウォラー氏などFRBの高官も利上げを支持しています。米国の金利が上がれば、ドルは買われやすくなります。株安のなかで安全な資産を求める動きも、ドルを押し上げます。予想が外れるとすれば、FRBが金利を据え置く場合、今回で利上げは打ち止めだと示唆する場合、あるいは弱い雇用統計を受けて利上げ観測が後退する場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse dollar op 11 december 2026 hoger staat dan bij het slot van 20 november 2026.",
+     "why": "Het inflatiecijfer over oktober wees omhoog. Handelaren schatten de kans dat de Fed, de Amerikaanse centrale bank, op 8 en 9 december 2026 de rente verhoogt op ongeveer 85 tot 88 procent. Ook Fed-bestuurders zoals Waller zijn voor een verhoging. Een hogere Amerikaanse rente stuwt de dollar. Datzelfde gebeurt als beleggers tijdens een koersval op de beurs een veilige haven zoeken. We zitten ernaast als de Fed de rente ongewijzigd laat, of als ze laat doorschemeren dat het na deze stap klaar is en de rente daarna gelijk blijft. Dat geldt ook als zwakke banencijfers ervoor zorgen dat handelaren minder op een hogere rente rekenen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 11 грудня 2026 року долар США буде дорожчим, ніж на закритті торгів 20 листопада 2026 року.",
+     "why": "Звіт за жовтень показав зростання інфляції. Трейдери оцінюють імовірність того, що ФРС, центральний банк США, підвищить ставку 8–9 грудня 2026 року, приблизно у 85–88%. Підвищення підтримують і посадовці ФРС, зокрема Воллер. Вищі ставки у США штовхають долар угору. Коли акції падають, інвестори шукають безпечнішого місця для грошей, і це теж зміцнює долар. Ми помилимося, якщо ФРС залишить ставку без змін або дасть зрозуміти, що це підвищення останнє. Ще один ризик: після слабких даних про зайнятість очікування щодо ставки можуть знизитися."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月11日收盘时，美元会高于2026年11月20日的收盘水平。",
+     "why": "10月的通胀报告显示物价涨幅走高。交易员认为，美联储在2026年12月8日至9日的会议上加息的可能性约为85%到88%，沃勒等美联储官员也支持加息。美国加息会推高美元；股市下跌时，资金为了避险也会推高美元。如果美联储维持利率不变，或者暗示这是最后一次加息，又或者就业数据疲软，让市场减少对加息的押注，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "GC / XAU|down|2026-12-21|news": {
+  "ledger": {
+   "en_hash": "3068a7cc7a7f4d31430729b4dbad204b068797b255c505f1e2b8df03245bfbd7",
+   "texts": {
+    "en": {
+     "statement": "Gold fell to its lowest since September 2025 even while stocks crashed, and traders expect the Fed to raise rates in December.",
+     "why": ""
+    }
+   }
+  }
+ },
+ "ITB|down|2026-12-31|news": {
+  "ledger": {
+   "en_hash": "49d340c5375615a6134d8118c202b721cc3e13187c1601202b186b0956f93165",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass die Aktien der US-Hausbauer am 31. Dezember 2026 niedriger schließen als am 20. November 2026.",
+     "why": "Die Stimmung unter den US-Hausbauern ist im November auf 25 Punkte gefallen, so tief wie seit 2012 nicht mehr. Schlechter geworden ist sie in allen Regionen. Der Zins für Hypotheken mit 30 Jahren Laufzeit ist auf über 7 Prozent gestiegen. Am 8. und 9. Dezember dürfte die US-Notenbank Fed die Zinsen anheben, was Kredite noch teurer machen würde. Dazu kommt, dass der Aktienmarkt insgesamt fällt. Falsch liegen könnten wir, wenn Anleger Sicherheit suchen und dadurch die langfristigen Zinsen sinken. Dann könnten auch die Hypothekenzinsen zurückgehen."
+    },
+    "en": {
+     "statement": "US homebuilder stocks (ITB) will close lower on December 31, 2026 than on November 20, 2026.",
+     "why": "Homebuilder confidence fell to 25 in November, its lowest since 2012, and fell in every region. The 30-year mortgage rate is above 7, and an expected Fed hike on December 8-9 keeps borrowing costs high while the stock market slides. I am wrong if ITB ends the year above its November 20 close, for example because long-term interest rates fall sharply as investors flee to safety and mortgage rates drop."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones de las constructoras de viviendas de EE. UU. estén más bajas el 31 de diciembre de 2026 que al cierre del 20 de noviembre de 2026.",
+     "why": "La confianza de las constructoras bajó en noviembre a 25, su nivel más bajo desde 2012. Además, ha caído en todas las regiones del país. El interés de las hipotecas a 30 años ha subido por encima del 7 %. Esperamos que la Fed, el banco central de EE. UU., suba los tipos en su reunión del 8 y 9 de diciembre de 2026, lo que encarecería los préstamos. La bolsa también va a la baja. Nos equivocamos si los inversores buscan refugio y eso hace bajar los tipos de interés a largo plazo. También nos equivocamos si, por esa misma búsqueda de refugio, baja el interés de las hipotecas."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions des constructeurs de maisons américains seront plus bas le 31 décembre 2026 qu'à la clôture du 20 novembre 2026.",
+     "why": "L'indice de confiance des constructeurs est tombé à 25 en novembre, au plus bas depuis 2012. Cette confiance recule dans toutes les régions. Le taux des crédits immobiliers sur 30 ans est passé au-dessus de 7 %. La Fed, la banque centrale américaine, devrait relever ses taux lors de sa réunion des 8 et 9 décembre 2026, ce qui rendrait le crédit plus cher. La Bourse, de son côté, baisse. Nous aurons tort si les investisseurs cherchent la sécurité et font ainsi baisser les taux d'intérêt à long terme, et avec eux ceux des crédits immobiliers."
+    },
+    "it": {
+     "statement": "Secondo noi, il 31 dicembre 2026 le azioni dei costruttori di case americani chiuderanno più in basso rispetto alla chiusura del 20 novembre 2026.",
+     "why": "A novembre 2026 l'indice di fiducia dei costruttori è sceso a 25, un livello basso rispetto ai dati dal 2012 in poi. La fiducia è in calo in tutte le regioni del Paese. Il tasso dei mutui a 30 anni è salito sopra il 7%. Ci aspettiamo che la Fed, la banca centrale americana, alzi i tassi nella riunione dell'8-9 dicembre 2026, e questo farebbe aumentare il costo dei prestiti. Anche la borsa sta scendendo. Sbagliamo se gli investitori andranno in cerca di sicurezza e faranno scendere i tassi a lungo termine: in quel caso calerebbero anche i tassi dei mutui."
+    },
+    "ja": {
+     "statement": "米国の住宅建設会社の株は、2026年12月31日の終値が2026年11月20日の終値より低くなると、私たちは予想しています。",
+     "why": "住宅建設会社の景況感を示す指数は2026年11月に25まで下がり、2012年以降の数値と比べても低い水準です。景況感はすべての地域で悪化しています。30年住宅ローンの金利は7%を上回っています。米国の中央銀行にあたるFRBは2026年12月8〜9日の会合で利上げをすると見込まれ、お金を借りるコストはさらに上がりそうです。株式市場も下がっています。予想が外れるとすれば、投資家が安全な資産を求めることで長期金利が下がり、住宅ローン金利も下がる場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat aandelen van Amerikaanse huizenbouwers op 31 december 2026 lager staan dan bij het slot van 20 november 2026.",
+     "why": "Het vertrouwen van de huizenbouwers zakte in november naar 25, een lage stand vergeleken met de cijfers sinds 2012. Het vertrouwen daalt in alle regio's. De Amerikaanse hypotheekrente voor 30 jaar vast is gestegen tot boven de 7 procent. De renteverhoging die we op 8 en 9 december 2026 verwachten van de Fed, de Amerikaanse centrale bank, maakt lenen nog duurder. Ook de beurs als geheel daalt. We zitten ernaast als beleggers veiligheid zoeken en de lange rente daardoor daalt, waardoor ook de hypotheekrente omlaaggaat."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року акції американських компаній, які будують житло, будуть дешевшими, ніж на закритті торгів 20 листопада 2026 року.",
+     "why": "Індекс настроїв забудовників у листопаді впав до 25, і це найнижче значення з 2012 року. Настрої погіршилися в усіх регіонах. Ставка за іпотекою на 30 років піднялася вище 7%. Ми очікуємо, що 8–9 грудня 2026 року ФРС, центральний банк США, підвищить ставку, і позики стануть ще дорожчими. Фондовий ринок загалом падає. Ми помилимося, якщо інвестори почнуть шукати безпечнішого місця для грошей і довгострокові процентні ставки через це знизяться. Тоді можуть опуститися й ставки за іпотекою."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日收盘时，美国房屋建筑商股票会低于2026年11月20日的收盘水平。",
+     "why": "11月，美国房屋建筑商信心指数降到25，处于2012年以来的低位，而且各个地区的信心都在下降。30年期房贷利率高于7%，我们预计美联储还会在2026年12月8日至9日的会议上加息，进一步推高借钱的成本。股市也在下跌。如果投资者转向避险，带动长期利率和房贷利率下降，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "NKY|down|2026-12-18|news": {
+  "ledger": {
+   "en_hash": "c70690ac931c0b1064da52d5a305e0fdff8c8933dcabfc54bccb0a672b1d996c",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass der Nikkei 225 am 18. Dezember 2026 niedriger schließt als am 20. November 2026.",
+     "why": "Der Nikkei hat im vergangenen Monat rund 7 Prozent verloren. Gleichzeitig steigen in Japan die Zinsen. Dass das Geschäft mit KI-Aktien wackelt, drückt die japanischen Schwergewichte aus der Chip- und Technologiebranche nach unten. Am 17. und 18. Dezember dürfte die Bank of Japan die Zinsen anheben. Auch beim Yen rechnen wir mit einem Anstieg. Höhere Zinsen und ein stärkerer Yen belasten die Aktien der Exporteure. Falsch liegen wir, wenn KI-Aktien kräftig nach oben springen. Ein weiteres Risiko für unsere Einschätzung: Die Bank of Japan könnte die Zinsen unverändert lassen."
+    },
+    "en": {
+     "statement": "The Nikkei 225 will close lower on December 18, 2026, the day of the Bank of Japan decision, than on November 20, 2026.",
+     "why": "The Nikkei fell about 7 over the past month. It faces higher interest rates at home and a shaky AI trade, which hurts Japan's chip and tech heavyweights. An expected Bank of Japan hike on December 17-18 and a stronger yen would weigh on exporters. I am wrong if the Nikkei closes December 18 above its November 20 close, for example because AI stocks bounce sharply or the Bank of Japan holds rates."
+    },
+    "es": {
+     "statement": "Esperamos que el Nikkei 225, el principal índice de la bolsa japonesa, esté más bajo el 18 de diciembre de 2026 que al cierre del 20 de noviembre de 2026.",
+     "why": "El Nikkei ha caído alrededor de un 7 % en el último mes. Los tipos de interés en Japón van al alza. Las dudas en torno a la inteligencia artificial empujan a la baja a los gigantes japoneses de los chips y la tecnología. Esperamos que el Banco de Japón suba los tipos en su reunión del 17 y 18 de diciembre de 2026 y que el yen también suba. La combinación de tipos más altos y un yen más fuerte hace bajar a las empresas exportadoras. Nos equivocamos si las acciones ligadas a la inteligencia artificial suben con fuerza. También nos equivocamos si el Banco de Japón deja los tipos como están, sin subirlos ni bajarlos."
+    },
+    "fr": {
+     "statement": "Nous pensons que le Nikkei 225, l'indice phare de la Bourse de Tokyo, sera plus bas le 18 décembre 2026 qu'à la clôture du 20 novembre 2026.",
+     "why": "Le Nikkei a perdu environ 7 % en un mois. Au Japon, les taux d'intérêt montent. La fébrilité des marchés autour de l'intelligence artificielle fait baisser les poids lourds japonais des puces et de la technologie. La Banque du Japon devrait relever ses taux lors de sa réunion des 17 et 18 décembre 2026, et nous nous attendons à une hausse du yen. Cette hausse des taux et un yen plus fort pèseraient sur les entreprises exportatrices. Nous aurons tort si les actions liées à l'intelligence artificielle rebondissent nettement, ou si la Banque du Japon laisse ses taux inchangés."
+    },
+    "it": {
+     "statement": "Secondo noi, il 18 dicembre 2026 il Nikkei 225, l'indice della borsa di Tokyo, chiuderà più in basso rispetto alla chiusura del 20 novembre 2026.",
+     "why": "Nell'ultimo mese il Nikkei è sceso di circa il 7%. In Giappone i tassi d'interesse salgono. Le incertezze sull'intelligenza artificiale spingono al ribasso i grandi titoli giapponesi dei chip e della tecnologia. Ci aspettiamo che la Banca del Giappone alzi i tassi nella riunione del 17-18 dicembre 2026 e che lo yen si rafforzi. Il rialzo dei tassi e uno yen più forte fanno scendere i titoli delle aziende esportatrici. Sbagliamo se le azioni legate all'intelligenza artificiale risaliranno con forza, oppure se la Banca del Giappone lascerà i tassi fermi."
+    },
+    "ja": {
+     "statement": "日経平均株価は、2026年12月18日の終値が2026年11月20日の終値より低くなると、私たちは予想しています。",
+     "why": "日経平均株価(日経225)は、この一か月で約7%下がりました。日本の金利は上がっています。AI関連株の不安定な値動きは、日本の半導体やハイテクの主力株を押し下げています。日銀は2026年12月17〜18日の会合で利上げをすると見込まれ、円も値上がりすると私たちは見ています。日銀の利上げと円高は、輸出企業の株価には下げ要因です。予想が外れるとすれば、AI関連株が急上昇する場合や、日銀が金利を据え置く場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Nikkei 225 op 18 december 2026 lager staat dan bij het slot van 20 november 2026.",
+     "why": "De Nikkei is de afgelopen maand ongeveer 7 procent gedaald, terwijl de rente in Japan stijgt. De wankele stemming rond AI trekt de Japanse zwaargewichten in chips en technologie omlaag. Wij verwachten dat de Japanse centrale bank de rente op 17 en 18 december 2026 verhoogt en dat de yen sterker wordt. Samen drukt dat de koersen van Japanse exportbedrijven. We zitten ernaast als AI-aandelen plotseling hard stijgen, of als de Japanse centrale bank de rente ongewijzigd laat."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 18 грудня 2026 року японський індекс Nikkei 225 буде нижчим, ніж на закритті торгів 20 листопада 2026 року.",
+     "why": "За останній місяць Nikkei впав приблизно на 7%. Процентні ставки в Японії зростають. Хитка ситуація з акціями, пов'язаними зі штучним інтелектом, тягне вниз найбільших японських виробників чипів і технологічні компанії. Ми очікуємо, що 17–18 грудня 2026 року Банк Японії підвищить ставку, а єна подорожчає. Вища ставка й дорожча єна тиснуть на акції експортерів. Ми помилимося, якщо акції, пов'язані зі штучним інтелектом, різко зростуть або якщо Банк Японії залишить ставку без змін."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月18日收盘时，日经225指数会低于2026年11月20日的收盘水平。",
+     "why": "过去一个月，日经指数已经下跌约7%，而日本的利率正在上升。AI行情不稳，拖累了日本的芯片和科技权重股。我们预计日本央行会在12月17日至18日的会议上加息，日元也会走强，这些都会压低出口企业的股价。如果AI股票大幅反弹，或者日本央行维持利率不变，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "SPY / ES|up|2027-06-30|news": {
+  "ledger": {
+   "en_hash": "bf7111dde4947da700ae6bd569f62a3abf83b411920a2ae97e82ea4190de3fa8",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass der US-Aktienmarkt am 30. Juni 2027 höher schließt als am 20. November 2026.",
+     "why": "Der S&P 500 ist gefallen und lag zum Handelsschluss am 20. November mehr als 10 Prozent unter seinem Rekordhoch. Im Wochenverlauf zogen die KI-Werte die Kurse nach unten. Für Dezember wird erwartet, dass die US-Notenbank Fed die Zinsen anhebt. Nach Korrekturen, die nicht in eine Rezession mündeten, sind Aktien innerhalb von 7 Monaten aber meist gestiegen. Wie viel von den Nachrichten zur Fed und zu Nvidia schon in den Kursen steckt, lassen wir offen. Falsch liegen wir, wenn die Fed die Zinsen bis ins Jahr 2027 hinein weiter erhöht. Das gilt auch, wenn aus dem Kursrutsch eine Rezession wird und die Wirtschaft schrumpft."
+    },
+    "en": {
+     "statement": "The US stock market (S&P 500) will close higher on June 30, 2027 than it closed on November 20, 2026.",
+     "why": "The S&P 500 closed November 20 more than 10 below its record, after a week of steep AI-driven losses and an expected Fed hike in December. Most corrections that stop short of a recession have recovered within seven months, and much of the bad news (the hike, Nvidia's troubles) is already in prices. I am wrong if the index ends June 2027 below Friday's close, for example because the Fed keeps raising rates into 2027 or the slump turns into a recession."
+    },
+    "es": {
+     "statement": "Esperamos que la bolsa de EE. UU. esté más alta el 30 de junio de 2027 que al cierre del 20 de noviembre de 2026.",
+     "why": "El S&P 500 cerró el 20 de noviembre de 2026 más de un 10 % por debajo de su récord. Durante la semana, la inteligencia artificial arrastró las acciones a la baja. Además, esperamos que la Fed, el banco central de EE. UU., suba los tipos de interés en diciembre. Aun así, cuando una corrección no acaba en recesión, la bolsa casi siempre ha subido en los 7 meses siguientes. Lo que los precios ya recogen de las noticias sobre la Fed y Nvidia no inclina la balanza ni al alza ni a la baja. Nos equivocamos si la Fed sigue subiendo los tipos en 2027. También nos equivocamos si el bache se convierte en recesión y la economía va a menos."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse américaine sera plus haut le 30 juin 2027 qu'à la clôture du 20 novembre 2026.",
+     "why": "Le 20 novembre 2026, le S&P 500 a clôturé plus de 10 % en dessous de son record. Au cours de la semaine, l'intelligence artificielle a tiré les actions vers le bas. La Fed, la banque centrale américaine, devrait en outre relever ses taux en décembre. Mais après une correction qui ne débouche pas sur une récession, les actions ont le plus souvent remonté dans les 7 mois. Quant à la part des nouvelles sur la Fed et Nvidia déjà prise en compte dans les cours, nous n'en tirons aucun signal, ni à la hausse ni à la baisse. Nous aurons tort si la Fed continue de relever ses taux en 2027, ou si la chute de la Bourse tourne à la récession et que l'économie recule."
+    },
+    "it": {
+     "statement": "Secondo noi, il 30 giugno 2027 la borsa americana chiuderà più in alto rispetto alla chiusura del 20 novembre 2026.",
+     "why": "Il 20 novembre 2026 l'S&P 500 ha chiuso più del 10% sotto il suo record. Nel corso della settimana i titoli legati all'intelligenza artificiale hanno trascinato le azioni al ribasso. Ci aspettiamo che a dicembre 2026 la Fed, la banca centrale americana, alzi i tassi. Dopo le correzioni che non sfociano in una recessione, però, il più delle volte le azioni sono risalite entro 7 mesi. Quanto alle notizie su Fed e Nvidia già incorporate nei prezzi, non ne ricaviamo un'indicazione né al rialzo né al ribasso. Sbagliamo se la Fed continuerà ad alzare i tassi anche nel 2027, oppure se il calo della borsa si trasformerà in una recessione e l'economia andrà indietro."
+    },
+    "ja": {
+     "statement": "米国の株式市場は、2027年6月30日の終値が2026年11月20日の終値より高くなると、私たちは予想しています。",
+     "why": "2026年11月20日のS&P 500の終値は、過去最高値を10%超下回っています。この週は、AI関連の動きに押されて株価が下がりました。米国の中央銀行にあたるFRBは、2026年12月に利上げをすると見込まれています。それでも、景気後退にまで至らない株価の調整であれば、その後7か月以内に株価は上がっていることがほとんどでした。FRBやエヌビディアのニュースがすでにどこまで株価に織り込まれているかは、上げ下げどちらの材料とも見ていません。予想が外れるとすれば、FRBが2027年にかけて金利を上げていく場合や、株安が景気後退につながり、経済が落ち込む場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse beurs op 30 juni 2027 hoger staat dan bij het slot van 20 november 2026.",
+     "why": "De S&P 500 sloot op 20 november 2026 ruim 10 procent onder zijn record. AI-aandelen trokken de beurs die week omlaag. In december verwachten we een renteverhoging van de Fed, de Amerikaanse centrale bank. Toch zijn aandelen na zo'n correctie meestal binnen 7 maanden gestegen, zolang er geen recessie kwam. In hoeverre het nieuws over de Fed en Nvidia al in de koersen zit, geeft voor ons geen richting aan. We zitten ernaast als de Fed de rente tot in 2027 blijft verhogen, of als de koersval uitmondt in een recessie en de economie krimpt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 червня 2027 року фондовий ринок США буде вищим, ніж на закритті торгів 20 листопада 2026 року.",
+     "why": "20 листопада 2026 року індекс S&P 500 закрився більш ніж на 10% нижче свого рекорду. Протягом тижня акції, пов'язані зі штучним інтелектом, тягнули ринок униз. У грудні ми очікуємо підвищення ставки ФРС, центрального банку США. Проте після таких спадів, якщо до рецесії не доходило, акції за 7 місяців здебільшого зростали. Новини про ФРС і Nvidia певною мірою вже враховано в цінах, тож цей пункт не вказує ні вгору, ні вниз. Ми помилимося, якщо ФРС і далі підвищуватиме ставку у 2027 році. Ми також помилимося, якщо обвал на ринку переросте в рецесію й економіка піде на спад."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年6月30日收盘时，美国股市会高于2026年11月20日的收盘水平。",
+     "why": "2026年11月20日收盘时，标普500指数比历史最高点低了10%以上，当周AI相关的消息也带着股市下跌。我们预计美联储会在2026年12月加息。不过从以往看，只要股市回调没有演变成经济衰退，股市在随后7个月内大多会上涨。至于美联储和英伟达的消息有多少已经反映在股价里，我们不据此判断涨跌。如果美联储到2027年还在继续加息，或者这轮下跌演变成衰退、经济走下坡路，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "UGA|down|2027-01-15|news": {
+  "ledger": {
+   "en_hash": "2d7bcbc53fa8abcf382b7b72bdb65c464fdd4d228ad9fb06fbafdf9a0be481bb",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass die Benzinpreise in den USA am 15. Januar 2027 niedriger sind als zum Handelsschluss am 20. November 2026.",
+     "why": "Rohöl wird billiger. Gemessen am Normalniveau nehmen die Lieferungen durch die Straße von Hormus zu. Mitten im Winter wird in den USA weniger gefahren, und die Nachfrage nach Benzin sinkt. Billigeres Rohöl und die saisonal schwächere Nachfrage dürften die Benzinpreise bis in den Januar hinein nach unten ziehen. Falsch liegen wir, wenn der Iran-Krieg wieder eskaliert und der Rohölpreis steigt. Ein weiteres Risiko: Fällt eine Raffinerie aus, kommt weniger Benzin auf den Markt."
+    },
+    "en": {
+     "statement": "US gasoline prices (UGA fund) will be lower on January 15, 2027 than on November 20, 2026.",
+     "why": "Crude oil is falling as Hormuz shipments return to normal, and US gasoline demand usually drops in mid-winter, when people drive less. Both should pull gasoline prices down into January. I am wrong if the fund ends higher on January 15, for example because the Iran war escalates again and crude jumps, or a refinery outage cuts supply."
+    },
+    "es": {
+     "statement": "Esperamos que el precio de la gasolina en EE. UU. esté más bajo el 15 de enero de 2027 que al cierre del 20 de noviembre de 2026.",
+     "why": "El petróleo crudo, con el que se fabrica la gasolina, va a la baja. Los envíos por el estrecho de Ormuz van al alza en comparación con lo normal. En pleno invierno, los estadounidenses conducen menos y baja la demanda de gasolina. Entre el crudo más barato y la menor demanda propia de la temporada, el precio de la gasolina debería bajar hasta enero. Nos equivocamos si la guerra de Irán vuelve a recrudecerse y sube el crudo. También nos equivocamos si la avería de una refinería reduce la oferta de gasolina."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix de l'essence aux États-Unis sera plus bas le 15 janvier 2027 qu'à la clôture du 20 novembre 2026.",
+     "why": "Le prix du pétrole brut baisse. Les livraisons passant par le détroit d'Ormuz remontent vers la normale. Au cœur de l'hiver, les Américains roulent moins et consomment moins d'essence. La baisse du brut et ce creux saisonnier de la demande devraient, ensemble, faire reculer le prix de l'essence jusqu'en janvier. Nous aurons tort si une nouvelle escalade de la guerre en Iran fait monter le brut, ou si une panne de raffinerie réduit l'offre d'essence."
+    },
+    "it": {
+     "statement": "Secondo noi, il 15 gennaio 2027 i prezzi della benzina negli Stati Uniti chiuderanno più in basso rispetto alla chiusura del 20 novembre 2026.",
+     "why": "Il prezzo del petrolio greggio sta scendendo. Nel confronto con la normalità, i carichi che passano dallo Stretto di Hormuz sono in aumento. In pieno inverno gli americani guidano meno e la domanda di benzina cala. Greggio e domanda stagionale, insieme, dovrebbero spingere al ribasso i prezzi della benzina fino a gennaio 2027. Sbagliamo se la guerra in Iran si aggraverà di nuovo e farà salire il greggio, oppure se il blocco di una raffineria ridurrà l'offerta di benzina."
+    },
+    "ja": {
+     "statement": "米国のガソリン価格は、2027年1月15日の終値が2026年11月20日の終値より低くなると、私たちは予想しています。",
+     "why": "ガソリンの原料である原油の価格は下がっています。ホルムズ海峡を通る輸送量は、通常と比べて増えています。真冬の米国では車に乗る機会が減り、ガソリンの需要も落ちます。原油安と季節的な需要の減少が重なり、ガソリン価格は2027年1月にかけて下がると見ています。予想が外れるとすれば、イランでの戦争が再び激しくなって原油価格が上がる場合や、製油所が止まってガソリンの供給が減る場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de benzineprijs in de Verenigde Staten op 15 januari 2027 lager staat dan bij het slot van 20 november 2026.",
+     "why": "De prijs van ruwe olie daalt. De scheepvaart door de Straat van Hormuz neemt toe, gemeten aan wat normaal is. Midden in de winter rijden Amerikanen minder en tanken ze dus ook minder. Goedkopere olie en de lagere vraag in dit seizoen drukken samen de benzineprijs tot in januari. We zitten ernaast als de Iranoorlog weer oplaait en ruwe olie duurder wordt, of als er een raffinaderij uitvalt en er minder benzine beschikbaar is."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року бензин у США буде дешевшим, ніж на закритті торгів 20 листопада 2026 року.",
+     "why": "Сира нафта дешевшає. Перевезення через Ормузьку протоку порівняно зі звичайним рівнем зростають. Посеред зими американці менше їздять, тож і попит на бензин падає. Дешевша нафта разом із сезонним спадом попиту тягнутиме ціни на бензин униз до січня. Ми помилимося, якщо війна з Іраном знову загостриться й нафта подорожчає. Ще один ризик: через аварійну зупинку нафтопереробного заводу бензину на ринку може поменшати."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日收盘时，美国汽油价格会低于2026年11月20日的收盘水平。",
+     "why": "原油价格正在下跌，经霍尔木兹海峡运出的石油也高于正常水平。隆冬时节，美国人开车减少，汽油需求随之下降。原油走低，加上季节性需求转弱，会让汽油价格到2027年1月继续下行。如果伊朗战争再度升级，推高原油价格，或者有炼油厂停产，导致汽油供应减少，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "USDJPY|down|2026-12-31|news": {
+  "front": {
+   "en_hash": "8585d86d25e4844cd026e256c5c762a0f3bb44fdff138af575ee1347139d4a51",
+   "texts": {
+    "en": {
+     "statement": "The dollar will buy fewer Japanese yen on December 31, 2026 than on November 23, 2026.",
+     "why": "One dollar buys nearly 160 yen, even after Japan's government spent close to 100 billion dollars buying yen to prop it up. In a Reuters poll, 86 in 100 economists expect the Bank of Japan to raise its interest rate to 1.50% at its meeting on December 17-18, and its governor, Kazuo Ueda, says the bank should keep raising. A higher rate, a government ready to buy yen again and a nervous stock market all tend to make the yen stronger. We are wrong if one dollar buys more yen at year end than on November 23, for example because the Bank of Japan does not raise its rate, or because a US rate rise makes the dollar more attractive."
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "3a514a5a8bf0d06be8cad40b4349379828af165d3cc8d989b59e7d7c01f56b0e",
+   "texts": {
+    "de": {
+     "statement": "Wir gehen davon aus, dass der Dollar zum japanischen Yen am 31. Dezember 2026 niedriger schließt als am 20. November 2026.",
+     "why": "Der Yen hat an Wert verloren, ein Dollar kostet inzwischen rund 160 Yen. Die Regierung hat mit knapp 100 Milliarden Dollar eingegriffen, um den Yen zu stützen. In einer Reuters-Umfrage rechneten 86 Prozent der Ökonomen damit, dass die Bank of Japan den Leitzins bei ihrer Sitzung am 17. und 18. Dezember auf 1,50 Prozent anhebt. Notenbankchef Ueda sieht die Zinsen auch danach weiter steigen. Eine Zinserhöhung der Bank of Japan würde den Yen stärken. Auftrieb gibt ihm auch, dass die Regierung bereitsteht, wieder einzugreifen. Und wenn die Börsen nervös sind, ist der Yen ebenfalls gefragt. Falsch liegen könnten wir, wenn die Bank of Japan die Zinsen nicht antastet. Ein weiteres Risiko: Der Abstand zwischen den Zinsen in den USA und in Japan könnte nach dem Zinsschritt der US-Notenbank Fed größer werden."
+    },
+    "en": {
+     "statement": "The dollar will buy fewer Japanese yen on December 31, 2026 than on November 20, 2026.",
+     "why": "The yen is near 160 per dollar even after close to 100 billion dollars of intervention. A Reuters poll found 86 of economists expect the Bank of Japan to raise rates to 1.50 at its December 17-18 meeting, and Governor Ueda says the bank should keep raising. A rate hike, a government ready to step in again and a nervous stock market all tend to strengthen the yen. I am wrong if the dollar buys more yen at year end than on November 20, for example because the Bank of Japan holds rates or the Fed's hike widens the gap between US and Japanese rates."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar esté más bajo frente al yen japonés el 31 de diciembre de 2026 que al cierre del 20 de noviembre de 2026.",
+     "why": "El yen ha caído hasta rondar los 160 por dólar. Para impulsarlo al alza, el Gobierno japonés ha intervenido con cerca de 100.000 millones de dólares. En una encuesta de Reuters, el 86 % de los economistas prevé que el Banco de Japón suba los tipos de interés al 1,5 % en su reunión del 17 y 18 de diciembre de 2026. Ueda, al frente del banco, ve más subidas de tipos en el futuro. Una subida de tipos del Banco de Japón hace subir el yen. También lo empuja al alza un Gobierno dispuesto a intervenir de nuevo, y lo mismo ocurre con el nerviosismo en la bolsa. Nos equivocamos si el Banco de Japón deja los tipos como están, sin subirlos ni bajarlos. También nos equivocamos si, tras la decisión de la Fed, el banco central de EE. UU., aumenta la diferencia entre los tipos estadounidenses y los japoneses."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar sera plus bas face au yen japonais le 31 décembre 2026 qu'à la clôture du 20 novembre 2026.",
+     "why": "Le yen est faible : il faut près de 160 yens pour un dollar. Pour le faire remonter, le gouvernement est intervenu à hauteur de près de 100 milliards de dollars. Dans un sondage Reuters, 86 % des économistes prévoient que la Banque du Japon relèvera ses taux à 1,50 % lors de sa réunion des 17 et 18 décembre 2026. Son gouverneur, M. Ueda, voit les taux continuer à monter par la suite. Une hausse des taux de la Banque du Japon ferait monter le yen. Un gouvernement prêt à intervenir de nouveau le soutient également, tout comme la nervosité de la Bourse. Nous aurons tort si la Banque du Japon laisse ses taux inchangés, ou si l'écart entre les taux américains et japonais se creuse après la décision de la Fed, la banque centrale américaine."
+    },
+    "it": {
+     "statement": "Secondo noi, il 31 dicembre 2026 il dollaro chiuderà più in basso contro lo yen giapponese rispetto alla chiusura del 20 novembre 2026.",
+     "why": "Lo yen è sceso a un livello debole: ne servono quasi 160 per un dollaro. Per farlo risalire il governo giapponese è intervenuto con quasi 100 miliardi di dollari. In un sondaggio Reuters, l'86% degli economisti prevede che la Banca del Giappone alzi i tassi all'1,50% nella riunione del 17-18 dicembre 2026. Anche il governatore Ueda vede i tassi in aumento in futuro. Un rialzo dei tassi giapponesi rafforzerebbe lo yen. Lo spingono verso l'alto anche un governo pronto a intervenire di nuovo e una borsa nervosa. Sbagliamo se la Banca del Giappone lascerà i tassi fermi, oppure se dopo la mossa della Fed, la banca centrale americana, aumenterà la distanza tra i tassi americani e quelli giapponesi."
+    },
+    "ja": {
+     "statement": "ドル円相場は、2026年12月31日の終値が2026年11月20日の終値より低くなり、円高・ドル安に進むと、私たちは予想しています。",
+     "why": "円はドルに対して160円近くまで値下がりしています。政府は円を支えるため、1000億ドル近い規模の為替介入で円を押し上げようとしてきました。ロイターの調査では、エコノミストの86%が、日銀は2026年12月17〜18日の会合で金利を1.5%に引き上げると予想しています。植田総裁も、今後さらに金利を上げていく考えです。日銀の利上げは円高の材料になります。政府がいつでも再び介入できる構えでいることも、円を押し上げます。株式市場の不安定さも、円が買われる要因です。予想が外れるとすれば、日銀が金利を据え置く場合や、FRB(米国の中央銀行)の金利変更のあとで日米の金利差が広がる場合です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de dollar tegenover de Japanse yen op 31 december 2026 lager staat dan bij het slot van 20 november 2026.",
+     "why": "De yen is flink verzwakt: een dollar kost nu rond de 160 yen. De overheid heeft al voor bijna 100 miljard dollar ingegrepen om de yen omhoog te krijgen. In een peiling van Reuters verwacht 86 procent van de economen dat de Japanse centrale bank de rente op 17 en 18 december 2026 verhoogt naar 1,50 procent. Ook daarna gaat de rente volgens bankpresident Ueda verder omhoog. Een renteverhoging maakt de yen sterker. Dat de overheid klaarstaat om opnieuw in te grijpen, steunt de yen ook, net als de onrust op de beurs. We zitten ernaast als de Japanse centrale bank de rente ongewijzigd laat, of als het verschil tussen de Amerikaanse en de Japanse rente groter wordt na de rentestap van de Fed, de Amerikaanse centrale bank."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року долар коштуватиме менше японських єн, ніж на закритті торгів 20 листопада 2026 року.",
+     "why": "Єна зараз слабка: за долар дають близько 160 єн. Уряд Японії витратив на її підтримку майже 100 мільярдів доларів, і це штовхає єну вгору. В опитуванні Reuters 86% економістів очікують, що Банк Японії на засіданні 17–18 грудня 2026 року підвищить ставку до 1,5%. Голова банку Уеда вважає, що ставка зростатиме й надалі. Підвищення ставки зміцнює єну. Її підтримує і готовність уряду втрутитися знову. Нервозність на фондовому ринку також грає на користь єни. Ми помилимося, якщо Банк Японії залишить ставку без змін. Ще один ризик: після рішення ФРС, центрального банку США, розрив між американськими та японськими ставками може збільшитися."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2026年12月31日收盘时，美元兑日元会低于2026年11月20日的收盘水平，也就是美元走弱、日元走强。",
+     "why": "日元目前很弱，美元兑日元在160附近。日本政府已经动用接近1000亿美元入市干预，支撑日元。在路透社的调查中，86%的经济学家预计日本央行会在12月17日至18日的会议上把利率上调到1.50%，行长植田和男也认为今后利率还会往上走。日本央行加息会推高日元，政府随时准备再次出手会支撑日元，股市的紧张情绪同样会推高日元。如果日本央行维持利率不变，或者美联储加息后美日利差扩大，我们就可能猜错。"
+    }
+   }
+  }
+ },
+ "VIX|down|2027-01-15|news": {
+  "ledger": {
+   "en_hash": "21dc945262ef2f32aba4ec201d4ac5ef57c238d56a5ae2b337d25abb21f37b7f",
+   "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Der VIX, das Angstbarometer der Börse, schließt am 15. Januar 2027 niedriger als am 20. November.",
+     "why": "Der VIX ist gestiegen und schloss am 20. November bei rund 36 Punkten. Zuvor war der S&P 500 gefallen, und Nvidia hatte an einem einzigen Tag etwa 14 Prozent verloren. Derart extreme Werte gehen in den folgenden Wochen meist wieder zurück. Die Angst lässt in der Regel nach, sobald sich das Tempo der Verkäufe ändert, auch wenn sich die Kurse noch nicht ganz erholt haben. Bis Mitte Januar erwarten wir den VIX deshalb unter 30. Ein Risiko für unsere Einschätzung: Der Blick der US-Börsenaufsicht SEC auf die Bilanzierung von Nvidia könnte den VIX bis zum 15. Januar nach oben treiben. Außerdem könnte ein Zinsschritt der US-Notenbank Fed die Aktienkurse drücken."
+    },
+    "en": {
+     "statement": "The stock market's fear gauge will be lower on January 15, 2027 than at Friday's close near 36.",
+     "why": "The VIX closed near 36 on November 20 after the S&P 500 fell into a correction and Nvidia lost about 14 in a single day. Readings this high rarely last for weeks, because fear tends to fade once the selling slows, even when prices do not fully recover. I expect it well below 30 by mid-January. I am wrong if the VIX closes on January 15 above Friday's close, for example because the SEC look at Nvidia's accounting grows into a wider crisis or a Fed hike sets off another leg down."
+    },
+    "es": {
+     "statement": "Esperamos que el VIX, el llamado índice del miedo de la bolsa, esté más bajo el 15 de enero de 2027 que al cierre del 20 de noviembre.",
+     "why": "El VIX subió hasta cerrar cerca de 36 el 20 de noviembre. Antes de ese cierre, el S&P 500 había caído, y Nvidia llegó a perder alrededor de un 14 % en un solo día. Cuando el VIX alcanza niveles tan extremos, lo habitual es que baje en las semanas siguientes. El miedo suele remitir en cuanto cambia el ritmo de las ventas, aunque los precios no se hayan recuperado del todo. Por eso esperamos que el VIX esté por debajo de 30 a mediados de enero. Nos equivocaremos si la revisión de las cuentas de Nvidia por parte de la SEC, el supervisor bursátil de EE. UU., hace subir el VIX de aquí al 15 de enero de 2027. También nos equivocaremos si un movimiento de tipos de la Fed, el banco central de EE. UU., hace caer las bolsas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le VIX, l'indice de la peur à Wall Street, sera plus bas le 15 janvier 2027 qu'à la clôture du 20 novembre.",
+     "why": "Le VIX a terminé la séance du 20 novembre à un niveau élevé, proche de 36. Avant cette clôture, le S&P 500 avait reculé, et Nvidia avait perdu environ 14 % en une seule journée. Or, quand le VIX atteint de tels extrêmes, il a tendance à redescendre dans les semaines qui suivent. La peur retombe en général dès que le rythme des ventes change, même si les cours n'ont pas entièrement récupéré. Nous nous attendons donc à voir le VIX sous 30 d'ici à la mi-janvier. Nous aurons tort si l'examen des comptes de Nvidia par la SEC, le gendarme boursier américain, fait remonter le VIX d'ici au 15 janvier 2027, ou si une décision de la Fed, la banque centrale américaine, sur ses taux fait baisser les actions."
+    },
+    "it": {
+     "statement": "Secondo noi, il 15 gennaio 2027 il VIX, l'indice della paura di Wall Street, chiuderà più in basso rispetto alla chiusura del 20 novembre.",
+     "why": "Il 20 novembre il VIX ha chiuso vicino a 36, un livello molto alto. A quella chiusura si è arrivati dopo il movimento dell'S&P 500 e dopo una giornata in cui Nvidia si è mossa di circa il 14%. Quando il VIX tocca valori così estremi, nelle settimane successive tende a scendere. Anche la paura tende a calare quando cambia il ritmo delle vendite, pur senza un pieno recupero dei prezzi. Per metà gennaio ci aspettiamo quindi un VIX sotto 30. Il rischio è che l'esame dei conti di Nvidia da parte della SEC, l'autorità che vigila sulla borsa americana, faccia salire il VIX entro il 15 gennaio 2027. Resta poi da vedere che effetto avrebbe sui prezzi delle azioni una mossa sui tassi della Fed, la banca centrale americana."
+    },
+    "ja": {
+     "statement": "「恐怖指数」と呼ばれるVIXは、11月20日の終値に比べ、2027年1月15日の終値のほうが低くなると私たちは予想しています。",
+     "why": "VIXは11月20日、36近くで取引を終えました。それまでにS&P 500が下落し、エヌビディア株も一日で約14%下げていました。ただ、VIXがここまで極端な水準になると、その後の数週間で下がっていくことが多いものです。株価が完全に戻らなくても、売りの勢いが変われば、恐怖感は和らぐ傾向があります。このため、2027年1月半ばにはVIXは30を下回っていると見ています。予想が外れるとすれば、まず、米証券取引委員会(SEC)がエヌビディアの会計を調べていることで、1月15日までにVIXが押し上げられる場合です。また、米国の中央銀行にあたるFRBが金利を動かし、株価が下がる場合も、予想は外れかねません。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de VIX, de angstmeter van de beurs, op 15 januari 2027 lager staat dan bij het slot van 20 november.",
+     "why": "De VIX sloot op 20 november rond de 36. Daarvoor was de S&P 500 gedaald en was Nvidia op een enkele dag ongeveer 14 procent gezakt. Na zulke extreme standen daalt de VIX in de weken erna meestal. Ook ebt de angst doorgaans weg zodra het tempo van de verkopen verandert, zelfs als de koersen nog niet volledig hersteld zijn. Wij verwachten de VIX daarom midden januari onder de 30. We zitten ernaast als het onderzoek van de Amerikaanse beurswaakhond SEC naar de boekhouding van Nvidia de VIX tegen 15 januari 2027 juist opdrijft. Ook een rentestap van de Fed, de Amerikaanse centrale bank, is een risico: die kan de aandelenkoersen omlaag duwen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 січня 2027 року індекс страху фондового ринку VIX буде нижчим, ніж на закритті торгів 20 листопада.",
+     "why": "20 листопада VIX підскочив і закрився біля позначки 36. Перед цим індекс S&P 500 впав, а акції Nvidia за один день подешевшали приблизно на 14%. Після таких надзвичайно високих значень VIX у наступні тижні зазвичай знижується. Коли розпродаж сповільнюється, страх переважно спадає, навіть якщо ціни ще не повністю відновилися. Тому ми очікуємо, що до середини січня VIX опуститься нижче 30. Ми помилимося, якщо перевірка бухгалтерії Nvidia Комісією з цінних паперів і бірж США (SEC) штовхне VIX угору до 15 січня. Ще один ризик: зміна ставки ФРС, центрального банку США, може потягнути ціни акцій вниз."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月15日收盘时，衡量美国股市恐慌情绪的VIX指数会低于11月20日的收盘水平。",
+     "why": "11月20日，VIX收在36附近。在那之前，标普500指数已经下跌，英伟达更是在一天之内跌了约14%。VIX冲到这么极端的水平后，接下来几周往往会回落。只要抛售的势头放缓，即使股价没有完全涨回来，恐慌情绪通常也会降温。我们预计到2027年1月中旬，VIX会降到30以下。如果美国证交会对英伟达账目的调查在1月15日之前把VIX重新推高，或者美联储加息拖累股价下跌，我们就可能猜错。"
+    }
+   }
+  }
+ }
+}
