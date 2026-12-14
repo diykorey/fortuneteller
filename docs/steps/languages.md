@@ -503,6 +503,36 @@ faults of the code that day found, its own verdicts left as measured:
 not measured and are not judged again on later evenings; the evening logs of step 101 keep them
 from 4c on.
 
+*Amended 2026-12-14, after row 4b's results and before 4c* ([why](#row-4b-the-evening-job-2026-12-14)):
+a guess's confidence follows its English.
+- **The cause, corrected:** 4b's results say the writers' sheet carries the confidence and the
+  writers left it out. In fact the sheet carries it, but the writers' prompt (`GUESS_WRITE`) and
+  the rewrite prompt (`GUESS_REWRITE`) both say "state no confidence". The eight followed them,
+  and part 2, passing `none`, let it through.
+- **Why not the ledger's confidence:** of the ledger's 395 guesses, 393 have one, but only 89 of
+  their English texts state it (a count of "confiden", "certain" or "sure" in the statement and
+  reasoning). A rule that every text states the ledger's confidence would fail most English texts
+  and so hold their guesses in every language.
+- **The rule:** English keeps its own: its reader's `hedge` passes when it is `none` or the
+  ledger's. Once the English passes, its sheet's `hedge` becomes what the English reader found
+  (`none` when the English states none). The eight writers state that confidence in their own
+  words where it is not `none`, and none where it is. Each of the eight passes part 2's `hedge`
+  only when its reader finds exactly the sheet's. So a translation that drops "our confidence is
+  low" fails, and so does one that adds "firmly" to an English that states none.
+- **The tests:** a planted German form with `none` where the English states `low` fails; a form
+  with `high` where the English states none fails; a form matching the English passes; the English
+  with `none` passes against a ledger `low`. Neither writer prompt says "no confidence", and both
+  ask for the sheet's.
+- **Judged on:** the first evening after this merges with at least 12 guesses, by the nine readers
+  on its History cards: no card read with a different confidence from the English's. Calls,
+  minutes and held-back count are recorded from that evening's log in `data/logs/`.
+- **Expected outcome:** the confidence misses gone. A few more texts held back, as the level must
+  now match where the English states one (on 2026-12-12 the Chinese reader read one XLE text as
+  medium against low); within the calls bar, since failing texts are rewritten once as before.
+- **The days already written** (2026-12-05, 2026-12-10, 2026-12-12, 2026-12-13, and any evening
+  before this merges) keep the old texts until 4c writes the past days. 4c's own amendment says
+  whether it rewrites them.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
