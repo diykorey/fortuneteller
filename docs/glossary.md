@@ -768,6 +768,16 @@ Terms are grouped by what they are about, alphabetical within each group.
   that AI chat tools, which write answers from the web, read, quote and link.
 - **AIO** (AI optimisation; also AI Overviews) — *added 2026-12-14* (step 103): making a page
   show in AI-written summaries at the top of search results, such as Google's AI Overviews.
+- **canonical** — *added 2026-12-14* ([found online](steps/found-online.md)): a tag in a page's
+  head naming its one true address, so a search engine counts copies of it as one page.
+- **hreflang** — *added 2026-12-14* ([found online](steps/found-online.md)): tags in a page's
+  head naming the same page in each other language, so a search engine shows each reader theirs.
+- **Sitemap** — *added 2026-12-14* ([found online](steps/found-online.md)): `sitemap.xml`, a list
+  of a site's pages and their dates that search engines read to find them.
+- **Structured data (JSON-LD)** — *added 2026-12-14* ([found online](steps/found-online.md)): a
+  block in a page saying, in a format search engines share (schema.org), what the page is.
+- **llms.txt** — *added 2026-12-14* ([found online](steps/found-online.md)): a plain text file at
+  a site's root describing the site and its pages for AI tools; a proposal, not a standard.
 - **CVD** (colour vision deficiency) — *added 2026-12-13*: colour blindness, most often of
   red and green; about 1 man in 12 has some form.
 - **ERS** (Economic Research Service) — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)):
