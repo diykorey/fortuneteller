@@ -6784,7 +6784,9 @@ at the close of its from day; "why", the points in order, each saying its way. U
 value (a scale word such as million or billion may follow its digits); write no other number, and
 never spell a number as a word ("one" and "a" may be words).
 Write each date with its day and year in digits and its month as {name} usually writes it. Say
-nothing the points do not say, state no confidence, and add no link. Answer with one JSON object
+nothing the points do not say. Where "hedge" is not "none", state that confidence in your own
+words, as a native writer would ("our confidence is low"); where it is "none", state no
+confidence. Add no link. Answer with one JSON object
 and nothing else: {{"id": {{"statement": "...", "why": "..."}}, ...}}.
 
 The markets, by code:
@@ -6797,7 +6799,8 @@ GUESS_REWRITE = """You wrote the {name} texts below for a page of market guesses
 sheets, and a check failed each for the reason given. Write each again in {name} from its sheet,
 following the same rules: native {name} phrasing; every number in "numbers" in digits with the
 same value, no other number, no number spelled as a word ("one" and "a" may be words); each date's
-day and year in digits; nothing the points do not say; no confidence; no link. Answer with one
+day and year in digits; nothing the points do not say; the confidence in "hedge" stated where it
+is not "none", and none where it is; no link. Answer with one
 JSON object and nothing else: {{"id": {{"statement": "...", "why": "..."}}, ...}}.
 
 The markets, by code:
@@ -6851,7 +6854,8 @@ def guess_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[st
         if got != str(sheet[f]):
             bad.append(f"{f} {form.get(f)!r} not {sheet[f]!r}")
     hedge = str(form.get("hedge", "none")).strip().lower()
-    if hedge not in ("none", str(sheet["hedge"])):
+    # English passes none or the ledger's; the eight, the confidence their English states.
+    if hedge not in (("none", str(sheet["hedge"])) if lang == "en" else (str(sheet["hedge"]),)):
         bad.append(f"hedge {hedge!r} not {sheet['hedge']!r}")
     # Row 4b, by the owner: the language or its name without a qualifier ("Chinese" for
     # Simplified Chinese); a point fails on the opposite way or missing, not on "none".
@@ -7004,6 +7008,11 @@ def languages_day(
                 sheets[i]["numbers"] = sorted(set(said) | set(guess_numbers(notes, "en")))
             forms = call(f"read en {attempt + 1}", read("en", failing, en_texts))
             bad_en = judge("en", failing, en_texts, forms)
+            for i in failing:
+                form = forms.get(i)
+                if i not in bad_en and isinstance(form, dict):
+                    stated = str(form.get("hedge", "none")).strip().lower()
+                    sheets[i]["hedge"] = stated if stated in ("low", "medium", "high") else "none"
             failing = list(bad_en)
             if not failing:
                 break
