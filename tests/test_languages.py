@@ -1034,8 +1034,11 @@ def test_every_written_day_holds_the_english_it_was_written_from() -> None:
                     assert pair["texts"]["en"] == english, (day, key, kind)
                 assert pair["en_hash"] == cli.en_hash(pair["texts"]["en"]), (day, key, kind)
                 assert set(pair["texts"]) <= set(cli.LANGUAGES)
+                # the ledger's first two rows (2026-11-22) have no reasoning: no "why" in any
                 assert all(
-                    t["statement"].strip() and t["why"].strip() for t in pair["texts"].values()
+                    t["statement"].strip()
+                    and (t["why"].strip() or not pair["texts"]["en"]["why"].strip())
+                    for t in pair["texts"].values()
                 )
 
 
@@ -1141,3 +1144,30 @@ def test_the_writers_are_asked_for_the_sheets_confidence() -> None:
     # then neither forbids a confidence, and both ask for the sheet's where it is not none
     assert "no confidence;" not in joined and "state no confidence," not in joined
     assert all('"hedge"' in p and '"none"' in p for p in prompts)
+
+
+@pytest.mark.parametrize(
+    ("statement", "want"),
+    [
+        (
+            "VIX will be lower on December 4, 2026 than at its November 25, 2026 close.",
+            "2026-11-25",
+        ),
+        ("TSX will close higher on February 26, 2027 than on November 27, 2026.", "2026-11-27"),
+        (
+            "On 2027-02-26, XLE will close below 58.82 dollars, its close on 2026-11-25.",
+            "2026-11-25",
+        ),
+        ("Gold fell to its lowest since September 2025 and traders expect a hike.", "2026-11-26"),
+        ("Tech shares had their worst week since 2020.", "2026-11-26"),
+    ],
+)
+def test_a_guesss_from_day_is_the_one_its_english_names(statement: str, want: str) -> None:
+    # given a guess stated on Thanksgiving, 2026-11-26, first closing 2026-11-27
+    row = {"stated": "2026-11-26", "first": "2026-11-27", "last": "2027-02-26"}
+
+    # when its from-day is read from the English statement
+    got = cli.guess_from(row, statement)
+
+    # then a named close wins; a month without a day, or no date, falls back to the weekday rule
+    assert got == want
