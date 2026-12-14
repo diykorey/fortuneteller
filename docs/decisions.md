@@ -24,6 +24,16 @@ the old prompt; the reviews are not guesses and need their own check and a step 
 **Retires:** the reviews in 4c. **Where:** [step 96](steps/languages.md), the amendment of
 2026-12-14 before 4c's runs.
 
+## 2026-12-14: Found online, by search and AI answers, after the languages, by the owner
+
+**What:** step 103 audits how people find the predictions page online: through search engines
+(SEO), through answer boxes and voice answers (AEO), and through AI tools that write answers
+from the web (GEO and AIO). It finds how to improve each and does as much as can be done. It
+starts once step 96's translations are all in place (rows 4c and 4d). **Why:** the page is
+public but little seen; nine languages widen who can find it, so the audit waits until every
+page exists in every language. **Retires:** nothing. **Where:** [the roadmap](roadmap.md), step
+103; its spec is written first.
+
 ## 2026-12-13: The Stats charts fixed, by the owner
 
 **What:** step 102 fixes what an audit of the Stats tab's *Day by day* charts failed: axis text
