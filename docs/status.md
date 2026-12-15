@@ -284,7 +284,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   on the card and in History in nine languages; a fresh reader read the card right. Step 3 done
   2026-12-15: the first five evenings' briefs match EIA's table and the store on every figure
   and close, 9 guesses, all *down*, 8 naming a brief figure, at most 45 seconds an evening; EIA's
-  part missing from 2026-12-09 (its address refuses us), fixed apart. Next: the
+  part missing from 2026-12-09 (its address refuses us), read from EIA's series pages from
+  2026-12-15. Next: the
   comparison with the grounded guesser, read with step 55 on 2027-01-31 and 2027-04-30.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,

@@ -54,10 +54,10 @@ def no_calendars(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(sources, "ask_nbs", no_nbs)
 
-    def no_eia(timeout: float = 60.0) -> bytes:
+    def no_eia(series: str, timeout: float = 60.0) -> bytes:
         raise sources.EiaError("EIA: not asked in tests")
 
-    monkeypatch.setattr(sources, "fetch_eia_table1", no_eia)
+    monkeypatch.setattr(sources, "fetch_eia_series", no_eia)
 
     def no_ers(path: str, timeout: float = 90.0) -> bytes:
         raise sources.ErsError("ERS: not asked in tests")

@@ -9,29 +9,80 @@ import pytest
 from fortuneteller import __main__ as cli
 from fortuneteller import sources
 
-TABLE1 = (
-    '"STUB_1","11/27/26","11/20/26","Difference","Percent Change","11/28/25","Difference",'
-    '"Percent Change"\n'
-    '"Crude Oil","692.652","692.371","0.280","0.000","839.177","-146.526","-17.500"\n'
-    '"Commercial (Excluding SPR)","422.194","418.906","3.287","0.800","427.503","-5.310","-1.200"\n'
-    '"Total Motor Gasoline","218.820","217.682","1.138","0.500","214.422","4.398","2.100"\n'
-    '"Distillate Fuel Oil","106.809","105.616","1.193","1.100","114.286","-7.477","-6.500"\n'
-    '"STUB_1","Crude Oil Supply \u2013 weekly"\n'
-).encode("cp1252")
 FRIDAY = date(2026, 11, 20)
 
 
-def test_eias_table_1_is_read_into_its_three_rows() -> None:
+def _page(weeks: dict[date, int]) -> bytes:
+    """A weekly series' history page as EIA writes it: a row a month, each week's end and its
+    value in thousands of barrels, the month's empty cells kept."""
+    months: dict[tuple[int, int], list[date]] = {}
+    for day in sorted(weeks):
+        months.setdefault((day.year, day.month), []).append(day)
+    rows = []
+    for (year, month), days in months.items():
+        cells = "".join(
+            f"<td class='B5'>{d:%m/%d}&nbsp;</td>\n<td class='B3'>{weeks[d]:,}&nbsp;&nbsp;</td>\n"
+            for d in days
+        )
+        empty = "<td class='B5'>&nbsp;</td>\n<td class='B3'>&nbsp;&nbsp;</td>\n" * (5 - len(days))
+        rows.append(
+            f"<tr>\n<td class='B6'>&nbsp;&nbsp;{year}-{date(year, month, 1):%b}</td>\n"
+            f"{cells}{empty}</tr>"
+        )
+    return ("<table><tbody>" + "\n".join(rows) + "</tbody></table>").encode()
+
+
+NOW, BEFORE, YEAR = date(2026, 11, 27), date(2026, 11, 20), date(2025, 11, 28)
+SERIES = {
+    "WCESTUS1": _page({YEAR: 427_503, BEFORE: 418_906, NOW: 422_194}),
+    "WGTSTUS1": _page({YEAR: 214_422, BEFORE: 217_682, NOW: 218_820}),
+    "WDISTUS1": _page({YEAR: 114_286, BEFORE: 105_616, NOW: 106_809}),
+}
+
+
+def test_a_weekly_series_page_is_read_into_its_weeks() -> None:
+    # given two months, the second with empty cells
+    page = _page(
+        {date(2026, 11, 20): 418_906, date(2026, 11, 27): 422_194, date(2026, 12, 4): 424_555}
+    )
+
     # when
-    now, before, year, rows = sources.parse_eia_table1(TABLE1)
+    weeks = sources.parse_eia_series(page)
 
     # then
-    assert (now, before, year) == (date(2026, 11, 27), date(2026, 11, 20), date(2025, 11, 28))
+    assert weeks == {
+        date(2026, 11, 20): 418.906,
+        date(2026, 11, 27): 422.194,
+        date(2026, 12, 4): 424.555,
+    }
+
+
+def test_eias_three_series_give_table_1s_rows() -> None:
+    # when
+    now, before, year, rows = sources.eia_stocks(SERIES.__getitem__)
+
+    # then
+    assert (now, before, year) == (NOW, BEFORE, YEAR)
     assert [(r.name, r.now, r.week_before, r.year_before) for r in rows] == [
         ("Commercial (Excluding SPR)", 422.194, 418.906, 427.503),
         ("Total Motor Gasoline", 218.82, 217.682, 214.422),
         ("Distillate Fuel Oil", 106.809, 105.616, 114.286),
     ]
+
+
+def test_series_ending_on_different_weeks_are_refused() -> None:
+    # given petrol a week behind crude
+    behind = {**SERIES, "WGTSTUS1": _page({YEAR: 214_422, BEFORE: 217_682})}
+
+    # when, then
+    with pytest.raises(sources.EiaError, match="Total Motor Gasoline"):
+        sources.eia_stocks(behind.__getitem__)
+
+
+def test_a_page_with_no_weeks_is_refused() -> None:
+    # when, then
+    with pytest.raises(sources.EiaError, match="not a weekly series"):
+        sources.parse_eia_series(b"<html>Access Restricted</html>")
 
 
 def test_the_headline_filter_keeps_opec_and_drops_a_bank_and_soil() -> None:
@@ -69,7 +120,7 @@ def test_the_brief_holds_eias_rows_and_the_closes_before_today() -> None:
     ]
 
     # when
-    brief = cli.oil_brief(FRIDAY, lambda market: closes, [], {}, "", lambda: TABLE1)
+    brief = cli.oil_brief(FRIDAY, lambda market: closes, [], {}, "", SERIES.__getitem__)
 
     # then
     assert "Crude oil, without the government's emergency reserve: 422.194" in brief
