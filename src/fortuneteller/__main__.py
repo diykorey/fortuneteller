@@ -7430,6 +7430,173 @@ def review_text(lang: str, r: Mapping[str, str], reviews: Mapping[str, Any]) -> 
     return str(text), False
 
 
+# Step 103 (docs/steps/found-online.md): what search engines and AI tools read of each page, its
+# plain HTML before any script runs, checked against the rule written first.
+SITE = "https://diykorey.github.io/fortuneteller/"
+
+
+def site_pages() -> list[tuple[str, str, str]]:
+    """The 19 pages people read: (path under docs/, language, kind), kind "predicts", "stats" or
+    "scoreboard"."""
+    pages = []
+    for kind, folder in (("predicts", "predicts/"), ("stats", "predicts/stats/")):
+        for lang in LANGUAGES:
+            pages.append((folder + ("" if lang == "en" else lang + "/") + "index.html", lang, kind))
+    pages.append(("scoreboard/index.html", "en", "scoreboard"))
+    return pages
+
+
+def page_address(path: str) -> str:
+    return SITE + path.removesuffix("index.html")
+
+
+def _static_text(html: str) -> str:
+    from html import unescape
+
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S)
+    return " ".join(unescape(re.sub(r"<[^>]+>", " ", body)).split())
+
+
+def found_online(docs: Path) -> list[str]:
+    """Each failing check of step 103's audit, one line per page and check, e.g.
+    ``predicts/de/index.html 2 no file``; an empty list when every check passes."""
+    from html import unescape
+
+    bad: list[str] = []
+    sitemap_path = docs / "sitemap.xml"
+    sitemap = sitemap_path.read_text() if sitemap_path.exists() else ""
+    listed = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
+    front_path = docs / "predicts" / "front.csv"
+    front = _read_rows(front_path) if front_path.exists() else []
+    langs = read_langs(docs / "predicts" / "langs")
+    keys = {
+        "predicts": ("page.title", "page.description"),
+        "stats": ("sub.title", "sub.description"),
+    }
+    for path, lang, kind in site_pages():
+        checks = range(11) if kind == "predicts" else range(10)
+        file = docs / path
+        if not file.exists():
+            bad += [f"{path} {n} no file" for n in checks if not (kind == "scoreboard" and n == 6)]
+            continue
+        html = file.read_text()
+        head = html[: html.find("</head>")]
+
+        def meta(attr: str, name: str) -> str | None:
+            m = re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', head)
+            return unescape(m.group(1)) if m else None
+
+        fails: dict[int, str] = {}
+        if re.search(r'<meta name="robots" content="[^"]*noindex', head):
+            fails[0] = "noindex"
+        m = re.search(r'<html lang="([^"]+)"', html)
+        if not m or m.group(1) != lang:
+            fails[1] = f"lang {m.group(1) if m else None}"
+        title_m = re.search(r"<title>(.*?)</title>", head, re.S)
+        title = unescape(title_m.group(1)).strip() if title_m else ""
+        description = meta("name", "description") or ""
+        h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+        if kind == "scoreboard":
+            if not title:
+                fails[2] = "title empty"
+            if not description:
+                fails[3] = "description empty"
+            if len(h1s) != 1 or not h1s[0].strip():
+                fails[4] = f"{len(h1s)} h1"
+        else:
+            title_key, description_key = keys[kind]
+            if title != say(lang, title_key):
+                fails[2] = f"title {title[:40]!r}"
+            if description != say(lang, description_key):
+                fails[3] = f"description {description[:40]!r}"
+            want = say(lang, "head.h1" if kind == "predicts" else title_key)
+            if len(h1s) != 1 or unescape(h1s[0]).strip() != want:
+                fails[4] = f"h1 {[h[:30] for h in h1s]}"
+        address = page_address(path)
+        m = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+        canonical = m.group(1) if m else None
+        if canonical != address:
+            fails[5] = f"canonical {canonical}"
+        if kind != "scoreboard":
+            alts = dict(
+                (code, href)
+                for href, code in re.findall(
+                    r'<link rel="alternate" href="([^"]+)" hreflang="([^"]+)"', head
+                )
+            )
+            folder = "predicts/" if kind == "predicts" else "predicts/stats/"
+            want_alts = {
+                code: SITE + folder + ("" if code == "en" else code + "/") for code in LANGUAGES
+            }
+            want_alts["x-default"] = SITE + folder
+            if alts != want_alts:
+                fails[6] = f"hreflang {sorted(alts)}"
+        og = {k: meta("property", f"og:{k}") for k in ("title", "description", "url", "image")}
+        if not all(og.values()) or og["url"] != canonical:
+            fails[7] = f"og {[k for k, v in og.items() if not v]} url {og['url']}"
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S)
+        try:
+            ld = json.loads(m.group(1)) if m else None
+        except json.JSONDecodeError:
+            ld = None
+        if not isinstance(ld, dict) or ld.get("inLanguage") != lang:
+            fails[8] = "json-ld"
+        if address not in listed:
+            fails[9] = "not in sitemap"
+        if kind == "predicts":
+            m = re.search(r'<ol id="predictions"[^>]*data-front-day="([^"]+)"', html)
+            day = m.group(1) if m else ""
+            text = _static_text(html)
+            rows = [r for r in front if r["stated"] == day]
+            missing = [
+                r["market"]
+                for r in rows
+                if " ".join(
+                    guess_text(lang, {**r, "reasoning": r.get("why", "")}, langs, "front")[
+                        0
+                    ].split()
+                )
+                not in text
+            ]
+            if not rows or missing:
+                fails[10] = f"guesses of {day or 'no day'}: {len(rows)} rows, missing {missing}"
+        bad += [f"{path} {n} {why}" for n, why in sorted(fails.items())]
+    for name in ("sitemap.xml", "llms.txt"):
+        if not (docs / name).exists():
+            bad.append(f"{name} site no file")
+    for name, found in (
+        ("sitemap.xml", listed),
+        ("llms.txt", set(re.findall(r"\((https://[^)\s]+)\)", _read_text(docs / "llms.txt")))),
+    ):
+        for url in sorted(found):
+            rel = url.removeprefix(SITE)
+            if not url.startswith(SITE) or not (
+                (docs / rel).is_file() or (docs / rel / "index.html").is_file()
+            ):
+                bad.append(f"{name} site {url} no file")
+    return bad
+
+
+def _read_text(path: Path) -> str:
+    return path.read_text() if path.exists() else ""
+
+
+def _found_online(_args: argparse.Namespace) -> int:
+    docs = settings.scoreboard_dir.parent
+    bad = found_online(docs)
+    for line in bad:
+        print(line)
+    pages = site_pages()
+    total = sum(11 if k == "predicts" else 9 if k == "scoreboard" else 10 for _, _, k in pages)
+    failing = sum(1 for line in bad if " site " not in line)
+    site = sum(1 for line in bad if " site " in line)
+    print(
+        f"found-online: {len(pages)} pages, {failing} of {total} page checks failing, "
+        f"{site} site-wide failing"
+    )
+    return 1 if bad else 0
+
+
 def _languages(args: argparse.Namespace) -> int:
     folder = settings.scoreboard_dir.parent / "predicts"
     if args.reviews:
@@ -7730,6 +7897,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--replies", type=Path, help="read saved FRED replies, <id>.json and <id>.info.json"
     )
     p_shop.set_defaults(func=_shop_after_world)
+
+    p_found = sub.add_parser(
+        "found-online",
+        help="what search engines and AI tools read of each page, checked; step 103",
+    )
+    p_found.set_defaults(func=_found_online)
 
     p_languages = sub.add_parser(
         "languages",

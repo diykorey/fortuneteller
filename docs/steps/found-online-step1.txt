@@ -1,0 +1,151 @@
+Step 103, step 1: the audit's baseline, before any change.
+uv run fortuneteller found-online, on origin/main b03e420 with the audit's code, 2026-12-15:
+
+predicts/index.html 2 title ''
+predicts/index.html 3 description ''
+predicts/index.html 4 h1 ['']
+predicts/index.html 6 hreflang []
+predicts/index.html 7 og ['title', 'description'] url https://diykorey.github.io/fortuneteller/predicts/
+predicts/index.html 8 json-ld
+predicts/index.html 9 not in sitemap
+predicts/index.html 10 guesses of no day: 0 rows, missing []
+predicts/fr/index.html 0 no file
+predicts/fr/index.html 1 no file
+predicts/fr/index.html 2 no file
+predicts/fr/index.html 3 no file
+predicts/fr/index.html 4 no file
+predicts/fr/index.html 5 no file
+predicts/fr/index.html 6 no file
+predicts/fr/index.html 7 no file
+predicts/fr/index.html 8 no file
+predicts/fr/index.html 9 no file
+predicts/fr/index.html 10 no file
+predicts/de/index.html 0 no file
+predicts/de/index.html 1 no file
+predicts/de/index.html 2 no file
+predicts/de/index.html 3 no file
+predicts/de/index.html 4 no file
+predicts/de/index.html 5 no file
+predicts/de/index.html 6 no file
+predicts/de/index.html 7 no file
+predicts/de/index.html 8 no file
+predicts/de/index.html 9 no file
+predicts/de/index.html 10 no file
+predicts/it/index.html 0 no file
+predicts/it/index.html 1 no file
+predicts/it/index.html 2 no file
+predicts/it/index.html 3 no file
+predicts/it/index.html 4 no file
+predicts/it/index.html 5 no file
+predicts/it/index.html 6 no file
+predicts/it/index.html 7 no file
+predicts/it/index.html 8 no file
+predicts/it/index.html 9 no file
+predicts/it/index.html 10 no file
+predicts/es/index.html 0 no file
+predicts/es/index.html 1 no file
+predicts/es/index.html 2 no file
+predicts/es/index.html 3 no file
+predicts/es/index.html 4 no file
+predicts/es/index.html 5 no file
+predicts/es/index.html 6 no file
+predicts/es/index.html 7 no file
+predicts/es/index.html 8 no file
+predicts/es/index.html 9 no file
+predicts/es/index.html 10 no file
+predicts/nl/index.html 0 no file
+predicts/nl/index.html 1 no file
+predicts/nl/index.html 2 no file
+predicts/nl/index.html 3 no file
+predicts/nl/index.html 4 no file
+predicts/nl/index.html 5 no file
+predicts/nl/index.html 6 no file
+predicts/nl/index.html 7 no file
+predicts/nl/index.html 8 no file
+predicts/nl/index.html 9 no file
+predicts/nl/index.html 10 no file
+predicts/zh-Hans/index.html 0 no file
+predicts/zh-Hans/index.html 1 no file
+predicts/zh-Hans/index.html 2 no file
+predicts/zh-Hans/index.html 3 no file
+predicts/zh-Hans/index.html 4 no file
+predicts/zh-Hans/index.html 5 no file
+predicts/zh-Hans/index.html 6 no file
+predicts/zh-Hans/index.html 7 no file
+predicts/zh-Hans/index.html 8 no file
+predicts/zh-Hans/index.html 9 no file
+predicts/zh-Hans/index.html 10 no file
+predicts/ja/index.html 0 no file
+predicts/ja/index.html 1 no file
+predicts/ja/index.html 2 no file
+predicts/ja/index.html 3 no file
+predicts/ja/index.html 4 no file
+predicts/ja/index.html 5 no file
+predicts/ja/index.html 6 no file
+predicts/ja/index.html 7 no file
+predicts/ja/index.html 8 no file
+predicts/ja/index.html 9 no file
+predicts/ja/index.html 10 no file
+predicts/uk/index.html 0 no file
+predicts/uk/index.html 1 no file
+predicts/uk/index.html 2 no file
+predicts/uk/index.html 3 no file
+predicts/uk/index.html 4 no file
+predicts/uk/index.html 5 no file
+predicts/uk/index.html 6 no file
+predicts/uk/index.html 7 no file
+predicts/uk/index.html 8 no file
+predicts/uk/index.html 9 no file
+predicts/uk/index.html 10 no file
+predicts/stats/index.html 5 canonical None
+predicts/stats/index.html 6 hreflang []
+predicts/stats/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/index.html 8 json-ld
+predicts/stats/index.html 9 not in sitemap
+predicts/stats/fr/index.html 5 canonical None
+predicts/stats/fr/index.html 6 hreflang []
+predicts/stats/fr/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/fr/index.html 8 json-ld
+predicts/stats/fr/index.html 9 not in sitemap
+predicts/stats/de/index.html 5 canonical None
+predicts/stats/de/index.html 6 hreflang []
+predicts/stats/de/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/de/index.html 8 json-ld
+predicts/stats/de/index.html 9 not in sitemap
+predicts/stats/it/index.html 5 canonical None
+predicts/stats/it/index.html 6 hreflang []
+predicts/stats/it/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/it/index.html 8 json-ld
+predicts/stats/it/index.html 9 not in sitemap
+predicts/stats/es/index.html 5 canonical None
+predicts/stats/es/index.html 6 hreflang []
+predicts/stats/es/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/es/index.html 8 json-ld
+predicts/stats/es/index.html 9 not in sitemap
+predicts/stats/nl/index.html 5 canonical None
+predicts/stats/nl/index.html 6 hreflang []
+predicts/stats/nl/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/nl/index.html 8 json-ld
+predicts/stats/nl/index.html 9 not in sitemap
+predicts/stats/zh-Hans/index.html 5 canonical None
+predicts/stats/zh-Hans/index.html 6 hreflang []
+predicts/stats/zh-Hans/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/zh-Hans/index.html 8 json-ld
+predicts/stats/zh-Hans/index.html 9 not in sitemap
+predicts/stats/ja/index.html 5 canonical None
+predicts/stats/ja/index.html 6 hreflang []
+predicts/stats/ja/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/ja/index.html 8 json-ld
+predicts/stats/ja/index.html 9 not in sitemap
+predicts/stats/uk/index.html 5 canonical None
+predicts/stats/uk/index.html 6 hreflang []
+predicts/stats/uk/index.html 7 og ['title', 'description', 'url', 'image'] url None
+predicts/stats/uk/index.html 8 json-ld
+predicts/stats/uk/index.html 9 not in sitemap
+scoreboard/index.html 5 canonical None
+scoreboard/index.html 7 og [] url https://diykorey.github.io/fortuneteller/scoreboard/
+scoreboard/index.html 8 json-ld
+scoreboard/index.html 9 not in sitemap
+sitemap.xml site no file
+llms.txt site no file
+found-online: 19 pages, 145 of 198 page checks failing, 2 site-wide failing
