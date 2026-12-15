@@ -1136,3 +1136,29 @@ after the merge that writes a new review. No native speaker read the eight.
 
 - 29 calls: 20 for the run (its printed line) and 9 for the readers (one per language, by
   `reviewreaders`).
+
+### The confidence rule's evening (2026-12-14)
+
+**In plain words:** the first evening under the confidence rule wrote its 67 guesses in eight
+more languages, but for 2 held in all eight (their English failing its own check), 2 held in
+French and 1 in Italian, which show in English. On every guess shown in its own language, 63 to
+65 a language, a fresh reader read the confidence as the English reader did: 0 differences. The
+job finished within its calls, minutes and deadline, and held back 5 guesses in all, at most 5
+expected. Its rewrite rounds were not recorded.
+
+The amendment merged at 11:11 UTC on 2026-12-14 (#677); the draft that evening ran at 19:00 UTC,
+the first after it.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| The draft ran to its end, at least 12 guesses | Met: status 0, 67 guesses | `systemctl --user show -p ExecMainStartTimestamp,ExecMainExitTimestamp,ExecMainStatus fortuneteller-draft.service`; [evidence](languages-confidence.txt) section 1 |
+| The nine readers: 0 cards with a confidence different from the English's | Met: 0 in every language, counted as in 4c on the cards shown in the language: 65 in six languages, 63 in French, 64 in Italian. The reader also matched market, direction and label on all, as `guessreaders` compares; the bar is the confidence | `uv run python scripts/write_catalogs.py guessreaders OUT 2026-12-14 en fr de it es nl zh-Hans ja uk`, OUT a folder for the answers; evidence section 4 |
+| At most 36 calls | Met: 34 | the `languages:` line the job's `fortuneteller languages --day 2026-12-14` printed, in `data/logs/draft-2026-12-14.log`; evidence section 2 |
+| Under 30 minutes | Met: 11.5 | same |
+| The file committed before 18:00 New York | Met: 14:35 New York | `gh pr view 684 -R diykorey/fortuneteller --json commits`; evidence section 3 |
+| Expected: 0 confidence misses | Met | the readers' command above |
+| Expected: at most 5 held back | Met: 5 | the log's `held:` lines; evidence section 2 |
+| Rounds, to be recorded, expected to miss | **Not recorded:** the job runs `languages` without `--save`, so its calls are counted (34, against 18 with no rewrite) but not listed by language | evidence section 5 |
+
+- **Follow-up:** the draft could pass `--save data/logs/<day>` to `languages`, so an evening's
+  rounds can be counted. Not done here.
