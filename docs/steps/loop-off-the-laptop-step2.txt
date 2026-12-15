@@ -1,0 +1,67 @@
+Step 21, step 2: the shadow's two counting days, 2026-12-03 (claims) and 2026-12-04 (the jobs
+report), read on 2026-12-15; and 2026-12-10's morning (CPI and claims), which is not counted.
+
+Command: bash shadow.sh <repository> <folder>, the folder holding each run's log
+(gh run view RUN -R diykorey/fortuneteller --log > run-RUN.log) and each evening's artifact
+(gh run download RUN -R diykorey/fortuneteller -n score-RUN -D dl-RUN).
+
+The mornings
+2026-12-03, run 47106237732
+  runner: 6 rows, logged_at (UTC) 2026-12-03T13:30:17+00:00
+  laptop: 6 rows, logged_at (UTC) 2026-12-03T13:30:21+00:00
+  the same rows in every column but logged_at
+2026-12-04, run 47334823395
+  runner: 6 rows, logged_at (UTC) 2026-12-04T13:30:13+00:00
+  laptop: 6 rows, logged_at (UTC) 2026-12-04T13:30:16+00:00
+  the same rows in every column but logged_at
+2026-12-10, run 48546225997
+  runner: 21 rows, logged_at (UTC) 2026-12-10T13:30:09+00:00 2026-12-10T13:33:20+00:00
+  laptop: 21 rows, logged_at (UTC) 2026-12-10T13:30:13+00:00 2026-12-10T13:33:43+00:00
+  the same rows in every column but logged_at
+The evenings
+run 47227906692, on main at 71eb772, against dcd1392 2026-12-04T01:28:09+02:00 Score the calls on 2026-12-03
+  the runner's checkout does not hold the laptop's commit
+  score.txt: equal, 19981 bytes, 285 lines; changed by the laptop's commit: yes
+  trigger-log.csv: equal, 15441 bytes, 115 lines; changed by the laptop's commit: yes
+run 47944966507, on main at a01a88b, against 74e30f4 2026-12-08T01:30:14+02:00 Score the calls on 2026-12-07
+  the runner's checkout does not hold the laptop's commit
+  score.txt: equal, 22938 bytes, 333 lines; changed by the laptop's commit: yes
+  trigger-log.csv: equal, 15441 bytes, 115 lines; changed by the laptop's commit: no
+
+shadow.sh:
+
+#!/usr/bin/env bash
+# Step 21, step 2: the shadow's counting days, the runner against the laptop.
+# Usage: shadow.sh <repository> <folder>, the folder holding each run's log as run-RUN.log
+# (gh run view RUN --log) and each evening's artifact in dl-RUN (gh run download RUN -n score-RUN).
+set -euo pipefail
+repo=$1 at=$2
+morning() { # run, day
+    grep -oP "Z \+\K20[^\t]*,$2,.*" "$at/run-$1.log" | tr -d '\r' >"$at/runner.csv"
+    git -C "$repo" show origin/main:data/calls.csv | tr -d '\r' |
+        awk -F, -v d="$2" '$3 == d' >"$at/laptop.csv"
+    echo "$2, run $1"
+    for who in runner laptop; do
+        echo "  $who: $(wc -l <"$at/$who.csv") rows, logged_at (UTC) $(cut -d, -f1 "$at/$who.csv" | sort -u | paste -sd' ')"
+    done
+    cmp <(cut -d, -f2- "$at/runner.csv" | sort) <(cut -d, -f2- "$at/laptop.csv" | sort) &&
+        echo "  the same rows in every column but logged_at"
+}
+evening() { # run, the laptop's commit
+    local head
+    head=$(grep -A1 'git log -1 --format=%H' "$at/run-$1.log" | grep -oP 'Z \K[0-9a-f]{40}' | head -1)
+    echo "run $1, on main at ${head:0:7}, against $(git -C "$repo" log -1 --format='%h %cI %s' "$2")"
+    git -C "$repo" merge-base --is-ancestor "$2" "$head" && echo "  the runner's checkout HOLDS the laptop's files" ||
+        echo "  the runner's checkout does not hold the laptop's commit"
+    for f in score.txt trigger-log.csv; do
+        cmp "$at/dl-$1/$f" <(git -C "$repo" show "$2:data/$f") &&
+            echo "  $f: equal, $(wc -c <"$at/dl-$1/$f") bytes, $(wc -l <"$at/dl-$1/$f") lines; changed by the laptop's commit: $(git -C "$repo" diff --quiet "$2^" "$2" -- "data/$f" && echo no || echo yes)"
+    done
+}
+echo "The mornings"
+morning 47106237732 2026-12-03
+morning 47334823395 2026-12-04
+morning 48546225997 2026-12-10
+echo "The evenings"
+evening 47227906692 dcd1392
+evening 47944966507 74e30f4
