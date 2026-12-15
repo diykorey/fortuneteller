@@ -1136,3 +1136,21 @@ after the merge that writes a new review. No native speaker read the eight.
 
 - 29 calls: 20 for the run (its printed line) and 9 for the readers (one per language, by
   `reviewreaders`).
+
+### The confidence rule's evening (2026-12-14)
+
+**In plain words:** the first evening under the confidence rule wrote its 67 guesses in nine
+languages, and in every language a fresh reader read each guess's confidence as the English
+reader did: 0 differences. The job finished within its calls, minutes and deadline, and held
+back 5 guesses in some language, the most expected.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| The draft ran to its end, at least 12 guesses | Met: status 0, 67 guesses | `systemctl --user show … fortuneteller-draft.service`; [evidence](languages-confidence.txt) section 1 |
+| The nine readers: 0 cards with a confidence different from the English's | Met: 0 in every language, 67 of 67 as the English on market, direction, label and confidence; 63 to 65 of them shown in their own language | `uv run python scripts/write_catalogs.py guessreaders OUT 2026-12-14 en fr de it es nl zh-Hans ja uk`; evidence section 4 |
+| At most 36 calls | Met: 34 | the log's `languages:` line, `data/logs/draft-2026-12-14.log`; evidence section 2 |
+| Under 30 minutes | Met: 11.5 | same |
+| The file committed before 18:00 New York | Met: 14:35 New York | `gh pr view 684 --json commits`; evidence section 3 |
+| Expected: 0 confidence misses | Met | evidence section 4 |
+| Expected: at most 5 held back | Met: 5, two in all eight (their English failing), two in French, one in Italian | evidence section 2 |
+| Rounds, recorded, expected to miss | Not counted by language: 34 calls against 18 with no rewrite, so rewrites happened; the job does not save its calls | evidence section 5 |
