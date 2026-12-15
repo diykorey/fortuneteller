@@ -271,3 +271,15 @@ the sitemap is submitted.
   English (`test_a_days_translations_are_read_when_the_page_was_written_before_its_file`, failing
   without the change). After the rebuild, the German and Ukrainian pages show 2026-12-14's
   guesses in their language.
+- **`llms.txt` rewritten, 2026-12-15, in the owner's words:** the owner approved a plainer text,
+  then six short explanations of the words the second reader did not know. Three fresh readers,
+  each given only the file and the same prompt:
+
+  | `llms.txt` | Its sentence names both things | Unknown words and phrases |
+  | --- | --- | --- |
+  | The page's own lines | No: the record, not markets | 9 |
+  | The owner's text | No: the record, not past events | 6 |
+  | With the six explanations | Yes | 9, three of them ones it says the file explains ("shares", "US inflation"); new ones: "CSV", "front page's guesses" |
+
+  The bar stays missed. The words each reader lists change from reader to reader, so the file is
+  kept as the owner approved it.
