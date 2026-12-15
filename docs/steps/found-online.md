@@ -128,7 +128,8 @@ Site-wide: `sitemap.xml` and `llms.txt` exist, and every address in either is a 
 - The baseline fails 145 of the 198 page checks (the count below), plus both site-wide
   checks.
 - The outcome below is recorded, not a bar. It is measured 28 days after the owner submits the
-  sitemap; that date goes into this spec when the owner submits it.
+  sitemap; that date goes into this spec when the owner submits it. *Submitted, as the owner said
+  on 2026-12-15; the outcome is read on 2027-01-12.*
   - **Search Console's indexed pages**, read by the owner: expected 9 or more of 19.
   - **Umami's visits from search engines and AI tools, in the 28 days after:** expected 10 or
     more. The 28 days before are recorded beside them.
@@ -255,7 +256,7 @@ the sitemap is submitted.
 | The `llms.txt` reader: its sentence names both things, its list of unknown words empty | **Missed:** the sentence names the record of guesses, not that it is about markets ("what happened after similar past events"); the list holds nine words and phrases | a fresh subagent given only `docs/llms.txt`, its prompt and answer in evidence section 4 |
 | Expected: the bars met | Missed on the reader | this table |
 | Expected: 145 of 198 failing at the baseline | Met: 145 | `uv run fortuneteller found-online`, [evidence](found-online-step1.txt) |
-| The outcome: indexed pages, search visits, the six questions | To come: 28 days after the owner submits the sitemap | step 7 |
+| The outcome: indexed pages, search visits, the six questions | To come: 2027-01-12, 28 days after 2026-12-15, when the owner said the sitemap was submitted | step 7 |
 
 - **Check 10** passes as the 2026-12-15 amendment defines it: the front-page guesses of the
   day each page records as built from, read from `front.csv`.

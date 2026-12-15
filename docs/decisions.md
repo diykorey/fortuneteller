@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-15: The runner loads prices while a pull request waits, by the owner
+
+**Choice:** on an evening a calls, score or scoreboard pull request is still open after its
+45-minute wait, the runner loads the releases, prices and surprises and uploads its store; only the
+grading and the triggers wait for the merge.
+
+**Why:** [step 77's reading](steps/second-sources.md#results) found the runner had loaded on 4 of 7
+evenings since 2026-12-04, waiting the other three on a calls pull request that needs a person.
+The loads do not read the calls. Offered beside leaving it as it was.
+
 ## 2026-12-14: Step 96's row 4c split, the written days redone, by the owner
 
 **What:** row 4c writes every past ledger day in the eight languages and then shows the language
