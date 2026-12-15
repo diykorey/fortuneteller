@@ -657,3 +657,58 @@ def test_the_draft_keeps_the_languages_calls_beside_its_log(tmp_path: Path) -> N
     saved = (job.job.parent / "saved").read_text().split()
     folder = Path(job.env["FT_MAIN_CHECKOUT"]) / "data" / "logs" / f"languages-{day}"
     assert saved == [str(folder), str(folder)] and folder.is_dir()
+
+
+def _runner_evening(tmp_path: Path, waiting: str, merged: str) -> tuple[list[str], str, str]:
+    """The runner's evening step (.github/workflows/jobs.yml) with gh, uv and sleep stood in for:
+    the commands it ran, what it told the next step, and its ``score.txt``."""
+    jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
+    step = jobs.split("- name: The evening loads and grading", 1)[1].split("run: |\n", 1)[1]
+    step = step.split("\n      - name: ", 1)[0]
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    stubs = {
+        "gh": f'case "$*" in *merged*) echo {merged} ;; *) echo "{waiting}" ;; esac',
+        "uv": 'echo "$3" >> "$CALLS"',
+        "sleep": "exit 0",
+    }
+    for name, body in stubs.items():
+        (bin_dir / name).write_text(f"#!/usr/bin/env bash\n{body}\n")
+        (bin_dir / name).chmod(0o755)
+    (tmp_path / "out").mkdir()
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "trigger-log.csv").write_text("")
+    env = {
+        **os.environ,
+        "PATH": f"{bin_dir}:{os.environ['PATH']}",
+        "CALLS": str(tmp_path / "calls"),
+        "GITHUB_OUTPUT": str(tmp_path / "output"),
+        "REPO": "a/b",
+    }
+    subprocess.run(["bash", "-e", "-c", step], cwd=tmp_path, env=env, check=True, timeout=60)
+    return (
+        (tmp_path / "calls").read_text().split(),
+        (tmp_path / "output").read_text(),
+        (tmp_path / "out" / "score.txt").read_text(),
+    )
+
+
+def test_the_runner_loads_but_does_not_grade_with_a_pull_request_open(tmp_path: Path) -> None:
+    # given a calls pull request open through the wait
+
+    # when the runner's evening runs
+    ran, told, score = _runner_evening(tmp_path, waiting="calls-nfp-2026-12-04", merged="0")
+
+    # then the store is loaded and uploaded, and nothing is graded
+    assert ran == ["load-releases", "load-prices", "load-surprises"]
+    assert told == "loaded=1\n"
+    assert "waiting for calls-nfp-2026-12-04 to be merged" in score
+
+
+def test_the_runner_loads_and_grades_once_the_score_is_merged(tmp_path: Path) -> None:
+    # when the laptop's score pull request has merged
+    ran, told, _score = _runner_evening(tmp_path, waiting="", merged="1")
+
+    # then it loads, then grades
+    assert ran == ["load-releases", "load-prices", "load-surprises", "score", "triggers"]
+    assert told == "loaded=1\n"

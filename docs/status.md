@@ -398,8 +398,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   before its script runs, the predictions page at its own address in each language, the
   translations linked, a sitemap and `llms.txt`, all held by a test. Asked 2026-12-14 by the
   owner. Built 2026-12-15: all 198 page checks pass, against 145 failing before; the reader on
-  `llms.txt` missed, its plainer wording with the owner. Next: the owner submits the sitemap in
-  Search Console; the outcome is read 28 days later.
+  `llms.txt` missed, its plainer words approved by the owner and published. The sitemap submitted
+  in Search Console, as the owner said on 2026-12-15. Next: the outcome, read on 2027-01-12.
 
 ## Next
 
