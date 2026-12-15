@@ -134,7 +134,7 @@ tests/test_second_sources.py`, 5 passed (5).
   S&P 500's and the Nasdaq Composite's at the market's close, typically 16:00 New York (the series'
   notes); the VIX's notes name no hour. Nasdaq's column is "Close/Last", with no hour either.
   For these twelve the moment is taken as the market's official close, Yahoo's too, a reading
-  backed by their closes being equal on 459 to 481 days in about 480, not by a stated time; Kraken's daily candle starts at 00:00 UTC and its last
+  backed by their closes being equal on 471 to 481 days of 479 to 482 (*corrected 2026-12-15:* this read 459, `COMP`'s), not by a stated time; Kraken's daily candle starts at 00:00 UTC and its last
   one is still open, never final (its API page, which also caps a reply at 720 candles; the
   fallback must skip that last one); the ECB sets its rates at about 14:10 Frankfurt and
   publishes them at about 16:00 (its page), read through Frankfurter's `v1`.
@@ -219,9 +219,11 @@ for.** Everything is in [`second-sources-step3.txt`](second-sources-step3.txt), 
 `ss_live.py` from the runner's logs.
 
 - **The first evening that loaded, 2026-12-07** (run 47944966507): `load-prices` ran to its end and
-  named no market of the 38 as failed, so each was stored from Yahoo, or from FRED where FRED is its
-  own source. The first evening after the merge, 2026-12-04, loaded nothing: the runner waited for
-  `calls-nfp-2026-12-04` to be merged and gave up.
+  named no market of the 38 as failed. By the code, each was then stored from Yahoo, or from FRED
+  where FRED is its own source; the log does not print it. The first evening after the merge, 2026-12-04, loaded nothing: the runner's
+  45 minutes ran out with `calls-nfp-2026-12-04` still not merged. The load that ran also asked
+  FRED from the runner with its key, which step 1 had only tried without one: a FRED failure stops
+  the load, and it ran to its end.
 - **The evenings since:** 2026-12-08, 12-09 and 12-14 loaded the same way, no market failed;
   2026-12-10 and 12-11 loaded nothing, waiting for `calls-claims-cpi-2026-12-10`. So the runner
   loaded on 4 of 7 evenings.

@@ -10,12 +10,12 @@ Command: uv run python ss_live.py data/fortuneteller.duckdb <the logs>
 
 38 markets
 run-1204 2026-12-04T23:30Z: no load, waiting for calls-nfp-2026-12-04
-run-47944966507 2026-12-07T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
-run-48187276115 2026-12-08T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
-run-48431059354 2026-12-09T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
+run-47944966507 2026-12-07T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named, 28 with HTTP 404
+run-48187276115 2026-12-08T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named, 28 with HTTP 404
+run-48431059354 2026-12-09T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named, 28 with HTTP 404
 run-48672965779 2026-12-10T23:30Z: no load, waiting for calls-claims-cpi-2026-12-10
 run-48898359871 2026-12-11T23:30Z: no load, waiting for calls-claims-cpi-2026-12-10
-run-49419953484 2026-12-14T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
+run-49419953484 2026-12-14T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named, 28 with HTTP 404
 the laptop's store: 290281 rows of 38 markets; source not the market's Yahoo ticker or FRED series: none
 
 ss_live.py:
@@ -42,10 +42,11 @@ for name in sys.argv[2:]:
     waiting = re.search(r"score: waiting for ([a-z]\S*) to be merged", text)
     fell = re.findall(r"load-prices: (.+?): Yahoo failed \((.*?)\); (.*)", text)
     companies = len(re.findall(r"load-prices: \S+: (?!Yahoo failed)", text))
+    gone = len(re.findall(r"load-prices: \S+: Yahoo returned HTTP 404", text))
     head = day.group(1) if day else "?"
     if loaded:
         print(f"{Path(name).stem} {head}Z: loaded; markets Yahoo failed for: {len(fell)}; "
-              f"companies {loaded.group(1)} of {loaded.group(2)}, {companies} named")
+              f"companies {loaded.group(1)} of {loaded.group(2)}, {companies} named, {gone} with HTTP 404")
         for line in fell:
             print("   ", *line, sep=" | ")
     else:
