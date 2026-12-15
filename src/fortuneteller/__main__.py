@@ -7450,6 +7450,42 @@ def review_text(lang: str, r: Mapping[str, str], reviews: Mapping[str, Any]) -> 
 # plain HTML before any script runs, checked against the rule written first.
 SITE = "https://diykorey.github.io/fortuneteller/"
 
+# llms.txt in the owner's approved English (2026-12-15), the addresses filled in.
+LLMS_TEXT = """# FortuneTeller
+
+> A free website that guesses whether prices people see in the news, such as shares, oil,
+> food, currencies and Bitcoin, will be higher or lower by a set date, and keeps score of
+> every guess. For fun, not financial advice.
+
+FortuneTeller reads today's news and asks: the last times something like this happened, did
+the price go up or down afterwards? It counts those past times and shows the answer.
+
+It gives two kinds of answer:
+- The usual way: what a price has done most of the time over a stretch of time this long,
+  whatever the news. Share prices and home prices, for example, go up more often than down.
+- Our guess: a hunch from today's news, made before anyone knows how it turns out.
+
+Each answer says only up or down by its date, not by how much. When the date comes, it is
+checked against what really happened, and every result stays on the site.
+
+## Pages
+
+- [FortuneTeller predicts]({site}predicts/): today's answers and our guesses, with their history.
+- [Our guesses: the record]({site}predicts/stats/): every guess, its reasoning, and whether it
+  came true.
+- [The scoreboard]({site}scoreboard/): official figures that come out on known days, such as US
+  inflation, each answered on the day it comes out, with its record so far.
+
+## Languages
+
+{languages}
+
+## Data
+
+- [Every guess, its reasoning and its grade, as CSV]({site}predicts/our-guesses.csv)
+- [The front page's guesses, as CSV]({site}predicts/front.csv)
+"""
+
 
 def site_pages() -> list[tuple[str, str, str]]:
     """The 19 pages people read: (path under docs/, language, kind), kind "predicts", "stats" or
@@ -7764,25 +7800,10 @@ def write_site_files(docs: Path) -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n"
     )
-    names = ", ".join(
+    languages = ", ".join(
         f"[{say(c, 'lang.name')}]({SITE}predicts/{'' if c == 'en' else c + '/'})" for c in LANGUAGES
     )
-
-    def plain(key: str) -> str:
-        return re.sub(r"<[^>]+>", "", say("en", key, stats="stats/"))
-
-    (docs / "llms.txt").write_text(
-        f"# FortuneTeller\n\n> {plain('page.description')}\n\n"
-        f"{plain('how.usual')}\n\n{plain('how.guess')}\n\n{plain('how.scored')}\n\n"
-        "## Pages\n\n"
-        f"- [{plain('page.title')}]({SITE}predicts/): {plain('page.og_description')}\n"
-        f"- [{plain('sub.title')}]({SITE}predicts/stats/): {plain('sub.description')}\n"
-        f"- [The scoreboard]({SITE}scoreboard/): the releases called live and their record\n\n"
-        f"## Languages\n\n{names}\n\n"
-        "## Data\n\n"
-        f"- [Every guess, its reasoning and its grade, as CSV]({SITE}predicts/our-guesses.csv)\n"
-        f"- [The front page's guesses, as CSV]({SITE}predicts/front.csv)\n"
-    )
+    (docs / "llms.txt").write_text(LLMS_TEXT.format(site=SITE, languages=languages))
 
 
 def _read_text(path: Path) -> str:
