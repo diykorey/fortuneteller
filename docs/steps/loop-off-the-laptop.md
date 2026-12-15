@@ -128,7 +128,7 @@ logged within 15 minutes, none missed.
 | --- | --- | --- |
 | 1 | ~~`.github/workflows/jobs.yml`, run on demand: the store rebuilt from empty and each source fetched once; the rebuild timed; `score` against the laptop's | The step 1 rule's verdicts written here~~ **done** 2026-11-14, [below](#results) |
 | 2 | The schedule and the encrypted store (*amended 2026-11-14*, was the cache) added; the shadow run on two release days. *Amended 2026-11-17:* the schedule removed, the runs asked for by the outside timer; the shadow again on two new release days | The three bars, per day, written here |
-| 3 | Only if step 2 passes: the workflow opens the pull requests and issues; the laptop's timers disabled | The first release day on the runner alone logged on time, and a decisions entry retiring 2026-11-10's |
+| 3 | Only if step 2 passes: the workflow opens the pull requests and issues; the laptop's timers disabled | The first release day on the runner alone logged on time, and a decisions entry retiring 2026-11-10's. *Amended 2026-12-15, by the owner:* the morning call and the evening scoring move, the rest stays; specified in [the jobs moved to the runner](move-to-runner.md) |
 
 ## Results
 

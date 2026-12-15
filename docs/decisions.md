@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-15: The morning call and the evening scoring move to the runner, by the owner
+
+**Choice:** after [the shadow passed](steps/loop-off-the-laptop.md#results), the runner logs the
+day's calls and, on weekdays, grades them and writes the page; the laptop checks it and fills in a
+day it misses. The guesses, their languages, the big moves, the pump prices and the popups stay on
+the laptop. Specified in [the jobs moved to the runner](steps/move-to-runner.md).
+
+**Why:** a closed laptop should lose neither a call nor its grade. Offered: the morning call alone,
+the smallest change that covers the gate (recommended); both, chosen; or neither.
+
 ## 2026-12-15: The runner loads prices while a pull request waits, by the owner
 
 **Choice:** on an evening a calls, score or scoreboard pull request is still open after its
