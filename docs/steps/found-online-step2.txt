@@ -23,8 +23,11 @@ Step 103, steps 2 to 5: the build's evidence, 2026-12-15.
    389 passed, 1 failed (test_every_kind_of_card_reads_easily[True]); that test alone:
    uv run pytest tests/test_predicts.py::test_every_kind_of_card_reads_easily: 2 passed.
 
-4. The reader on llms.txt: a fresh subagent told it knows nothing about finance, given only
-   docs/llms.txt. Its answer, as given:
+4. The reader on llms.txt: a fresh subagent, its prompt: "You know nothing about finance or
+   markets: you have never invested and never read financial news. Read only the file
+   docs/llms.txt ... Then answer: SENTENCE: one sentence saying what this website is, in your
+   own words. UNKNOWN: every word or phrase in the file you did not understand, or none.
+   CONFUSING: any sentence that confused you, quoted, or none." Its answer, as given:
 
    SENTENCE: This website is a fun, entertainment-only fortune-telling site that makes
    predictions for the coming week. It does this by counting what happened after similar past
