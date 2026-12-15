@@ -22,7 +22,8 @@ days logged within 15 minutes, none missed.
 ## The way to reach it
 
 - **Each machine watches the other,** since one that sleeps cannot report itself.
-  - *The runner's morning watches the laptop.* `live` calls only releases of 08:30 New York
+  - *The runner's morning watches the laptop* (*amended 2026-12-15:* turned round by [the jobs moved
+    to the runner](move-to-runner.md): the laptop now watches the runner's calls). `live` calls only releases of 08:30 New York
     (`flows.RELEASE_TIME`), so the laptop's rows are due by 08:45. After its own `live`, if the
     runner logged rows, it waits until 08:45 New York and fetches `main` and every `calls-*`
     branch. Each row it logged (flow, day, market) that none of them holds is listed in the issue

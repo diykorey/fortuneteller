@@ -33,7 +33,7 @@ runner's rows and grades are the ones on `main`.
   does: merged when every row is silent, otherwise left for the owner to merge. The laptop still
   runs its own `live` at 08:30:05 and pops up at once, but commits nothing. At 08:45 it
   compares its rows with `main` and the `calls-` branches: rows missing there go in
-  `calls-laptop-DAY`, with the laptop's own `logged_at`; a row that differs in any column but
+  `calls-laptop-DAY`, with the laptop's own `logged_at`, and an issue says so; a row that differs in any column but
   `logged_at` opens an issue and changes nothing. A laptop that wakes later compares then, against
   the rows already logged. The runner's own 08:45 fallback goes.
 - **The evening.** The runner, asked at 18:30, no longer waits for the laptop's score. It loads,
@@ -51,6 +51,10 @@ runner's rows and grades are the ones on `main`.
   jobs get `actions: write`, and the runner asks for `ci.yml` on its branch and merges only
   when a run of that branch's own last commit succeeds; none after 30 minutes, or a failed one,
   leaves the pull request open and opens an issue. CodeQL does not run on these; they hold data and the built page, no code.
+  *Amended 2026-12-15, before the build:* a pull request the workflow's token opened to see (#702,
+  closed unmerged) got its CodeQL checks, and a `ci.yml` run that waits for a person's approval and
+  runs nothing; so the way above stands. That token read it as mergeable under `main`'s rules. No
+  pull request of the runner's has been merged yet: the first silent release day will show it.
 - **A failed run** opens an issue naming the step, as the script's `report` does.
 - **The page, first in shadow.** The runner has never run `scoreboard`. Before the evening moves, it
   writes the page beside the laptop's and uploads it with the run, committing nothing.
@@ -75,7 +79,9 @@ Written 2026-12-15.
   fallback does nothing, and the laptop's evening has published the day's front pull request, as it
   does without the owner. An evening held by an open
   `calls-` pull request does not count.
-- **The dates:** the morning leads by 2026-12-31, so the gate's four weeks can start by 2027-01-03.
+- **The dates** (*the release days added 2026-12-15, from FRED's calendar*)**:** this month's are
+  2026-12-16, 12-17, 12-23, 12-24 and 12-31. The morning's pull request is merged after 2026-12-17's
+  call, so the first two it leads are 12-23 and 12-24, with 12-31 to spare. The morning leads by 2026-12-31, so the gate's four weeks can start by 2027-01-03.
   If it does not, or its first two days do not pass by then, the laptop leads through the gate with
   the runner's 08:45 fallback as today. The evening has no date: the gate counts the morning's log
   alone.
@@ -91,7 +97,7 @@ Written 2026-12-15.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The morning moves | Tests run the workflow's and the script's own steps with stand-ins: a silent day merged; a day with a call left open; the laptop adding nothing when the rows are there, adding the missing ones, and opening an issue on a differing one. Merged by 2026-12-31 |
+| 1 | The morning moves: built 2026-12-15 | Tests run the workflow's and the script's own steps with stand-ins: a silent day merged; a day with a call left open; the laptop adding nothing when the rows are there, adding the missing ones, and opening an issue on a differing one. Merged by 2026-12-31 |
 | 2 | The morning's two days | The morning bar, per day, in Results |
 | 3 | The page in shadow | The page bar, per evening, in Results |
 | 4 | The evening moves | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
@@ -117,6 +123,9 @@ Written 2026-12-15.
 ## Technical details
 
 - **Modify:** `.github/workflows/jobs.yml`, `.github/workflows/ci.yml` (`workflow_dispatch`),
-  `scripts/release-day.sh`, `fortuneteller unlogged` (also names a row that differs), tests in
-  `tests/test_evening_prs.py`.
+  `scripts/release-day.sh`, `fortuneteller unlogged` (`--differs` names a row that differs, `--rows`
+  prints the missing ones whole), tests in `tests/test_evening_prs.py`.
+- **Neither side logs the other's rows:** each reads `main` and every `calls-*-DAY` branch first, and
+  adds only what none holds. The laptop makes its calls on a copy of the log without today's rows, so
+  it compares also on a day the runner's are already on `main`.
 - **The outside timer** is unchanged: 07:30 and 18:30 New York, Monday to Friday.
