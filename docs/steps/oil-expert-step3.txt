@@ -1,0 +1,236 @@
+Step 76, step 3: the oil guesser's first five evenings, 2026-12-04 to 2026-12-08, read back on
+2026-12-15.
+
+Inputs:
+- data/oil-prompts/<day>.txt, each evening's prompt, saved by `fortuneteller guess` just before
+  the oil guesser's model call (the file's time is when it was saved).
+- A copy of the store (data/fortuneteller.duckdb) taken 2026-12-15 16:40 EET.
+- docs/predicts/our-guesses.csv on origin/main.
+- EIA's table 1 as fetched 2026-12-03 (oil-expert-step1.txt): the week to 2026-11-27, published
+  Wednesday 2026-12-02; the next week was published Wednesday 2026-12-09, after these evenings.
+- The commit times of "The guesses of <day>" on origin/main.
+
+Command:
+    uv run python -I oil_week.py data/oil-prompts <store copy> docs/predicts/our-guesses.csv \
+        docs/steps/oil-expert-step1.txt .
+
+"at most" is the commit time less the prompt's save time: the oil model call, the ledger's base
+rates and `fortuneteller draft`, so an upper bound on the oil guesser's model time.
+"weekdays behind" counts the weekdays before the evening whose close the store holds now but the
+brief did not. Bloomberg's text is not reproduced: only the count of kept headlines, and a check
+that each one's time is before 14:00 New York, when the draft starts and the headlines are read.
+Not checked against a source: the base rates, and the "(none)" lines of the forecasts' and
+OPEC+ parts.
+Why EIA's part reads "(not available today)" from 2026-12-09: the draft log of 2026-12-14
+(data/logs/draft-2026-12-14.log) has "guess: oil: EIA: HTTPError", and on 2026-12-15
+`curl -sS -o /dev/null -w '%{http_code}' https://ir.eia.gov/wpsr/table1.csv` prints 403, with
+any user agent, while https://www.eia.gov/ prints 200.
+
+Output:
+evening     prompt saved  guesses committed  at most  EIA week    EIA=source  last close  weekdays behind  closes checked  differ  oil headlines
+2026-12-04  21:04:08      21:04:40             31 s   2026-11-27  yes         2026-12-02  1                63              0       2
+    Our tested: (none)
+    What followed: (none holds yet)
+2026-12-05  21:05:27      21:06:10             43 s   2026-11-27  yes         2026-12-02  2                63              0       4
+    Our tested: (none)
+    What followed: (none holds yet)
+2026-12-06  21:04:38      21:05:18             39 s   2026-11-27  yes         2026-12-04  0                63              0       0
+    Our tested: (none)
+    What followed: (none holds yet)
+2026-12-07  21:03:23      21:04:08             45 s   2026-11-27  yes         2026-12-04  0                63              0       2
+    Our tested: (none)
+    What followed: (none holds yet)
+2026-12-08  21:03:52      21:04:31             39 s   2026-11-27  yes         2026-12-04  1                63              0       2
+    Our tested: (none)
+    What followed: (none holds yet)
+
+EIA figures: 45 of 45 equal table 1
+closes: 315 of 315 equal the store, each before its evening
+every kept headline timed before 14:00 New York of its evening, the draft's start
+
+EIA's part on every later saved evening:
+  2026-12-09: (not available today)
+  2026-12-10: (not available today)
+  2026-12-12: (not available today)
+  2026-12-13: (not available today)
+  2026-12-14: (not available today)
+
+The oil guesses (ledger rows with guesser oil, stated on the five evenings):
+stated      market  way   span     first       last        confidence  names a brief number
+2026-12-04  BRN     down  quarter  2026-12-07  2027-01-08  low         422.2
+2026-12-04  UGA     down  quarter  2026-12-07  2027-01-15  low         113.94, 120.93, 214.4, 218.8
+2026-12-05  BRN     down  year     2026-12-07  2027-03-05  medium      418.9, 422.2
+2026-12-05  XLE     down  quarter  2026-12-07  2027-02-26  low         59.87, 63.64
+2026-12-06  BRN     down  year     2026-12-07  2027-12-03  medium      422.2, 50 in 100, 91.63
+2026-12-06  UGA     down  year     2026-12-07  2027-11-19  low         115.70, 214.4, 218.8, 58 in 100
+2026-12-07  XLE     down  year     2026-12-08  2027-06-04  low         61.63, 62.91, 91.63, 98.29
+2026-12-08  BRN     down  quarter  2026-12-09  2027-02-12  low         -
+2026-12-08  UGA     down  quarter  2026-12-09  2027-02-12  low         115.70, 218.8
+
+9 oil guesses; 8 name a number from that evening's brief, 6 of them an EIA figure
+
+The script, oil_week.py:
+
+"""Step 76 step 3: the oil guesser's first five evenings read back.
+
+Usage: python -I oil_week.py <oil-prompts dir> <store copy> <our-guesses.csv> <step 1 evidence>
+    <repository>
+
+A reasoning names a number from the brief when it holds a decimal that equals one of the brief's
+EIA figures or closes rounded to as many decimals as the reasoning gives (422.2 for 422.194), or
+"N in 100" with N one of the evening's base rates as printed. Whole numbers are not counted: a
+round 90 may be a figure or a threshold of the model's own.
+"""
+
+import csv
+import re
+import sys
+from datetime import UTC, date, datetime
+from zoneinfo import ZoneInfo
+
+NEW_YORK = ZoneInfo("America/New_York")
+from pathlib import Path
+
+import subprocess
+from datetime import timedelta
+
+import duckdb
+
+DAYS = ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"]
+MARKETS = ["BRN", "UGA", "XLE"]
+EIA_ROWS = {
+    "Crude oil, without the government's emergency reserve": "Commercial (Excluding SPR)",
+    "Petrol (gasoline)": "Total Motor Gasoline",
+    "Diesel and heating oil": "Distillate Fuel Oil",
+}
+
+prompts, store, ledger, evidence, repo = (Path(a) for a in sys.argv[1:6])
+commits = {}
+for line in subprocess.run(
+    ["git", "-C", str(repo), "log", "origin/main", "--format=%ct %s", "--since=2026-12-04",
+     "--until=2026-12-09", "--", "docs/predicts/our-guesses.csv"],
+    capture_output=True, text=True, check=True,
+).stdout.splitlines():
+    stamp, subject = line.split(" ", 1)
+    if subject.startswith("The guesses of "):
+        commits[subject.removeprefix("The guesses of ")] = datetime.fromtimestamp(int(stamp))
+
+# EIA's table 1 as fetched on 2026-12-03 (step 1's evidence): the week to 2026-11-27,
+# published Wednesday 2026-12-02; the next week was published Wednesday 2026-12-09.
+source = {}
+for row in csv.reader(evidence.read_text().splitlines()):
+    if len(row) == 8 and row[0] in EIA_ROWS.values():
+        source[row[0]] = (float(row[1]), float(row[2]), float(row[5]))
+
+con = duckdb.connect(str(store), read_only=True)
+
+
+def store_close(market: str, day: date) -> float | None:
+    got = con.execute(
+        "SELECT close FROM daily_bars WHERE instrument = ? AND day = ?", [market, day]
+    ).fetchone()
+    return None if got is None else float(got[0])
+
+
+rows = list(csv.DictReader(ledger.open()))
+total_diff = 0
+total_closes = 0
+all_figures: list[bool] = []
+print("evening     prompt saved  guesses committed  at most  EIA week    EIA=source  last close  "
+      "weekdays behind  closes checked  differ  oil headlines")
+briefs = {}
+for d in DAYS:
+    path = prompts / f"{d}.txt"
+    text = path.read_text()
+    saved = datetime.fromtimestamp(path.stat().st_mtime)
+    brief = text.split("US stocks (EIA's weekly report, table 1):", 1)[1].split(
+        "\nBase rates,", 1
+    )[0]
+    briefs[d] = brief + "\n" + text.split("\nBase rates,", 1)[1].split("\n\n", 1)[0]
+    week = re.search(r"the week to (\d{4}-\d\d-\d\d), the week to", brief).group(1)
+    eia_ok = True
+    figures_checked = 0
+    for plain, name in EIA_ROWS.items():
+        m = re.search(
+            re.escape(plain) + r": ([\d.]+), a week before ([\d.]+), a year before ([\d.]+)", brief
+        )
+        got = tuple(float(x) for x in m.groups())
+        eia_ok &= got == source[name]
+        figures_checked += len(got)
+        all_figures.append(got == source[name])
+    checked = differ = 0
+    last_days = []
+    year = int(d[:4])
+    for market in MARKETS:
+        line = re.search(market + r", last 21 closes: (.*)", brief).group(1)
+        pairs = [p.split() for p in line.split(", ")]
+        assert len(pairs) == 21, (d, market, len(pairs))
+        for md, price in pairs:
+            month, day = (int(x) for x in md.split("-"))
+            when = date(year if month <= int(d[5:7]) else year - 1, month, day)
+            assert when < date.fromisoformat(d), (d, market, when)
+            stored = store_close(market, when)
+            checked += 1
+            if stored is None or f"{stored:.2f}" != price:
+                differ += 1
+                print(f"  {d} {market} {when}: brief {price}, store {stored}")
+        last_days.append(when)
+    heads = brief.split("Today's oil headlines (Bloomberg):", 1)[1].strip()
+    n_heads = 0 if heads.startswith("(no oil headlines") else len(heads.splitlines())
+    # only each kept headline's time is read; Bloomberg's text is not printed
+    for line in heads.splitlines()[: n_heads]:
+        at = datetime.strptime(line.split(" | ")[0], "%Y-%m-%d %H:%M GMT").replace(tzinfo=UTC)
+        draft = datetime.fromisoformat(d + "T14:00").replace(tzinfo=NEW_YORK)
+        assert at < draft, (d, at)
+    total_diff += differ
+    total_closes += checked
+    behind = [
+        day
+        for n in range(1, 8)
+        if (day := date.fromisoformat(d) - timedelta(days=n)) > max(last_days)
+        and day.weekday() < 5
+        and store_close("BRN", day) is not None
+    ]
+    took = (commits[d] - saved).total_seconds()
+    print(
+        f"{d}  {saved:%H:%M:%S}      {commits[d]:%H:%M:%S}           {took:>4.0f} s   {week}  "
+        f"{'yes' if eia_ok else 'NO':<10}  {max(last_days)}  {len(behind):<15}  {checked:<14}  "
+        f"{differ:<6}  {n_heads}"
+    )
+    for part in ("Our tested forecasts still open", "What followed OPEC+ decisions"):
+        body = brief.split(part, 1)[1].split("\n\n", 1)[0].split("\n", 1)[1].strip()
+        print(f"    {part.split()[0]} {part.split()[1]}: {body[:60]}")
+
+print(f"\nEIA figures: {3 * sum(all_figures)} of {3 * len(all_figures)} equal table 1")
+print(f"closes: {total_closes - total_diff} of {total_closes} equal the store, each before its evening")
+print("every kept headline timed before 14:00 New York of its evening, the draft's start")
+print("\nEIA's part on every later saved evening:")
+for later in sorted(prompts.glob("*.txt")):
+    if later.stem > DAYS[-1]:
+        print(f"  {later.stem}: " + later.read_text().split("table 1):\n", 1)[1].split("\n", 1)[0][:60])
+
+print("\nThe oil guesses (ledger rows with guesser oil, stated on the five evenings):")
+print("stated      market  way   span     first       last        confidence  names a brief number")
+named = 0
+eia_named = 0
+mine = [r for r in rows if r["guesser"] == "oil" and r["stated"] in DAYS]
+for r in mine:
+    brief = briefs[r["stated"]]
+    figures = [float(x) for x in re.findall(r"\b\d+\.\d+\b", brief)]
+    rates = set(re.findall(r"\b(\d+) in 100\b", brief))
+    hit = []
+    for x in re.findall(r"\b\d+\.\d+\b", r["reasoning"].replace(",", "")):
+        places = len(x.split(".")[1])
+        if any(f"{f:.{places}f}" == x for f in figures):
+            hit.append(x)
+    hit += [f"{n} in 100" for n in re.findall(r"\b(\d+) in 100\b", r["reasoning"]) if n in rates]
+    hit = sorted(set(hit))
+    eia = {f"{v:.{len(x.split('.')[1])}f}" for v in sum(source.values(), ()) for x in hit if "." in x}
+    eia_named += any(x in eia for x in hit)
+    named += bool(hit)
+    print(
+        f"{r['stated']}  {r['market']:<6}  {r['direction']:<4}  {r['horizon']:<7}  "
+        f"{r['first']:<10}  {r['last']:<10}  {r['confidence']:<10}  {', '.join(hit) or '-'}"
+    )
+print(f"\n{len(mine)} oil guesses; {named} name a number from that evening's brief, "
+      f"{eia_named} of them an EIA figure")
