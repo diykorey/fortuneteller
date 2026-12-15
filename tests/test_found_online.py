@@ -113,3 +113,20 @@ def test_each_language_page_shows_its_language_when_its_script_runs() -> None:
         key = "head.h1" if kind == "predicts" else "sub.title"
         assert lang_shown and lang_shown.group(1) == want, path
         assert heading and heading.group(1).strip() == cli.say(want, key), path
+
+
+def test_every_page_names_its_icons_and_each_is_there() -> None:
+    # given the site as committed, its root page among the 19
+    pages = [("index.html", "en", "root"), *cli.site_pages()]
+
+    # when each page's icon links are read and resolved against its folder and any <base>
+    for path, _, _ in pages:
+        html = (DOCS / path).read_text()
+        base = re.search(r'<base href="([^"]+)">', html)
+        folder = (DOCS / path).parent / (base.group(1) if base else "")
+        icons = re.findall(r'<link rel="(icon|apple-touch-icon)" href="([^"]+)"', html)
+
+        # then it names the SVG, the PNG and the touch icon, and each file exists
+        names = sorted(Path(href).name for _, href in icons)
+        assert names == ["apple-touch-icon.png", "favicon-192.png", "favicon.svg"], path
+        assert all((folder / href).resolve().is_file() for _, href in icons), path
