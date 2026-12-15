@@ -1,0 +1,42 @@
+Step 103, steps 2 to 5: the build's evidence, 2026-12-15.
+
+1. The audit after the build: uv run fortuneteller found-online
+   found-online: 19 pages, 0 of 198 page checks failing, 0 site-wide failing
+
+2. The eight copies' sizes against the English page (stat -c %s docs/predicts/*/index.html):
+   en 915249 bytes
+   fr 923477 bytes, 1.009 times
+   de 920843 bytes, 1.006 times
+   it 921171 bytes, 1.006 times
+   es 920595 bytes, 1.006 times
+   nl 920183 bytes, 1.005 times
+   zh-Hans 914615 bytes, 0.999 times
+   ja 925909 bytes, 1.012 times
+   uk 941633 bytes, 1.029 times
+
+3. The tests:
+   uv run pytest tests/test_found_online.py: 5 passed (the audit on docs/, a planted German page
+   with the English heading failing check 4 alone, a newer front.csv day leaving the audit
+   passing, the head block written once, all 18 language pages rendered in headless Chrome
+   with a browser asking for French).
+   uv run pytest -n auto tests/test_predicts.py tests/test_evening_prs.py tests/test_languages.py:
+   389 passed, 1 failed (test_every_kind_of_card_reads_easily[True]); that test alone:
+   uv run pytest tests/test_predicts.py::test_every_kind_of_card_reads_easily: 2 passed.
+
+4. The reader on llms.txt: a fresh subagent, its prompt: "You know nothing about finance or
+   markets: you have never invested and never read financial news. Read only the file
+   docs/llms.txt ... Then answer: SENTENCE: one sentence saying what this website is, in your
+   own words. UNKNOWN: every word or phrase in the file you did not understand, or none.
+   CONFUSING: any sentence that confused you, quoted, or none." Its answer, as given:
+
+   SENTENCE: This website is a fun, entertainment-only fortune-telling site that makes
+   predictions for the coming week. It does this by counting what happened after similar past
+   events, and by adding its own hunches from today's news. It keeps a record of every
+   prediction and checks each one when its time is up.
+   UNKNOWN: market (what "a market" is, as in "the way a market has gone"), stocks, homes (as
+   something that "rises" or "falls" in a market), releases ("the releases called live"),
+   financial advice, scoreboard (what is scored and how), "kept and checked when its time is
+   up" (what a prediction's "time" is), "which way, not by how much" (which way of what),
+   instruments or what is being predicted at all
+   CONFUSING: the usual way's sentence; "Each says which way, not by how much..."; "The
+   scoreboard: the releases called live and their record".

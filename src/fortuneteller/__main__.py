@@ -5879,13 +5879,19 @@ def write_stats(
         out = path if lang == "en" else path.parent / lang / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         body = _stats_body(lang, path, rows, promoted, ledger, langs, reviews)
-        out.write_text(
+        written = (
             page.replace('<html lang="en">', f'<html lang="{lang}">')
             .replace("__STATS_TITLE__", _attr(say(lang, "sub.title")))
             .replace("__STATS_DESCRIPTION__", _attr(say(lang, "sub.description")))
             .replace("__STATS_BODY__", body)
             .replace("__THEME_LABEL__", _attr(say(lang, "theme.dark")))
             .replace("__FONTS__", "../fonts/" if lang == "en" else "../../fonts/")
+        )
+        where = "predicts/stats/" + ("" if lang == "en" else lang + "/") + "index.html"
+        out.write_text(
+            with_head(
+                written, where, lang, "stats", say(lang, "sub.title"), say(lang, "sub.description")
+            )
         )
 
 
@@ -6324,7 +6330,16 @@ def _scoreboard(_args: argparse.Namespace) -> int:
     (out / "data.json").write_text(text)
     # Inside <script>, a "<" in the data could end the element; JSON reads < as the same "<".
     embedded = text.replace("<", "\\u003c")
-    (out / "index.html").write_text(page.replace(SCOREBOARD_DATA_MARK, embedded))
+    (out / "index.html").write_text(
+        with_head(
+            page.replace(SCOREBOARD_DATA_MARK, embedded),
+            "scoreboard/index.html",
+            "en",
+            "scoreboard",
+            "FortuneTeller scoreboard",
+            "A headline, answered with what followed every past event of its kind.",
+        )
+    )
     predicts = out.parent / "predicts"
     predicts.mkdir(parents=True, exist_ok=True)
     told = {
@@ -6343,8 +6358,9 @@ def _scoreboard(_args: argparse.Namespace) -> int:
         return 1
     told["regions"] = REGIONS
     told["pump_today"] = pump_today_shown(predicts, settings.seed_dir)
-    (predicts / "index.html").write_text(predicts_page(told))
+    write_predicts(predicts, predicts_page(told))
     write_page_files(predicts)
+    write_site_files(out.parent)
     events = data["events"]
     assert isinstance(events, list)
     print(
@@ -7430,6 +7446,365 @@ def review_text(lang: str, r: Mapping[str, str], reviews: Mapping[str, Any]) -> 
     return str(text), False
 
 
+# Step 103 (docs/steps/found-online.md): what search engines and AI tools read of each page, its
+# plain HTML before any script runs, checked against the rule written first.
+SITE = "https://diykorey.github.io/fortuneteller/"
+
+
+def site_pages() -> list[tuple[str, str, str]]:
+    """The 19 pages people read: (path under docs/, language, kind), kind "predicts", "stats" or
+    "scoreboard"."""
+    pages = []
+    for kind, folder in (("predicts", "predicts/"), ("stats", "predicts/stats/")):
+        for lang in LANGUAGES:
+            pages.append((folder + ("" if lang == "en" else lang + "/") + "index.html", lang, kind))
+    pages.append(("scoreboard/index.html", "en", "scoreboard"))
+    return pages
+
+
+def page_address(path: str) -> str:
+    return SITE + path.removesuffix("index.html")
+
+
+def _static_text(html: str) -> str:
+    """The text a reader without scripts sees: every text node outside ``script`` and ``style``."""
+    from html.parser import HTMLParser
+
+    class Text(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.skip = 0
+            self.parts: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            self.skip += tag in ("script", "style")
+
+        def handle_endtag(self, tag: str) -> None:
+            self.skip -= tag in ("script", "style") and self.skip > 0
+
+        def handle_data(self, data: str) -> None:
+            if not self.skip:
+                self.parts.append(data)
+
+    reader = Text()
+    reader.feed(html)
+    return " ".join(" ".join(reader.parts).split())
+
+
+def found_online(docs: Path) -> list[str]:
+    """Each failing check of step 103's audit, one line per page and check, e.g.
+    ``predicts/de/index.html 2 no file``; an empty list when every check passes."""
+    from html import unescape
+
+    bad: list[str] = []
+    sitemap_path = docs / "sitemap.xml"
+    sitemap = sitemap_path.read_text() if sitemap_path.exists() else ""
+    listed = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
+    front_path = docs / "predicts" / "front.csv"
+    front = _read_rows(front_path) if front_path.exists() else []
+    langs = read_langs(docs / "predicts" / "langs")
+    keys = {
+        "predicts": ("page.title", "page.description"),
+        "stats": ("sub.title", "sub.description"),
+    }
+    for path, lang, kind in site_pages():
+        checks = range(11) if kind == "predicts" else range(10)
+        file = docs / path
+        if not file.exists():
+            bad += [f"{path} {n} no file" for n in checks if not (kind == "scoreboard" and n == 6)]
+            continue
+        html = file.read_text()
+        head = html[: html.find("</head>")]
+
+        def meta(attr: str, name: str) -> str | None:
+            m = re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', head)
+            return unescape(m.group(1)) if m else None
+
+        fails: dict[int, str] = {}
+        if re.search(r'<meta name="robots" content="[^"]*noindex', head):
+            fails[0] = "noindex"
+        m = re.search(r'<html lang="([^"]+)"', html)
+        if not m or m.group(1) != lang:
+            fails[1] = f"lang {m.group(1) if m else None}"
+        title_m = re.search(r"<title>(.*?)</title>", head, re.S)
+        title = unescape(title_m.group(1)).strip() if title_m else ""
+        description = meta("name", "description") or ""
+        h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+        if kind == "scoreboard":
+            if not title:
+                fails[2] = "title empty"
+            if not description:
+                fails[3] = "description empty"
+            if len(h1s) != 1 or not h1s[0].strip():
+                fails[4] = f"{len(h1s)} h1"
+        else:
+            title_key, description_key = keys[kind]
+            if title != say(lang, title_key):
+                fails[2] = f"title {title[:40]!r}"
+            if description != say(lang, description_key):
+                fails[3] = f"description {description[:40]!r}"
+            want = say(lang, "head.h1" if kind == "predicts" else title_key)
+            if len(h1s) != 1 or unescape(h1s[0]).strip() != want:
+                fails[4] = f"h1 {[h[:30] for h in h1s]}"
+        address = page_address(path)
+        m = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+        canonical = m.group(1) if m else None
+        if canonical != address:
+            fails[5] = f"canonical {canonical}"
+        if kind != "scoreboard":
+            alts = dict(
+                (code, href)
+                for href, code in re.findall(
+                    r'<link rel="alternate" href="([^"]+)" hreflang="([^"]+)"', head
+                )
+            )
+            folder = "predicts/" if kind == "predicts" else "predicts/stats/"
+            want_alts = {
+                code: SITE + folder + ("" if code == "en" else code + "/") for code in LANGUAGES
+            }
+            want_alts["x-default"] = SITE + folder
+            if alts != want_alts:
+                fails[6] = f"hreflang {sorted(alts)}"
+        og = {k: meta("property", f"og:{k}") for k in ("title", "description", "url", "image")}
+        if not all(og.values()) or og["url"] != canonical:
+            fails[7] = f"og {[k for k, v in og.items() if not v]} url {og['url']}"
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S)
+        try:
+            ld = json.loads(m.group(1)) if m else None
+        except json.JSONDecodeError:
+            ld = None
+        if not isinstance(ld, dict) or ld.get("inLanguage") != lang:
+            fails[8] = "json-ld"
+        if address not in listed:
+            fails[9] = "not in sitemap"
+        if kind == "predicts":
+            m = re.search(r'<ol id="predictions"[^>]*data-front-day="([^"]+)"', html)
+            day = m.group(1) if m else ""
+            text = _static_text(html)
+            rows = [r for r in front if r["stated"] == day]
+            missing = [
+                r["market"]
+                for r in rows
+                if " ".join(
+                    guess_text(lang, {**r, "reasoning": r.get("why", "")}, langs, "front")[
+                        0
+                    ].split()
+                )
+                not in text
+            ]
+            if not rows or missing:
+                fails[10] = f"guesses of {day or 'no day'}: {len(rows)} rows, missing {missing}"
+        bad += [f"{path} {n} {why}" for n, why in sorted(fails.items())]
+    for name in ("sitemap.xml", "llms.txt"):
+        if not (docs / name).exists():
+            bad.append(f"{name} site no file")
+    for name, found in (
+        ("sitemap.xml", listed),
+        ("llms.txt", set(re.findall(r"\((https://[^)\s]+)\)", _read_text(docs / "llms.txt")))),
+    ):
+        for url in sorted(found):
+            rel = url.removeprefix(SITE)
+            if not url.startswith(SITE) or not (
+                (docs / rel).is_file() or (docs / rel / "index.html").is_file()
+            ):
+                bad.append(f"{name} site {url} no file")
+    return bad
+
+
+def _hreflang(folder: str) -> list[str]:
+    links = [
+        f'<link rel="alternate" href="{SITE}{folder}{"" if c == "en" else c + "/"}" hreflang="{c}">'
+        for c in LANGUAGES
+    ]
+    return [*links, f'<link rel="alternate" href="{SITE}{folder}" hreflang="x-default">']
+
+
+def with_head(html: str, path: str, lang: str, kind: str, title: str, description: str) -> str:
+    """Step 103: ``html`` with its canonical, its translations (hreflang), Open Graph tags where it
+    has none, and a JSON-LD block saying what it is, in one marked block before ``</head>``; a
+    block written before is replaced."""
+    from html import escape
+
+    html = re.sub(r"<!-- step 103 -->.*?<!-- /step 103 -->\n?", "", html, flags=re.S)
+    head = html[: html.find("</head>")]
+    address = page_address(path)
+    tags = []
+    if '<link rel="canonical"' not in head:
+        tags.append(f'<link rel="canonical" href="{address}">')
+    if kind != "scoreboard":
+        tags += _hreflang("predicts/" if kind == "predicts" else "predicts/stats/")
+    if 'property="og:' not in head:
+        tags += [
+            '<meta property="og:type" content="website">',
+            f'<meta property="og:title" content="{escape(title)}">',
+            f'<meta property="og:description" content="{escape(description)}">',
+            f'<meta property="og:url" content="{address}">',
+            f'<meta property="og:image" content="{SITE}scoreboard/preview.png">',
+        ]
+    ld: dict[str, object] = {
+        "@context": "https://schema.org",
+        "@type": {"predicts": "WebSite", "stats": "Dataset"}.get(kind, "WebPage"),
+        "name": title,
+        "description": description,
+        "url": address,
+        "inLanguage": lang,
+    }
+    if kind == "stats":
+        ld["isAccessibleForFree"] = True
+        ld["distribution"] = [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{SITE}predicts/our-guesses.csv",
+            }
+        ]
+    shown = json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")
+    tags.append(f'<script type="application/ld+json">{shown}</script>')
+    block = "\n".join(["<!-- step 103 -->", *tags, "<!-- /step 103 -->"])
+    return html.replace("</head>", block + "\n</head>", 1)
+
+
+def predicts_lang_page(
+    page: str,
+    lang: str,
+    front: Sequence[Mapping[str, str]] = (),
+    langs: Mapping[str, Any] | None = None,
+) -> str:
+    """Step 103: the written predicts page in ``lang`` with what its script fills in already in
+    its plain HTML: the title, the description, every catalog text without arguments of its own,
+    and the newest day's front-page guesses in ``#predictions``; the eight other languages at
+    ``<code>/``, reading their files from the folder above."""
+    from html import escape
+
+    stats = "stats/" if lang == "en" else f"stats/{lang}/"
+    path = "predicts/" + ("" if lang == "en" else lang + "/") + "index.html"
+    body_end = page.index('<script id="data"')
+    top, rest = page[:body_end], page[body_end:]
+    top = top.replace("<title></title>", f"<title>{escape(say(lang, 'page.title'))}</title>", 1)
+    top = re.sub(
+        r'content="" data-t-content="([^"]+)"',
+        lambda m: f'content="{escape(say(lang, m.group(1)))}" data-t-content="{m.group(1)}"',
+        top,
+    )
+
+    def fill(m: re.Match[str]) -> str:
+        tag, key = m.group(1), m.group(4)
+        if "-args=" in tag:
+            return m.group(0)
+        said = say(lang, key, stats=stats)
+        return f"{tag}{said if m.group(3) else escape(said)}</{m.group(2)}>"
+
+    top = re.sub(r'(<(\w+)[^>]*?\sdata-t(-html)?="([^"]+)"[^>]*>)</\2>', fill, top)
+    day = max((r["stated"] for r in front), default="")
+    items = []
+    for r in front:
+        if r["stated"] == day:
+            said, why, _ = guess_text(
+                lang, {**r, "reasoning": r.get("why", "")}, langs or {}, "front"
+            )
+            items.append(f"<li><p><strong>{escape(said)}</strong></p><p>{escape(why)}</p></li>")
+    top = top.replace(
+        '<ol id="predictions" class="cards"></ol>',
+        f'<ol id="predictions" class="cards" data-front-day="{day}">{"".join(items)}</ol>',
+        1,
+    )
+    address = page_address(path)
+    top = top.replace(f'content="{SITE}predicts/"', f'content="{address}"').replace(
+        f'<link rel="canonical" href="{SITE}predicts/">', f'<link rel="canonical" href="{address}">'
+    )
+    if lang != "en":
+        top = top.replace('<html lang="en">', f'<html lang="{lang}" data-lang="{lang}">', 1)
+        top = top.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
+    return with_head(
+        top + rest, path, lang, "predicts", say(lang, "page.title"), say(lang, "page.description")
+    )
+
+
+def write_predicts(predicts: Path, page: str) -> None:
+    """Step 103: the predicts page, written once in English (``predicts_page``), in all nine
+    languages, each with the front-page guesses of ``front.csv``'s newest day."""
+    front = _read_rows(predicts / "front.csv") if (predicts / "front.csv").exists() else []
+    langs = read_langs(predicts / "langs")
+    for lang in LANGUAGES:
+        out = predicts / "index.html" if lang == "en" else predicts / lang / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(predicts_lang_page(page, lang, front, langs))
+
+
+def write_site_files(docs: Path) -> None:
+    """Step 103: ``sitemap.xml``, every page with its translations and the latest day its data
+    names, and ``llms.txt``, the site in plain words for AI tools, from the catalog's English."""
+    from html import escape
+
+    predicts = docs / "predicts"
+    front = _read_rows(predicts / "front.csv") if (predicts / "front.csv").exists() else []
+    ledger = (
+        _read_rows(predicts / "our-guesses.csv") if (predicts / "our-guesses.csv").exists() else []
+    )
+    board = docs / "scoreboard" / "data.json"
+    written = str(json.loads(board.read_text()).get("written") or "") if board.exists() else ""
+    days = {
+        "predicts": max((r["stated"] for r in front), default=""),
+        "stats": max((r["last"] for r in ledger if r.get("grade")), default=""),
+        "scoreboard": written[:10],
+    }
+    urls = []
+    for path, lang, kind in site_pages():
+        alts = ""
+        if kind != "scoreboard":
+            alts = "".join(
+                f'\n  <xhtml:link rel="alternate" hreflang="{m.group(2)}" href="{m.group(1)}"/>'
+                for line in _hreflang("predicts/" if kind == "predicts" else "predicts/stats/")
+                if (m := re.search(r'href="([^"]+)" hreflang="([^"]+)"', line))
+            )
+        lastmod = f"\n  <lastmod>{days[kind]}</lastmod>" if days[kind] else ""
+        urls.append(f"<url>\n  <loc>{escape(page_address(path))}</loc>{lastmod}{alts}\n</url>")
+    (docs / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n"
+    )
+    names = ", ".join(
+        f"[{say(c, 'lang.name')}]({SITE}predicts/{'' if c == 'en' else c + '/'})" for c in LANGUAGES
+    )
+
+    def plain(key: str) -> str:
+        return re.sub(r"<[^>]+>", "", say("en", key, stats="stats/"))
+
+    (docs / "llms.txt").write_text(
+        f"# FortuneTeller\n\n> {plain('page.description')}\n\n"
+        f"{plain('how.usual')}\n\n{plain('how.guess')}\n\n{plain('how.scored')}\n\n"
+        "## Pages\n\n"
+        f"- [{plain('page.title')}]({SITE}predicts/): {plain('page.og_description')}\n"
+        f"- [{plain('sub.title')}]({SITE}predicts/stats/): {plain('sub.description')}\n"
+        f"- [The scoreboard]({SITE}scoreboard/): the releases called live and their record\n\n"
+        f"## Languages\n\n{names}\n\n"
+        "## Data\n\n"
+        f"- [Every guess, its reasoning and its grade, as CSV]({SITE}predicts/our-guesses.csv)\n"
+        f"- [The front page's guesses, as CSV]({SITE}predicts/front.csv)\n"
+    )
+
+
+def _read_text(path: Path) -> str:
+    return path.read_text() if path.exists() else ""
+
+
+def _found_online(_args: argparse.Namespace) -> int:
+    docs = settings.scoreboard_dir.parent
+    bad = found_online(docs)
+    for line in bad:
+        print(line)
+    pages = site_pages()
+    total = sum(11 if k == "predicts" else 9 if k == "scoreboard" else 10 for _, _, k in pages)
+    failing = sum(1 for line in bad if " site " not in line)
+    site = sum(1 for line in bad if " site " in line)
+    print(
+        f"found-online: {len(pages)} pages, {failing} of {total} page checks failing, "
+        f"{site} site-wide failing"
+    )
+    return 1 if bad else 0
+
+
 def _languages(args: argparse.Namespace) -> int:
     folder = settings.scoreboard_dir.parent / "predicts"
     if args.reviews:
@@ -7730,6 +8105,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--replies", type=Path, help="read saved FRED replies, <id>.json and <id>.info.json"
     )
     p_shop.set_defaults(func=_shop_after_world)
+
+    p_found = sub.add_parser(
+        "found-online",
+        help="what search engines and AI tools read of each page, checked; step 103",
+    )
+    p_found.set_defaults(func=_found_online)
 
     p_languages = sub.add_parser(
         "languages",
