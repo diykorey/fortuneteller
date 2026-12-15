@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 70: five new guesses a day** ([the spec](steps/five-a-day.md)), done 2026-12-15. The first
+two drafts, 2026-12-02's and 2026-12-03's, each put five new guesses on the page, in all four areas
+their news reached, the earlier ones folded below.
+
 **Step 102: the Stats charts fixed**
 ([the spec](steps/chart-fixes.md)), done 2026-12-14. All seven bars met: chart text 15.24 px or
 more on a phone, waiting drawn as an outline, one blue and orange pair in both themes, and the
@@ -293,11 +297,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   done: the day's headlines in the prompt (41 on 2026-12-02). Step 2 done 2026-12-13: 44 of
   the first week's 52 guesses rest on a Bloomberg item (bar 18), but 9 link Bloomberg, 8 where a
   free report existed (bar 0). Next: step 3, when each version has 30 graded guesses.
-- **Step 70: five new guesses a day** ([the spec](steps/five-a-day.md)): each day the public
-  page gets five new guesses of the day, in five areas where it can, and the earlier open ones
-  fold below. Asked for 2026-12-02 by the owner: no new guess had reached the page since
-  2026-11-25. Step 1 done: the proposal and the page. Next: step 2, the first real draft's five
-  read against the expected outcome.
 - **Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md)): each weekday's
   big moves in our markets checked against our calls and guesses and explained from the news; the
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
