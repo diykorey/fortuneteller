@@ -6,7 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
-| 2026-12-15 | Step 76, step 3: the oil expert's first five evenings read: every EIA figure and close in the briefs matches its source, 9 guesses, all *down*, 8 naming a brief figure, at most 45 seconds an evening | [#693](https://github.com/diykorey/fortuneteller/pull/693) |
+| 2026-12-15 | Step 76, step 3: the oil expert's first five evenings read: every EIA figure and close in the briefs matches its source (EIA's part missing from 2026-12-09), 9 guesses, all *down*, 8 naming a brief figure, at most 45 seconds an evening | [#693](https://github.com/diykorey/fortuneteller/pull/693) |
 | 2026-12-15 | The evening draft keeps every translation prompt and answer in `data/logs/languages-<day>/`, so an evening's rewrite rounds can be counted (the confidence evening's follow-up) | [#691](https://github.com/diykorey/fortuneteller/pull/691) |
 | 2026-12-15 | Step 96: the confidence rule's first evening judged: 2026-12-14's 67 guesses read with the English's confidence in all eight languages, 0 differences; 34 calls, 11.5 minutes, 5 held | [#690](https://github.com/diykorey/fortuneteller/pull/690) |
 | 2026-12-15 | The site's icon on every page: the SVG, a 192-pixel PNG and an iPhone home-screen icon, added to the scoreboard and the root page, which had none; asked by the owner | [#689](https://github.com/diykorey/fortuneteller/pull/689) |
