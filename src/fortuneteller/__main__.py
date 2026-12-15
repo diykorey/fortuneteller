@@ -4304,9 +4304,8 @@ def write_page_files(folder: Path) -> None:
     (folder / "fonts").mkdir(parents=True, exist_ok=True)
     for font in files("fortuneteller").joinpath("fonts").iterdir():
         (folder / "fonts" / font.name).write_bytes(font.read_bytes())
-    (folder / "favicon.svg").write_bytes(
-        files("fortuneteller").joinpath("favicon.svg").read_bytes()
-    )
+    for icon in ("favicon.svg", "favicon-192.png", "apple-touch-icon.png"):
+        (folder / icon).write_bytes(files("fortuneteller").joinpath(icon).read_bytes())
 
 
 # Step 80 (docs/steps/new-page.md): each market's region, the page's top row of chips. A market
