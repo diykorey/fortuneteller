@@ -7453,16 +7453,18 @@ SITE = "https://diykorey.github.io/fortuneteller/"
 # llms.txt in the owner's approved English (2026-12-15), the addresses filled in.
 LLMS_TEXT = """# FortuneTeller
 
-> A free website that guesses whether prices people see in the news, such as shares, oil,
-> food, currencies and Bitcoin, will be higher or lower by a set date, and keeps score of
-> every guess. For fun, not financial advice.
+> A free website that guesses whether prices people see in the news will be higher or lower
+> by a set date, and keeps score of every guess. Among them: shares, small pieces of a company
+> that people buy and sell; oil; food; currencies, the money of each country, such as the
+> dollar or the euro; and Bitcoin, a digital money. For fun, not financial advice.
 
 FortuneTeller reads today's news and asks: the last times something like this happened, did
 the price go up or down afterwards? It counts those past times and shows the answer.
 
 It gives two kinds of answer:
-- The usual way: what a price has done most of the time over a stretch of time this long,
-  whatever the news. Share prices and home prices, for example, go up more often than down.
+- The usual way: whether a price has gone up or down more often in the past over the same
+  length of time, whatever the news. Share prices and home prices, for example, go up more
+  often than down.
 - Our guess: a hunch from today's news, made before anyone knows how it turns out.
 
 Each answer says only up or down by its date, not by how much. When the date comes, it is
@@ -7473,8 +7475,9 @@ checked against what really happened, and every result stays on the site.
 - [FortuneTeller predicts]({site}predicts/): today's answers and our guesses, with their history.
 - [Our guesses: the record]({site}predicts/stats/): every guess, its reasoning, and whether it
   came true.
-- [The scoreboard]({site}scoreboard/): official figures that come out on known days, such as US
-  inflation, each answered on the day it comes out, with its record so far.
+- [The scoreboard]({site}scoreboard/): numbers the US government publishes on dates set in
+  advance, such as US inflation (how fast prices in US shops rise), each answered on the day it
+  comes out, with its record so far.
 
 ## Languages
 
