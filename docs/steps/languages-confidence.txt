@@ -1,0 +1,36 @@
+Step 96: the confidence rule's first evening, 2026-12-14. Evidence, read 2026-12-15.
+
+1. The draft unit: systemctl --user show -p ExecMainStartTimestamp,ExecMainExitTimestamp,ExecMainStatus fortuneteller-draft.service
+   ExecMainStartTimestamp=Mon 2026-12-14 21:00:45 EET
+   ExecMainExitTimestamp=Mon 2026-12-14 21:35:33 EET
+   ExecMainStatus=0
+
+2. Its log, data/logs/draft-2026-12-14.log (the main checkout, not committed), the languages lines:
+   held: CORN 2027-02-12 all points ['down', 'down', 'down', 'down', 'up', 'up'] not ['down', 'down', 'up', 'down', 'up', 'down']
+   held: UNG 2027-02-11 all points ['down', 'down', 'down', 'down', 'down', 'down', 'up', 'up'] not ['down', 'up', 'down', 'down', 'down', 'up', 'down', 'down']
+   held: UST5Y / ZF 2027-07-30 fr points ['down', 'down', 'down', 'down', 'down', 'down', 'up', 'up', 'up'] not ['down', 'down', 'down', 'up', 'down', 'down', 'up', 'up', 'up']
+   held: BTC 2027-01-13 fr points ['down', 'down', 'down', 'down', 'up', 'up', 'up'] not ['down', 'down', 'up', 'down', 'up', 'up', 'up']
+   held: DXY 2027-09-30 it points ['up', 'up', 'down', 'down', 'up'] not ['up', 'up', 'down', 'up', 'up']
+   languages: 2026-12-14, 67 guesses, 34 calls, 11.5 minutes, 5 held
+
+3. The file committed: gh pr view 684 --json commits: the commit of docs/predicts/langs/2026-12-14.json
+   at 2026-12-14T19:35:28Z, 14:35 New York.
+
+4. The nine readers: uv run python scripts/write_catalogs.py guessreaders OUT 2026-12-14 en fr de it es nl zh-Hans ja uk
+   2026-12-14 en: 67 cards, 67 as the English
+   2026-12-14 fr: 67 cards, 67 as the English
+   2026-12-14 de: 67 cards, 67 as the English
+   2026-12-14 it: 67 cards, 67 as the English
+   2026-12-14 es: 67 cards, 67 as the English
+   2026-12-14 nl: 67 cards, 67 as the English
+   2026-12-14 zh-Hans: 67 cards, 67 as the English
+   2026-12-14 ja: 67 cards, 67 as the English
+   2026-12-14 uk: 67 cards, 67 as the English
+   Each card is matched on market, direction, label and confidence (hedge).
+   The cards shown in English, marked, match by being the English: the two held in all eight
+   (CORN ending 2027-02-12, UNG ending 2027-02-11), and French's two and Italian's one from
+   section 2. Cards in their own language: 65 in six languages, 63 in French, 64 in Italian.
+
+5. Rounds: the evening job runs without --save, so its calls are counted, not listed. 34 calls
+   against 18 with no rewrite (one extraction, one English reading, eight writes, eight
+   readings): rewrites happened, in which languages is not recorded.

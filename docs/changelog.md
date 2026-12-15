@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-15 | Step 96: the confidence rule's first evening judged: 2026-12-14's 67 guesses read with the English's confidence in all eight languages, 0 differences; 34 calls, 11.5 minutes, 5 held | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
 | 2026-12-15 | The site's icon on every page: the SVG, a 192-pixel PNG and an iPhone home-screen icon, added to the scoreboard and the root page, which had none; asked by the owner | [#689](https://github.com/diykorey/fortuneteller/pull/689) |
 | 2026-12-15 | Step 103, the build: the predictions page at its own address in each of nine languages, every page saying what it is before its script runs, the translations linked, a sitemap and `llms.txt`; 198 page checks passing, against 145 failing before | [#687](https://github.com/diykorey/fortuneteller/pull/687) |
 | 2026-12-14 | Step 96, row 4d: the reviews written at grading in nine languages on the stats sub-page, and the evening draft writing each new one; 20 reviews in 20 calls, none held, the readers matching on all | [#683](https://github.com/diykorey/fortuneteller/pull/683) |
