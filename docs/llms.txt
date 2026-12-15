@@ -1,0 +1,24 @@
+# FortuneTeller
+
+> What the fortune teller says about the week ahead: what followed past events of the same kind, counted.
+
+The usual way: the way a market has gone most of the time over a stretch this long, in its whole history. Markets like stocks and homes rise more often than they fall, so this is what they normally do, whatever the news: not a forecast from news.
+
+💭 Our guess: a hunch from today's news, with no record behind it yet.
+
+Each says which way, not by how much. Every one is kept and checked when its time is up, and the two kinds are scored apart. For fun, not financial advice.
+
+## Pages
+
+- [FortuneTeller predicts](https://diykorey.github.io/fortuneteller/predicts/): What followed past events of the same kind, counted. An entertainment tool, not financial advice.
+- [Our guesses: the record](https://diykorey.github.io/fortuneteller/predicts/stats/): Every guess the fortune teller made, with its reasoning, its grade and its look back.
+- [The scoreboard](https://diykorey.github.io/fortuneteller/scoreboard/): the releases called live and their record
+
+## Languages
+
+[English](https://diykorey.github.io/fortuneteller/predicts/), [Français](https://diykorey.github.io/fortuneteller/predicts/fr/), [Deutsch](https://diykorey.github.io/fortuneteller/predicts/de/), [Italiano](https://diykorey.github.io/fortuneteller/predicts/it/), [Español](https://diykorey.github.io/fortuneteller/predicts/es/), [Nederlands](https://diykorey.github.io/fortuneteller/predicts/nl/), [简体中文](https://diykorey.github.io/fortuneteller/predicts/zh-Hans/), [日本語](https://diykorey.github.io/fortuneteller/predicts/ja/), [Українська](https://diykorey.github.io/fortuneteller/predicts/uk/)
+
+## Data
+
+- [Every guess, its reasoning and its grade, as CSV](https://diykorey.github.io/fortuneteller/predicts/our-guesses.csv)
+- [The front page's guesses, as CSV](https://diykorey.github.io/fortuneteller/predicts/front.csv)

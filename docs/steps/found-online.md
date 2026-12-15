@@ -150,6 +150,21 @@ That is 88 + 8 + 45 + 4 = 145 failing, of 88 + 11 + 90 + 9 = 198. The stats page
 description and `<h1>` are taken to be their catalog strings already; step 1's audit shows
 whether they are.
 
+*Amended 2026-12-15, before any code:* three points the build found, none moving a bar.
+- **Check 10's guesses are the page's own day.** The evening writes the page minutes before it
+  publishes that day's front-page pull request, so a page always lists the day before the newest
+  in `front.csv`. Each predicts page records the day it was built from (`data-front-day` on its
+  list). Check 10 reads `front.csv`'s rows of that day. A front-page pull request, which changes
+  `front.csv` but not the page, then passes as before. The evening job's order is not changed.
+- **The guesses' list** is `#predictions`, the list the script fills. Each item holds the
+  statement and reasoning in the page's language (`langs/<day>.json`'s `front` texts), or in
+  English where a language has none. The script replaces it as now.
+- **The eight copies** carry `<base href="../">`, so `front.csv`, `langs/`, `days/`, `stats/`,
+  the fonts and the icon resolve as they do from `predicts/`. The script reads the page's
+  language from `data-lang` on `<html>` before `?lang=`, the kept choice and the browser. A
+  chip's link is `<code>/`, or `./` for English, and a click on one keeps that language. The
+  address's `#` part is kept on the page's own address, not the base's.
+
 ## The steps
 
 | # | Step | Done when |
@@ -214,3 +229,45 @@ step.
   5. "prévisions des marchés à partir des actualités, avec bilan"
   6. "що було з ринками після схожих новин у минулому"
 - **Tests:** `tests/test_found_online.py`, in `# given` / `# when` / `# then`.
+
+## Results
+
+### The build (2026-12-15)
+
+**In plain words:** every page now says what it is before its script runs. The predictions
+page has its own address in each of the nine languages, the translations name each other, and
+the site has a sitemap and an `llms.txt`. The audit's 198 page checks all pass, against 145
+failing before, which was exactly the number expected. One bar missed: `llms.txt` reuses the
+page's short lines, and a reader who knows nothing about finance named the record of guesses but
+not that the site is about markets, and listed nine words and phrases it did not understand,
+among them "market", "stocks", "releases", "scoreboard" and "which way, not by how much". Its
+plainer wording waits for the owner. Of the existing page tests, one failed in a local run
+and passed alone, and the whole suite passed in CI. The outcome, what search engines and AI tools do with all this, is read 28 days after
+the sitemap is submitted.
+
+| Bar | Result | Command |
+| --- | --- | --- |
+| Every check on all 19 pages, and both site-wide | Met: 0 of 198 failing, 0 site-wide ([evidence](found-online-step2.txt) section 1) | `uv run fortuneteller found-online` |
+| The baseline printed before any change | Done: 145 of 198 failing, 2 site-wide ([evidence](found-online-step1.txt)) | `uv run fortuneteller found-online` on `origin/main` b03e420 with the audit's code |
+| The audit's test passing in CI | Passes locally (5 tests); CI: passed, on `8d17b19`, CodeQL's one alert then fixed | `uv run pytest tests/test_found_online.py`; CI's `check` on [#687](https://github.com/diykorey/fortuneteller/pull/687) |
+| Each of the eight copies at most 1.1 times the English page | Met: 0.999 (Chinese) to 1.029 (Ukrainian) | `stat -c %s`; evidence section 2 |
+| The existing page tests pass | Locally, three of the test files: 389 of 390, `test_every_kind_of_card_reads_easily[True]` failing, then passing alone (2 of 2), cause not shown. **Met:** the whole suite passed in CI on `8d17b19` | `uv run pytest -n auto tests/test_predicts.py tests/test_evening_prs.py tests/test_languages.py`; `uv run pytest tests/test_predicts.py::test_every_kind_of_card_reads_easily`; CI's `check` |
+| The `llms.txt` reader: its sentence names both things, its list of unknown words empty | **Missed:** the sentence names the record of guesses, not that it is about markets ("what happened after similar past events"); the list holds nine words and phrases | a fresh subagent given only `docs/llms.txt`, its prompt and answer in evidence section 4 |
+| Expected: the bars met | Missed on the reader | this table |
+| Expected: 145 of 198 failing at the baseline | Met: 145 | `uv run fortuneteller found-online`, [evidence](found-online-step1.txt) |
+| The outcome: indexed pages, search visits, the six questions | To come: 28 days after the owner submits the sitemap | step 7 |
+
+- **Check 10** passes as the 2026-12-15 amendment defines it: the front-page guesses of the
+  day each page records as built from, read from `front.csv`.
+- **The reader's miss:** `llms.txt` is built from the page's catalog strings, as the approach
+  says. Those lines lean on the page around them: its cards name the markets and its tabs the
+  scoreboard. Read alone, they do not say what a market is or what is guessed. A plainer
+  `llms.txt` needs new English words, so it goes to the owner before it replaces this one.
+- **Found by the owner on 2026-12-15, fixed in this pull request:** the newest day's guesses
+  showed in English on every language but English, the labels translated. The page asked for a
+  day's `langs/` file only when its list of days named it, and the evening's front-page pull
+  request brings the newest day's file just after the page is written. Every evening's newest
+  day was hit, since step 96's row 4b. The page now asks for the file in any language but
+  English (`test_a_days_translations_are_read_when_the_page_was_written_before_its_file`, failing
+  without the change). After the rebuild, the German and Ukrainian pages show 2026-12-14's
+  guesses in their language.
