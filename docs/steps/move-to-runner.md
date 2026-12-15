@@ -74,6 +74,11 @@ Written 2026-12-15.
   that `scoreboard` writes equals the laptop's of the same evening, byte for byte, both run on the
   same commit's files. Allowed: the consensus figures of `data.json`'s `ahead`, read live, and what is
   drawn from them. Any other difference is traced to its cause and fixed, and two new evenings taken.
+  *Amended 2026-12-15, before the first evening:* allowed too are the companies' market values in
+  `earnings_ahead` (`cap`), read live, and the order and lines they decide. A rehearsal on the
+  laptop found them: 2026-12-14's page written again a day later, on the same files with the clock
+  set back, equalled the first in 69 of 71 files, and the other two, `data.json` and the scoreboard
+  it is drawn in, differed in those 12 values alone. It took 22 minutes.
 - **The evening,** on each of the first three weekdays it leads: the runner's `score-DAY` or
   `scoreboard-DAY` is merged by 20:00 New York, the page's date is that day, the laptop's
   fallback does nothing, and the laptop's evening has published the day's front pull request, as it
