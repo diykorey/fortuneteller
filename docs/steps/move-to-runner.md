@@ -57,7 +57,11 @@ runner's rows and grades are the ones on `main`.
   pull request of the runner's has been merged yet: the first silent release day will show it.
 - **A failed run** opens an issue naming the step, as the script's `report` does.
 - **The page, first in shadow.** The runner has never run `scoreboard`. Before the evening moves, it
-  writes the page beside the laptop's and uploads it with the run, committing nothing.
+  writes the page beside the laptop's and uploads it with the run, committing nothing. *Built
+  2026-12-15:* it finds the laptop's page commit of the evening, goes back to the commit before it,
+  takes the score and the moves from the laptop's, writes the page there and compares every file
+  under `docs/scoreboard/` and `docs/predicts/`: `page.txt` counts those that differ, `page.diff`
+  holds the lines. It runs after the store is uploaded and cannot fail the evening.
 - **Going back** is a revert of the pull request that moved the job: no timer or setting changes with
   it, so the laptop's job is again the one of the day before.
 
@@ -74,6 +78,11 @@ Written 2026-12-15.
   that `scoreboard` writes equals the laptop's of the same evening, byte for byte, both run on the
   same commit's files. Allowed: the consensus figures of `data.json`'s `ahead`, read live, and what is
   drawn from them. Any other difference is traced to its cause and fixed, and two new evenings taken.
+  *Amended 2026-12-15, before the first evening:* allowed too are the companies' market values in
+  `earnings_ahead` (`cap`), read live, and the order and lines they decide. A rehearsal on the
+  laptop found them: 2026-12-14's page written again a day later, on the same files with the clock
+  set back, equalled the first in 69 of 71 files, and the other two, `data.json` and the scoreboard
+  it is drawn in, differed in those 12 values alone. It took 22 minutes.
 - **The evening,** on each of the first three weekdays it leads: the runner's `score-DAY` or
   `scoreboard-DAY` is merged by 20:00 New York, the page's date is that day, the laptop's
   fallback does nothing, and the laptop's evening has published the day's front pull request, as it
@@ -99,7 +108,7 @@ Written 2026-12-15.
 | --- | --- | --- |
 | 1 | The morning moves: built 2026-12-15 | Tests run the workflow's and the script's own steps with stand-ins: a silent day merged; a day with a call left open; the laptop adding nothing when the rows are there, adding the missing ones, and opening an issue on a differing one. Merged by 2026-12-31 |
 | 2 | The morning's two days | The morning bar, per day, in Results |
-| 3 | The page in shadow | The page bar, per evening, in Results |
+| 3 | The page in shadow: built 2026-12-15 | The page bar, per evening, in Results |
 | 4 | The evening moves | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
 | 5 | The evening's three days | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
 

@@ -892,6 +892,69 @@ def test_the_runner_loads_and_grades_once_the_score_is_merged(tmp_path: Path) ->
     # when the laptop's score pull request has merged
     ran, told, _score = _runner_evening(tmp_path, waiting="", merged="1")
 
-    # then it loads, then grades
+    # then it loads, then grades, and the page in shadow may follow
     assert ran == ["load-releases", "load-prices", "load-surprises", "score", "triggers"]
-    assert told == "loaded=1\n"
+    assert told == "loaded=1\ngraded=1\n"
+
+
+def _page_in_shadow(job: Job, tmp_path: Path, written: str) -> str:
+    """The runner's page step in a clone of origin, whose ``scoreboard`` copies the score into the
+    page as ``written``; what the step reported."""
+    jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
+    step = jobs.split("- name: The page in shadow", 1)[1].split("run: |\n", 1)[1]
+    step = step.split("\n      - uses: ", 1)[0]
+    clone = tmp_path / "clone"
+    subprocess.run([GIT, "clone", "-q", str(job.origin), str(clone)], check=True)
+    (clone / "out").mkdir()
+    bin_dir = tmp_path / "runner-bin"
+    bin_dir.mkdir()
+    _stub(bin_dir, "git", f'#!/usr/bin/env bash\nexec {GIT} "$@"\n')
+    _stub(
+        bin_dir,
+        "uv",
+        "#!/usr/bin/env bash\n"
+        'echo "$(cat docs/scoreboard/data.json) then $(cat data/score.txt)" >"$CALLS"\n'
+        f"echo '{written}' >docs/scoreboard/data.json\n",
+    )
+    env = job.env | {"PATH": f"{bin_dir}:{job.env['PATH']}"}
+    subprocess.run(["bash", "-e", "-c", step], cwd=clone, env=env, check=True, timeout=60)
+    return (clone / "out" / "page.txt").read_text()
+
+
+@pytest.mark.parametrize(("written", "differ"), [("tonight", 0), ("otherwise", 1)])
+def test_the_runner_s_page_is_compared_on_the_laptop_s_own_files(
+    tmp_path: Path, written: str, differ: int
+) -> None:
+    # given the laptop's page of the evening merged, and a later commit on main that rewrites it
+    job = _job(tmp_path)
+    laptop = tmp_path / "laptop"
+    subprocess.run([GIT, "clone", "-q", str(job.origin), str(laptop)], check=True)
+    for title, score, page in [
+        (f"Score the calls on {_today()}", "graded", "tonight"),
+        ("The front page", "graded", "later"),
+    ]:
+        (laptop / "data/score.txt").write_text(score + "\n")
+        (laptop / "docs/scoreboard/data.json").write_text(page + "\n")
+        subprocess.run([GIT, "-C", str(laptop), "commit", "-qam", title], check=True, env=job.env)
+    _git(laptop, "push", "-q", "origin", "main")
+    before = _git(job.origin, "for-each-ref")
+
+    # when the runner writes its own
+    told = _page_in_shadow(job, tmp_path, written)
+
+    # then it starts from the page before the laptop's with the laptop's score, counts the files
+    # that differ from the laptop's, not from the later page, and pushes nothing
+    assert job.calls.read_text() == '{"written": "yesterday"} then graded\n'
+    assert f"files that differ: {differ}\n" in told
+    assert _git(job.origin, "for-each-ref") == before
+
+
+def test_an_evening_the_laptop_wrote_no_page_compares_nothing(tmp_path: Path) -> None:
+    # given no page of the laptop's today
+    job = _job(tmp_path)
+
+    # when the runner's page step runs
+    told = _page_in_shadow(job, tmp_path, "tonight")
+
+    # then it says so and writes none
+    assert "the laptop wrote none" in told and job.calls.read_text() == ""
