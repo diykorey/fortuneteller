@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-15 | Step 21, step 2: the runner's shadow of the laptop passes; on claims 2026-12-03 and the jobs report 2026-12-04 the same calls within seconds of the release and the same evening files byte for byte | [#699](https://github.com/diykorey/fortuneteller/pull/699) |
 | 2026-12-15 | The runner's evening loads its store even while a calls pull request waits to be merged; only the grading waits, by the owner | [#697](https://github.com/diykorey/fortuneteller/pull/697) |
 | 2026-12-15 | Step 77 done: the second price sources live; on the four evenings the runner loaded since, Yahoo answered for all 38 markets, so none was needed | [#696](https://github.com/diykorey/fortuneteller/pull/696) |
 | 2026-12-15 | Step 70 done: the first two drafts of five new guesses a day read: five new each day, in all four areas the day's news reached, the page showing them as cards and the rest folded | [#695](https://github.com/diykorey/fortuneteller/pull/695) |
