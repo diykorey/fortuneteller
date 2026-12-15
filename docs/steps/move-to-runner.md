@@ -5,7 +5,9 @@
 > scoring move, the rest stays
 > ([why](../decisions.md#2026-12-15-the-morning-call-and-the-evening-scoring-move-to-the-runner-by-the-owner)).
 > Terms are in the [Glossary](../glossary.md): *release-day job*, *evening score*, *shadow run*,
-> *the gate*. *The runner* is GitHub's machine running `.github/workflows/jobs.yml`.
+> *the gate*. *The runner* is GitHub's machine running `.github/workflows/jobs.yml`. A row is *silent*
+> when our record claims nothing for that market that day; any other row is a *call*. A name like
+> `score-DAY` is the branch of the pull request a job opens on that day.
 
 ## The goal
 
@@ -32,7 +34,8 @@ runner's rows and grades are the ones on `main`.
   runs its own `live` at 08:30:05 and pops up at once, but commits nothing. At 08:45 it
   compares its rows with `main` and the `calls-` branches: rows missing there go in
   `calls-laptop-DAY`, with the laptop's own `logged_at`; a row that differs in any column but
-  `logged_at` opens an issue and changes nothing. The runner's own 08:45 fallback goes.
+  `logged_at` opens an issue and changes nothing. A laptop that wakes later compares then, against
+  the rows already logged. The runner's own 08:45 fallback goes.
 - **The evening.** The runner, asked at 18:30, no longer waits for the laptop's score. It loads,
   uploads the store, and stops there if a `calls-` pull request is open, as now. Otherwise it runs
   `score`, `triggers` and `scoreboard` and opens the script's pull requests by the script's rules:
@@ -41,15 +44,18 @@ runner's rows and grades are the ones on `main`.
   publishes the front page's guesses and explains the big moves, whose two files now go in a pull
   request of their own, `moves-DAY`. From 20:00 New York on a weekday, if the runner has merged
   neither `score-DAY` nor `scoreboard-DAY` and no `calls-` pull request is open, it grades and writes
-  the page as it does today. A laptop asleep at 18:00 does this at wake.
+  the page as it does today. A laptop asleep at 18:00 asks the same at wake, so it never grades a
+  day the runner has.
 - **Checks on the runner's pull requests.** GitHub starts no CI for a pull request a workflow's
   token opens, but that token may ask a workflow to run. `ci.yml` gains `workflow_dispatch`, the
   jobs get `actions: write`, and the runner asks for `ci.yml` on its branch and merges only
-  when that run succeeds. CodeQL does not run on these; they hold data and the built page, no code.
+  when a run of that branch's own last commit succeeds; none after 30 minutes, or a failed one,
+  leaves the pull request open and opens an issue. CodeQL does not run on these; they hold data and the built page, no code.
 - **A failed run** opens an issue naming the step, as the script's `report` does.
 - **The page, first in shadow.** The runner has never run `scoreboard`. Before the evening moves, it
   writes the page beside the laptop's and uploads it with the run, committing nothing.
-- **Going back** is a revert of the pull request that moved the job.
+- **Going back** is a revert of the pull request that moved the job: no timer or setting changes with
+  it, so the laptop's job is again the one of the day before.
 
 ## The rule, fixed before anything is moved
 
@@ -66,14 +72,20 @@ Written 2026-12-15.
   drawn from them. Any other difference is traced to its cause and fixed, and two new evenings taken.
 - **The evening,** on each of the first three weekdays it leads: the runner's `score-DAY` or
   `scoreboard-DAY` is merged by 20:00 New York, the page's date is that day, the laptop's
-  fallback does nothing, and the day's front pull request is merged. An evening held by an open
+  fallback does nothing, and the laptop's evening has published the day's front pull request, as it
+  does without the owner. An evening held by an open
   `calls-` pull request does not count.
 - **The dates:** the morning leads by 2026-12-31, so the gate's four weeks can start by 2027-01-03.
-  The evening has no such date: the gate counts the morning's log alone.
+  If it does not, or its first two days do not pass by then, the laptop leads through the gate with
+  the runner's 08:45 fallback as today. The evening has no date: the gate counts the morning's log
+  alone.
+- **Fails:** a second fail of the same bar goes to a decisions entry before a third try, as the
+  shadow's did.
 - **Expected outcome, written first:** the morning passes on its first two days. The page
   differs on its first shadow evening, because something `scoreboard` reads on the laptop does not
-  travel with the store; it passes after one fix. The evening passes, its pull request merged
-  by 19:30.
+  travel with the store (which file is not known; `scoreboard` has only ever run there); it passes
+  after one fix. The evening passes, its pull request merged
+  by 19:30, half an hour inside the bar.
 
 ## The steps
 
@@ -82,14 +94,16 @@ Written 2026-12-15.
 | 1 | The morning moves | Tests run the workflow's and the script's own steps with stand-ins: a silent day merged; a day with a call left open; the laptop adding nothing when the rows are there, adding the missing ones, and opening an issue on a differing one. Merged by 2026-12-31 |
 | 2 | The morning's two days | The morning bar, per day, in Results |
 | 3 | The page in shadow | The page bar, per evening, in Results |
-| 4 | The evening moves | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; the laptop's fallback running and standing down |
+| 4 | The evening moves | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
 | 5 | The evening's three days | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
 
 ## How you know it is right
 
 - **Both log the same day:** the laptop commits only rows `main` and the `calls-` branches lack; the
   morning bar counts duplicates in `data/calls.csv`.
-- **A wrong row merged because the runner leads:** the laptop's comparison opens an issue that day.
+- **A wrong row merged because the runner leads:** the laptop's comparison opens an issue, that day
+  or when it wakes. With the laptop off for days nothing compares, as nothing compares the laptop's
+  rows today when the runner fails; the grade still shows the row.
 - **The runner never starts:** the laptop's rows go in after 08:45, logged on time by its own
   clock, and its evening watch opens the issue, as now.
 - **Both miss:** no row, and the release day counts as missed at the gate.
