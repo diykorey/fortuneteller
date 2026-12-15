@@ -97,6 +97,38 @@ blocks no area.
   highest-ranked guesses on the page, in five kinds of market where it can; the older ones still
   open fold below, a tap away. Step 2 reads the first real draft.
 
+**Step 2, read 2026-12-15: the first two drafts each put five new guesses on the page, in every
+area their pool spans, four.** Everything is in [`five-a-day-step2.txt`](five-a-day-step2.txt).
+The step merged at 09:21 New York on 2026-12-02, before that day's draft, so the first draft it
+made is 2026-12-02's, while the expected outcome's "first day after this merges" is 2026-12-03's;
+both are read (`five_first.py`). It was due then and is read late; the drafts are read from their commits.
+
+| Stated | Market | Area | Way | Confidence | Last day | Guesser |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-02 | `SXXP` | stocks | up | medium | 2027-01-15 | news |
+| 2026-12-02 | `DXY` | currencies | up | medium | 2027-02-12 | news |
+| 2026-12-02 | `BRN` | energy | down | low | 2027-01-15 | news |
+| 2026-12-02 | `UST10Y / ZN` | interest rates and inflation | down | low | 2027-02-26 | news |
+| 2026-12-02 | `ITB` | stocks | down | medium | 2027-01-29 | news |
+| 2026-12-03 | `UST10Y / ZN` | interest rates and inflation | down | medium | 2027-09-30 | news |
+| 2026-12-03 | `USDJPY` | currencies | down | medium | 2027-09-30 | news |
+| 2026-12-03 | `SPY / ES` | stocks | up | medium | 2027-11-30 | news |
+| 2026-12-03 | `BTC` | crypto | down | low | 2027-06-30 | news |
+| 2026-12-03 | `UST2Y / ZT` | interest rates and inflation | down | medium | 2027-09-30 | news |
+
+- **Against the expected outcome:** five new rows, as expected; pools of 12 and 9 guesses, each in
+  four areas, the fewest expected; the new rows in all four. The fifth is the next guess in order.
+- **The pick, made again apart from the code's:** the day's news guesses ranked by confidence,
+  then last day, the first of each area, then the next in order: the same five rows on both days.
+  No tag was counted as promoted; had one changed the pick, the rows would differ. No row was
+  already on the page, and each market's area is the glossary's, read by eye.
+- **The page** (`five_page.py`, each page as its front pull request merged, rendered in Chrome
+  with its clock at 19:00 New York of the evening): the day's five as full cards beside the 2 tested
+  forecasts, and "*Earlier guesses, still open*" folded shut with the other 6, then 11, open rows;
+  no guess in both.
+- **What it means in plain words:** the rule works as written: a reader got five new guesses each
+  day. Both days' news reached only four kinds of market, so two of the five shared one.
+
 ## How you know it is right
 
 - **The proposal, by hand:** the first real draft's new rows are listed with their market, area,
