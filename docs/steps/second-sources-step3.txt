@@ -1,0 +1,60 @@
+Step 77, step 3: the runner's evening loads since the fallback merged (#563, 2026-12-04 05:55 UTC),
+read on 2026-12-15.
+
+The logs: gh run view <run> -R diykorey/fortuneteller --log > run-<run>.log, for every evening run
+of jobs.yml from 2026-12-04 to 2026-12-14 (run-1204 is run 47447235749). The load's output is in
+the run's log as well as in loads.txt, as the job writes it through tee. The store is the laptop's:
+the runner's is kept encrypted and was not opened.
+
+Command: uv run python ss_live.py data/fortuneteller.duckdb <the logs>
+
+38 markets
+run-1204 2026-12-04T23:30Z: no load, waiting for calls-nfp-2026-12-04
+run-47944966507 2026-12-07T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
+run-48187276115 2026-12-08T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
+run-48431059354 2026-12-09T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
+run-48672965779 2026-12-10T23:30Z: no load, waiting for calls-claims-cpi-2026-12-10
+run-48898359871 2026-12-11T23:30Z: no load, waiting for calls-claims-cpi-2026-12-10
+run-49419953484 2026-12-14T23:30Z: loaded; markets Yahoo failed for: 0; companies 224 of 252, 28 named
+the laptop's store: 290281 rows of 38 markets; source not the market's Yahoo ticker or FRED series: none
+
+ss_live.py:
+
+"""Step 77, step 3: the runner's evening loads since the fallback merged, from each run's log
+(gh run view ID --log > run-ID.log).
+
+Usage: uv run python ss_live.py <store> <run log>...
+"""
+
+import re
+import sys
+from pathlib import Path
+
+import duckdb
+
+from fortuneteller.study import MVP_PRICE_SERIES
+
+print(f"{len(MVP_PRICE_SERIES)} markets")
+for name in sys.argv[2:]:
+    text = Path(name).read_text()
+    day = re.search(r"\t(20\d\d-\d\d-\d\dT\d\d:\d\d)", text)
+    loaded = re.search(r"(\d+) of (\d+) companies loaded", text)
+    waiting = re.search(r"score: waiting for ([a-z]\S*) to be merged", text)
+    fell = re.findall(r"load-prices: (.+?): Yahoo failed \((.*?)\); (.*)", text)
+    companies = len(re.findall(r"load-prices: \S+: (?!Yahoo failed)", text))
+    head = day.group(1) if day else "?"
+    if loaded:
+        print(f"{Path(name).stem} {head}Z: loaded; markets Yahoo failed for: {len(fell)}; "
+              f"companies {loaded.group(1)} of {loaded.group(2)}, {companies} named")
+        for line in fell:
+            print("   ", *line, sep=" | ")
+    else:
+        print(f"{Path(name).stem} {head}Z: no load" + (f", waiting for {waiting.group(1)}" if waiting else ""))
+
+con = duckdb.connect(sys.argv[1], read_only=True)
+want = {m: s[0] if s[0].startswith("fred:") else "yahoo:" + s[0] for m, s in MVP_PRICE_SERIES.items()}
+rows = con.execute("SELECT instrument, source, count(*) FROM daily_bars GROUP BY 1, 2").fetchall()
+odd = [r for r in rows if r[0] in want and r[1] != want[r[0]]]
+total = sum(r[2] for r in rows if r[0] in want)
+print(f"the laptop's store: {total} rows of {len({r[0] for r in rows} & set(want))} markets; "
+      f"source not the market's Yahoo ticker or FRED series: {odd or 'none'}")
