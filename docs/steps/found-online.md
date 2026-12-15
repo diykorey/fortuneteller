@@ -263,3 +263,11 @@ the sitemap is submitted.
   says. Those lines lean on the page around them: its cards name the markets and its tabs the
   scoreboard. Read alone, they do not say what a market is or what is guessed. A plainer
   `llms.txt` needs new English words, so it goes to the owner before it replaces this one.
+- **Found by the owner on 2026-12-15, fixed in this pull request:** the newest day's guesses
+  showed in English on every language but English, the labels translated. The page asked for a
+  day's `langs/` file only when its list of days named it, and the evening's front-page pull
+  request brings the newest day's file just after the page is written. Every evening's newest
+  day was hit, since step 96's row 4b. The page now asks for the file in any language but
+  English (`test_a_days_translations_are_read_when_the_page_was_written_before_its_file`, failing
+  without the change). After the rebuild, the German and Ukrainian pages show 2026-12-14's
+  guesses in their language.
