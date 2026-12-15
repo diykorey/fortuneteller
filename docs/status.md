@@ -232,7 +232,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   step 2, the first five evenings counted.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
-  2026-12-09 by the owner. The spec in review; built by 2027-04-30.
+  2026-12-09 by the owner. Spec merged (#634); built in April 2027, by 2027-04-30.
 - **Step 96: the page in nine languages** ([the spec](steps/languages.md)): everything on the
   predictions page, every new forecast included, written natively in English, French, German,
   Italian, Spanish, Dutch, Chinese, Japanese and Ukrainian, each fact-checked. Asked 2026-12-09
@@ -265,7 +265,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   shown; within the calls and minutes, 35 guesses held (at most 30 expected), the readers missed in
   Chinese by one card. 4d, the reviews, done 2026-12-14: all 20 in nine,
   none held, the readers matching on every one; its evening bar from the first new review. Next:
-  step 103, found online.
+  4d's evening bar, from the first evening that writes a new review.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
@@ -281,8 +281,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   handed an oil brief, graded apart; signed on the page as the AI oil expert. Chosen 2026-12-03
   by the owner. Spec merged (#554). Step 1 done: built, the brief read right on the day's data;
   the first evening 2026-12-04. Step 2 done 2026-12-13: its guesses join the day's five, signed
-  on the card and in History in nine languages; a fresh reader read the card right. Next: step 3,
-  the first five evenings read.
+  on the card and in History in nine languages; a fresh reader read the card right. Step 3 done
+  2026-12-15: the first five evenings' briefs match EIA's table and the store on every number,
+  9 guesses, all *down*, 8 naming a brief figure, at most 45 seconds an evening. Next: the
+  comparison with the grounded guesser, read with step 55 on 2027-01-31 and 2027-04-30.
 - **Step 71: Bloomberg's headlines** ([the spec](steps/bloomberg-headlines.md)): the news
   guesser starts each evening from Bloomberg's free headlines (Markets, Economics,
   Businessweek), its guesses kept as `news-2`. Asked for 2026-12-02 by the owner, daily. Step 1
