@@ -158,6 +158,55 @@ in Today, in all nine languages. This step adds what was missing:
   in the guess's own text, which the evening's model writes; and "AI oil expert" vague, whether a
   person or a program. The words are the owner's, approved with this step.
 
+**Step 3, the first week, read 2026-12-15: every EIA figure and close in the five briefs matches
+its source; from 2026-12-09 EIA's part has been missing.**
+The five evenings after the merge, 2026-12-04 to 2026-12-08, read back from their saved prompts
+([the evidence](oil-expert-step3.txt), `uv run python -I oil_week.py data/oil-prompts <store copy>
+docs/predicts/our-guesses.csv docs/steps/oil-expert-step1.txt .`). The step was due after
+2026-12-08 and read a week late; nothing it reads changed meanwhile.
+
+- **EIA's part:** all five briefs give the week to 2026-11-27, published Wednesday 2026-12-02,
+  before the first evening; the next week came out 2026-12-09, after the last. Its 45 figures
+  (three rows, each now, a week before and a year before, on five evenings) equal table 1 as
+  fetched for step 1. The publication days are EIA's Wednesday schedule, not printed by a source.
+- **EIA's part since:** on every saved evening from 2026-12-09 to 2026-12-14 it reads "(not
+  available today)", as a failed part should. The draft log names an `HTTPError`; on 2026-12-15
+  `ir.eia.gov` answered 403 to any user agent while `www.eia.gov` answered. Since then the oil
+  guesser has had no US stocks in its brief. Fixed apart, by reading the same three series from
+  `www.eia.gov`.
+- **Prices' part:** 315 closes (21 for each of the three markets, on five evenings), each
+  before its evening and each equal to the store's close for that day. The brief was behind on
+  three evenings: 2026-12-04's lacked 2026-12-03's close, 2026-12-05's (a Saturday) lacked
+  2026-12-03's and 2026-12-04's, and 2026-12-08's lacked 2026-12-07's, each now in the store. Its
+  dates say so, as step 1 found; no bar covers it.
+- **The other three parts:** every evening's brief reads no tested forecast open on the three
+  markets and no OPEC+ answer that holds, as at step 1; those lines and the base rates were not
+  checked against a source. The oil headlines kept: 2, 4, 0, 2 and 2, each timed before 14:00 New
+  York, when the draft reads them (counts and times only; Bloomberg's text is not
+  republished).
+- **The guesses:** 9 in five evenings (up to 15 allowed), every one *down*:
+
+  | Evening | Market | Way | Span | Ends |
+  | --- | --- | --- | --- | --- |
+  | 2026-12-04 | `BRN` | down | quarter | 2027-01-08 |
+  | 2026-12-04 | `UGA` | down | quarter | 2027-01-15 |
+  | 2026-12-05 | `BRN` | down | year | 2027-03-05 |
+  | 2026-12-05 | `XLE` | down | quarter | 2027-02-26 |
+  | 2026-12-06 | `BRN` | down | year | 2027-12-03 |
+  | 2026-12-06 | `UGA` | down | year | 2027-11-19 |
+  | 2026-12-07 | `XLE` | down | year | 2027-06-04 |
+  | 2026-12-08 | `BRN` | down | quarter | 2027-02-12 |
+  | 2026-12-08 | `UGA` | down | quarter | 2027-02-12 |
+
+- **Naming a number from the brief:** 8 of the 9 (counted, no bar). The rule, set at this
+  reading as the done-when gives none: a decimal equal to one of the brief's EIA figures or
+  closes rounded as the reasoning rounds it (422.2 for 422.194), or "N in 100" with N one of the
+  base rates as printed. Whole numbers are not counted. Six name an EIA figure (crude or
+  petrol), two (both `XLE`) only closes, and 2026-12-08's `BRN` only whole numbers.
+- **Model time:** at most 31, 43, 39, 45 and 39 seconds an evening, from the prompt's save to
+  the guesses' commit, which also covers the ledger's base rates and `fortuneteller draft`. The
+  run keeps no time of the call itself, so this bound stands in for the cost the rule asks for.
+
 ## How you know it is right
 
 - **The brief against its sources:** steps 1 and 3 check six evenings' briefs, number by number,
