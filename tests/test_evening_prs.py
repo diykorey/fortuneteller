@@ -9,12 +9,15 @@ origin, with gh, uv, git push and notify-send stood in for."""
 import os
 import shutil
 import subprocess
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import NamedTuple
 from zoneinfo import ZoneInfo
 
 import pytest
+
+from fortuneteller import study
 
 SCRIPT = Path(__file__).parents[1] / "scripts" / "release-day.sh"
 GIT = shutil.which("git") or "git"
@@ -28,7 +31,6 @@ case "$1 $2" in
             *'startswith("calls-")'*) printf '%s' "${OPEN:-[]}" | jq -r "${@: -1}" ;;
             *createdAt*) printf '%s' "${FRONT_LIST:-}" ;;
             *"--head front-"*) printf '%s' "${REMIND:-}" ;;
-            *"--head calls-runner-"*) printf '%s' "${RUNNER:-}" ;;
             *'startswith("pump-")'*) printf '%s' "${PUMP_OPEN:-}" ;;
             *front-*) printf '%s' "${FRONT_OPEN:-}" ;;
         esac ;;
@@ -43,7 +45,13 @@ UV = """#!/usr/bin/env bash
 dir=$3
 echo "uv $5 key=${FT_TANKERKOENIG_API_KEY:-none}" >> "$CALLS"
 case "$5" in
-    live) echo "2026-12-09,cpi,a call" >> "$dir/data/calls.csv" ;;
+    live)
+        printf '%b' "${LIVE-}" >> "$FT_CALLS_PATH"
+        echo "live: rows logged today"
+        exit "${LIVE_EXIT:-0}" ;;
+    unlogged)
+        [ -z "${UNLOGGED_FAILS:-}" ] || exit 1
+        exec "$PY" -m fortuneteller "${@:5}" ;;
     pump-today)
         [ -z "${PUMP_FAILS:-}" ] || exit 1
         echo "Berlin,e5,1.779" > "$dir/docs/predicts/pump-today.csv" ;;
@@ -83,6 +91,18 @@ exec {GIT} "$@"
 """
 
 
+CALLS_HEADER = ",".join(study.LOG_COLUMNS) + "\n"
+
+
+def _row(
+    market: str = "XLU", actual: float = 195.0, outcome: str = "silent", at: str = "13:30:13"
+) -> str:
+    """A claims row of today's log, as ``live`` writes it."""
+    day = _today()
+    direction = "" if outcome == "silent" else "up"
+    return f"{day}T{at}+00:00,claims,{day},{actual},{market},{outcome},{direction},,,\n"
+
+
 def _git(cwd: Path, *args: str) -> str:
     return subprocess.run(
         [GIT, "-C", str(cwd), *args], check=True, capture_output=True, text=True
@@ -109,7 +129,7 @@ def _job(tmp_path: Path) -> Job:
     for path, text in {
         "data/trigger-log.csv": "day,trigger,grade\n",
         "data/score.txt": "nothing to score\n",
-        "data/calls.csv": "day,flow,call\n",
+        "data/calls.csv": CALLS_HEADER,
         "docs/scoreboard/data.json": '{"written": "yesterday"}\n',
         "docs/predicts/front.csv": "stated,market\n",
         "docs/predicts/front-next.csv": "stated,market\n",
@@ -144,6 +164,7 @@ def _job(tmp_path: Path) -> Job:
     env |= {
         "PATH": f"{bin_dir}:{env['PATH']}",
         "CALLS": str(calls),
+        "PY": sys.executable,
         "FT_MAIN_CHECKOUT": str(checkout),
         "FT_JOB_TREE": str(job),
         "FT_NY_HOUR": "14",
@@ -428,16 +449,94 @@ def test_a_failed_read_pops_up_and_leaves_the_call_s_run_passing(tmp_path: Path)
     assert "notify -u critical -a FortuneTeller German pump prices not read" in log
 
 
-def test_a_day_the_runner_logged_still_reads_pump_prices(tmp_path: Path) -> None:
-    # given the job's origin and stand-ins, the key in .env, and the runner's calls of the day
+def _runner_logged(job: Job, tmp_path: Path, rows: str, branch: str = "main") -> None:
+    """The runner's rows of the day on ``branch`` of origin."""
+    runner = tmp_path / "runner"
+    subprocess.run([GIT, "clone", "-q", str(job.origin), str(runner)], check=True)
+    with (runner / "data/calls.csv").open("a") as log:
+        log.write(rows)
+    subprocess.run([GIT, "-C", str(runner), "commit", "-qam", "calls"], check=True, env=job.env)
+    _git(runner, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+
+
+@pytest.mark.parametrize("branch", ["main", "calls-claims-DAY"])
+def test_the_laptop_logs_nothing_the_runner_logged_and_still_reads_pump_prices(
+    tmp_path: Path, branch: str
+) -> None:
+    # given the runner's row of the day on main, or on its open pull request's branch
     job = _keyed(_job(tmp_path))
+    _runner_logged(job, tmp_path, _row(), branch.replace("DAY", _today()))
+
+    # when the release-day job makes the same row four seconds later
+    log = _run(job, "live", LIVE=_row(at="13:30:17"))
+
+    # then it pops the call up and reads the prices, and opens no pull request of calls or issue
+    assert f"every row of {_today()} is logged" in log
+    assert f"notify -u critical -a FortuneTeller The calls of {_today()}" in log
+    assert "uv pump-today key=tk-test" in log
+    assert "--head calls-" not in log and "issue create" not in log
+
+
+@pytest.mark.parametrize(("outcome", "merged"), [("silent", True), ("call", False)])
+def test_the_laptop_logs_the_rows_the_runner_lacks(
+    tmp_path: Path, outcome: str, merged: bool
+) -> None:
+    # given the runner's row of one market on main
+    job = _job(tmp_path)
+    _runner_logged(job, tmp_path, _row("DXY"))
+
+    # when the release-day job makes that row and another market's
+    ours = _row("XLU", outcome=outcome)
+    log = _run(job, "live", LIVE=_row("DXY") + ours)
+
+    # then its own pull request adds the missing row alone, merged when silent and else left for a
+    # person, and an issue says the runner missed it
+    branch = f"calls-laptop-{_today()}"
+    diff = _git(job.job, "show", "-U0", "--format=", branch).splitlines()
+    added = [line for line in diff if line.startswith("+") and not line.startswith("+++")]
+    assert added == ["+" + ours.strip()]
+    assert (f"--merge {branch}" in log) is merged
+    assert f"--title The runner did not log {_today()}'s calls" in log
+
+
+def test_a_failed_live_leaves_even_silent_rows_for_a_person(tmp_path: Path) -> None:
+    # given no row of the runner's
+    job = _job(tmp_path)
+
+    # when live logs a silent row and fails
+    code, log = _run_code(job, "live", LIVE=_row(), LIVE_EXIT="1")
+
+    # then the row's pull request is left open and the run fails
+    assert code == 1
+    assert f"--head calls-laptop-{_today()}" in log and "--merge calls-" not in log
+
+
+def test_a_row_the_runner_logged_otherwise_opens_an_issue_and_changes_nothing(
+    tmp_path: Path,
+) -> None:
+    # given the runner's row with another actual
+    job = _job(tmp_path)
+    _runner_logged(job, tmp_path, _row(actual=205.0))
+
+    # when the release-day job makes its own
+    log = _run(job, "live", LIVE=_row())
+
+    # then the issue names the column and both values, and no pull request of calls is opened
+    assert f"--title The runner's calls of {_today()} differ from the laptop's" in log
+    assert f"{_today()} claims: XLU: actual 195.0, theirs 205.0" in log
+    assert "--head calls-" not in log
+
+
+def test_a_comparison_that_fails_fails_the_morning(tmp_path: Path) -> None:
+    # given a comparison that cannot run
+    job = _job(tmp_path)
 
     # when the release-day job runs
-    log = _run(job, "live", RUNNER="https://github.com/o/r/pull/1")
+    code, log = _run_code(job, "live", LIVE=_row(), UNLOGGED_FAILS="1")
 
-    # then it logs no call of its own but reads the prices
-    assert "uv live key=none" not in log
-    assert "uv pump-today key=tk-test" in log
+    # then it is reported, not passed over
+    assert code == 1
+    assert "comparing the calls with the runner's" in log
 
 
 def test_no_key_reads_nothing_and_says_so(tmp_path: Path) -> None:
@@ -691,6 +790,90 @@ def _runner_evening(tmp_path: Path, waiting: str, merged: str) -> tuple[list[str
         (tmp_path / "output").read_text(),
         (tmp_path / "out" / "score.txt").read_text(),
     )
+
+
+def _runner_morning(job: Job, tmp_path: Path, **extra: str) -> tuple[int, str]:
+    """The runner's morning step (.github/workflows/jobs.yml) in a clone of origin, with real
+    pushes to it; gh, uv and sleep stood in for. Its exit and what it printed and asked."""
+    jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
+    step = jobs.split("- name: The morning call", 1)[1].split("run: |\n", 1)[1]
+    step = step.split("\n      # Step 46", 1)[0]
+    clone = tmp_path / "clone"
+    subprocess.run([GIT, "clone", "-q", str(job.origin), str(clone)], check=True)
+    (clone / "out").mkdir()
+    bin_dir = tmp_path / "runner-bin"
+    bin_dir.mkdir()
+    _stub(bin_dir, "git", f'#!/usr/bin/env bash\nexec {GIT} "$@"\n')
+    _stub(
+        bin_dir,
+        "uv",
+        "#!/usr/bin/env bash\n"
+        """case "$3" in
+            live) printf '%b' "$LIVE" >>"$FT_CALLS_PATH"; exit "${LIVE_EXIT:-0}" ;;
+            unlogged) exec "$PY" -m fortuneteller "${@:3}" ;;
+        esac\n""",
+    )
+    temp = tmp_path / "runner-temp"
+    temp.mkdir()
+    env = {
+        **job.env,
+        "PATH": f"{bin_dir}:{job.env['PATH']}",
+        "REPO": "a/b",
+        "RUNNER_TEMP": str(temp),
+        **extra,
+    }
+    run = subprocess.run(
+        ["bash", "-e", "-c", step], cwd=clone, env=env, capture_output=True, text=True, timeout=60
+    )
+    return run.returncode, run.stdout + run.stderr + job.calls.read_text()
+
+
+@pytest.mark.parametrize(("outcome", "merged"), [("silent", True), ("call", False)])
+def test_the_runner_logs_the_day_in_its_own_pull_request(
+    tmp_path: Path, outcome: str, merged: bool
+) -> None:
+    # given nothing logged yet
+    job = _job(tmp_path)
+
+    # when the runner's morning makes a row
+    code, log = _runner_morning(job, tmp_path, LIVE=_row(outcome=outcome))
+
+    # then its branch adds the row, merged when silent (its branch then deleted), else left open
+    branch = f"calls-claims-{_today()}"
+    assert code == 0, log
+    assert f"--head {branch}" in log
+    assert (f"--merge {branch}" in log) is merged
+    heads = _git(job.origin, "for-each-ref", "--format=%(refname:short)", "refs/heads").split()
+    assert (branch in heads) is not merged
+    if not merged:
+        text = _git(job.origin, "show", f"{branch}:data/calls.csv")
+        assert text == CALLS_HEADER + _row(outcome=outcome)
+
+
+def test_the_runner_s_failed_live_is_left_open_with_an_issue(tmp_path: Path) -> None:
+    # given nothing logged yet
+    job = _job(tmp_path)
+
+    # when the runner's live logs a silent row and fails
+    code, log = _runner_morning(job, tmp_path, LIVE=_row(), LIVE_EXIT="1")
+
+    # then the pull request stays open and the issue names the failure
+    assert code == 1
+    assert "--head calls-claims-" in log and "--merge calls-" not in log
+    assert f"--title The runner's morning failed on {_today()}" in log
+
+
+def test_the_runner_adds_nothing_the_laptop_already_logged(tmp_path: Path) -> None:
+    # given the laptop's row of the day on its own branch
+    job = _job(tmp_path)
+    _runner_logged(job, tmp_path, _row(), f"calls-laptop-{_today()}")
+
+    # when a late runner makes the same row
+    code, log = _runner_morning(job, tmp_path, LIVE=_row(at="14:20:00"))
+
+    # then it opens no pull request
+    assert code == 0, log
+    assert "pr create" not in log
 
 
 def test_the_runner_loads_but_does_not_grade_with_a_pull_request_open(tmp_path: Path) -> None:

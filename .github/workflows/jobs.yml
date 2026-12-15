@@ -1,7 +1,7 @@
 # The release-day job and the evening score on a runner (docs/steps/loop-off-the-laptop.md).
-# Step 2, the shadow run: beside the laptop, committing and opening nothing but the morning's two
-# issues of step 46 (docs/steps/loop-nets.md); the day's rows and the evening's files are uploaded
-# as the run's artifact. The store travels as an encrypted release
+# The morning leads (docs/steps/move-to-runner.md): the runner logs the day's calls in its own pull
+# request and the laptop checks it. The evening is still in shadow beside the laptop's, committing
+# nothing; the day's rows and the evening's files are uploaded as the run's artifact. The store travels as an encrypted release
 # asset (docs/decisions.md, 2026-11-14).
 name: Jobs
 
@@ -18,7 +18,7 @@ on:
 
 permissions:
   contents: write
-  # The fallback (step 21, amended 2026-11-30) opens and merges a calls pull request.
+  # The morning opens its calls pull request and merges one that is all silent.
   pull-requests: write
   # The morning's watches (docs/steps/loop-nets.md) list the runs and open their issues.
   actions: read
@@ -84,11 +84,58 @@ jobs:
           status=${PIPESTATUS[0]}
           git diff -U0 -- data/calls.csv | tee out/calls.diff
           cp data/calls.csv out/
-          exit "$status"
+          # The runner leads the morning (docs/steps/move-to-runner.md): the rows nobody logged
+          # yet go in its own pull request. One that is all silent claims nothing and is merged; a
+          # call, or a run that failed, waits for a person.
+          day=$(TZ=America/New_York date +%F)
+          failed() {
+            echo "$1"
+            gh issue create -R "$REPO" --title "The runner's morning failed on $day" --body "$1" ||
+              echo "the issue could not be opened"
+            exit 1
+          }
+          if grep -q '^+[0-9]' out/calls.diff; then
+            git fetch -q --prune origin '+refs/heads/main:refs/remotes/origin/main' \
+              '+refs/heads/calls-*:refs/remotes/origin/calls-*' || failed "git fetch"
+            theirs=()
+            for ref in origin/main $(git for-each-ref --format='%(refname:short)' \
+              "refs/remotes/origin/calls-*-$day"); do
+              git show "$ref:data/calls.csv" >"$RUNNER_TEMP/theirs-${#theirs[@]}.csv" ||
+                failed "reading data/calls.csv on $ref"
+              theirs+=("$RUNNER_TEMP/theirs-${#theirs[@]}.csv")
+            done
+            rows=$(uv run fortuneteller unlogged --rows "$day" out/calls.csv "${theirs[@]}") ||
+              failed "comparing the rows with main's"
+            if [ -n "$rows" ]; then
+              flows=$(cut -d, -f2 <<<"$rows" | sort -u | paste -sd-)
+              branch="calls-$flows-$day"
+              git checkout -q -f -B "$branch" origin/main &&
+                printf '%s\n' "$rows" >>data/calls.csv &&
+                git -c user.name="github-actions[bot]" \
+                  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                  commit -q -m "Log the live $flows call of $day" -- data/calls.csv &&
+                git push -q origin "$branch" &&
+                gh pr create -R "$REPO" --base main --head "$branch" \
+                  --title "Log the live $flows call of $day" \
+                  --body "Logged by the runner; graded by \`score\` after the closes." ||
+                failed "committing, pushing or opening the pull request for $branch"
+              if [ "$status" -eq 0 ] && [ "$(cut -d, -f6 <<<"$rows" | sort -u)" = silent ]; then
+                # GitHub may still be working out whether it can be merged.
+                merged=
+                for _ in 1 2 3; do
+                  if gh pr merge -R "$REPO" --merge "$branch"; then merged=1; break; fi
+                  sleep 20
+                done
+                [ -n "$merged" ] || failed "merging the pull request for $branch"
+                git push -q origin --delete "$branch" || echo "the branch $branch stays on GitHub"
+              fi
+            fi
+          fi
+          [ "$status" -eq 0 ] || failed "fortuneteller live exited $status"
 
-      # Step 46, the safety nets (docs/steps/loop-nets.md): the morning watches the laptop's
-      # morning and its own evening before, and opens an issue for what was missed; one that
-      # cannot be opened fails nothing. Run also when `live` failed, since the evening is checked
+      # Step 46, the safety nets (docs/steps/loop-nets.md): the morning watches its own
+      # evening before, and opens an issue if it was not started; one that cannot be opened
+      # fails nothing. Run also when `live` failed, since the evening is checked
       # every weekday.
       - name: The watches
         if: ${{ !cancelled() && steps.plan.outputs.step == 'live' }}
@@ -97,62 +144,6 @@ jobs:
           issue() {
             gh issue create -R "$REPO" --title "$1" --body "$2" || echo "could not open: $1"
           }
-          # The laptop's rows are due by 08:45 New York, in main or a calls-* branch; checked
-          # only when this run logged rows of its own to compare.
-          if grep -q '^+[0-9]' out/calls.diff 2>/dev/null; then
-            at=$(TZ=America/New_York date -d "08:45" +%s)
-            now=$(date +%s)
-            if [ "$now" -lt "$at" ]; then
-              echo "waiting $((at - now))s for 08:45 New York"
-              sleep $((at - now))
-            fi
-            git fetch -q --prune origin '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/calls-*:refs/remotes/origin/calls-*'
-            theirs=()
-            for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/main \
-              'refs/remotes/origin/calls-*'); do
-              file="$RUNNER_TEMP/theirs-${#theirs[@]}.csv"
-              git show "$ref:data/calls.csv" >"$file" || : >"$file"
-              echo "$ref: $(grep -c ",$day," "$file") rows of $day"
-              theirs+=("$file")
-            done
-            missing=$(uv run fortuneteller unlogged "$day" data/calls.csv "${theirs[@]}")
-            if [ -n "$missing" ]; then
-              echo "$missing"
-              # The fallback (docs/steps/loop-off-the-laptop.md, amended 2026-11-30): the rows the
-              # laptop lacks go to main in the runner's own pull request, with its logged_at; one
-              # that is all silent is merged, as the laptop merges its own, a call waits for a
-              # person. The laptop's job skips a day with this pull request open or merged.
-              printf '%s\n' "$missing" | sed -E "s/^$day ([^:]+): (.*)$/\1,\2/" >"$RUNNER_TEMP/keys"
-              grep '^+[0-9]' out/calls.diff | cut -c2- |
-                awk -F, 'NR == FNR { want[$0] = 1; next } ($2 "," $5) in want' \
-                  "$RUNNER_TEMP/keys" - >"$RUNNER_TEMP/rows.csv"
-              branch="calls-runner-$day"
-              fallback="no fallback pull request"
-              if [ -s "$RUNNER_TEMP/rows.csv" ] &&
-                git checkout -q -f -B "$branch" origin/main &&
-                cat "$RUNNER_TEMP/rows.csv" >>data/calls.csv &&
-                git -c user.name="github-actions[bot]" \
-                  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-                  commit -q -m "Log the runner's calls of $day" -- data/calls.csv &&
-                git push -q origin "$branch" &&
-                url=$(gh pr create -R "$REPO" --base main --head "$branch" \
-                  --title "Log the runner's calls of $day" \
-                  --body "The laptop had not logged these rows by 08:45 New York; logged by the runner at 08:30.")
-              then
-                fallback="fallback: $url"
-                if [ "$(cut -d, -f6 "$RUNNER_TEMP/rows.csv" | sort -u)" = silent ]; then
-                  gh pr merge -R "$REPO" --merge "$branch" &&
-                    fallback="$fallback, merged: every row silent" &&
-                    git push -q origin --delete "$branch"
-                else
-                  fallback="$fallback, open for review"
-                fi
-              fi
-              echo "$fallback"
-              issue "The laptop did not log $day's calls" "$(printf '%s\n%s' "$missing" "$fallback")"
-            fi
-          fi
           # The outside timer asks the evening every weekday; Monday checks Friday's.
           case $(TZ=America/New_York date +%u) in
             1) before=$(date -d "$day -3 days" +%F) ;;
