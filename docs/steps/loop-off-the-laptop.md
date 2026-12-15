@@ -284,6 +284,11 @@ their own steps.
   `score-DAY` to merge, or till 18:45 with none open, and holds on the laptop's own branches
   (`calls-`, `score-`, `scoreboard-`); an open triggers pull request no longer holds it, as on the
   laptop since #474.
+  *Amended 2026-12-15, by the owner
+  ([why](../decisions.md#2026-12-15-the-runner-loads-prices-while-a-pull-request-waits-by-the-owner)):*
+  when the wait ends with a pull request still open, the runner loads and uploads its store all the
+  same, and only the grading and the triggers wait. On 2026-12-04, 12-10 and 12-11 it had loaded
+  nothing. The loads still start after the wait, so an evening both grade is compared as before.
 - **The outside timer** (*amended 2026-11-17*): each cron-job.org job sends `POST
   https://api.github.com/repos/diykorey/fortuneteller/actions/workflows/jobs.yml/dispatches` with
   the headers `Authorization: Bearer` and the token, `Accept: application/vnd.github+json` and
