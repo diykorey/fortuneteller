@@ -7467,10 +7467,28 @@ def page_address(path: str) -> str:
 
 
 def _static_text(html: str) -> str:
-    from html import unescape
+    """The text a reader without scripts sees: every text node outside ``script`` and ``style``."""
+    from html.parser import HTMLParser
 
-    body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S)
-    return " ".join(unescape(re.sub(r"<[^>]+>", " ", body)).split())
+    class Text(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.skip = 0
+            self.parts: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            self.skip += tag in ("script", "style")
+
+        def handle_endtag(self, tag: str) -> None:
+            self.skip -= tag in ("script", "style") and self.skip > 0
+
+        def handle_data(self, data: str) -> None:
+            if not self.skip:
+                self.parts.append(data)
+
+    reader = Text()
+    reader.feed(html)
+    return " ".join(" ".join(reader.parts).split())
 
 
 def found_online(docs: Path) -> list[str]:
