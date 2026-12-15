@@ -61,6 +61,7 @@ case "$5" in
             > "$dir/docs/predicts/front-next.csv" ;;
     languages)
         [ -z "${LANGS_FAILS:-}" ] || exit 3
+        for a in "$@"; do [ "$prev" = --save ] && echo "$a" >> "$dir/../saved"; prev=$a; done
         if [ "$6" = --reviews ]; then
             echo '{}' > "$dir/docs/predicts/reviews.json"; exit 0
         fi
@@ -642,3 +643,17 @@ def test_with_no_front_proposed_the_languages_go_in_their_own_merged_pull_reques
     files = _git(job.job, "show", "--name-only", "--format=", f"langs-{day}").split()
     assert files == [f"docs/predicts/langs/{day}.json", "docs/predicts/reviews.json"]
     assert f"--merge langs-{day}" in log and "--head front-" not in log
+
+
+def test_the_draft_keeps_the_languages_calls_beside_its_log(tmp_path: Path) -> None:
+    # given the job's origin and stand-ins
+    job = _job(tmp_path)
+
+    # when the draft runs
+    log = _run(job, "draft")
+
+    # then both languages runs save their calls in one folder of the main checkout's logs
+    day = next(w for w in log.split() if w.startswith("guesses-")).removeprefix("guesses-")
+    saved = (job.job.parent / "saved").read_text().split()
+    folder = Path(job.env["FT_MAIN_CHECKOUT"]) / "data" / "logs" / f"languages-{day}"
+    assert saved == [str(folder), str(folder)] and folder.is_dir()
