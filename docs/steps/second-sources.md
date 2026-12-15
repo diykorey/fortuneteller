@@ -119,7 +119,7 @@ Written 2026-12-04, before any second source's close is compared.
 | --- | --- | --- |
 | 1 | The check | Tests in `tests/test_second_sources.py` on saved replies: each source's reply read into closes by day (Nasdaq's "63.64" and "12/02/2026", Kraken's UTC timestamps, Frankfurter's rates turned to the pair's way, e.g. `USDJPY` as yen per dollar and `EURUSD` as dollars per euro); a way flip counted as the rule says, a zero included. `fortuneteller second-sources` prints, for each of the 21 markets, the source, the days both have, the equal days, the median and largest gap, the moves and way flips, and the verdict; its output in Results against the expected outcome, and the hand check below done for `SPY / ES`, `XLE` and `BTC`. Each source asked once from the runner too (the GitHub machine in the US that runs the evening's loads; a source may answer it differently from the laptop), the replies' first lines in Results. |
 | 2 | The fallback | Tests: Yahoo made to fail for every ticker, `load-prices` keeps the stored rows, adds a passing market's later closes with its source, prints each failed market's stderr line as above, and exits 0; a close of today before its close moment, and one 25% from the day before, are not stored; a failed second source leaves the market as it was; the next load with Yahoo replaces the second source's rows. `docs/schema.md` gains the new `source` values. |
-| 3 | Live | The first evening after the merge, the runner's log of its loads (`loads.txt`, kept with each run) shows `load-prices` with Yahoo answering and every stored row's source Yahoo's or FRED's. Later, the first evening on which Yahoo fails for a market is added to Results with the rows it gained; that is a note, not part of this step's done-when. |
+| 3 | Live | The first evening after the merge, the runner's log of its loads (`loads.txt`, kept with each run) shows `load-prices` with Yahoo answering and every stored row's source Yahoo's or FRED's. *Amended 2026-12-15, at the reading:* the first evening, 2026-12-04, loaded nothing, as a calls pull request stayed open, so the first evening that loaded is read; and the log names only a market that fails, not each row's source, so the sources are read from the laptop's store. Later, the first evening on which Yahoo fails for a market is added to Results with the rows it gained; that is a note, not part of this step's done-when. |
 
 ## Results
 
@@ -134,7 +134,7 @@ tests/test_second_sources.py`, 5 passed (5).
   S&P 500's and the Nasdaq Composite's at the market's close, typically 16:00 New York (the series'
   notes); the VIX's notes name no hour. Nasdaq's column is "Close/Last", with no hour either.
   For these twelve the moment is taken as the market's official close, Yahoo's too, a reading
-  backed by their closes being equal on 459 to 481 days in about 480, not by a stated time; Kraken's daily candle starts at 00:00 UTC and its last
+  backed by their closes being equal on 471 to 481 days of 479 to 482 (*corrected 2026-12-15:* this read 459, `COMP`'s), not by a stated time; Kraken's daily candle starts at 00:00 UTC and its last
   one is still open, never final (its API page, which also caps a reply at 720 candles; the
   fallback must skip that last one); the ECB sets its rates at about 14:10 Frankfurt and
   publishes them at about 16:00 (its page), read through Frankfurter's `v1`.
@@ -213,6 +213,27 @@ its second source passed, gains that source's later closed days.** Every check i
   second source can still get the day's closing price, unless that source fails too, its day has
   not closed yet (bitcoin's and ether's close at midnight UTC) or its price jumps more than 25%;
   then they wait, as the other 22 do and all of them did before. Nothing has run live yet.
+
+**Step 3, read 2026-12-15: live, and not needed yet; Yahoo answered for every market it is asked
+for.** Everything is in [`second-sources-step3.txt`](second-sources-step3.txt), printed by
+`ss_live.py` from the runner's logs.
+
+- **The first evening that loaded, 2026-12-07** (run 47944966507): `load-prices` ran to its end and
+  named no market of the 38 as failed. By the code, each was then stored from Yahoo, or from FRED
+  where FRED is its own source; the log does not print it. The first evening after the merge, 2026-12-04, loaded nothing: the runner's
+  45 minutes ran out with `calls-nfp-2026-12-04` still not merged. The load that ran also asked
+  FRED from the runner with its key, which step 1 had only tried without one: a FRED failure stops
+  the load, and it ran to its end.
+- **The evenings since:** 2026-12-08, 12-09 and 12-14 loaded the same way, no market failed;
+  2026-12-10 and 12-11 loaded nothing, waiting for `calls-claims-cpi-2026-12-10`. So the runner
+  loaded on 4 of 7 evenings.
+- **The rows' sources:** in the laptop's store, loaded by the same code, all 290,281 rows of the 38
+  markets carry the market's own Yahoo ticker or FRED series, none a second source. The runner's
+  own store is kept encrypted and was not opened.
+- **Not a market:** each load names 28 of 252 companies Yahoo has no prices for (HTTP 404). They are
+  not among the 38 markets and have no second source.
+- **What it means in plain words:** the spare price source is in place and changed nothing on normal
+  evenings. It has not yet been used on a real failure; the first one is added here when it comes.
 
 ## How you know it is right
 
