@@ -4618,9 +4618,9 @@ def oil_headlines(headlines: str) -> str:
     return "\n".join(kept) or "(no oil headlines today)"
 
 
-def _eia_part(fetch: Callable[[], bytes]) -> str:
+def _eia_part(fetch: Callable[[str], bytes] | None) -> str:
     try:
-        now, before, year, rows = sources.parse_eia_table1(fetch())
+        now, before, year, rows = sources.eia_stocks(fetch)
     except sources.EiaError as exc:
         print(f"guess: oil: {exc}", file=sys.stderr)
         return NOT_TODAY
@@ -4667,7 +4667,7 @@ def oil_brief(
     forecasts: Sequence[Mapping[str, str]],
     data: Mapping[str, object],
     headlines: str,
-    fetch_eia: Callable[[], bytes] | None = None,
+    fetch_eia: Callable[[str], bytes] | None = None,
 ) -> str:
     """The oil brief: EIA's US stocks, the three markets' last closes before ``today``, our open
     tested forecasts on them and what follows an OPEC+ decision where it holds, and the day's
@@ -4675,8 +4675,7 @@ def oil_brief(
     mine = [r for r in forecasts if r.get("market") in OIL_MARKETS]
     return "\n\n".join(
         [
-            "US stocks (EIA's weekly report, table 1):\n"
-            + _eia_part(fetch_eia or sources.fetch_eia_table1),
+            "US stocks (EIA's weekly report, table 1):\n" + _eia_part(fetch_eia),
             "Prices:\n" + _prices_part(today, closes),
             "Our tested forecasts still open on these markets:\n"
             + (open_forecasts(mine) or "(none)"),

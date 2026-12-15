@@ -32,7 +32,13 @@ prompt `oil-1`; a card of one on the public page reads "Predicted by our AI oil 
     `Distillate Fuel Oil` (diesel and heating oil), each this week, last week and a year before,
     in millions of barrels, as EIA prints them. Checked 2026-12-03: the file answered, its latest
     week ending 2026-11-27. EIA publishes it on Wednesdays at 10:30 New York, before the evening's
-    draft at 14:00, so the brief never holds a figure published after it.
+    draft at 14:00, so the brief never holds a figure published after it. *Amended 2026-12-15:*
+    from 2026-12-09 `ir.eia.gov` answered 403 to every request, so the part read "(not available
+    today)"; the same three rows are now read as their weekly series from EIA's public history
+    pages (`www.eia.gov/dnav/pet/hist/LeafHandler.ashx`, series `WCESTUS1`, `WGTSTUS1` and
+    `WDISTUS1`, in thousands of barrels), the week before and the year before (52 weeks back,
+    as table 1 compares) taken from the same series. Checked 2026-12-15: the week to 2026-12-04,
+    and its week before equal to table 1's week to 2026-11-27 on all three rows.
   - *Prices:* Brent's, `UGA`'s (a fund that follows US petrol prices) and `XLE`'s (a fund of US
     energy companies) last 21 closes in the store, each before the evening's draft, and the three
     markets' base rates from `base_rate_table`.
@@ -162,7 +168,7 @@ in Today, in all nine languages. This step adds what was missing:
 
 ## Technical details
 
-- **Code:** `sources.py`: `fetch_eia_table1()`, `parse_eia_table1(text)`. `__main__.py`:
+- **Code:** `sources.py`: `fetch_eia_series(series)`, `parse_eia_series(page)`, `eia_stocks()` (until 2026-12-15 `fetch_eia_table1()`, `parse_eia_table1(text)`). `__main__.py`:
   `oil_brief(...)`, `oil_prompt(...)`, the third entry of `_guess`'s guessers, the markets cut.
   `oil_prompt.txt`, its first line `version: 1`. The page's card: the signature by guesser.
 - **Docs:** this spec, status, the changelog, roadmap row 76, the decision, the glossary (*oil
