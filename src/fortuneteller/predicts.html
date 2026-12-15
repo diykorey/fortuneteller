@@ -679,7 +679,9 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
   let kept = null;
   try { kept = localStorage.getItem('lang'); } catch (e) { kept = null; }
   const asked = new URLSearchParams(location.search).get('lang');
-  LANG = pickLanguage(asked, kept, navigator.languages);
+  // Step 103: a language's own address (predicts/<code>/) decides, before any other choice.
+  const fixed = document.documentElement.dataset.lang;
+  LANG = fixed || pickLanguage(asked, kept, navigator.languages);
   if (asked) { try { localStorage.setItem('lang', LANG); } catch (e) { /* kept for this visit only */ } }
   document.documentElement.lang = LANG;
   document.title = say('page.title');
@@ -701,8 +703,9 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
   langs.replaceChildren(...LANGS.map((code) => {
     const a = document.createElement('a');
     a.textContent = (globalThis.CATALOGS[code] || {})['lang.name'] || code;
-    a.href = '?lang=' + code + location.hash;
+    a.href = (code === 'en' ? './' : code + '/') + location.hash;
     a.lang = code;
+    a.addEventListener('click', () => { try { localStorage.setItem('lang', code); } catch (e) { /* this visit only */ } });
     if (code === LANG) a.setAttribute('aria-current', 'true');
     return a;
   }));
@@ -1027,7 +1030,7 @@ const build = (p, tag) => {
   let front = [];
   const go = () => {
     const want = state.region + '-' + state.tab;
-    if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
+    if (location.hash.slice(1) !== want) history.replaceState(null, '', location.pathname + location.search + '#' + want);
     draw(front);
   };
   document.addEventListener('click', (e) => {
