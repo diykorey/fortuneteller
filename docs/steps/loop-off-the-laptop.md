@@ -244,6 +244,27 @@ claims on 2026-12-03 and the jobs report on 2026-12-04, the bars and the date un
 `trigger-log.csv` equal byte for byte (`cmp` of the run's artifact `score-46537167432` against
 the job tree's `data/`).
 
+**Claims 2026-12-03 and the jobs report 2026-12-04: both days pass, so the shadow passes.** Read on
+2026-12-15, before the 2026-12-18 date. Everything is in
+[the evidence](loop-off-the-laptop-step2.txt), printed by its `shadow.sh`.
+
+| Day | On time | The same rows | The same evening |
+| --- | --- | --- | --- |
+| 2026-12-03, claims | Yes: run 47106237732, `logged_at` 13:30:17 UTC, 17 seconds after the release | Yes: 6 and 6, equal but for `logged_at` | Yes: run 47227906692 against dcd1392, `score.txt` and `trigger-log.csv` byte for byte |
+| 2026-12-04, jobs report | Yes: run 47334823395, 13:30:13 UTC, 13 seconds after | Yes: 6 and 6, equal but for `logged_at` | Yes, on the next evening both ran, 2026-12-07: run 47944966507 against 74e30f4, both files byte for byte |
+
+- **2026-12-04's evening** was not graded by either: both waited on `calls-nfp-2026-12-04`, so by
+  the rule the next evening both ran is compared. The laptop alone ran on Saturday 2026-12-05.
+- **The files are the runner's own:** neither evening's checkout held the laptop's commit it is
+  compared with. On 2026-12-07 the trigger log did not change on either side, so that day's
+  equality there says little; on 2026-12-03 it did.
+- **Not counted, the same result:** CPI and claims on 2026-12-10, 21 and 21 rows, equal but for
+  `logged_at`. Its evening is not compared here.
+- **What it means in plain words:** on two release days in a row, GitHub's machine logged the same
+  calls as the laptop within seconds of the news, and graded them the same to the last character.
+  The expected outcome's "were Nasdaq to answer, the shadow would pass" holds on the third try,
+  after two fails that each led to a fix. Step 3, moving the jobs, can start.
+
 ## How you know it is right
 
 *The store's three checks amended 2026-11-14 with the store's carrying above.*
