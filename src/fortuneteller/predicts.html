@@ -950,9 +950,11 @@ const build = (p, tag) => {
   // by market (every day's file loaded when the view opens).
   const loaded = {};
   const getJson = (url, none) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : none)).catch(() => none);
-  // Step 96, row 4a: each row with its record from langs/<day>.json, where the day has one.
+  // Step 96, row 4a: each row with its record from langs/<day>.json, where the day has one. The
+  // file is asked for even when the page's list lacks the day: the evening's front-page pull
+  // request brings the newest day's file after the page is written (step 103 found it).
   const loadDay = (d) => loaded[d] || (loaded[d] = Promise.all([getJson('days/' + d + '.json', []),
-    (data.langs || []).includes(d) ? getJson('langs/' + d + '.json', {}) : Promise.resolve({})])
+    LANG === 'en' && !(data.langs || []).includes(d) ? Promise.resolve({}) : getJson('langs/' + d + '.json', {})])
     .then(([rows, langs]) => rows.map((r) => Object.assign({ stated: d, langs: langs[guessKey(r)] || null }, r))));
   const entry = (r) => {
     const li = el('li', null, 'entry');

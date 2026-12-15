@@ -1128,6 +1128,50 @@ def test_each_language_fits_the_width_and_shows_its_own_words(
     assert tab is not None and html.unescape(tab.group(1)) == words["tab.today"]
 
 
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+def test_a_days_translations_are_read_when_the_page_was_written_before_its_file(
+    tmp_path: Path,
+) -> None:
+    # given step 87's day of picks and guesses, its langs/ files written, but the page's list of
+    # them empty, as when the evening's front-page pull request brings the newest day's file
+    stated, front, ledger = _today_fixture()
+    days = _width_langs(tmp_path, ledger, front)
+    probe = (
+        "const read = document.createElement('pre'); read.id = 'read';"
+        " read.dataset.read = performance.getEntriesByType('resource')"
+        ".map((e) => e.name.split('/').slice(-2).join('/')).join(' ');"
+        " document.body.append(read);"
+    )
+
+    # when Chrome renders it in German, and in English
+    german = _render(
+        tmp_path,
+        1280,
+        stated,
+        front,
+        ledger=ledger,
+        query="?lang=de",
+        extra={"langs": []},
+        script=probe,
+    )
+    english = _render(
+        tmp_path,
+        1280,
+        stated,
+        front,
+        ledger=ledger,
+        query="?lang=en",
+        extra={"langs": []},
+        script=probe,
+    )
+
+    # then German reads the shown day's file though the list lacks it, and English reads none
+    read_de = re.search(r'data-read="([^"]*)"', german)
+    read_en = re.search(r'data-read="([^"]*)"', english)
+    assert read_de and f"langs/{days[-1]}.json" in read_de.group(1).split()
+    assert read_en and not any(r.startswith("langs/") for r in read_en.group(1).split())
+
+
 # Step 97 (docs/steps/page-restyle.md): the page set for reading.
 AUDIT = Path(__file__).parent / "page_audit.js"
 UMAMI = re.compile(r'<script defer src="https://cloud\.umami\.is.*?</script>', re.S)
