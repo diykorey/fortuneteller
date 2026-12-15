@@ -93,8 +93,9 @@ blocks no area.
   published; dark forced by the page's own dark rules: 375 of 375 px at 390 and 1265 of 1265 at
   1280, light and dark; 7 full cards (the 2 tested forecasts and the day's 5), "*Earlier guesses,
   still open (6)*" folded below, each of the 13 cards once, and no element cut off (0 in each).
-- **What it means in plain words:** once this is merged, each draft puts the day's five
-  highest-ranked guesses on the page, in five kinds of market where it can; the older ones still
+- **What it means in plain words:** once this is merged, each draft puts five of the
+  day's guesses on the page, the highest-ranked of each kind of market, in five kinds where it can
+  (*corrected 2026-12-15:* this read "the day's five highest-ranked guesses"); the older ones still
   open fold below, a tap away. Step 2 reads the first real draft.
 
 **Step 2, read 2026-12-15: the first two drafts each put five new guesses on the page, in every
@@ -116,18 +117,21 @@ both are read (`five_first.py`). It was due then and is read late; the drafts ar
 | 2026-12-03 | `BTC` | crypto | down | low | 2027-06-30 | news |
 | 2026-12-03 | `UST2Y / ZT` | interest rates and inflation | down | medium | 2027-09-30 | news |
 
-- **Against the expected outcome:** five new rows, as expected; pools of 12 and 9 guesses, each in
-  four areas, the fewest expected; the new rows in all four. The fifth is the next guess in order.
+- **The expected outcome held, on both days:** five new rows; pools of 12 and 9 guesses, each in
+  four areas, the fewest expected; the new rows in all four. The fifth is the next guess in order. The areas are
+  the code's (`AREAS`), which files `ITB`, US homebuilders' shares, under stocks; the glossary's list
+  names the areas, not each market's. Were `ITB` under homes, 2026-12-02's pool would span five areas
+  and the rule would pick the same five rows, one in each.
 - **The pick, made again apart from the code's:** the day's news guesses ranked by confidence,
   then last day, the first of each area, then the next in order: the same five rows on both days.
-  No tag was counted as promoted; had one changed the pick, the rows would differ. No row was
-  already on the page, and each market's area is the glossary's, read by eye.
+  This ranking leaves promoted tags out, so it shows only that none changed the pick. No row was
+  already on the page.
 - **The page** (`five_page.py`, each page as its front pull request merged, rendered in Chrome
-  with its clock at 19:00 New York of the evening): the day's five as full cards beside the 2 tested
+  with its clock at 19:00 New York of the evening, not the live page, see the amendment below): the day's five as full cards beside the 2 tested
   forecasts, and "*Earlier guesses, still open*" folded shut with the other 6, then 11, open rows;
   no guess in both.
-- **What it means in plain words:** the rule works as written: a reader got five new guesses each
-  day. Both days' news reached only four kinds of market, so two of the five shared one.
+- **What it means in plain words:** the rule works as written: the page of each evening holds five new
+  guesses. Both days' news reached only four kinds of market, so two of the five shared one.
 
 ## How you know it is right
 
@@ -138,7 +142,9 @@ both are read (`five_first.py`). It was due then and is read late; the drafts ar
   glossary's list of areas by eye, not only through `AREAS`.
 - **The page:** the published page, read after the first draft merges: the full cards are the
   newest day's guesses on `front.csv`, the folded list holds every other open row of `front.csv`
-  (a withdrawn one included, as it is still shown), and no card is in both.
+  (a withdrawn one included, as it is still shown), and no card is in both. *Amended 2026-12-15, at
+  the reading:* the live page has been rebuilt since, so each evening's page is rendered from its
+  merge's commit, with the clock set to that evening.
 
 ## Technical details
 
