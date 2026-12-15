@@ -204,6 +204,7 @@ jobs:
           fi
           uv run fortuneteller triggers | tee out/triggers.txt
           cp data/trigger-log.csv out/
+          echo "graded=1" >>"$GITHUB_OUTPUT"
 
       - name: The store, encrypted and uploaded
         if: steps.score.outputs.loaded == '1'
@@ -214,6 +215,38 @@ jobs:
             gpg --batch --yes --symmetric --cipher-algo AES256 --compress-algo none \
               --passphrase-file <(printf '%s' "$FT_STORE_KEY") -o "$RUNNER_TEMP/store.tar.gpg"
           gh release upload store -R "$REPO" "$RUNNER_TEMP/store.tar.gpg" --clobber
+
+      # The page in shadow (docs/steps/move-to-runner.md, step 3): written on the files the laptop
+      # wrote its own from, the commit before its page's, and compared with it; commits nothing,
+      # and runs once the store is uploaded, so nothing it does can fail or change the evening.
+      - name: The page in shadow
+        if: steps.score.outputs.graded == '1'
+        continue-on-error: true
+        timeout-minutes: 75
+        env:
+          FT_FRED_API_KEY: ${{ secrets.FT_FRED_API_KEY }}
+        run: |
+          day=$(TZ=America/New_York date +%F)
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+          laptop=$(git log --no-merges -1 --format=%H --grep="^Score the calls on $day\$" \
+            --grep="^Write the page on $day\$" --remotes=origin)
+          if [ -z "$laptop" ]; then
+            echo "page: the laptop wrote none on $day; nothing compared" | tee out/page.txt
+            exit 0
+          fi
+          git checkout -q -f --detach "$laptop^"
+          git checkout -q "$laptop" -- data
+          FT_CALLS_PATH=data/calls.csv uv run fortuneteller scoreboard 2>&1 | tee out/scoreboard.txt
+          [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1
+          git add -A docs/scoreboard docs/predicts
+          git diff --cached "$laptop" -- docs/scoreboard docs/predicts >out/page.diff
+          {
+            echo "page: against the laptop's $(git log -1 --format='%h %cI %s' "$laptop")"
+            echo "files compared: $(git ls-files docs/scoreboard docs/predicts | wc -l)"
+            echo "files the laptop's commit changed: $(git diff --name-only "$laptop^" "$laptop" -- docs/scoreboard docs/predicts | wc -l)"
+            echo "files that differ: $(git diff --cached --name-only "$laptop" -- docs/scoreboard docs/predicts | wc -l)"
+            git diff --cached --stat "$laptop" -- docs/scoreboard docs/predicts
+          } | tee out/page.txt
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.plan.outputs.step != ''
