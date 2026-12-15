@@ -173,7 +173,7 @@ docs/predicts/our-guesses.csv docs/steps/oil-expert-step1.txt .`). The step was 
   available today)", as a failed part should. The draft log names an `HTTPError`; on 2026-12-15
   `ir.eia.gov` answered 403 to any user agent while `www.eia.gov` answered. Since then the oil
   guesser has had no US stocks in its brief. Fixed apart, by reading the same three series from
-  `www.eia.gov`.
+  `www.eia.gov` (the amendment of 2026-12-15 in *The way to reach it*).
 - **Prices' part:** 315 closes (21 for each of the three markets, on five evenings), each
   before its evening and each equal to the store's close for that day. The brief was behind on
   three evenings: 2026-12-04's lacked 2026-12-03's close, 2026-12-05's (a Saturday) lacked
