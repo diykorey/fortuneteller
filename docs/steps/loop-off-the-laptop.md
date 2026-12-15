@@ -70,7 +70,8 @@ logged within 15 minutes, none missed.
   calendar (a consensus, which a flow whose rule predicts from Nasdaq needs). A source that
   refuses the runner is the result; it is written here and in [Decisions](../decisions.md).
 - **The shadow run.** On two release days the workflow runs beside the laptop. It commits nothing
-  and opens nothing: it uploads its `data/calls.csv` rows of the day as the run's artifact. The
+  and opens nothing (*amended 2026-11-23 and 2026-11-30, below:* but two issues and the fallback's
+  pull request): it uploads its `data/calls.csv` rows of the day as the run's artifact. The
   evening shadow scores `main`'s `data/calls.csv`, the laptop's merged rows, from its own store:
   it tests the runner's loading and grading, while the morning's rows are tested by the second
   bar. An evening the laptop's job waits (a pull request still open) is compared on the next
@@ -243,6 +244,31 @@ claims on 2026-12-03 and the jobs report on 2026-12-04, the bars and the date un
 (23:30 to 23:50 UTC) and the laptop's (01:00 to 01:38 EET) wrote `score.txt` and
 `trigger-log.csv` equal byte for byte (`cmp` of the run's artifact `score-46537167432` against
 the job tree's `data/`).
+
+**Claims 2026-12-03 and the jobs report 2026-12-04: both days pass, so the shadow passes.** Read on
+2026-12-15, before the 2026-12-18 date. Everything is in
+[the evidence](loop-off-the-laptop-step2.txt), printed by its `shadow.sh`. Both releases came at
+08:30 New York, 13:30 UTC; the seconds after it are read off `logged_at`.
+
+| Day | On time | The same rows | The same evening |
+| --- | --- | --- | --- |
+| 2026-12-03, claims | Yes: run 47106237732, `logged_at` 13:30:17 UTC, 17 seconds after the release | Yes: 6 and 6, equal but for `logged_at` | Yes: run 47227906692 against dcd1392, `score.txt` and `trigger-log.csv` byte for byte |
+| 2026-12-04, jobs report | Yes: run 47334823395, 13:30:13 UTC, 13 seconds after | Yes: 6 and 6, equal but for `logged_at` | Yes, on the next evening both ran, 2026-12-07: run 47944966507 against 74e30f4, both files byte for byte |
+
+- **2026-12-04's evening** was not graded by either: both waited on `calls-nfp-2026-12-04` (the
+  runner's run 47447235749 says so in its log; the laptop has no score commit of that day), so by
+  the rule the next evening both ran is compared. The laptop alone ran on Saturday 2026-12-05
+  (f1507a3).
+- **The files are the runner's own:** neither evening's checkout held the laptop's commit it is
+  compared with. On 2026-12-07 the laptop's commit left the trigger log unchanged and the
+  runner's equals it, so that day's equality there says little; on 2026-12-03 it changed.
+- **Not counted, the same result:** CPI and claims on 2026-12-10, 21 and 21 rows, equal but for
+  `logged_at`. Its evening is not compared here.
+- **What it means in plain words:** on two release days in a row, GitHub's machine logged the same
+  calls as the laptop within seconds of the news, and its evening files were the laptop's to the last
+  character. The expected outcome's "were Nasdaq to answer, the shadow would pass" stays **wrong**, as
+  judged on 2026-11-17: the shadow failed twice, and passes only with the outside timer and the
+  runner's store made the laptop's. By the steps' table, step 3 can start.
 
 ## How you know it is right
 

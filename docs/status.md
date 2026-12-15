@@ -382,8 +382,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   and PCE 2026-11-25 failed *the same evening*: on time with the same rows, but one line of
   `score.txt` differs, the two stores holding different Nasdaq consensus for old claims weeks.
   By the owner, the runner's store was made the laptop's, and the shadow runs again. The runner's evening
-  now waits for the laptop's score pull request. Two counting days are owed by 2026-12-18:
-  claims 2026-12-03 and the jobs report 2026-12-04 are next.
+  now waits for the laptop's score pull request. Step 2 done 2026-12-15: claims 2026-12-03 and the
+  jobs report 2026-12-04 pass all three bars, so the shadow passes. Next: step 3, what moves to the
+  runner, the owner's choice; the gate's four weeks must start by 2027-01-03.
   By the owner, the runner now logs a day the laptop misses, in its own pull request.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
