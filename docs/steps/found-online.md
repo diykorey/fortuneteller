@@ -150,6 +150,21 @@ That is 88 + 8 + 45 + 4 = 145 failing, of 88 + 11 + 90 + 9 = 198. The stats page
 description and `<h1>` are taken to be their catalog strings already; step 1's audit shows
 whether they are.
 
+*Amended 2026-12-15, before any code:* three points the build found, none moving a bar.
+- **Check 10's guesses are the page's own day.** The evening writes the page minutes before it
+  publishes that day's front-page pull request, so a page always lists the day before the newest
+  in `front.csv`. Each predicts page records the day it was built from (`data-front-day` on its
+  list). Check 10 reads `front.csv`'s rows of that day. A front-page pull request, which changes
+  `front.csv` but not the page, then passes as before. The evening job's order is not changed.
+- **The guesses' list** is `#predictions`, the list the script fills. Each item holds the
+  statement and reasoning in the page's language (`langs/<day>.json`'s `front` texts), or in
+  English where a language has none. The script replaces it as now.
+- **The eight copies** carry `<base href="../">`, so `front.csv`, `langs/`, `days/`, `stats/`,
+  the fonts and the icon resolve as they do from `predicts/`. The script reads the page's
+  language from `data-lang` on `<html>` before `?lang=`, the kept choice and the browser. A
+  chip's link is `<code>/`, or `./` for English, and a click on one keeps that language. The
+  address's `#` part is kept on the page's own address, not the base's.
+
 ## The steps
 
 | # | Step | Done when |
