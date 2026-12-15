@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 77: second price sources** ([the spec](steps/second-sources.md)), done 2026-12-15. 16 of 21
+markets have a checked second source; on the four evenings the runner has loaded since, Yahoo
+answered for all 38 markets. The first real failure is recorded when it happens.
+
 **Step 70: five new guesses a day** ([the spec](steps/five-a-day.md)), done 2026-12-15. The first
 two drafts, 2026-12-02's and 2026-12-03's, each put five new guesses on the page, in all four areas
 their news reached, the earlier ones folded below.
@@ -276,11 +280,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   announcements since 2019 the rule is right 22 times (*always up* 15, chance 0.000078). Step 2
   done: the cap on the page's UK part. Next: step 3, the first live guess, due between
   2027-02-16 and 2027-02-22 by `fortuneteller ofgem --next 2027-02-23`.
-- **Step 77: second price sources** ([the spec](steps/second-sources.md)): a second free
-  source for 21 of the 38 markets, checked against Yahoo's closes, filling the days Yahoo fails.
-  Chosen 2026-12-04 by the owner. Step 1 done: FRED's three, Nasdaq's eleven and Kraken's two
-  pass, at most 8 way flips in 5,068 release moves; Frankfurter's five fail. Step 2 done: the
-  fallback. Next: step 3, the first evening live.
 - **Step 76: the oil expert** ([the spec](steps/oil-expert.md)): a third evening guesser for oil,
   handed an oil brief, graded apart; signed on the page as the AI oil expert. Chosen 2026-12-03
   by the owner. Spec merged (#554). Step 1 done: built, the brief read right on the day's data;
