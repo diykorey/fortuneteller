@@ -6,7 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
-| 2026-12-15 | The runner's evening loads its store even while a calls pull request waits to be merged; only the grading waits, by the owner | [#PR](https://github.com/diykorey/fortuneteller/pull/PR) |
+| 2026-12-15 | The runner's evening loads its store even while a calls pull request waits to be merged; only the grading waits, by the owner | [#697](https://github.com/diykorey/fortuneteller/pull/697) |
 | 2026-12-15 | Step 77 done: the second price sources live; on the four evenings the runner loaded since, Yahoo answered for all 38 markets, so none was needed | [#696](https://github.com/diykorey/fortuneteller/pull/696) |
 | 2026-12-15 | Step 70 done: the first two drafts of five new guesses a day read: five new each day, in all four areas the day's news reached, the page showing them as cards and the rest folded | [#695](https://github.com/diykorey/fortuneteller/pull/695) |
 | 2026-12-15 | Step 76: the oil brief's US stocks read from EIA's weekly series pages, as `ir.eia.gov`'s table 1 has answered 403 since 2026-12-09; the same three rows, checked equal to table 1 on the week to 2026-11-27 | [#694](https://github.com/diykorey/fortuneteller/pull/694) |
