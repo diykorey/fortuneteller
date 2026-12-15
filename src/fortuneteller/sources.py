@@ -1458,14 +1458,21 @@ def parse_eurostat_months(
     return out
 
 
-# Step 76 (docs/steps/oil-expert.md): EIA's Weekly Petroleum Status Report, table 1, the US
-# stocks of crude oil and its products, free and without an account.
-EIA_TABLE1_URL = "https://ir.eia.gov/wpsr/table1.csv"
-EIA_ROWS = ("Commercial (Excluding SPR)", "Total Motor Gasoline", "Distillate Fuel Oil")
+# Step 76 (docs/steps/oil-expert.md): the US stocks of EIA's Weekly Petroleum Status Report, its
+# table 1's three rows, read as each row's weekly series from EIA's public history pages, free and
+# without an account (amended 2026-12-15: the table's own CSV at ir.eia.gov answers 403).
+EIA_SERIES_URL = "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s={series}&f=W"
+EIA_ROWS = {
+    "Commercial (Excluding SPR)": "WCESTUS1",
+    "Total Motor Gasoline": "WGTSTUS1",
+    "Distillate Fuel Oil": "WDISTUS1",
+}
+_EIA_MONTH = re.compile(r"<td class='B6'>(?:&nbsp;)*(\d{4})-\w{3}</td>(.*?)</tr>", re.S)
+_EIA_WEEK = re.compile(r"<td class='B5'>(\d\d)/(\d\d)&nbsp;</td>\s*<td class='B3'>([\d,]+)")
 
 
 class EiaError(RuntimeError):
-    """EIA did not answer, or answered with a table not its table 1."""
+    """EIA did not answer, or answered with a page not a weekly series."""
 
 
 @dataclass(frozen=True)
@@ -1478,40 +1485,48 @@ class EiaStocks:
     year_before: float
 
 
-def fetch_eia_table1(timeout: float = 60.0) -> bytes:
-    """EIA's weekly table 1 as its CSV reply."""
-    request = urllib.request.Request(EIA_TABLE1_URL, headers={"User-Agent": "fortuneteller"})
+def fetch_eia_series(series: str, timeout: float = 60.0) -> bytes:
+    """One weekly series' history page from EIA."""
+    url = EIA_SERIES_URL.format(series=series)
+    request = urllib.request.Request(url, headers={"User-Agent": "fortuneteller"})
     try:
         return _ask(request, timeout, "EIA")
     except NETWORK_FAILURE as exc:
         raise EiaError(f"EIA: {type(exc).__name__}") from None
 
 
-def _eia_day(text: str) -> date:
-    month, day, year = (int(p) for p in text.split("/"))
-    return date(2000 + year, month, day)
+def parse_eia_series(payload: bytes) -> dict[date, float]:
+    """A weekly series' history page as each week's end and its value, in millions of barrels
+    (the page gives thousands); a page with no weeks raises ``EiaError``."""
+    text = payload.decode("utf-8", errors="replace")
+    weeks = {
+        date(int(year), int(month), int(day)): int(value.replace(",", "")) / 1000
+        for year, row in _EIA_MONTH.findall(text)
+        for month, day, value in _EIA_WEEK.findall(row)
+    }
+    if not weeks:
+        raise EiaError("EIA: not a weekly series")
+    return weeks
 
 
-def parse_eia_table1(payload: bytes) -> tuple[date, date, date, list[EiaStocks]]:
-    """The week's end, the week before's and the year before's, and the ``EIA_ROWS`` of the
-    table's first part, in that order; a row missing raises ``EiaError``."""
-    rows = list(csv.reader(io.StringIO(payload.decode("cp1252", errors="replace"))))
-    try:
-        head = rows[0]
-        if head[0] != "STUB_1":
-            raise ValueError
-        now, before, year = _eia_day(head[1]), _eia_day(head[2]), _eia_day(head[5])
-        first = rows[1 : next(i for i, r in enumerate(rows) if i and r and r[0] == "STUB_1")]
-    except (IndexError, ValueError, StopIteration):
-        raise EiaError("EIA: not its table 1") from None
-    found = {r[0].strip(): r for r in first if r}
+def eia_stocks(
+    fetch: Callable[[str], bytes] | None = None,
+) -> tuple[date, date, date, list[EiaStocks]]:
+    """The latest week's end, the week before's and the same week a year before (52 weeks back,
+    as table 1 compares), and ``EIA_ROWS`` in that order; series that end on different weeks, or
+    lack one of the three, raise ``EiaError``."""
+    read = fetch or fetch_eia_series
+    series = {name: parse_eia_series(read(code)) for name, code in EIA_ROWS.items()}
+    now = max(next(iter(series.values())))
+    before, year = now - timedelta(days=7), now - timedelta(days=364)
     out = []
-    for name in EIA_ROWS:
+    for name, weeks in series.items():
+        if max(weeks) != now:
+            raise EiaError(f"EIA: {name!r} ends on {max(weeks)}, not {now}")
         try:
-            r = found[name]
-            out.append(EiaStocks(name, float(r[1]), float(r[2]), float(r[5])))
-        except (KeyError, IndexError, ValueError):
-            raise EiaError(f"EIA: no row {name!r}") from None
+            out.append(EiaStocks(name, weeks[now], weeks[before], weeks[year]))
+        except KeyError as exc:
+            raise EiaError(f"EIA: {name!r} has no week to {exc.args[0]}") from None
     return now, before, year, out
 
 
