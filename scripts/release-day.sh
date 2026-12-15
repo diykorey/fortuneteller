@@ -352,11 +352,15 @@ if [ "$step" = draft ]; then
     # The day's guesses in nine languages, their front pairs the proposal's (step 96, row 4b); a run
     # that fails is reported and the front page's proposal opens without its file.
     langs=docs/predicts/langs
-    uv run --directory "$job_tree" fortuneteller languages --day "$day" ||
+    # Every prompt and answer kept beside the log, so an evening's rewrite rounds can be counted
+    # (step 96, the confidence evening's follow-up).
+    saved="$main_checkout/data/logs/languages-$day"
+    mkdir -p "$saved"
+    uv run --directory "$job_tree" fortuneteller languages --day "$day" --save "$saved" ||
         { notice "fortuneteller languages exited $?"; git -C "$job_tree" checkout -q -- "$langs" 2>/dev/null; langs=; }
     # The reviews written at grading, in nine languages, with the day's file (row 4d).
     reviews=docs/predicts/reviews.json
-    if uv run --directory "$job_tree" fortuneteller languages --reviews; then
+    if uv run --directory "$job_tree" fortuneteller languages --reviews --save "$saved"; then
         [ ! -e "$job_tree/$reviews" ] || langs="${langs:+$langs }$reviews"
     else
         notice "fortuneteller languages --reviews exited $?"
