@@ -194,15 +194,17 @@ jobs:
             echo "score: ${waiting:-no score-$day yet} at $(TZ=America/New_York date +%H:%M) New York"
             sleep 60
           done
-          if [ "${merged:-0}" = 0 ] && [ -n "$waiting" ]; then
-            echo "score: waiting for $waiting to be merged" | tee out/score.txt
-            exit 0
-          fi
           for command in load-releases load-prices load-surprises; do
             uv run fortuneteller "$command" 2>&1 | tee -a out/loads.txt
             [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1
           done
           echo "loaded=1" >>"$GITHUB_OUTPUT"
+          # A pull request still open holds only the grading; the store is loaded all the same.
+          if [ "${merged:-0}" = 0 ] && [ -n "$waiting" ]; then
+            echo "score: waiting for $waiting to be merged; the store loaded, nothing graded" |
+              tee out/score.txt
+            exit 0
+          fi
           FT_CALLS_PATH=data/calls.csv uv run fortuneteller score >data/score.txt
           cp data/score.txt out/
           if grep -q '^pending: ' data/score.txt; then
