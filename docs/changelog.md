@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-16 | Step 58 done: the notifications work, by the owner, and the evening merged nine proposals left open since 2026-12-02; the page shows them after 18:30, not by it | [#709](https://github.com/diykorey/fortuneteller/pull/709) |
 | 2026-12-15 | Step 21, step 3: the morning call moves to the runner: it logs the day's calls in its own pull request; the laptop compares at 08:45 New York, adds what is missing and opens an issue on a row that differs | [#703](https://github.com/diykorey/fortuneteller/pull/703) |
 | 2026-12-15 | Step 21, step 2: the runner's shadow of the laptop passes; on claims 2026-12-03 and the jobs report 2026-12-04 the same calls within seconds of the release and the same evening files byte for byte | [#699](https://github.com/diykorey/fortuneteller/pull/699) |
 | 2026-12-15 | The runner's evening loads its store even while a calls pull request waits to be merged; only the grading waits, by the owner | [#697](https://github.com/diykorey/fortuneteller/pull/697) |
