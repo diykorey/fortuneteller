@@ -143,3 +143,8 @@ scale off by more than 0.1 point: 0
 # Under the speed bar's 3, so the window runs to 2027-01-31 (the spec's amendment of 2026-11-20).
 # The asks: the laptop's crontab, every 30 minutes from 16:00 New York for six hours (23:00 to
 # 04:30 Kyiv), the ticker alone, replies under data/cache/earnings/yahoo/ASKED/.
+
+# Step 2, report 1 of at least 3: Salesforce, 2026-12-02, its 8-K accepted 21:06:37 UTC (16:06 New York).
+#   Yahoo asked 13 times, 21:00 to 03:00 UTC, all answered. The quarter ending 2026-10-31 first in the
+#   reply of 01:00 UTC (EPS 4.14); the reply of 00:30 still ended at 2026-07-31.
+#   Delay: 3 h 54 min (the ask before it, 3 h 24 min). The bar is a median of at most 2 hours.
