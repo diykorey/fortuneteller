@@ -1,5 +1,5 @@
 {
- "written": "2026-12-15",
+ "written": "2026-12-16",
  "data_until": "2026-12-15",
  "markets": [
   "SPY / ES",
@@ -26826,69 +26826,6 @@
  "handles": [],
  "ahead": [
   {
-   "day": "2026-12-16",
-   "time": "08:30",
-   "event": "retail",
-   "label": "RET",
-   "measure": "retail_sales",
-   "consensus": 0.0,
-   "consensus_from": "Nasdaq",
-   "below": -0.3,
-   "above": 0.3,
-   "step": "0.3pp",
-   "shared": [],
-   "links": {
-    "UST10Y / ZN": {
-     "above": "up",
-     "below": "down",
-     "right": 49,
-     "predictions": 72,
-     "always_right": 32,
-     "verdict": "holds"
-    },
-    "DXY": {
-     "above": null,
-     "below": null,
-     "right": 1,
-     "predictions": 2,
-     "always_right": 1,
-     "verdict": "too few"
-    },
-    "EURUSD": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "UST5Y / ZF": {
-     "above": "up",
-     "below": "down",
-     "right": 49,
-     "predictions": 74,
-     "always_right": 33,
-     "verdict": "holds"
-    },
-    "XLU": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "UST2Y / ZT": {
-     "above": null,
-     "below": null,
-     "right": 13,
-     "predictions": 28,
-     "always_right": 6,
-     "verdict": "too few"
-    }
-   }
-  },
-  {
    "day": "2026-12-17",
    "time": "08:30",
    "event": "claims",
@@ -26950,6 +26887,141 @@
      "verdict": "too few"
     }
    }
+  },
+  {
+   "day": "2026-12-23",
+   "time": "08:30",
+   "event": "pce",
+   "label": "PCE",
+   "measure": "core_pce",
+   "consensus": 0.2,
+   "consensus_from": "TradingView",
+   "below": 0.1,
+   "above": 0.3,
+   "step": "0.1pp",
+   "shared": [],
+   "links": {
+    "SPY / ES": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "UST10Y / ZN": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "DXY": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "VIX": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "DAX": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "SX5E": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "EURUSD": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "COMP": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "UST5Y / ZF": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "UKX": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "SXXP": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "XLU": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "ITB": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "T5YIE": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    },
+    "UST2Y / ZT": {
+     "above": null,
+     "below": null,
+     "right": 0,
+     "predictions": 0,
+     "always_right": 0,
+     "verdict": "too few"
+    }
+   }
   }
  ],
  "watch": [
@@ -26975,6 +27047,14 @@
    "event": "housing",
    "label": "Housing",
    "title": "Housing Starts",
+   "lesser": true
+  },
+  {
+   "day": "2026-12-23",
+   "time": "08:30",
+   "event": "durable",
+   "label": "Durable",
+   "title": "Durable Goods Orders MoM",
    "lesser": true
   }
  ],
@@ -194057,23 +194137,6 @@
   ],
   "days": [
    {
-    "day": "2026-12-16",
-    "reports": [
-     {
-      "symbol": "JBL",
-      "name": "Jabil Inc.",
-      "time": "before the open",
-      "cap": 23963770900.0
-     },
-     {
-      "symbol": "LEN",
-      "name": "Lennar Corporation",
-      "time": "after the close",
-      "cap": 17338169300.0
-     }
-    ]
-   },
-   {
     "day": "2026-12-17",
     "reports": [
      {
@@ -194121,13 +194184,13 @@
       "symbol": "CCL",
       "name": "Carnival Corporation Ltd.",
       "time": "before the open",
-      "cap": 38213820000.0
+      "cap": 38065914000.0
      },
      {
       "symbol": "DRI",
       "name": "Darden Restaurants, Inc.",
       "time": "before the open",
-      "cap": 26313719800.0
+      "cap": 25697089500.0
      }
     ]
    },
