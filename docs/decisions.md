@@ -11,6 +11,15 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-16: Germany's shop price after the move to the runner, by the owner
+
+**What:** [step 81](steps/open-prices.md#results) found Open Prices closable for Germany. Building
+its shop prices on the page is step 104, started once the move to the runner is finished. Chosen
+over after the 2027-01-31 gate, and over dropping it.
+
+**Why:** not given. **Retires:** 2026-12-05's *its place not yet set*. **Where:** roadmap row 104;
+the spec is still to be written.
+
 ## 2026-12-15: The morning call and the evening scoring move to the runner, by the owner
 
 **Choice:** after [the shadow passed](steps/loop-off-the-laptop.md#results), the runner logs the

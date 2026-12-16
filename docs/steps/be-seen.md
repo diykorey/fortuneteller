@@ -105,6 +105,14 @@ comment, 1 save, 320 impressions and 219 members reached. Its draft for the week
 this week*, releases core PCE and jobless claims 2026-11-25, the record 0 right, 1 wrong.
 The export's counts are the first row of [the posts file](be-seen-posts.csv).
 
+**The third and fourth weeks, 2026-11-30 to 2026-12-13, read 2026-12-16,** nine and two days late.
+Neither had a post, the owner says, and each had 3 visitors, against the 10 to 20 expected
+after the first post's week. The third crosses the first of December: 3 in each part, so 3. Its count was
+asked as `weekly-post` asks it (`sources.fetch_umami_visitors`, each part apart), the command
+printing only the last full week; the fourth is `fortuneteller weekly-post`'s `visitors: 3`. Its
+draft for the fourth: *No call this week*, releases CPI and jobless claims 2026-12-10, the record 4
+right, 1 wrong. No reaction counts: there was no post.
+
 ## How you know it is right
 
 - The page written by `fortuneteller scoreboard` has the tag exactly once; the page opened from a
