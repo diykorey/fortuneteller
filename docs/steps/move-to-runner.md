@@ -138,3 +138,21 @@ Written 2026-12-15.
   adds only what none holds. The laptop makes its calls on a copy of the log without today's rows, so
   it compares also on a day the runner's are already on `main`.
 - **The outside timer** is unchanged: 07:30 and 18:30 New York, Monday to Friday.
+
+## Results
+
+### The page in shadow
+
+| Evening | Files compared | Files that differ | Page took | Evening done, New York |
+| --- | --- | --- | --- | --- |
+| 2026-12-15 | 84, of which the laptop's commit changed 21 | **0** | 21 min | 19:12 |
+
+`page.txt` of run 49674356058, against the laptop's 1b5df8e, gives the counts; the run's own steps
+give the times. Even the values read live were the same.
+
+**In plain words:** on the first evening GitHub's machine wrote the page exactly as the laptop did.
+One more evening like it and the page passes.
+
+The evening ended 48 minutes before the 20:00 bar of the evening's move. The checks on the pull
+request must fit in those minutes too: they took 11 minutes on one run of 2026-12-15 and 61 on
+another, so a slow one would miss the bar.
