@@ -146,3 +146,37 @@ filing pages the refresh keeps; the refresh now fetches them all again, and they
 - **The seed test** (`uv run pytest -q tests/test_seed_data.py -k earnings`): passed, with the
   new test that the index's older pages are fetched again.
 - **The hand check and the page's change:** none due, no new report and no seed change.
+
+### Step 3: the refresh of 2026-12-16
+
+*2026-12-16, LAST 2026-12-11.* It covers the two Mondays missed, 2026-12-07 and 2026-12-14. Every
+line quoted is in [the evidence](earnings-current-results.txt), under its date.
+
+**In plain words:** one Dow member reported since Thanksgiving week, Salesforce on 2026-12-02,
+better than expected. Nothing older changed, and every answer and verdict on the page stays as it
+was. Yahoo and Nasdaq count Salesforce's earnings differently, but both say *above*.
+
+- **The new rows** (`seed ... 2026-12-11`: `wrote 2213 reports`): one,
+  `2026-12-02,21:06,CRM,above`. Nasdaq's pages of 2026-11-30 to 2026-12-11 hold 206 reports, and
+  Salesforce's is the only one by a company ever in the Dow. No outcome was written first.
+- **History unchanged:** right. `git diff -U0 data/seed/earnings.csv` adds one line and removes none.
+- **The seed test** (`uv run pytest -q tests/test_seed_data.py -k earnings`): 4 passed, 1
+  skipped, the one that needs Nasdaq's figures, kept only where the seed script ran.
+- **The hand check: missed on the figures, explained, the kind the same.** Yahoo's EPS is $4.14
+  and Nasdaq's $1.06 lower; their estimates are over $0.02 apart too. Both are over the rule's
+  $0.02, so it stopped the refresh.
+  - Yahoo's estimate is $3.45, a surprise of 20.1%, read from its saved reply of 2026-12-03 01:00
+    UTC, not its page. Nasdaq's surprise is over 2% as well; its own figures stay out of the
+    repository ([step 56](honest-page.md)), in the laptop's `data/cache/figures/earnings.csv`.
+  - $4.14 is the *non-GAAP* figure in Salesforce's own press release of that day; its GAAP figure
+    is $2.47. Nasdaq's lies between the two: it seems to leave out fewer costs than Salesforce
+    does, though Nasdaq does not say which.
+  - It is the source's usual way, not a wrong row: on each of Salesforce's four reports before it
+    (`scripts/yahoo_earnings.py agree`), Nasdaq's EPS is $0.59 to $0.96 under Yahoo's, its
+    estimate lower too, and both say *above*.
+  - The time, 16:06 New York, is after the close, so it reacts the next day.
+- **The ids:** `2213 of 2213 stored equal the seed's`, on a copy of the store.
+- **The page's change:** no answer or verdict. *above*'s day goes from 1,499 reports to 1,500 and
+  its replay from 708 right of 1,359 to 708 of 1,360; its week from 1,494 to 1,495, the replay from
+  503 of 1,099 to 503 of 1,100. Neither held before or holds now.
+  With `--after-the-day`, the same two cells gain one report each and stay *can't say*.
