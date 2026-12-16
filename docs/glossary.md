@@ -902,7 +902,9 @@ Terms are grouped by what they are about, alphabetical within each group.
 - **Evening score** — the second timer on this machine: weekdays at 18:00 New York it loads the
   day's data, runs `score`, and opens a pull request when the result changes; every day since
   2026-11-25, and it publishes the day's front pull request ([step 58](steps/publishing-schedule.md)). See
-  [the evening score](steps/evening-score.md).
+  [the evening score](steps/evening-score.md). *Amended 2026-12-16:* on weekdays GitHub's runner
+  grades and writes the page, and this timer only where it has not by 20:00 New York
+  ([the jobs moved](steps/move-to-runner.md)).
 - **Draft** (the guesses') — *added 2026-11-25* ([step 58](steps/publishing-schedule.md)): the
   job's run at 14:00 New York every day: the day's guesses made and kept, and the front pull
   request opened with a notification; a reminder follows at 16:00 if it is still open, and
@@ -912,7 +914,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   those two markets alone, read only to grade a guess, never by a measurement.
 - **Release-day job** — the timer on this machine that runs `fortuneteller live` at 08:30 New
   York every weekday and opens the release's pull request, or an issue if it fails. See
-  [the release-day job](steps/release-day-job.md).
+  [the release-day job](steps/release-day-job.md). *Amended 2026-12-16:* GitHub's runner logs the
+  calls; this timer compares its own and logs those the runner missed
+  ([the jobs moved](steps/move-to-runner.md)).
 - **ruff** — the linter and formatter (100-character lines).
 - **Schema** — the table definitions in `schema.sql`, executed by `init`.
 - **Seed data / seed CSV** — the committed reference tables in `data/seed/` that the pipeline reads
