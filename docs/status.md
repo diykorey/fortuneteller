@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 58: the publishing schedule** ([the spec](steps/publishing-schedule.md)), done 2026-12-16.
+Guesses drafted at 14:00 New York, a reminder at 16:00, published in the evening as they stand,
+every day. The owner says the notifications work, and the evening has merged nine proposals left
+open; the page shows them after 18:30, not by it.
+
 **Step 77: second price sources** ([the spec](steps/second-sources.md)), done 2026-12-15. 16 of 21
 markets have a checked second source; on the four evenings the runner has loaded since, Yahoo
 answered for all 38 markets. The first real failure is recorded when it happens.
@@ -301,12 +306,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
   built, run by the evening from its next full run. Next: December's rows read in the first week
   of January, with the two hand checks.
-- **Step 58: the publishing schedule** ([the spec](steps/publishing-schedule.md)): guesses
-  drafted at 14:00 New York, a reminder at 16:00, published at 18:00 as they stand, every day.
-  Chosen by the owner 2026-11-24. Spec merged (#468); built; installed 2026-11-25.
-  [Results](steps/publishing-schedule.md#results) of 11-25 and 11-28: drafts on time, the
-  Saturday graded nothing; the page after 18:30 every evening (18:34 to 18:39). Next: the owner's
-  word on the notifications, and the evening's merge on the first day a proposal is left open.
 - **Step 55: guesses against the base rate** ([the spec](steps/guesses-vs-base-rate.md)): each
   guess carries its base rate; a grounded guesser, given the record, runs beside today's news
   guesser as the control. Asked for 2026-11-23 by the owner. Spec merged (#420); step 1, the
@@ -359,18 +358,20 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   and graded at its span's end, to the 2027-01-31 gate.
 - **Step 34: a same-day source for earnings** ([the spec](steps/earnings-same-day.md)): step 1
   done, Yahoo's kind is Nasdaq's on 102 of 110 reports (92.7%, bar 90%). Next: the speed, asked on
-  each member's report from 2026-11-23 to 2027-01-31.
+  each member's report from 2026-11-23 to 2027-01-31; the first, Salesforce's of 2026-12-02, took
+  3 h 54 min (bar, a median of 2 hours). Nike's is asked on 2026-12-17.
 - **Step 33: the earnings kept current** ([the spec](steps/earnings-current.md)): steps 1 and 2
   done; the first refresh, 2026-11-23, added Walmart's report of 2026-11-19 and changed no answer; the
-  second, 2026-11-30, none, after the SEC's filing pages are all fetched again. Next: the refresh
-  of Monday 2026-12-07, LAST 2026-12-04.
+  second, 2026-11-30, none, after the SEC's filing pages are all fetched again; the third,
+  2026-12-16, for the two Mondays missed, added Salesforce's of 2026-12-02 and changed no answer.
+  Next: the refresh of Monday 2026-12-21, LAST 2026-12-18.
 - **Step 23: be seen, and count it** ([the spec](steps/be-seen.md)): a cookie-free Umami counter
   on the page and a weekly LinkedIn post drafted by `weekly-post`, both the owner's choice. Step 1
   done: the counter is live and counts a visit once, read through Umami's share link. The first
   week's row: 8 visitors, no post; the second, 45 visitors, the first post (2026-11-23), 3
   reactions; each LinkedIn export kept, its counts in `be-seen-posts.csv`, its viewers in
-  `be-seen-viewers.csv`. Next: the row of the week of
-  2026-11-30, on Monday 2026-12-07.
+  `be-seen-viewers.csv`. The two weeks after it, to 2026-12-13: 3 visitors each, no post. Next: the
+  second post, then the row of the week of 2026-12-14, on Monday 2026-12-21.
 - **Step 21: the loop off the laptop** ([the spec](steps/loop-off-the-laptop.md)): the jobs on
   GitHub Actions. Step 1 done: every source answers the runner; the store cannot be rebuilt from
   empty (TradingView rewrote 2025's claims weeks), so it must travel encrypted. Step 2, the shadow
@@ -407,10 +408,11 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-The remaining
+**Step 104: Germany's shop price** from Open Prices, after step 21's step 3, the move to the
+runner, is finished: its spec first
+([why](decisions.md#2026-12-16-germanys-shop-price-after-the-move-to-the-runner-by-the-owner)).
+Then the remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
-Germany's shop price from Open Prices, its place not yet set
-([why](decisions.md#2026-12-05-germanys-shop-price-after-chinas-kinds-of-food-by-the-owner));
 step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed
