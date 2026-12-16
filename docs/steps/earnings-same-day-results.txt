@@ -147,4 +147,6 @@ scale off by more than 0.1 point: 0
 # Step 2, report 1 of at least 3: Salesforce, 2026-12-02, its 8-K accepted 21:06:37 UTC (16:06 New York).
 #   Yahoo asked 13 times, 21:00 to 03:00 UTC, all answered. The quarter ending 2026-10-31 first in the
 #   reply of 01:00 UTC (EPS 4.14); the reply of 00:30 still ended at 2026-07-31.
-#   Delay: 3 h 54 min (the ask before it, 3 h 24 min). The bar is a median of at most 2 hours.
+#   Read from data/cache/earnings/yahoo/2026-12-02T2100 to 2026-12-03T0300, CRM.json, the newest quarter in each.
+#   Delay: 3 h 54 min (the ask before it, 3 h 24 min). The bar: a median of at most 2 hours, none over six, on at
+#   least 3 reports; one is too few for a verdict, and it is under six.
