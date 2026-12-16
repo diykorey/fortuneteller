@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 58: the publishing schedule** ([the spec](steps/publishing-schedule.md)), done 2026-12-16.
+Guesses drafted at 14:00 New York, a reminder at 16:00, published in the evening as they stand,
+every day. The owner says the notifications work, and the evening has merged nine proposals left
+open; the page shows them after 18:30, not by it.
+
 **Step 77: second price sources** ([the spec](steps/second-sources.md)), done 2026-12-15. 16 of 21
 markets have a checked second source; on the four evenings the runner has loaded since, Yahoo
 answered for all 38 markets. The first real failure is recorded when it happens.
@@ -301,12 +306,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
   built, run by the evening from its next full run. Next: December's rows read in the first week
   of January, with the two hand checks.
-- **Step 58: the publishing schedule** ([the spec](steps/publishing-schedule.md)): guesses
-  drafted at 14:00 New York, a reminder at 16:00, published at 18:00 as they stand, every day.
-  Chosen by the owner 2026-11-24. Spec merged (#468); built; installed 2026-11-25.
-  [Results](steps/publishing-schedule.md#results) of 11-25 and 11-28: drafts on time, the
-  Saturday graded nothing; the page after 18:30 every evening (18:34 to 18:39). Next: the owner's
-  word on the notifications, and the evening's merge on the first day a proposal is left open.
 - **Step 55: guesses against the base rate** ([the spec](steps/guesses-vs-base-rate.md)): each
   guess carries its base rate; a grounded guesser, given the record, runs beside today's news
   guesser as the control. Asked for 2026-11-23 by the owner. Spec merged (#420); step 1, the
@@ -407,10 +406,11 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## Next
 
-The remaining
+**Step 104: Germany's shop price** from Open Prices, after step 21's step 3, the move to the
+runner, is finished: its spec first
+([why](decisions.md#2026-12-16-germanys-shop-price-after-the-move-to-the-runner-by-the-owner)).
+Then the remaining
 domains ([order](decisions.md#2026-12-04-six-domains-viewers-feel-after-open-prices-and-china-by-the-owner));
-Germany's shop price from Open Prices, its place not yet set
-([why](decisions.md#2026-12-05-germanys-shop-price-after-chinas-kinds-of-food-by-the-owner));
 step 60 after the 2027-01-31 gate.
 
 ## Known, not yet fixed

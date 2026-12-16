@@ -187,6 +187,13 @@ the evening's own merge, so those two are still unproven.
 - On all three evenings that ran, the page merged after 18:30: 18:34 to 18:39.
 - *Nothing graded changes* was not compared against a run made before this step.
 
-**Still open:**
-- The owner's word on the notifications.
-- The evening's 18:00 merge of a proposal, on the first day the owner leaves one open.
+**The last two, closed 2026-12-16:**
+- *The notifications:* **seen.** The owner's word, 2026-12-16: they work.
+- *The evening's merge of a proposal left open:* **right.** Nine front pull requests from
+  2026-12-02 to 2026-12-15 merged between 18:01 and 18:59 New York (#542, #556, #574, #585, #596,
+  #624, #645, #684, #700; `gh pr list --state merged --json headRefName,createdAt,mergedAt`). The
+  evening's output, kept since 2026-12-13, names the last two: `front: front-2026-12-14 published`
+  and `front: front-2026-12-15 published`.
+
+The step is done. One part of its expected outcome stays wrong: the page shows a proposal after
+18:30, not by it.
