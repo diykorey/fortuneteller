@@ -487,13 +487,22 @@ watch_morning() {
     rm -f "$runs"
 }
 
+# The evening this run is of: New York's yesterday before 18:00, when the timer catches up as the
+# laptop wakes. FT_EVENING stands in for it in the tests.
+evening=$day
+[ "$(TZ=America/New_York date +%H)" -ge 18 ] || evening=$(date -d "$day -1 day" +%F)
+evening=${FT_EVENING:-$evening}
+
 publish_kept
 file=data/score.txt
 # A triggers' pull request left open for a person does not hold the evening (docs/steps/trigger-file.md,
 # amended 2026-11-26): the next one is cut from main and fills the open one's rows again.
-waiting=$(gh pr list -R "$repo" --state open --json headRefName \
-    --jq '.[].headRefName | select(startswith("calls-") or startswith("score-") or startswith("scoreboard-"))') ||
-    report "gh pr list"
+held() {
+    waiting=$(gh pr list -R "$repo" --state open --json headRefName \
+        --jq '.[].headRefName | select(startswith("calls-") or startswith("score-") or startswith("scoreboard-"))') ||
+        report "gh pr list"
+}
+held
 if [ -n "$waiting" ]; then
     printf 'score: waiting for %s to be merged\n' "$waiting"
     publish_front
@@ -505,20 +514,58 @@ for command in load-releases load-prices load-surprises; do
         report "fortuneteller $command exited $?"
 done
 # The week's big moves, checked and explained, and the news scanned (docs/steps/big-moves-explained.md);
-# their files go with the pages. A failure never fails the evening: the next one asks again.
+# their files go in a pull request of their own. A failure never fails the evening: the next one asks
+# again.
 uv run --directory "$job_tree" fortuneteller big-moves || echo "big-moves exited $?; asked again tomorrow"
 moves=
 for f in data/big-moves.csv data/news-moves.csv; do
-    [ -e "$job_tree/$f" ] && moves="$moves $f"
+    [ -n "$(git -C "$job_tree" status --porcelain -- "$f")" ] && moves="$moves $f"
 done
+publish_front
+watch_morning
+if [ -n "$moves" ]; then
+    files=$moves
+    open_pr "The big moves on $evening" "moves-$evening" \
+        "Checked and explained by the laptop's evening at $(date -u +%H:%M:%SZ)."
+    if checks_pass "moves-$evening"; then
+        merge_pr "moves-$evening"
+    else
+        notice "the checks of moves-$evening did not pass"
+    fi
+fi
+# On a weekday the runner grades and writes the page (docs/steps/move-to-runner.md); the laptop does
+# only when the runner has merged neither by 20:00 New York, and an open pull request holds it as at
+# the start. The minute's steps follow the clock through a suspend.
+if [ "$(date -d "$evening" +%u)" -le 5 ]; then
+    until=$(TZ=America/New_York date -d "$evening 20:00" +%s)
+    for _ in $(seq 120); do
+        [ "$(date +%s)" -lt "$until" ] || break
+        sleep 60
+    done
+    for branch in "score-$evening" "scoreboard-$evening"; do
+        merged=$(gh pr list -R "$repo" --state merged --head "$branch" --json number --jq '.[].number') ||
+            report "gh pr list"
+        if [ -n "$merged" ]; then
+            echo "score: the runner merged $branch"
+            exit 0
+        fi
+    done
+    held
+    if [ -n "$waiting" ]; then
+        printf 'score: waiting for %s to be merged\n' "$waiting"
+        exit 0
+    fi
+    popup "The runner did not grade $evening" "The laptop grades it and writes the page now."
+fi
+git -C "$main_checkout" fetch -q origin &&
+    git -C "$job_tree" switch -q --discard-changes --detach origin/main ||
+    report "fetching main before the score"
 # --directory runs it in $job_tree, so the relative calls path names no home directory.
 FT_CALLS_PATH=data/calls.csv uv run --directory "$job_tree" fortuneteller score >"$job_tree/$file" ||
     report "fortuneteller score exited $?"
 cat "$job_tree/$file"
 if grep -q '^pending: ' "$job_tree/$file"; then
     echo "score: rows pending; nothing committed"
-    publish_front
-    watch_morning
     exit 0
 fi
 # The owner's triggers (docs/steps/trigger-file.md) are answered and graded; their log goes into
@@ -530,45 +577,41 @@ if ! git -C "$job_tree" diff --quiet -- "$file"; then
     # The scoreboard (docs/steps/scoreboard.md) is rewritten into the same pull request.
     FT_CALLS_PATH=data/calls.csv uv run --directory "$job_tree" fortuneteller scoreboard ||
         report "fortuneteller scoreboard exited $?"
-    files="$file docs/scoreboard docs/predicts$moves"
+    files="$file docs/scoreboard docs/predicts"
     [ -z "$log_changed" ] || files="$files $log"
-    open_pr "Score the calls on $day" "score-$day" \
+    open_pr "Score the calls on $evening" "score-$evening" \
         "Graded by the evening score at $(date -u +%H:%M:%SZ), after the closes."
     # Every row is graded (a pending row stops above), so the pull request is merged once its
-    # checks pass (the owner, 2026-11-20, docs/decisions.md): the runner's evening then finds
-    # nothing to wait on. A check that fails leaves it for a person.
-    if checks_pass "score-$day"; then
-        merge_pr "score-$day"
+    # checks pass (the owner, 2026-11-20, docs/decisions.md). A check that fails leaves it for a
+    # person.
+    if checks_pass "score-$evening"; then
+        merge_pr "score-$evening"
     else
-        echo "score: checks did not pass; score-$day left open for review"
+        echo "score: checks did not pass; score-$evening left open for review"
     fi
 else
     # With nothing to score the page is still written (docs/steps/readers.md), so the Dow's
     # reports ahead on it stay current; it goes with the triggers' log when that changed.
     FT_CALLS_PATH=data/calls.csv uv run --directory "$job_tree" fortuneteller scoreboard ||
         report "fortuneteller scoreboard exited $?"
-    # shellcheck disable=SC2086
-    page_changed=$(git -C "$job_tree" status --porcelain -- docs/scoreboard docs/predicts $moves)
+    page_changed=$(git -C "$job_tree" status --porcelain -- docs/scoreboard docs/predicts)
     # The pages, the guess ledger among them, go in a pull request merged on passing checks; the
     # triggers' log in one of its own that waits for a person, so the evening's guesses never wait
     # with it (step 57, R11, docs/steps/technical-fixes.md; #433 held them on 2026-11-23).
     if [ -n "$page_changed" ]; then
-        files="docs/scoreboard docs/predicts$moves"
-        open_pr "Write the page on $day" "scoreboard-$day" \
+        files="docs/scoreboard docs/predicts"
+        open_pr "Write the page on $evening" "scoreboard-$evening" \
             "Written by the evening score at $(date -u +%H:%M:%SZ), with nothing to score."
-        if checks_pass "scoreboard-$day"; then
-            merge_pr "scoreboard-$day"
+        if checks_pass "scoreboard-$evening"; then
+            merge_pr "scoreboard-$evening"
         else
-            echo "score: checks did not pass; scoreboard-$day left open for review"
+            echo "score: checks did not pass; scoreboard-$evening left open for review"
         fi
     fi
     if [ -n "$log_changed" ]; then
         git -C "$job_tree" switch -q --detach origin/main || report "git switch for the triggers"
         files=$log
-        open_pr "Grade the triggers on $day" "triggers-$day" \
+        open_pr "Grade the triggers on $evening" "triggers-$evening" \
             "Answered and graded by the evening score at $(date -u +%H:%M:%SZ), after the closes."
     fi
 fi
-
-publish_front
-watch_morning

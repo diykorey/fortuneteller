@@ -3,6 +3,9 @@ name: CI
 on:
   push:
   pull_request:
+  # The runner's evening asks for it on its own branch (docs/steps/move-to-runner.md): GitHub starts
+  # none for a pull request a workflow's token opens.
+  workflow_dispatch:
 
 # Least-privilege GITHUB_TOKEN — this CI only reads the repo (CodeQL hardening).
 permissions:
