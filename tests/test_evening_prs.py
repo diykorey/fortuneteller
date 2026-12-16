@@ -297,12 +297,30 @@ def test_the_laptop_grades_nothing_the_runner_merged(tmp_path: Path, branch: str
         FRONT_LIST=f"470 front-2026-12-15 {_ago(5)}\n",
     )
 
-    # then it loads its store, publishes the front page's guesses and the big moves, and grades
-    # nothing
+    # then it loads its store, publishes the front page's guesses and the big moves, finds its own
+    # grades the runner's, and writes nothing of its own
     assert "uv load-prices" in log
     assert "--merge front-2026-12-15" in log and "--merge moves-2026-12-15" in log
-    assert "uv score " not in log and "uv scoreboard" not in log
+    assert "the runner's grades are the laptop's" in log
+    assert "uv scoreboard" not in log and "issue create" not in log
     assert log.count("pr create") == 1
+
+
+def test_grades_that_differ_from_the_runner_s_open_an_issue_and_change_nothing(
+    tmp_path: Path,
+) -> None:
+    # given a weekday evening the runner has merged
+    job = _job(tmp_path)
+
+    # when the laptop's own store grades a line otherwise
+    log = _run(
+        job, "score", FT_EVENING="2026-12-15", MERGED="score-2026-12-15", SCORED="XLU: wrong"
+    )
+
+    # then the issue holds both lines, and nothing is committed
+    assert "--title The runner's grades of 2026-12-15 differ from the laptop's" in log
+    assert "< nothing to score" in log and "> XLU: wrong" in log
+    assert "pr create" not in log
 
 
 def test_the_laptop_grades_a_weekday_the_runner_missed(tmp_path: Path) -> None:
@@ -828,7 +846,7 @@ def _step(name: str) -> str:
 
 
 def _runner_evening(
-    tmp_path: Path, waiting: str, score: str = "graded"
+    tmp_path: Path, waiting: str, score: str = "graded", fails: str = "none"
 ) -> tuple[list[str], str, str]:
     """The runner's evening step with gh, git and uv stood in for: the commands it ran, what it
     told the next step, and its ``score.txt``."""
@@ -837,7 +855,7 @@ def _runner_evening(
     stubs = {
         "gh": f'echo "{waiting}"',
         "git": 'echo "git-$1" >> "$CALLS"',
-        "uv": f'echo "$3" >> "$CALLS"; [ "$3" != score ] || echo "{score}"',
+        "uv": f'echo "$3" >> "$CALLS"; [ "$3" != score ] || echo "{score}"; [ "$3" != {fails} ]',
     }
     for name, body in stubs.items():
         _stub(bin_dir, name, f"#!/usr/bin/env bash\n{body}\n")
@@ -967,6 +985,13 @@ def test_the_runner_loads_and_grades_on_main_as_it_is_then(
     # then it loads, takes main again and grades; a pending row stops it before the page
     assert ran == [*LOADS, "git-fetch", "git-checkout", "score", *(["triggers"] if graded else [])]
     assert told == "loaded=1\n" + ("graded=1\n" if graded else "")
+
+
+def test_a_failed_grading_of_the_triggers_stops_the_runner_s_evening(tmp_path: Path) -> None:
+    # when the triggers' command fails / then the step fails before the page is called for
+    with pytest.raises(subprocess.CalledProcessError):
+        _runner_evening(tmp_path, waiting="", fails="triggers")
+    assert (tmp_path / "output").read_text() == "loaded=1\n"
 
 
 # The runner's gh: CI's answers are $RUNS, one line an ask for CI, each on the branch's last commit

@@ -502,6 +502,34 @@ held() {
         --jq '.[].headRefName | select(startswith("calls-") or startswith("score-") or startswith("scoreboard-"))') ||
         report "gh pr list"
 }
+# The runner's grades against the laptop's own, from its own store (docs/steps/move-to-runner.md): a
+# line that differs opens an issue and changes nothing. A caught-up evening compares nothing, as a
+# later day's closes or calls may be in by then.
+compare_grades() {
+    if [ "$evening" != "${FT_EVENING:-$day}" ]; then
+        echo "score: caught up late; the runner's grades are not compared"
+        return 0
+    fi
+    git -C "$main_checkout" fetch -q origin &&
+        git -C "$job_tree" switch -q --discard-changes --detach origin/main ||
+        report "fetching the runner's grades"
+    local ours differs
+    ours=$(mktemp)
+    FT_CALLS_PATH=data/calls.csv uv run --directory "$job_tree" fortuneteller score >"$ours" ||
+        report "fortuneteller score exited $?"
+    differs=$(diff "$job_tree/$file" "$ours")
+    rm -f "$ours"
+    if [ -z "$differs" ]; then
+        echo "score: the runner's grades are the laptop's"
+        return 0
+    fi
+    printf '%s\n' "$differs"
+    popup "The runner's grades of $evening differ" "The lines are in an issue on GitHub."
+    gh issue create -R "$repo" --title "The runner's grades of $evening differ from the laptop's" \
+        --body "Lines of data/score.txt, the runner's (<) and the laptop's (>):
+
+$differs" || echo "the issue could not be opened"
+}
 held
 if [ -n "$waiting" ]; then
     printf 'score: waiting for %s to be merged\n' "$waiting"
@@ -547,6 +575,7 @@ if [ "$(date -d "$evening" +%u)" -le 5 ]; then
             report "gh pr list"
         if [ -n "$merged" ]; then
             echo "score: the runner merged $branch"
+            compare_grades
             exit 0
         fi
     done

@@ -44,7 +44,8 @@ runner's rows and grades are the ones on `main`.
   publishes the front page's guesses and explains the big moves, whose two files now go in a pull
   request of their own, `moves-DAY`. From 20:00 New York on a weekday, if the runner has merged
   neither `score-DAY` nor `scoreboard-DAY` and no `calls-` pull request is open, it grades and writes
-  the page as it does today. A laptop asleep at 18:00 asks the same at wake, so it never grades a
+  the page as it does today (*amended 2026-12-16:* nor over the runner's own pull request, still open).
+  A laptop asleep at 18:00 asks the same at wake, so it never grades a
   day the runner has.
 - **Checks on the runner's pull requests.** GitHub starts no CI for a pull request a workflow's
   token opens, but that token may ask a workflow to run. `ci.yml` gains `workflow_dispatch`, the
@@ -66,6 +67,9 @@ runner's rows and grades are the ones on `main`.
   the evening before: it asks about that day, and names its pull requests by it, so they never
   take the names of the evening to come. The front page's guesses and the big moves go first; only
   the grading waits for 20:00.
+- **The grades, compared** (*added 2026-12-16, from the review*)**.** Once the runner's is merged, the
+  laptop grades the evening from its own store and compares `data/score.txt` line by line; a line
+  that differs opens an issue and changes nothing. A caught-up evening is not compared.
 - **A failed run** opens an issue naming the step, as the script's `report` does.
 - **The page, first in shadow.** The runner has never run `scoreboard`. Before the evening moves, it
   writes the page beside the laptop's and uploads it with the run, committing nothing. *Built
@@ -101,7 +105,8 @@ Written 2026-12-15.
   `calls-` pull request does not count.
   *Amended 2026-12-16, before the build was merged:* and GitHub's list of site builds holds one of
   that merge, or of a later commit, with status *built*, by 20:15 New York. An evening whose pull request is
-  left open on failed checks is a miss.
+  left open on failed checks is a miss. The laptop's comparison finds no line of the grades that
+  differs.
 - **The dates** (*the release days added 2026-12-15, from FRED's calendar*)**:** this month's are
   2026-12-16, 12-17, 12-23, 12-24 and 12-31. The morning's pull request is merged after 2026-12-17's
   call, so the first two it leads are 12-23 and 12-24, with 12-31 to spare. The morning leads by 2026-12-31, so the gate's four weeks can start by 2027-01-03.
@@ -133,6 +138,8 @@ Written 2026-12-15.
 - **A wrong row merged because the runner leads:** the laptop's comparison opens an issue, that day
   or when it wakes. With the laptop off for days nothing compares, as nothing compares the laptop's
   rows today when the runner fails; the grade still shows the row.
+- **The runner grades wrongly:** the laptop's own grades of the evening are compared with it. Two that agree
+  can still both be wrong, as the same code makes them; that is no different from today.
 - **The runner never starts:** the laptop's rows go in after 08:45, logged on time by its own
   clock, and its evening watch opens the issue, as now.
 - **Both miss:** no row, and the release day counts as missed at the gate.
@@ -166,7 +173,8 @@ Written 2026-12-15.
 give the times. Even the values read live were the same.
 
 **In plain words:** on the first evening GitHub's machine wrote the page exactly as the laptop did.
-One more evening like it and the page passes.
+One more evening like it and the page passes. The expected outcome, that this first evening would
+differ, was wrong.
 
 The evening ended 48 minutes before the 20:00 bar of the evening's move. The checks on the pull
 request must fit in those minutes too: they took 11 to 18 minutes on most runs of

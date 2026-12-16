@@ -198,6 +198,7 @@ jobs:
             exit 0
           fi
           uv run fortuneteller triggers | tee out/triggers.txt
+          [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1
           cp data/trigger-log.csv out/
           echo "graded=1" >>"$GITHUB_OUTPUT"
 
@@ -206,6 +207,7 @@ jobs:
         env:
           FT_STORE_KEY: ${{ secrets.FT_STORE_KEY }}
         run: |
+          set -o pipefail
           tar -czf - data/fortuneteller.duckdb data/cache |
             gpg --batch --yes --symmetric --cipher-algo AES256 --compress-algo none \
               --passphrase-file <(printf '%s' "$FT_STORE_KEY") -o "$RUNNER_TEMP/store.tar.gpg"
@@ -295,7 +297,12 @@ jobs:
           [ -n "$merged" ] || { echo "page: $branch could not be merged"; exit 1; }
           echo "page: $branch merged at $(TZ=America/New_York date +%H:%M) New York"
           git push -q origin --delete "$branch" || echo "the branch $branch stays on GitHub"
-          gh api -X POST "repos/$REPO/pages/builds"
+          for _ in 1 2 3; do
+            if gh api -X POST "repos/$REPO/pages/builds"; then exit 0; fi
+            sleep 20
+          done
+          echo "page: merged, but GitHub took no request to build the site"
+          exit 1
 
       - name: An evening that failed
         if: ${{ (failure() || cancelled()) && steps.plan.outputs.step == 'score' }}
