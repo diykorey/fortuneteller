@@ -77,6 +77,10 @@ systemctl --user enable --now fortuneteller-evening-score.timer
 systemctl --user start fortuneteller-evening-score.service   # the check
 ```
 
+*Amended 2026-12-16* ([the jobs moved to the runner](move-to-runner.md)): on weekdays the runner grades and
+writes the page; this job does only when the runner has merged neither by 20:00 New York, so its
+limit is 240 minutes.
+
 *Amended 2026-11-25* ([step 58](publishing-schedule.md)): the draft and the reminder are installed
 the same way:
 

@@ -1,8 +1,8 @@
 # The release-day job and the evening score on a runner (docs/steps/loop-off-the-laptop.md).
-# The morning leads (docs/steps/move-to-runner.md): the runner logs the day's calls in its own pull
-# request and the laptop checks it. The evening is still in shadow beside the laptop's, committing
-# nothing; the day's rows and the evening's files are uploaded as the run's artifact. The store travels as an encrypted release
-# asset (docs/decisions.md, 2026-11-14).
+# The runner leads both (docs/steps/move-to-runner.md): it logs the day's calls, grades them and
+# writes the page in its own pull requests, and the laptop checks the first and stands in for the
+# second. The day's rows and the evening's files are uploaded as the run's artifact. The store
+# travels as an encrypted release asset (docs/decisions.md, 2026-11-14).
 name: Jobs
 
 on:
@@ -18,11 +18,15 @@ on:
 
 permissions:
   contents: write
-  # The morning opens its calls pull request and merges one that is all silent.
+  # The morning opens its calls pull request and merges one that is all silent; the evening, its
+  # score's or page's once the checks pass.
   pull-requests: write
-  # The morning's watches (docs/steps/loop-nets.md) list the runs and open their issues.
-  actions: read
+  # The morning's watches (docs/steps/loop-nets.md) list the runs and open their issues; the evening
+  # asks for CI on its branch.
+  actions: write
   issues: write
+  # A push by a workflow's token starts no page build, so the evening asks for one.
+  pages: write
 
 concurrency:
   group: jobs
@@ -169,33 +173,24 @@ jobs:
         env:
           FT_FRED_API_KEY: ${{ secrets.FT_FRED_API_KEY }}
         run: |
-          # The laptop's evening starts at 18:00 New York and opens its score pull request, on a
-          # day it has one, as late as 18:31; the shadow waits up to 45 minutes for that pull
-          # request to merge, or till 18:45 with none open, so the same evening is compared
-          # (docs/steps/loop-off-the-laptop.md, amended 2026-11-30). The branches are the laptop's
-          # own guard's (scripts/release-day.sh): a held triggers pull request holds neither.
-          day=$(TZ=America/New_York date +%F)
-          until=$(TZ=America/New_York date -d "18:45" +%s)
-          for _ in $(seq 45); do
-            merged=$(gh pr list -R "$REPO" --state merged --head "score-$day" --json number --jq length)
-            waiting=$(gh pr list -R "$REPO" --state open --json headRefName --jq \
-              '.[].headRefName | select(startswith("calls-") or startswith("score-") or startswith("scoreboard-"))')
-            [ "${merged:-0}" = 0 ] || break
-            [ -n "$waiting" ] || [ "$(date +%s)" -lt "$until" ] || break
-            echo "score: ${waiting:-no score-$day yet} at $(TZ=America/New_York date +%H:%M) New York"
-            sleep 60
-          done
+          # A pull request of a call, a score or a page left open holds the grading, as on the laptop
+          # (scripts/release-day.sh): a held triggers pull request holds neither.
+          waiting=$(gh pr list -R "$REPO" --state open --json headRefName --jq \
+            '.[].headRefName | select(startswith("calls-") or startswith("score-") or startswith("scoreboard-"))')
           for command in load-releases load-prices load-surprises; do
             uv run fortuneteller "$command" 2>&1 | tee -a out/loads.txt
             [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1
           done
           echo "loaded=1" >>"$GITHUB_OUTPUT"
           # A pull request still open holds only the grading; the store is loaded all the same.
-          if [ "${merged:-0}" = 0 ] && [ -n "$waiting" ]; then
+          if [ -n "$waiting" ]; then
             echo "score: waiting for $waiting to be merged; the store loaded, nothing graded" |
               tee out/score.txt
             exit 0
           fi
+          # Main as it is now: the laptop merges the front page's guesses from 18:00.
+          git fetch -q origin main
+          git checkout -q -f --detach origin/main
           FT_CALLS_PATH=data/calls.csv uv run fortuneteller score >data/score.txt
           cp data/score.txt out/
           if grep -q '^pending: ' data/score.txt; then
@@ -216,37 +211,100 @@ jobs:
               --passphrase-file <(printf '%s' "$FT_STORE_KEY") -o "$RUNNER_TEMP/store.tar.gpg"
           gh release upload store -R "$REPO" "$RUNNER_TEMP/store.tar.gpg" --clobber
 
-      # The page in shadow (docs/steps/move-to-runner.md, step 3): written on the files the laptop
-      # wrote its own from, the commit before its page's, and compared with it; commits nothing,
-      # and runs once the store is uploaded, so nothing it does can fail or change the evening.
-      - name: The page in shadow
+      # The evening's pull requests (docs/steps/move-to-runner.md), by the laptop's rules: the score
+      # with the page and the triggers' log, or, with nothing new to score, the page merged and the log
+      # left for a person. It runs once the store is uploaded, so a failure here loses no load.
+      - name: The score and the page, merged
         if: steps.score.outputs.graded == '1'
-        continue-on-error: true
-        timeout-minutes: 75
         env:
           FT_FRED_API_KEY: ${{ secrets.FT_FRED_API_KEY }}
         run: |
+          set -o pipefail
           day=$(TZ=America/New_York date +%F)
-          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
-          laptop=$(git log --no-merges -1 --format=%H --grep="^Score the calls on $day\$" \
-            --grep="^Write the page on $day\$" --remotes=origin)
-          if [ -z "$laptop" ]; then
-            echo "page: the laptop wrote none on $day; nothing compared" | tee out/page.txt
-            exit 0
-          fi
-          git checkout -q -f --detach "$laptop^"
-          git checkout -q "$laptop" -- data
+          at=$(date -u +%H:%M:%SZ)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commits the named files as $1 on branch $2, opens its pull request with body $3.
+          open_pr() {
+            local title=$1 branch=$2 body=$3
+            shift 3
+            git checkout -q -B "$branch"
+            git add -- "$@"
+            git commit -q -m "$title" -- "$@"
+            git push -q origin "$branch"
+            gh pr create -R "$REPO" --base main --head "$branch" --title "$title" --body "$body"
+          }
+          # Asks for CI on branch $1 and waits for the run of its last commit, $2; a failed run is
+          # asked again once, and 60 minutes end both.
+          checks_pass() {
+            local end=$(($(date +%s) + 3600)) ended=0 runs
+            gh workflow run ci.yml -R "$REPO" --ref "$1" || return 1
+            for _ in $(seq 120); do
+              sleep 30
+              [ "$(date +%s)" -lt "$end" ] || break
+              runs=$(gh run list -R "$REPO" -w ci.yml -b "$1" -e workflow_dispatch \
+                --json headSha,status,conclusion --jq \
+                ".[] | select(.headSha == \"$2\" and .status == \"completed\") | .conclusion") || continue
+              if grep -qx success <<<"$runs"; then return 0; fi
+              if [ "$(grep -c . <<<"$runs")" -gt "$ended" ]; then
+                ended=$((ended + 1))
+                [ "$ended" -lt 2 ] || return 1
+                echo "the checks of $1 did not pass; asked once more"
+                gh workflow run ci.yml -R "$REPO" --ref "$1" || return 1
+              fi
+            done
+            return 1
+          }
+          log=data/trigger-log.csv
           FT_CALLS_PATH=data/calls.csv uv run fortuneteller scoreboard 2>&1 | tee out/scoreboard.txt
-          [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1
-          git add -A docs/scoreboard docs/predicts
-          git diff --cached "$laptop" -- docs/scoreboard docs/predicts >out/page.diff
-          {
-            echo "page: against the laptop's $(git log -1 --format='%h %cI %s' "$laptop")"
-            echo "files compared: $(git ls-files docs/scoreboard docs/predicts | wc -l)"
-            echo "files the laptop's commit changed: $(git diff --name-only "$laptop^" "$laptop" -- docs/scoreboard docs/predicts | wc -l)"
-            echo "files that differ: $(git diff --cached --name-only "$laptop" -- docs/scoreboard docs/predicts | wc -l)"
-            git diff --cached --stat "$laptop" -- docs/scoreboard docs/predicts
-          } | tee out/page.txt
+          files=(docs/scoreboard docs/predicts)
+          log_changed=$(git status --porcelain -- "$log")
+          branch=
+          if ! git diff --quiet -- data/score.txt; then
+            files+=(data/score.txt)
+            [ -z "$log_changed" ] || files+=("$log")
+            log_changed=
+            branch=score-$day
+            open_pr "Score the calls on $day" "$branch" \
+              "Graded by the runner's evening at $at, after the closes." "${files[@]}"
+          elif [ -n "$(git status --porcelain -- "${files[@]}")" ]; then
+            branch=scoreboard-$day
+            open_pr "Write the page on $day" "$branch" \
+              "Written by the runner's evening at $at, with nothing to score." "${files[@]}"
+          fi
+          page=
+          [ -z "$branch" ] || page=$(git rev-parse HEAD)
+          # Before the wait: the log is for a person, whatever the page's checks say.
+          if [ -n "$log_changed" ]; then
+            cp "$log" "$RUNNER_TEMP/trigger-log.csv"
+            git checkout -q -f --detach origin/main
+            cp "$RUNNER_TEMP/trigger-log.csv" "$log"
+            open_pr "Grade the triggers on $day" "triggers-$day" \
+              "Answered and graded by the runner's evening at $at, after the closes." "$log"
+          fi
+          [ -n "$branch" ] || { echo "page: unchanged; nothing to merge"; exit 0; }
+          if ! checks_pass "$branch" "$page"; then
+            echo "page: the checks of $branch did not pass; left open for a person"
+            exit 1
+          fi
+          merged=
+          for _ in 1 2 3; do
+            if gh pr merge -R "$REPO" --merge --match-head-commit "$page" "$branch"; then merged=1; break; fi
+            sleep 20
+          done
+          [ -n "$merged" ] || { echo "page: $branch could not be merged"; exit 1; }
+          echo "page: $branch merged at $(TZ=America/New_York date +%H:%M) New York"
+          git push -q origin --delete "$branch" || echo "the branch $branch stays on GitHub"
+          gh api -X POST "repos/$REPO/pages/builds"
+
+      - name: An evening that failed
+        if: ${{ (failure() || cancelled()) && steps.plan.outputs.step == 'score' }}
+        run: |
+          day=$(TZ=America/New_York date +%F)
+          steps=$(gh run view "$GITHUB_RUN_ID" -R "$REPO" --json jobs --jq \
+            '[.jobs[].steps[] | select(.conclusion == "failure" or .conclusion == "cancelled") | .name] | join(", ")')
+          gh issue create -R "$REPO" --title "The runner's evening failed on $day" \
+            --body "Failed at: ${steps:-a step not named}. $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID"
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.plan.outputs.step != ''

@@ -388,7 +388,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   gate's four weeks must start by 2027-01-03. The morning's move is built, merged after
   2026-12-17's claims; its first two days are 2026-12-23 and 12-24, 12-31 to spare.
   The runner's page, in shadow, equalled the laptop's on its first evening, 2026-12-15, in all
-  84 files; one more evening to pass.
+  84 files; one more evening to pass. The evening's move is built and merged after that.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
   from the headline instead of the core print. It waits for the next one.
