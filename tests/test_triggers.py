@@ -61,7 +61,7 @@ def _trigger(
 
 
 @pytest.fixture
-def one_market(monkeypatch: pytest.MonkeyPatch) -> None:
+def one_market(tmp_db: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(study, "MVP_PRICE_SERIES", {SPY: study.MVP_PRICE_SERIES[SPY]})
 
 
