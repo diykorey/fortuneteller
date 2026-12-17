@@ -61,6 +61,7 @@ runner's rows and grades are the ones on `main`.
   closed unmerged) got its CodeQL checks, and a `ci.yml` run that waits for a person's approval and
   runs nothing; so the way above stands. That token read it as mergeable under `main`'s rules. No
   pull request of the runner's has been merged yet: the first silent release day will show it.
+  *2026-12-17 showed it:* the runner merged its own #717, all silent, under `main`'s rules.
   *Amended 2026-12-16, at the build:* a failed check is asked once more, and the two share 60 minutes
   in place of 30: CI took 11 to 18 minutes on most runs of 2026-12-15, 26 on one and 61 on another,
   whose only fault was a slow machine. A pull request still open after that is left for a person:
@@ -94,10 +95,15 @@ Written 2026-12-15.
   release; they equal the laptop's in every column but `logged_at`; no flow, day and market is
   in `data/calls.csv` twice. One missed: the laptop leads again until it is fixed, and two new days
   are taken.
-  *Amended 2026-12-17, before the first such day:* on a day TradingView shows the number after 08:35,
-  both limits count from the number, as the job's log gives it: in `main` or an open pull request,
-  and logged, within ten minutes. The move is judged by what the runner does with the number, not by
-  when the source shows it. The gate's own 15 minutes from the release are not changed here.
+  *Amended 2026-12-17, before the first such day:* a release's number has come when the runner's log
+  says `actual … from TradingView at HH:MM:SS New York`. When that is after 08:35, both limits count
+  from it for that release's rows: logged, and in `main` or an open pull request, within five minutes,
+  half the laptop's ten. The move is judged by what the runner does with the number, not by when the
+  source shows it. No number by 09:00, when `live` stops asking: no row, and another day is taken.
+  That the rows equal the laptop's is read in the laptop's log, `data/logs/live-DAY.log`: `every row
+  of DAY is logged` and no line of a differing one. A day the laptop did not run is not counted. The gate
+  has its own limit, New York's open
+  ([the decision](../decisions.md#2026-12-17-on-time-at-the-gate-is-before-new-york-opens-by-the-owner)).
 - **The page in shadow,** on two evenings: every file under `docs/scoreboard/` and `docs/predicts/`
   that `scoreboard` writes equals the laptop's of the same evening, byte for byte, both run on the
   same commit's files. Allowed: the consensus figures of `data.json`'s `ahead`, read live, and what is

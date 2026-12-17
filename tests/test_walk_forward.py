@@ -357,7 +357,8 @@ def test_fetch_waits_for_tradingview_s_actual_and_calls_on_it(
     # when the release is fetched from 08:30
     code = main(["predict", "--event", "cpi", "--fetch"])
 
-    # then it reads every 15 seconds, names where the actual came from, and calls and logs as typed
+    # then it reads every 15 seconds, names where the actual came from, and calls and logs as
+    # typed, each row at the time the actual was there, not when the waiting began
     out = capsys.readouterr().out.splitlines()
     assert code == 0
     assert waits == [15, 15]
@@ -366,7 +367,9 @@ def test_fetch_waits_for_tradingview_s_actual_and_calls_on_it(
         "core on 2026-11-12: actual 0.3, Nasdaq's consensus 0.2, surprise +0.1",
     ]
     assert out[-1] == f"logged 15 rows to {settings.calls_path}"
-    assert [row.actual for row in study.read_calls(settings.calls_path)] == [0.3] * 15
+    rows = study.read_calls(settings.calls_path)
+    assert [row.actual for row in rows] == [0.3] * 15
+    assert {row.logged_at for row in rows} == {datetime(2026, 11, 12, 13, 30, 30, tzinfo=UTC)}
 
 
 def test_fetch_gives_up_half_an_hour_after_the_release(
