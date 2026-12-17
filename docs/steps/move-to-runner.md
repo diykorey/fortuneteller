@@ -127,7 +127,7 @@ Written 2026-12-15.
 | --- | --- | --- |
 | 1 | The morning moves: built 2026-12-15 | Tests run the workflow's and the script's own steps with stand-ins: a silent day merged; a day with a call left open; the laptop adding nothing when the rows are there, adding the missing ones, and opening an issue on a differing one. Merged by 2026-12-31 |
 | 2 | The morning's two days | The morning bar, per day, in Results |
-| 3 | The page in shadow: built 2026-12-15 | The page bar, per evening, in Results |
+| 3 | The page in shadow: built 2026-12-15, passed 2026-12-16 | The page bar, per evening, in Results |
 | 4 | The evening moves: built 2026-12-16, merged after the page's two evenings | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
 | 5 | The evening's three days | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
 
@@ -168,15 +168,16 @@ Written 2026-12-15.
 | Evening | Files compared | Files that differ | Page took | Evening done, New York |
 | --- | --- | --- | --- | --- |
 | 2026-12-15 | 84, of which the laptop's commit changed 21 | **0** | 21 min | 19:12 |
+| 2026-12-16 | 86, of which the laptop's commit changed 21 | **0** | 27 min | 19:20 |
 
-`page.txt` of run 49674356058, against the laptop's 1b5df8e, gives the counts; the run's own steps
-give the times. Even the values read live were the same.
+The runs' own logs give the counts and the times: 49674356058, against the laptop's 1b5df8e, and
+49932117590, against its 16bfc37. Even the values read live were the same.
 
-**In plain words:** on the first evening GitHub's machine wrote the page exactly as the laptop did.
-One more evening like it and the page passes. The expected outcome, that this first evening would
-differ, was wrong.
+**In plain words:** on both evenings GitHub's machine wrote the page exactly as the laptop did, so
+**the page passes**. The expected outcome, that the first evening would differ and one fix would be
+needed, was wrong.
 
-The evening ended 48 minutes before the 20:00 bar of the evening's move. The checks on the pull
+The evenings ended 48 and 40 minutes before the 20:00 bar of the evening's move. The checks on the pull
 request must fit in those minutes too: they took 11 to 18 minutes on most runs of
 2026-12-15 and 61 on one, so a slow one would miss the bar. The evening that leads no longer waits
-for the laptop's, which took 16 minutes here.
+for the laptop's, which took 16 minutes on the first.
