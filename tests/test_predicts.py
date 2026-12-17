@@ -1545,7 +1545,7 @@ const look = () => { const d = frame.contentDocument; const b = d.getElementById
     theme: d.documentElement.getAttribute('data-theme'), pressed: b && b.getAttribute('aria-pressed'),
     label: b && b.getAttribute('aria-label'), text: getComputedStyle(d.body).color,
     card: d.querySelector('.card') && getComputedStyle(d.querySelector('.card')).backgroundColor,
-    link: d.querySelector('a:not(#langs a)') && getComputedStyle(d.querySelector('a:not(#langs a)')).color }; };
+    link: d.querySelector('a:not(#langs a, #home)') && getComputedStyle(d.querySelector('a:not(#langs a, #home)')).color }; };
 const press = () => frame.contentDocument.getElementById('theme').click();
 (async () => {
   const out = {}; localStorage.clear();
