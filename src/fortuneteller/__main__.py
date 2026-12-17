@@ -5613,7 +5613,7 @@ STATS_KEYS = (
 
 
 # Step 66, day by day (docs/steps/day-by-day.md): each kind of prediction counted by the day it
-# was made and the day it was decided, never added to another kind.
+# was made and the day it was decided; *all together* adds their counts by day made, no score.
 CAME_TRUE, DID_NOT = "came true", "did not"
 # Step 96's row 2a (docs/steps/languages.md): the Stats tab's kinds, by key; the page names each
 # from its catalog (``kind.<key>`` and ``kind.<key>.words``).
@@ -5668,9 +5668,9 @@ def _labelled(i: int, n: int, every: int) -> bool:
     return i in (0, n - 1) or (i % every == 0 and n - 1 - i >= max(2, every))
 
 
-def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
+def day_charts(kind: str, rows: Sequence[Mapping[str, str]], scored: bool = True) -> str:
     """One kind's two charts as inline SVG, with their numbers in a table beneath; every word is a
-    catalog key the page fills in its language."""
+    catalog key the page fills in its language. Not ``scored``, the first chart alone."""
     bars, points, void = day_by_day(rows)
     head = (
         f"<section class='kind' data-kind='{kind}'><h3{_t('kind.' + kind)}></h3>"
@@ -5758,6 +5758,8 @@ def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
         + rows1
         + "</table></div></details>"
     )
+    if not scored:
+        return out + "</section>"
     if not points:
         return out + f"<p class='meta'{_t('chart.known_none', 't-html')}></p></section>"
     known = points[-1][4]
@@ -5819,17 +5821,24 @@ def day_charts(kind: str, rows: Sequence[Mapping[str, str]]) -> str:
     )
 
 
-def day_section(kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]]) -> str:
+def day_section(
+    kinds: Sequence[tuple[str, Sequence[Mapping[str, str]]]],
+    unlisted: Sequence[Mapping[str, str]] = (),
+) -> str:
     """The *Day by day* section: a switch between the kinds and each kind's charts; the page wires
-    the switch and words every element."""
+    the switch and words every element. First comes *all together*: every kind's rows and
+    ``unlisted``, those of no kind shown here, counted by the day made, with no shared score."""
     if not kinds:
         return ""
+    every = [r for _, rows in kinds for r in rows] + list(unlisted)
     switch = "".join(
-        f"<button type='button' data-kind='{k}'{_t('kind.' + k)}></button>" for k, _ in kinds
+        f"<button type='button' data-kind='{k}'{_t('kind.' + k)}></button>"
+        for k in ("all", *(k for k, _ in kinds))
     )
     return (
         f"<h2{_t('chart.head')}></h2><p{_t('chart.intro')}></p>"
         f"<div class='switch' role='group'{_t('chart.switch', 't-aria')}>{switch}</div>"
+        + day_charts("all", every, scored=False)
         + "".join(day_charts(k, rows) for k, rows in kinds)
     )
 
@@ -6132,7 +6141,7 @@ def stated_forecasts(
         "days": write_days(ledger, kept_path.parent / "days"),
         "langs": sorted(q.stem for q in (kept_path.parent / "langs").glob("*.json")),
         "kinds": kind_rows(kinds),
-        "charts": day_section(kinds),
+        "charts": day_section(kinds, [g for g in ledger if g["guesser"] == "oil"]),
     }
 
 
