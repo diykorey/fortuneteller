@@ -32,6 +32,10 @@ it draws grades that are already kept.
      A silent or small row has no direction and is not a prediction.
 
   The switch opens on news guesses, the kind with the most rows.
+  *Amended 2026-12-17, by the owner* ([why](../decisions.md#2026-12-17-all-kinds-counted-together-by-day-with-no-shared-score-by-the-owner)):
+  a first choice, *All together*, on which the switch opens, adds every kind's rows and the oil
+  expert's guesses (`guesser` = `oil`, which have no charts of their own) by the day made. It has
+  chart 1 alone: the kinds are counted together, never scored together.
 - **Chart 1, bars by the day made.** One bar per day a prediction was made: its `stated` day (a
   live call's release day). Stacked: *came true*, *did not*, *still waiting* (no grade yet). A
   row whose grade is `void`, the files' word for one that cannot be graded, is left out and
@@ -116,3 +120,13 @@ financial training were each shown a 390 px screenshot of *Live calls* and the s
   Light and dark were checked, with each of the five kinds switched on in turn. In every case the
   page's scroll width equals its width (375 and 1265 inside the frames) and no element of the
   section runs past the edge. Step 66 is done.
+
+**All together, 2026-12-17: built, as the amendment above says.** On the files of 2026-12-16's evening
+the chart holds 28 days: 19 came true, 12 did not, 658 waiting, 2 void left out; 2026-12-16 has the
+most, 91. Each day's three counts equal a recount from the three CSVs and the scoreboard's
+`data.json` by separate code. Test: `test_all_together_counts_every_kind_by_the_day_made_and_gives_no_score`.
+- **The reader:** one fresh reader with no financial training, given the English words, said what the
+  bar of 12-16 means and why there is no shared score: right. Unclear to it: which button is the
+  "tested forecast", and "report-day calls"; left, as the kinds' names are unchanged here.
+- **Owner:** approved the words, printed in full in the console, on 2026-12-17; written in the eight
+  other languages, read by no reader.
