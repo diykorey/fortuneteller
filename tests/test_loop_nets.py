@@ -211,6 +211,42 @@ def test_unlogged_finds_the_rows_on_a_calls_branch(tmp_path: Path) -> None:
     assert cli.unlogged(date(2026, 11, 19), RUNNER_2026_11_19, [MAIN_BEFORE_364, branch]) == []
 
 
+def test_unlogged_rows_prints_them_as_the_log_holds_them(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # given the runner's rows of 2026-11-19 and main before PR #364
+
+    # when the missing rows are asked for whole
+    cli.main(["unlogged", "--rows", "2026-11-19", str(RUNNER_2026_11_19), str(MAIN_BEFORE_364)])
+
+    # then they are the runner's own lines, to the byte
+    printed = capsys.readouterr().out.splitlines()
+    assert len(printed) == 5
+    assert set(printed) <= set(RUNNER_2026_11_19.read_text().splitlines())
+
+
+def test_differing_names_the_column_and_leaves_logged_at_out(tmp_path: Path) -> None:
+    # given the runner's rows and main's of the same day, logged at another time, and a copy of
+    # main's with one market's outcome changed
+    day = date(2026, 11, 19)
+    changed = tmp_path / "changed.csv"
+    lines = MAIN_AFTER_364.read_text().splitlines(keepends=True)
+    changed.write_text(
+        "".join(
+            line.replace(",silent,", ",call,")
+            if ",2026-11-19," in line and ",XLU," in line
+            else line
+            for line in lines
+        )
+    )
+
+    # when / then the true rows agree, and the changed one is named with both values
+    assert cli.differing(day, RUNNER_2026_11_19, [MAIN_AFTER_364]) == []
+    assert cli.differing(day, RUNNER_2026_11_19, [changed]) == [
+        "2026-11-19 claims: XLU: outcome silent, theirs call"
+    ]
+
+
 def test_unstarted_evening_prints_the_evening_the_timer_did_not_ask(
     capsys: pytest.CaptureFixture[str],
 ) -> None:

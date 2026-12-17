@@ -17,12 +17,14 @@ Today a failure the job sees opens an issue, but a job that never runs says noth
 report of 2026-11-06 was missed under a closed lid, and on 2026-11-17 the outside timer's evening
 ask was off and nobody noticed. And one HTTP 500 fails a whole run: FRED's on 2026-11-19 (issue
 #371) stopped the evening before any price loaded. The gate needs four straight weeks of release
-days logged within 15 minutes, none missed.
+days logged within 15 minutes, none missed. (*Amended 2026-12-17:* logged before New York
+opens, [by the owner](../decisions.md#2026-12-17-on-time-at-the-gate-is-before-new-york-opens-by-the-owner).)
 
 ## The way to reach it
 
 - **Each machine watches the other,** since one that sleeps cannot report itself.
-  - *The runner's morning watches the laptop.* `live` calls only releases of 08:30 New York
+  - *The runner's morning watches the laptop* (*amended 2026-12-15:* turned round by [the jobs moved
+    to the runner](move-to-runner.md): the laptop now watches the runner's calls). `live` calls only releases of 08:30 New York
     (`flows.RELEASE_TIME`), so the laptop's rows are due by 08:45. After its own `live`, if the
     runner logged rows, it waits until 08:45 New York and fetches `main` and every `calls-*`
     branch. Each row it logged (flow, day, market) that none of them holds is listed in the issue
