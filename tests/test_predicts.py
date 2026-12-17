@@ -52,6 +52,18 @@ def test_one_forecast_per_area_that_holds_and_no_other() -> None:
     assert all("condition" not in t and "%" not in json.dumps(t) for t in told)
 
 
+# First in a page's head: each fetch is counted until its whole reply is in, and ``settled(then, ms)``
+# runs ``then`` after ``ms`` and once none is open, so a slow machine is waited for, not raced.
+SETTLED = (
+    "<script>(() => { let waiting = 0; const ask = window.fetch;"
+    " window.fetch = (...a) => { waiting += 1; return ask(...a)"
+    ".then((r) => r.clone().arrayBuffer().then(() => r))"
+    ".finally(() => setTimeout(() => { waiting -= 1 }, 0)) };"
+    " window.settled = (then, ms) => setTimeout(function look() {"
+    " if (waiting) setTimeout(look, 50); else then() }, ms) })()</script>"
+)
+
+
 def _render(
     tmp_path: Path,
     width: int,
@@ -65,10 +77,12 @@ def _render(
     kinds: list[tuple[str, list[dict[str, str]]]] | None = None,
     extra: dict[str, object] | None = None,
     query: str = "",
+    needs: str = "body",
 ) -> str:
     """The page with ``stated`` and ``front.csv`` holding ``front``, served over a local server
     without the counter and rendered by headless Chrome in a frame ``width`` pixels wide; its
-    title reports the page's scroll width, its width and its cards once the guesses are read."""
+    title reports the page's scroll width, its width and its cards once the guesses are read,
+    and it is taken once ``needs``, an element ``script`` writes late, is there too."""
     cli._write_rows(tmp_path / "front.csv", cli.FRONT_FIELDS, front)
     page_data = {
         "written": "2026-11-20",
@@ -89,18 +103,23 @@ def _render(
         template = template.replace('<html lang="en">', '<html lang="en" data-theme="dark">')
     opener = " document.querySelectorAll('details').forEach((d) => { d.open = true });"
     probe = (
-        f"<script>setTimeout(() => {{ {script} setTimeout(() => {{"
-        f"{opener if open_days else ''} setTimeout(() => {{ document.title ="
+        f"<script>settled(() => {{ {script} settled(() => {{"
+        f"{opener if open_days else ''} settled(() => {{ document.title ="
         " [document.documentElement.scrollWidth, innerWidth,"
         " document.querySelectorAll('#predictions li.card').length].join(' ') }, 600) }, 500) },"
         " 1200)</script></body>"
     )
-    (tmp_path / "index.html").write_text(template.replace("</body>", probe))
+    (tmp_path / "index.html").write_text(
+        template.replace("<head>", "<head>" + SETTLED, 1).replace("</body>", probe)
+    )
     # Chrome's window is 500 pixels wide at least, so a phone's width is a frame of that width
     (tmp_path / "frame.html").write_text(
         f"<iframe id='f' src='index.html{query}{hash_}' style='width:{width}px;height:900px;border:0'></iframe>"
-        "<script>setTimeout(() => { const page = document.getElementById('f').contentDocument;"
-        " document.title = page.title; document.body.innerHTML = page.body.innerHTML }, 4000)"
+        "<script>setTimeout(function look() {"
+        " const page = document.getElementById('f').contentDocument;"
+        " if (!/^\\d+ \\d+ \\d+$/.test(page.title) || !page.querySelector('"
+        f"{needs}')) {{ setTimeout(look, 100); return }}"
+        " document.title = page.title; document.body.innerHTML = page.body.innerHTML }, 100)"
         "</script>"
     )
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(tmp_path))
@@ -114,14 +133,14 @@ def _render(
                 "--headless=new",
                 "--disable-gpu",
                 "--no-sandbox",
-                "--virtual-time-budget=10000",
+                "--virtual-time-budget=120000",
                 "--window-size=1400,1000",
                 "--dump-dom",
                 f"http://127.0.0.1:{server.server_address[1]}/frame.html",
             ],
             capture_output=True,
             text=True,
-            timeout=120,
+            timeout=240,
             check=True,
         ).stdout
     finally:
@@ -1184,16 +1203,19 @@ def _built(out: Path) -> None:
     published = (REPO / "docs" / "predicts" / "index.html").read_text()
     data = re.search(r'<script id="data" type="application/json">(.*?)</script>', published, re.S)
     assert data is not None
-    probe = f"<script>setTimeout(() => {{ {AUDIT.read_text()} }}, 1500)</script></body>"
+    probe = f"<script>settled(() => {{ {AUDIT.read_text()} }}, 1500)</script></body>"
     page = cli.predicts_page(json.loads(data.group(1)))
-    (out / "predicts" / "index.html").write_text(UMAMI.sub("", page).replace("</body>", probe))
+    (out / "predicts" / "index.html").write_text(
+        UMAMI.sub("", page).replace("<head>", "<head>" + SETTLED, 1).replace("</body>", probe)
+    )
     cli.write_page_files(out / "predicts")
     ledger = cli._read_rows(REPO / "docs" / "predicts" / "our-guesses.csv")
     guesses = [g for g in ledger if g["guesser"] == "news"]
     stats = out / "predicts" / "stats" / "index.html"
     cli.write_stats(stats, guesses, cli.promoted_tags(guesses), ledger)
     for sub in stats.parent.rglob("index.html"):
-        sub.write_text(UMAMI.sub("", sub.read_text()).replace("</body>", probe))
+        text = UMAMI.sub("", sub.read_text()).replace("<head>", "<head>" + SETTLED, 1)
+        sub.write_text(text.replace("</body>", probe))
 
 
 def _audits(out: Path, paths: list[str], width: int, dark: bool) -> list[dict[str, object]]:
@@ -1203,10 +1225,12 @@ def _audits(out: Path, paths: list[str], width: int, dark: bool) -> list[dict[st
         f"<iframe src='{p}' style='width:{width}px;height:1000px;border:0'></iframe>" for p in paths
     )
     (out / "frame.html").write_text(
-        frames + "<script>setTimeout(() => { document.body.textContent = 'AUDIT' + JSON.stringify("
-        "[...document.querySelectorAll('iframe')].map((f) => { const a = f.contentDocument"
-        ".getElementById('audit'); return a ? JSON.parse(a.textContent) : null; })) + 'END' },"
-        " 10000)</script>"
+        frames + "<script>setTimeout(function look() {"
+        " const audits = [...document.querySelectorAll('iframe')].map((f) =>"
+        " f.contentDocument.getElementById('audit'));"
+        " if (audits.includes(null)) { setTimeout(look, 100); return }"
+        " document.body.textContent = 'AUDIT' + JSON.stringify("
+        "audits.map((a) => JSON.parse(a.textContent))) + 'END' }, 100)</script>"
     )
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -1219,7 +1243,7 @@ def _audits(out: Path, paths: list[str], width: int, dark: bool) -> list[dict[st
                 "--disable-gpu",
                 "--no-sandbox",
                 f"--blink-settings=preferredColorScheme={0 if dark else 1}",
-                "--virtual-time-budget=16000",
+                "--virtual-time-budget=120000",
                 "--window-size=1400,1000",
                 "--dump-dom",
                 f"http://127.0.0.1:{server.server_address[1]}/frame.html",
@@ -1304,7 +1328,18 @@ def test_every_kind_of_card_reads_easily(tmp_path: Path, dark: bool) -> None:
     # when Chrome renders Today with every day shown
     click = "document.getElementById('earlier').click();"
     clicks = f"{click} setTimeout(() => {{ {click} setTimeout(() => {{ {click} {probe} }}, 150) }}, 150);"
-    dom = _render(tmp_path, 1280, stated, front, "#us-today", True, dark, ledger, script=clicks)
+    dom = _render(
+        tmp_path,
+        1280,
+        stated,
+        front,
+        "#us-today",
+        True,
+        dark,
+        ledger,
+        script=clicks,
+        needs="#audit",
+    )
 
     # then each card's words pass the contrast and size bars
     found = re.search(r'<pre id="audit">(.*?)</pre>', dom, re.S)
@@ -1475,7 +1510,7 @@ def test_a_chinese_or_japanese_reasoning_splits_after_its_first_sentence(tmp_pat
 THEME_PROBE = """<script>
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const frame = document.querySelector('iframe');
-const open = (src) => new Promise((r) => { frame.onload = () => setTimeout(r, 800); frame.src = src; });
+const open = (src) => new Promise((r) => { frame.onload = () => frame.contentWindow.settled(r, 800); frame.src = src; });
 const look = () => { const d = frame.contentDocument; const b = d.getElementById('theme');
   return { early: frame.contentWindow.earlyBg, bg: getComputedStyle(d.body).backgroundColor,
     theme: d.documentElement.getAttribute('data-theme'), pressed: b && b.getAttribute('aria-pressed'),
@@ -1530,7 +1565,7 @@ def _themes(out: Path, dark: bool) -> dict[str, Any]:
                 "--disable-gpu",
                 "--no-sandbox",
                 f"--blink-settings=preferredColorScheme={0 if dark else 1}",
-                "--virtual-time-budget=30000",
+                "--virtual-time-budget=120000",
                 "--dump-dom",
                 f"http://127.0.0.1:{server.server_address[1]}/frame.html",
             ],
