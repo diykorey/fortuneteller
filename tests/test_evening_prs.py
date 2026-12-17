@@ -30,6 +30,7 @@ case "$1 $2" in
         case "$*" in
             *'startswith("calls-")'*) printf '%s' "${OPEN:-[]}" | jq -r "${@: -1}" ;;
             *createdAt*) printf '%s' "${FRONT_LIST:-}" ;;
+            *"--state merged"*) [[ "$*" != *"--head ${MERGED:-none} "* ]] || echo 700 ;;
             *"--head front-"*) printf '%s' "${REMIND:-}" ;;
             *'startswith("pump-")'*) printf '%s' "${PUMP_OPEN:-}" ;;
             *front-*) printf '%s' "${FRONT_OPEN:-}" ;;
@@ -57,7 +58,7 @@ case "$5" in
         echo "Berlin,e5,1.779" > "$dir/docs/predicts/pump-today.csv" ;;
     triggers) echo "2026-11-23,a trigger,graded" >> "$dir/data/trigger-log.csv" ;;
     scoreboard) echo '{"written": "tonight"}' > "$dir/docs/scoreboard/data.json" ;;
-    score) echo "nothing to score" ;;
+    score) echo "${SCORED:-nothing to score}" ;;
     big-moves) [ -z "${BIG:-}" ] || echo "day,market" > "$dir/data/big-moves.csv" ;;
     guess)
         [ -z "${GUESS_FAILS:-}" ] || exit 1
@@ -168,6 +169,8 @@ def _job(tmp_path: Path) -> Job:
         "FT_MAIN_CHECKOUT": str(checkout),
         "FT_JOB_TREE": str(job),
         "FT_NY_HOUR": "14",
+        # A Saturday: the laptop's own evening, with no runner to wait for.
+        "FT_EVENING": "2026-12-12",
     }
     return Job(origin, job, calls, env)
 
@@ -264,20 +267,92 @@ def test_only_an_open_score_or_pages_pull_request_holds_the_evening(
     assert ("--merge scoreboard-" in log) is not held
 
 
-def test_the_week_s_big_moves_go_with_the_pages(tmp_path: Path) -> None:
+def test_the_big_moves_go_in_a_pull_request_of_their_own(tmp_path: Path) -> None:
     # given the job's origin and stand-ins, and big-moves writing its file
     job = _job(tmp_path)
 
     # when the evening runs
     log = _run(job, "score", BIG="1")
 
-    # then the file is in the pages' pull request, merged, and not in the triggers' one
-    day = next(w for w in log.split() if w.startswith("scoreboard-")).removeprefix("scoreboard-")
-    pages = _git(job.job, "show", "--name-only", "--format=", "scoreboard-" + day).split()
-    trigger = _git(job.job, "show", "--name-only", "--format=", "triggers-" + day).split()
-    assert pages == ["data/big-moves.csv", "docs/scoreboard/data.json"]
-    assert trigger == ["data/trigger-log.csv"]
-    assert "--merge scoreboard-" + day in log
+    # then the file is merged in its own pull request, and the pages' holds the pages alone
+    moves = _git(job.job, "show", "--name-only", "--format=", "moves-2026-12-12").split()
+    pages = _git(job.job, "show", "--name-only", "--format=", "scoreboard-2026-12-12").split()
+    assert moves == ["data/big-moves.csv"]
+    assert pages == ["docs/scoreboard/data.json"]
+    assert "--merge moves-2026-12-12" in log and "--merge scoreboard-2026-12-12" in log
+
+
+@pytest.mark.parametrize("branch", ["score-2026-12-15", "scoreboard-2026-12-15"])
+def test_the_laptop_grades_nothing_the_runner_merged(tmp_path: Path, branch: str) -> None:
+    # given a weekday evening the runner has merged, and a front pull request old enough
+    job = _job(tmp_path)
+
+    # when the laptop's evening runs
+    log = _run(
+        job,
+        "score",
+        FT_EVENING="2026-12-15",
+        MERGED=branch,
+        BIG="1",
+        FRONT_LIST=f"470 front-2026-12-15 {_ago(5)}\n",
+    )
+
+    # then it loads its store, publishes the front page's guesses and the big moves, finds its own
+    # grades the runner's, and writes nothing of its own
+    assert "uv load-prices" in log
+    assert "--merge front-2026-12-15" in log and "--merge moves-2026-12-15" in log
+    assert "the runner's grades are the laptop's" in log
+    assert "uv scoreboard" not in log and "issue create" not in log
+    assert log.count("pr create") == 1
+
+
+def test_grades_that_differ_from_the_runner_s_open_an_issue_and_change_nothing(
+    tmp_path: Path,
+) -> None:
+    # given a weekday evening the runner has merged
+    job = _job(tmp_path)
+
+    # when the laptop's own store grades a line otherwise
+    log = _run(
+        job, "score", FT_EVENING="2026-12-15", MERGED="score-2026-12-15", SCORED="XLU: wrong"
+    )
+
+    # then the issue holds both lines, and nothing is committed
+    assert "--title The runner's grades of 2026-12-15 differ from the laptop's" in log
+    assert "< nothing to score" in log and "> XLU: wrong" in log
+    assert "pr create" not in log
+
+
+def test_the_laptop_grades_a_weekday_the_runner_missed(tmp_path: Path) -> None:
+    # given a weekday evening past 20:00 New York with nothing of the runner's merged or open
+    job = _job(tmp_path)
+
+    # when the laptop's evening runs
+    log = _run(job, "score", FT_EVENING="2026-12-15")
+
+    # then it says so and grades the day itself, under the evening's date
+    assert "The runner did not grade 2026-12-15" in log
+    assert "--merge scoreboard-2026-12-15" in log
+
+
+def test_the_laptop_leaves_a_pull_request_the_runner_left_open(tmp_path: Path) -> None:
+    # given the runner's score pull request opened after the laptop's evening started
+    job = _job(tmp_path)
+    gh = tmp_path / "bin" / "gh"
+    opened = GH.replace(
+        "printf '%s' \"${OPEN:-[]}\"",
+        'grep -q \'uv load-prices\' "$CALLS" && OPEN=\'[{"headRefName": "score-2026-12-15"}]\'\n'
+        "            printf '%s' \"${OPEN:-[]}\"",
+    )
+    assert opened != GH
+    gh.write_text(opened)
+
+    # when the laptop's evening runs
+    log = _run(job, "score", FT_EVENING="2026-12-15")
+
+    # then it is left for a person, and the laptop grades nothing over it
+    assert "waiting for score-2026-12-15" in log
+    assert "uv score " not in log and "pr create" not in log
 
 
 def test_the_draft_keeps_the_guesses_then_proposes_the_front_and_says_so(tmp_path: Path) -> None:
@@ -779,22 +854,32 @@ def test_the_draft_keeps_the_languages_calls_beside_its_log(tmp_path: Path) -> N
     assert saved == [str(folder), str(folder)] and folder.is_dir()
 
 
-def _runner_evening(tmp_path: Path, waiting: str, merged: str) -> tuple[list[str], str, str]:
-    """The runner's evening step (.github/workflows/jobs.yml) with gh, uv and sleep stood in for:
-    the commands it ran, what it told the next step, and its ``score.txt``."""
+def _step(name: str) -> str:
+    """The script of one step of .github/workflows/jobs.yml."""
     jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
-    step = jobs.split("- name: The evening loads and grading", 1)[1].split("run: |\n", 1)[1]
-    step = step.split("\n      - name: ", 1)[0]
+    step = jobs.split(f"- name: {name}\n", 1)[1].split("run: |\n", 1)[1]
+    lines = []
+    for line in step.splitlines():
+        if line and not line.startswith(" " * 10):
+            break
+        lines.append(line[10:])
+    return "\n".join(lines)
+
+
+def _runner_evening(
+    tmp_path: Path, waiting: str, score: str = "graded", fails: str = "none"
+) -> tuple[list[str], str, str]:
+    """The runner's evening step with gh, git and uv stood in for: the commands it ran, what it
+    told the next step, and its ``score.txt``."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     stubs = {
-        "gh": f'case "$*" in *merged*) echo {merged} ;; *) echo "{waiting}" ;; esac',
-        "uv": 'echo "$3" >> "$CALLS"',
-        "sleep": "exit 0",
+        "gh": f'echo "{waiting}"',
+        "git": 'echo "git-$1" >> "$CALLS"',
+        "uv": f'echo "$3" >> "$CALLS"; [ "$3" != score ] || echo "{score}"; [ "$3" != {fails} ]',
     }
     for name, body in stubs.items():
-        (bin_dir / name).write_text(f"#!/usr/bin/env bash\n{body}\n")
-        (bin_dir / name).chmod(0o755)
+        _stub(bin_dir, name, f"#!/usr/bin/env bash\n{body}\n")
     (tmp_path / "out").mkdir()
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "trigger-log.csv").write_text("")
@@ -805,6 +890,7 @@ def _runner_evening(tmp_path: Path, waiting: str, merged: str) -> tuple[list[str
         "GITHUB_OUTPUT": str(tmp_path / "output"),
         "REPO": "a/b",
     }
+    step = _step("The evening loads and grading")
     subprocess.run(["bash", "-e", "-c", step], cwd=tmp_path, env=env, check=True, timeout=60)
     return (
         (tmp_path / "calls").read_text().split(),
@@ -816,9 +902,7 @@ def _runner_evening(tmp_path: Path, waiting: str, merged: str) -> tuple[list[str
 def _runner_morning(job: Job, tmp_path: Path, **extra: str) -> tuple[int, str]:
     """The runner's morning step (.github/workflows/jobs.yml) in a clone of origin, with real
     pushes to it; gh, uv and sleep stood in for. Its exit and what it printed and asked."""
-    jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
-    step = jobs.split("- name: The morning call", 1)[1].split("run: |\n", 1)[1]
-    step = step.split("\n      # Step 46", 1)[0]
+    step = _step("The morning call")
     clone = tmp_path / "clone"
     subprocess.run([GIT, "clone", "-q", str(job.origin), str(clone)], check=True)
     (clone / "out").mkdir()
@@ -897,85 +981,163 @@ def test_the_runner_adds_nothing_the_laptop_already_logged(tmp_path: Path) -> No
     assert "pr create" not in log
 
 
+LOADS = ["load-releases", "load-prices", "load-surprises"]
+
+
 def test_the_runner_loads_but_does_not_grade_with_a_pull_request_open(tmp_path: Path) -> None:
-    # given a calls pull request open through the wait
+    # given a calls pull request open
 
     # when the runner's evening runs
-    ran, told, score = _runner_evening(tmp_path, waiting="calls-nfp-2026-12-04", merged="0")
+    ran, told, score = _runner_evening(tmp_path, waiting="calls-nfp-2026-12-04")
 
     # then the store is loaded and uploaded, and nothing is graded
-    assert ran == ["load-releases", "load-prices", "load-surprises"]
+    assert ran == LOADS
     assert told == "loaded=1\n"
     assert "waiting for calls-nfp-2026-12-04 to be merged" in score
 
 
-def test_the_runner_loads_and_grades_once_the_score_is_merged(tmp_path: Path) -> None:
-    # when the laptop's score pull request has merged
-    ran, told, _score = _runner_evening(tmp_path, waiting="", merged="1")
+@pytest.mark.parametrize(("score", "graded"), [("graded", True), ("pending: CPI", False)])
+def test_the_runner_loads_and_grades_on_main_as_it_is_then(
+    tmp_path: Path, score: str, graded: bool
+) -> None:
+    # when nothing is open
+    ran, told, _score = _runner_evening(tmp_path, waiting="", score=score)
 
-    # then it loads, then grades, and the page in shadow may follow
-    assert ran == ["load-releases", "load-prices", "load-surprises", "score", "triggers"]
-    assert told == "loaded=1\ngraded=1\n"
+    # then it loads, takes main again and grades; a pending row stops it before the page
+    assert ran == [*LOADS, "git-fetch", "git-checkout", "score", *(["triggers"] if graded else [])]
+    assert told == "loaded=1\n" + ("graded=1\n" if graded else "")
 
 
-def _page_in_shadow(job: Job, tmp_path: Path, written: str) -> str:
-    """The runner's page step in a clone of origin, whose ``scoreboard`` copies the score into the
-    page as ``written``; what the step reported."""
-    jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
-    step = jobs.split("- name: The page in shadow", 1)[1].split("run: |\n", 1)[1]
-    step = step.split("\n      - uses: ", 1)[0]
+def test_a_failed_grading_of_the_triggers_stops_the_runner_s_evening(tmp_path: Path) -> None:
+    # when the triggers' command fails / then the step fails before the page is called for
+    with pytest.raises(subprocess.CalledProcessError):
+        _runner_evening(tmp_path, waiting="", fails="triggers")
+    assert (tmp_path / "output").read_text() == "loaded=1\n"
+
+
+# The runner's gh: CI's answers are $RUNS, one line an ask for CI, each on the branch's last commit
+# unless it says "older"; merging is recorded, and pushes are real.
+RUNNER_GH = f"""#!/usr/bin/env bash
+echo "gh $*" >> "$CALLS"
+case "$1 $2" in
+    "run list")
+        branch=$(sed 's/.* -b \\([^ ]*\\) .*/\\1/' <<<"$*")
+        head=$({GIT} rev-parse "origin/$branch")
+        asked=$(grep -c 'gh workflow run' "$CALLS")
+        head -n "$asked" <<<"$RUNS" | while read -r which conclusion; do
+            [ "$which" = last ] || head=0000000
+            jq -nc --arg h "$head" --arg c "$conclusion" \
+                '{{headSha: $h, status: (if $c == "" then "queued" else "completed" end), conclusion: $c}}'
+        done | jq -s . | jq -r "${{@: -1}}" ;;
+esac
+exit 0
+"""
+
+
+def _runner_publishes(
+    job: Job, tmp_path: Path, runs: str, score: str = "graded\n", trigger: str = ""
+) -> tuple[int, str]:
+    """The runner's last evening step in a clone of origin holding the evening's score and log,
+    with real pushes; its exit, and what it printed and asked."""
     clone = tmp_path / "clone"
     subprocess.run([GIT, "clone", "-q", str(job.origin), str(clone)], check=True)
     (clone / "out").mkdir()
+    (clone / "data/score.txt").write_text(score)
+    with (clone / "data/trigger-log.csv").open("a") as log:
+        log.write(trigger)
     bin_dir = tmp_path / "runner-bin"
     bin_dir.mkdir()
     _stub(bin_dir, "git", f'#!/usr/bin/env bash\nexec {GIT} "$@"\n')
-    _stub(
-        bin_dir,
-        "uv",
-        "#!/usr/bin/env bash\n"
-        'echo "$(cat docs/scoreboard/data.json) then $(cat data/score.txt)" >"$CALLS"\n'
-        f"echo '{written}' >docs/scoreboard/data.json\n",
+    _stub(bin_dir, "gh", RUNNER_GH)
+    _stub(bin_dir, "uv", "#!/usr/bin/env bash\necho tonight >docs/scoreboard/data.json\n")
+    temp = tmp_path / "runner-temp"
+    temp.mkdir()
+    env = job.env | {
+        "PATH": f"{bin_dir}:{job.env['PATH']}",
+        "REPO": "a/b",
+        "RUNNER_TEMP": str(temp),
+        "RUNS": runs,
+    }
+    run = subprocess.run(
+        ["bash", "-e", "-c", _step("The score and the page, merged")],
+        cwd=clone,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=100,
     )
-    env = job.env | {"PATH": f"{bin_dir}:{job.env['PATH']}"}
-    subprocess.run(["bash", "-e", "-c", step], cwd=clone, env=env, check=True, timeout=60)
-    return (clone / "out" / "page.txt").read_text()
+    return run.returncode, run.stdout + run.stderr + job.calls.read_text()
 
 
-@pytest.mark.parametrize(("written", "differ"), [("tonight", 0), ("otherwise", 1)])
-def test_the_runner_s_page_is_compared_on_the_laptop_s_own_files(
-    tmp_path: Path, written: str, differ: int
+def _files(clone: Path, branch: str) -> list[str]:
+    return _git(clone, "show", "--name-only", "--format=", branch).split()
+
+
+def test_the_runner_merges_the_score_on_passing_checks_and_asks_for_the_page(
+    tmp_path: Path,
 ) -> None:
-    # given the laptop's page of the evening merged, and a later commit on main that rewrites it
-    job = _job(tmp_path)
-    laptop = tmp_path / "laptop"
-    subprocess.run([GIT, "clone", "-q", str(job.origin), str(laptop)], check=True)
-    for title, score, page in [
-        (f"Score the calls on {_today()}", "graded", "tonight"),
-        ("The front page", "graded", "later"),
-    ]:
-        (laptop / "data/score.txt").write_text(score + "\n")
-        (laptop / "docs/scoreboard/data.json").write_text(page + "\n")
-        subprocess.run([GIT, "-C", str(laptop), "commit", "-qam", title], check=True, env=job.env)
-    _git(laptop, "push", "-q", "origin", "main")
-    before = _git(job.origin, "for-each-ref")
-
-    # when the runner writes its own
-    told = _page_in_shadow(job, tmp_path, written)
-
-    # then it starts from the page before the laptop's with the laptop's score, counts the files
-    # that differ from the laptop's, not from the later page, and pushes nothing
-    assert job.calls.read_text() == '{"written": "yesterday"} then graded\n'
-    assert f"files that differ: {differ}\n" in told
-    assert _git(job.origin, "for-each-ref") == before
-
-
-def test_an_evening_the_laptop_wrote_no_page_compares_nothing(tmp_path: Path) -> None:
-    # given no page of the laptop's today
+    # given a new score and an answered trigger
     job = _job(tmp_path)
 
-    # when the runner's page step runs
-    told = _page_in_shadow(job, tmp_path, "tonight")
+    # when the checks of the branch's commit pass
+    code, log = _runner_publishes(job, tmp_path, "last success", trigger="a trigger\n")
 
-    # then it says so and writes none
-    assert "the laptop wrote none" in told and job.calls.read_text() == ""
+    # then one pull request holds the score, the page and the log, that commit is merged, and
+    # GitHub is asked to build the page
+    branch = f"score-{_today()}"
+    clone = tmp_path / "clone"
+    assert code == 0, log
+    assert _files(clone, branch) == [
+        "data/score.txt",
+        "data/trigger-log.csv",
+        "docs/scoreboard/data.json",
+    ]
+    head = _git(clone, "rev-parse", branch).strip()
+    assert f"gh workflow run ci.yml -R a/b --ref {branch}" in log
+    assert f"gh pr merge -R a/b --merge --match-head-commit {head} {branch}" in log
+    assert log.index("pr merge") < log.index("gh api -X POST repos/a/b/pages/builds")
+    assert "--head triggers-" not in log
+
+
+def test_the_runner_with_nothing_to_score_leaves_the_triggers_for_a_person(tmp_path: Path) -> None:
+    # given the score as it was and an answered trigger
+    job = _job(tmp_path)
+
+    # when the checks pass
+    code, log = _runner_publishes(
+        job, tmp_path, "last success", score="nothing to score\n", trigger="a trigger\n"
+    )
+
+    # then the page is merged alone, and the log waits in its own pull request
+    clone = tmp_path / "clone"
+    assert code == 0, log
+    assert _files(clone, f"scoreboard-{_today()}") == ["docs/scoreboard/data.json"]
+    assert _files(clone, f"triggers-{_today()}") == ["data/trigger-log.csv"]
+    assert f"scoreboard-{_today()}\n" in log[log.index("pr merge") :]
+    assert "pr merge" not in log[log.index("pages/builds") :]
+
+
+@pytest.mark.parametrize(
+    ("runs", "asked", "merged"),
+    [
+        ("last failure\nlast success", 2, True),
+        ("last failure\nlast failure", 2, False),
+        ("older success", 1, False),
+        ("last", 1, False),
+    ],
+    ids=["a failed run asked again", "failed twice", "an older commit's", "never ended"],
+)
+def test_the_runner_merges_only_on_a_passing_run_of_its_last_commit(
+    tmp_path: Path, runs: str, asked: int, merged: bool
+) -> None:
+    # given a new score
+    job = _job(tmp_path)
+
+    # when CI answers so
+    code, log = _runner_publishes(job, tmp_path, runs)
+
+    # then it is merged only on a passing run of the branch's last commit, else left open
+    assert log.count("gh workflow run ci.yml") == asked
+    assert ("gh pr merge" in log) is merged
+    assert (code == 0) is merged
+    assert f"--head score-{_today()}" in log
