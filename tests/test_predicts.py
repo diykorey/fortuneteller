@@ -1506,6 +1506,35 @@ def test_a_chinese_or_japanese_reasoning_splits_after_its_first_sentence(tmp_pat
     assert re.search(r"<details class=\"more\">.*次の文。", card, re.S)
 
 
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+def test_the_logo_and_title_lead_to_the_front_page(tmp_path: Path) -> None:
+    # given the page open on the US stats, the logo pressed once
+    stated, front, ledger = _today_fixture()
+    press = (
+        "if (!sessionStorage.getItem('pressed')) { sessionStorage.setItem('pressed', '1');"
+        " document.querySelector('#home svg').dispatchEvent(new MouseEvent('click',"
+        " { bubbles: true, cancelable: true })); }"
+        " else { document.querySelector('main').prepend(Object.assign(document.createElement('i'),"
+        " { id: 'at', textContent: location.pathname + ' '"
+        " + document.querySelector('[role=tab][aria-selected=true]').id + ' '"
+        " + document.querySelector('#regions [aria-pressed=true], #regions [aria-current]').textContent"
+        " })) }"
+    )
+
+    # when Chrome follows it, and when the page is read in German
+    dom = _render(
+        tmp_path, 390, stated, front, "#us-stats", ledger=ledger, script=press, needs="#at"
+    )
+    german = _render(tmp_path, 390, stated, front, "#us-stats", ledger=ledger, query="?lang=de")
+
+    # then All and Today open, and the German link keeps the language
+    at = re.search(r'<i id="at">(.*?)</i>', dom)
+    assert at is not None and at.group(1) == "/ tab-today All"
+    link = re.search(r'<a class="home" id="home" href="(.*?)">(.*?)</a>', german, re.S)
+    assert link is not None and link.group(1) == "de/"
+    assert "<svg" in link.group(2) and "<h1" in link.group(2)
+
+
 # Step 99 (docs/steps/theme-switch.md): the light and dark switch.
 THEME_PROBE = """<script>
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
