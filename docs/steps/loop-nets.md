@@ -17,7 +17,8 @@ Today a failure the job sees opens an issue, but a job that never runs says noth
 report of 2026-11-06 was missed under a closed lid, and on 2026-11-17 the outside timer's evening
 ask was off and nobody noticed. And one HTTP 500 fails a whole run: FRED's on 2026-11-19 (issue
 #371) stopped the evening before any price loaded. The gate needs four straight weeks of release
-days logged within 15 minutes, none missed.
+days logged within 15 minutes, none missed. (*Amended 2026-12-17:* logged before New York
+opens, [by the owner](../decisions.md#2026-12-17-on-time-at-the-gate-is-before-new-york-opens-by-the-owner).)
 
 ## The way to reach it
 
