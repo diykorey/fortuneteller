@@ -262,10 +262,17 @@ the job tree's `data/`).
 - **The files are the runner's own:** neither evening's checkout held the laptop's commit it is
   compared with. On 2026-12-07 the laptop's commit left the trigger log unchanged and the
   runner's equals it, so that day's equality there says little; on 2026-12-03 it changed.
+- **Corrected 2026-12-17: the seconds in the table are wrong, the verdict stands.** `logged_at` held
+  when the run began, not when the row was written
+  ([the log](rung-4-keep-score.md)). The runner's own logs (`gh run view RUN --log`) say when
+  TradingView showed each first actual, in New York: 2026-12-03 at 08:33:23 and 2026-12-04 at
+  08:34:25, so 3 and 4 minutes after the release, inside the bar's 15. The other days read:
+  2026-11-19 08:34:28, 11-25 08:37:17, 12-10 08:33:13, 12-16 08:33:32, and 12-17 08:46:32, which is
+  past 15 minutes.
 - **Not counted, the same result:** CPI and claims on 2026-12-10, 21 and 21 rows, equal but for
   `logged_at`. Its evening is not compared here.
 - **What it means in plain words:** on two release days in a row, GitHub's machine logged the same
-  calls as the laptop within seconds of the news, and its evening files were the laptop's to the last
+  calls as the laptop within five minutes of the news (*corrected 2026-12-17; it said seconds*), and its evening files were the laptop's to the last
   character. The expected outcome's "were Nasdaq to answer, the shadow would pass" stays **wrong**, as
   judged on 2026-11-17: the shadow failed twice, and passes only with the outside timer and the
   runner's store made the laptop's. By the steps' table, step 3 can start.
