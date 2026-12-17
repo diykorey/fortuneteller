@@ -49,7 +49,8 @@ runner's rows and grades are the ones on `main`.
   publishes the front page's guesses and explains the big moves, whose two files now go in a pull
   request of their own, `moves-DAY`. From 20:00 New York on a weekday, if the runner has merged
   neither `score-DAY` nor `scoreboard-DAY` and no `calls-` pull request is open, it grades and writes
-  the page as it does today. A laptop asleep at 18:00 asks the same at wake, so it never grades a
+  the page as it does today (*amended 2026-12-16:* nor over the runner's own pull request, still open).
+  A laptop asleep at 18:00 asks the same at wake, so it never grades a
   day the runner has.
 - **Checks on the runner's pull requests.** GitHub starts no CI for a pull request a workflow's
   token opens, but that token may ask a workflow to run. `ci.yml` gains `workflow_dispatch`, the
@@ -61,6 +62,20 @@ runner's rows and grades are the ones on `main`.
   runs nothing; so the way above stands. That token read it as mergeable under `main`'s rules. No
   pull request of the runner's has been merged yet: the first silent release day will show it.
   *2026-12-17 showed it:* the runner merged its own #717, all silent, under `main`'s rules.
+  *Amended 2026-12-16, at the build:* a failed check is asked once more, and the two share 60 minutes
+  in place of 30: CI took 11 to 18 minutes on most runs of 2026-12-15, 26 on one and 61 on another,
+  whose only fault was a slow machine. A pull request still open after that is left for a person:
+  the laptop does not grade over it at 20:00, as it never graded over its own.
+- **Publishing the page** (*added 2026-12-16*)**.** GitHub's documents say a push by a workflow's token
+  starts no build of the site, so the runner asks for one after its merge (`pages: write`). Tried
+  on a throwaway branch that day: the token's request was accepted and the site built.
+- **Which evening** (*added 2026-12-16*)**.** A laptop that wakes before 18:00 New York is catching up
+  the evening before: it asks about that day, and names its pull requests by it, so they never
+  take the names of the evening to come. The front page's guesses and the big moves go first; only
+  the grading waits for 20:00.
+- **The grades, compared** (*added 2026-12-16, from the review*)**.** Once the runner's is merged, the
+  laptop grades the evening from its own store and compares `data/score.txt` line by line; a line
+  that differs opens an issue and changes nothing. A caught-up evening is not compared.
 - **A failed run** opens an issue naming the step, as the script's `report` does.
 - **The page, first in shadow.** The runner has never run `scoreboard`. Before the evening moves, it
   writes the page beside the laptop's and uploads it with the run, committing nothing. *Built
@@ -103,6 +118,10 @@ Written 2026-12-15.
   fallback does nothing, and the laptop's evening has published the day's front pull request, as it
   does without the owner. An evening held by an open
   `calls-` pull request does not count.
+  *Amended 2026-12-16, before the build was merged:* and GitHub's list of site builds holds one of
+  that merge, or of a later commit, with status *built*, by 20:15 New York. An evening whose pull request is
+  left open on failed checks is a miss. The laptop's comparison finds no line of the grades that
+  differs.
 - **The dates** (*the release days added 2026-12-15, from FRED's calendar*)**:** this month's are
   2026-12-16, 12-17, 12-23, 12-24 and 12-31. The morning's pull request is merged after 2026-12-17's
   call, so the first two it leads are 12-23 and 12-24, with 12-31 to spare. The morning leads by 2026-12-31, so the gate's four weeks can start by 2027-01-03.
@@ -123,8 +142,8 @@ Written 2026-12-15.
 | --- | --- | --- |
 | 1 | The morning moves: built 2026-12-15 | Tests run the workflow's and the script's own steps with stand-ins: a silent day merged; a day with a call left open; the laptop adding nothing when the rows are there, adding the missing ones, and opening an issue on a differing one. Merged by 2026-12-31 |
 | 2 | The morning's two days | The morning bar, per day, in Results |
-| 3 | The page in shadow: built 2026-12-15 | The page bar, per evening, in Results |
-| 4 | The evening moves | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
+| 3 | The page in shadow: built 2026-12-15, passed 2026-12-16 | The page bar, per evening, in Results |
+| 4 | The evening moves: built 2026-12-16, merged after the page's two evenings | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
 | 5 | The evening's three days | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
 
 ## How you know it is right
@@ -134,6 +153,8 @@ Written 2026-12-15.
 - **A wrong row merged because the runner leads:** the laptop's comparison opens an issue, that day
   or when it wakes. With the laptop off for days nothing compares, as nothing compares the laptop's
   rows today when the runner fails; the grade still shows the row.
+- **The runner grades wrongly:** the laptop's own grades of the evening are compared with it. Two that agree
+  can still both be wrong, as the same code makes them; that is no different from today.
 - **The runner never starts:** the laptop's rows go in after 08:45, logged on time by its own
   clock, and its evening watch opens the issue, as now.
 - **Both miss:** no row, and the release day counts as missed at the gate.
@@ -147,7 +168,8 @@ Written 2026-12-15.
 ## Technical details
 
 - **Modify:** `.github/workflows/jobs.yml`, `.github/workflows/ci.yml` (`workflow_dispatch`),
-  `scripts/release-day.sh`, `fortuneteller unlogged` (`--differs` names a row that differs, `--rows`
+  `scripts/release-day.sh`, `scripts/systemd/fortuneteller-evening-score.service` (240 minutes, for
+  the wait until 20:00), `fortuneteller unlogged` (`--differs` names a row that differs, `--rows`
   prints the missing ones whole), tests in `tests/test_evening_prs.py`.
 - **Neither side logs the other's rows:** each reads `main` and every `calls-*-DAY` branch first, and
   adds only what none holds. The laptop makes its calls on a copy of the log without today's rows, so
@@ -161,13 +183,20 @@ Written 2026-12-15.
 | Evening | Files compared | Files that differ | Page took | Evening done, New York |
 | --- | --- | --- | --- | --- |
 | 2026-12-15 | 84, of which the laptop's commit changed 21 | **0** | 21 min | 19:12 |
+| 2026-12-16 | 86, of which the laptop's commit changed 21 | **0** | 27 min | 19:20 |
 
-`page.txt` of run 49674356058, against the laptop's 1b5df8e, gives the counts; the run's own steps
-give the times. Even the values read live were the same.
+The counts are `page.txt`, printed by each run's step *The page in shadow*: run 49674356058 against
+the laptop's commit 1b5df8e, run 49932117590 against its 16bfc37; the 21 are the files under the two
+folders in `git show --name-only` of those commits. *Page took* is that step's time and *evening
+done* the run's end, both in `gh run view`. The shadow takes the laptop's grades and big moves as
+given, so this tests the page alone.
 
-**In plain words:** on the first evening GitHub's machine wrote the page exactly as the laptop did.
-One more evening like it and the page passes.
+**In plain words:** on both evenings GitHub's machine, given the laptop's grades, wrote the page
+exactly as the laptop did, so **the page passes**. The expected outcome, that the first evening would
+differ and one fix would be needed, was wrong.
 
-The evening ended 48 minutes before the 20:00 bar of the evening's move. The checks on the pull
-request must fit in those minutes too: they took 11 minutes on one run of 2026-12-15 and 61 on
-another, so a slow one would miss the bar.
+The evenings ended 48 and 40 minutes before the 20:00 bar of the evening's move, and the checks on
+the pull request must fit in those minutes too. Of 126 `ci.yml` runs of 2026-12-15 and 12-16 (first
+tries, `gh run list -w ci.yml`), 124 passed, 122 of them in 10 to 18 minutes and the other two in 22
+and 26; two failed. A run that fails and is run again would miss the bar: one of 2026-12-15 was done
+73 minutes after it was first asked. The evening that leads no longer waits for the laptop's.
