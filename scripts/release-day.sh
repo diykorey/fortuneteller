@@ -319,8 +319,9 @@ The runner logs them; compared from 08:45 New York."
     previews=$(grep '^preview: ' "$out" | sed 's/^preview: //')
     [ -z "$previews" ] || popup "A statement today, $day" "$previews"
     pump_today
-    publish_kept
+    # Before the kept guesses, whose failed merge would end the run; they have later runs to go in.
     ! grep -q ",$day," "$ours" || check_runner
+    publish_kept
     rm -f "$ours"
     [ "$live" -eq 0 ] || report "fortuneteller live exited $live"
     exit 0
