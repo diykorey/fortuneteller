@@ -37,6 +37,12 @@ would bring back the selection rung 2 designed out.
 | `direction` | `up` or `down` for a call, else empty |
 | `probability`, `band_low`, `band_high` | as stated, empty when there is none; the band in the market's unit as in `observations` (a fraction for prices, basis points for the yield) |
 
+*Corrected 2026-12-17:* until that day a fetched row's `logged_at` was the time its run began, before
+it waited for the actual, so it is minutes too early; from then on it is when the row is written, as
+the table says. The old rows are left as they are, and the true times known are in
+[the loop off the laptop](loop-off-the-laptop.md#results). No grade changes: both times fall between
+the release and the close.
+
 Rows are written only on the release day from 08:30 New York; a run at any other time is a what-if,
 printed and not logged, so it cannot take the release's one entry. No consensus is stored: the repo
 is public, and a row per release would grow into a copy of Nasdaq's calendar. The surprise is read
