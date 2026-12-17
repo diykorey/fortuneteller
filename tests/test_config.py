@@ -8,10 +8,10 @@ from fortuneteller.config import Settings, settings
 
 
 def test_defaults() -> None:
-    # given the default settings singleton
-    # when reading its paths
+    # given the default settings singleton, its store set aside for the tests (conftest.py)
+    # when reading its paths, the store's from the class
     # then they match the documented defaults
-    assert settings.db_path == Path("data/fortuneteller.duckdb")
+    assert Settings.model_fields["db_path"].default == Path("data/fortuneteller.duckdb")
     assert settings.seed_dir == Path("data/seed")
     assert settings.schema_path == Path("schema.sql")
 

@@ -30,6 +30,8 @@ def no_calendars(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # Nasdaq's and TradingView's calendars are never asked in tests, and nothing is cached in data/;
     # a test that needs calendar rows patches expectations.fetch_calendars itself.
     monkeypatch.setattr(settings, "cache_dir", tmp_path / "cache")
+    # Nor is data/'s store opened: two tests at once would lock each other out of it.
+    monkeypatch.setattr(settings, "db_path", tmp_path / "test_default.duckdb")
     monkeypatch.setattr(settings, "calls_path", tmp_path / "calls.csv")
     monkeypatch.setattr(settings, "guesses_dir", tmp_path / "guesses")
     monkeypatch.setattr(expectations, "fetch_calendars", lambda days, cache_dir: ([], []))
