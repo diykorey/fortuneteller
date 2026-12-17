@@ -248,13 +248,16 @@ pump_today() {
     fi
 }
 
-# From 08:45 New York the laptop's rows, in $ours, are compared with main's and the day's calls
+# From 08:45 New York, and ten minutes after they were made if the number came late, so the runner
+# has had time to log the same, the laptop's rows, in $ours, are compared with main's and the day's calls
 # branches' (docs/steps/move-to-runner.md): one held with another value opens an issue and changes
 # nothing; those nobody logged go in the laptop's own pull request. The job's lock is held through
 # the wait; the next step that wants it is the draft, at 14:00.
 check_runner() {
-    local wait ref theirs=() folder differs missing
-    wait=$(($(TZ=America/New_York date -d "$day 08:45" +%s) - $(date +%s)))
+    local at wait ref theirs=() folder differs missing
+    at=$(TZ=America/New_York date -d "$day 08:45" +%s)
+    [ "$at" -ge $((made + 600)) ] || at=$((made + 600))
+    wait=$((at - $(date +%s)))
     [ "$wait" -le 0 ] || sleep "$wait"
     git -C "$main_checkout" fetch -q --prune origin '+refs/heads/calls-*:refs/remotes/origin/calls-*' &&
         git -C "$main_checkout" fetch -q origin &&
@@ -306,10 +309,11 @@ if [ "$step" = live ]; then
     awk -F, -v day="$day" 'NR == 1 || $3 != day' "$job_tree/$file" >"$ours"
     FT_CALLS_PATH="$ours" uv run --directory "$job_tree" fortuneteller live
     live=$?
+    made=$(date +%s)
     if grep -q ",$day," "$ours"; then
         popup "The calls of $day" \
             "$(grep -E ': actual |^.{12} (up|down|—) |^no prediction: |^trigger: ' "$out")
-The runner logs them; compared at 08:45 New York."
+The runner logs them; compared from 08:45 New York."
     fi
     # A statement later today pops up on its own, also on a day with no call (scheduled-statements.md).
     previews=$(grep '^preview: ' "$out" | sed 's/^preview: //')
