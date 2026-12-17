@@ -36,6 +36,11 @@ runner's rows and grades are the ones on `main`.
   `calls-laptop-DAY`, with the laptop's own `logged_at`, and an issue says so; a row that differs in any column but
   `logged_at` opens an issue and changes nothing. A laptop that wakes later compares then, against
   the rows already logged. The runner's own 08:45 fallback goes.
+  *Amended 2026-12-17, before the move:* it compares at 08:45 or ten minutes after it made its own
+  calls, whichever is later. That day TradingView showed the claims only at 08:46:32. The runner's
+  08:45 check, run at once, found no row of the laptop's and merged its own (#717); the laptop's
+  same six rows came seconds later in a pull request that could not be merged (#718, closed).
+  With the roles turned round the laptop would have done the same.
 - **The evening.** The runner, asked at 18:30, no longer waits for the laptop's score. It loads,
   uploads the store, and stops there if a `calls-` pull request is open, as now. Otherwise it runs
   `score`, `triggers` and `scoreboard` and opens the script's pull requests by the script's rules:
@@ -89,6 +94,10 @@ Written 2026-12-15.
   release; they equal the laptop's in every column but `logged_at`; no flow, day and market is
   in `data/calls.csv` twice. One missed: the laptop leads again until it is fixed, and two new days
   are taken.
+  *Amended 2026-12-17, before the first such day:* on a day TradingView shows the number after 08:35,
+  both limits count from the number, as the job's log gives it: in `main` or an open pull request,
+  and logged, within ten minutes. The move is judged by what the runner does with the number, not by
+  when the source shows it. The gate's own 15 minutes from the release are not changed here.
 - **The page in shadow,** on two evenings: every file under `docs/scoreboard/` and `docs/predicts/`
   that `scoreboard` writes equals the laptop's of the same evening, byte for byte, both run on the
   same commit's files. Allowed: the consensus figures of `data.json`'s `ahead`, read live, and what is
