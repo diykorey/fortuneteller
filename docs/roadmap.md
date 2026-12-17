@@ -149,6 +149,9 @@ from a named source:
   none missed, for the four straight weeks before the gate. *On time* means logged within 15
   minutes of the release, before New York opens. Counted from the logged_at column of
   data/calls.csv against the release calendar, and the misses the score command lists.
+  *Amended 2026-12-17, by the owner, before its four weeks begin*
+  ([why](decisions.md#2026-12-17-on-time-at-the-gate-is-before-new-york-opens-by-the-owner)): *on time*
+  means logged before New York opens, 09:30; the 15 minutes go. Each day's delay is listed at the gate.
 - **The page:** live on GitHub Pages, answering every kind listed in step 22.
 - **Readers:** at least 100 unique visitors in one week, by step 23's counter. *Amended 2026-11-15:* weeks run Monday to Sunday UTC, so the last, 2027-01-25 to 31, is
   read on 2027-02-01 ([step 23](steps/be-seen.md#the-rule-fixed-before-the-first-post)).

@@ -14,7 +14,8 @@ systemd timers on the owner's laptop (`scripts/release-day.sh`). Two of the last
 missed or late ([Decisions](../decisions.md), 2026-11-10 and 2026-11-11). At the end, a scheduled
 workflow runs the same commands on a GitHub runner, opens the same pull requests and issues, and
 the laptop's timers are off. The gate on 2027-01-31 then needs four straight weeks of release days
-logged within 15 minutes, none missed.
+logged within 15 minutes, none missed. (*Amended 2026-12-17:* logged before New York
+opens, [by the owner](../decisions.md#2026-12-17-on-time-at-the-gate-is-before-new-york-opens-by-the-owner).)
 
 ## The way to reach it
 

@@ -11,6 +11,22 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-17: On time at the gate is before New York opens, by the owner
+
+- **What:** the [gate](roadmap.md) of 2027-01-31 counts a release day as on time when its rows are
+  logged before New York opens, 09:30. Each day's delay after the release is listed beside it.
+  Chosen over keeping 15 minutes and looking for a faster source, and over keeping them as they were.
+- **Why:** the limit is there so that a call comes before the outcome, and the open is where the US
+  stock market can first answer; no reason for 15 was written down. On 2026-12-17 the source showed
+  the claims 16 minutes after the release, with both machines working. Neither limit comes before
+  currencies and bonds, which answer within seconds.
+- **Known when chosen:** this is easier to pass than the rule it replaces. It was changed before the
+  gate's four weeks, which start by 2027-01-03, and after six release days 3 to 7 minutes late and
+  one of 16.
+- **Retires:** "within 15 minutes of the release" in the gate of 2026-11-14's plan. The bars of
+  finished shadow runs keep theirs.
+- **Where:** [the roadmap](roadmap.md), amended; [the times](steps/loop-off-the-laptop.md#results).
+
 ## 2026-12-17: All kinds counted together by day, with no shared score, by the owner
 
 - **What:** the *Day by day* charts gain a first choice, *All together*: every prediction made on a
