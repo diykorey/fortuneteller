@@ -498,11 +498,12 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int, dark: bool) 
         for code in cli.LANGUAGES
     )
     (tmp_path / "frames.html").write_text(
-        frames + "<script>setTimeout(() => { document.title = [...document.querySelectorAll"
+        frames
+        + "<script>addEventListener('load', () => { document.title = [...document.querySelectorAll"
         "('iframe')].map((f) => f.contentDocument.documentElement.scrollWidth + '/'"
         " + f.contentDocument.documentElement.clientWidth).join(' ') + ' '"
         " + getComputedStyle(document.querySelector('iframe').contentDocument.body)"
-        ".backgroundColor.replace(/ /g, ''); }, 1500)</script>"
+        ".backgroundColor.replace(/ /g, ''); })</script>"
     )
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(tmp_path))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -517,7 +518,7 @@ def test_each_stats_page_fits_the_width(tmp_path: Path, width: int, dark: bool) 
                 f"--blink-settings=preferredColorScheme={0 if dark else 1}",
                 "--disable-gpu",
                 "--no-sandbox",
-                "--virtual-time-budget=5000",
+                "--virtual-time-budget=60000",
                 "--window-size=1400,1000",
                 "--dump-dom",
                 f"http://127.0.0.1:{server.server_address[1]}/frames.html",

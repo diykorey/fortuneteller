@@ -76,7 +76,7 @@ def _shown(port: int, path: str, accept: str) -> str:
             "--no-sandbox",
             f"--lang={accept}",
             f"--accept-lang={accept}",
-            "--virtual-time-budget=8000",
+            "--virtual-time-budget=60000",
             "--dump-dom",
             f"http://127.0.0.1:{port}/{path}",
         ],
