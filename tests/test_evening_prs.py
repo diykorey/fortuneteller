@@ -552,6 +552,27 @@ def test_the_laptop_logs_nothing_the_runner_logged_and_still_reads_pump_prices(
     assert "--head calls-" not in log and "issue create" not in log
 
 
+def test_the_laptop_waits_for_the_runner_s_rows_when_the_number_comes_late(tmp_path: Path) -> None:
+    # given a number so late that the runner's rows reach main only while the laptop waits
+    job = _job(tmp_path)
+    runner = tmp_path / "runner"
+    subprocess.run([GIT, "clone", "-q", str(job.origin), str(runner)], check=True)
+    with (runner / "data/calls.csv").open("a") as log_file:
+        log_file.write(_row())
+    subprocess.run([GIT, "-C", str(runner), "commit", "-qam", "calls"], check=True, env=job.env)
+    push = f'"{GIT}" -C "{runner}" push -q origin HEAD:refs/heads/main'
+    _stub(tmp_path / "bin", "sleep", f'#!/usr/bin/env bash\necho "sleep $1" >> "$CALLS"\n{push}\n')
+
+    # when the release-day job makes the same row, at any hour
+    log = _run(job, "live", LIVE=_row())
+
+    # then it waits ten minutes or more before it compares, and adds nothing
+    waited = [int(line.split()[1]) for line in log.splitlines() if line.startswith("sleep ")]
+    assert waited and waited[0] >= 590
+    assert f"every row of {_today()} is logged" in log
+    assert "--head calls-" not in log and "issue create" not in log
+
+
 @pytest.mark.parametrize(("outcome", "merged"), [("silent", True), ("call", False)])
 def test_the_laptop_logs_the_rows_the_runner_lacks(
     tmp_path: Path, outcome: str, merged: bool
