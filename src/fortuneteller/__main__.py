@@ -25,6 +25,7 @@ import sys
 import tempfile
 import textwrap
 import time
+from dataclasses import replace
 from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -2855,11 +2856,13 @@ def _fetch_actual(measure: str, day: date, live: bool, released: datetime) -> fl
 
 def _log_calls(calls: Sequence[study.LoggedCall], live: bool, released: datetime) -> int:
     """Logs the calls only on the release's day, from its release time: any other run is a what-if
-    and must not take the release's one entry in the log."""
+    and must not take the release's one entry in the log. Each row carries the time it is written,
+    not when the run began waiting for the actual, which can come minutes after the release."""
     if not live:
         print(f"not logged: a release is logged on its day from {released:%H:%M} New York")
         return 0
-    study.append_calls(settings.calls_path, calls)
+    written = _now()
+    study.append_calls(settings.calls_path, [replace(c, logged_at=written) for c in calls])
     print(f"logged {len(calls)} rows to {settings.calls_path}")
     return 0
 

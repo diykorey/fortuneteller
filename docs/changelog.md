@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-17 | A logged call carries the time its row is written; it had carried when the run began waiting for the number, 3 to 16 minutes too early on seven release days | [#721](https://github.com/diykorey/fortuneteller/pull/721) |
 | 2026-12-17 | Stats: *All together* counts every prediction by the day it was made, of every kind, with no shared score; it opens first | [#716](https://github.com/diykorey/fortuneteller/pull/716) |
 | 2026-12-17 | The page's logo and title lead to its front page, in the language being read | [#716](https://github.com/diykorey/fortuneteller/pull/716) |
 | 2026-12-16 | Step 58 done: the notifications work, by the owner, and the evening merged nine proposals left open since 2026-12-02; the page shows them after 18:30, not by it | [#709](https://github.com/diykorey/fortuneteller/pull/709) |
