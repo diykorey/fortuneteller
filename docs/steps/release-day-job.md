@@ -1,7 +1,8 @@
 # The release-day job
 
 > Answers [rung 5](rung-5-live-path.md)'s open question, decided 2026-10-14: the release day's
-> pull request opens with no one at the keyboard. Terms are in the [Glossary](../glossary.md).
+> pull request opens with no one at the keyboard. *Amended 2026-12-15:* the runner opens it, and the
+> laptop checks it at 08:45 New York ([the jobs moved to the runner](move-to-runner.md)). Terms are in the [Glossary](../glossary.md).
 
 ## The goal
 

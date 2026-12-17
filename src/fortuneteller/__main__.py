@@ -2883,8 +2883,45 @@ def unlogged(day: date, ours: Path, theirs: Sequence[Path]) -> list[tuple[str, s
     return [row for row in dict.fromkeys(rows(ours)) if row not in held]
 
 
+def differing(day: date, ours: Path, theirs: Sequence[Path]) -> list[str]:
+    """Each row of ``day`` in the log ``ours`` that a log of ``theirs`` holds otherwise, in any
+    column but ``logged_at``, one line a column: the market, our value and theirs."""
+
+    def rows(path: Path) -> list[dict[str, str]]:
+        with path.open(newline="") as log:
+            return [r for r in csv.DictReader(log) if r["day"] == day.isoformat()]
+
+    held = [row for path in theirs for row in rows(path)]
+    return list(
+        dict.fromkeys(
+            f"{day} {r['flow']}: {r['instrument']}: {column} {value or 'blank'}, "
+            f"theirs {other.get(column) or 'blank'}"
+            for r in rows(ours)
+            for other in held
+            if (other["flow"], other["instrument"]) == (r["flow"], r["instrument"])
+            for column, value in r.items()
+            if column != "logged_at" and other.get(column) != value
+        )
+    )
+
+
 def _unlogged(args: argparse.Namespace) -> int:
-    for flow, market in unlogged(args.day, args.ours, args.theirs):
+    if args.differs:
+        for line in differing(args.day, args.ours, args.theirs):
+            print(line)
+        return 0
+    missing = unlogged(args.day, args.ours, args.theirs)
+    if args.rows:
+        with args.ours.open(newline="") as log:
+            reader = csv.DictReader(log)
+            out = csv.DictWriter(sys.stdout, reader.fieldnames or [], lineterminator="\n")
+            out.writerows(
+                r
+                for r in reader
+                if r["day"] == args.day.isoformat() and (r["flow"], r["instrument"]) in missing
+            )
+        return 0
+    for flow, market in missing:
         print(f"{args.day} {flow}: {market}")
     return 0
 
@@ -8092,8 +8129,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="each (flow, market) row of DAY in the log OURS that no log THEIRS holds; step 46",
     )
     p_unlogged.add_argument("day", type=date.fromisoformat, help="the day, YYYY-MM-DD")
-    p_unlogged.add_argument("ours", type=Path, help="the runner's data/calls.csv")
+    p_unlogged.add_argument("ours", type=Path, help="the data/calls.csv compared")
     p_unlogged.add_argument("theirs", type=Path, nargs="+", help="each branch's data/calls.csv")
+    p_unlogged.add_argument("--rows", action="store_true", help="the rows as the log holds them")
+    p_unlogged.add_argument(
+        "--differs",
+        action="store_true",
+        help="instead, each row THEIRS holds with another value in a column but logged_at",
+    )
     p_unlogged.set_defaults(func=_unlogged)
 
     p_unstarted = sub.add_parser(

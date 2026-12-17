@@ -248,45 +248,81 @@ pump_today() {
     fi
 }
 
+# From 08:45 New York, and ten minutes after they were made if the number came late, so the runner
+# has had time to log the same, the laptop's rows, in $ours, are compared with main's and the day's calls
+# branches' (docs/steps/move-to-runner.md): one held with another value opens an issue and changes
+# nothing; those nobody logged go in the laptop's own pull request. The job's lock is held through
+# the wait; the next step that wants it is the draft, at 14:00.
+check_runner() {
+    local at wait ref theirs=() folder differs missing
+    at=$(TZ=America/New_York date -d "$day 08:45" +%s)
+    [ "$at" -ge $((made + 600)) ] || at=$((made + 600))
+    wait=$((at - $(date +%s)))
+    [ "$wait" -le 0 ] || sleep "$wait"
+    git -C "$main_checkout" fetch -q --prune origin '+refs/heads/calls-*:refs/remotes/origin/calls-*' &&
+        git -C "$main_checkout" fetch -q origin &&
+        git -C "$job_tree" switch -q --discard-changes --detach origin/main ||
+        report "fetching the runner's calls"
+    folder=$(mktemp -d)
+    for ref in origin/main $(git -C "$main_checkout" for-each-ref --format='%(refname:short)' \
+        "refs/remotes/origin/calls-*-$day"); do
+        git -C "$main_checkout" show "$ref:$file" >"$folder/${#theirs[@]}.csv" ||
+            report "reading $file on $ref"
+        theirs+=("$folder/${#theirs[@]}.csv")
+    done
+    differs=$(uv run --directory "$job_tree" fortuneteller unlogged --differs "$day" "$ours" "${theirs[@]}") &&
+        missing=$(uv run --directory "$job_tree" fortuneteller unlogged --rows "$day" "$ours" "${theirs[@]}") ||
+        report "comparing the calls with the runner's"
+    rm -rf "$folder"
+    if [ -n "$differs" ]; then
+        printf '%s\n' "$differs"
+        popup "The runner's calls of $day differ" "$differs"
+        gh issue create -R "$repo" --title "The runner's calls of $day differ from the laptop's" \
+            --body "$differs" || echo "the issue could not be opened"
+    fi
+    if [ -z "$missing" ]; then
+        echo "live: every row of $day is logged"
+        return 0
+    fi
+    printf '%s\n' "$missing" >>"$job_tree/$file"
+    open_pr "Log the laptop's calls of $day" "calls-laptop-$day" \
+        "The runner had not logged these rows by 08:45 New York; \`logged_at\` is when the laptop made them."
+    # Rows that are all silent claim nothing, so their pull request is merged here (decided
+    # 2026-10-28, docs/steps/jobless-claims.md); a call, or a run that failed, waits for a person.
+    if [ "$live" -eq 0 ] && [ "$(cut -d, -f6 <<<"$missing" | sort -u)" = silent ]; then
+        merge_pr "calls-laptop-$day"
+        missing="merged: every row silent"
+    else
+        missing="open for review"
+    fi
+    popup "The runner did not log $day's calls" "The laptop's are in calls-laptop-$day, $missing."
+    gh issue create -R "$repo" --title "The runner did not log $day's calls" \
+        --body "The laptop's are in calls-laptop-$day, $missing." || echo "the issue could not be opened"
+}
+
 if [ "$step" = live ]; then
     file=data/calls.csv
     files=$file
-    # The runner's fallback (docs/steps/loop-off-the-laptop.md, amended 2026-11-30): a day it
-    # logged in its own pull request, open or merged, is not logged again by a late laptop.
-    runner=$(gh pr list -R "$repo" --state all --head "calls-runner-$day" --json state,url \
-        --jq '.[] | select(.state != "CLOSED") | .url')
-    if [ -n "$runner" ]; then
-        echo "live: the runner logged $day's calls: $runner"
-        popup "The runner logged $day's calls" "$runner"
-        pump_today
-        publish_kept
-        exit 0
-    fi
-    FT_CALLS_PATH="$job_tree/$file" uv run --directory "$job_tree" fortuneteller live
+    # The runner leads the morning (docs/steps/move-to-runner.md): the laptop makes the day's calls
+    # on a copy of the log without today's rows, pops them up, and commits none here.
+    ours=$(mktemp)
+    awk -F, -v day="$day" 'NR == 1 || $3 != day' "$job_tree/$file" >"$ours"
+    FT_CALLS_PATH="$ours" uv run --directory "$job_tree" fortuneteller live
     live=$?
-    if ! git -C "$job_tree" diff --quiet -- "$file"; then
-        flows=$(git -C "$job_tree" diff -U0 -- "$file" | grep '^+[0-9]' | cut -d, -f2 |
-            sort -u | paste -sd-)
-        at=$(date -u +%H:%M:%SZ)
-        open_pr "Log the live $flows call of $day" "calls-$flows-$day" \
-            "Logged by the release-day job at $at; graded by \`score\` after the closes."
-        # Rows that are all silent claim nothing, so their pull request is merged here (decided
-        # 2026-10-28, docs/steps/jobless-claims.md); a call, or a run that failed, waits for a person.
-        if [ "$live" -eq 0 ] && grep -Eq 'rows? logged today, all silent$' "$out"; then
-            merge_pr "calls-$flows-$day"
-            kept="merged: every row silent"
-        else
-            kept="open for review"
-        fi
-        popup "Log the live $flows call of $day" \
+    made=$(date +%s)
+    if grep -q ",$day," "$ours"; then
+        popup "The calls of $day" \
             "$(grep -E ': actual |^.{12} (up|down|—) |^no prediction: |^trigger: ' "$out")
-$kept"
+The runner logs them; compared from 08:45 New York."
     fi
     # A statement later today pops up on its own, also on a day with no call (scheduled-statements.md).
     previews=$(grep '^preview: ' "$out" | sed 's/^preview: //')
     [ -z "$previews" ] || popup "A statement today, $day" "$previews"
     pump_today
+    # Before the kept guesses, whose failed merge would end the run; they have later runs to go in.
+    ! grep -q ",$day," "$ours" || check_runner
     publish_kept
+    rm -f "$ours"
     [ "$live" -eq 0 ] || report "fortuneteller live exited $live"
     exit 0
 fi
