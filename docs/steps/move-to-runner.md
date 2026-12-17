@@ -170,14 +170,18 @@ Written 2026-12-15.
 | 2026-12-15 | 84, of which the laptop's commit changed 21 | **0** | 21 min | 19:12 |
 | 2026-12-16 | 86, of which the laptop's commit changed 21 | **0** | 27 min | 19:20 |
 
-The runs' own logs give the counts and the times: 49674356058, against the laptop's 1b5df8e, and
-49932117590, against its 16bfc37. Even the values read live were the same.
+The counts are `page.txt`, printed by each run's step *The page in shadow*: run 49674356058 against
+the laptop's commit 1b5df8e, run 49932117590 against its 16bfc37; the 21 are the files under the two
+folders in `git show --name-only` of those commits. *Page took* is that step's time and *evening
+done* the run's end, both in `gh run view`. The shadow takes the laptop's grades and big moves as
+given, so this tests the page alone.
 
-**In plain words:** on both evenings GitHub's machine wrote the page exactly as the laptop did, so
-**the page passes**. The expected outcome, that the first evening would differ and one fix would be
-needed, was wrong.
+**In plain words:** on both evenings GitHub's machine, given the laptop's grades, wrote the page
+exactly as the laptop did, so **the page passes**. The expected outcome, that the first evening would
+differ and one fix would be needed, was wrong.
 
-The evenings ended 48 and 40 minutes before the 20:00 bar of the evening's move. The checks on the pull
-request must fit in those minutes too: they took 11 to 18 minutes on most runs of
-2026-12-15 and 61 on one, so a slow one would miss the bar. The evening that leads no longer waits
-for the laptop's, which took 16 minutes on the first.
+The evenings ended 48 and 40 minutes before the 20:00 bar of the evening's move, and the checks on
+the pull request must fit in those minutes too. Of 126 `ci.yml` runs of 2026-12-15 and 12-16 (first
+tries, `gh run list -w ci.yml`), 124 passed, 122 of them in 10 to 18 minutes and the other two in 22
+and 26; two failed. A run that fails and is run again would miss the bar: one of 2026-12-15 was done
+73 minutes after it was first asked. The evening that leads no longer waits for the laptop's.
