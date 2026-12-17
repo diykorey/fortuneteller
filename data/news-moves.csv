@@ -177,3 +177,16 @@ day,market,symbol,move,link,model
 2026-12-15,Coinbase shares,COIN,plunge 4.7% to a 52-week low,https://api.finexus.net/api/news/earnings/138297/html,claude-opus-5-5
 2026-12-15,Oracle shares,,jumps 9.9%,https://unusualwhales.com/news/stock-market-close-oracle-cloudflare-nvidia-low-2026-12-15,claude-opus-5-5
 2026-12-15,Anthropic shares,,a record high of $131.84,https://tilt.now/news/story/2026-12-15-anthropic-shares-hit-record-131-84-as-303-million-shares-9zrsgsiq1d3tpb6wklhciynup,claude-opus-5-5
+2026-12-16,Bitcoin,BTC,"crashes below $43,000",https://thecryptobasic.com/2026/12/16/bitcoin-crashes-below-43000-as-ethereum-loses-1320-xrp-falls-toward-0-72-and-solana-drops-below-54/,claude-opus-5-5
+2026-12-16,Ether,ETH,"falls below $1,320 in the crypto crash",https://thecryptobasic.com/2026/12/16/bitcoin-crashes-below-43000-as-ethereum-loses-1320-xrp-falls-toward-0-72-and-solana-drops-below-54/,claude-opus-5-5
+2026-12-16,British pound,GBPUSD,fell to a 20-month low against the dollar,https://features.financialjuice.com/2026/12/16/sterling-hits-20-month-low-as-boe-hike-bets-waver-europe-market-wrap/,claude-opus-5-5
+2026-12-16,Euro,EURUSD,fell to a 21-month low of $1.0694,https://www.economies.com/forex/eur-usd-news/euro-falls-below-1.07-as-weak-economic-data-complicate-ecb-policy-outlook-51196,claude-opus-5-5
+2026-12-16,BSE Sensex,,"plunged 922 points, down 1.09%",https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-plunges-over-900-pts-factors-behind-the-market-crash-573748-2026-12-16,claude-opus-5-5
+2026-12-16,S&P 500,SPY / ES,jumped 1.22%,https://finance.biggo.com/news/ecf1c2bd-e5a3-4898-9c8b-c7d15c4ee2c9,claude-opus-5-5
+2026-12-16,Nasdaq Composite,COMP,jumped 1.48%,https://usnewsamerica.com/nasdaq-jumps-1-48-percent-to-23448-50-as-chip-stocks-lead-a-us-market-rebound/,claude-opus-5-5
+2026-12-16,Stellantis,,tumbled to a record low below $3 in US trading,https://www.cnbc.com/2026/12/16/stocks-moving-the-most-today-live-updates.html,claude-opus-5-5
+2026-12-16,Jabil,,jumped 16%,https://moneycheck.com/jabil-jbl-stock-leads-sp-500-as-q1-earnings-top-estimates-by-22/,claude-opus-5-5
+2026-12-16,Micron Technology,,jumped 7%,https://financefeeds.com/mu-stock-jumps-7-apple-deal-before-q1-results/,claude-opus-5-5
+2026-12-16,Fervo Energy,,up 22.52%,https://www.tokenpost.com/news/investing/76841,claude-opus-5-5
+2026-12-16,Rocket Lab,,sank 10%,https://ibtimes.com.au/rocket-lab-shares-fall-iridium-deal-dilution-1880705,claude-opus-5-5
+2026-12-16,Colruyt,,tumbled 8%,https://www.globalbankingandfinance.com/colruyt-shares-take-tumble-fresh-profit-warning-weak-results/,claude-opus-5-5

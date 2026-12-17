@@ -11,6 +11,17 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-17: All kinds counted together by day, with no shared score, by the owner
+
+- **What:** the *Day by day* charts gain a first choice, *All together*: every prediction made on a
+  day, of every kind and the oil expert's too, by came true, did not and still waiting. It opens
+  first. No share right is given for them together.
+- **Why:** the owner asked to see a day's predictions in one picture. Chosen over a shared score as
+  well: almost all are quick guesses, which would hide how the tested forecasts do.
+- **Retires:** 2026-11-30's "never added to another's", for counts only; each kind is still scored
+  apart.
+- **Where:** [step 66](steps/day-by-day.md), amended.
+
 ## 2026-12-16: Germany's shop price after the move to the runner, by the owner
 
 **What:** [step 81](steps/open-prices.md#results) found Open Prices closable for Germany. Building
