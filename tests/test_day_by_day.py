@@ -61,10 +61,32 @@ def test_the_section_has_a_switch_button_and_charts_per_kind() -> None:
     # when the section is written
     html = cli.day_section(kinds)
 
-    # then each kind has a button and its first chart; with 1 known, the second is a sentence
-    assert html.count("<button") == 2 and html.count("<svg") == 2
+    # then each kind, and all together before them, has a button and its first chart; with 1
+    # known, a kind's second is a sentence
+    assert html.count("<button") == 3 and html.count("<svg") == 3
     assert html.count("data-t-html='chart.few_table'") == 2
     assert f"data-t-html-args='{escape(json.dumps({'n': 1}))}'" in html
+
+
+def test_all_together_counts_every_kind_by_the_day_made_and_gives_no_score() -> None:
+    # given 40 decided news guesses, a report-day call, a void and an oil guess of no kind here
+    news = [_row("2026-11-23", "2026-11-30", "came true") for _ in range(40)]
+    news += [_row("2026-11-24", "2026-12-01", "void")]
+    calls = [_row("2026-11-23", "2026-11-23", "did not")]
+    oil = [_row("2026-11-24", "2026-12-30", "")]
+
+    # when the section is written
+    html = cli.day_section([("news", news), ("report_day", calls)], oil)
+
+    # then all together comes first, its bars adding the kinds and the oil guess, the void left
+    # out and named, with no second chart and no share, though a kind's own 40 draw theirs
+    first = html[html.index("<section") : html.index("</section>")]
+    assert html.index("data-kind='all'") < html.index("data-kind='news'")
+    assert "<tr><td>2026-11-23</td><td>40</td><td>1</td><td>0</td></tr>" in first
+    assert "<tr><td>2026-11-24</td><td>0</td><td>0</td><td>1</td></tr>" in first
+    assert "chart.voided" in first and first.count("<svg") == 1
+    assert not re.search(r"chart\.(by_known|few_table|known_none|of|percent|share)", first)
+    assert "chart.by_known" in html
 
 
 def test_the_second_chart_is_drawn_from_30_known_with_its_first_and_last_day_named() -> None:
