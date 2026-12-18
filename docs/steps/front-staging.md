@@ -133,7 +133,32 @@ detached `origin/main`, goes on only when `git diff` finds `front.csv` changed, 
 earlier `front-` pull request only when `git rev-list --count origin/main..` gives 1, commits only
 `front.csv` to `front-DAY`, and calls no merge on it.
 
-**Pending:** step 4, the first front pull request, from the first evening score whose proposal
-differs, from Monday 2026-11-23; its number goes here. With it, the two checks of *How you know it
-is right* (the evening's merged pull request leaves `front.csv` alone; CI runs the locked-field
-test on the front pull request).
+**Step 4, read 2026-12-18.** The first front pull request is **#411**, opened 2026-11-22 at 16:47
+UTC with the job's own title and body (*Tonight's proposal for the front page's guesses…*). It was
+opened 41 seconds after #410 (one card per area) was merged at 16:46:27 UTC, on a Sunday at 11:47
+New York, hours before the evening's 18:30, so by a run by hand (`gh pr view 410 --json mergedAt`,
+`gh pr view 411 --json createdAt`). The owner reworded it (e570c95) and merged it at 17:28 UTC.
+The first the scheduled evening opened is **#434**, 2026-11-23 at 23:25 UTC, on a branch of its
+own from the evening's run, as step 3 read in the script; the owner closed it unmerged at 00:01
+UTC, keeping the words of #411 (its comment, `gh pr view 434`).
+
+The checks:
+
+- **The expected outcome**, read with `git log origin/main --first-parent -- docs/predicts/front.csv`:
+  no commit touched `front.csv` between #411's opening and its merge, so the page kept what it
+  showed until the owner merged. But what it showed was no longer the seeded two: #410, a change
+  made by hand, rewrote `front.csv` a minute before, and #441 (2026-11-24, also by hand) touched it
+  too. So the outcome did not hold as written: the first front pull request came from a run by
+  hand, not from the evening, and the page it replaced was #410's.
+- **A rewording cannot regrade:** CI's `check` passed on #411 and #434 (`gh pr checks 411`,
+  `gh pr checks 434`); CI runs the whole suite, the locked-field test with it.
+- **Nothing reaches the front page unmerged:** of the 20 merged *Score the calls* pull requests,
+  none touches `front.csv`: `gh pr list --state merged -L 300 --search "Score the calls in:title"
+  --json number,files -q '[.[]|select([.files[].path]|any(test("front.csv")))|.number]'` prints
+  `[]`. This covers the pull requests the evening's grading opens, which all carry that title.
+
+**In plain words:** the front page's guesses wait for the owner. The first proposal was reworded
+and published, the first the evening made on its own was turned down, and no grading pull request
+changed the front page. The expected outcome did not hold as written: the first proposal came
+from a run by hand after a change of layout, a day before the evening's first, and two changes by
+hand also wrote `front.csv` directly. Step 51 is done.
