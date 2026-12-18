@@ -359,7 +359,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 34: a same-day source for earnings** ([the spec](steps/earnings-same-day.md)): step 1
   done, Yahoo's kind is Nasdaq's on 102 of 110 reports (92.7%, bar 90%). Next: the speed, asked on
   each member's report from 2026-11-23 to 2027-01-31; the first, Salesforce's of 2026-12-02, took
-  3 h 54 min (bar, a median of 2 hours). Nike's is asked on 2026-12-17.
+  3 h 54 min (bar, a median of 2 hours); Nike's of 2026-12-17, 2 h 15 min. January's are next.
 - **Step 33: the earnings kept current** ([the spec](steps/earnings-current.md)): steps 1 and 2
   done; the first refresh, 2026-11-23, added Walmart's report of 2026-11-19 and changed no answer; the
   second, 2026-11-30, none, after the SEC's filing pages are all fetched again; the third,
