@@ -122,6 +122,8 @@ Written 2026-12-15.
   that merge, or of a later commit, with status *built*, by 20:15 New York. An evening whose pull request is
   left open on failed checks is a miss. The laptop's comparison finds no line of the grades that
   differs.
+  *Amended 2026-12-18, after the first evening missed:* a missed evening is not one of the three;
+  the next weekday evening is taken in its place, as the morning's and the page's misses are.
 - **The dates** (*the release days added 2026-12-15, from FRED's calendar*)**:** this month's are
   2026-12-16, 12-17, 12-23, 12-24 and 12-31. The morning's pull request is merged after 2026-12-17's
   call, so the first two it leads are 12-23 and 12-24, with 12-31 to spare. The morning leads by 2026-12-31, so the gate's four weeks can start by 2027-01-03.
@@ -200,3 +202,26 @@ the pull request must fit in those minutes too. Of 126 `ci.yml` runs of 2026-12-
 tries, `gh run list -w ci.yml`), 124 passed, 122 of them in 10 to 18 minutes and the other two in 22
 and 26; two failed. A run that fails and is run again would miss the bar: one of 2026-12-15 was done
 73 minutes after it was first asked. The evening that leads no longer waits for the laptop's.
+
+### The evening
+
+| Evening | Runner's `score-` or `scoreboard-` merged by 20:00 | Laptop's fallback | Front pull request | Verdict |
+| --- | --- | --- | --- | --- |
+| 2026-12-17 | no: the run failed at 18:39 New York | graded, `score-2026-12-17` (#729) opened 20:32, merged 20:50 | #724, merged 18:07 | **miss** |
+
+The run is 50183592883 (`gh run view 50183592883`): started 18:30, it stopped in `load-surprises`
+when Nasdaq's calendar did not answer for 2026-12-16 and 2026-12-17 after its 30 s and 90 s retries
+(the lines `retrying Nasdaq … in 30 s` and `in 90 s` of `gh run view --log`), and opened issue #726
+(`gh issue view 726`). Its second attempt, started by hand at 19:03, failed the same way at 19:12
+(`gh run view 50183592883 --attempt 2`). From the laptop, at 19:05, the same request with the
+project's headers answered in 0.2 s (`sources.NASDAQ_CALENDAR_URL` asked with `urllib`, timed by
+hand). The times of #729 and #724 are from `gh pr view`. The bar's first clause failing, its others
+(the page's date, the site build, the comparison of grades) were not judged.
+
+**In plain words:** the runner's first evening in charge failed on one calendar that would not
+answer it. The laptop's fallback graded in its place, 50 minutes past the bar, so the day was graded
+and the evening is a miss. The expected outcome, the runner's pull request merged by 19:30, was
+wrong. A day Nasdaq does not answer now takes TradingView's forecast
+([consensus-fallback.md](consensus-fallback.md#amended-2026-12-18-a-day-nasdaq-does-not-answer),
+#728), and, by the amendment above, the three evenings are taken from 2026-12-18: 12-18, 12-21 and
+12-22. A second miss of this bar goes to a decisions entry before a third try.
