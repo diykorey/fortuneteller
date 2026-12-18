@@ -393,7 +393,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   twice on Nasdaq's calendar timing out on the runner (#726), and the laptop graded in its place;
   a day Nasdaq does not answer now takes TradingView's forecast
   ([the fix](steps/consensus-fallback.md#amended-2026-12-18-a-day-nasdaq-does-not-answer)), its
-  results read on the runner's evenings to 2026-12-31.
+  results read on the runner's evenings to 2026-12-31. The evening's three days are taken again
+  from 2026-12-18.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
   from the headline instead of the core print. It waits for the next one.
