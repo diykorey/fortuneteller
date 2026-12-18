@@ -225,3 +225,12 @@ wrong. A day Nasdaq does not answer now takes TradingView's forecast
 ([consensus-fallback.md](consensus-fallback.md#amended-2026-12-18-a-day-nasdaq-does-not-answer),
 #728), and, by the amendment above, the three evenings are taken from 2026-12-18: 12-18, 12-21 and
 12-22. A second miss of this bar goes to a decisions entry before a third try.
+
+*Added 2026-12-18, the cause:* the runner's morning of 2026-12-18 failed the same way (#734; it
+does not lead the morning before 12-23, so nothing is counted). A probe run on three of GitHub's
+images, each from its own address, asked Nasdaq with the project's headers: the Python that uv
+downloads on `ubuntu-latest` (3.12.16, OpenSSL 3.5.10) got no answer, Ubuntu 24.04's own (3.12.3,
+OpenSSL 3.0.13, the laptop's) got its calendar in 0.1 s, and 22.04's (3.10, OpenSSL 3.0.2) a 403.
+So Nasdaq turns away a TLS client, not GitHub's addresses. The jobs run on Ubuntu 24.04 with its own
+Python since #735.
+

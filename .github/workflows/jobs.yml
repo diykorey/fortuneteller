@@ -35,10 +35,13 @@ concurrency:
 env:
   GH_TOKEN: ${{ github.token }}
   REPO: ${{ github.repository }}
+  # Ubuntu 24.04's own Python 3.12, with OpenSSL 3.0, the client Nasdaq's calendar answers. From
+  # 2026-12-17 it no longer answered uv's downloaded 3.12.16 (OpenSSL 3.5.10) on ubuntu-latest (#734).
+  UV_PYTHON_PREFERENCE: only-system
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - name: Which step
