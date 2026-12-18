@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 47: Fortuneteller predicts** ([the spec](steps/predicts.md)), closed 2026-12-18 by the
+owner. The page of *if* cards, published 2026-11-21, was replaced the next day by step 49's stated
+forecasts, so step 3's bars on the *if* cards are not checked.
+
 **Step 58: the publishing schedule** ([the spec](steps/publishing-schedule.md)), done 2026-12-16.
 Guesses drafted at 14:00 New York, a reminder at 16:00, published in the evening as they stand,
 every day. The owner says the notifications work, and the evening has merged nine proposals left
@@ -339,9 +343,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   will happen, from the long run and after news, each kept and graded. Asked for by the owner
   2026-11-21. 5 of 29 pairs hold; three forecasts stated and kept, the first graded on
   2026-12-21. Next: step 4, its first grades in Results.
-- **Step 47: Fortuneteller predicts** ([the spec](steps/predicts.md)): a page of one to five
-  dated *if* cards from what holds, asked for by the owner 2026-11-21. Published 2026-11-21, then
-  reworded for a reader without financial training. Next: step 3's bars checked on the live page.
 - **Step 44: a page a stranger reads** ([the spec](steps/readers.md)): the first screen on the
   answers that hold, market names outside a closed *workings*, and the Dow's reports of the next
   seven days with what followed each kind, for step 23's readers. Chosen 2026-11-21 by the owner.
