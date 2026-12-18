@@ -34,7 +34,7 @@ def no_calendars(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "db_path", tmp_path / "test_default.duckdb")
     monkeypatch.setattr(settings, "calls_path", tmp_path / "calls.csv")
     monkeypatch.setattr(settings, "guesses_dir", tmp_path / "guesses")
-    monkeypatch.setattr(expectations, "fetch_calendars", lambda days, cache_dir: ([], []))
+    monkeypatch.setattr(expectations, "fetch_calendars", lambda days, cache_dir: ([], [], []))
 
     def refuse(url: str, what: str, timeout: float) -> bytes:
         raise AssertionError(f"a test asked {what}")

@@ -505,19 +505,39 @@ def match_consensus(
     return consensus, left_out, filled_in
 
 
+# More days than this unanswered in one run is a lost cache or a long outage, not one evening's
+# miss (docs/steps/consensus-fallback.md, amended 2026-12-18).
+UNANSWERED_LIMIT = 3
+
+
+def _nasdaq_reply(day: date, cache_dir: Path) -> bytes | None:
+    try:
+        return sources.fetch_nasdaq_day(day, cache_dir)
+    except sources.CalendarError:
+        return None
+
+
 def fetch_calendars(
     days: Iterable[date], cache_dir: Path
-) -> tuple[list[sources.CalendarRow], list[sources.CalendarRow]]:
+) -> tuple[list[sources.CalendarRow], list[sources.CalendarRow], list[date]]:
     """Nasdaq's and TradingView's rows for the consensus measures on ``days`` from
-    ``CONSENSUS_SINCE``; Nasdaq answers slowly, so four of its days are asked at a time."""
+    ``CONSENSUS_SINCE``, and the days Nasdaq did not answer, read as days it lists nothing; more
+    than ``UNANSWERED_LIMIT`` of them refuse. Nasdaq answers slowly, so four of its days are asked
+    at a time."""
     days = sorted({day for day in days if day >= CONSENSUS_SINCE})
     nasdaq_names = [names[0] for names in CONSENSUS_ROWS.values()]
     check_names = [names[1] for names in CONSENSUS_ROWS.values()]
     with ThreadPoolExecutor(4) as pool:
-        replies = list(pool.map(lambda d: sources.fetch_nasdaq_day(d, cache_dir), days))
+        replies = list(pool.map(lambda d: _nasdaq_reply(d, cache_dir), days))
+    unanswered = [day for day, reply in zip(days, replies, strict=True) if reply is None]
+    if len(unanswered) > UNANSWERED_LIMIT:
+        raise sources.CalendarError(
+            f"Nasdaq did not answer for {len(unanswered)} days, {unanswered[0]} to {unanswered[-1]}"
+        )
     nasdaq = [
         row
         for day, reply in zip(days, replies, strict=True)
+        if reply is not None
         for row in sources.parse_nasdaq_day(reply, day, nasdaq_names)
     ]
     quarters = sorted({sources.quarter_start(day) for day in days})
@@ -528,7 +548,7 @@ def fetch_calendars(
             sources.fetch_tradingview_quarter(quarter, cache_dir), check_names
         )
     ]
-    return nasdaq, tradingview
+    return nasdaq, tradingview, unanswered
 
 
 @dataclass(frozen=True)
@@ -613,6 +633,7 @@ class NasdaqConsensus:
     def __init__(self) -> None:
         self.left_out: list[str] = []
         self.filled_in: list[str] = []
+        self.unanswered: list[date] = []
 
     def expectations(
         self, events: Sequence[EventInstance], actuals: Sequence[Actual], api_key: str
@@ -624,7 +645,7 @@ class NasdaqConsensus:
             event.event_id: event.event_ts.replace(tzinfo=UTC).astimezone(self.zone).date()
             for event in events
         }
-        nasdaq, tradingview = fetch_calendars(
+        nasdaq, tradingview, self.unanswered = fetch_calendars(
             (released[a.event_id] for a in wanted), settings.cache_dir
         )
         consensus, self.left_out, self.filled_in = match_consensus(
