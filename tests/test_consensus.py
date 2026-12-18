@@ -1,12 +1,13 @@
 """The published consensus: Nasdaq's calendar, each release's row, checked against TradingView's."""
 
 import json
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
 from fortuneteller import expectations, flows, sources
+from fortuneteller.__main__ import nasdaq_notes
 from fortuneteller.expectations import Actual, build_surprises, match_consensus
 from fortuneteller.sources import CalendarError, CalendarRow, FirstRelease
 
@@ -332,7 +333,7 @@ def test_the_source_gives_each_release_its_consensus_known_the_evening_before(
     actual = Actual(event.event_id, sources.CORE, date(2026, 8, 1), 0.31, "percent")
     rows = [CalendarRow("Core CPI", DAY, 0.3, 0.2), CalendarRow("Core CPI", DAY, 2.4, 2.4)]
     checks = [CalendarRow("Core Inflation Rate MoM", DAY, 0.3, 0.2)]
-    monkeypatch.setattr(expectations, "fetch_calendars", lambda days, cache_dir: (rows, checks))
+    monkeypatch.setattr(expectations, "fetch_calendars", lambda days, cache_dir: (rows, checks, []))
 
     # when the source is asked
     found = expectations.NasdaqConsensus().expectations([event], [actual], "key")
@@ -351,7 +352,7 @@ def test_the_source_takes_tradingview_s_forecast_where_nasdaq_has_no_row(
     )
     actual = Actual(event.event_id, sources.CORE, date(2026, 8, 1), 0.31, "percent")
     checks = [CalendarRow("Core Inflation Rate MoM", DAY, None, 0.2)]
-    monkeypatch.setattr(expectations, "fetch_calendars", lambda days, cache_dir: ([], checks))
+    monkeypatch.setattr(expectations, "fetch_calendars", lambda days, cache_dir: ([], checks, []))
     source = expectations.NasdaqConsensus()
 
     # when the source is asked
@@ -364,6 +365,125 @@ def test_the_source_takes_tradingview_s_forecast_where_nasdaq_has_no_row(
         (expectations.NASDAQ_CONSENSUS, 0.11)
     ]
     assert source.filled_in == ["core on 2026-09-11: TradingView 0.2"]
+
+
+# The real calendars, which the suite's autouse fixture stubs out.
+FETCH_CALENDARS = expectations.fetch_calendars
+
+
+def _silent_nasdaq(
+    monkeypatch: pytest.MonkeyPatch, silent: set[date], tradingview: bytes
+) -> list[date]:
+    """Nasdaq timing out on the days in ``silent`` and listing nothing on the others."""
+    asked: list[date] = []
+
+    def answer(url: str, what: str, timeout: float) -> bytes:
+        day = date.fromisoformat(url.rsplit("=", 1)[1]) - timedelta(days=1)
+        asked.append(day)
+        if day in silent:
+            raise CalendarError(f"Nasdaq {day} failed: The read operation timed out")
+        return b'{"data": {"rows": []}}'
+
+    monkeypatch.setattr(sources, "_calendar_get", answer)
+    monkeypatch.setattr(sources, "fetch_tradingview_quarter", lambda q, cache_dir: tradingview)
+    monkeypatch.setattr(expectations, "fetch_calendars", FETCH_CALENDARS)
+    return asked
+
+
+def test_a_day_nasdaq_does_not_answer_takes_tradingview_s_forecast_and_is_not_kept(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given CPI released 2026-09-11, Nasdaq timing out on that day, TradingView's forecast of 0.2
+    event = flows.to_event_instance(
+        FirstRelease(date(2026, 8, 1), date(2026, 9, 11), 100.0), flows.CPI_FLOW
+    )
+    actual = Actual(event.event_id, sources.CORE, date(2026, 8, 1), 0.31, "percent")
+    _silent_nasdaq(
+        monkeypatch, {DAY}, _tradingview(("Core Inflation Rate MoM", DAY.isoformat(), 0.2))
+    )
+    monkeypatch.setattr(expectations.settings, "cache_dir", tmp_path)
+    source = expectations.NasdaqConsensus()
+
+    # when the source is asked
+    found = source.expectations([event], [actual], "key")
+
+    # then TradingView's 0.2 is taken, the day is named as not answered, and nothing of it is kept
+    assert [e.value for e in found] == [0.2]
+    assert source.unanswered == [DAY]
+    assert source.filled_in == ["core on 2026-09-11: TradingView 0.2"]
+    assert not (tmp_path / "nasdaq" / f"{DAY}.json").exists()
+
+    # and when a later run finds Nasdaq answering with its consensus of 0.2 beside a 0.3 print
+    monkeypatch.setattr(
+        sources,
+        "_calendar_get",
+        lambda url, what, timeout: _nasdaq(("United States", "Core CPI", "0.3%", "0.2%")),
+    )
+    again = expectations.NasdaqConsensus()
+    found = again.expectations([event], [actual], "key")
+
+    # then Nasdaq's row is read, with no day unanswered and nothing filled in
+    assert [e.value for e in found] == [0.2]
+    assert again.unanswered == []
+    assert again.filled_in == []
+
+
+def test_three_days_nasdaq_does_not_answer_are_filled_in(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given Nasdaq timing out on three days of four
+    days = [date(2026, 9, d) for d in (8, 9, 10, 11)]
+    _silent_nasdaq(monkeypatch, set(days[1:]), _tradingview())
+
+    # when the calendars are read
+    nasdaq, _tradingview_rows, unanswered = expectations.fetch_calendars(days, tmp_path)
+
+    # then the three are named, and the one answered is kept
+    assert unanswered == days[1:]
+    assert nasdaq == []
+    assert [f.name for f in (tmp_path / "nasdaq").iterdir()] == ["2026-09-08.json"]
+
+
+def test_a_reply_nasdaq_sent_is_still_read_and_an_unreadable_one_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given Nasdaq answering with a core CPI row whose actual is not a number
+    monkeypatch.setattr(
+        sources,
+        "_calendar_get",
+        lambda url, what, timeout: _nasdaq(("United States", "Core CPI", "n/a", "0.2%")),
+    )
+    monkeypatch.setattr(sources, "fetch_tradingview_quarter", lambda q, c: _tradingview())
+    monkeypatch.setattr(expectations, "fetch_calendars", FETCH_CALENDARS)
+
+    # when / then the calendars are refused, not taken as a day not answered
+    with pytest.raises(CalendarError, match="unreadable"):
+        expectations.fetch_calendars([DAY], tmp_path)
+
+
+def test_more_than_three_days_nasdaq_does_not_answer_are_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given Nasdaq timing out on four days
+    days = [date(2026, 9, d) for d in (8, 9, 10, 11)]
+    _silent_nasdaq(monkeypatch, set(days), _tradingview())
+
+    # when / then the calendars are refused, as before the amendment
+    with pytest.raises(CalendarError, match="did not answer for 4 days"):
+        expectations.fetch_calendars(days, tmp_path)
+
+
+def test_the_days_nasdaq_does_not_answer_are_printed(capsys: pytest.CaptureFixture[str]) -> None:
+    # given a source whose run Nasdaq did not answer on one day
+    source = expectations.NasdaqConsensus()
+    source.unanswered = [DAY]
+
+    # when its notes are printed
+    for line in nasdaq_notes(source):
+        print(line)
+
+    # then the day is named
+    assert "  Nasdaq did not answer for 2026-09-11" in capsys.readouterr().out
 
 
 def _tradingview(*rows: tuple[str, str, float | None]) -> bytes:
