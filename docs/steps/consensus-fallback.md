@@ -91,6 +91,52 @@ takes its Brier score without COVID from just over a coin's 0.25 to just under i
 coin with p under 0.05. The probabilities are no more trustworthy than before: the change is the
 width of one call, and it is reported as the rule fixed in advance requires.
 
+## Amended 2026-12-18: a day Nasdaq does not answer
+
+**In plain words:** one calendar that does not answer should not stop the evening.
+
+On 2026-12-17 the runner's evening asked Nasdaq's calendar for 2026-12-16 and 2026-12-17, the
+two days not yet kept. Both timed out on every retry, at 01:30 and again at 02:03 EET, and
+`load-surprises` stopped the whole evening before any grading (issue #726). The same request
+from the laptop at 02:05 EET answered in 0.2 s; the runner's earlier evenings had reached Nasdaq
+without a retry. The laptop graded in its place ([move-to-runner.md](move-to-runner.md)).
+
+The rule, fixed before the change is built:
+
+- **A day not answered is a day with no row, for that run only.** In `load-surprises`, a
+  Nasdaq day whose request fails after its retries (a timeout, a broken connection or an HTTP
+  error) counts as a day Nasdaq lists nothing. The rule above then applies unchanged, the
+  earlier bullets included: TradingView's forecast fills in where it has one, unchecked and named
+  among the releases filled in, and a release with neither has no consensus that run. The day is
+  the release's New York day; Nasdaq is asked the day after, as always.
+- **A reply is still read.** Whatever Nasdaq sends back, an empty day or an error code, is read
+  as before; only a request that gets no reply counts as not answered.
+- **Named.** `load-surprises` prints `Nasdaq did not answer for DAY` for each such day.
+- **Never kept.** The day is not written to the cache; the days Nasdaq did answer are kept as
+  before. Every later run asks Nasdaq again, and since `load-surprises` replaces the stored
+  surprises each run, the first run Nasdaq answers puts its value back.
+- **At most three days.** More than three days unanswered in one run is a lost cache or a long
+  outage, not one evening's miss: `load-surprises` refuses as before. An evening asks only the
+  days not yet kept, two on 2026-12-17.
+- **Nothing else.** `predict --actual` still refuses when Nasdaq does not answer: a morning call
+  is made once, and the laptop makes the same calls from its own copy and adds any row the
+  runner lacks ([move-to-runner.md](move-to-runner.md)), so the morning is covered. The
+  scoreboard's next consensus keeps its own handling.
+
+This measures no link: a filled-in value lasts only until the next run Nasdaq answers, so no
+verdict is re-measured. **Expected outcome:** on an evening Nasdaq does not answer, the runner
+grades as on any other, and only the releases on the unanswered days carry TradingView's
+forecast, until a later run.
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 3 | The rule in `expectations.fetch_calendars` and `load-surprises` | Tests, each shown failing on `main` before the change: a day whose request fails gets TradingView's forecast, is printed `Nasdaq did not answer for DAY` and leaves no cache file, and the next run with Nasdaq answering takes Nasdaq's value; three failing days are filled in, four refuse |
+| 4 | Results: the runner's evenings | For each runner evening from the merge to 2026-12-31: whether `load-surprises` passed, the days Nasdaq did not answer, and the releases filled in, read from the run's log. Done when one evening with a day not answered has passed, or on 2026-12-31 with none, said so |
+
+**How you know it is right.** A test fails if a reply Nasdaq sent is taken as not answered (a
+parse error must still refuse), if a release left out on a check is filled in (the earlier tests
+of `match_consensus` stand unchanged), or if the limit counts anything but one run's days.
+
 ## What this does not do
 
 No change to the source name: the values stay under `nasdaq_consensus`, the fallback named in the

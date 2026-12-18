@@ -333,11 +333,19 @@ def _load_surprises(_args: argparse.Namespace) -> int:
         print(line)
     for source in expectations.EXPECTATION_SOURCES:
         if isinstance(source, expectations.NasdaqConsensus):
-            for note in source.left_out:
-                print(f"  no consensus: {note}")
-            for note in source.filled_in:
-                print(f"  Nasdaq has none, TradingView's forecast taken: {note}")
+            for line in nasdaq_notes(source):
+                print(line)
     return 0
+
+
+def nasdaq_notes(source: expectations.NasdaqConsensus) -> list[str]:
+    """What ``load-surprises`` says of Nasdaq's consensus: the days it did not answer, the
+    releases left out and those filled in from TradingView."""
+    return [
+        *(f"  Nasdaq did not answer for {day}" for day in source.unanswered),
+        *(f"  no consensus: {note}" for note in source.left_out),
+        *(f"  Nasdaq has none, TradingView's forecast taken: {note}" for note in source.filled_in),
+    ]
 
 
 def _direction(sign: int) -> str:
