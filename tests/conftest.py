@@ -1,7 +1,8 @@
 """Shared pytest fixtures for the M0-08 smoke tests."""
 
 import json
-from collections.abc import Callable, Sequence
+import os
+from collections.abc import Callable, Iterator, Sequence
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -23,6 +24,20 @@ def tmp_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     db.init_db()
     # then tests get an initialized, empty on-disk DB that never touches data/fortuneteller.duckdb
     return db_path
+
+
+@pytest.fixture(autouse=True, scope="session")
+def chrome_profiles_in_temp(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:
+    # Headless Chrome leaves a profile folder under $XDG_CACHE_HOME on every run; 12,121 of them
+    # had filled the laptop's disk by 2026-12-18. Pytest's own temp folders, of which it keeps the
+    # last three runs, take them instead.
+    before = os.environ.get("XDG_CACHE_HOME")
+    os.environ["XDG_CACHE_HOME"] = str(tmp_path_factory.mktemp("cache_home"))
+    yield
+    if before is None:
+        del os.environ["XDG_CACHE_HOME"]
+    else:
+        os.environ["XDG_CACHE_HOME"] = before
 
 
 @pytest.fixture(autouse=True)

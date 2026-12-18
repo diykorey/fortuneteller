@@ -1667,3 +1667,28 @@ def test_the_charts_are_written_into_the_page_never_turned_into_html_by_it() -> 
     data = re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S)
     assert data is not None and "charts" not in json.loads(data.group(1))
     assert "innerHTML = data." not in page
+
+
+def test_headless_chrome_leaves_no_profile_in_the_home_cache() -> None:
+    # given the home cache's headless profiles as they are now
+    home = Path.home() / ".cache" / "google-chrome-headless"
+    before = set(home.iterdir()) if home.exists() else set()
+
+    # when Chrome renders a page as the page tests do
+    subprocess.run(
+        [
+            "google-chrome",
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--dump-dom",
+            "data:text/html,<p>hi</p>",
+        ],
+        capture_output=True,
+        timeout=60,
+        check=True,
+    )
+
+    # then it left no profile folder there
+    after = set(home.iterdir()) if home.exists() else set()
+    assert after - before == set()
