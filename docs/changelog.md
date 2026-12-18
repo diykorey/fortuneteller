@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-18 | Step 47, the page of *if* cards, closed by the owner: replaced by step 49's stated forecasts on 2026-11-22, its step 3 not checked | [#733](https://github.com/diykorey/fortuneteller/pull/733) |
 | 2026-12-18 | Headless Chrome in the tests keeps its profile folders in pytest's temp folders; one left in the home cache by every run had made 12,121, filling the laptop's disk on 2026-12-18 | [#730](https://github.com/diykorey/fortuneteller/pull/730) |
 | 2026-12-18 | `load-surprises` reads a day Nasdaq's calendar does not answer as a day it lists nothing, taking TradingView's forecast and naming the day; more than three such days refuse. On 2026-12-17 two days timing out on the runner had stopped its whole evening | [#728](https://github.com/diykorey/fortuneteller/pull/728) |
 | 2026-12-17 | The page tests wait for the page instead of a fixed time; a slow CI machine had failed 6 of them on 2026-12-16 and over 90 on a run of 2026-12-15, each passing when run again | [#715](https://github.com/diykorey/fortuneteller/pull/715) |
