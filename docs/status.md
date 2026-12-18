@@ -12,6 +12,14 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 45: the S&P 500 on the page** ([the spec](steps/sp500-on-the-page.md)), done 2026-12-18:
+nine answers hold, two of them the S&P 500's; the page of 2026-11-30 listed 12 reports that week,
+not the 30 to 60 expected.
+
+**Step 51: the front page's guesses, approved** ([the spec](steps/front-staging.md)), done
+2026-12-18: the first front pull request was #411 (2026-11-22), the evening's first #434; no
+grading pull request touched `front.csv`.
+
 **Step 47: Fortuneteller predicts** ([the spec](steps/predicts.md)), closed 2026-12-18 by the
 owner. The page of *if* cards, published 2026-11-21, was replaced the next day by step 49's stated
 forecasts, so step 3's bars on the *if* cards are not checked.
@@ -323,15 +331,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   no issue. Release days 2026-12-03, 12-04, 12-10 and 12-17 have run since. Next: step 3's
   Results, those days read for the issues each machine opened.
 
-- **Step 45: the S&P 500 on the page** ([the spec](steps/sp500-on-the-page.md)): steps 35 to
-  37's groups on *Ask*, frozen from a copy of the store, and every S&P 500 member's report in the
-  reports ahead. Chosen 2026-11-21 by the owner, after step 44. Published 2026-11-21; the frozen
-  file agrees with steps 35 to 37. Next: step 4's count, the reports listed for the week of
-  2026-11-30, written in Results.
-- **Step 51: the front page's guesses, approved** ([the spec](steps/front-staging.md)): each
-  evening's front-page guesses wait in a pull request the owner rewords and merges. Asked for by
-  the owner 2026-11-22. The first front pull request was merged as #411 on 2026-11-22, and the
-  evening publishes them since step 58. Next: step 4's number and date in the spec's Results.
 - **Step 50: the guess ledger** ([the spec](steps/guess-ledger.md)): up to 50 guesses an evening,
   reviewed and learned from monthly. Asked for by the owner 2026-11-22. Published with its first
   10; its first lessons written 2026-12-06. Next: the first week's counts in Results.
