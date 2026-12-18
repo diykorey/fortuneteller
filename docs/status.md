@@ -316,37 +316,38 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md)): each machine watches the
   other and opens an issue for what it missed; a source's 5xx asked again. Chosen 2026-11-21 by the
   owner. Steps 1 and 2 built and live. The first release day, 2026-11-25, ran on both machines with
-  no issue. Next: the second, the next day `live` calls (likely 2026-12-03 or 2026-12-04).
+  no issue. Release days 2026-12-03, 12-04, 12-10 and 12-17 have run since. Next: step 3's
+  Results, those days read for the issues each machine opened.
 
 - **Step 45: the S&P 500 on the page** ([the spec](steps/sp500-on-the-page.md)): steps 35 to
   37's groups on *Ask*, frozen from a copy of the store, and every S&P 500 member's report in the
   reports ahead. Chosen 2026-11-21 by the owner, after step 44. Published 2026-11-21; the frozen
-  file agrees with steps 35 to 37. Next: step 4's count in the week of 2026-11-30, then step 46,
-  the loop's safety nets.
-- **The page as bright cards** ([the spec](steps/predicts.md), amended 2026-11-22): the owner's
-  option A of five designs. Next: published, then the first week of the ledger.
+  file agrees with steps 35 to 37. Next: step 4's count, the reports listed for the week of
+  2026-11-30, written in Results.
 - **Step 51: the front page's guesses, approved** ([the spec](steps/front-staging.md)): each
   evening's front-page guesses wait in a pull request the owner rewords and merges. Asked for by
-  the owner 2026-11-22. Next: the first front pull request, from the first evening whose proposal changes.
+  the owner 2026-11-22. The first front pull request was merged as #411 on 2026-11-22, and the
+  evening publishes them since step 58. Next: step 4's number and date in the spec's Results.
 - **Step 50: the guess ledger** ([the spec](steps/guess-ledger.md)): up to 50 guesses an evening,
   reviewed and learned from monthly. Asked for by the owner 2026-11-22. Published with its first
-  10. Next: the first week's counts; the first lessons on 2026-12-01; then step 46.
+  10; its first lessons written 2026-12-06. Next: the first week's counts in Results.
 - **Step 49: our guesses** ([the spec](steps/our-guesses.md)): the evening's guesses from the
   news beside the tested forecasts, scored apart; no *if* cards. Asked for by the owner
   2026-11-22. Published with its first two guesses; the evening job guesses each weekday. Next:
-  the test at 30 graded guesses; then step 46.
+  the test at 30 graded guesses (21 so far).
 - **Step 48: stated forecasts** ([the spec](steps/stated-forecasts.md)): the page says what
   will happen, from the long run and after news, each kept and graded. Asked for by the owner
   2026-11-21. 5 of 29 pairs hold; three forecasts stated and kept, the first graded on
-  2026-12-21. Next: step 4, its first grades in Results; then step 46.
+  2026-12-21. Next: step 4, its first grades in Results.
 - **Step 47: Fortuneteller predicts** ([the spec](steps/predicts.md)): a page of one to five
   dated *if* cards from what holds, asked for by the owner 2026-11-21. Published 2026-11-21, then
   reworded for a reader without financial training. Next: step 3's bars checked on the live page.
 - **Step 44: a page a stranger reads** ([the spec](steps/readers.md)): the first screen on the
   answers that hold, market names outside a closed *workings*, and the Dow's reports of the next
   seven days with what followed each kind, for step 23's readers. Chosen 2026-11-21 by the owner.
-  Spec reviewed; steps 1 to 5 built. Next: the page published, the evening job's first
-  weekday write checked, then the second first-visitor review in the week of 2026-11-30.
+  Spec reviewed; steps 1 to 5 built, the page published and written by the evening every
+  weekday. Next: the second first-visitor review, against the four bars; the week of 2026-11-30
+  passed with none recorded.
 - **Step 42, step 5: the forward log** ([the spec](steps/exposure-scores.md)): each OPEC+, CPI,
   Fed and retail event after the scores' commit, its spread per rubric written to
   `steps/exposure-forward.csv` and graded, to the 2027-01-31 gate.
@@ -397,12 +398,13 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   from 2026-12-18.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
-  from the headline instead of the core print. It waits for the next one.
-- **Waiting for a release day:** the scoreboard's first on the published page (step 3 of
-  [its spec](steps/scoreboard.md)); the release-day job, evening score and rung 6's popup on one
-  release end to end; [beat the fortune teller](steps/beat-the-fortune-teller.md)'s first live
-  round. The two release days since 2026-11-06 were missed or late; the causes and fixes are in
-  [Decisions](decisions.md) (2026-11-10, 2026-11-11) and PRs #280 and #290.
+  from the headline instead of the core print. The next, claims of 2026-11-19, is logged (114
+  rows in `data/trigger-log.csv`). Next: it graded as its spans end, in the spec and
+  `mvp-results.md`.
+- **Waiting to be written up:** the scoreboard has run on every release day since 2026-12-03 and
+  the evening job publishes it; step 3 of [its spec](steps/scoreboard.md) needs its Results.
+  Rung 6's popup on one release end to end is not yet checked, and
+  [beat the fortune teller](steps/beat-the-fortune-teller.md)'s first live round is still to come.
 
 - **Step 103: found online** ([the spec](steps/found-online.md)): every page saying what it is
   before its script runs, the predictions page at its own address in each language, the
