@@ -1141,3 +1141,15 @@ def test_the_runner_merges_only_on_a_passing_run_of_its_last_commit(
     assert ("gh pr merge" in log) is merged
     assert (code == 0) is merged
     assert f"--head score-{_today()}" in log
+
+
+def test_the_runner_keeps_the_python_nasdaq_answers() -> None:
+    # given the runner's jobs
+    jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
+
+    # when its machine and Python are read
+    lines = {line.strip() for line in jobs.splitlines()}
+
+    # then it runs Ubuntu 24.04's own Python, which Nasdaq's calendar answers (#734)
+    assert "runs-on: ubuntu-24.04" in lines
+    assert "UV_PYTHON_PREFERENCE: only-system" in lines
