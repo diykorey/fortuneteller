@@ -117,3 +117,23 @@ five cells of the rule, read from the file:
 
 The answers that hold go from seven to nine, as expected: the S&P 500's miss on the day, and a
 split announced alone on the day.
+
+**Steps 2 and 3, read 2026-12-18.** Their tests are in `tests/test_scoreboard.py`:
+`test_the_frozen_sp500_groups_join_ask_with_their_measured_day` (step 2),
+`test_the_reports_ahead_list_the_sp500s_members_under_the_kinds_lines` (a member, a non-member
+left out, `BRK/B` for `BRK-B`, the kinds' cells distinct and a week cell that holds not used) and
+`test_the_weekly_post_carries_the_first_hold_and_the_largest_reports_ahead` (step 3's post).
+`uv run pytest tests/test_scoreboard.py -k "reports_ahead or frozen_sp500 or largest_reports"`:
+3 passed.
+
+**Step 4, read 2026-12-18.** The page written on the evening of 2026-11-30 (commit b832bff, *Write
+the page on 2026-11-30*, at 01:26 Kyiv on 12-01, 18:26 New York on 11-30) lists **12** reports in
+that week: 4 on 12-01, 1 on 12-02, 7 on 12-03, none on 12-04; and 6 more on 12-08 and 12-09, **18**
+in the seven weekdays it shows. Printed by
+`git show b832bff:docs/scoreboard/data.json | python3 -c 'import json,sys; [print(d["day"], len(d["reports"])) for d in json.load(sys.stdin)["earnings_ahead"]["days"]]'`.
+All 18 are on the S&P 500 list (`data/seed/sp500.csv`), none with a later `out` row.
+
+**In plain words:** the page lists the S&P 500's coming reports. That week had 12, and the seven
+days the page shows had 18, both under the 30 to 60 expected. The range was a count to report,
+not a bar, and it was wrong; why is not measured here (a quiet week, or dates not yet on Nasdaq's
+calendar on 11-30, are both possible). Step 45 is done.
