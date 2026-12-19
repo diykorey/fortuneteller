@@ -124,6 +124,11 @@ Written 2026-12-15.
   differs.
   *Amended 2026-12-18, after the first evening missed:* a missed evening is not one of the three;
   the next weekday evening is taken in its place, as the morning's and the page's misses are.
+  *Amended 2026-12-19, after the evening of 2026-12-18 was read:* an evening the laptop sleeps
+  through, so that its front pull request and its comparison of grades cannot be read, is not
+  counted when the runner's own clauses all hold (its pull request merged by 20:00, the page's date,
+  the site built by 20:15); the next weekday evening is taken in its place. If any of the runner's
+  own clauses fails, the evening is a miss, whatever the laptop did.
 - **The dates** (*the release days added 2026-12-15, from FRED's calendar*)**:** this month's are
   2026-12-16, 12-17, 12-23, 12-24 and 12-31. The morning's pull request is merged after 2026-12-17's
   call, so the first two it leads are 12-23 and 12-24, with 12-31 to spare. The morning leads by 2026-12-31, so the gate's four weeks can start by 2027-01-03.
@@ -208,6 +213,7 @@ and 26; two failed. A run that fails and is run again would miss the bar: one of
 | Evening | Runner's `score-` or `scoreboard-` merged by 20:00 | Laptop's fallback | Front pull request | Verdict |
 | --- | --- | --- | --- | --- |
 | 2026-12-17 | no: the run failed at 18:39 New York | graded, `score-2026-12-17` (#729) opened 20:32, merged 20:50 | #724, merged 18:07 | **miss** |
+| 2026-12-18 | yes: `scoreboard-2026-12-18` (#738), nothing to score, merged 19:11; site built by 19:11; page dated 2026-12-18 (commands below) | did nothing (the laptop was asleep) | none that evening: the laptop was asleep | **not counted** |
 
 The run is 50183592883 (`gh run view 50183592883`): started 18:30, it stopped in `load-surprises`
 when Nasdaq's calendar did not answer for 2026-12-16 and 2026-12-17 after its 30 s and 90 s retries
@@ -234,3 +240,26 @@ OpenSSL 3.0.13, the laptop's) got its calendar in 0.1 s, and 22.04's (3.10, Open
 So Nasdaq turns away a TLS client, not GitHub's addresses. The jobs run on Ubuntu 24.04 with its own
 Python since #735.
 
+*Added 2026-12-19, the evening of 2026-12-18:* the runner's run 50410727949 started 18:30 New York
+and ended 19:11 (`gh run view 50410727949`), with no Nasdaq retry in its log (`gh run view
+50410727949 --log | grep -c 'retrying Nasdaq'` prints 0), the first evening on Ubuntu 24.04's
+Python (#735). It had no calls to grade and opened `scoreboard-2026-12-18` (#738, `gh pr view
+738`: two files under `docs/scoreboard/`, merged 00:11:08 UTC, 19:11 New York). GitHub's site
+builds (`gh api repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit 05b0b30:
+one created at 00:11:09 UTC that *errored* (*Page build failed.*, no more given), and one created
+at 00:11:11 and *built* by 00:11:41 (its `updated_at`), 19:11 New York. The page's `written` is
+2026-12-18 (`git show 05b0b30:docs/scoreboard/data.json`).
+
+The laptop was asleep: its last file of 12-18 is `data/logs/live-2026-12-18.log`, written at 16:21
+Kyiv, and its next, `remind-2026-12-19.log`, at 14:17 on 12-19, the time its timers caught up
+(`ls -l data/logs/`; the logs are kept on the laptop, not in the repository). It published no
+front pull request for 12-18 (`gh pr list --state all --search "head:front-2026-12-18"`
+finds none), and its catch-up says *caught up late; the runner's grades are not compared*
+(`data/logs/score-2026-12-19.log`). So two clauses of the bar could not be read while the runner's
+own all held, and by the amendment above the evening is not counted: neither a pass nor a miss.
+The three are taken from the next weekday evenings: 2026-12-21, 12-22 and 12-23.
+
+**In plain words:** with the Python fix the runner reached Nasdaq and wrote and published the page
+in 41 minutes, inside its limits. There was nothing to grade, so its grading was not tested, and
+the laptop was asleep, so the half of the bar that checks the laptop could not be read. The
+evening does not count either way.
