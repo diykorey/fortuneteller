@@ -78,7 +78,18 @@ as that file's tests do, and the stand-ins able to fail the fetch, the push or `
 6. The evening with a `kept-` branch: it is published before the scoring; the morning: after the
    call.
 7. A day with GitHub up: the draft runs exactly as before (the existing draft tests pass
-   unchanged).
+   unchanged); from 2026-12-19 except a second run after the day's guesses are merged (test 8).
+8. *Amended 2026-12-19, after the first real outage (Results), before the fix:* a draft run that
+   finds the day's `guesses-<day>` pull request already merged does not guess again: it goes on to
+   the front page's proposal from `main`. One still open (its checks failed) does not stop it, as
+   before, so a day is never left with no guesses on `main`. On 2026-12-19 the laptop woke
+   after a missed draft; the catch-up kept its guesses offline, another job's run published them
+   (#739) and deleted `kept-<day>`, and the draft's own retry and the day's 14:00 run each found
+   neither, so the day was guessed three times (#739, #741, #743; 26, 21 and 11 guesses, none the
+   same). Asked with `gh pr list --state merged --head guesses-<day>`; offline, or with that
+   asking failing, the run goes on as before. The tests, with the merged pull request stood in:
+   the run does not run `guess` and still reads the front page's proposal; with the asking
+   failing, it guesses as before.
 
 And the unit: after the change is merged, the installed units are reloaded
 (`XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user daemon-reload`) and `systemctl --user show
@@ -87,7 +98,8 @@ fortuneteller-draft.service -p RestartForceExitStatus,RestartUSec,StartLimitInte
 drill: a transient unit (`systemd-run --user`) of `Type=exec` with the same three settings, `RestartSec=5s`, whose
 script exits 75 twice then 0, is seen to run three times.
 
-**Expected outcome:** all seven tests pass, the installed unit shows the three settings, and the
+**Expected outcome:** all seven tests pass (from 2026-12-19, test 8's two as well, its first
+failing on the script before its fix), the installed unit shows the three settings, and the
 drill runs three times. The first real outage after the merge is recorded in Results with its log,
 whenever it happens; until then that part stays open.
 
@@ -151,5 +163,27 @@ with stand-ins and the installed unit's settings; there has been no real outage 
   its runs in a file and exits 75, 75, then 0: the count file read 3, and the times the script
   wrote (`date +%T`, EET) were 12:12:21, 12:12:26 and 12:12:31.
 - **The expected outcome held:** all seven tests pass, the unit shows the three settings, the drill
-  ran three times. **The first real outage:** open; it is recorded here, with its log, when it
-  happens.
+  ran three times. **The first real outage:** 2026-12-19, below.
+
+**The first real outage, 2026-12-19.** The laptop slept through the draft of 2026-12-18 and woke
+at 14:17 Kyiv on 12-19 (12:17 UTC), when the timer caught up. Its log,
+`data/logs/draft-2026-12-19.log` (on the laptop), reads *run draft 2026-12-19T12:17:23Z*, then
+*draft: GitHub cannot be reached; going on from the last main fetched*: the guess still worked
+(17 news, 9 grounded, 0 oil kept: 26), and the guesses were kept on the laptop. The evening
+score's own catch-up, *run score 2026-12-19T12:17:43Z* in `data/logs/score-2026-12-19.log`,
+published them at 12:35:23 UTC as #739, *Kept on the laptop through an outage* (`gh pr view 739`),
+merged on passing checks, and so deleted `kept-2026-12-19`. So the kept path worked as built. But
+the draft's next run, *run draft 2026-12-19T13:05:24Z* (by its time, the unit's restart after the
+first run's exit 75; the exit code is not logged), and the day's own 14:00 run, *run draft
+2026-12-19T19:00:49Z*, each guessed again (13, 6 and 2 kept: 21; 7, 2 and 2: 11; the *kept*
+lines of the same log), opening #741 and #743. Three pull requests of guesses that day, none the
+same as another, where no earlier day had more than one (`gh pr list --state all --search "The
+guesses of in:title"` lists one a day to 12-17, none for 12-11 or 12-18). Test 8 above, added
+after this outage, covers it. `uv run pytest tests/test_evening_prs.py`: 58 passed, the first of
+test 8's two failing on the script before the fix.
+
+**In plain words:** in the first real outage the guesses waited on the laptop and were published
+once it was back online, as built. But two later runs that day made fresh guesses as well, so the
+day had three batches. A run now checks GitHub for the day's guesses first, and makes none if
+they are there.
+

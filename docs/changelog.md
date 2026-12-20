@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-19 | Step 100's first real outage recorded: the kept guesses were published, but two later runs that day guessed again; a draft run now asks for the day's `guesses-` pull request first and makes none if it is there | [#746](https://github.com/diykorey/fortuneteller/pull/746) |
 | 2026-12-18 | Step 45 done: its tests recorded, and the page of 2026-11-30 listed 12 S&P 500 reports that week, not the 30 to 60 expected | [#737](https://github.com/diykorey/fortuneteller/pull/737) |
 | 2026-12-18 | Step 51 done: the first front pull request #411 (2026-11-22, run by hand), the evening's first #434; no grading pull request touched `front.csv` | [#737](https://github.com/diykorey/fortuneteller/pull/737) |
 | 2026-12-18 | The runner's jobs run on Ubuntu 24.04 with its own Python 3.12 (OpenSSL 3.0): from 2026-12-17 Nasdaq's calendar no longer answered the Python 3.12.16 (OpenSSL 3.5.10) that uv downloaded on `ubuntu-latest`, failing the evening of 12-17 and the morning of 12-18 | [#735](https://github.com/diykorey/fortuneteller/pull/735) |

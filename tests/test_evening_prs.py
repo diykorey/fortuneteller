@@ -27,6 +27,7 @@ echo "gh $*" >> "$CALLS"
 case "$1 $2" in
     "run list") echo "[]" ;;
     "pr list")
+        [ -z "${PR_LIST_FAILS:-}" ] || exit 1
         case "$*" in
             *'startswith("calls-")'*) printf '%s' "${OPEN:-[]}" | jq -r "${@: -1}" ;;
             *createdAt*) printf '%s' "${FRONT_LIST:-}" ;;
@@ -709,6 +710,35 @@ def test_the_next_run_publishes_the_kept_guesses_on_a_main_that_moved_without_gu
         _git(checkout, "show", f"front-{day}:docs/predicts/front.csv")
         == "stated,market\ntoday,BTC\n"
     )
+
+
+def test_a_draft_run_after_the_day_s_guesses_are_merged_does_not_guess_again(
+    tmp_path: Path,
+) -> None:
+    # given the day's guesses pull request merged, as an earlier run of the day leaves it (stood in)
+    job = _job(tmp_path)
+    day = _today()
+
+    # when the draft runs again
+    log = _run(job, "draft", MERGED=f"guesses-{day}")
+
+    # then guess is not run, no second guesses pull request opens, and the front's proposal, main's
+    # as the earlier run left it, is still read (here the page as it stands)
+    assert "uv guess" not in log
+    assert f"--head guesses-{day} --title" not in log
+    assert "front: the proposal is the page as it stands" in log
+
+
+def test_with_github_s_list_failing_the_draft_guesses_as_before(tmp_path: Path) -> None:
+    # given the day's guesses merged but GitHub's list of pull requests failing
+    job = _job(tmp_path)
+    day = _today()
+
+    # when the draft runs
+    log = _run(job, "draft", MERGED=f"guesses-{day}", PR_LIST_FAILS="1")
+
+    # then it cannot tell, and guesses as before
+    assert "uv guess" in log
 
 
 def test_a_merged_day_s_branch_left_on_the_laptop_is_not_pushed_again(tmp_path: Path) -> None:
