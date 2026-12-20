@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md#results)), done 2026-12-20:
+on the two release days, 2026-11-25 and 12-03, both machines ran their mornings and evenings and
+no watch opened an issue. On 2026-12-17 one opened in error (#719), the release late.
+
 **Step 45: the S&P 500 on the page** ([the spec](steps/sp500-on-the-page.md)), done 2026-12-18:
 nine answers hold, two of them the S&P 500's; the page of 2026-11-30 listed 12 reports that week,
 not the 30 to 60 expected.
@@ -325,12 +329,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   `fortuneteller excess`, the stats page and the grounded lessons, built; the first three grounded
   guesses' base rates checked by hand, all three equal. Next: the readings on 2027-01-31 and
   2027-04-30.
-- **Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md)): each machine watches the
-  other and opens an issue for what it missed; a source's 5xx asked again. Chosen 2026-11-21 by the
-  owner. Steps 1 and 2 built and live. The first release day, 2026-11-25, ran on both machines with
-  no issue. Release days 2026-12-03, 12-04, 12-10 and 12-17 have run since. Next: step 3's
-  Results, those days read for the issues each machine opened.
-
 - **Step 50: the guess ledger** ([the spec](steps/guess-ledger.md)): up to 50 guesses an evening,
   reviewed and learned from monthly. Asked for by the owner 2026-11-22. Published with its first
   10; its first lessons written 2026-12-06. Next: the first week's counts in Results.
