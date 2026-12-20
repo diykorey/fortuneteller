@@ -57,7 +57,13 @@ evening job. The first thing delivered beyond this laptop.
 | --- | --- | --- |
 | 1 | ~~`fortuneteller scoreboard` writes `docs/scoreboard/data.json` (each flow's raw-move and surprise verdicts for every market, each link's walk-forward record, the live calls with their grades, the chance counts, the data's last day); `docs/scoreboard/index.html` renders it; `docs/.nojekyll`~~ **done** 2026-10-23: on a copy of the real store, eight events (ISM not loaded yet) and six call rows in 193 s; the page checked in a browser, every grid and call shown; the first page committed from that run | On a test database the JSON's verdicts and records equal the lines `raw-move`, `surprise` and `predict` print; the page opened from a file shows every grid and call; a call row shows direction, counts, band and grade, and no `%` (*amended 2026-10-23:* no probability; a price market's band keeps its percent unit, as the popup prints it) |
 | 2 | ~~The evening job runs it after `score`, in the score pull request~~ **built** 2026-10-26: `scripts/release-day.sh` runs `scoreboard` when `score`'s file differs and commits both; the tail run by hand in a scratch clone; GitHub Pages enabled on `main`, `/docs` (a repository setting, by hand: enabled 2026-10-27; the page answers at <https://diykorey.github.io/fortuneteller/scoreboard/>, and `docs/index.html` sends the bare address there) | The published page shows the latest score pull request's numbers; the [Legend](../legend.md)'s *Release* entry rewritten |
-| 3 | Results: the first release day on the page, the jobs report of 2026-11-06 | Its call rows equal `data/calls.csv` and `score`'s grades |
+| 3 | ~~Results: the first release day on the page, the jobs report of 2026-11-06~~ **done** 2026-12-20, [below](#results) | Its call rows equal `data/calls.csv` and `score`'s grades |
+
+*Amended 2026-12-20, before step 3 was read:* the jobs report of 2026-11-06 logged no call rows
+(the laptop's lid was closed over the release), so its page has nothing to compare. Step 3's
+check is made instead on the page that day's score pull request wrote, 2026-11-09, which holds
+every row logged until then, and on the last page written before the reading, 2026-12-19. The
+check itself is unchanged.
 
 *Amended 2026-11-22, by the owner:* the page takes the bright cards' design of
 [Fortuneteller predicts](predicts.md): its colours, 17px text, tables in rounded frames that
@@ -89,3 +95,38 @@ graded per handle); the page shows them after the calls.
 No history of earlier pages, no charts, no text that explains a number, no preview of a scheduled
 statement (step 8), no per-visitor state, no probability. *Amended 2026-11-15:* the page keeps no per-visitor state itself;
 from [step 23](be-seen.md), Umami's cookie-free counter counts its visits.
+
+## Results
+
+### Step 3: the first release day on the page, read 2026-12-20
+
+**In plain words:** the jobs report of 2026-11-06 was never called, and the page said so. On the
+page written after it, and on the last page before this reading, every call row is the logged
+row, and every count of graded and right calls is what `score` counted.
+
+Written six weeks late. Every number below is printed by `uv run python
+scripts/scoreboard_check.py REV`, which reads `docs/scoreboard/data.json` (written by
+`fortuneteller scoreboard`), `data/calls.csv` (by `fortuneteller live`) and `data/score.txt` (by
+`fortuneteller score`) as committed at REV; its output is in
+[scoreboard-step3.txt](scoreboard-step3.txt). `score.txt`'s *walk-forward (live)* columns
+*predicted* and *right* are, for each event and market, the calls graded and the calls right.
+
+- **The jobs report of 2026-11-06: not as expected.** The laptop's lid was closed over the release
+  ([loop-nets](loop-nets.md#the-goal)), so `live` logged no row. Its score pull request,
+  [#273](https://github.com/diykorey/fortuneteller/pull/273), was graded on Monday 2026-11-09 at
+  07:17 UTC. The page it wrote (`e2ee05c`) lists `nfp 2026-11-06` under `missed`, as `score.txt`
+  does. The expected outcome, that day's calls on the page, did not happen: there were none.
+- **The page of 2026-11-09 (`e2ee05c`): passes.** Its 29 call rows equal `data/calls.csv`'s 29 on
+  day, event, market, outcome, direction and actual, none on one side only. 26 are *silent* (no
+  call, no grade); 3 are graded: CPI of 2026-10-14, the 10-year *wrong* and the dollar *right*,
+  and retail sales of 2026-10-15, the 10-year *wrong*. In all 34 event and market rows of
+  `score.txt`'s live columns, the graded and right counts equal the page's.
+- **The page of 2026-12-19 (`dfc00c2`, written by the evening job, which runs every day since
+  [step 58](publishing-schedule.md)): passes.** Its 121 call rows equal `data/calls.csv`'s 121.
+  69 are *silent* and 40 *small* (the surprise under the link's threshold): no call, no grade. Of
+  the 12 calls and *too few* rows, 7 are right, 3 wrong and 2 *void*, the two `score.txt` names as
+  logged outside their span (CPI 2026-11-10 and the jobs report 2026-12-04, both EURUSD). In all
+  54 live rows of `score.txt`, the graded and right counts equal the page's. The published
+  `data.json`, read the same day, holds the same 121 rows.
+
+The outcomes are [rung 4's](rung-4-keep-score.md). Step 3 is done as amended above.

@@ -1,0 +1,20 @@
+The scoreboard's step 3, read 2026-12-20 (docs/steps/scoreboard.md#results).
+
+$ uv run python scripts/scoreboard_check.py e2ee05c
+e2ee05c: page written 2026-11-09, 29 call rows; calls.csv 29
+in calls.csv only: []
+on the page only: []
+missed on the page: [{'event': 'nfp', 'day': '2026-11-06'}]
+page rows by outcome and grade: [(('call', 'wrong'), 1), (('silent', None), 26), (('too_few', 'right'), 1), (('too_few', 'wrong'), 1)]
+score.txt live rows 34, pairs graded on the page 3
+graded or right differ (score.txt, page): []
+
+$ uv run python scripts/scoreboard_check.py dfc00c2
+dfc00c2: page written 2026-12-19, 121 call rows; calls.csv 121
+in calls.csv only: []
+on the page only: []
+missed on the page: [{'event': 'nfp', 'day': '2026-11-06'}]
+page rows by outcome and grade: [(('call', 'right'), 4), (('call', 'void'), 1), (('call', 'wrong'), 1), (('silent', None), 69), (('small', None), 40), (('too_few', 'right'), 3), (('too_few', 'void'), 1), (('too_few', 'wrong'), 2)]
+score.txt live rows 54, pairs graded on the page 9
+graded or right differ (score.txt, page): []
+

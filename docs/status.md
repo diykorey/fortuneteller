@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 5, step 3: the scoreboard's first release day** ([the spec](steps/scoreboard.md#results)),
+done 2026-12-20: the jobs report of 2026-11-06 had no calls (a closed lid) and the page showed it
+as missed; the pages of 2026-11-09 (29 call rows) and 2026-12-19 (121) equal `data/calls.csv` and
+`score`'s grades.
+
 **Step 45: the S&P 500 on the page** ([the spec](steps/sp500-on-the-page.md)), done 2026-12-18:
 nine answers hold, two of them the S&P 500's; the page of 2026-11-30 listed 12 reports that week,
 not the 30 to 60 expected.
@@ -402,9 +407,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   from the headline instead of the core print. The next, claims of 2026-11-19, is logged (114
   rows in `data/trigger-log.csv`). Next: it graded as its spans end, in the spec and
   `mvp-results.md`.
-- **Waiting to be written up:** the scoreboard has run on every release day since 2026-12-03 and
-  the evening job publishes it; step 3 of [its spec](steps/scoreboard.md) needs its Results.
-  Rung 6's popup on one release end to end is not yet checked, and
+- **Waiting to be written up:** rung 6's popup on one release end to end is not yet checked, and
   [beat the fortune teller](steps/beat-the-fortune-teller.md)'s first live round is still to come.
 
 - **Step 103: found online** ([the spec](steps/found-online.md)): every page saying what it is
