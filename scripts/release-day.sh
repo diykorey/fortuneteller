@@ -341,6 +341,14 @@ if [ "$step" = draft ]; then
         echo "draft: the guesses of $day are kept on the laptop; GitHub still cannot be reached"
         outage_exit "kept on the laptop, not published"
     fi
+    # The day's guesses already merged, from an earlier run of the day (a catch-up, a retry, kept
+    # guesses another job published): not made again (step 100, amended 2026-12-19). Offline, or
+    # the asking failing, the run goes on as before.
+    if [ -z "$offline" ] && [ -z "$published_today" ] &&
+        [ -n "$(timeout 120 gh pr list -R "$repo" --state merged --head "guesses-$day" --json number --jq '.[].number' 2>/dev/null)" ]; then
+        echo "draft: the guesses of $day are already merged; not made again"
+        published_today=main
+    fi
     if [ -z "$published_today" ]; then
         uv run --directory "$job_tree" fortuneteller guess
         status=$?
@@ -352,7 +360,7 @@ if [ "$step" = draft ]; then
         uv run --directory "$job_tree" fortuneteller draft || report "fortuneteller draft exited $?"
     fi
     proposal=$(mktemp)
-    if [ -n "$published_today" ]; then
+    if [ "$published_today" = 1 ]; then
         cp "$kept_proposal" "$proposal"
     else
         cp "$job_tree/docs/predicts/front-next.csv" "$proposal"
