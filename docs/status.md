@@ -14,7 +14,8 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 **Step 5, step 3: the scoreboard's first release day** ([the spec](steps/scoreboard.md#results)),
 done 2026-12-20: the jobs report of 2026-11-06 had no calls (a closed lid) and the page showed it
-as missed; its 29 call rows, and the 121 of 2026-12-19, equal `data/calls.csv` and `score`'s grades.
+as missed; the pages of 2026-11-09 (29 call rows) and 2026-12-19 (121) equal `data/calls.csv` and
+`score`'s grades.
 
 **Step 45: the S&P 500 on the page** ([the spec](steps/sp500-on-the-page.md)), done 2026-12-18:
 nine answers hold, two of them the S&P 500's; the page of 2026-11-30 listed 12 reports that week,
