@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-20 | The scoreboard's step 3 written up: the jobs report of 2026-11-06 had no calls (a closed lid), shown as missed; the page's call rows on 2026-11-09 (29) and 2026-12-19 (121) equal `data/calls.csv` and `score`'s grades | [#748](https://github.com/diykorey/fortuneteller/pull/748) |
 | 2026-12-19 | Step 100's first real outage recorded: the kept guesses were published, but two later runs that day guessed again; a draft run now asks for the day's `guesses-` pull request first and makes none if it is there | [#747](https://github.com/diykorey/fortuneteller/pull/747) |
 | 2026-12-18 | Step 45 done: its tests recorded, and the page of 2026-11-30 listed 12 S&P 500 reports that week, not the 30 to 60 expected | [#737](https://github.com/diykorey/fortuneteller/pull/737) |
 | 2026-12-18 | Step 51 done: the first front pull request #411 (2026-11-22, run by hand), the evening's first #434; no grading pull request touched `front.csv` | [#737](https://github.com/diykorey/fortuneteller/pull/737) |

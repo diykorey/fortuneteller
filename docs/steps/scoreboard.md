@@ -57,7 +57,7 @@ evening job. The first thing delivered beyond this laptop.
 | --- | --- | --- |
 | 1 | ~~`fortuneteller scoreboard` writes `docs/scoreboard/data.json` (each flow's raw-move and surprise verdicts for every market, each link's walk-forward record, the live calls with their grades, the chance counts, the data's last day); `docs/scoreboard/index.html` renders it; `docs/.nojekyll`~~ **done** 2026-10-23: on a copy of the real store, eight events (ISM not loaded yet) and six call rows in 193 s; the page checked in a browser, every grid and call shown; the first page committed from that run | On a test database the JSON's verdicts and records equal the lines `raw-move`, `surprise` and `predict` print; the page opened from a file shows every grid and call; a call row shows direction, counts, band and grade, and no `%` (*amended 2026-10-23:* no probability; a price market's band keeps its percent unit, as the popup prints it) |
 | 2 | ~~The evening job runs it after `score`, in the score pull request~~ **built** 2026-10-26: `scripts/release-day.sh` runs `scoreboard` when `score`'s file differs and commits both; the tail run by hand in a scratch clone; GitHub Pages enabled on `main`, `/docs` (a repository setting, by hand: enabled 2026-10-27; the page answers at <https://diykorey.github.io/fortuneteller/scoreboard/>, and `docs/index.html` sends the bare address there) | The published page shows the latest score pull request's numbers; the [Legend](../legend.md)'s *Release* entry rewritten |
-| 3 | Results: the first release day on the page, the jobs report of 2026-11-06 | Its call rows equal `data/calls.csv` and `score`'s grades |
+| 3 | ~~Results: the first release day on the page, the jobs report of 2026-11-06~~ **done** 2026-12-20, [below](#results): that day has no call rows (missed under a closed lid); the page shows it as missed, and its call rows and grades equal the files | Its call rows equal `data/calls.csv` and `score`'s grades |
 
 *Amended 2026-11-22, by the owner:* the page takes the bright cards' design of
 [Fortuneteller predicts](predicts.md): its colours, 17px text, tables in rounded frames that
@@ -89,3 +89,31 @@ graded per handle); the page shows them after the calls.
 No history of earlier pages, no charts, no text that explains a number, no preview of a scheduled
 statement (step 8), no per-visitor state, no probability. *Amended 2026-11-15:* the page keeps no per-visitor state itself;
 from [step 23](be-seen.md), Umami's cookie-free counter counts its visits.
+
+## Results
+
+### Step 3: the first release day on the page, read 2026-12-20
+
+Written six weeks late; the check was run on 2026-12-20 against the files as committed then.
+
+- **The jobs report of 2026-11-06 has no call rows.** The laptop's lid was closed over the release
+  ([loop-nets](loop-nets.md#the-goal)), so `live` logged nothing. Its score pull request,
+  [#273](https://github.com/diykorey/fortuneteller/pull/273), was graded on Monday 2026-11-09 at
+  07:17 UTC and merged at 07:55. The page it wrote (commit `e2ee05c`) lists `nfp 2026-11-06` under
+  `missed`, the same line `score.txt` prints. The expected outcome, the first release day's calls
+  on the page, did not happen as written: there were none to show.
+- **The bar, on that page.** Its 29 call rows equal `data/calls.csv`'s 29 rows on day, event,
+  market, outcome, direction and actual, none extra on either side. Three are graded (CPI of
+  2026-10-14: the 10-year *wrong*, the dollar *right*; retail sales of 2026-10-15: the 10-year
+  *wrong*), and for each event and market the count graded and the count right equal
+  `score.txt`'s *walk-forward (live)* columns. **Passes.**
+- **The bar, on the page of 2026-12-19** (commit `dfc00c2`, the last written): 121 call rows equal
+  `data/calls.csv`'s 121; 10 graded (7 right, 3 wrong) equal `score.txt`'s live counts in all 9
+  event and market pairs that have any; the 2 rows graded *void* are the two `score.txt` names as
+  logged outside their span (CPI 2026-11-10 and the jobs report 2026-12-04, both EURUSD). The
+  published `data.json` at <https://diykorey.github.io/fortuneteller/scoreboard/data.json>, read
+  the same day, holds the same 121 rows. **Passes.**
+
+The check is a throwaway script comparing the two files per row and per pair; it is not
+committed. Step 3 is done; the page is written each evening by the runner since
+[the move](move-to-runner.md).
