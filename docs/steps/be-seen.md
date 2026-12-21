@@ -116,9 +116,10 @@ right, 1 wrong. No reaction counts: there was no post.
 **The fifth week, 2026-12-14 to 2026-12-20, read 2026-12-21.** `fortuneteller weekly-post`
 printed `visitors: 30`, ten times each of the two weeks before and over the 10 to 20 expected
 after the first post's week, with no post: the owner did not post, finding the drafts not
-interesting enough to send. The counter does not say where the visitors came from; the week is
-the first after the sitemap was submitted in Search Console on 2026-12-15
-([step 103](found-online.md)), which is not shown to be the cause. Its draft: *No call this week*,
+interesting enough to send. The counter does not say where the visitors came from; the
+sitemap was submitted in Search Console that Tuesday, 2026-12-15, as the owner said
+([step 103](found-online.md)), which is not shown to be the cause. The count can be read again
+after the next Monday as `weekly-post` asks it, `sources.fetch_umami_visitors` for the week. Its draft: *No call this week*,
 releases retail sales 2026-12-16 and jobless claims 2026-12-17, the record 4 right, 1 wrong.
 
 ## How you know it is right
