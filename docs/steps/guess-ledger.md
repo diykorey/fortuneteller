@@ -174,3 +174,24 @@ Horizons of the 10: 3 months, 6 quarters, 1 year. `docs/predicts/index.html`, wr
 by the amended rule, the two of medium confidence (none is high, none promoted), soonest first:
 the yen to 2026-12-31 and the fear gauge to 2027-01-15. `docs/predicts/stats/index.html`,
 written the same way, lists all 12 rows, all open.
+
+**The first week, 2026-11-22 to 2026-11-28, read 2026-12-20.** The news guesser's rows of each
+stated day in `docs/predicts/our-guesses.csv` on `main`, leaving out step 49's two rows (no tag),
+the one row written `by-hand` (2026-11-24) and the grounded guesser's ([step 55](guesses-vs-base-rate.md)),
+counted with
+
+```
+git show origin/main:docs/predicts/our-guesses.csv | python3 -c "import csv,sys,collections; print(collections.Counter(r['stated'] for r in csv.DictReader(sys.stdin) if '2026-11-22'<=r['stated']<='2026-11-28' and (r['guesser'] or 'news')=='news' and r['prompt']!='by-hand' and r['tag']))"
+```
+
+| Evening | Sun 11-22 | Mon 11-23 | Tue 11-24 | Wed 11-25 | Thu 11-26 | Fri 11-27 | Sat 11-28 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kept | 10 | 13 | 6 | 5 | 9 | 7 | 8 |
+
+**Expected 15 to 50 on each evening of the first week: not met on any of the seven** (5 to 13,
+58 in all). The draft's own *kept, dropped* lines for those evenings are not kept, so how many the
+model offered and the checks refused is not known. Of the 58: 17 tagged *interest rates*, 10
+*policy*, 7 *sentiment*, 6 *oil supply*, 5 each *reversal* and *momentum*, 4 *season*, 2 each
+*inflation* and *other*; 47 of low confidence, 11 medium, none high. On 2026-12-20, 14 are graded
+(11 came true, 3 did not) and 44 still open, so no evening of the week counts toward the test at
+30 evenings yet.
