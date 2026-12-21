@@ -371,7 +371,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   done; the first refresh, 2026-11-23, added Walmart's report of 2026-11-19 and changed no answer; the
   second, 2026-11-30, none, after the SEC's filing pages are all fetched again; the third,
   2026-12-16, for the two Mondays missed, added Salesforce's of 2026-12-02 and changed no answer.
-  Next: the refresh of Monday 2026-12-21, LAST 2026-12-18.
+  The fourth, 2026-12-21, added Nike's of 2026-12-17 and changed no answer. Next: the refresh of
+  Monday 2026-12-28, LAST 2026-12-25.
 - **Step 23: be seen, and count it** ([the spec](steps/be-seen.md)): a cookie-free Umami counter
   on the page and a weekly LinkedIn post drafted by `weekly-post`, both the owner's choice. Step 1
   done: the counter is live and counts a visit once, read through Umami's share link. The first
