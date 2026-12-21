@@ -238,3 +238,48 @@ $ fortuneteller follows --event earnings --after-the-day            (before to a
 -above       week   vs S&P 500   1493 524  392  577     0/11  0.33/0.33/0.33     can't say       0.0815  -        0: 0 right, too few
 +above       day    vs S&P 500   1499 531  353  615      0/6  0.33/0.33/0.34     can't say       0.0180  -        723: 276 right, doesn't hold
 +above       week   vs S&P 500   1494 524  392  578     0/11  0.33/0.33/0.33     can't say       0.0781  -        0: 0 right, too few
+
+
+Step 33's refresh of 2026-12-21, LAST 2026-12-18, on the same caches.
+
+$ uv run python -I scripts/nasdaq_earnings.py fetch data/cache/earnings/nasdaq 2026-12-18
+4948 pages saved; 0 failed
+$ uv run python -I scripts/sec_8k_times.py fetch data/cache/earnings/sec            (its last line)
+XOM 2115436 [34088]
+$ uv run python -I scripts/nasdaq_earnings.py seed data/cache/earnings/nasdaq data/cache/earnings/sec 2026-12-18
+wrote 2214 reports to data/seed/earnings.csv: above 1515, as expected 457, below 242
+left out: no 8-K 5, no kind 8
+no 8-K: 2008-01-30 MRK, 2008-04-21 MRK, 2009-05-15 HPQ, 2017-04-21 GE, 2017-10-24 RTX
+$ git diff -U0 data/seed/earnings.csv
+@@ -2214,0 +2215 @@ day,time,ticker,kind
++2026-12-17,21:15,NKE,above
+$ uv run pytest -q tests/test_seed_data.py -k earnings
+4 passed, 1 skipped, 77 deselected
+
+Nasdaq's pages of 2026-12-14 to 2026-12-18 against every ticker in data/seed/dow.csv, joined or left: 87 reports; one ticker ever a member, NKE on 2026-12-17 (EPS $0.37 against $0.36, surprise 2.78, time not supplied), a member since 2013-09-23.
+(Counted by: python3 -I -c over data/cache/earnings/nasdaq/2026-12-1[4-8].json, each page's data.rows, the symbols in data/seed/dow.csv.)
+$ uv run pytest tests/test_seed_data.py -k figures_kept -v
+test_each_report_s_kind_is_its_surprise_s_in_the_figures_kept_aside[earnings.csv] PASSED
+test_each_report_s_kind_is_its_surprise_s_in_the_figures_kept_aside[earnings_sp500.csv] SKIPPED
+
+The hand check, Nike 2026-12-17: Yahoo's saved reply of 2026-12-18 03:00 UTC (data/cache/earnings/yahoo/2026-12-18T0300/NKE.json),
+quarter 2026-11-30, EPS 0.37, estimate 0.37319, surprise -0.85%: EPS equal, estimates 0.013 apart, both within $0.02.
+By the ±2% rule Yahoo's figures give as expected, Nasdaq's above. The 8-K accepted 2026-12-17T21:15:11Z, after the close.
+
+On a copy of the real store (2026-12-21 01:28), the reload by reload_check.py above:
+reload: loaded 2214 earnings reports, 2008-01-10 … 2026-12-17 ; stored before 2213
+ids: 2214 of 2214 stored equal the seed's (2214 in the seed)
+$ fortuneteller follows --event earnings            (before to after)
+1c1
+< follows: 2213 earnings reports 2008-01-10 … 2026-12-02: 1514 above, 457 as expected, 242 below
+---
+> follows: 2214 earnings reports 2008-01-10 … 2026-12-17: 1515 above, 457 as expected, 242 below
+3c3
+< above       day    vs S&P 500   1500 788  129  583      0/5  0.33/0.33/0.34     up              0.0000  period   1360: 708 right, doesn't hold
+---
+> above       day    vs S&P 500   1501 788  129  584      0/5  0.33/0.33/0.34     up              0.0000  period   1361: 708 right, doesn't hold
+$ fortuneteller follows --event earnings --after-the-day            (before to after)
+1c1
+< follows: 2213 earnings reports 2008-01-10 … 2026-12-02: 1514 above, 457 as expected, 242 below, spans from the reaction close
+---
+> follows: 2214 earnings reports 2008-01-10 … 2026-12-17: 1515 above, 457 as expected, 242 below, spans from the reaction close
