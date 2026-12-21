@@ -192,16 +192,22 @@ was. By Yahoo's estimate the same report is *as expected*.
 
 - **The new rows** (`seed ... 2026-12-18`: `wrote 2214 reports`): one,
   `2026-12-17,21:15,NKE,above`. Nasdaq's pages of 2026-12-14 to 2026-12-18 hold 87 reports, and
-  Nike's is the only one by a company ever in the Dow. No outcome was written first.
+  Nike's is the only one whose ticker is anywhere in `data/seed/dow.csv`, joined or left (the
+  count's script is in the evidence). No outcome was written first.
 - **History unchanged:** right. `git diff -U0 data/seed/earnings.csv` adds one line and removes none.
 - **The seed test** (`uv run pytest -q tests/test_seed_data.py -k earnings`): 4 passed, 1 skipped.
-- **The hand check: passes.** Yahoo's EPS, $0.37, equals Nasdaq's; its estimate, $0.373, is $0.013
+  The kind check by ±2% ran on the Dow's seed, from the figures this refresh wrote
+  (`test_each_report_s_kind_is_its_surprise_s_in_the_figures_kept_aside[earnings.csv]` passed);
+  the skipped case is the S&P 500's seed, whose figures this refresh does not write.
+- **The hand check: passes.** Read from Yahoo's saved reply of 2026-12-18 03:00 UTC (step 34's
+  ask, its path in the evidence): Yahoo's EPS, $0.37, equals Nasdaq's; its estimate, $0.373, is $0.013
   from Nasdaq's $0.36, both within the rule's $0.02. The 8-K was accepted at 16:15 New York, after
   the close, so it reacts the next day. The kinds differ: Nasdaq's surprise is +2.78%, *above* by
   the ±2% rule, while Yahoo's figures give −0.85%, *as expected*. The seed takes Nasdaq's, as
   step 31 fixed; how often the two sources' kinds agree is [step 34](earnings-same-day.md)'s
-  count (102 of 110).
-- **The ids:** `2214 of 2214 stored equal the seed's`, on a copy of the store.
+  count, 102 of 110 on the reports to 2026-11-20 (in its results file), before this one.
+- **The ids:** `2214 of 2214 stored equal the seed's`, printed by `reload_check.py` (in the
+  evidence) on a copy of the store.
 - **The page's change:** no answer or verdict. *above*'s day goes from 1,500 reports to 1,501 and
   its replay from 708 right of 1,360 to 708 of 1,361; it did not hold and does not. The week's
   cell is unchanged: Nike's week after the reaction had not ended on 2026-12-18, the store's last
