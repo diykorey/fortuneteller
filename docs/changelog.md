@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-21 | Step 23's row of the week of 2026-12-14: 30 unique visitors, no post | [#755](https://github.com/diykorey/fortuneteller/pull/755) |
 | 2026-12-21 | Step 33's refresh of 2026-12-21: Nike's report of 2026-12-17 added (*above* by Nasdaq, *as expected* by Yahoo's estimate); no line removed, no answer or verdict changed | [#754](https://github.com/diykorey/fortuneteller/pull/754) |
 | 2026-12-20 | Step 50's first week written up: 5 to 13 news guesses kept an evening from 2026-11-22 to 11-28, under the 15 to 50 expected | [#753](https://github.com/diykorey/fortuneteller/pull/753) |
 | 2026-12-20 | Step 46 done: on 2026-11-25 and 12-03 both machines ran mornings and evenings and no safety net opened an issue; one false alarm later, 2026-12-17 (#719), on a release that came after the 08:45 check | [#751](https://github.com/diykorey/fortuneteller/pull/751) |
