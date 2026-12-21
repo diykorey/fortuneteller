@@ -113,6 +113,14 @@ printing only the last full week; the fourth is `fortuneteller weekly-post`'s `v
 draft for the fourth: *No call this week*, releases CPI and jobless claims 2026-12-10, the record 4
 right, 1 wrong. No reaction counts: there was no post.
 
+**The fifth week, 2026-12-14 to 2026-12-20, read 2026-12-21.** `fortuneteller weekly-post`
+printed `visitors: 30`, ten times each of the two weeks before and over the 10 to 20 expected
+after the first post's week, with no post: the owner did not post, finding the drafts not
+interesting enough to send. The counter does not say where the visitors came from; the week is
+the first after the sitemap was submitted in Search Console on 2026-12-15
+([step 103](found-online.md)), which is not shown to be the cause. Its draft: *No call this week*,
+releases retail sales 2026-12-16 and jobless claims 2026-12-17, the record 4 right, 1 wrong.
+
 ## How you know it is right
 
 - The page written by `fortuneteller scoreboard` has the tag exactly once; the page opened from a

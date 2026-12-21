@@ -6,6 +6,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-21 | Step 23's row of the week of 2026-12-14: 30 unique visitors, no post | [#755](https://github.com/diykorey/fortuneteller/pull/755) |
 | 2026-12-20 | Step 50's first week written up: 5 to 13 news guesses kept an evening from 2026-11-22 to 11-28, under the 15 to 50 expected | [#753](https://github.com/diykorey/fortuneteller/pull/753) |
 | 2026-12-20 | Step 46 done: on 2026-11-25 and 12-03 both machines ran mornings and evenings and no safety net opened an issue; one false alarm later, 2026-12-17 (#719), on a release that came after the 08:45 check | [#751](https://github.com/diykorey/fortuneteller/pull/751) |
 | 2026-12-20 | The scoreboard's step 3 written up: the jobs report of 2026-11-06 had no calls (a closed lid), shown as missed; the page's call rows on 2026-11-09 (29) and 2026-12-19 (121) equal `data/calls.csv` and `score`'s grades | [#748](https://github.com/diykorey/fortuneteller/pull/748) |
