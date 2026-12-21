@@ -14,7 +14,8 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 **Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md#results)), done 2026-12-20:
 on the two release days, 2026-11-25 and 12-03, both machines ran their mornings and evenings and
-no watch opened an issue. On 2026-12-17 one opened in error (#719), the release late.
+no watch opened an issue. On 2026-12-17 the runner's watch opened one in error (#719), the
+release late.
 
 **Step 5, step 3: the scoreboard's first release day** ([the spec](steps/scoreboard.md#results)),
 done 2026-12-20: the jobs report of 2026-11-06 had no calls (a closed lid) and the page showed it

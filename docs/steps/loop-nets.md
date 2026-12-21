@@ -105,40 +105,50 @@ decide, no popup from the runner, no check of the laptop's evening.
 
 ### Step 3: live, 2026-11-25 and 2026-12-03, read 2026-12-20
 
-**In plain words:** on the first two release days after the watches went live, both machines ran
-their morning and their evening, and no watch opened an issue. The expected outcome holds. Later,
-on 2026-12-17, the laptop's watch opened one in error, on a release that came late.
+**In plain words:** on the first two release days after the watches went live, the runner ran
+its morning and its evening, the laptop its morning and its evening, and no watch opened an issue.
+The expected outcome holds. Later, on 2026-12-17, the runner's watch of the laptop opened one in
+error, on a release that came late.
 
-The two days are the first two weekdays from 2026-11-24 on which `live` called a release:
-claims and PCE on Wednesday 2026-11-25, and claims on Thursday 2026-12-03 (`data/calls.csv`'s
-`day` column; nothing was called on 2026-11-26, 11-27 or 12-01 to 12-02). The runs are GitHub's
-(`gh run list -w jobs.yml`, every one `workflow_dispatch`, every one *success*); the laptop's are
-its pull requests. The laptop's own logs of those days are not kept, so its evening's check is
-known only by the issue it did not open.
+**The two days.** `git show origin/main:data/calls.csv` holds no row with a `day` from 2026-11-24
+to 2026-12-02 but 2026-11-25 (claims and PCE), and 2026-12-03 (claims) is the next: so the first
+two weekdays from 2026-11-24 with a release `live` called are Wednesday 2026-11-25 and Thursday
+2026-12-03.
 
 | Day | Runner's morning | Laptop's morning | Runner's evening | Laptop's evening |
 | --- | --- | --- | --- | --- |
-| 2026-11-25 | run 45614360703, 12:30 UTC; its watch step ran at 13:37 UTC (`gh run view --log`) | [#467](https://github.com/diykorey/fortuneteller/pull/467), 19 rows | run 45721845513, 23:30 UTC, waiting on the triggers pull request #457 | ran, waiting on #457 ([step 21](loop-off-the-laptop.md)), a check at that ending |
-| 2026-12-03 | run 47106237732, 12:30 UTC; its watch step ran at 13:33 UTC | [#549](https://github.com/diykorey/fortuneteller/pull/549), 6 rows | run 47227906692, 23:30 UTC | [#561](https://github.com/diykorey/fortuneteller/pull/561), 23:28 UTC |
+| 2026-11-25 | run 45614360703, started 12:30 UTC; its watch step printed `waiting 455s for 08:45 New York` at 13:37 UTC, then ended with no issue | [#467](https://github.com/diykorey/fortuneteller/pull/467), 19 rows | run 45721845513, 23:30 UTC, waiting on the triggers pull request #457 | ran and waited on #457, as [step 21's results](loop-off-the-laptop.md) record |
+| 2026-12-03 | run 47106237732, 12:30 UTC; `waiting 694s for 08:45 New York` at 13:33 UTC, then no issue | [#549](https://github.com/diykorey/fortuneteller/pull/549), 6 rows | run 47227906692, 23:30 UTC | [#561](https://github.com/diykorey/fortuneteller/pull/561), `score-2026-12-03`, opened 23:28 UTC |
 
-The evenings each morning looked back on were started: 45510496934 (2026-11-24, 23:30 UTC) and
-46995192959 (2026-12-02, 23:30 UTC).
+Where each comes from: the runs by `gh run list -R diykorey/fortuneteller -w jobs.yml --created
+2026-11-24..2026-12-05` (every run in that range was a `workflow_dispatch` and a *success*) and
+`gh run view RUN --log`; the pull requests and their rows by `gh pr view N` and `gh pr diff N`.
+The evenings each morning looked back on were started: runs 45510496934 (2026-11-24, 23:30 UTC)
+and 46995192959 (2026-12-02, 23:30 UTC), in the same list. `unlogged` prints nothing when every
+row is held, so a watch that found nothing leaves no line beyond its wait.
 
-**Issues opened:** none of the three on either day. `gh issue list --state all` from 2026-11-23
-to 2026-12-16 lists no issue at all. **The expected outcome holds.**
+The laptop's own logs of those days are not kept. That its evening ran is shown by step 21's
+record of 2026-11-25 and by #561 on 2026-12-03; that its check of the runner's morning ran is not
+shown apart from that, since the check runs before each ending of `score` (step 2's test) and
+prints nothing when the morning was started.
 
-**After the two days, not part of the bar.** Release days 2026-12-04, 12-10 and 12-16 opened no
-issue. On 2026-12-17 the runner's morning opened
+**Issues opened:** none of the three on either day. `gh issue list -R diykorey/fortuneteller
+--state all --search "created:2026-11-23..2026-12-16"` lists no issue at all. **The expected
+outcome holds.**
+
+**After the two days, not part of the bar.** The same list to 2026-12-20 holds five issues.
+Release days 2026-12-04, 12-10 and 12-16 opened none. On 2026-12-17 the runner's morning opened
 [#719](https://github.com/diykorey/fortuneteller/issues/719), *The laptop did not log
-2026-12-17's calls*: claims came at 08:46:33 New York, after the 08:45 the check waits for, so the runner
-compared its rows at 08:46:45 New York, before the laptop's had reached GitHub. Both had logged the same six silent rows within
-seconds, the runner's merged (#717), the laptop's closed (#718), which opened its own failure
-issue #720. A false alarm, of the kind the rule would have called *wrong* on a counting day.
+2026-12-17's calls*, at 13:46:45 UTC (`gh issue view 719`). Claims came at 08:46:33 New York
+(the laptop's log, quoted in its failure issue #720), after the 08:45 the check waits for, so the
+runner compared its six rows before the laptop's had reached GitHub. Both had logged the same six
+silent rows; the runner's merged (#717), the laptop's closed (#718). A false alarm, of the kind
+the rule would have called *wrong* on a counting day.
 [#703](https://github.com/diykorey/fortuneteller/pull/703), merged later that day, moved the morning
 to the runner, the laptop now watching it and comparing at 08:45 or ten minutes after its own
-calls, whichever is later ([the move](move-to-runner.md)), so a late release no longer looks
-unlogged. The other issues since, #726, #727 and #734, are failures the jobs
-reported themselves, not the nets'.
+calls, whichever is later ([the move](move-to-runner.md), amended 2026-12-17), so a late release
+no longer looks unlogged. The other three, #726, #727 and #734, are titled *The runner's evening
+failed* or *morning failed*: failures the jobs reported themselves, not the nets'.
 
 ### Steps 1 and 2: the retry and the watches, 2026-11-23
 
