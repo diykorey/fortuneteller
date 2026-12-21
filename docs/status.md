@@ -12,6 +12,11 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md#results)), done 2026-12-20:
+on the two release days, 2026-11-25 and 12-03, both machines ran their mornings and evenings and
+no watch opened an issue. On 2026-12-17 the runner's watch opened one in error (#719), the
+release late.
+
 **Step 5, step 3: the scoreboard's first release day** ([the spec](steps/scoreboard.md#results)),
 done 2026-12-20: the jobs report of 2026-11-06 had no calls (a closed lid) and the page showed it
 as missed; the pages of 2026-11-09 (29 call rows) and 2026-12-19 (121) equal `data/calls.csv` and
@@ -330,12 +335,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   `fortuneteller excess`, the stats page and the grounded lessons, built; the first three grounded
   guesses' base rates checked by hand, all three equal. Next: the readings on 2027-01-31 and
   2027-04-30.
-- **Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md)): each machine watches the
-  other and opens an issue for what it missed; a source's 5xx asked again. Chosen 2026-11-21 by the
-  owner. Steps 1 and 2 built and live. The first release day, 2026-11-25, ran on both machines with
-  no issue. Release days 2026-12-03, 12-04, 12-10 and 12-17 have run since. Next: step 3's
-  Results, those days read for the issues each machine opened.
-
 - **Step 50: the guess ledger** ([the spec](steps/guess-ledger.md)): up to 50 guesses an evening,
   reviewed and learned from monthly. Asked for by the owner 2026-11-22. Published with its first
   10; its first lessons written 2026-12-06. The first week, 2026-11-22 to 11-28, kept 5 to 13 news
