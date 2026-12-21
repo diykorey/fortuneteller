@@ -1,0 +1,16 @@
+The guess ledger's first week, read 2026-12-20 (docs/steps/guess-ledger.md#results).
+
+$ uv run python scripts/ledger_week.py 2b2d36e 2026-11-22 2026-11-28
+2b2d36e: stated 2026-11-22 to 2026-11-28
+day         news  grounded  news open
+2026-11-22    10         0          7
+2026-11-23    13         9          8
+2026-11-24     6        11          6
+2026-11-25     5         9          3
+2026-11-26     9         8          8
+2026-11-27     7         2          7
+2026-11-28     8         5          5
+news 58, grounded 44
+tags: [('interest rates', 17), ('policy', 10), ('sentiment', 7), ('oil supply', 6), ('reversal', 5), ('momentum', 5), ('season', 4), ('inflation', 2), ('other', 2)]
+confidence: [('low', 47), ('medium', 11)]
+grades: [('open', 44), ('came true', 11), ('did not', 3)]

@@ -337,7 +337,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   2027-04-30.
 - **Step 50: the guess ledger** ([the spec](steps/guess-ledger.md)): up to 50 guesses an evening,
   reviewed and learned from monthly. Asked for by the owner 2026-11-22. Published with its first
-  10; its first lessons written 2026-12-06. Next: the first week's counts in Results.
+  10; its first lessons written 2026-12-06. The first week, 2026-11-22 to 11-28, kept 5 to 13 news
+  guesses an evening, under the 15 to 50 expected. Next: the test, once 30 evenings have every
+  guess graded.
 - **Step 49: our guesses** ([the spec](steps/our-guesses.md)): the evening's guesses from the
   news beside the tested forecasts, scored apart; no *if* cards. Asked for by the owner
   2026-11-22. Published with its first two guesses; the evening job guesses each weekday. Next:

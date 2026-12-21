@@ -174,3 +174,30 @@ Horizons of the 10: 3 months, 6 quarters, 1 year. `docs/predicts/index.html`, wr
 by the amended rule, the two of medium confidence (none is high, none promoted), soonest first:
 the yen to 2026-12-31 and the fear gauge to 2027-01-15. `docs/predicts/stats/index.html`,
 written the same way, lists all 12 rows, all open.
+
+**The first week, 2026-11-22 to 2026-11-28, read 2026-12-20.** Every number here is printed by
+`uv run python scripts/ledger_week.py 2b2d36e 2026-11-22 2026-11-28`, which reads
+`docs/predicts/our-guesses.csv` as committed at `2b2d36e` (`main` on 2026-12-21); its output is in
+[guess-ledger-week1.txt](guess-ledger-week1.txt). *The ledger's guesses* are the news guesser's:
+the bar was written before [step 55](guesses-vs-base-rate.md) added the grounded guesser on
+2026-11-23, and the front page and the stats page read the news guesser's rows only (Technical
+details). Left out: step 49's two rows (no tag) and the one row written `by-hand` (2026-11-24).
+The grounded guesser's are shown beside them, with no verdict.
+
+| Evening | Sun 11-22 | Mon 11-23 | Tue 11-24 | Wed 11-25 | Thu 11-26 | Fri 11-27 | Sat 11-28 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| The ledger's (news) | 10 | 13 | 6 | 5 | 9 | 7 | 8 |
+| The grounded guesser's | 0 | 9 | 11 | 9 | 8 | 2 | 5 |
+| News still open on 2026-12-21 | 7 | 8 | 6 | 3 | 8 | 7 | 5 |
+
+**Expected 15 to 50 on each evening of the first week: not met on any of the seven** (5 to 13,
+58 in all). With the grounded guesser's added, three evenings would reach 15 (22, 17 and 17), and
+four still would not. The draft's own *kept, dropped* lines for those evenings are not kept, so how
+many the model offered and the checks refused is not known.
+
+Of the 58: 17 tagged *interest rates*, 10 *policy*, 7 *sentiment*, 6 *oil supply*, 5 each
+*reversal* and *momentum*, 4 *season*, 2 each *inflation* and *other*; 47 of low confidence, 11
+medium, none high. 14 are graded (11 came true, 3 did not) and 44 still open, at least three on
+every evening, so no evening of the week has every guess graded and none counts toward the test
+yet. The other two expected outcomes, no tag promoted before 2027-02-28 and the ledger no better
+than a coin at 30 evenings, are not yet read.
