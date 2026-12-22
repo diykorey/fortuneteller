@@ -214,6 +214,7 @@ and 26; two failed. A run that fails and is run again would miss the bar: one of
 | --- | --- | --- | --- | --- |
 | 2026-12-17 | no: the run failed at 18:39 New York | graded, `score-2026-12-17` (#729) opened 20:32, merged 20:50 | #724, merged 18:07 | **miss** |
 | 2026-12-18 | yes: `scoreboard-2026-12-18` (#738), nothing to score, merged 19:11; site built by 19:11; page dated 2026-12-18 (commands below) | did nothing (the laptop was asleep) | none that evening: the laptop was asleep | **not counted** |
+| 2026-12-21 | yes: `scoreboard-2026-12-21` (#760), no calls to score, merged 19:19; site built by 19:19; page dated 2026-12-21 (commands below) | did nothing; it found no line of the grades that differs | #758, merged 18:07 | **pass** (1 of 3) |
 
 The run is 50183592883 (`gh run view 50183592883`): started 18:30, it stopped in `load-surprises`
 when Nasdaq's calendar did not answer for 2026-12-16 and 2026-12-17 after its 30 s and 90 s retries
@@ -263,3 +264,24 @@ The three are taken from the next weekday evenings: 2026-12-21, 12-22 and 12-23.
 in 41 minutes, inside its limits. There was nothing to grade, so its grading was not tested, and
 the laptop was asleep, so the half of the bar that checks the laptop could not be read. The
 evening does not count either way.
+
+*Added 2026-12-22, the evening of 2026-12-21:* the runner's run 50925637960 started 18:30 New York
+and ended 19:19 (`gh run view 50925637960`), with no Nasdaq retry in its log (`gh run view
+50925637960 --log | grep -c 'retrying Nasdaq'` prints 0). It had no calls to score (*with nothing to
+score*, `gh pr view 760`) and no guess to grade: the five lines it changed in `our-guesses.csv` gain only the day they
+reached the front page (`git show b944232 -m --first-parent -- docs/predicts/our-guesses.csv`). It
+opened `scoreboard-2026-12-21` (`gh pr view
+760`: merged 00:19:08 UTC, 19:19 New York). The site builds (`gh api
+repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit b944232: one created at
+00:19:09 UTC that *errored*, as on 2026-12-18, and one created at 00:19:11 and *built* by 00:19:43.
+The page's `written` is 2026-12-21 (`git show b944232:docs/scoreboard/data.json`).
+
+The laptop was awake. It published the front pull request (`gh pr view 758`: merged 23:07:50 UTC,
+18:07 New York), and its log ends *the runner merged scoreboard-2026-12-21* and *the runner's
+grades are the laptop's* (`data/logs/score-2026-12-21.log`, kept on the laptop).
+
+**In plain words:** every part of the bar holds, so the evening passes, the first of three, and the
+page was merged 41 minutes before the 20:00 limit. Nothing was waiting for a grade, so the runner's grading
+is still not tested by an evening that counts. The count of three rests on the amendment of
+2026-12-19, written after 2026-12-18 was read: by the bar as it stood before, 12-18 was a second
+miss, for want of the laptop's front pull request, and owed a decisions entry.
