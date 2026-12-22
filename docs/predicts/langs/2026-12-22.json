@@ -333,39 +333,43 @@
  },
  "GC / XAU|down|2027-02-05|news": {
   "front": {
-   "en_hash": "9f940834f7101e29fe97a50f3ed863f04f5353c33a04c5dd96e6afa4707883a7",
+   "en_hash": "c55b60ff01016939d7d30494a7c276071782ef732c017fc2a2d05ec30158ad3e",
    "texts": {
     "de": {
-     "statement": "Wir erwarten, dass der Goldpreis am 5. Februar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
-     "why": "Am 22. Dezember 2026 kostete eine Feinunze Gold rund 3.600 Dollar, so wenig wie seit fast 3 Wochen nicht mehr. Händler beziffern die Wahrscheinlichkeit einer weiteren US-Zinserhöhung im Januar auf rund 85 von 100. Die Zinsen für 10-jährige US-Staatsanleihen sind auf über 5 von 100 pro Jahr gestiegen, und der Dollar steht nahe seinem höchsten Stand seit 21 Monaten. Hohe Zinsen machen Gold, das keine Zinsen abwirft, weniger attraktiv. In den vergangenen Wochen ist Gold allerdings gestiegen, wenn Angst die Märkte erfasste. Wir liegen falsch bei einem scharfen Einbruch der Aktienkurse, bei einer Ausweitung des Kriegs am Golf oder wenn die US-Notenbank am 27. Januar auf eine Zinserhöhung verzichtet."
+     "statement": "Wir erwarten, dass der Goldpreis am 5. Februar 2027 niedriger liegt als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Gemessen an den vergangenen knapp 3 Wochen spricht das derzeitige Preisniveau des Goldes eher für fallende Kurse. Die hohen Zinsen in den USA belasten Gold zusätzlich, denn Gold wirft selbst keine Zinsen ab. Sollten die USA die Zinsen im Januar erneut anheben, wie die meisten Händler erwarten, dürfte das den Goldpreis weiter drücken. Dagegen spricht: Ein heftiger Börsencrash oder ein sich ausweitender Krieg am Golf könnte die Menschen verunsichern und in Gold flüchten lassen, und dann würde der Preis steigen."
     },
     "en": {
-     "statement": "Gold will be cheaper on February 5, 2027 than at its December 22, 2026 close, after trading near 3,600 dollars an ounce that day.",
-     "why": "Gold fell to its lowest in nearly three weeks. Traders put the chance of another US rate rise in January at about 85 in 100. The interest the US government pays on 10-year loans is above 5 in 100 a year, and the dollar is near a 21-month high. Gold pays no interest, so high rates make it less attractive. Past weeks showed gold can rise when fear grips markets, so a sharp stock crash or a wider Gulf war would prove us wrong. So would the Fed choosing not to raise rates on January 27."
+     "statement": "Gold will be cheaper on February 5, 2027 than at its December 22, 2026 close.",
+     "why": "Gold fell to its lowest in nearly three weeks. High US interest rates push gold down, because gold itself pays no interest. Gold should lose more if the US raises rates again in January, as most traders expect. We would be wrong if a sharp stock crash or a wider Gulf war frightens people into buying gold and lifts its price."
     },
     "es": {
-     "statement": "Esperamos que el precio del oro sea más bajo al cierre del 5 de febrero de 2027 que al cierre del 22 de diciembre de 2026.",
-     "why": "El 22 de diciembre de 2026 el oro estaba cerca de los 3.600 dólares por onza, en mínimos de casi 3 semanas. Los operadores calculan unas 85 posibilidades de cada 100 de otra subida de tipos en EE. UU. en enero, el Gobierno de EE. UU. paga más del 5 por cada 100 al año por endeudarse a 10 años y el dólar roza su nivel más alto en 21 meses. Con los tipos tan altos, el oro, que no da intereses, resulta menos atractivo. Aun así, en las últimas semanas el oro ha subido cada vez que el miedo se ha adueñado de los mercados. Nos equivocaremos si la bolsa se hunde de golpe, si se amplía la guerra en el Golfo o si la Reserva Federal opta por no subir los tipos el 27 de enero de 2027."
+     "statement": "Creemos que el precio del oro estará más bajo el 5 de febrero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Es nuestra apuesta, no un pronóstico comprobado. Primero, el nivel del precio del oro frente al de las casi 3 últimas semanas apunta a la baja. Además, los tipos de interés altos en Estados Unidos pesan sobre el oro, porque el oro no da intereses, y eso empuja su precio hacia abajo. Si Estados Unidos vuelve a subir los tipos de interés en enero, como espera la mayoría de los inversores, el oro también debería bajar. Nos equivocaremos si un desplome fuerte de la bolsa o una guerra más amplia en el Golfo asusta a la gente y la lleva a comprar oro, porque eso haría subir su precio."
     },
     "fr": {
-     "statement": "Nous pensons que l'or sera moins cher le 5 février 2027 qu'à la clôture du 22 décembre 2026, près de 3 600 dollars l'once.",
-     "why": "Le 22 décembre 2026, l'or valait près de 3 600 dollars l'once, en baisse, à son plus bas depuis près de 3 semaines. Les opérateurs estiment à environ 85 sur 100 les chances d'une nouvelle hausse des taux américains en janvier, et ces chances progressent. Le taux auquel l'État américain emprunte à 10 ans monte, au-dessus de 5 sur 100 par an, et le dollar grimpe, près de son plus haut depuis 21 mois. Des taux aussi élevés rendent moins attrayant l'or, qui ne rapporte aucun intérêt. Ces dernières semaines, l'or a pourtant monté quand la peur gagnait les marchés. Nous aurions tort en cas de chute brutale de la Bourse, d'une guerre qui s'étendrait dans le Golfe, ou si la Fed choisissait de ne pas relever ses taux le 27 janvier."
+     "statement": "Nous estimons que le cours de l'or sera plus bas le 5 février 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Comparé à son niveau des 3 dernières semaines environ, le cours actuel de l'or plaide pour une baisse. Les taux d'intérêt élevés aux États-Unis pèsent aussi sur l'or, puisqu'il ne rapporte pas d'intérêts. Si les États-Unis relèvent encore leurs taux en janvier, comme s'y attend la majorité des opérateurs de marché, le cours de l'or devrait reculer. En revanche, un krach boursier brutal ou un élargissement de la guerre dans le Golfe pourrait inciter les gens, par crainte, à acheter de l'or et ferait alors grimper son cours."
     },
     "it": {
-     "statement": "Secondo la nostra ipotesi, il prezzo dell'oro (GC / XAU) il 5 febbraio 2027 sarà più basso rispetto al 22 dicembre 2026.",
-     "why": "Il 22 dicembre 2026 l'oro valeva circa 3.600 dollari l'oncia, il livello più basso da quasi 3 settimane. Gli operatori danno a circa 85 su 100 le probabilità di un nuovo aumento dei tassi americani a gennaio; il tasso che il governo americano paga per i prestiti a 10 anni è sopra 5 su 100 all'anno, e il dollaro è vicino ai massimi da 21 mesi. Con tassi così alti l'oro, che non paga interessi, diventa meno attraente. Nelle ultime settimane, però, l'oro è salito nei momenti di paura sui mercati. Ci sbagliamo in caso di un brusco crollo delle Borse, di un allargamento della guerra nel Golfo, oppure se il 27 gennaio la Fed decide di non alzare i tassi."
+     "statement": "La nostra ipotesi è che il 5 febbraio 2027 il prezzo dell'oro sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Rispetto all'andamento delle ultime 3 settimane scarse, il livello del prezzo dell'oro spinge verso il basso. Anche i tassi d'interesse elevati negli Stati Uniti pesano sull'oro, perché l'oro non rende interessi: un altro motivo per aspettarci un calo. Se poi a gennaio gli Stati Uniti alzassero di nuovo i tassi, come si aspetta la maggior parte degli operatori, il prezzo dell'oro scenderebbe ancora. Ci sbaglieremmo invece se un brusco crollo della Borsa o un allargamento della guerra nel Golfo spaventassero i risparmiatori e li spingessero a comprare oro, facendone salire il prezzo."
+    },
+    "ja": {
+     "statement": "私たちは、金価格は2026年12月22日の終値と比べて、2027年2月5日には下がっていると予想しています。",
+     "why": "まず、ここ3週間近くの値動きと比べた現在の金価格の水準は、下落につながる材料だと見ています。次に、金は持っていても利息を生まないため、米国の金利が高い状態は金価格を押し下げる方向に働きます。さらに、多くのトレーダーが予想しているとおり米国が年明けに再び利上げすれば、金価格は下がる方向に向かうでしょう。一方で、株価の急落や湾岸地域での戦争の拡大が人々の不安をあおり、安全な資産として金が買われれば、金価格は上がる可能性があり、その場合は私たちの予想が外れることになります。"
     },
     "nl": {
-     "statement": "Wij verwachten dat de goudprijs op 5 februari 2027 lager ligt dan bij het slot van 22 december 2026.",
-     "why": "Goud kostte op 22 december 2026 rond de 3.600 dollar per ons, de laagste prijs in bijna 3 weken. Handelaren rekenen met een kans van ongeveer 85 op de 100 op nog een Amerikaanse renteverhoging in januari, en die kans neemt toe. De Amerikaanse overheid betaalt om voor 10 jaar te lenen meer dan 5 op de 100 per jaar, en die rente stijgt. De dollar nadert het hoogste punt in 21 maanden. Een hoge rente maakt goud, dat zelf geen rente oplevert, minder aantrekkelijk. De afgelopen weken ging goud omhoog zodra angst de markten in de greep kreeg. Een risico: een flinke beurscrash, die goud mee omlaag kan trekken. Een ander risico: een oorlog in de Golf die zich uitbreidt en goud omhoog duwt. Wij hebben het mis als de Amerikaanse centrale bank op 27 januari 2027 de rente toch niet verhoogt."
+     "statement": "Wij verwachten dat de goudprijs op 5 februari 2027 lager zal staan dan bij het slot van 22 december 2026.",
+     "why": "Het niveau van de goudprijs, vergeleken met de afgelopen bijna 3 weken, wijst op een daling. De hoge rente in de Verenigde Staten drukt op goud, omdat goud zelf geen rente oplevert. Als de Verenigde Staten in januari de rente opnieuw verhogen, zoals de meeste handelaren verwachten, zou dat de goudprijs verder omlaag duwen. Daar staat tegenover dat een flinke beurskrach of een bredere oorlog in de Golfregio mensen uit angst naar goud kan drijven, en dan stijgt de prijs juist."
     },
     "uk": {
-     "statement": "Наше припущення: 5 лютого 2027 року золото коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
-     "why": "22 грудня 2026 року золото коштувало близько 3600 доларів за унцію. Ціна опустилася до найнижчого рівня майже за 3 тижні. Трейдери оцінюють шанси ще одного підвищення ставки в США в січні приблизно в 85 зі 100, і ці шанси зростають. Ставка за 10-річними державними облігаціями США піднялася понад 5 зі 100 на рік. Долар зміцнився майже до найвищого рівня за 21 місяць. Високі ставки роблять менш привабливим золото, яке не приносить відсотків. Останніми тижнями, коли на ринках панував страх, золото дорожчало. Ризик: різкий обвал акцій може потягнути вниз і золото. Ризик: ширша війна в Перській затоці може підняти ціну золота. Ризик: ФРС може вирішити не підвищувати ставку 27 січня."
+     "statement": "Ми очікуємо, що 5 лютого 2027 року ціна золота буде нижчою, ніж на закритті торгів 22 грудня 2026 року.",
+     "why": "Рівень ціни золота порівняно з майже 3 останніми тижнями вказує на зниження. Високі відсоткові ставки в США тиснуть на золото вниз, адже воно, на відміну від облігацій чи депозитів, не приносить відсотків. Якщо в січні США знову підвищать ставки, як очікує більшість трейдерів, золото має подешевшати. Ми помилимося, якщо різкий обвал на фондовому ринку або ширша війна в Перській затоці налякають людей і змусять їх купувати золото, бо тоді його ціна піде вгору."
     },
     "zh-Hans": {
-     "statement": "我们猜测，到2027年二月5日，金价会低于2026年十二月22日的收盘价。",
-     "why": "2026年十二月22日，金价约为每盎司3600美元，跌到近3周来的低点。交易员估计美国一月份还会加息，可能性约85%（相当于100次中有85次）。美国10年期国债利率每年超过5%，美元接近21个月来的高位。利率高企，不付利息的黄金就没那么吸引人了。过去几周，市场一恐慌，金价就会走高。风险：股市暴跌，金价随之下跌。风险：海湾战争扩大，推高金价。风险：美联储在一月27日选择不加息。"
+     "statement": "我们猜测，到2027年2月5日，金价将低于2026年12月22日的收盘价。",
+     "why": "首先，和过去近3周相比，金价目前的水平指向下跌；其次，黄金本身不生利息，美国利率处于高位，这对金价不利，指向下跌；再次，多数交易员预计美国下个月会再次加息，如果真是这样，金价也会走低；不过，如果股市突然大跌，或者海湾地区的战事扩大，让人们因害怕而争相买入黄金，金价就可能上涨，那样我们就猜错了。"
     }
    }
   },
@@ -751,11 +755,43 @@
  },
  "SXXP|up|2027-01-22|news": {
   "front": {
-   "en_hash": "e96747e3f81b37469549fca9e1e3826bd1073c6125a7614e84321e6120b1fdae",
+   "en_hash": "ed2ab51a4acf524b151c07026f1d34cb4a80f6fd579e46b7cc334ca7deac4985",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der STOXX Europe 600 am 22. Januar 2027 höher steht als bei seinem Schlusskurs von 650,5 Punkten am 22. Dezember 2026.",
+     "why": "Europäische Aktien legten am Dienstag zu, angeführt von Rüstungs- und Autowerten. US-Chipwerte gaben dagegen nach. Geld, das aus US-Technologieaktien abgezogen wird, fließt in europäische Aktien und treibt deren Kurse nach oben. Falsch liegen wir, wenn ein breiterer Ausverkauf in den USA auf die europäischen Börsen übergreift und die Kurse nach unten zieht."
+    },
     "en": {
      "statement": "The STOXX Europe 600, an index of 600 European companies, will close higher on January 22, 2027 than on December 22, 2026, when it closed near 650.5 points.",
-     "why": "European stocks rose for a fourth straight day, even though US chip stocks fell. Defence and car makers led the gains. Europe holds fewer AI chip companies than the US, so the new US export curbs hurt it less, and money leaving US tech can flow toward Europe. We would be wrong if the European Central Bank raises rates sooner than expected, or if a wider US selloff spills over to Europe."
+     "why": "European stocks rose again on Tuesday, led by defence and car makers, even though US chip stocks fell. Money leaving US technology shares can flow into European shares and push them up. We would be wrong if a wider US selloff spills over and pulls European shares down."
+    },
+    "es": {
+     "statement": "Prevemos que el STOXX Europe 600, el índice que reúne a grandes empresas europeas, estará más alto el 22 de enero de 2027 que al cierre del 22 de diciembre de 2026, cuando terminó en 650,5 puntos.",
+     "why": "El martes las bolsas europeas subieron, tiradas por las empresas de defensa y los fabricantes de coches, lo que apunta al alza. El movimiento de las acciones de fabricantes de chips de EE. UU. juega a la baja. El dinero que sale de las tecnológicas estadounidenses y entra en acciones europeas empuja sus precios al alza. Nos equivocaríamos si una caída más amplia en Wall Street se contagiara a las bolsas europeas."
+    },
+    "fr": {
+     "statement": "Nous prévoyons que l'indice STOXX Europe 600 sera plus haut le 22 janvier 2027 qu'à sa clôture du 22 décembre 2026, à 650,5 points.",
+     "why": "Mardi, les actions européennes ont progressé, tirées par la défense et l'automobile. Les valeurs américaines des semi-conducteurs, elles, ont reculé. Les capitaux qui quittent les valeurs technologiques américaines se reportent sur les actions européennes et en font monter les cours. Nous aurions tort si une baisse plus large à Wall Street se propageait aux actions européennes et les entraînait à la baisse."
+    },
+    "it": {
+     "statement": "La nostra ipotesi è che lo STOXX Europe 600 il 22 gennaio 2027 sarà più alto rispetto alla chiusura del 22 dicembre 2026, che era di 650,5 punti.",
+     "why": "Martedì le borse europee sono salite, trainate dai titoli della difesa e dalle case automobilistiche. I titoli americani dei semiconduttori, invece, sono scesi. Il denaro che esce dalle azioni tecnologiche americane si sta spostando verso le azioni europee, facendone salire i prezzi. Ci sbaglieremmo se un'ondata di vendite più ampia a Wall Street contagiasse anche le borse europee, facendole scendere."
+    },
+    "ja": {
+     "statement": "ストックス・ヨーロッパ600指数は、2027年1月22日には2026年12月22日の終値（650.5）を上回っていると私たちは予想しています。",
+     "why": "火曜日の欧州株は、防衛関連株と自動車株を中心に上昇しました。米国の半導体株は下落しています。米国のハイテク株から抜けた資金が欧州株に流れ込み、株価を押し上げています。一方で、米国株の売りが広がって欧州株に波及するリスクは、下げ要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de STOXX Europe 600 op 22 januari 2027 hoger staat dan bij het slot van 22 december 2026, toen de index op 650,5 punten sloot.",
+     "why": "Europese aandelen stegen dinsdag, met defensiebedrijven en autofabrikanten voorop. Amerikaanse chipaandelen gingen omlaag. Geld dat uit Amerikaanse techaandelen wegvloeit, komt in Europese aandelen terecht en duwt hun koersen omhoog. Wel bestaat het risico dat een bredere verkoopgolf in de Verenigde Staten overslaat naar Europese aandelen en die omlaag trekt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 22 січня 2027 року індекс STOXX Europe 600 буде вищим, ніж на закритті 22 грудня 2026 року, коли він становив 650,5.",
+     "why": "У вівторок європейські акції зросли, а попереду були акції оборонних компаній та автовиробників. Акції американських виробників чипів натомість подешевшали. Гроші, що виходять з акцій американських технологічних компаній, перетікають в європейські акції й підштовхують їхні ціни вгору. Ми помиляємося, якщо ширший розпродаж на ринку США перекинеться на європейські акції й потягне їх донизу."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年1月22日，STOXX欧洲600指数将高于2026年12月22日的收盘点位650.5。",
+     "why": "今日欧洲股市上涨，由国防和汽车股领涨；美国芯片股下跌；从美国科技股撤出的资金正流入欧洲股市，推高欧股价格；不过，如果美国股市出现更大范围的抛售，可能波及欧洲股市，拖累欧股下跌。"
     }
    }
   },
