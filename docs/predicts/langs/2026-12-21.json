@@ -2055,11 +2055,43 @@
  },
  "SPY / ES|up|2027-02-19|news": {
   "front": {
-   "en_hash": "1c4d2e2eaadf62a08c1c2e5373e74e0cd97164d188197b3c6f71a5004b1a230b",
+   "en_hash": "042a17644785454fddab6976169dda05f414cdde956df9c3d1692097fa083139",
    "texts": {
+    "de": {
+     "statement": "Unsere Einschätzung: Der US-Aktienmarkt (S&P 500) wird am 19. Februar 2027 höher stehen als zum Schlusskurs vom 21. Dezember 2026.",
+     "why": "Wir erwarten, dass sich die Erholung am Aktienmarkt ins neue Jahr fortsetzt, und das spricht für steigende Kurse. Auch die Kursentwicklung am Montag, angeführt von den großen Technologiekonzernen, deutet nach oben. Zudem hat der Index noch Luft bis zu seinem Rekordhoch, was ebenfalls für einen Anstieg spricht. Das größte Risiko sind die Aktienkurse nach der Januar-Sitzung der US-Notenbank: Sie könnten den Markt nach unten ziehen. Wir liegen falsch, wenn der Index am 19. Februar 2027 nicht höher schließt als am 21. Dezember 2026."
+    },
     "en": {
-     "statement": "The US stock market (S&P 500) will close higher on February 19, 2027 than on December 21, 2026, when it traded above 7,300 points.",
-     "why": "We expect the recovery to carry into the new year. Shares were heading for a fourth daily gain in a row on Monday, led by big technology companies, and the index is still below its record. The main danger is the US central bank raising its interest rate again in January. We are wrong if the index closes on February 19 at or below its December 21 close."
+     "statement": "The US stock market (S&P 500) will close higher on February 19, 2027 than on December 21, 2026.",
+     "why": "We expect the recovery to carry into the new year. Shares were rising again on Monday, led by big technology companies, and the index still has room to rise before it reaches its record. The main danger is that shares fall after the US central bank's meeting in January. We are wrong if the index closes on February 19 at or below its December 21 close."
+    },
+    "es": {
+     "statement": "Nuestra apuesta es que la bolsa estadounidense, medida por el S&P 500, cerrará el 19 de febrero de 2027 por encima de su cierre del 21 de diciembre de 2026.",
+     "why": "Esperamos que la recuperación del mercado se prolongue en el nuevo año, lo que juega a favor de una subida. Las cotizaciones del lunes, encabezadas por las grandes tecnológicas, también empujan al alza. Además, al índice aún le queda margen de subida antes de alcanzar su máximo histórico, otro punto a favor. El principal riesgo, que podría provocar una caída, es la evolución de las acciones tras la reunión de enero de la Reserva Federal, el banco central de Estados Unidos. Nos habremos equivocado si el cierre del índice del 19 de febrero no supera el del 21 de diciembre."
+    },
+    "fr": {
+     "statement": "Selon nous, la Bourse américaine (S&P 500) finira plus haut le 19 février 2027 qu'à la clôture du 21 décembre 2026.",
+     "why": "Nous pensons que le rebond du marché va se prolonger en début d'année, ce qui plaide pour la hausse. La séance de lundi, portée par les grandes valeurs technologiques, va aussi dans le sens de la hausse. L'indice garde encore de la marge avant de toucher son record, autre argument en faveur de la hausse. Le principal risque, à la baisse : la réaction des cours après la réunion de janvier de la Réserve fédérale américaine. Nous aurons eu tort si l'indice clôture le 19 février 2027 au niveau de sa clôture du 21 décembre 2026 ou en dessous."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 19 febbraio 2027 la Borsa americana, misurata dall'indice S&P 500, chiuderà più in alto rispetto alla chiusura del 21 dicembre 2026.",
+     "why": "Ci aspettiamo che la ripresa del mercato prosegua anche nel nuovo anno, e questo spinge verso l'alto. L'andamento delle azioni di lunedì, trainato dai grandi gruppi tecnologici, va nella stessa direzione, al rialzo. L'indice ha inoltre ancora spazio per salire prima di toccare il suo massimo storico, un altro elemento a favore del rialzo. Il rischio principale è invece l'andamento delle azioni dopo la riunione di gennaio della banca centrale americana, che potrebbe spingere verso il basso. Ci sbagliamo se la chiusura dell'indice del 19 febbraio 2027 non sarà più alta di quella del 21 dicembre 2026."
+    },
+    "ja": {
+     "statement": "米国株式市場（S&P 500）は、2027年2月19日の終値が2026年12月21日の終値を上回ると、私たちは予想しています。",
+     "why": "まず、相場の回復が年明けにかけても続くと見込まれることが、上昇の材料です。次に、月曜日の株価が大手ハイテク企業を中心に上がったことも、上昇の材料と見ています。さらに、指数が過去最高値に届くまでにはまだ上昇の余地があり、これも上昇の材料です。一方で主なリスクは、米国の中央銀行（FRB）の1月の会合後の株価の動きで、こちらは下落の材料になり得ます。2月19日の終値が12月21日の終値を上回らなければ、私たちの予想は外れたことになります。"
+    },
+    "nl": {
+     "statement": "Onze inschatting: we verwachten dat de Amerikaanse aandelenbeurs, de S&P 500, op 19 februari 2027 hoger staat dan bij het slot van 21 december 2026.",
+     "why": "We verwachten dat het herstel van de beurs doorzet in het nieuwe jaar, en dat stuwt de koersen omhoog. Op maandag gingen de koersen omhoog, met de grote technologiebedrijven voorop. De index heeft nog ruimte om te stijgen voordat hij zijn record bereikt. Het grootste risico is dat de koersen dalen na de vergadering van de Amerikaanse centrale bank in januari. We hebben het mis als de index op 19 februari 2027 niet hoger sluit dan op 21 december 2026."
+    },
+    "uk": {
+     "statement": "Наше припущення: американський фондовий ринок (індекс S&P 500) 19 лютого 2027 року закриється вище, ніж на закритті 21 грудня 2026 року.",
+     "why": "Ми очікуємо, що відновлення ринку триватиме й у новому році, і це працює на зростання. Угору ринок підштовхують і ціни акцій у понеділок, де першу скрипку грають великі технологічні компанії. Крім того, індекс ще має простір для руху вгору, перш ніж досягне свого рекорду. Головний ризик, що може потягнути ринок донизу, — те, як поведуть себе акції після січневого засідання центрального банку США (ФРС). Ми помиляємося, якщо 19 лютого 2027 року індекс закриється не вище, ніж 21 грудня 2026 року."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国股市（标普500指数）2027年2月19日的收盘价将高于2026年12月21日的收盘价。",
+     "why": "首先，我们预计股市回暖将延续到新年，这支持上涨；其次，周一股价在大型科技公司带动下走高，同样指向上涨；再者，指数距离历史纪录仍有上涨空间，也支持上涨。主要风险在于美联储年初议息会议之后的股价走势，可能拖累市场。如果指数2027年2月19日的收盘价不高于2026年12月21日的收盘价，就说明我们判断错了。"
     }
    }
   },
