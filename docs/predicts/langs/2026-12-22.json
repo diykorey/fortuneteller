@@ -1,0 +1,1213 @@
+{
+ "BRN|down|2027-03-05|news": {
+  "ledger": {
+   "en_hash": "a30610d74802e18853dea6eed6a682d73ceace3ab33630e247517e954b6ab098",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Ölpreis der Sorte Brent am 5. März 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Am 22. Dezember 2026 stieg Brent um etwa 3 Dollar auf fast 93 Dollar je Barrel, weil Tanker nahe der Straße von Hormus angegriffen wurden. Saudi-Arabien verschifft mehr Rohöl, und Spekulanten haben ihre Wetten auf steigende Preise zurückgefahren. Der türkische Finanzminister sagt, die Märkte rechnen im kommenden Jahr mit niedrigeren Ölpreisen. Frühere Preissprünge nach Angriffen bildeten sich zurück, wenn das Öl weiter floss. Wir liegen falsch, wenn Angriffe die Meerenge für Wochen schließen oder wenn Angriffe auf saudische Ölanlagen die Exporte des Landes senken."
+    },
+    "en": {
+     "statement": "Brent crude oil will be cheaper on March 5, 2027 than at its December 22, 2026 settlement, after jumping about 3 dollars to near 93 dollars a barrel that day.",
+     "why": "Oil jumped today on tanker attacks near the Strait of Hormuz, a narrow sea route that carries much of the world's oil. Meanwhile, Saudi Arabia is shipping more crude, speculators are cutting their bets on higher prices, and Turkey's finance minister says markets expect oil to fall next year. Jumps driven by attacks have faded before when supply kept flowing. We would be wrong if the attacks shut the strait for weeks, or if strikes on Saudi oil sites cut its exports."
+    },
+    "es": {
+     "statement": "Esperamos que el petróleo Brent cierre el 5 de marzo de 2027 más barato que al cierre del 22 de diciembre de 2026.",
+     "why": "El 22 de diciembre de 2026 el Brent subió unos 3 dólares, hasta cerca de 93 dólares por barril, por los ataques a petroleros cerca del estrecho de Ormuz. Arabia Saudí ha aumentado sus envíos de crudo, mientras que los especuladores han reducido sus apuestas a que el precio subirá. El ministro de Finanzas de Turquía cree que el mercado espera un petróleo más barato el año que viene. En el pasado, los saltos de precio provocados por ataques se deshicieron cuando el suministro siguió llegando. Nos equivocaremos si los ataques cierran el estrecho durante semanas o si los bombardeos contra instalaciones petroleras saudíes recortan sus exportaciones."
+    },
+    "fr": {
+     "statement": "Nous pensons que le pétrole (Brent) sera moins cher le 5 mars 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Le 22 décembre 2026, le Brent a pris environ 3 dollars, à près de 93 dollars le baril, après des attaques contre des pétroliers près du détroit d'Ormuz. Les livraisons de brut de l'Arabie saoudite augmentent, tandis que les paris des spéculateurs sur une hausse des prix reculent. Le ministre turc des Finances indique que les marchés s'attendent à un pétrole moins cher l'an prochain. Par le passé, les flambées provoquées par des attaques sont retombées quand l'approvisionnement continuait. Nous aurions tort si les attaques fermaient le détroit pendant des semaines, ou si des frappes sur des sites pétroliers saoudiens faisaient chuter les exportations du royaume."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il prezzo del petrolio Brent il 5 marzo 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 il Brent è salito di circa 3 dollari, fino a quasi 93 dollari al barile, spinto dagli attacchi alle petroliere vicino allo Stretto di Hormuz. Intanto le spedizioni di greggio dell'Arabia Saudita sono aumentate, mentre gli speculatori hanno ridotto le scommesse su prezzi più alti. Secondo il ministro delle Finanze turco, il mercato si aspetta un petrolio in calo l'anno prossimo. In passato i balzi dei prezzi dovuti ad attacchi sono rientrati quando le forniture hanno continuato ad arrivare. Ci sbagliamo se gli attacchi chiudono lo Stretto per settimane, o se i raid contro gli impianti petroliferi sauditi ne riducono le esportazioni."
+    },
+    "ja": {
+     "statement": "北海ブレント原油の価格は、2027年3月5日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "2026年12月22日、ブレント原油は約3ドル上がり、バレルあたり93ドル近辺となりました。本日はホルムズ海峡付近でのタンカー攻撃を受けて原油が上昇しました。サウジアラビアの原油出荷は増えています。投機筋による値上がりを見込んだ買いは減っています。トルコの財務相は、来年の原油について市場は値下がりを見込んでいると述べています。過去にも、攻撃で価格が急騰しながら供給が途切れなかった場合には、その後値下がりしています。予想が外れるリスクとして、攻撃によってホルムズ海峡が数週間にわたり封鎖されることが挙げられます。また、サウジの石油施設が攻撃され、同国の輸出が減ることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de olieprijs op 5 maart 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Op 22 december 2026 steeg Brent-olie ongeveer 3 dollar, tot bijna 93 dollar per vat. Die stijging kwam door aanvallen op tankers bij de Straat van Hormuz. Saudi-Arabië verscheept meer ruwe olie. Speculanten bouwen hun weddenschappen op hogere prijzen af. De Turkse minister van Financiën zegt dat de markt voor volgend jaar lagere olieprijzen verwacht. Eerdere prijssprongen door aanvallen ebden weer weg zolang de olie bleef stromen. Een risico: aanvallen sluiten de zeestraat wekenlang af. Een ander risico: aanvallen op Saudische olie-installaties verminderen de export van het land."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 березня 2027 року нафта Brent коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року Brent подорожчала приблизно на 3 долари, майже до 93 доларів за барель. Сьогодні нафта зросла через атаки на танкери біля Ормузької протоки. Саудівська Аравія збільшує відвантаження нафти. Спекулянти скорочують ставки на подорожчання. Міністр фінансів Туреччини каже, що ринок чекає наступного року дешевшої нафти. Раніше, коли атаки піднімали ціну, а постачання не зупинялося, такі стрибки згодом сходили нанівець. Ризик: атаки можуть закрити протоку на кілька тижнів. Ризик: удари по нафтових об'єктах Саудівської Аравії можуть скоротити її експорт."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年三月5日，布伦特原油价格会比2026年十二月22日收盘时更低。",
+     "why": "2026年十二月22日，霍尔木兹海峡附近油轮遇袭，布伦特油价上涨约3美元，到每桶93美元附近。沙特阿拉伯的原油出货量在增加。投机资金押注油价上涨的仓位在减少。土耳其财长表示，市场预计明年油价会走低。过去因袭击而飙升的油价，只要供应没有中断，后来都回落了。风险：袭击导致海峡关闭数周。风险：沙特石油设施遭袭，出口减少。"
+    }
+   }
+  }
+ },
+ "BRN|down|2027-03-19|oil": {
+  "ledger": {
+   "en_hash": "347c664d130b347d70cb9d05eccc0ee4ef1cc69d3ba37a787fd9cd5b379b01b5",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Ölpreis der Sorte Brent über die 88 Kalendertage vom 22. Dezember 2026 bis einschließlich 19. März 2027 nachgibt und am 19. März 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Am 22. Dezember 2026 kostete Brent etwa 90 bis 93 Dollar je Barrel. Angriffe auf Tanker nahe der Straße von Hormus trieben den Preis heute nach oben, doch wir erwarten, dass dieser Anstieg verpufft. Die Internationale Energieagentur (IEA) sagte am 11. Dezember 2026 voraus, dass die weltweite Ölförderung 2027 den Verbrauch um etwa 2,5 Millionen Barrel pro Tag übersteigen wird. Saudi-Arabien exportiert mehr. Als die Sorgen am 11. Dezember 2026 nachließen, fiel Brent von 90,18 auf 84,77 Dollar. Auch heute hat der Preis einen Großteil seines frühen Anstiegs wieder abgegeben. In der Vergangenheit ist Brent über ein Quartal in 46 von 100 Fällen gefallen. Allerdings hat die IEA den erwarteten Überschuss von zuvor 3,8 Millionen Barrel pro Tag nach unten korrigiert, und die Angriffe nehmen zu. Unsere Zuversicht in diese Einschätzung ist gering und zuletzt weiter gesunken. Wir liegen falsch, wenn Angriffe die tatsächlichen Öllieferungen aus dem Golf verringern."
+    },
+    "en": {
+     "statement": "On 2027-03-19, the price of Brent oil, the world's main oil price, will close below 88 dollars a barrel, down from about 90 to 93 dollars where it traded on 2026-12-22.",
+     "why": "We expect today's jump from tanker attacks near the Strait of Hormuz to fade. On 2026-12-11 the energy agency IEA said the world will produce about 2.5 million barrels a day more oil in 2027 than it uses. Saudi Arabia is also exporting more. Recent jumps from attacks did not last: Brent fell from 90.18 to 84.77 dollars on 2026-12-11 when fears eased, and today it gave back much of its early gain. Over a quarter, Brent has fallen only 46 in 100 times. The expected surplus is why we lean the other way, but the IEA cut that surplus from 3.8 million barrels a day, and the attacks are growing, so our confidence is low. We are proven wrong if attacks cut real Gulf oil shipments, or if Brent closes at 88 dollars or more on 2027-03-19."
+    },
+    "fr": {
+     "statement": "Nous pensons que le pétrole (Brent) sera moins cher le 19 mars 2027 qu'à la clôture du 22 décembre 2026, mais notre confiance est faible.",
+     "why": "Le 22 décembre 2026, le Brent valait environ 90 à 93 dollars le baril, soit au-dessus de 88 dollars. Aujourd'hui, il a grimpé après des attaques contre des pétroliers près du détroit d'Ormuz, mais nous nous attendons à ce que ce bond s'efface. Le 11 décembre 2026, l'AIE prévoyait qu'en 2027 la production mondiale de pétrole dépasserait la consommation d'environ 2,5 millions de barils par jour. Les exportations de l'Arabie saoudite augmentent. Le 11 décembre 2026, le Brent était passé de 90,18 à 84,77 dollars quand les craintes s'étaient apaisées. Aujourd'hui, il a déjà rendu une bonne partie de sa hausse du matin. Sur un trimestre, le Brent baisse 46 fois sur 100. L'AIE a revu cet excédent à la baisse, contre 3,8 millions de barils par jour auparavant. Les attaques s'intensifient, et notre confiance dans ce pronostic est faible. Nous aurions tort si les attaques réduisaient réellement les livraisons de pétrole du Golfe."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il prezzo del petrolio Brent il 19 marzo 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026, anche se la nostra fiducia in questa previsione è bassa.",
+     "why": "Il 22 dicembre 2026 il Brent si muoveva tra 90 e 93 dollari al barile. Oggi è salito per gli attacchi alle petroliere vicino allo Stretto di Hormuz, ma ci aspettiamo che questo rialzo si sgonfi. L'11 dicembre 2026 l'Agenzia internazionale dell'energia (AIE) ha previsto che nel 2027 la produzione mondiale di petrolio supererà i consumi di circa 2,5 milioni di barili al giorno, e le esportazioni dell'Arabia Saudita sono in aumento. Quello stesso 11 dicembre, quando i timori si sono attenuati, il Brent era sceso da 90,18 a 84,77 dollari. Già oggi il prezzo ha restituito buona parte del rialzo iniziale, ripiegando in direzione degli 88 dollari. In passato il Brent è sceso nell'arco di un trimestre 46 volte su 100. L'AIE ha però rivisto al ribasso l'eccedenza, che prima stimava in 3,8 milioni di barili al giorno. Gli attacchi sono in aumento, e per questo siamo poco sicuri della nostra previsione. Ci sbagliamo se gli attacchi riducono davvero le spedizioni di petrolio dal Golfo."
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de olieprijs op 19 maart 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Op 22 december 2026 kostte Brent-olie ongeveer 90 tot 93 dollar per vat. Vandaag steeg de prijs door aanvallen op tankers bij de Straat van Hormuz. Wij verwachten dat die stijging in de 88 dagen tot en met 19 maart 2027 weer wegebt. Het Internationaal Energieagentschap (IEA) voorspelde op 11 december 2026 dat de wereld in 2027 ongeveer 2,5 miljoen vaten per dag meer olie oppompt dan verbruikt. Saudi-Arabië exporteert meer. Op 11 december 2026 zakte Brent van 90,18 naar 84,77 dollar toen de angst afnam. Vandaag ging een groot deel van de vroege winst alweer verloren. Historisch daalt Brent over een kwartaal in 46 op de 100 gevallen. Het IEA verlaagde zijn schatting van het overschot, die eerst 3,8 miljoen vaten per dag was. De aanvallen nemen toe. Ons vertrouwen in deze inschatting is laag. Een risico: aanvallen verminderen de werkelijke olieverschepingen uit de Golf."
+    },
+    "uk": {
+     "statement": "Наше припущення: 19 березня 2027 року нафта Brent коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року Brent коштувала приблизно 90–93 долари за барель. Сьогодні ціна підскочила через атаки на танкери біля Ормузької протоки. Ми очікуємо, що цей стрибок згасне. 11 грудня 2026 року Міжнародне енергетичне агентство спрогнозувало, що у 2027 році світовий видобуток нафти перевищить споживання приблизно на 2,5 мільйона барелів на день. Саудівська Аравія нарощує експорт. 11 грудня 2026 року, коли страхи вщухли, Brent подешевшала з 90,18 до 84,77 долара. Сьогодні нафта вже віддала більшу частину ранкового зростання й відступила ближче до 88 доларів. За квартал Brent дешевшає в 46 зі 100 випадків. Агентство знизило оцінку надлишку з 3,8 мільйона барелів на день. Атаки частішають. Тож наша впевненість у цьому припущенні низька. Ризик: атаки можуть реально скоротити постачання нафти з Перської затоки."
+    }
+   }
+  }
+ },
+ "BTC|down|2027-02-19|news": {
+  "ledger": {
+   "en_hash": "a5735be985ce95dcdd153fcfeacef6cbe6bd7b59469f2a26cf405ce1f37251a4",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Bitcoin-Preis am 19. Februar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Am 22. Dezember 2026 kostete ein Bitcoin rund 45.000 Dollar; in diesem Jahr hat er etwa die Hälfte seines Werts verloren. Anleger ziehen Geld aus Bitcoin-Fonds ab, und ein Stimmungsbarometer für Kryptowährungen steht bei 12 von 100, was extreme Angst bedeutet. Die US-Zinsen steigen, und im Januar ist eine Zinserhöhung der US-Notenbank wahrscheinlich. Das macht riskante Anlagen, die keine Zinsen abwerfen, weniger reizvoll. Extreme Angst markiert manchmal einen Tiefpunkt. Wir liegen falsch, wenn Bitcoin kräftig über 51.000 Dollar steigt und sich dort bis in den Februar hält."
+    },
+    "en": {
+     "statement": "Bitcoin will be cheaper on February 19, 2027 than at the end of December 22, 2026 (New York time), after trading near 45,000 dollars that day.",
+     "why": "Bitcoin is down roughly half this year. Investors are pulling money out of bitcoin funds again, and a popular gauge of crypto mood reads 12 out of 100, which means extreme fear. Rising US rates and a probable Fed hike in January make risky assets that pay no interest less appealing. Extreme fear sometimes marks a bottom, so a sharp rebound above 51,000 dollars that holds into February would prove us wrong."
+    },
+    "es": {
+     "statement": "Esperamos que el bitcoin cierre el 19 de febrero de 2027 más barato que al cierre del 22 de diciembre de 2026.",
+     "why": "El 22 de diciembre de 2026 el bitcoin rondaba los 45.000 dólares, tras perder cerca de la mitad de su valor este año. Los inversores están sacando dinero de los fondos de bitcoin, y el indicador del ánimo en el mundo cripto marca 12 sobre 100, es decir, miedo extremo. Los tipos de interés de EE. UU. siguen subiendo y es probable que la Reserva Federal los vuelva a subir en enero, lo que resta atractivo a los activos arriesgados que no pagan intereses. A veces, el miedo extremo marca el punto más bajo. Nos equivocaremos si hay un fuerte rebote por encima de los 51.000 dólares que se mantenga hasta febrero."
+    },
+    "fr": {
+     "statement": "Nous pensons que le bitcoin vaudra moins le 19 février 2027 qu'à la clôture du 22 décembre 2026, près de 45 000 dollars.",
+     "why": "Le 22 décembre 2026, le bitcoin valait près de 45 000 dollars, après avoir perdu environ la moitié de sa valeur cette année. Les investisseurs retirent de l'argent des fonds en bitcoin, et l'indicateur d'humeur du marché des cryptomonnaies est tombé à 12 sur 100, signe d'une peur extrême. Les taux américains montent et la Fed devrait probablement les relever en janvier, ce qui réduit l'attrait des actifs risqués qui ne rapportent aucun intérêt. Une peur extrême marque parfois un point bas. Nous aurions tort si le bitcoin rebondissait nettement au-dessus de 51 000 dollars et s'y maintenait jusqu'en février."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il prezzo del bitcoin il 19 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 il bitcoin valeva circa 45.000 dollari, dopo aver perso circa la metà del suo valore quest'anno. Il denaro degli investitori sta uscendo dai fondi in bitcoin, e l'indicatore dell'umore sulle criptovalute è sceso a 12 su 100, cioè paura estrema. I tassi americani salgono e a gennaio è probabile un aumento da parte della Fed: questo riduce l'attrattiva degli investimenti rischiosi che non pagano interessi. A volte, però, la paura estrema coincide con il punto più basso. Ci sbagliamo se il bitcoin rimbalza con forza oltre i 51.000 dollari e resta lassù fino a febbraio."
+    },
+    "ja": {
+     "statement": "ビットコインの価格は、2027年2月19日の終値が2026年12月22日の終値（約45,000ドル）を下回ると私たちは予想しています。",
+     "why": "2026年12月22日のビットコイン価格は45,000ドル近辺です。ビットコインは今年、ほぼ半値まで下落しています。ビットコイン関連のファンドからは投資資金が流出しています。暗号資産の市場心理を示す指数は100点満点の12にまで落ち込み、「極度の恐怖」を示しています。米国の金利は上がっており、1月にはFRBの利上げが濃厚です。利息を生まないリスク資産の魅力は下がっています。ただ、極度の恐怖は底値のサインになることもあります。予想が外れるリスクとして、51,000ドルを超える急反発が起き、その水準が2月まで続くことが挙げられます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de koers van bitcoin op 19 februari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Op 22 december 2026 stond bitcoin rond de 45.000 dollar. Dit jaar is de koers ongeveer gehalveerd. Beleggers halen geld weg uit bitcoinfondsen. Een graadmeter voor de stemming in de cryptomarkt staat op 12 van de 100, wat extreme angst betekent. De Amerikaanse rente stijgt, en in januari volgt waarschijnlijk een renteverhoging door de Amerikaanse centrale bank. Daardoor worden risicovolle beleggingen die geen rente opleveren minder aantrekkelijk. Extreme angst markeert soms een bodem. Wij hebben het mis als bitcoin flink herstelt tot boven 51.000 dollar en daar tot in februari blijft."
+    },
+    "uk": {
+     "statement": "Наше припущення: 19 лютого 2027 року біткоїн коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року біткоїн коштував близько 45 000 доларів. Цього року він подешевшав приблизно вдвічі. Інвестори виводять гроші з біткоїн-фондів. Індикатор настроїв на крипторинку впав до 12 зі 100, а це означає крайній страх. Ставки в США зростають, а в січні ФРС, імовірно, підвищить їх ще раз. Ризикові активи, які не приносять відсотків, стають менш привабливими. Крайній страх іноді позначає дно. Ми помилимося, якщо біткоїн різко відскочить вище 51 000 доларів і втримається там до лютого."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月19日，比特币价格会比2026年十二月22日收盘时更低。",
+     "why": "2026年十二月22日，比特币价格在45000美元附近，今年以来跌了大约一半。比特币基金的资金在流出。加密货币情绪指标跌到12（满分100），属于“极度恐惧”。美国利率走高，美联储一月份很可能加息。不付利息的高风险资产吸引力下降。不过，极度恐惧有时意味着行情见底。风险：比特币大幅反弹到51000美元以上，并一直守到二月。"
+    }
+   }
+  }
+ },
+ "COMP|down|2027-03-26|grounded": {
+  "ledger": {
+   "en_hash": "5febe4a4c332babcee132831c4f4bb75a45d06c392ca88be878a50233d2699ea",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die US-Technologiewerte, gemessen am Nasdaq Composite, am 26. März 2027 niedriger stehen als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "In der Vergangenheit sind Technologieaktien über ein Quartal in 66 von 100 Fällen gestiegen. Doch ein Gesetz, das mit 331 zu 0 Stimmen beschlossen wurde, verbietet den Verkauf der leistungsstärksten KI-Chips nach China. Von 100 Dollar Umsatz bei Nvidia stammen etwa 9,5 aus China und Hongkong. China droht mit Vergeltung und könnte die Lieferung seltener Metalle, die Chiphersteller brauchen, einschränken. Der US-Staat zahlt für seine Schulden mehr als 5 Dollar pro Jahr je 100 Dollar, und diese Kosten lasten auf teuer bewerteten Technologieaktien."
+    },
+    "en": {
+     "statement": "US tech stocks (the Nasdaq Composite) will close lower on March 26, 2027 than at their close on December 22, 2026.",
+     "why": "Over a quarter, tech stocks rise 66 in 100 times. We expect them to fall instead. Congress passed a bill 331 votes to 0 that blocks sales of the strongest AI chips to China. Customers in China and Hong Kong brought in about 9.5 in 100 of Nvidia's sales. China has threatened to strike back, possibly by limiting rare metals that chipmakers need. US government borrowing costs above 5 dollars a year per 100 dollars also weigh on pricey tech shares. We are wrong if the index closes above its December 22 level on March 26."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones tecnológicas de EE. UU. cierren el 26 de marzo de 2027 más bajas que al cierre del 22 de diciembre de 2026.",
+     "why": "Las acciones tecnológicas de EE. UU. suben en un trimestre 66 de cada 100 veces. Pero se ha aprobado, por 331 votos a 0, una ley que bloquea la venta a China de los chips de inteligencia artificial más potentes. China y Hong Kong suponen unos 9,5 de cada 100 dólares de las ventas de Nvidia, y China amenaza con responder, quizá limitando los metales raros que necesitan los fabricantes de chips. El Gobierno de EE. UU. paga más de 5 dólares al año por cada 100 dólares que pide prestados, y ese coste pesa sobre unas acciones tecnológicas caras."
+    },
+    "fr": {
+     "statement": "Nous pensons que les valeurs technologiques américaines seront plus bas le 26 mars 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Sur un trimestre, les valeurs technologiques américaines montent 66 fois sur 100. Mais une loi adoptée par 331 voix contre 0 bloque la vente à la Chine des puces d'IA les plus puissantes, ce qui pèse sur ces valeurs. La Chine et Hong Kong représentent environ 9,5 sur 100 des ventes de Nvidia. La Chine menace de riposter, peut-être en limitant les métaux rares dont les fabricants de puces ont besoin. Les coûts d'emprunt de l'État américain montent, au-delà de 5 dollars par an pour 100 dollars, et pèsent sur des valeurs technologiques chères."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il Nasdaq Composite, l'indice dei titoli tecnologici americani, il 26 marzo 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "In passato i titoli tecnologici sono saliti nell'arco di un trimestre 66 volte su 100. Ma è passata con 331 voti a 0 una legge che blocca la vendita alla Cina dei chip più potenti per l'intelligenza artificiale, e questo pesa sui titoli. Cina e Hong Kong valgono circa 9,5 su 100 delle vendite di Nvidia. La Cina minaccia di reagire, forse limitando i metalli rari che servono ai produttori di chip, il che farebbe scendere i titoli. Il costo dei prestiti per il governo americano è salito oltre 5 dollari l'anno ogni 100 dollari presi in prestito, e questo pesa sulle azioni tecnologiche più care."
+    },
+    "ja": {
+     "statement": "米国のハイテク株（ナスダック総合指数）は、2027年3月26日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "クォーターごとに見ると、ハイテク株が上昇したのは100回中66回で、上がりやすい傾向があります。一方、中国への最先端AI半導体の販売を禁じる法案が331対0で可決され、株価の重しとなっています。エヌビディアの売上高に占める中国と香港の割合は約9.5%です。中国は報復を示唆しており、半導体メーカーに欠かせないレアメタルの供給を制限する可能性があり、株価の下押し要因となっています。米国債の利回りは、100ドルにつき年5ドルを超える水準に上がっています。この金利負担が、割高なハイテク株を押し下げます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat Amerikaanse techaandelen op 26 maart 2027 lager staan dan bij het slot van 22 december 2026.",
+     "why": "Historisch stijgen Amerikaanse techaandelen over een kwartaal in 66 op de 100 gevallen. Er is met 331 stemmen voor en 0 tegen een wet aangenomen die de verkoop van de krachtigste AI-chips aan China blokkeert, wat de koersen drukt. China en Hongkong zijn goed voor ongeveer 9,5 op de 100 van de omzet van Nvidia. China dreigt terug te slaan, mogelijk door de levering van zeldzame metalen te beperken die chipmakers nodig hebben. De Amerikaanse overheid betaalt om te lenen meer dan 5 dollar per jaar per 100 dollar, en dat loopt op. Die kosten drukken op dure techaandelen."
+    },
+    "uk": {
+     "statement": "Наше припущення: 26 березня 2027 року технологічні акції США будуть нижчими, ніж на закритті 22 грудня 2026 року.",
+     "why": "За квартал технологічні акції зростають у 66 зі 100 випадків. Закон, ухвалений 331 голосом проти 0, забороняє продавати Китаю найпотужніші чипи для штучного інтелекту, і це тягне акції вниз. На Китай і Гонконг припадає близько 9,5 зі 100 продажів Nvidia. Китай погрожує відповісти й може обмежити постачання рідкісних металів, потрібних виробникам чипів. Позики обходяться уряду США понад 5 доларів на рік на кожні 100 доларів, і ця ціна зростає. Такі витрати тиснуть на дорогі технологічні акції."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年三月26日，美国科技股会比2026年十二月22日收盘时更低。",
+     "why": "过去，科技股在一个季度里上涨的情况约占66%（每100次中有66次）。国会以331票对0票通过法案，禁止向中国出售最强的AI芯片，这对股价不利。中国大陆和香港约占英伟达销售额的9.5%。中国威胁要反击，可能限制芯片厂商需要的稀有金属。美国国债利率高于每年5%，即每100美元每年要付超过5美元利息。这些借款成本压在估值偏高的科技股身上。"
+    }
+   }
+  }
+ },
+ "COMP|up|2027-03-05|news": {
+  "ledger": {
+   "en_hash": "32d56a8cfeadf6b730c4ecd3c3874c0c90d73bbcd0354ec8eb0cc3de8d663b39",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die US-Technologiewerte, gemessen am Nasdaq Composite, am 5. März 2027 höher stehen als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Am 22. Dezember 2026 lag der Nasdaq Composite bei rund 24.700 Punkten. Chipwerte wurden zuletzt kräftig verkauft, und die Technologiewerte liegen inzwischen etwa 10 von 100 unter ihrem Rekordhoch, was Händler eine Korrektur nennen. Das China-Chipgesetz, mit dem seit Wochen gerechnet wurde, hat Repräsentantenhaus und Senat passiert, die Nachricht ist also bekannt. Über rund 10 Wochen dürften die Firmenergebnisse im Januar mehr zählen als ein bereits bekanntes Gesetz. Wir liegen falsch, wenn China mit Beschränkungen bei Seltenen Erden, die Chiphersteller brauchen, zurückschlägt und das die Kurse drückt, oder wenn die US-Notenbank die Zinsen im Januar erneut anhebt; eine solche Zinserhöhung würde teuer bewertete Technologieaktien belasten."
+    },
+    "en": {
+     "statement": "US tech stocks (Nasdaq Composite) will close higher on March 5, 2027 than on December 22, 2026, when they traded near 24,700 points after a chip selloff.",
+     "why": "Tech stocks are now about 10 in 100 below their record high, which traders call a correction. Today's trigger, the China chip bill, had been expected for weeks and has now passed both houses of Congress, so the news is out. Over about ten weeks, company results in January matter more than a law that was already known. We would be wrong if China strikes back with limits on rare earths (metals that chip makers need), or if a second US rate rise in January hits richly priced tech shares."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones tecnológicas de EE. UU. (el índice Nasdaq Composite) cierren el 5 de marzo de 2027 más altas que al cierre del 22 de diciembre de 2026.",
+     "why": "El 22 de diciembre de 2026 el Nasdaq Composite estaba cerca de los 24.700 puntos. Las acciones de los fabricantes de chips han sufrido una oleada de ventas, y las tecnológicas han caído alrededor de 10 de cada 100 desde su máximo histórico, lo que en el mercado se llama una corrección. La ley sobre los chips y China, que se esperaba desde hacía semanas, ya ha pasado por ambas cámaras del Congreso, así que la noticia ya se conoce. En unas 10 semanas, creemos que los resultados de las empresas en enero pesarán más que una ley ya conocida. Nos equivocaremos si China responde limitando las tierras raras que necesitan los fabricantes de chips, o si EE. UU. vuelve a subir los tipos de interés en enero, algo que castigaría a unas acciones tecnológicas ya caras."
+    },
+    "fr": {
+     "statement": "Nous pensons que les valeurs technologiques américaines (indice Nasdaq Composite) seront plus haut le 5 mars 2027 qu'à la clôture du 22 décembre 2026, autour de 24 700 points.",
+     "why": "Le 22 décembre 2026, le Nasdaq Composite se situait près de 24 700 points. Les valeurs des puces électroniques ont été massivement vendues et ont reculé. Les valeurs technologiques ont baissé et se trouvent environ 10 sur 100 sous leur record, ce que les opérateurs appellent une correction. La loi sur les puces destinées à la Chine, attendue depuis des semaines, a été adoptée par la Chambre des représentants et par le Sénat : la nouvelle est donc connue. Sur environ 10 semaines, les résultats des entreprises publiés en janvier devraient compter davantage qu'une loi déjà connue. Nous aurions tort si la Chine ripostait en réduisant ses livraisons de terres rares, dont les fabricants de puces ont besoin, ou si les taux américains étaient de nouveau relevés en janvier, ce qui ferait reculer des valeurs technologiques déjà chèrement valorisées."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il Nasdaq Composite, l'indice dei titoli tecnologici americani, il 5 marzo 2027 sarà più alto rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 il Nasdaq Composite si trovava intorno ai 24.700 punti. Le vendite in massa sui titoli dei semiconduttori lo hanno spinto verso il basso, e oggi i tecnologici sono circa 10 su 100 sotto il loro massimo storico: è quella che gli operatori chiamano una correzione. La legge sui chip verso la Cina, attesa da settimane, è passata in entrambe le camere del Congresso, quindi la notizia è ormai nota. Nell'arco di circa 10 settimane, secondo noi conteranno più i conti aziendali di gennaio che una legge già conosciuta. Ci sbagliamo se la Cina reagisce limitando le terre rare di cui hanno bisogno i produttori di chip, il che peserebbe sui titoli, oppure se a gennaio arriva un secondo aumento dei tassi negli Stati Uniti: un rialzo che farebbe scendere i titoli tecnologici, già molto cari."
+    },
+    "ja": {
+     "statement": "米国のハイテク株（ナスダック総合指数）は、2027年3月5日の終値が2026年12月22日の終値（約24,700ポイント）を上回ると私たちは予想しています。",
+     "why": "2026年12月22日のナスダック総合指数は24,700ポイント近辺です。半導体株が売られ、下落しています。ハイテク株は最高値から約10%（100分の10）下がっており、市場ではこれを「調整」と呼びます。数週間前から予想されていた対中半導体法案が上下両院を通過し、材料はすでに出尽くしています。約10週間という期間では、すでに知られた法律よりも1月の企業決算のほうが株価に大きく影響します。予想が外れるリスクとして、中国が報復として半導体メーカーに欠かせないレアアースの輸出を制限し、株価が下がることが挙げられます。1月に米国で追加の利上げが行われ、金利が上がることもリスクです。そうなれば、割高なハイテク株は下がりやすくなります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat Amerikaanse techaandelen op 5 maart 2027 hoger staan dan bij het slot van 22 december 2026.",
+     "why": "De Nasdaq Composite stond op 22 december 2026 rond de 24.700 punten. Chipaandelen werden massaal verkocht en zakten. Techaandelen staan zo'n 10 op de 100 onder hun recordhoogte, wat handelaren een correctie noemen. De chipwet tegen China, waar al weken op werd gerekend, is door beide kamers van het Congres aangenomen, dus dat nieuws is al bekend. Over een periode van ongeveer 10 weken wegen de bedrijfscijfers van januari zwaarder dan een wet die iedereen al kent. Een risico: China slaat terug met beperkingen op zeldzame aardmetalen die chipmakers nodig hebben, wat de koersen omlaag zou duwen. Een ander risico: de Amerikaanse centrale bank verhoogt in januari opnieuw de rente, waardoor die stijgt. Zo'n renteverhoging zou de dure techaandelen omlaag drukken."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 березня 2027 року індекс технологічних акцій США Nasdaq Composite буде вищим, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року Nasdaq Composite був біля позначки 24 700 пунктів. Акції виробників чипів масово розпродують, і вони дешевшають. Технологічні акції опустилися приблизно на 10 зі 100 нижче свого рекорду, і трейдери називають таке падіння корекцією. Закон про обмеження продажу чипів до Китаю, якого чекали тижнями, ухвалили і Палата представників, і Сенат, тож ця новина вже відома ринку. Протягом приблизно 10 тижнів січневі звіти компаній важитимуть більше, ніж уже відомий закон. Ризик: Китай може у відповідь обмежити постачання рідкісноземельних металів, потрібних виробникам чипів, і це тиснутиме на акції вниз. Ризик: у січні ФРС може ще раз підвищити ставку. Таке підвищення тягнуло б вниз дорогі технологічні акції."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年三月5日，美国科技股会比2026年十二月22日收盘时更高。",
+     "why": "2026年十二月22日，纳斯达克综合指数在24700点附近。芯片股遭到抛售，股价走低。科技股比历史最高点低了大约每100点中的10点，交易员把这叫作“回调”。针对中国的芯片法案市场已经等了好几周，如今在国会参众院均获通过，利好利空都已经摆在明面上。在接下来大约10周里，一月份公布的公司业绩会比一部早已知道的法律更重要。风险：中国可能以限制芯片厂商需要的稀土作为报复，这会拉低股价。风险：美国一月份再次加息，利率走高；这会给估值偏高的科技股带来下跌压力。"
+    }
+   }
+  }
+ },
+ "CORN|down|2027-02-05|news": {
+  "ledger": {
+   "en_hash": "66f119f6d64cbd80a49fd15e18787400b8e1e7d3d415e701cff03a1f72c828f8",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Maispreis (Teucrium Corn Fund) am 5. Februar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Die US-Maisexporte gehen zurück: In der Woche bis zum 17. Dezember wurden rund 984.000 Tonnen verschifft, etwa 44 von 100 weniger als ein Jahr zuvor. Den wetterbedingten Gewinn vom Montag hat Mais heute wieder abgegeben. Die schwächere Nachfrage aus dem Ausland drückt die Preise. Wir liegen falsch, wenn das trockene Wetter in Brasilien die dortige Safrinha, die späte Maisernte, gefährdet und die Erträge sinken. Zudem haben Fonds ihre Wette auf fallende Maispreise auf den größten Umfang seit 17 Monaten ausgebaut; kaufen sie hastig zurück, steigen die Preise, und auch dann lägen wir falsch."
+    },
+    "en": {
+     "statement": "Corn (Teucrium Corn Fund) will be cheaper on February 5, 2027 than at the December 22, 2026 close.",
+     "why": "US corn exports are lagging badly. Shipments in the week to December 17 were about 984,000 tonnes, down roughly 44 in 100 from a year earlier. Today corn gave back Monday's weather-driven gain. Weak demand from abroad should keep prices under pressure. We would be wrong if Brazil's dry weather threatens its second corn crop and pushes funds, which hold their biggest bet on falling corn prices in 17 months, to buy back in a rush."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del maíz cierre el 5 de febrero de 2027 más bajo que al cierre del 22 de diciembre de 2026.",
+     "why": "Las exportaciones de maíz de EE. UU. han bajado: en la semana hasta el 17 de diciembre de 2026 se enviaron unas 984.000 toneladas, alrededor de 44 por cada 100 menos que un año antes. El lunes el maíz subió por el tiempo, pero hoy ha devuelto esa subida. La demanda del extranjero flojea y eso empuja los precios a la baja. Nos equivocaremos si la sequía en Brasil pone en peligro su cosecha de maíz de invierno, la safrinha. Además, los fondos han aumentado su apuesta a que el maíz bajará hasta la mayor en 17 meses, y podrían recomprar en masa y a toda prisa."
+    },
+    "fr": {
+     "statement": "Nous pensons que le maïs sera moins cher le 5 février 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Les exportations américaines de maïs ralentissent : dans la semaine close le 17 décembre, les expéditions sont tombées à environ 984 000 tonnes, en recul d'environ 44 sur 100 sur un an. Le maïs avait gagné du terrain lundi grâce à la météo, mais il a rendu ce gain aujourd'hui. La demande étrangère faiblit et pèse sur les prix. Nous aurions tort si la sécheresse au Brésil réduisait sa récolte de maïs de contre-saison, ou si les fonds, dont les paris sur une baisse du maïs sont au plus haut depuis 17 mois, se mettaient à racheter précipitamment."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il mais (fondo Teucrium Corn) il 5 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Le esportazioni di mais americane sono in calo: nella settimana fino al 17 dicembre le spedizioni sono state di circa 984.000 tonnellate, in discesa di circa 44 su 100 rispetto a un anno prima. Lunedì il mais era salito per il meteo, ma oggi ha restituito quel guadagno. La domanda dall'estero si indebolisce e spinge giù i prezzi. Ci sbagliamo se il clima secco in Brasile riduce il secondo raccolto di mais del Paese. I fondi, poi, hanno ampliato la loro scommessa sul calo del mais, ora la più grande da 17 mesi: ci sbagliamo anche se si precipitano a ricomprare."
+    },
+    "ja": {
+     "statement": "トウモロコシの価格は、2027年2月5日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "米国産トウモロコシの輸出は減っています。12月17日までの週の出荷は約98万4000トンで、前年同期より約44%（100分の44）減りました。月曜日には天候を材料にトウモロコシが上昇しました。本日はその上げ幅を打ち消すように下落しました。海外からの需要は弱く、価格を押し下げています。予想が外れるリスクとして、ブラジルの乾燥で同国の後作トウモロコシ（サフリーニャ）の収穫が減ることが挙げられます。ファンドによる値下がりを見込んだ売りは、17か月ぶりの規模に膨らんでいます。ファンドが慌てて買い戻し、価格が上がることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de maïsprijs op 5 februari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "De Amerikaanse export van maïs daalt. In de week tot en met 17 december 2026 werd ongeveer 984.000 ton verscheept, zo'n 44 op de 100 minder dan een jaar eerder. Maandag steeg maïs door het weer. Vandaag gaf maïs die winst weer prijs. De vraag uit het buitenland valt terug en drukt de prijs. Een risico: droog weer in Brazilië bedreigt de volgende maïsoogst daar, die kleiner kan uitvallen. Fondsen hebben hun grootste inzet op dalende maïsprijzen in 17 maanden, en die inzet groeit. Een ander risico: fondsen kopen in allerijl terug, wat de prijs zou opdrijven."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 лютого 2027 року кукурудза коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "Експорт кукурудзи зі США скорочується. За тиждень до 17 грудня відвантажили близько 984 000 тонн, приблизно на 44 зі 100 менше, ніж роком раніше. У понеділок кукурудза подорожчала через погоду. Сьогодні вона віддала цей приріст. Попит з-за кордону слабшає й тягне ціни вниз. Ризик: суха погода в Бразилії загрожує її пізньому врожаю кукурудзи й може його зменшити. Фонди наростили ставку на здешевлення кукурудзи до найбільшої за 17 місяців. Ризик: фонди можуть кинутися масово викуповувати ці ставки й підняти ціну."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月5日，玉米价格会比2026年十二月22日收盘时更低。",
+     "why": "美国玉米出口在下降。截至十二月17日的那一周，出货量约98.4万吨，比一年前减少约44%（即每100吨少了约44吨）。周一玉米因天气因素上涨，今天又把涨幅全部吐了回去。海外需求减弱，会压低价格。风险：巴西天气干燥，威胁其后季玉米，使产量减少。基金押注玉米下跌的仓位增加，达到17个月来最大。风险：基金蜂拥回补，推高价格。"
+    }
+   }
+  }
+ },
+ "DAX|up|2027-02-05|news": {
+  "ledger": {
+   "en_hash": "20a97db406760810c8f6a52034933e5e084f24db47c715eed081e2a0fff5c0ff",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der DAX am 5. Februar 2027 höher steht als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Der DAX schloss am 22. Dezember 2026 bei rund 25.940 Punkten. Trotz der US-Chipbeschränkungen legte er heute zu, gestützt von Rüstungs- und Autowerten. Deutsche Aktien halten sich stabil, während US-Technologiewerte fallen. Deutschlands große staatliche Ausgabenpläne stützen Industrie und Rüstungsfirmen. Wir liegen falsch, wenn die Sorgen um Deutschlands Kreditwürdigkeit wachsen, wenn China wegen der Chipregeln gegen westliche Firmen zurückschlägt und deutsche Exporteure Schaden nehmen oder wenn die Europäische Zentralbank die Zinsen stärker anhebt als erwartet."
+    },
+    "en": {
+     "statement": "Germany's DAX stock index will close higher on February 5, 2027 than on December 22, 2026, when it closed near 25,940 points.",
+     "why": "The DAX rose today despite the US chip curbs, helped by defence and car shares. German stocks have held firm while US tech has slipped, and Germany's big public spending plans support industry and defence firms. We would be wrong if worries about Germany's credit rating grow, if China hits back at Western firms over the chip rules in ways that harm German exporters, or if the European Central Bank raises rates more than expected."
+    },
+    "es": {
+     "statement": "Esperamos que el índice alemán DAX cierre el 5 de febrero de 2027 más alto que al cierre del 22 de diciembre de 2026.",
+     "why": "El DAX cerró el 22 de diciembre de 2026 cerca de los 25.940 puntos. Hoy ha subido pese a las restricciones de EE. UU. a los chips, con la ayuda de las acciones de defensa y del automóvil. La bolsa alemana aguanta firme mientras las tecnológicas de EE. UU. bajan. Los grandes planes de gasto público de Alemania respaldan a la industria y a las empresas de defensa. Nos equivocaremos si aumenta la preocupación por la calificación crediticia de Alemania, si China toma represalias contra empresas occidentales por las normas sobre chips y perjudica a los exportadores alemanes, o si el Banco Central Europeo sube los tipos más de lo esperado."
+    },
+    "fr": {
+     "statement": "Nous pensons que le DAX sera plus haut le 5 février 2027 qu'à la clôture du 22 décembre 2026, près de 25 940 points.",
+     "why": "Le 22 décembre 2026, le DAX a clôturé près de 25 940 points. Il a progressé aujourd'hui malgré les restrictions américaines sur les puces, porté par les valeurs de la défense et de l'automobile. Les actions allemandes tiennent bon, alors que la tech américaine recule. Les grands plans de dépenses publiques de l'Allemagne soutiennent l'industrie et les entreprises de défense. Nous aurions tort si les inquiétudes sur la note de crédit de l'Allemagne grandissaient, si la Chine s'en prenait aux entreprises occidentales en représailles aux règles sur les puces et faisait reculer les exportateurs allemands, ou si la Banque centrale européenne relevait ses taux plus que prévu."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il DAX, la Borsa di Francoforte, il 5 febbraio 2027 sarà più alto rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 il DAX ha chiuso vicino ai 25.940 punti, in rialzo nonostante le restrizioni americane sui chip, aiutato dai titoli della difesa e dell'auto. Le azioni tedesche tengono, mentre i tecnologici americani scendono. I grandi piani di spesa pubblica della Germania sostengono l'industria e le aziende della difesa. Ci sbagliamo se crescono i timori sul merito di credito della Germania, se la Cina reagisce alle regole sui chip colpendo le aziende occidentali e danneggiando gli esportatori tedeschi, o se la Banca centrale europea alza i tassi più del previsto."
+    },
+    "ja": {
+     "statement": "ドイツの株価指数DAXは、2027年2月5日の終値が2026年12月22日の終値（約25,940ポイント）を上回ると私たちは予想しています。",
+     "why": "2026年12月22日のDAXの終値は25,940ポイント近辺です。本日のDAXは、米国の半導体規制にもかかわらず上昇しました。防衛株と自動車株が相場を押し上げました。ドイツ株は底堅さを保っています。米国のハイテク株は下落しています。ドイツの大規模な財政支出計画が、産業や防衛関連の企業を支えています。予想が外れるリスクとして、ドイツの格付けへの懸念が高まることが挙げられます。また、中国が半導体規制への報復として欧米企業に対抗措置をとり、ドイツの輸出企業が打撃を受けることもリスクです。さらに、欧州中央銀行（ECB）が予想以上に利上げすることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de DAX op 5 februari 2027 hoger staat dan bij het slot van 22 december 2026.",
+     "why": "De DAX sloot op 22 december 2026 rond de 25.940 punten. Vandaag steeg de DAX, ondanks de Amerikaanse chipbeperkingen. Defensie- en autoaandelen hielpen daarbij. Duitse aandelen houden goed stand. Amerikaanse techaandelen daalden. De grote Duitse overheidsuitgaven steunen industrie- en defensiebedrijven. Een risico: de zorgen over de kredietwaardigheid van Duitsland nemen toe. Een ander risico: China neemt wraak op westerse bedrijven vanwege de chipregels, wat Duitse exporteurs schaadt. Ook een risico: de Europese Centrale Bank verhoogt de rente meer dan verwacht."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 лютого 2027 року німецький індекс DAX буде вищим, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року DAX закрився біля 25 940 пунктів. Сьогодні DAX зріс попри обмеження США на чипи. Його підтримали акції оборонних компаній та автовиробників. Німецькі акції тримаються стійко. Технологічні акції США падають. Великі державні витрати Німеччини підтримують промисловість і оборонні компанії. Ризик: зростає занепокоєння щодо кредитного рейтингу Німеччини. Ризик: Китай може у відповідь на правила щодо чипів ударити по західних компаніях і зашкодити німецьким експортерам. Ризик: Європейський центральний банк може підвищити ставки сильніше, ніж очікують."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月5日，德国DAX指数会比2026年十二月22日收盘时更高。",
+     "why": "2026年十二月22日，DAX指数收于25940点附近。尽管美国出台芯片限制，DAX今天仍然上涨，国防股和汽车股出了力。德国股市表现稳健，美国科技股则在下跌。德国庞大的公共支出计划支撑着工业和国防企业。风险：对德国信用评级的担忧升温。风险：中国就芯片规则报复西方企业，伤及德国出口商。风险：欧洲央行加息幅度超出预期。"
+    }
+   }
+  }
+ },
+ "DXY|up|2027-02-19|news": {
+  "ledger": {
+   "en_hash": "591f1e80ce3519605f87b4f0cb448afeb2bd476904915f4673f80de8b9004ff9",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Dollar, gemessen an einem Korb aus 6 wichtigen Währungen, am 19. Februar 2027 höher steht als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Der Dollar notiert nahe seinem höchsten Stand seit 21 Monaten. Händler beziffern die Wahrscheinlichkeit, dass die US-Notenbank am 27. Januar die Zinsen anhebt, auf rund 85 von 100. Für 10-jährige Anleihen zahlt der US-Staat mehr als 5 von 100 pro Jahr an Zinsen. Höhere US-Zinsen lenken mehr Geld in den Dollar. Wir liegen falsch, wenn die Notenbanken in Europa und Japan, die ebenfalls die Zinsen anheben, schneller vorgehen als die US-Notenbank, wenn Anfang Februar schwache US-Arbeitsmarktdaten kommen oder wenn die US-Notenbank abwartet."
+    },
+    "en": {
+     "statement": "The US dollar index, which measures the dollar against six major currencies, will be higher on February 19, 2027 than at its December 22, 2026 close.",
+     "why": "The dollar is near a 21-month high. Traders give the US central bank about an 85 in 100 chance of raising rates again on January 27, and 10-year US government borrowing costs are above 5 in 100 a year. Higher US interest draws money into dollars. We would be wrong if the European and Japanese central banks, which are also raising rates, move faster than the Fed, or if weak US jobs data in early February makes the Fed hold off."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar estadounidense cierre el 19 de febrero de 2027 más alto que al cierre del 22 de diciembre de 2026.",
+     "why": "El dólar está cerca de su nivel más alto en 21 meses. Los operadores ven unas 85 posibilidades de cada 100 de que la Reserva Federal suba los tipos el 27 de enero de 2027, y el interés que paga el Gobierno de EE. UU. por endeudarse a 10 años supera el 5 por cada 100 al año. Unos intereses más altos en EE. UU. atraen dinero hacia el dólar. Nos equivocaremos si los bancos centrales de Europa y Japón, que también están subiendo tipos, lo hacen más deprisa que la Reserva Federal, si a principios de febrero, antes del 6 de febrero de 2027, se conocen datos de empleo flojos en EE. UU., o si la Reserva Federal decide esperar."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar américain sera plus haut le 19 février 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Le dollar évolue près de son plus haut depuis 21 mois. Les opérateurs estiment à environ 85 sur 100 les chances que la banque centrale américaine relève ses taux le 27 janvier. Le taux auquel l'État américain emprunte à 10 ans dépasse 5 sur 100 par an. Des intérêts plus élevés aux États-Unis attirent davantage de capitaux vers le dollar. Nous aurions tort si les banques centrales européenne et japonaise, qui relèvent elles aussi leurs taux, allaient plus vite que la Fed, si les chiffres de l'emploi américain publiés dans les 6 premiers jours de février étaient mauvais, ou si la Fed s'abstenait."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il valore del dollaro americano il 19 febbraio 2027 sarà più alto rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il dollaro è salito vicino ai massimi da 21 mesi. Gli operatori danno a circa 85 su 100 le probabilità che la banca centrale americana alzi i tassi il 27 gennaio, e il costo dei prestiti a 10 anni per il governo americano è salito oltre 5 su 100 all'anno. Interessi americani più alti attirano più denaro verso il dollaro. Ci sbagliamo se le banche centrali europea e giapponese, che stanno anch'esse alzando i tassi, accelerano più della Fed; se all'inizio di febbraio, entro il 6, arrivano dati deboli sul lavoro negli Stati Uniti; o se la Fed rimanda."
+    },
+    "ja": {
+     "statement": "主要6通貨に対するドルの強さを示すドル指数は、2027年2月19日の終値が2026年12月22日の終値を上回ると私たちは予想しています。",
+     "why": "ドルは21か月ぶりの高値近辺に上がっています。市場が見込む1月27日の米利上げの確率は約85%（100回に85回）に高まっています。米10年物国債の利回りは年5%を超えて上がっています。米国の金利上昇で、ドルへの資金流入が増えています。予想が外れるリスクとして、同じく利上げを進めている欧州と日本の中央銀行がFRBより速いペースで利上げすることが挙げられます。2月上旬に発表される米雇用統計が悪化することもリスクです。また、FRBが利上げを見送ることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse dollar op 19 februari 2027 hoger staat dan bij het slot van 22 december 2026.",
+     "why": "De dollar staat dicht bij het hoogste punt in 21 maanden en stijgt. Handelaren schatten de kans dat de Amerikaanse centrale bank op 27 januari 2027 de rente verhoogt op ongeveer 85 op de 100, en die kans neemt toe. De rente die de Amerikaanse overheid betaalt om voor 10 jaar te lenen, ligt boven 5 op de 100 per jaar en loopt op. Een hogere Amerikaanse rente trekt meer geld naar de dollar. Een risico: de Europese en Japanse centrale banken, die ook de rente verhogen, gaan daarin sneller dan de Amerikaanse. Een ander risico: zwakke Amerikaanse banencijfers in de eerste 6 dagen van februari, die de dollar omlaag zouden drukken. Wij hebben het mis als de Amerikaanse centrale bank de rente niet verhoogt."
+    },
+    "uk": {
+     "statement": "Наше припущення: 19 лютого 2027 року індекс долара США буде вищим, ніж на закритті 22 грудня 2026 року.",
+     "why": "Долар піднявся майже до найвищого рівня за 21 місяць. Трейдери оцінюють шанси підвищення ставки ФРС 27 січня приблизно в 85 зі 100, і ці шанси зростають. Позики на 10 років обходяться уряду США понад 5 зі 100 на рік, і ця ціна зростає. Вищі ставки в США притягують гроші в долар. Ризик: центробанки Європи та Японії, які теж підвищують ставки, можуть підвищувати їх швидше за ФРС. Ризик: слабкі дані про ринок праці США на початку лютого, у перші 6 днів місяця, можуть послабити долар. Ризик: ФРС може зачекати з підвищенням."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月19日，美元（按其对6种主要货币的综合汇率计算）会比2026年十二月22日收盘时更强。",
+     "why": "美元接近21个月来的高点，还在走强。交易员认为美联储一月27日加息的可能性约为85%（即100次里约有85次）。美国10年期国债利率超过每年5%。美国利率更高，会吸引更多资金流入美元。风险：同样在加息的欧洲和日本央行加得比美联储更快。风险：二月初美国就业数据疲弱。风险：美联储按兵不动。"
+    }
+   }
+  }
+ },
+ "GC / XAU|down|2027-02-05|news": {
+  "front": {
+   "en_hash": "c55b60ff01016939d7d30494a7c276071782ef732c017fc2a2d05ec30158ad3e",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Goldpreis am 5. Februar 2027 niedriger liegt als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Gemessen an den vergangenen knapp 3 Wochen spricht das derzeitige Preisniveau des Goldes eher für fallende Kurse. Die hohen Zinsen in den USA belasten Gold zusätzlich, denn Gold wirft selbst keine Zinsen ab. Sollten die USA die Zinsen im Januar erneut anheben, wie die meisten Händler erwarten, dürfte das den Goldpreis weiter drücken. Dagegen spricht: Ein heftiger Börsencrash oder ein sich ausweitender Krieg am Golf könnte die Menschen verunsichern und in Gold flüchten lassen, und dann würde der Preis steigen."
+    },
+    "en": {
+     "statement": "Gold will be cheaper on February 5, 2027 than at its December 22, 2026 close.",
+     "why": "Gold fell to its lowest in nearly three weeks. High US interest rates push gold down, because gold itself pays no interest. Gold should lose more if the US raises rates again in January, as most traders expect. We would be wrong if a sharp stock crash or a wider Gulf war frightens people into buying gold and lifts its price."
+    },
+    "es": {
+     "statement": "Creemos que el precio del oro estará más bajo el 5 de febrero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Es nuestra apuesta, no un pronóstico comprobado. Primero, el nivel del precio del oro frente al de las casi 3 últimas semanas apunta a la baja. Además, los tipos de interés altos en Estados Unidos pesan sobre el oro, porque el oro no da intereses, y eso empuja su precio hacia abajo. Si Estados Unidos vuelve a subir los tipos de interés en enero, como espera la mayoría de los inversores, el oro también debería bajar. Nos equivocaremos si un desplome fuerte de la bolsa o una guerra más amplia en el Golfo asusta a la gente y la lleva a comprar oro, porque eso haría subir su precio."
+    },
+    "fr": {
+     "statement": "Nous estimons que le cours de l'or sera plus bas le 5 février 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Comparé à son niveau des 3 dernières semaines environ, le cours actuel de l'or plaide pour une baisse. Les taux d'intérêt élevés aux États-Unis pèsent aussi sur l'or, puisqu'il ne rapporte pas d'intérêts. Si les États-Unis relèvent encore leurs taux en janvier, comme s'y attend la majorité des opérateurs de marché, le cours de l'or devrait reculer. En revanche, un krach boursier brutal ou un élargissement de la guerre dans le Golfe pourrait inciter les gens, par crainte, à acheter de l'or et ferait alors grimper son cours."
+    },
+    "it": {
+     "statement": "La nostra ipotesi è che il 5 febbraio 2027 il prezzo dell'oro sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Rispetto all'andamento delle ultime 3 settimane scarse, il livello del prezzo dell'oro spinge verso il basso. Anche i tassi d'interesse elevati negli Stati Uniti pesano sull'oro, perché l'oro non rende interessi: un altro motivo per aspettarci un calo. Se poi a gennaio gli Stati Uniti alzassero di nuovo i tassi, come si aspetta la maggior parte degli operatori, il prezzo dell'oro scenderebbe ancora. Ci sbaglieremmo invece se un brusco crollo della Borsa o un allargamento della guerra nel Golfo spaventassero i risparmiatori e li spingessero a comprare oro, facendone salire il prezzo."
+    },
+    "ja": {
+     "statement": "私たちは、金価格は2026年12月22日の終値と比べて、2027年2月5日には下がっていると予想しています。",
+     "why": "まず、ここ3週間近くの値動きと比べた現在の金価格の水準は、下落につながる材料だと見ています。次に、金は持っていても利息を生まないため、米国の金利が高い状態は金価格を押し下げる方向に働きます。さらに、多くのトレーダーが予想しているとおり米国が年明けに再び利上げすれば、金価格は下がる方向に向かうでしょう。一方で、株価の急落や湾岸地域での戦争の拡大が人々の不安をあおり、安全な資産として金が買われれば、金価格は上がる可能性があり、その場合は私たちの予想が外れることになります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de goudprijs op 5 februari 2027 lager zal staan dan bij het slot van 22 december 2026.",
+     "why": "Het niveau van de goudprijs, vergeleken met de afgelopen bijna 3 weken, wijst op een daling. De hoge rente in de Verenigde Staten drukt op goud, omdat goud zelf geen rente oplevert. Als de Verenigde Staten in januari de rente opnieuw verhogen, zoals de meeste handelaren verwachten, zou dat de goudprijs verder omlaag duwen. Daar staat tegenover dat een flinke beurskrach of een bredere oorlog in de Golfregio mensen uit angst naar goud kan drijven, en dan stijgt de prijs juist."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 5 лютого 2027 року ціна золота буде нижчою, ніж на закритті торгів 22 грудня 2026 року.",
+     "why": "Рівень ціни золота порівняно з майже 3 останніми тижнями вказує на зниження. Високі відсоткові ставки в США тиснуть на золото вниз, адже воно, на відміну від облігацій чи депозитів, не приносить відсотків. Якщо в січні США знову підвищать ставки, як очікує більшість трейдерів, золото має подешевшати. Ми помилимося, якщо різкий обвал на фондовому ринку або ширша війна в Перській затоці налякають людей і змусять їх купувати золото, бо тоді його ціна піде вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年2月5日，金价将低于2026年12月22日的收盘价。",
+     "why": "首先，和过去近3周相比，金价目前的水平指向下跌；其次，黄金本身不生利息，美国利率处于高位，这对金价不利，指向下跌；再次，多数交易员预计美国下个月会再次加息，如果真是这样，金价也会走低；不过，如果股市突然大跌，或者海湾地区的战事扩大，让人们因害怕而争相买入黄金，金价就可能上涨，那样我们就猜错了。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "9f940834f7101e29fe97a50f3ed863f04f5353c33a04c5dd96e6afa4707883a7",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Goldpreis am 5. Februar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Am 22. Dezember 2026 kostete eine Feinunze Gold rund 3.600 Dollar, so wenig wie seit fast 3 Wochen nicht mehr. Händler beziffern die Wahrscheinlichkeit einer weiteren US-Zinserhöhung im Januar auf rund 85 von 100. Die Zinsen für 10-jährige US-Staatsanleihen sind auf über 5 von 100 pro Jahr gestiegen, und der Dollar steht nahe seinem höchsten Stand seit 21 Monaten. Hohe Zinsen machen Gold, das keine Zinsen abwirft, weniger attraktiv. In den vergangenen Wochen ist Gold allerdings gestiegen, wenn Angst die Märkte erfasste. Wir liegen falsch bei einem scharfen Einbruch der Aktienkurse, bei einer Ausweitung des Kriegs am Golf oder wenn die US-Notenbank am 27. Januar auf eine Zinserhöhung verzichtet."
+    },
+    "en": {
+     "statement": "Gold will be cheaper on February 5, 2027 than at its December 22, 2026 close, after trading near 3,600 dollars an ounce that day.",
+     "why": "Gold fell to its lowest in nearly three weeks. Traders put the chance of another US rate rise in January at about 85 in 100. The interest the US government pays on 10-year loans is above 5 in 100 a year, and the dollar is near a 21-month high. Gold pays no interest, so high rates make it less attractive. Past weeks showed gold can rise when fear grips markets, so a sharp stock crash or a wider Gulf war would prove us wrong. So would the Fed choosing not to raise rates on January 27."
+    },
+    "es": {
+     "statement": "Esperamos que el oro cierre el 5 de febrero de 2027 más barato que al cierre del 22 de diciembre de 2026.",
+     "why": "El 22 de diciembre de 2026 la onza de oro rondaba los 3.600 dólares, su precio más bajo en casi 3 semanas. Los operadores ven unas 85 posibilidades de cada 100 de que EE. UU. vuelva a subir los tipos de interés en enero, el interés que paga el Gobierno de EE. UU. por endeudarse a 10 años supera el 5 por cada 100 al año y el dólar está cerca de su nivel más alto en 21 meses. Con unos tipos tan altos, el oro, que no paga intereses, pierde atractivo. En las últimas semanas, eso sí, el oro ha subido cuando el miedo se ha apoderado de los mercados. Nos equivocaremos si la bolsa sufre un desplome brusco, si la guerra en el Golfo se extiende o si la Reserva Federal decide no subir los tipos el 27 de enero de 2027."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'or sera moins cher le 5 février 2027 qu'à la clôture du 22 décembre 2026, près de 3 600 dollars l'once.",
+     "why": "Le 22 décembre 2026, l'or valait près de 3 600 dollars l'once, en baisse, à son plus bas depuis près de 3 semaines. Les opérateurs estiment à environ 85 sur 100 les chances d'une nouvelle hausse des taux américains en janvier, et ces chances progressent. Le taux auquel l'État américain emprunte à 10 ans monte, au-dessus de 5 sur 100 par an, et le dollar grimpe, près de son plus haut depuis 21 mois. Des taux aussi élevés rendent moins attrayant l'or, qui ne rapporte aucun intérêt. Ces dernières semaines, l'or a pourtant monté quand la peur gagnait les marchés. Nous aurions tort en cas de chute brutale de la Bourse, d'une guerre qui s'étendrait dans le Golfe, ou si la Fed choisissait de ne pas relever ses taux le 27 janvier."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il prezzo dell'oro (GC / XAU) il 5 febbraio 2027 sarà più basso rispetto al 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 l'oro valeva circa 3.600 dollari l'oncia, il livello più basso da quasi 3 settimane. Gli operatori danno a circa 85 su 100 le probabilità di un nuovo aumento dei tassi americani a gennaio; il tasso che il governo americano paga per i prestiti a 10 anni è sopra 5 su 100 all'anno, e il dollaro è vicino ai massimi da 21 mesi. Con tassi così alti l'oro, che non paga interessi, diventa meno attraente. Nelle ultime settimane, però, l'oro è salito nei momenti di paura sui mercati. Ci sbagliamo in caso di un brusco crollo delle Borse, di un allargamento della guerra nel Golfo, oppure se il 27 gennaio la Fed decide di non alzare i tassi."
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de goudprijs op 5 februari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Op 22 december 2026 stond goud rond de 3.600 dollar per ons. Dat is de laagste prijs in bijna 3 weken. Handelaren schatten de kans op nog een Amerikaanse renteverhoging in januari op zo'n 85 op de 100, en die kans stijgt. De rente die de Amerikaanse overheid betaalt om voor 10 jaar te lenen, ligt boven 5 op de 100 per jaar en loopt op. De dollar staat dicht bij het hoogste punt in 21 maanden en stijgt. Bij zo'n hoge rente is goud, dat geen rente oplevert, minder aantrekkelijk. In de afgelopen weken steeg goud wanneer de angst op de markten toesloeg. Een risico: een harde koersval op de beurs, die ook goud omlaag kan trekken. Een ander risico: een bredere oorlog in de Golf, die goud zou opdrijven. Wij hebben het mis als de Amerikaanse centrale bank op 27 januari 2027 besluit de rente niet te verhogen."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 лютого 2027 року золото коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року золото коштувало близько 3600 доларів за унцію. Ціна опустилася до найнижчого рівня майже за 3 тижні. Трейдери оцінюють шанси ще одного підвищення ставки в США в січні приблизно в 85 зі 100, і ці шанси зростають. Ставка за 10-річними державними облігаціями США піднялася понад 5 зі 100 на рік. Долар зміцнився майже до найвищого рівня за 21 місяць. Високі ставки роблять менш привабливим золото, яке не приносить відсотків. Останніми тижнями, коли на ринках панував страх, золото дорожчало. Ризик: різкий обвал акцій може потягнути вниз і золото. Ризик: ширша війна в Перській затоці може підняти ціну золота. Ризик: ФРС може вирішити не підвищувати ставку 27 січня."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月5日，金价会比2026年十二月22日收盘时更低。",
+     "why": "2026年十二月22日，金价在每盎司3600美元附近，是近3周来的最低。交易员认为美国一月份再次加息的可能性约为85%（即100次里约有85次）。美国10年期国债利率超过每年5%，美元也接近21个月来的高点。利率高，会让不付利息的黄金吸引力下降。过去几周，每当市场陷入恐慌，金价都会上涨。风险：股市大跌，金价跟着下跌。风险：海湾地区战事扩大，推高金价。风险：美联储在一月27日决定不加息。"
+    }
+   }
+  }
+ },
+ "ITB|down|2027-02-05|news": {
+  "ledger": {
+   "en_hash": "8f00d7a8efd2be9e90addb8915ef039324d4958b3408fd024e72499a81167aa2",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Hausbauer am 5. Februar 2027 niedriger stehen als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Die Stimmung der US-Bauunternehmen ist auf 24 Punkte gefallen, den tiefsten Stand seit Dezember 2011. Von 100 Bauunternehmen senken 42 ihre Preise. Die Zinsen für Immobilienkredite sind auf rund 7,15 von 100 pro Jahr gestiegen, und die geplanten Zinserhöhungen der US-Notenbank halten Baukredite teuer. Die Zahl der Baugenehmigungen sinkt. Wir liegen falsch, wenn die langfristigen US-Zinsen deutlich unter 4,8 von 100 pro Jahr fallen, die Zinsen für Immobilienkredite sinken und die Käufer zurückkehren."
+    },
+    "en": {
+     "statement": "US homebuilder stocks (ITB fund) will close lower on February 5, 2027 than on December 22, 2026.",
+     "why": "US builder confidence fell to 24 points, its lowest since December 2011, and 42 in 100 builders are cutting prices. Mortgage rates are near 7.15 in 100 a year and the Fed plans more rate rises, which keeps home loans expensive. Building permits keep falling. We would be wrong if long-term US interest rates drop clearly below 4.8 in 100 a year, which would bring mortgage rates down and revive buyers."
+    },
+    "es": {
+     "statement": "Esperamos que las acciones de las constructoras de viviendas de EE. UU. cierren el 5 de febrero de 2027 más bajas que al cierre del 22 de diciembre de 2026.",
+     "why": "La confianza de los constructores de viviendas de EE. UU. ha caído a 24 puntos, su nivel más bajo desde diciembre de 2011, y 42 de cada 100 constructores están bajando precios. Las hipotecas rondan el 7,15 por cada 100 al año, y las subidas de tipos que prepara la Reserva Federal mantendrán caros los préstamos para comprar casa. Los permisos de construcción han bajado. Nos equivocaremos si los tipos de interés a largo plazo de EE. UU. caen claramente por debajo del 4,8 por cada 100 al año, lo que abarataría las hipotecas y haría volver a los compradores."
+    },
+    "fr": {
+     "statement": "Nous pensons que les actions des constructeurs de logements américains seront plus bas le 5 février 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "La confiance des constructeurs de logements américains est tombée à 24 points, au plus bas depuis décembre 2011. Parmi eux, 42 sur 100 baissent leurs prix. Les taux des crédits immobiliers montent, autour de 7,15 sur 100 par an, et les hausses de taux prévues par la Fed maintiennent des prêts immobiliers chers. Les permis de construire reculent. Nous aurions tort si les taux d'intérêt américains à long terme tombaient nettement sous 4,8 sur 100 par an, faisant baisser les taux des crédits immobiliers et revenir les acheteurs."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, i titoli dei costruttori di case americani il 5 febbraio 2027 saranno più bassi rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "La fiducia dei costruttori americani è scesa a 24 punti, il livello più basso da dicembre 2011, e 42 costruttori su 100 stanno tagliando i prezzi. I tassi sui mutui sono saliti a circa 7,15 su 100 all'anno, e gli aumenti dei tassi previsti dalla Fed manterranno cari i prestiti per la casa. I permessi di costruzione sono in calo. Ci sbagliamo se i tassi americani a lungo termine scendono nettamente sotto 4,8 su 100 all'anno: i mutui calerebbero e gli acquirenti tornerebbero."
+    },
+    "ja": {
+     "statement": "米国の住宅建設株は、2027年2月5日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "米住宅建設業者の景況感指数は24に下がり、2011年12月以来の低水準です。建設業者の100社中42社が値下げしており、住宅価格は下がっています。住宅ローン金利は年7.15%近辺に上がっています。FRBが予定する利上げで、住宅ローンの金利は高止まりしています。住宅の建築許可件数は減っています。予想が外れるリスクとして、米国の長期金利が年4.8%を明確に下回ることが挙げられます。その場合、住宅ローン金利も下がります。そして住宅の買い手が戻り、需要が上向きます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de aandelen van Amerikaanse huizenbouwers op 5 februari 2027 lager staan dan bij het slot van 22 december 2026.",
+     "why": "Het vertrouwen van Amerikaanse huizenbouwers daalde naar 24 punten, het laagste niveau sinds december 2011. Van de bouwers verlagen er 42 op de 100 hun prijzen. De hypotheekrente stijgt en ligt rond 7,15 op de 100 per jaar. De renteverhogingen die de Amerikaanse centrale bank van plan is, houden woningleningen duur. Het aantal bouwvergunningen daalt. Een risico: de Amerikaanse langetermijnrente zakt duidelijk onder 4,8 op de 100 per jaar. Dat zou de hypotheekrente omlaag brengen. Kopers zouden dan weer terugkomen."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 лютого 2027 року акції американських будівельників житла будуть дешевшими, ніж на закритті 22 грудня 2026 року.",
+     "why": "Довіра забудовників у США впала до 24 пунктів, найнижче з грудня 2011 року. Ціни знижують уже 42 зі 100 забудовників. Ставки за іпотекою піднялися приблизно до 7,15 зі 100 на рік. Заплановані ФРС підвищення ставок не дадуть кредитам на житло подешевшати. Кількість дозволів на будівництво зменшується. Ризик: довгострокові ставки в США можуть опуститися помітно нижче 4,8 зі 100 на рік. Тоді знизилися б і ставки за іпотекою. І покупці житла знову б пожвавилися."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月5日，美国住宅建筑商股票会比2026年十二月22日收盘时更低。",
+     "why": "美国建筑商信心指数降到24点，是2011年十二月以来的最低。约42%的建筑商在降价（每100家中约有42家）。房贷利率升到每年约7.15%。美联储计划继续加息，房贷会一直很贵。建筑许可数量在下降。风险：美国长期利率明显跌破每年4.8%，带动房贷利率下降，买房的人重新多起来。"
+    }
+   }
+  }
+ },
+ "KC|down|2027-02-05|news": {
+  "ledger": {
+   "en_hash": "296fa1679768b1d61beb1bf53617d0ff83563e587a824a1031e187a4f399f433",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis für Arabica-Kaffee im vordersten Terminkontrakt am 5. Februar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Brasilien exportiert mehr Kaffee. Die Welternte wird auf rund 189,7 Millionen Sack geschätzt, ein Rekord, und der Überschuss bei Arabica wächst. Die Kaffeebestände in den Lagerhäusern der Börse sind auf den höchsten Stand seit 4 Monaten gestiegen. Wenn mehr Angebot bei den Käufern ankommt, drückt das die Preise. Wir liegen falsch, wenn trockenes oder heißes Wetter in Brasiliens Anbaugebieten die kommende Ernte schmälert oder wenn knappe börsenfähige Bohnen zu einem Engpass beim vordersten Kontrakt führen."
+    },
+    "en": {
+     "statement": "Arabica coffee (front month, the contract closest to delivery) will be cheaper on February 5, 2027 than at its December 22, 2026 close.",
+     "why": "Brazil's coffee exports are recovering, and forecasts point to a record world crop of about 189.7 million bags with a large surplus of arabica. Coffee held in exchange warehouses has climbed to a four-month high. More supply reaching buyers should push prices lower. We would be wrong if dry or hot weather in Brazil's coffee regions threatens the coming harvest, or if a shortage of exchange-grade beans squeezes the front contract."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del café arábica cierre el 5 de febrero de 2027 más bajo que al cierre del 22 de diciembre de 2026.",
+     "why": "Las exportaciones de café de Brasil están subiendo, y la previsión de cosecha mundial ha aumentado hasta unos 189,7 millones de sacos, un récord. El excedente de arábica crece y el café guardado en los almacenes de la bolsa está en su nivel más alto en 4 meses. Al llegar más café a los compradores, los precios deberían bajar. El riesgo es que el tiempo seco o caluroso en las zonas cafeteras de Brasil merme la próxima cosecha, o que la falta de granos aptos para la bolsa reduzca la oferta disponible para el contrato más próximo."
+    },
+    "fr": {
+     "statement": "Nous pensons que le café arabica (contrat à l'échéance la plus proche) sera moins cher le 5 février 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Les exportations de café du Brésil augmentent. La récolte mondiale devrait atteindre environ 189,7 millions de sacs, un record, et l'excédent d'arabica grossit. Les stocks de café dans les entrepôts de la Bourse grimpent, au plus haut depuis 4 mois. Cette offre plus abondante qui arrive jusqu'aux acheteurs devrait faire baisser les prix. Nous aurions tort si un temps sec ou chaud dans les régions caféières du Brésil réduisait la prochaine récolte, ou si la rareté des grains livrables en Bourse provoquait une forte tension sur le contrat le plus proche."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il caffè arabica (contratto con la scadenza più vicina) il 5 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Le esportazioni di caffè del Brasile sono in aumento, e il raccolto mondiale previsto è salito a circa 189,7 milioni di sacchi, un record. L'eccedenza di arabica si allarga, e le scorte di caffè nei magazzini della Borsa sono ai massimi da 4 mesi. Più offerta che arriva ai compratori dovrebbe far scendere i prezzi. Ci sbagliamo se il clima secco o caldo nelle zone del caffè in Brasile riduce il prossimo raccolto, o se la scarsità di chicchi adatti alla consegna in Borsa mette sotto pressione il contratto più vicino."
+    },
+    "ja": {
+     "statement": "コーヒー（アラビカ種先物の期近）の価格は、2027年2月5日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "ブラジルのコーヒー輸出は増えています。世界のコーヒー生産量は過去最高の約1億8970万袋と予想されています。アラビカ種の供給過剰は膨らんでいます。取引所の倉庫にあるコーヒー在庫は4か月ぶりの高水準に増えています。買い手に届く供給が増えることで、価格は下がります。予想が外れるリスクとして、ブラジルの産地が乾燥や高温に見舞われ、次の収穫が減ることが挙げられます。また、取引所で受け渡しできる品質の豆が減り、期近の先物が品薄になることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de prijs van koffie (arabica) op 5 februari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Brazilië exporteert meer koffie. De wereldwijde koffieoogst wordt geschat op ongeveer 189,7 miljoen zakken, een record. Het overschot aan arabica groeit. De voorraad koffie in de opslagplaatsen van de beurs staat op het hoogste punt in 4 maanden. Doordat er meer aanbod bij kopers terechtkomt, dalen de prijzen. Een risico: droog of heet weer in de Braziliaanse koffiegebieden tast de komende oogst aan. Een ander risico: er zijn te weinig bonen van beurskwaliteit, waardoor het eerstvolgende termijncontract krap wordt."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 лютого 2027 року кава арабіка коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "Експорт кави з Бразилії зростає. Світовий урожай кави прогнозують на рекордному рівні, близько 189,7 мільйона мішків. Надлишок арабіки збільшується. Запаси кави на біржових складах досягли найбільшого рівня за 4 місяці. Коли до покупців надходить більше кави, ціни знижуються. Ризик: суха чи спекотна погода в кавових регіонах Бразилії може зменшити наступний урожай. Ризик: зерна біржової якості може стати менше, і це спричинить дефіцит за найближчим контрактом."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月5日，阿拉比卡咖啡价格会比2026年十二月22日收盘时更低。",
+     "why": "巴西的咖啡出口在增加。全球咖啡产量预计约1.897亿袋，创历史纪录。阿拉比卡咖啡的供应过剩在扩大。交易所仓库里的咖啡库存处于4个月来的高位。更多供应到达买家手中，会压低价格。风险：巴西咖啡产区天气干旱或炎热，导致下一季收成减少。风险：符合交易所标准的咖啡豆变少，挤压近月合约。"
+    }
+   }
+  }
+ },
+ "NKY|down|2027-02-05|news": {
+  "ledger": {
+   "en_hash": "52dbb86cc7cda1700ee3925443a0cfc198beff05d7ba1be4b1e632428affbe14",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Nikkei 225 am 5. Februar 2027 niedriger steht als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Der Nikkei 225 schloss am 22. Dezember 2026 bei etwa 61.014 Punkten. Heute fiel er um 425 Punkte, vor allem wegen Kursverlusten der Chipausrüster Advantest und Tokyo Electron. Neue US-Beschränkungen für Chipverkäufe nach China treffen diese Firmen, die einen großen Teil des Index ausmachen. Die Bank of Japan hat ihren Leitzins auf den höchsten Stand seit 1995 angehoben und weitere Zinserhöhungen in Aussicht gestellt. Das stärkt den Yen und drückt die Gewinne der Exporteure. Wir liegen falsch, wenn sich Chipaktien weltweit schnell erholen oder wenn der Yen schwach bleibt, nahe 160 Yen je Dollar, denn ein schwacher Yen stützt die Exporteure."
+    },
+    "en": {
+     "statement": "Japan's Nikkei 225 stock index will close lower on February 5, 2027 than on December 22, 2026, when it closed at about 61,014 points.",
+     "why": "Today the Nikkei fell 425 points, and chip equipment makers Advantest and Tokyo Electron caused most of the drop. The new US limits on chip sales to China hit these firms directly, and they make up a large share of the index. The Bank of Japan also just raised rates to their highest level since 1995 and says more rises are coming. That can lift the yen, which hurts exporters' profits. We would be wrong if chip shares recover quickly worldwide, or if the yen stays weak near 160 per dollar and keeps supporting exporters."
+    },
+    "es": {
+     "statement": "Esperamos que el Nikkei 225, la bolsa de Japón, cierre el 5 de febrero de 2027 más bajo que al cierre del 22 de diciembre de 2026.",
+     "why": "El Nikkei 225 cerró el 22 de diciembre de 2026 en torno a los 61.014 puntos. Hoy ha caído 425 puntos, sobre todo por el retroceso de Advantest y Tokyo Electron, que fabrican equipos para chips. Las nuevas restricciones de EE. UU. a la venta de chips a China golpean a estas empresas, que pesan mucho en el índice. El Banco de Japón ha subido los tipos de interés hasta su nivel más alto desde 1995 y ha dado a entender que seguirá subiéndolos. Eso tiende a fortalecer el yen y a recortar los beneficios de los exportadores. Nos equivocaremos si las acciones de chips se recuperan rápido en todo el mundo, o si el yen sigue débil, cerca de 160 por dólar, lo que daría un respiro a los exportadores."
+    },
+    "fr": {
+     "statement": "Nous pensons que le Nikkei 225 sera plus bas le 5 février 2027 qu'à la clôture du 22 décembre 2026, autour de 61 014 points.",
+     "why": "Le 22 décembre 2026, le Nikkei 225 a clôturé à environ 61 014 points. Il a perdu 425 points aujourd'hui, entraîné surtout par la baisse des fabricants d'équipements pour semi-conducteurs Advantest et Tokyo Electron. Les nouvelles limites américaines aux ventes de puces à la Chine frappent ces sociétés, qui pèsent lourd dans l'indice. La Banque du Japon a relevé son taux, au plus haut depuis 1995, et laisse entendre de nouvelles hausses. Le yen devrait donc monter, ce qui rognerait les bénéfices des exportateurs. Nous aurions tort si les valeurs des puces se redressaient vite partout dans le monde, ou si le yen restait faible, près de 160 pour un dollar, ce qui soutiendrait les exportateurs."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il Nikkei 225, la Borsa di Tokyo, il 5 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 il Nikkei 225 ha chiuso intorno ai 61.014 punti. Oggi l'indice ha perso 425 punti, trascinato soprattutto dal calo di Advantest e Tokyo Electron, produttori di macchinari per chip. I nuovi limiti americani alle vendite di chip alla Cina colpiscono queste società, che pesano molto sull'indice, e ne fanno scendere i titoli. La Banca del Giappone ha alzato i tassi al livello più alto dal 1995 e lascia intendere nuovi rialzi; questo tende a rafforzare lo yen, che a sua volta riduce i profitti degli esportatori. Ci sbagliamo se i titoli dei chip risalgono in fretta in tutto il mondo, oppure se lo yen resta debole intorno a 160 per dollaro: uno yen debole sostiene gli esportatori."
+    },
+    "ja": {
+     "statement": "日経平均株価は、2027年2月5日の終値が2026年12月22日の終値（約61,014円）を下回ると私たちは予想しています。",
+     "why": "2026年12月22日の日経平均株価（日経225）の終値は約61,014円です。本日の日経平均は425円下落しました。下落の主因は、半導体製造装置のアドバンテストと東京エレクトロンの値下がりです。米国の新たな対中半導体輸出規制がこれらの企業を直撃しており、指数に占める比重が大きいため、株価が下がっています。日銀は利上げし、金利は1995年以来の高水準に上がりました。日銀はさらなる利上げを示唆しています。これにより円高が進みます。円高は輸出企業の利益を押し下げます。予想が外れるリスクとして、世界的に半導体株が素早く回復し、株価が上がることが挙げられます。また、円が対ドルで160円近辺の円安のまま推移することもリスクです。円安は輸出企業を支え、株価を押し上げます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Nikkei 225 op 5 februari 2027 lager staat dan bij het slot van 22 december 2026.",
+     "why": "De Nikkei 225 sloot op 22 december 2026 op ongeveer 61.014 punten. Vandaag zakte de Nikkei 425 punten. Die daling kwam vooral van de makers van chipmachines Advantest en Tokyo Electron. Nieuwe Amerikaanse beperkingen op de verkoop van chips aan China raken deze bedrijven, die een groot deel van de index uitmaken, en drukken hun koersen. De Japanse centrale bank verhoogde de rente naar het hoogste niveau sinds 1995. De bank liet ook doorschemeren dat de rente verder omhoog kan. Daardoor wordt de yen sterker. Dat drukt de winst van exporteurs. Een risico: chipaandelen herstellen wereldwijd snel en stijgen weer. Een ander risico: de yen blijft zwak, rond 160 per dollar. Een zwakke yen steunt exporteurs en duwt hun winst omhoog."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 лютого 2027 року японський індекс Nikkei 225 буде нижчим, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року Nikkei 225 закрився приблизно на рівні 61 014 пунктів. Сьогодні індекс упав на 425 пунктів. Найбільше його потягнули вниз акції виробників обладнання для чипів Advantest і Tokyo Electron. Нові обмеження США на продаж чипів до Китаю б'ють по цих компаніях, а вони займають велику частку індексу, тож тягнуть його вниз. Банк Японії підвищив ставку до найвищого рівня з 1995 року. Банк Японії дає зрозуміти, що ставки й далі зростатимуть. Це зміцнює єну. Сильніша єна зменшує прибутки експортерів. Ризик: акції виробників чипів у світі можуть швидко відновитися й піти вгору. Ризик: єна може лишитися слабкою, біля 160 за долар. Слабка єна підтримує експортерів і підштовхує їхні акції вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月5日，日经225指数会比2026年十二月22日收盘时更低。",
+     "why": "2026年十二月22日，日经225指数收于约61014点。今天日经指数下跌了425点，主要是被芯片设备商爱德万测试和东京电子拖累。美国对向中国出售芯片的新限制打击了这些公司，而它们在指数中占比很大，这会继续压低指数。日本央行加息，利率升到1995年以来的最高水平，并暗示还会继续加息。这会推高日元，进而压低出口企业的利润。风险：全球芯片股迅速反弹，推高指数。风险：日元继续疲软，停在一美元兑160日元附近；疲软的日元会支撑出口企业，推高它们的股价。"
+    }
+   }
+  }
+ },
+ "NKY|down|2027-06-25|news": {
+  "ledger": {
+   "en_hash": "2d1d6856b24a7d921af093afec172913cb0259cece35533cf536e2032e992315",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Nikkei 225 am 25. Juni 2027 niedriger steht als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Der Nikkei 225 schloss am 22. Dezember 2026 bei etwa 61.014 Punkten. Der Leitzins der Bank of Japan ist auf rund 1,5 von 100 gestiegen, und einige Notenbanker sehen ihn bis auf 2 von 100 steigen. Ein Maß für den zugrunde liegenden Preisauftrieb in Japan ist auf den höchsten Stand seit 2023 geklettert, was weitere Zinserhöhungen stützt. Höhere Zinsen im Inland machen japanische Aktien weniger attraktiv, stärken den Yen und drücken die Gewinne der Exporteure. Dazu belasten die US-Chipbeschränkungen die großen Chipwerte im Index zusätzlich. Wir liegen falsch, wenn die Bank of Japan eine Pause einlegt oder wenn eine weltweite Rally bei KI-Aktien zurückkehrt."
+    },
+    "en": {
+     "statement": "Japan's Nikkei 225 stock index will close lower on June 25, 2027 than on December 22, 2026, when it closed at about 61,014 points.",
+     "why": "The Bank of Japan raised its key rate to about 1.5 in 100, and some officials see it reaching 2 in 100. A gauge of underlying price rises in Japan is at its highest since 2023, which supports more rate rises. Higher rates at home make Japanese shares less attractive and tend to strengthen the yen, which cuts exporters' profits. The US chip curbs add pressure on the index's big chip names. We would be wrong if the Bank of Japan pauses, or if a global rally in AI shares returns."
+    },
+    "es": {
+     "statement": "Esperamos que el Nikkei 225, la bolsa de Japón, cierre el 25 de junio de 2027 más bajo que al cierre del 22 de diciembre de 2026.",
+     "why": "El Nikkei 225 cerró el 22 de diciembre de 2026 en torno a los 61.014 puntos. El tipo de interés oficial del Banco de Japón ronda el 1,5 por cada 100 al año y va al alza, y algunos de sus responsables creen que llegará al 2 por cada 100. El indicador de la subida de fondo de los precios en Japón está en su nivel más alto desde 2023, lo que respalda nuevas subidas de tipos. Unos tipos más altos en Japón restan atractivo a las acciones japonesas, fortalecen el yen y recortan los beneficios de los exportadores. Además, las restricciones de EE. UU. a los chips presionan a la baja a los grandes valores de chips del índice. Nos equivocaremos si el Banco de Japón hace una pausa o si vuelve con fuerza la subida mundial de las acciones de inteligencia artificial."
+    },
+    "fr": {
+     "statement": "Nous pensons que le Nikkei 225 sera plus bas le 25 juin 2027 qu'à la clôture du 22 décembre 2026, autour de 61 014 points.",
+     "why": "Le 22 décembre 2026, le Nikkei 225 a clôturé à environ 61 014 points. Le taux directeur de la Banque du Japon, d'environ 1,5 sur 100, est orienté à la hausse, et certains responsables le voient monter jusqu'à 2 sur 100. L'indicateur de la hausse des prix de fond au Japon grimpe, au plus haut depuis 2023, ce qui plaide pour de nouvelles hausses de taux. Des taux plus élevés au Japon rendent les actions japonaises moins attrayantes et font monter le yen, ce qui pèse sur les bénéfices des exportateurs. Les restrictions américaines sur les puces pèsent en plus sur les grandes valeurs des semi-conducteurs de l'indice. Nous aurions tort si la Banque du Japon marquait une pause, ou si l'engouement mondial pour les valeurs de l'IA repartait à la hausse."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il Nikkei 225, la Borsa di Tokyo, il 25 giugno 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 il Nikkei 225 ha chiuso intorno ai 61.014 punti. Il tasso di riferimento della Banca del Giappone è salito a circa 1,5 su 100, e alcuni funzionari lo vedono arrivare a 2 su 100. L'indicatore dei rincari di fondo in Giappone è salito al livello più alto dal 2023, e questo rafforza le ragioni per nuovi aumenti dei tassi. Tassi più alti in patria rendono le azioni giapponesi meno attraenti e spingono in su lo yen, riducendo i profitti degli esportatori. In più, le restrizioni americane sui chip aggiungono pressione al ribasso sui grandi titoli dei semiconduttori presenti nell'indice. Ci sbagliamo se la Banca del Giappone si prende una pausa, oppure se torna un rialzo mondiale dei titoli legati all'intelligenza artificiale."
+    },
+    "ja": {
+     "statement": "日経平均株価は、2027年6月25日の終値が2026年12月22日の終値（約61,014円）を下回ると私たちは予想しています。",
+     "why": "2026年12月22日の日経平均株価（日経225）の終値は約61,014円です。日銀の政策金利は約1.5%（100分の1.5）に上がっています。日銀内には、金利が2%まで上がるとみる関係者もいます。日本の基調的な物価上昇を示す指標は、2023年以来の高さに上がりました。これは追加利上げを後押しします。国内の金利が上がると、日本株の魅力は下がります。金利の上昇で円高が進みます。円高は輸出企業の利益を押し下げます。米国の半導体規制が、指数の主力である半導体株にさらなる下押し圧力をかけています。予想が外れるリスクとして、日銀が利上げを休止することが挙げられます。また、AI関連株の世界的な上昇が戻り、株価が上がることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Nikkei 225 op 25 juni 2027 lager staat dan bij het slot van 22 december 2026.",
+     "why": "De Nikkei 225 sloot op 22 december 2026 op ongeveer 61.014 punten. De belangrijkste rente van de Japanse centrale bank ligt rond 1,5 op de 100 en gaat omhoog. Sommige bestuurders zien die rente oplopen tot 2 op de 100. Een graadmeter voor de onderliggende prijsstijgingen in Japan staat op het hoogste punt sinds 2023 en loopt op. Dat pleit voor meer renteverhogingen. Een hogere rente in Japan zelf maakt Japanse aandelen minder aantrekkelijk. Een hogere rente maakt de yen ook sterker. Dat drukt de winst van exporteurs. De Amerikaanse chipbeperkingen zetten de grote chipbedrijven in de index extra onder druk. Een risico: de Japanse centrale bank last een pauze in. Een ander risico: wereldwijd keert de opleving van AI-aandelen terug en tilt de koersen op."
+    },
+    "uk": {
+     "statement": "Наше припущення: 25 червня 2027 року японський індекс Nikkei 225 буде нижчим, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року Nikkei 225 закрився приблизно на рівні 61 014 пунктів. Ключова ставка Банку Японії становить близько 1,5 зі 100, і вона зростає. Деякі посадовці вважають, що ставка дійде до 2 зі 100. Показник базового зростання цін у Японії піднявся до найвищого рівня з 2023 року. Це підтримує подальші підвищення ставки. Вищі ставки всередині країни роблять японські акції менш привабливими. Вищі ставки зміцнюють єну. Це зменшує прибутки експортерів. Обмеження США на чипи додатково тиснуть вниз на великі чипові компанії з індексу. Ризик: Банк Японії може взяти паузу. Ризик: у світі знову може початися зростання акцій компаній штучного інтелекту."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年六月25日，日经225指数会比2026年十二月22日收盘时更低。",
+     "why": "2026年十二月22日，日经225指数收于约61014点。日本央行的关键利率已升到约1.5%（相当于每借100日元每年付1.5日元利息），部分官员认为利率还会升到2%。衡量日本物价基本涨势的指标升到2023年以来的最高，这支持日本央行继续加息。国内利率走高，会让日本股票的吸引力下降；利率上升还会推高日元，进而压低出口企业的利润。美国的芯片限制也在给指数里的大型芯片股增加下跌压力。风险：日本央行暂停加息。风险：全球AI股再次大涨，推高指数。"
+    }
+   }
+  }
+ },
+ "SHCOMP|up|2027-02-05|news": {
+  "ledger": {
+   "en_hash": "c97e9f393a7497340c254127aca00ab09b28f3453b8d7a45e4f9795f6f6ecccd",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der chinesische Aktienmarkt, gemessen am Shanghai Composite, am 5. Februar 2027 höher steht als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Der Shanghai Composite lag am 22. Dezember 2026 bei rund 3.610 Punkten. Analysten erwarten, dass Peking auf das US-Chipgesetz eher langsam als hart reagiert. Chinas Lieferungen von Seltenerd-Magneten in die USA sind auf den höchsten Stand seit fast 2 Jahren gestiegen. Washington und Peking wollen ihren Waffenstillstand im Handelsstreit erhalten. Die US-Beschränkungen treiben chinesische Käufer verstärkt zu heimischen Chipherstellern, die in China an der Börse notiert sind. Wir liegen falsch, wenn der Waffenstillstand am 10. Januar ausläuft, ohne verlängert zu werden, oder wenn die Zölle steigen."
+    },
+    "en": {
+     "statement": "The Chinese stock market (Shanghai Composite) will close higher on February 5, 2027 than on December 22, 2026, when it traded near 3,610 points.",
+     "why": "Analysts expect Beijing to take its time rather than hit back hard at the US chip bill. China also shipped more rare-earth magnets to the US than at any time in nearly two years, a sign both sides want to keep their trade truce. US curbs push Chinese buyers toward home-grown chip makers listed in China. We would be wrong if the truce lapses on January 10 without renewal and tariffs rise again."
+    },
+    "es": {
+     "statement": "Esperamos que la bolsa china (el índice compuesto de Shanghái) cierre el 5 de febrero de 2027 más alta que al cierre del 22 de diciembre de 2026.",
+     "why": "El 22 de diciembre de 2026 el índice compuesto de Shanghái estaba cerca de los 3.610 puntos. Los analistas esperan que Pekín responda a la ley estadounidense sobre chips con lentitud y no con dureza. Los envíos chinos de imanes de tierras raras a EE. UU. han subido a su nivel más alto en casi 2 años, y ambas partes quieren mantener su tregua comercial. Las restricciones de EE. UU. empujan a los compradores chinos hacia fabricantes de chips nacionales que cotizan en China. Nos equivocaremos si la tregua vence el 10 de enero de 2027 sin renovarse o si suben los aranceles."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse chinoise sera plus haut le 5 février 2027 qu'à la clôture du 22 décembre 2026, près de 3 610 points.",
+     "why": "Le 22 décembre 2026, l'indice composite de Shanghai était proche de 3 610 points. Les analystes s'attendent à une réponse lente plutôt que brutale de Pékin à la loi américaine sur les puces. Les livraisons chinoises d'aimants à base de terres rares vers les États-Unis augmentent, au plus haut depuis près de 2 ans. Chaque camp veut préserver la trêve commerciale. Les restrictions américaines poussent les acheteurs chinois vers les fabricants de puces nationaux cotés en Chine, qui en profitent. Nous aurions tort si la trêve expirait le 10 janvier sans être renouvelée, ou si les droits de douane augmentaient."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, la Borsa cinese (indice Composite di Shanghai) il 5 febbraio 2027 sarà più alta rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 l'indice di Shanghai era intorno ai 3.610 punti. Gli analisti si aspettano che Pechino risponda alla legge americana sui chip in modo graduale, non duro. Le spedizioni cinesi di magneti di terre rare verso gli Stati Uniti sono salite al livello più alto da quasi 2 anni, ed entrambe le parti vogliono mantenere la tregua commerciale. Le restrizioni americane spingono gli acquirenti cinesi verso i produttori di chip nazionali quotati in Cina, i cui titoli salgono. Ci sbagliamo se la tregua scade il 10 gennaio senza essere rinnovata, o se i dazi aumentano."
+    },
+    "ja": {
+     "statement": "中国の株式市場（上海総合指数）は、2027年2月5日の終値が2026年12月22日の終値（約3,610ポイント）を上回ると私たちは予想しています。",
+     "why": "2026年12月22日の上海総合指数は3,610ポイント近辺です。アナリストは、米国の対中半導体法案に対し、中国政府は強硬策ではなくゆっくりと対応するとみています。中国から米国へのレアアース磁石の出荷は、ほぼ2年ぶりの多さに増えました。米中双方とも貿易休戦を維持したいと考えています。米国の規制により、中国の買い手は中国国内に上場する国産半導体メーカーへと向かい、その株価を押し上げています。予想が外れるリスクとして、貿易休戦が1月10日に更新されないまま期限切れとなることが挙げられます。また、関税が引き上げられることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Chinese aandelenmarkt op 5 februari 2027 hoger staat dan bij het slot van 22 december 2026.",
+     "why": "Op 22 december 2026 stond de Shanghai Composite rond de 3.610 punten. Analisten verwachten dat Peking langzaam en niet hard reageert op de Amerikaanse chipwet. China verscheept de meeste magneten van zeldzame aardmetalen naar de VS in bijna 2 jaar, en dat aantal stijgt. Beide kanten willen hun handelsbestand overeind houden. De Amerikaanse beperkingen duwen Chinese kopers richting eigen chipmakers die in China aan de beurs staan. Een risico: het handelsbestand loopt op 10 januari 2027 af zonder verlenging. Een ander risico: de importheffingen gaan omhoog."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 лютого 2027 року китайський ринок акцій буде вищим, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року Шанхайський композитний індекс був біля 3610 пунктів. Аналітики чекають, що Пекін відповість на американський закон про чипи повільно, а не жорстко. Постачання китайських магнітів з рідкісноземельних металів до США зросли до найбільших майже за 2 роки. І Пекін, і Вашингтон хочуть зберегти торговельне перемир'я. Обмеження США підштовхують китайських покупців до місцевих виробників чипів, акції яких торгуються в Китаї, і ці акції ростуть. Ризик: 10 січня перемир'я може скінчитися без продовження. Ризик: мита можуть зрости."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月5日，中国股市会比2026年十二月22日收盘时更高。",
+     "why": "2026年十二月22日，上证综指在3610点附近。分析师预计，北京对美国芯片法案的回应会是慢慢来，而不是强硬反击。中国对美国的稀土磁体出口增加，达到近2年来的最多。双方都希望维持贸易休战。美国的限制正把中国买家推向在国内上市的本土芯片企业，这些股票会受益。风险：休战在一月10日到期后没有续签。风险：关税上调。"
+    }
+   }
+  }
+ },
+ "SOYB|down|2027-01-22|news": {
+  "front": {
+   "en_hash": "7ebc02472330c30f784d233ba3493303f7f3ba31b72226aefada8bf2c8af64a4",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis für Sojabohnen (Teucrium Soybean Fund) am 22. Januar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Am Montag stiegen Sojabohnen, weil für Brasilien heißes, trockenes Wetter vorhergesagt wurde; heute fielen sie, weil Händler Gewinne mitnahmen. Analysten zufolge verpuffen solche Rallys aus Wetterangst meist rasch. Für Brasiliens Ernte zählt das Wetter Ende Januar und Anfang Februar am meisten. Die Erntevorhersage für Brasilien ist hoch und liegt nahe einem Rekord. Wir liegen falsch, wenn die Trockenheit bis in den Januar anhält oder wenn die Prognostiker ihre Schätzung für Brasiliens Ernte deutlich unter 180 Millionen Tonnen senken."
+    },
+    "en": {
+     "statement": "Soybeans (Teucrium Soybean Fund) will be cheaper on January 22, 2027 than at the December 22, 2026 close.",
+     "why": "Soybeans jumped on Monday on forecasts of hot, dry weather in Brazil, then slipped today as traders cashed in. Analysts note that rallies driven by weather scares tend to fade quickly. Brazil's most important crop weather comes in late January and early February, not now, and its crop is still forecast near a record. We would be wrong if the dry spell lasts into January and forecasters cut Brazil's crop well below 180 million tonnes."
+    },
+    "es": {
+     "statement": "Esperamos que la soja esté más barata al cierre del 22 de enero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "La soja se encareció el lunes por los pronósticos de calor y sequía en Brasil, y hoy se ha abaratado al recoger beneficios los operadores. Según los analistas, las subidas provocadas por sustos del tiempo se suelen desinflar pronto. El tiempo que más cuenta para la cosecha de Brasil es el de finales de enero y principios de febrero, y se espera allí una cosecha cercana al récord. Nos equivocaremos si la sequía continúa en enero o si las previsiones recortan la cosecha brasileña muy por debajo de los 180 millones de toneladas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le soja sera moins cher le 22 janvier 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Lundi, le soja a monté sur des prévisions de temps chaud et sec au Brésil ; aujourd'hui, il a reculé, les opérateurs ayant encaissé leurs gains. Selon les analystes, les hausses dues aux craintes météo ont tendance à retomber. La météo décisive pour la récolte brésilienne se joue fin janvier et début février. Les prévisions de récolte au Brésil progressent, proches d'un record. Nous aurions tort si la sécheresse se prolongeait en janvier, ou si les prévisionnistes abaissaient nettement la récolte brésilienne sous les 180 millions de tonnes."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, la soia (fondo Teucrium Soybean) il 22 gennaio 2027 sarà più bassa rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Lunedì la soia è salita per le previsioni di caldo e siccità in Brasile, ma oggi è scesa perché gli operatori hanno incassato i guadagni. Secondo gli analisti, i rialzi nati dai timori sul meteo durano poco. Il periodo decisivo per il raccolto brasiliano è tra fine gennaio e inizio febbraio, e le stime sul raccolto del Brasile sono salite vicino a un record. Ci sbagliamo se la siccità prosegue fino a gennaio, o se i previsori tagliano la stima del raccolto brasiliano ben sotto i 180 milioni di tonnellate."
+    },
+    "ja": {
+     "statement": "大豆の価格は、2027年1月22日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "月曜日、ブラジルの高温・乾燥の予報を受けて大豆は上昇しました。本日は利益確定の売りで下落しました。アナリストは、天候不安による上昇は長続きしにくいとみています。ブラジルの作柄にとって最も重要な天候の時期は、1月下旬から2月上旬です。ブラジルの収穫予想は過去最高に近い水準まで上がっています。予想が外れるリスクとして、乾燥が1月まで続くことが挙げられます。また、予想機関がブラジルの収穫予想を1億8000万トンを大きく下回る水準まで引き下げることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de prijs van sojabonen op 22 januari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Op maandag ging de prijs van sojabonen omhoog door voorspellingen van hitte en droogte in Brazilië. Vandaag zakte de prijs, doordat handelaren hun winst binnenhaalden. Analisten zien zulke stijgingen door weerangst meestal weer verdwijnen. Voor de Braziliaanse oogst is het weer eind januari en begin februari het belangrijkst. De verwachte oogst in Brazilië gaat omhoog en komt in de buurt van een record. Een risico: het droge weer duurt tot in januari. Een ander risico: de verwachting voor de Braziliaanse oogst wordt verlaagd tot ruim onder 180 miljoen ton."
+    },
+    "uk": {
+     "statement": "Наше припущення: 22 січня 2027 року соя коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "У понеділок соя подорожчала через прогнози спекотної й сухої погоди в Бразилії. Сьогодні вона подешевшала, бо трейдери фіксували прибуток. Аналітики вважають, що злети через страхи щодо погоди швидко згасають. Найважливіша для врожаю в Бразилії погода припадає на кінець січня й початок лютого. Прогноз урожаю в Бразилії зростає й наближається до рекорду. Ризик: посуха може затягнутися на січень. Ми помилимося, якщо прогноз урожаю в Бразилії знизять значно нижче 180 мільйонів тонн."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年一月22日，大豆价格会低于2026年十二月22日的收盘价。",
+     "why": "周一，巴西天气预报偏热偏干，大豆价格走高；今天交易员落袋为安，价格下跌。分析师认为，天气恐慌引发的上涨通常维持不了多久。巴西作物最要紧的天气在一月下旬和二月上旬。巴西产量预测往上调，已接近纪录。风险：干旱延续到一月。风险：预测机构把巴西产量大幅下调到远低于1.8亿吨。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "7ebc02472330c30f784d233ba3493303f7f3ba31b72226aefada8bf2c8af64a4",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis für Sojabohnen (Teucrium Soybean Fund) am 22. Januar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Am Montag stiegen Sojabohnen, weil für Brasilien heißes, trockenes Wetter vorhergesagt wurde; heute fielen sie, weil Händler Gewinne mitnahmen. Analysten zufolge verpuffen solche Rallys aus Wetterangst meist rasch. Für Brasiliens Ernte zählt das Wetter Ende Januar und Anfang Februar am meisten. Die Erntevorhersage für Brasilien ist hoch und liegt nahe einem Rekord. Wir liegen falsch, wenn die Trockenheit bis in den Januar anhält oder wenn die Prognostiker ihre Schätzung für Brasiliens Ernte deutlich unter 180 Millionen Tonnen senken."
+    },
+    "en": {
+     "statement": "Soybeans (Teucrium Soybean Fund) will be cheaper on January 22, 2027 than at the December 22, 2026 close.",
+     "why": "Soybeans jumped on Monday on forecasts of hot, dry weather in Brazil, then slipped today as traders cashed in. Analysts note that rallies driven by weather scares tend to fade quickly. Brazil's most important crop weather comes in late January and early February, not now, and its crop is still forecast near a record. We would be wrong if the dry spell lasts into January and forecasters cut Brazil's crop well below 180 million tonnes."
+    },
+    "es": {
+     "statement": "Esperamos que el precio de la soja cierre el 22 de enero de 2027 más bajo que al cierre del 22 de diciembre de 2026.",
+     "why": "El lunes la soja subió por las previsiones de calor y sequía en Brasil, pero hoy ha bajado porque los operadores han recogido beneficios. Los analistas creen que las subidas por sustos meteorológicos suelen durar poco. El tiempo decisivo para la cosecha brasileña llega a finales de enero y principios de febrero, y la previsión de cosecha de Brasil está cerca de un récord. Nos equivocaremos si la sequía se prolonga hasta enero o si los expertos rebajan la cosecha de Brasil muy por debajo de los 180 millones de toneladas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le soja sera moins cher le 22 janvier 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Lundi, le soja a monté sur des prévisions de temps chaud et sec au Brésil ; aujourd'hui, il a reculé, les opérateurs ayant encaissé leurs gains. Selon les analystes, les hausses dues aux craintes météo ont tendance à retomber. La météo décisive pour la récolte brésilienne se joue fin janvier et début février. Les prévisions de récolte au Brésil progressent, proches d'un record. Nous aurions tort si la sécheresse se prolongeait en janvier, ou si les prévisionnistes abaissaient nettement la récolte brésilienne sous les 180 millions de tonnes."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, la soia (fondo Teucrium Soybean) il 22 gennaio 2027 sarà più bassa rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Lunedì la soia è salita per le previsioni di caldo e siccità in Brasile, ma oggi è scesa perché gli operatori hanno incassato i guadagni. Secondo gli analisti, i rialzi nati dai timori sul meteo durano poco. Il periodo decisivo per il raccolto brasiliano è tra fine gennaio e inizio febbraio, e le stime sul raccolto del Brasile sono salite vicino a un record. Ci sbagliamo se la siccità prosegue fino a gennaio, o se i previsori tagliano la stima del raccolto brasiliano ben sotto i 180 milioni di tonnellate."
+    },
+    "ja": {
+     "statement": "大豆の価格は、2027年1月22日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "月曜日、ブラジルの高温・乾燥の予報を受けて大豆は上昇しました。本日は利益確定の売りで下落しました。アナリストは、天候不安による上昇は長続きしにくいとみています。ブラジルの作柄にとって最も重要な天候の時期は、1月下旬から2月上旬です。ブラジルの収穫予想は過去最高に近い水準まで上がっています。予想が外れるリスクとして、乾燥が1月まで続くことが挙げられます。また、予想機関がブラジルの収穫予想を1億8000万トンを大きく下回る水準まで引き下げることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de prijs van sojabonen op 22 januari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Maandag stegen sojabonen door voorspellingen van heet, droog weer in Brazilië. Vandaag daalden ze, omdat handelaren winst namen. Volgens analisten ebben koersstijgingen door angst voor slecht weer meestal snel weg. Het belangrijkste weer voor de Braziliaanse oogst valt eind januari en begin februari. De oogstverwachting voor Brazilië stijgt en ligt dicht bij een record. Een risico: de droogte houdt aan tot in januari. Een ander risico: voorspellers verlagen hun schatting voor de Braziliaanse oogst tot ruim onder 180 miljoen ton."
+    },
+    "uk": {
+     "statement": "Наше припущення: 22 січня 2027 року соя коштуватиме дешевше, ніж на закритті 22 грудня 2026 року.",
+     "why": "У понеділок соя подорожчала через прогнози спекотної й сухої погоди в Бразилії. Сьогодні вона подешевшала, бо трейдери фіксували прибуток. Аналітики вважають, що злети через страхи щодо погоди швидко згасають. Найважливіша для врожаю в Бразилії погода припадає на кінець січня й початок лютого. Прогноз урожаю в Бразилії зростає й наближається до рекорду. Ризик: посуха може затягнутися на січень. Ми помилимося, якщо прогноз урожаю в Бразилії знизять значно нижче 180 мільйонів тонн."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年一月22日，大豆价格会比2026年十二月22日收盘时更低。",
+     "why": "周一，由于预报巴西天气炎热干燥，大豆价格上涨；今天交易员获利了结，价格回落。分析师认为，因天气担忧而起的涨势往往持续不久。对巴西作物最关键的天气要到一月下旬和二月上旬。巴西的产量预测上调，接近历史纪录。风险：干旱一直持续到一月。风险：预测机构把巴西产量大幅下调，远低于1.8亿吨。"
+    }
+   }
+  }
+ },
+ "SPY / ES|down|2027-06-30|grounded": {
+  "ledger": {
+   "en_hash": "a9a1f32df503e95291f57889ac8b3a645d0e9207684059e4b54437d59017cc5f",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Aktienmarkt, gemessen am S&P 500, am 30. Juni 2027 niedriger steht als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "In der Vergangenheit sind US-Aktien über ein Jahr in 77 von 100 Fällen gestiegen. Am 22. Dezember fiel das Verbrauchervertrauen jedoch um 10,2 Punkte auf 92,2. Die Menschen sorgen sich zunehmend um ihre Arbeitsplätze und die Geschäftslage, und solche Sorgen gehen oft sinkenden Ausgaben voraus. Langfristige Kredite kosten mehr als 5 Dollar pro Jahr je 100 Dollar, die Ölpreise steigen, und ein neuer Streit mit China um Chipexporte schadet den größten Unternehmen."
+    },
+    "en": {
+     "statement": "The US stock market (the S&P 500) will close lower on June 30, 2027 than at its close on December 22, 2026.",
+     "why": "US stocks rise over a year 77 in 100 times, so this is a bet against the usual pattern. On December 22, consumer confidence fell 10.2 points to 92.2, mostly because people are more worried about jobs and business conditions. Those worries often come before people spend less. Long-term borrowing costs are above 5 dollars a year per 100 dollars, oil prices are rising, and a new chip-export fight with China hurts the biggest companies. We are wrong if the S&P 500 closes above its December 22 close on June 30."
+    },
+    "es": {
+     "statement": "Esperamos que la bolsa de EE. UU. (el índice S&P 500) cierre el 30 de junio de 2027 más baja que al cierre del 22 de diciembre de 2026.",
+     "why": "La bolsa de EE. UU. sube a lo largo de un año 77 de cada 100 veces. Sin embargo, el 22 de diciembre de 2026 la confianza de los consumidores cayó 10,2 puntos, hasta 92,2, porque crece la preocupación de la gente por el empleo y la marcha de los negocios, y esas inquietudes suelen anticipar un menor gasto. Los costes de endeudarse a largo plazo superan los 5 dólares al año por cada 100, el petróleo sube y el nuevo pulso con China por la exportación de chips perjudica a las mayores empresas."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse américaine (indice S&P 500) sera plus bas le 30 juin 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Sur un an, la Bourse américaine monte 77 fois sur 100. Mais le 22 décembre, la confiance des consommateurs a chuté de 10,2 points, à 92,2. Les inquiétudes des ménages sur l'emploi et la marche des affaires grandissent, et ce genre d'inquiétude précède souvent un recul des dépenses. Les coûts d'emprunt à long terme montent, au-delà de 5 dollars par an pour 100 dollars, et les prix du pétrole augmentent. Le nouveau bras de fer avec la Chine sur les exportations de puces pénalise les plus grandes entreprises."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, la Borsa americana (S&P 500) il 30 giugno 2027 sarà più bassa rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "In passato la Borsa americana è salita nell'arco di un anno 77 volte su 100. Ma il 22 dicembre la fiducia dei consumatori è scesa di 10,2 punti, a 92,2: cresce la preoccupazione per il lavoro e per l'andamento degli affari, e spesso questi timori anticipano un calo dei consumi. Il costo dei prestiti a lungo termine è salito oltre 5 dollari l'anno ogni 100 presi in prestito, il petrolio è in rialzo, e il nuovo scontro con la Cina sull'export di chip colpisce le aziende più grandi, i cui titoli scendono."
+    },
+    "ja": {
+     "statement": "米国株（S&P 500）は、2027年6月30日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "米国株が年単位で上昇した割合は、過去100回中77回と高めです。12月22日の消費者信頼感指数は10.2ポイント下がり、92.2となりました。雇用や景気に対する人々の不安が高まっています。こうした不安は、しばしば消費の落ち込みに先立って表れます。長期金利は100ドルにつき年5ドルを超える水準に上がっています。原油価格は上昇しています。中国との新たな半導体輸出をめぐる対立が最大手企業に打撃を与え、株価を押し下げています。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse aandelenmarkt (de S&P 500) op 30 juni 2027 lager staat dan bij het slot van 22 december 2026.",
+     "why": "Historisch stijgen Amerikaanse aandelen over een jaar in 77 op de 100 gevallen. Het consumentenvertrouwen daalde op 22 december 2026 met 10,2 punten, naar 92,2. Mensen maken zich meer zorgen over banen en de zakelijke situatie. Zulke zorgen gaan vaak vooraf aan minder uitgaven. De langetermijnrente ligt boven 5 dollar per jaar per 100 dollar en stijgt. De olieprijs gaat omhoog. Het nieuwe conflict met China over de export van chips raakt de grootste bedrijven."
+    },
+    "uk": {
+     "statement": "Наше припущення: 30 червня 2027 року американський ринок акцій (індекс S&P 500) буде нижчим, ніж на закритті 22 грудня 2026 року.",
+     "why": "За рік акції США зростають у 77 зі 100 випадків. 22 грудня довіра споживачів упала на 10,2 пункту, до 92,2. Люди дедалі більше тривожаться за роботу та стан бізнесу. Такі тривоги часто передують скороченню витрат. Довгострокові позики коштують понад 5 доларів на рік на кожні 100 доларів, і ця ціна росте. Нафта дорожчає. Нова суперечка з Китаєм щодо експорту чипів б'є по найбільших компаніях."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年六月30日，美国股市（标普500指数）会比2026年十二月22日收盘时更低。",
+     "why": "过去，美国股市在一年里上涨的情况约占77%（每100次中有77次）。十二月22日公布的消费者信心指数下跌10.2点，降到92.2。人们对就业和经营状况的担忧加重，而这种担忧往往出现在消费减少之前。长期借款成本升到每年超过5%（每100美元每年超过5美元）。油价上涨。与中国新的芯片出口之争正在拖累最大的公司。"
+    }
+   }
+  }
+ },
+ "SXXP|up|2027-01-22|news": {
+  "front": {
+   "en_hash": "ed2ab51a4acf524b151c07026f1d34cb4a80f6fd579e46b7cc334ca7deac4985",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der STOXX Europe 600 am 22. Januar 2027 höher steht als bei seinem Schlusskurs von 650,5 Punkten am 22. Dezember 2026.",
+     "why": "Europäische Aktien legten am Dienstag zu, angeführt von Rüstungs- und Autowerten. US-Chipwerte gaben dagegen nach. Geld, das aus US-Technologieaktien abgezogen wird, fließt in europäische Aktien und treibt deren Kurse nach oben. Falsch liegen wir, wenn ein breiterer Ausverkauf in den USA auf die europäischen Börsen übergreift und die Kurse nach unten zieht."
+    },
+    "en": {
+     "statement": "The STOXX Europe 600, an index of 600 European companies, will close higher on January 22, 2027 than on December 22, 2026, when it closed near 650.5 points.",
+     "why": "European stocks rose again on Tuesday, led by defence and car makers, even though US chip stocks fell. Money leaving US technology shares can flow into European shares and push them up. We would be wrong if a wider US selloff spills over and pulls European shares down."
+    },
+    "es": {
+     "statement": "Prevemos que el STOXX Europe 600, el índice que reúne a grandes empresas europeas, estará más alto el 22 de enero de 2027 que al cierre del 22 de diciembre de 2026, cuando terminó en 650,5 puntos.",
+     "why": "El martes las bolsas europeas subieron, tiradas por las empresas de defensa y los fabricantes de coches, lo que apunta al alza. El movimiento de las acciones de fabricantes de chips de EE. UU. juega a la baja. El dinero que sale de las tecnológicas estadounidenses y entra en acciones europeas empuja sus precios al alza. Nos equivocaríamos si una caída más amplia en Wall Street se contagiara a las bolsas europeas."
+    },
+    "fr": {
+     "statement": "Nous prévoyons que l'indice STOXX Europe 600 sera plus haut le 22 janvier 2027 qu'à sa clôture du 22 décembre 2026, à 650,5 points.",
+     "why": "Mardi, les actions européennes ont progressé, tirées par la défense et l'automobile. Les valeurs américaines des semi-conducteurs, elles, ont reculé. Les capitaux qui quittent les valeurs technologiques américaines se reportent sur les actions européennes et en font monter les cours. Nous aurions tort si une baisse plus large à Wall Street se propageait aux actions européennes et les entraînait à la baisse."
+    },
+    "it": {
+     "statement": "La nostra ipotesi è che lo STOXX Europe 600 il 22 gennaio 2027 sarà più alto rispetto alla chiusura del 22 dicembre 2026, che era di 650,5 punti.",
+     "why": "Martedì le borse europee sono salite, trainate dai titoli della difesa e dalle case automobilistiche. I titoli americani dei semiconduttori, invece, sono scesi. Il denaro che esce dalle azioni tecnologiche americane si sta spostando verso le azioni europee, facendone salire i prezzi. Ci sbaglieremmo se un'ondata di vendite più ampia a Wall Street contagiasse anche le borse europee, facendole scendere."
+    },
+    "ja": {
+     "statement": "ストックス・ヨーロッパ600指数は、2027年1月22日には2026年12月22日の終値（650.5）を上回っていると私たちは予想しています。",
+     "why": "火曜日の欧州株は、防衛関連株と自動車株を中心に上昇しました。米国の半導体株は下落しています。米国のハイテク株から抜けた資金が欧州株に流れ込み、株価を押し上げています。一方で、米国株の売りが広がって欧州株に波及するリスクは、下げ要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de STOXX Europe 600 op 22 januari 2027 hoger staat dan bij het slot van 22 december 2026, toen de index op 650,5 punten sloot.",
+     "why": "Europese aandelen stegen dinsdag, met defensiebedrijven en autofabrikanten voorop. Amerikaanse chipaandelen gingen omlaag. Geld dat uit Amerikaanse techaandelen wegvloeit, komt in Europese aandelen terecht en duwt hun koersen omhoog. Wel bestaat het risico dat een bredere verkoopgolf in de Verenigde Staten overslaat naar Europese aandelen en die omlaag trekt."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 22 січня 2027 року індекс STOXX Europe 600 буде вищим, ніж на закритті 22 грудня 2026 року, коли він становив 650,5.",
+     "why": "У вівторок європейські акції зросли, а попереду були акції оборонних компаній та автовиробників. Акції американських виробників чипів натомість подешевшали. Гроші, що виходять з акцій американських технологічних компаній, перетікають в європейські акції й підштовхують їхні ціни вгору. Ми помиляємося, якщо ширший розпродаж на ринку США перекинеться на європейські акції й потягне їх донизу."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年1月22日，STOXX欧洲600指数将高于2026年12月22日的收盘点位650.5。",
+     "why": "今日欧洲股市上涨，由国防和汽车股领涨；美国芯片股下跌；从美国科技股撤出的资金正流入欧洲股市，推高欧股价格；不过，如果美国股市出现更大范围的抛售，可能波及欧洲股市，拖累欧股下跌。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "e96747e3f81b37469549fca9e1e3826bd1073c6125a7614e84321e6120b1fdae",
+   "texts": {
+    "en": {
+     "statement": "The STOXX Europe 600, an index of 600 European companies, will close higher on January 22, 2027 than on December 22, 2026, when it closed near 650.5 points.",
+     "why": "European stocks rose for a fourth straight day, even though US chip stocks fell. Defence and car makers led the gains. Europe holds fewer AI chip companies than the US, so the new US export curbs hurt it less, and money leaving US tech can flow toward Europe. We would be wrong if the European Central Bank raises rates sooner than expected, or if a wider US selloff spills over to Europe."
+    }
+   }
+  }
+ },
+ "TSX|up|2027-02-05|news": {
+  "ledger": {
+   "en_hash": "c6e23dc1a272e854f0fbfb9be16f065b55a0351b19ff3e6d934a2200c20512ac",
+   "texts": {
+    "en": {
+     "statement": "The Canadian stock market (S&P/TSX Composite) will close higher on February 5, 2027 than on December 22, 2026, when it traded near 35,000 points.",
+     "why": "Canadian stocks rose today while US chip stocks fell, and they are heading for a fourth straight yearly gain. Investors are moving out of AI shares into old-economy sectors such as energy, materials and banks, which dominate Canada's market, and higher oil helps too. We would be wrong if oil prices slump, or if a broad global selloff drags down all markets regardless of sector."
+    }
+   }
+  }
+ },
+ "TSX|up|2027-12-10|news": {
+  "ledger": {
+   "en_hash": "554b7121b3a7d022c8cb09c0db11330e2c416bc533307327f73ec74f18c9625a",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der kanadische Aktienmarkt am 10. Dezember 2027 höher steht als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Der S&P/TSX Composite lag am 22. Dezember 2026 bei rund 35.000 Punkten. Kanadas Leitindex steht kurz vor seiner längsten Serie von Jahresgewinnen seit 2007. Ein Ausbau der Infrastruktur gibt Schub, und Geld fließt aus KI-Aktien in Bergbau- und Energiewerte sowie Banken, die einen großen Teil des Index ausmachen. Diese Umschichtung dürfte anhalten, solange der Streit um KI-Chips im Handel weitergeht. Wir liegen falsch, wenn eine weltweite Rezession die Metall- und Ölpreise drückt."
+    },
+    "en": {
+     "statement": "The Canadian stock market (S&P/TSX Composite) will close higher on December 10, 2027 than on December 22, 2026, when it traded near 35,000 points.",
+     "why": "Canada's index is close to its longest run of yearly gains since 2007. It is driven by an infrastructure push and by money shifting from AI shares toward miners, energy firms and banks, which make up much of the index. That shift looks likely to last as AI chip trade fights continue. We would be wrong if a global recession pulls down prices of metals and oil, which Canada's market depends on."
+    },
+    "es": {
+     "statement": "Esperamos que la bolsa canadiense (el índice S&P/TSX Composite) cierre el 10 de diciembre de 2027 más alta que al cierre del 22 de diciembre de 2026.",
+     "why": "El 22 de diciembre de 2026 el S&P/TSX Composite estaba cerca de los 35.000 puntos. El índice canadiense está a punto de lograr su racha más larga de subidas anuales desde 2007. El impulso a las infraestructuras lo favorece, y el dinero está pasando de las acciones de inteligencia artificial a las mineras, las energéticas y los bancos, que forman buena parte del índice. Es probable que ese cambio continúe mientras sigan las disputas comerciales por los chips de inteligencia artificial. Nos equivocaremos si una recesión mundial hunde los precios de los metales y del petróleo."
+    },
+    "fr": {
+     "statement": "Nous pensons que la Bourse canadienne sera plus haut le 10 décembre 2027 qu'à la clôture du 22 décembre 2026, près de 35 000 points.",
+     "why": "Le 22 décembre 2026, l'indice S&P/TSX composé était proche de 35 000 points. L'indice canadien approche sa plus longue série de hausses annuelles depuis 2007. L'effort d'investissement dans les infrastructures s'accélère. L'argent quitte les valeurs de l'IA pour aller vers les mines, l'énergie et les banques, qui pèsent lourd dans l'indice, et ce mouvement devrait durer tant que se poursuivent les bras de fer commerciaux autour des puces d'IA. Nous aurions tort si une récession mondiale faisait chuter les prix des métaux et du pétrole."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, la Borsa canadese (indice S&P/TSX Composite) il 10 dicembre 2027 sarà più alta rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Il 22 dicembre 2026 l'indice era intorno ai 35.000 punti, in salita e vicino alla serie più lunga di guadagni annuali dal 2007. Il piano di investimenti in infrastrutture lo sostiene, e il denaro si sta spostando dai titoli dell'intelligenza artificiale verso società minerarie, energetiche e banche, che pesano molto nell'indice. Questo spostamento probabilmente continuerà, visto che proseguono gli scontri commerciali sui chip per l'intelligenza artificiale. Ci sbagliamo se una recessione mondiale fa scendere i prezzi dei metalli e del petrolio."
+    },
+    "ja": {
+     "statement": "カナダの株式市場（S&P/TSX総合指数）は、2027年12月10日の終値が2026年12月22日の終値（約35,000ポイント）を上回ると私たちは予想しています。",
+     "why": "2026年12月22日のS&P/TSX総合指数は35,000ポイント近辺です。カナダの株価指数は、2007年以来最長となる年間上昇の連続記録に近づいています。インフラ投資の推進が追い風になっています。資金はAI関連株から、指数の大きな部分を占める鉱山、エネルギー、銀行の株へと移っています。AI半導体をめぐる貿易摩擦が続く限り、この資金の流れは続く可能性が高いとみています。予想が外れるリスクとして、世界的な景気後退で金属や原油の価格が下がることが挙げられます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Canadese aandelenmarkt op 10 december 2027 hoger staat dan bij het slot van 22 december 2026.",
+     "why": "Op 22 december 2026 stond de S&P/TSX Composite rond de 35.000 punten. De Canadese index staat op het punt van de langste reeks jaarlijkse winsten sinds 2007. De investeringen in infrastructuur nemen toe. Geld verschuift van AI-aandelen naar mijnbouwers, energiebedrijven en banken, die samen een groot deel van de index vormen. Die verschuiving houdt waarschijnlijk aan zolang de ruzies over de handel in AI-chips doorgaan. Een risico: een wereldwijde recessie die de prijzen van metalen en olie omlaag trekt."
+    },
+    "uk": {
+     "statement": "Наше припущення: 10 грудня 2027 року канадський ринок акцій буде вищим, ніж на закритті 22 грудня 2026 року.",
+     "why": "22 грудня 2026 року індекс S&P/TSX Composite був біля 35 000 пунктів. Канадський індекс наближається до найдовшої серії річних зростань з 2007 року. Канада нарощує вкладення в інфраструктуру. Гроші переходять з акцій компаній штучного інтелекту в гірничі, енергетичні компанії та банки, які становлять значну частину індексу. Цей перехід, імовірно, триватиме, поки не вщухнуть торговельні суперечки довкола чипів для штучного інтелекту. Ризик: світова рецесія може потягнути вниз ціни на метали й нафту."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年十二月10日，加拿大股市会比2026年十二月22日收盘时更高。",
+     "why": "2026年十二月22日，标普/多伦多综合指数在35000点附近，加拿大股市即将创下2007年以来最长的连续年度上涨。基础设施建设在加码。资金正从AI股转向矿业、能源公司和银行，而这些行业在指数中占很大比重。由于AI芯片贸易之争还在继续，这种转移很可能持续下去。风险：全球经济衰退，拉低金属和石油价格。"
+    }
+   }
+  }
+ },
+ "UKX|up|2027-01-22|news": {
+  "ledger": {
+   "en_hash": "347707df5374662132c51d5c76017714cdde58f3a0a78cdf7b6572c9d1373d35",
+   "texts": {
+    "en": {
+     "statement": "Britain's FTSE 100 stock index will close higher on January 22, 2027 than on December 22, 2026, when it closed near 10,802 points.",
+     "why": "The FTSE 100 gained for a fourth day and is near its record. It is heavy in oil, mining, bank and defence shares and light in tech, so it benefits from higher oil and from money leaving AI shares. The UK government also borrowed less than forecast in November. We would be wrong if oil drops sharply or if British consumers, whose savings are at a near three-year low, cut back hard enough to hit company profits."
+    }
+   }
+  }
+ },
+ "UNG|down|2027-01-29|news": {
+  "front": {
+   "en_hash": "3d9007d8527751fecb042bce8c74d98e5177e12f62a09d9b9adea0a4c38b89f2",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Erdgaspreis in den USA am 29. Januar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Für den Norden der USA sagen die Wetterprognosen für Ende Dezember und die Zeit bis Mitte Januar wärmeres Wetter voraus. Die Gasspeicher sind voller als im 5-Jahres-Durchschnitt, und der Heizbedarf sinkt. Weniger Nachfrage und volle Speicher dürften die Preise bis in den Januar drücken. Wir liegen falsch, wenn Mitte bis Ende Januar eine kräftige Kältewelle den Mittleren Westen und den Nordosten erfasst oder wenn die Gasexporte steigen."
+    },
+    "en": {
+     "statement": "US natural gas prices (UNG fund) will be lower on January 29, 2027 than at the December 22, 2026 close.",
+     "why": "Weather forecasters have moved their outlooks warmer for late December and the first half of January across the northern US, where most gas is burned for heating. Gas in storage is already above its five-year average. Less heating demand and plenty in storage should weigh on prices through January. We would be wrong if a strong cold snap reaches the Midwest and Northeast in mid-to-late January, or if gas exports jump."
+    },
+    "es": {
+     "statement": "Esperamos que el gas natural en EE. UU. esté más barato al cierre del 29 de enero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Las previsiones meteorológicas para el norte de EE. UU. anuncian un tiempo más templado desde finales de diciembre hasta mediados de enero. Hay más gas almacenado que la media de los últimos 5 años y la demanda de calefacción va a menos. Entre una demanda floja y unas reservas holgadas, los precios deberían ceder durante enero. Nos equivocaremos si entre mediados y finales de enero una ola de frío intensa azota el Medio Oeste y el noreste, o si crecen las exportaciones de gas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix du gaz naturel américain sera plus bas le 29 janvier 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Les prévisions météo pour la fin décembre et jusqu'à la mi-janvier dans le nord des États-Unis annoncent des températures en hausse. Les stocks de gaz sont au-dessus de leur moyenne sur 5 ans. La demande de chauffage recule, et cette demande plus faible, avec des stocks abondants, devrait peser sur les prix tout au long de janvier. Nous aurions tort en cas de forte vague de froid dans le Midwest et le Nord-Est entre la mi-janvier et la fin janvier, ou si les exportations de gaz augmentaient."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il prezzo del gas naturale negli Stati Uniti il 29 gennaio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Per la fine di dicembre e la prima metà di gennaio, le previsioni meteo nel nord degli Stati Uniti indicano temperature più alte. Il gas immagazzinato è sopra la media degli ultimi 5 anni e la domanda per il riscaldamento cala. Domanda più debole e scorte abbondanti dovrebbero far scendere i prezzi per tutto gennaio. Ci sbagliamo se tra metà e fine gennaio arriva un forte calo delle temperature nel Midwest e nel Nord-Est, o se le esportazioni di gas aumentano."
+    },
+    "ja": {
+     "statement": "米国の天然ガス価格は、2027年1月29日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "12月下旬から1月前半にかけての米北部の天気予報は、気温が高めになる見通しです。貯蔵されているガスの量は過去5年の平均を上回っています。暖房需要は減っています。こうした需要と在庫の状況から、1月にかけて価格は下がる見通しです。予想が外れるリスクとして、1月中旬から下旬に中西部と北東部が強い寒波に見舞われ、気温が下がることが挙げられます。また、ガスの輸出が増えることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse aardgasprijs op 29 januari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Volgens de weersverwachtingen wordt het in het noorden van de VS eind december en in de eerste helft van januari warmer. Er ligt meer gas in opslag dan gemiddeld over de afgelopen 5 jaar. Er is minder gas nodig om huizen te verwarmen. Die lagere vraag en de ruime voorraad drukken de prijs tot en met januari. Een risico: half tot eind januari trekt een stevige koudegolf door het Middenwesten en het noordoosten, met sterk dalende temperaturen. Een ander risico: de VS gaan meer gas exporteren."
+    },
+    "uk": {
+     "statement": "Наше припущення: 29 січня 2027 року ціни на природний газ у США будуть нижчими, ніж на закритті 22 грудня 2026 року.",
+     "why": "Прогнози погоди на кінець грудня й першу половину січня для півночі США обіцяють потепління. Запасів газу у сховищах більше, ніж у середньому за 5 років. Попит на опалення знижується. Через такий попит і запаси ціни протягом січня тиснутимуть вниз. Ризик: у середині чи наприкінці січня на Середньому Заході та Північному Сході може вдарити сильне похолодання. Ризик: експорт газу зростає."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年一月29日，美国天然气价格会低于2026年十二月22日的收盘水平。",
+     "why": "从天气预报看，十二月下旬至一月上半月美国北部会比较暖和。储气量比5年平均水平高。取暖用气在减少。需求偏弱加上库存偏多，整个一月都会给气价带来下跌压力。风险：一月中下旬中西部和东北部出现强寒潮，气温骤降。风险：天然气出口上升。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "3d9007d8527751fecb042bce8c74d98e5177e12f62a09d9b9adea0a4c38b89f2",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Erdgaspreis in den USA am 29. Januar 2027 niedriger ist als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Für den Norden der USA sagen die Wetterprognosen für Ende Dezember und die Zeit bis Mitte Januar wärmeres Wetter voraus. Die Gasspeicher sind voller als im 5-Jahres-Durchschnitt, und der Heizbedarf sinkt. Weniger Nachfrage und volle Speicher dürften die Preise bis in den Januar drücken. Wir liegen falsch, wenn Mitte bis Ende Januar eine kräftige Kältewelle den Mittleren Westen und den Nordosten erfasst oder wenn die Gasexporte steigen."
+    },
+    "en": {
+     "statement": "US natural gas prices (UNG fund) will be lower on January 29, 2027 than at the December 22, 2026 close.",
+     "why": "Weather forecasters have moved their outlooks warmer for late December and the first half of January across the northern US, where most gas is burned for heating. Gas in storage is already above its five-year average. Less heating demand and plenty in storage should weigh on prices through January. We would be wrong if a strong cold snap reaches the Midwest and Northeast in mid-to-late January, or if gas exports jump."
+    },
+    "es": {
+     "statement": "Esperamos que el precio del gas natural en EE. UU. cierre el 29 de enero de 2027 más bajo que al cierre del 22 de diciembre de 2026.",
+     "why": "Las previsiones del tiempo apuntan a temperaturas más suaves en el norte de EE. UU. desde finales de diciembre hasta mediados de enero. Las reservas de gas almacenado están por encima de su media de los últimos 5 años y la demanda de calefacción baja. Con menos demanda y reservas abundantes, los precios deberían bajar durante enero. Nos equivocaremos si una fuerte ola de frío llega al Medio Oeste y al noreste del país entre mediados y finales de enero, o si aumentan las exportaciones de gas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le prix du gaz naturel américain sera plus bas le 29 janvier 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "Les prévisions météo pour la fin décembre et jusqu'à la mi-janvier dans le nord des États-Unis annoncent des températures en hausse. Les stocks de gaz sont au-dessus de leur moyenne sur 5 ans. La demande de chauffage recule, et cette demande plus faible, avec des stocks abondants, devrait peser sur les prix tout au long de janvier. Nous aurions tort en cas de forte vague de froid dans le Midwest et le Nord-Est entre la mi-janvier et la fin janvier, ou si les exportations de gaz augmentaient."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il prezzo del gas naturale negli Stati Uniti il 29 gennaio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Per la fine di dicembre e la prima metà di gennaio, le previsioni meteo nel nord degli Stati Uniti indicano temperature più alte. Il gas immagazzinato è sopra la media degli ultimi 5 anni e la domanda per il riscaldamento cala. Domanda più debole e scorte abbondanti dovrebbero far scendere i prezzi per tutto gennaio. Ci sbagliamo se tra metà e fine gennaio arriva un forte calo delle temperature nel Midwest e nel Nord-Est, o se le esportazioni di gas aumentano."
+    },
+    "ja": {
+     "statement": "米国の天然ガス価格は、2027年1月29日の終値が2026年12月22日の終値を下回ると私たちは予想しています。",
+     "why": "12月下旬から1月前半にかけての米北部の天気予報は、気温が高めになる見通しです。貯蔵されているガスの量は過去5年の平均を上回っています。暖房需要は減っています。こうした需要と在庫の状況から、1月にかけて価格は下がる見通しです。予想が外れるリスクとして、1月中旬から下旬に中西部と北東部が強い寒波に見舞われ、気温が下がることが挙げられます。また、ガスの輸出が増えることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse aardgasprijs op 29 januari 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "De weersverwachtingen voor eind december en de eerste helft van januari in het noorden van de VS wijzen op hogere temperaturen. De hoeveelheid gas in opslag ligt boven het gemiddelde van de afgelopen 5 jaar. De vraag naar gas voor verwarming daalt. Samen drukken vraag en voorraad de prijs in januari. Een risico: een flinke koudegolf in het Middenwesten en het noordoosten van de VS, half tot eind januari, waarbij de temperatuur sterk daalt. Een ander risico: de export van gas neemt toe."
+    },
+    "uk": {
+     "statement": "Наше припущення: 29 січня 2027 року ціни на природний газ у США будуть нижчими, ніж на закритті 22 грудня 2026 року.",
+     "why": "Прогнози погоди на кінець грудня й першу половину січня для півночі США обіцяють потепління. Запасів газу у сховищах більше, ніж у середньому за 5 років. Попит на опалення знижується. Через такий попит і запаси ціни протягом січня тиснутимуть вниз. Ризик: у середині чи наприкінці січня на Середньому Заході та Північному Сході може вдарити сильне похолодання. Ризик: експорт газу зростає."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年一月29日，美国天然气价格会比2026年十二月22日收盘时更低。",
+     "why": "天气预报显示，十二月下旬到一月上半月，美国北部气温偏高。储气量高于5年平均水平。取暖需求在减少。需求减少、库存充足，会在整个一月压低气价。风险：一月中下旬中西部和东北部遭遇强寒潮，气温大幅下降。风险：天然气出口增加。"
+    }
+   }
+  }
+ },
+ "USDCAD|down|2027-02-12|news": {
+  "ledger": {
+   "en_hash": "b97519053760cc5ae76579e6c115e4d029d34a01d27203fb2a9759d0b282d9c5",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass ein US-Dollar am 12. Februar 2027 weniger kanadische Dollar kostet als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Zum Handelsschluss am 22. Dezember 2026 kostete ein US-Dollar etwa 1,435 kanadische Dollar. Heute legte der kanadische Dollar leicht zu. Öl, Kanadas größtes Exportgut, verteuerte sich wegen Angriffen auf Tanker am Golf. Anleger stecken mehr Geld in kanadische Aktien, während der weltweite Boom bei KI-Aktien in sich zusammenfällt. Öl und Zuflüsse stützen Kanadas Währung. Wir liegen falsch, wenn Öl unter 85 Dollar je Barrel fällt, wenn die US-Notenbank im Januar die Zinsen anhebt oder wenn der US-Dollar auf breiter Front zulegt."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Canadian dollars on February 12, 2027 than at the December 22, 2026 close, when it bought about 1.435 Canadian dollars.",
+     "why": "The Canadian dollar firmed a little today. Oil, Canada's biggest export, jumped on Gulf tanker attacks, and investors are moving into Canadian stocks as the global AI trade unravels. Higher oil and money flowing into Canada both support its currency. We would be wrong if oil falls back below 85 dollars a barrel, or if a January US rate rise lifts the US dollar across the board."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar estadounidense valga menos frente al dólar canadiense al cierre del 12 de febrero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Al cierre del 22 de diciembre de 2026, un dólar estadounidense equivalía a unos 1,435 dólares canadienses. Hoy el dólar canadiense ha subido un poco. El petróleo, la principal exportación de Canadá, se ha encarecido por los ataques a petroleros en el Golfo, y los inversores están metiendo dinero en la bolsa canadiense mientras se deshace la apuesta mundial por la inteligencia artificial. El petróleo y esa entrada de dinero sostienen la moneda canadiense. Nos equivocaremos si el petróleo baja de 85 dólares por barril, si EE. UU. sube los tipos en enero o si el dólar estadounidense se fortalece frente a todas las monedas."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar américain vaudra moins de dollars canadiens le 12 février 2027 qu'à la clôture du 22 décembre 2026, autour de 1,435.",
+     "why": "À la clôture du 22 décembre 2026, un dollar américain valait environ 1,435 dollar canadien. Le dollar canadien a légèrement progressé aujourd'hui. Le pétrole, principale exportation du Canada, monte après les attaques contre des pétroliers dans le Golfe. Les investisseurs placent davantage d'argent dans les actions canadiennes, alors que l'engouement mondial pour l'IA se défait. Le pétrole et ces entrées de capitaux soutiennent la monnaie canadienne. Nous aurions tort si le pétrole tombait sous 85 dollars le baril, si les États-Unis relevaient leurs taux en janvier, ou si le dollar américain montait face à toutes les devises."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il cambio tra dollaro americano e dollaro canadese il 12 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Alla chiusura del 22 dicembre 2026 un dollaro americano valeva circa 1,435 dollari canadesi. Oggi il dollaro canadese è salito leggermente. Il petrolio, primo prodotto esportato dal Canada, è salito dopo gli attacchi alle petroliere nel Golfo, e il denaro degli investitori sta affluendo verso le azioni canadesi, mentre la corsa mondiale ai titoli dell'intelligenza artificiale si sgonfia. Petrolio e afflussi di capitali sostengono la moneta canadese. Ci sbagliamo se il petrolio scende sotto gli 85 dollari al barile, se a gennaio gli Stati Uniti alzano i tassi, o se il dollaro americano si rafforza su tutti i fronti."
+    },
+    "ja": {
+     "statement": "米ドル・カナダドル相場は、2027年2月12日の終値が2026年12月22日の終値（約1.435カナダドル）を下回り、カナダドル高になると私たちは予想しています。",
+     "why": "2026年12月22日終値時点の米ドル・カナダドル相場は約1.435です。本日、カナダドルはわずかに上昇しました。カナダ最大の輸出品である原油は、湾岸でのタンカー攻撃を受けて上昇しています。カナダ株への投資資金の流入が増えています。世界的なAI関連の取引は崩れつつあります。原油高と資金流入がカナダドルを支えています。予想が外れるリスクとして、原油がバレルあたり85ドルを下回ることが挙げられます。1月に米国が利上げすることもリスクです。さらに、米ドルが全面高となることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse dollar tegenover de Canadese dollar op 12 februari 2027 lager staat dan bij het slot van 22 december 2026.",
+     "why": "Bij het slot van 22 december 2026 kostte een Amerikaanse dollar ongeveer 1,435 Canadese dollar. Vandaag won de Canadese dollar een beetje terrein. Olie, het belangrijkste exportproduct van Canada, steeg door aanvallen op tankers in de Golf. Beleggers steken meer geld in Canadese aandelen. De wereldwijde handel in AI-aandelen brokkelt af. Olie en het binnenstromende geld steunen de Canadese munt. Een risico: olie zakt onder 85 dollar per vat. Een ander risico: de Amerikaanse centrale bank verhoogt in januari de rente. Ook kan de Amerikaanse dollar over de hele linie sterker worden."
+    },
+    "uk": {
+     "statement": "Наше припущення: 12 лютого 2027 року долар США коштуватиме менше канадських доларів, ніж на закритті 22 грудня 2026 року.",
+     "why": "На закритті 22 грудня 2026 року за долар США давали близько 1,435 канадського долара. Сьогодні канадський долар трохи зміцнився. Нафта, головний експортний товар Канади, дорожчає через атаки на танкери в Перській затоці. Інвестори вкладають більше грошей у канадські акції. Світовий ажіотаж довкола акцій компаній штучного інтелекту згасає. Нафта й приплив грошей підтримують канадську валюту. Ми помилимося, якщо нафта подешевшає нижче 85 доларів за барель. Ризик: у січні США можуть підвищити ставку. Ризик: долар США зміцнюється щодо всіх валют."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月12日，美元兑加元汇率会比2026年十二月22日收盘时更低，也就是加元会更值钱。",
+     "why": "2026年十二月22日收盘时，一美元约兑1.435加元。今天加元小幅走强。海湾油轮遇袭推高了油价，而石油是加拿大最大的出口商品。资金在流入加拿大股市。全球AI交易正在瓦解。油价和资金流入都在支撑加元。风险：油价跌破每桶85美元。风险：美国一月份加息。风险：美元全面走强。"
+    }
+   }
+  }
+ },
+ "USDCNY|down|2027-02-12|news": {
+  "ledger": {
+   "en_hash": "e21abec2e506ff602c9e0b0f78f172cd50ea70fc297794ef78e285d65c778fa4",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass ein US-Dollar am 12. Februar 2027 weniger Yuan kostet als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Zum Handelsschluss am 22. Dezember 2026 kostete ein Dollar etwa 6,71 Yuan. Chinas Notenbank setzt ihren täglichen Referenzkurs für den Yuan stärker fest, als Händler erwarten, und bremst so seine Talfahrt. Peking will eine stabile Währung, solange es vor dem Auslaufen des Waffenstillstands im Handelsstreit verhandelt. Wir liegen falsch, wenn die Handelsgespräche scheitern, wenn die US-Notenbank im Januar die Zinsen anhebt, wenn der Dollar kräftig steigt oder wenn China zulässt, dass der Yuan über 6,75 je Dollar hinaus schwächer wird."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Chinese yuan on February 12, 2027 than at the December 22, 2026 close, when it bought about 6.71 yuan.",
+     "why": "China's central bank has been setting its daily reference rate stronger than traders expect, which reporters describe as putting the brakes on the yuan's slide. Beijing wants a stable currency while it negotiates with the US before the trade truce expires. We would be wrong if trade talks break down, or if a January US rate rise sends the dollar sharply higher and China lets the yuan weaken past 6.75."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar valga menos yuanes chinos al cierre del 12 de febrero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Al cierre del 22 de diciembre de 2026, un dólar se cambiaba por unos 6,71 yuanes. El banco central de China fija cada día un tipo de referencia más favorable al yuan de lo que esperaban los operadores, lo que frena su caída. Pekín quiere una moneda estable mientras negocia antes de que venza la tregua comercial. Nos equivocaremos si se rompen las negociaciones comerciales, si EE. UU. sube los tipos en enero, si el dólar sube con fuerza o si China deja que el yuan se debilite más allá de 6,75 por dólar."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar vaudra moins de yuans le 12 février 2027 qu'à la clôture du 22 décembre 2026, autour de 6,71 yuans.",
+     "why": "À la clôture du 22 décembre 2026, un dollar valait environ 6,71 yuans. Le taux de référence quotidien fixé par la banque centrale chinoise est plus favorable au yuan que ne l'attendaient les opérateurs, ce qui freine sa glissade. Pékin veut une monnaie stable pendant qu'il négocie, avant l'expiration de la trêve commerciale. Nous aurions tort si les négociations commerciales échouaient, si les États-Unis relevaient leurs taux en janvier, si le dollar montait fortement, ou si la Chine laissait le yuan baisser au-delà de 6,75 pour un dollar."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il cambio dollaro-yuan il 12 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Alla chiusura del 22 dicembre 2026 un dollaro valeva circa 6,71 yuan. Ogni giorno la banca centrale cinese fissa un cambio di riferimento che sostiene lo yuan più di quanto si aspettino gli operatori, frenandone la discesa. Pechino vuole una moneta stabile mentre tratta, prima che scada la tregua commerciale. Ci sbagliamo se i negoziati commerciali falliscono, se a gennaio gli Stati Uniti alzano i tassi, se il dollaro sale bruscamente, o se la Cina lascia scendere lo yuan oltre quota 6,75 per dollaro."
+    },
+    "ja": {
+     "statement": "米ドル・人民元相場は、2027年2月12日の終値が2026年12月22日の終値（約6.71元）を下回り、人民元高になると私たちは予想しています。",
+     "why": "2026年12月22日終値時点の米ドル・人民元相場は約6.71元です。中国人民銀行が毎日示す基準値は市場予想より人民元高の水準に設定され、人民元の下落に歯止めをかけています。中国政府は、貿易休戦の期限切れを前に交渉を進めるなかで、通貨の安定を望んでいます。予想が外れるリスクとして、貿易交渉が決裂することが挙げられます。1月に米国が利上げすることもリスクです。ドルが急上昇することもリスクです。また、中国が人民元安を容認し、6.75元を超えて人民元が下落することもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de dollar tegenover de Chinese yuan op 12 februari 2027 lager staat dan bij het slot van 22 december 2026.",
+     "why": "Bij het slot van 22 december 2026 kostte een dollar ongeveer 6,71 yuan. De Chinese centrale bank stelt haar dagelijkse richtkoers voor de yuan sterker vast dan handelaren verwachten, en remt zo de daling van de munt af. Peking wil een stabiele munt zolang er wordt onderhandeld, voordat het handelsbestand afloopt. Een risico: de handelsgesprekken lopen vast. Een ander risico: de Amerikaanse centrale bank verhoogt in januari de rente. Ook kan de dollar sterk stijgen. Wij hebben het mis als China de yuan laat zakken tot voorbij 6,75."
+    },
+    "uk": {
+     "statement": "Наше припущення: 12 лютого 2027 року долар коштуватиме менше юанів, ніж на закритті 22 грудня 2026 року.",
+     "why": "На закритті 22 грудня 2026 року долар коштував близько 6,71 юаня. Центробанк Китаю встановлює щоденний довідковий курс сильнішим, ніж чекали трейдери, і так гальмує падіння юаня. Пекін хоче стабільної валюти, поки веде переговори до завершення торговельного перемир'я. Ризик: торговельні переговори можуть зірватися. Ризик: у січні США можуть підвищити ставку. Ризик: долар може різко зміцнитися. Ми помилимося, якщо Китай дозволить юаню послабитися настільки, що долар коштуватиме понад 6,75 юаня."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月12日，美元兑人民币汇率会比2026年十二月22日收盘时更低，也就是人民币会更值钱。",
+     "why": "2026年十二月22日收盘时，一美元约兑6.71元人民币。中国人民银行每天公布的中间价比交易员预期的更强，给人民币的下跌踩了刹车。在贸易休战到期前的谈判期间，北京希望汇率保持稳定。风险：贸易谈判破裂。风险：美国一月份加息。风险：美元大幅走强。风险：中国放任人民币贬值，跌破6.75。"
+    }
+   }
+  }
+ },
+ "USDJPY|down|2027-02-19|news": {
+  "front": {
+   "en_hash": "2580b54c327e0631446794db9511e390066d7eeba61deda32cc2041ca14abd18",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass ein Dollar am 19. Februar 2027 weniger Yen kostet als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Zum Handelsschluss am 22. Dezember 2026 kostete ein Dollar etwa 160 bis 161 Yen. Die Bank of Japan hat ihren Leitzins vergangene Woche auf den höchsten Stand seit 31 Jahren angehoben und weitere Zinserhöhungen in Aussicht gestellt. Ihr Maß für die zugrunde liegende Inflation ist auf den höchsten Stand seit mehr als 3 Jahren gestiegen. Bei einem Dollar nahe 160 Yen könnte die japanische Regierung Yen kaufen, um ihn zu stützen. Zusammen dürften diese Kräfte den Yen stärken. Wir liegen falsch, wenn die US-Notenbank im Januar wie erwartet die Zinsen anhebt und der Zinsabstand zwischen den USA und Japan wächst oder wenn der Dollar über 162 Yen steigt und dort bleibt."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on February 19, 2027 than at the December 22, 2026 close, when it bought about 160 to 161 yen.",
+     "why": "The Bank of Japan raised rates to a 31-year high last week and said more rises will follow. Its gauge of underlying inflation is now the highest in more than three years. With the dollar near 160 yen, traders are watching for Japan's government to buy yen to support it. Both forces point to a stronger yen. We would be wrong if the US central bank's expected January rate rise widens the gap between US and Japanese rates enough to push the dollar above 162 yen and keep it there."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar esté más bajo frente al yen japonés al cierre del 19 de febrero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Al cierre del 22 de diciembre de 2026, un dólar valía unos 160 o 161 yenes. La semana pasada el Banco de Japón llevó los tipos de interés a su nivel más alto en 31 años y apuntó a más subidas, y su indicador de la inflación de fondo marca el nivel más alto en más de 3 años. Con el dólar rondando los 160 yenes, el Gobierno japonés podría salir a comprar yenes para apoyar su moneda. La suma de ambas fuerzas debería hacer subir el yen. Nos equivocaremos si la Reserva Federal sube los tipos en enero, tal como se espera, si crece la distancia entre los tipos de EE. UU. y los de Japón, o si el dólar pasa de 162 yenes y se queda ahí."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar vaudra moins de yens le 19 février 2027 qu'à la clôture du 22 décembre 2026, autour de 160 à 161 yens.",
+     "why": "À la clôture du 22 décembre 2026, un dollar s'échangeait contre environ 160 à 161 yens. La semaine dernière, la Banque du Japon a relevé son taux, au plus haut depuis 31 ans, et laisse entendre de nouvelles hausses ; son indicateur de l'inflation de fond monte, au plus haut depuis plus de 3 ans. Le dollar se trouve près de 160 yens, et le gouvernement japonais pourrait acheter des yens pour le soutenir. Ces forces combinées devraient faire monter le yen. Nous aurions tort si la banque centrale américaine relevait ses taux en janvier comme prévu, si l'écart entre les taux américains et japonais se creusait, ou si le dollar dépassait 162 yens et s'y maintenait."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il cambio dollaro-yen il 19 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026, cioè un dollaro varrà meno yen.",
+     "why": "Alla chiusura del 22 dicembre 2026 un dollaro valeva tra 160 e 161 yen. La settimana scorsa la Banca del Giappone ha alzato i tassi ai massimi da 31 anni e ha fatto capire che potrebbe alzarli ancora; il suo indicatore dell'inflazione di fondo è salito al livello più alto da oltre 3 anni. Con il dollaro intorno ai 160 yen, il governo giapponese potrebbe comprare yen per sostenerlo. Insieme, queste spinte tendono a far salire lo yen. Ci sbagliamo se a gennaio la banca centrale americana alza i tassi come previsto, se la distanza tra i tassi americani e quelli giapponesi si allarga, o se il dollaro sale oltre i 162 yen e ci resta."
+    },
+    "ja": {
+     "statement": "ドル円相場は、2027年2月19日の終値が2026年12月22日の終値（約160〜161円）を下回り、円高・ドル安になると私たちは予想しています。",
+     "why": "2026年12月22日終値時点のドル円相場は約160〜161円です。日銀は先週利上げし、金利は31年ぶりの高水準に上がりました。日銀はさらなる利上げを示唆しています。日銀が示す基調的なインフレの指標は、3年あまりぶりの高さに上がりました。ドルは160円近辺の水準にあります。日本政府が円を買って支える為替介入の可能性があり、円高につながり得ます。この両方の力が合わさり、円を押し上げます。予想が外れるリスクとして、米国の中央銀行（FRB）が見込み通り1月に利上げし、米金利が上がることが挙げられます。日米の金利差が広がることもリスクです。さらに、ドルが162円を超えて上がり、その水準にとどまることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de dollar tegenover de Japanse yen op 19 februari 2027 lager staat dan bij het slot van 22 december 2026.",
+     "why": "Bij het slot van 22 december 2026 kostte een dollar zo'n 160 tot 161 yen. De Japanse centrale bank verhoogde vorige week de rente naar het hoogste niveau in 31 jaar. Ze liet weten dat er meer renteverhogingen kunnen volgen. Haar graadmeter voor de onderliggende inflatie loopt op en staat op het hoogste punt in meer dan 3 jaar. De dollar staat rond 160 yen. De Japanse overheid kan yen gaan kopen om de munt te steunen, wat de yen zou opstuwen. Beide krachten samen maken de yen sterker. Een risico: de Amerikaanse centrale bank verhoogt in januari de rente, zoals verwacht. Een ander risico: het verschil tussen de Amerikaanse en de Japanse rente neemt toe. Wij hebben het mis als de dollar boven 162 yen uitkomt en daar blijft."
+    },
+    "uk": {
+     "statement": "Наше припущення: 19 лютого 2027 року долар коштуватиме менше єн, ніж на закритті 22 грудня 2026 року.",
+     "why": "На закритті 22 грудня 2026 року долар коштував приблизно 160–161 єну. Минулого тижня Банк Японії підняв ставку до найвищого рівня за 31 рік. Банк Японії натякає на подальші підвищення. Показник базової інфляції, який рахує Банк Японії, піднявся до найвищого рівня більш ніж за 3 роки. Долар тримається біля 160 єн. Уряд Японії може почати купувати єну, щоб її підтримати, і це зміцнило б її. Разом ці чинники підштовхують єну вгору. Ризик: очікуване в січні підвищення ставки ФРС підніме долар. Ризик: розрив між ставками в США та Японії зростає. Ми помилимося, якщо долар підніметься вище 162 єн і там закріпиться."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月19日，美元兑日元汇率会低于2026年十二月22日的收盘水平，日元会走强。",
+     "why": "2026年十二月22日收盘时，一美元约可兑160到161日元。上周日本央行加息，利率达到31年来的最高，还表示可能继续加息；它衡量基本通胀的指标也创下3年多来的最高。美元处在160日元附近，日本政府可能入市买入日元来支撑汇率。上述力量叠加，会让日元升值。风险：市场预计美联储一月份加息，美国利率上升。风险：美日利率差距拉大。风险：美元升破162日元并一直停在上方。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "2580b54c327e0631446794db9511e390066d7eeba61deda32cc2041ca14abd18",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass ein Dollar am 19. Februar 2027 weniger Yen kostet als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Zum Handelsschluss am 22. Dezember 2026 kostete ein Dollar etwa 160 bis 161 Yen. Die Bank of Japan hat ihren Leitzins vergangene Woche auf den höchsten Stand seit 31 Jahren angehoben und weitere Zinserhöhungen in Aussicht gestellt. Ihr Maß für die zugrunde liegende Inflation ist auf den höchsten Stand seit mehr als 3 Jahren gestiegen. Bei einem Dollar nahe 160 Yen könnte die japanische Regierung Yen kaufen, um ihn zu stützen. Zusammen dürften diese Kräfte den Yen stärken. Wir liegen falsch, wenn die US-Notenbank im Januar wie erwartet die Zinsen anhebt und der Zinsabstand zwischen den USA und Japan wächst oder wenn der Dollar über 162 Yen steigt und dort bleibt."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on February 19, 2027 than at the December 22, 2026 close, when it bought about 160 to 161 yen.",
+     "why": "The Bank of Japan raised rates to a 31-year high last week and said more rises will follow. Its gauge of underlying inflation is now the highest in more than three years. With the dollar near 160 yen, traders are watching for Japan's government to buy yen to support it. Both forces point to a stronger yen. We would be wrong if the US central bank's expected January rate rise widens the gap between US and Japanese rates enough to push the dollar above 162 yen and keep it there."
+    },
+    "es": {
+     "statement": "Esperamos que el dólar valga menos yenes al cierre del 19 de febrero de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Al cierre del 22 de diciembre de 2026, un dólar se cambiaba por unos 160 o 161 yenes. La semana pasada el Banco de Japón subió los tipos de interés hasta su nivel más alto en 31 años y dejó entrever nuevas subidas; además, su indicador de la inflación de fondo está en el nivel más alto en más de 3 años. Con el dólar cerca de los 160 yenes, el Gobierno japonés podría comprar yenes para sostener su moneda. Ambas fuerzas juntas deberían empujar el yen al alza. Nos equivocaremos si la Reserva Federal sube los tipos en enero, como se espera, si se amplía la diferencia entre los tipos de EE. UU. y los de Japón, o si el dólar supera los 162 yenes y se mantiene por encima."
+    },
+    "fr": {
+     "statement": "Nous pensons que le dollar vaudra moins de yens le 19 février 2027 qu'à la clôture du 22 décembre 2026, autour de 160 à 161 yens.",
+     "why": "À la clôture du 22 décembre 2026, un dollar s'échangeait contre environ 160 à 161 yens. La semaine dernière, la Banque du Japon a relevé son taux, au plus haut depuis 31 ans, et laisse entendre de nouvelles hausses ; son indicateur de l'inflation de fond monte, au plus haut depuis plus de 3 ans. Le dollar se trouve près de 160 yens, et le gouvernement japonais pourrait acheter des yens pour le soutenir. Ces forces combinées devraient faire monter le yen. Nous aurions tort si la banque centrale américaine relevait ses taux en janvier comme prévu, si l'écart entre les taux américains et japonais se creusait, ou si le dollar dépassait 162 yens et s'y maintenait."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il cambio dollaro-yen il 19 febbraio 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026, cioè un dollaro varrà meno yen.",
+     "why": "Alla chiusura del 22 dicembre 2026 un dollaro valeva tra 160 e 161 yen. La settimana scorsa la Banca del Giappone ha alzato i tassi ai massimi da 31 anni e ha fatto capire che potrebbe alzarli ancora; il suo indicatore dell'inflazione di fondo è salito al livello più alto da oltre 3 anni. Con il dollaro intorno ai 160 yen, il governo giapponese potrebbe comprare yen per sostenerlo. Insieme, queste spinte tendono a far salire lo yen. Ci sbagliamo se a gennaio la banca centrale americana alza i tassi come previsto, se la distanza tra i tassi americani e quelli giapponesi si allarga, o se il dollaro sale oltre i 162 yen e ci resta."
+    },
+    "ja": {
+     "statement": "ドル円相場は、2027年2月19日の終値が2026年12月22日の終値（約160〜161円）を下回り、円高・ドル安になると私たちは予想しています。",
+     "why": "2026年12月22日終値時点のドル円相場は約160〜161円です。日銀は先週利上げし、金利は31年ぶりの高水準に上がりました。日銀はさらなる利上げを示唆しています。日銀が示す基調的なインフレの指標は、3年あまりぶりの高さに上がりました。ドルは160円近辺の水準にあります。日本政府が円を買って支える為替介入の可能性があり、円高につながり得ます。この両方の力が合わさり、円を押し上げます。予想が外れるリスクとして、米国の中央銀行（FRB）が見込み通り1月に利上げし、米金利が上がることが挙げられます。日米の金利差が広がることもリスクです。さらに、ドルが162円を超えて上がり、その水準にとどまることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de dollar tegenover de Japanse yen op 19 februari 2027 lager staat dan bij het slot van 22 december 2026.",
+     "why": "Bij het slot van 22 december 2026 kostte een dollar ongeveer 160 tot 161 yen. Vorige week verhoogde de Japanse centrale bank de rente naar het hoogste niveau in 31 jaar. De bank gaf aan dat de rente verder omhoog kan. Haar graadmeter voor de onderliggende inflatie staat op het hoogste punt in meer dan 3 jaar en stijgt. De dollar staat rond 160 yen. Mogelijk koopt de Japanse overheid yen om de munt te steunen, wat de yen omhoog zou duwen. Samen maken beide krachten de yen sterker. Een risico: de verwachte renteverhoging van de Amerikaanse centrale bank in januari. Een ander risico: het renteverschil tussen de VS en Japan wordt groter. Wij hebben het mis als de dollar boven 162 yen stijgt en daar blijft."
+    },
+    "uk": {
+     "statement": "Наше припущення: 19 лютого 2027 року долар коштуватиме менше єн, ніж на закритті 22 грудня 2026 року.",
+     "why": "На закритті 22 грудня 2026 року долар коштував приблизно 160–161 єну. Минулого тижня Банк Японії підняв ставку до найвищого рівня за 31 рік. Банк Японії натякає на подальші підвищення. Показник базової інфляції, який рахує Банк Японії, піднявся до найвищого рівня більш ніж за 3 роки. Долар тримається біля 160 єн. Уряд Японії може почати купувати єну, щоб її підтримати, і це зміцнило б її. Разом ці чинники підштовхують єну вгору. Ризик: очікуване в січні підвищення ставки ФРС підніме долар. Ризик: розрив між ставками в США та Японії зростає. Ми помилимося, якщо долар підніметься вище 162 єн і там закріпиться."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年二月19日，美元兑日元汇率会比2026年十二月22日收盘时更低，也就是日元会更值钱。",
+     "why": "2026年十二月22日收盘时，一美元约可兑160到161日元。日本央行上周加息，利率升到31年来的最高点，并暗示还会继续加息；它衡量基本通胀的指标也升到3年多来的最高。美元在160日元附近徘徊，日本政府可能出手买入日元来托住汇率。这些力量合在一起，会推高日元。风险：市场预期美联储一月份加息，美国利率走高。风险：美日利差扩大。风险：美元升破162日元并站稳。"
+    }
+   }
+  }
+ },
+ "UST10Y / ZN|down|2027-03-05|news": {
+  "ledger": {
+   "en_hash": "0c1b8e7110bf312c779865fbc7575537a0a2528611ca5d4dbfe9192a97351c09",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Zinsen, die der US-Staat für 10-jährige Anleihen zahlt, am 5. März 2027 niedriger sind als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Zum Handelsschluss am 22. Dezember 2026 lagen sie bei rund 5,01 von 100 pro Jahr. Die Märkte rechnen damit, dass die US-Notenbank im Januar die Zinsen anhebt. Den neuen Druck durch diesen Schritt schätzen wir allerdings als gering ein. Das Verbrauchervertrauen in den USA ist im Dezember gesunken und hat die meisten Gewinne seit der Wahl wieder zunichtegemacht. Die Stimmung der Bauunternehmen ist auf den tiefsten Stand seit 15 Jahren gefallen. Die Wirtschaft zeigt Anzeichen einer Abschwächung. Anleger kaufen verstärkt Staatsanleihen. Das lässt die Zinsen auf Anleihen sinken. Wir liegen falsch, wenn der Inflationsbericht am Mittwoch und die Januarzahlen hoch ausfallen oder wenn die US-Notenbank mehrere weitere Zinserhöhungen signalisiert."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 10 years will be lower on March 5, 2027 than at the December 22, 2026 close, near 5.01 in 100 a year.",
+     "why": "Markets already expect a January rate rise by the US central bank, so it adds little new pressure. US consumer confidence fell in December and wiped out most of its post-election gains, and builder confidence is at a 15-year low. Signs of a slowing economy tend to bring buyers into government bonds, which pushes their interest rates down. We would be wrong if Wednesday's inflation report and January's figures run hot and the Fed signals several more rate rises."
+    },
+    "es": {
+     "statement": "Esperamos que el interés que paga el Gobierno de EE. UU. por endeudarse a 10 años sea más bajo al cierre del 5 de marzo de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Al cierre del 22 de diciembre de 2026, ese interés rondaba el 5,01 por cada 100 al año. Los mercados esperan que la Reserva Federal suba los tipos en enero, aunque esa subida añadiría poca presión nueva. La confianza de los consumidores de EE. UU. cayó en diciembre y borró la mayor parte de lo ganado tras las elecciones, y la confianza de los constructores está en su nivel más bajo en 15 años. Son señales de que la economía se frena, lo que anima a comprar deuda pública y hace bajar su interés. Nos equivocaremos si el informe de inflación del miércoles y los datos de enero salen altos, o si la Reserva Federal da a entender que vendrán varias subidas más."
+    },
+    "fr": {
+     "statement": "Nous pensons que le taux auquel l'État américain emprunte à 10 ans sera plus bas le 5 mars 2027 qu'à la clôture du 22 décembre 2026, près de 5,01 sur 100 par an.",
+     "why": "À la clôture du 22 décembre 2026, le taux à 10 ans était proche de 5,01 sur 100 par an. Les marchés s'attendent de plus en plus à une hausse des taux de la banque centrale américaine en janvier, mais elle n'ajouterait que peu de pression. La confiance des consommateurs américains a reculé en décembre, effaçant l'essentiel des gains d'après l'élection, et celle des constructeurs est tombée au plus bas depuis 15 ans. Ce sont des signes de ralentissement de l'économie. Les achats d'obligations d'État augmentent, ce qui fait baisser leurs taux. Nous aurions tort si le rapport sur l'inflation de mercredi et les chiffres de janvier montraient une inflation qui s'accélère, ou si la Fed laissait entrevoir plusieurs autres hausses de taux."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il tasso che il governo americano paga per prendere in prestito denaro a 10 anni il 5 marzo 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Alla chiusura del 22 dicembre 2026 questo tasso era vicino a 5,01 su 100 all'anno. I mercati si aspettano sempre di più un aumento dei tassi della banca centrale americana a gennaio, ma secondo noi aggiungerà poca pressione nuova. A dicembre la fiducia dei consumatori americani è scesa, cancellando gran parte dei guadagni arrivati dopo le elezioni, e quella dei costruttori è al minimo da 15 anni: sono segnali di un'economia che rallenta. Gli acquisti di titoli di Stato aumentano, e questo fa scendere i loro tassi. Ci sbagliamo se il dato sull'inflazione di mercoledì e quelli di gennaio escono più alti del previsto, o se la Fed lascia intendere diversi altri aumenti dei tassi."
+    },
+    "ja": {
+     "statement": "米10年物国債の利回りは、2027年3月5日の終値が2026年12月22日の終値（年5.01%近辺）を下回ると私たちは予想しています。",
+     "why": "2026年12月22日終値時点の米10年物国債の利回りは年5.01%近辺で、100ドルを借りると年に約5.01ドルの利息がかかる水準です。市場は1月の米利上げを見込んでおり、利回りを押し上げています。ただし、その利上げが新たに加える圧力は小さいとみられます。12月の米消費者信頼感は低下し、大統領選後の上昇分の大半を失いました。住宅建設業者の景況感は15年ぶりの低水準に落ち込んでいます。景気が鈍化する兆しが出ています。国債を買う動きが増えています。その結果、国債の利回りは下がります。予想が外れるリスクとして、水曜日に発表されるインフレ統計や1月の数値が上振れし、利回りが上がることが挙げられます。また、FRBが今後も複数回の利上げを示唆し、利回りが上がることもリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 10 jaar te lenen op 5 maart 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Bij het slot van 22 december 2026 lag die rente rond 5,01 op de 100 per jaar. De markten rekenen op een renteverhoging door de Amerikaanse centrale bank in januari. Die verhoging zorgt volgens ons nauwelijks voor extra druk. Het consumentenvertrouwen in de VS daalde in december en wiste het grootste deel van de winst na de verkiezingen uit. Het vertrouwen van huizenbouwers zakte naar het laagste punt in 15 jaar. Er zijn tekenen dat de economie afkoelt. Er worden meer staatsobligaties gekocht. Dat duwt de rente op obligaties omlaag. Een risico: het inflatierapport van woensdag en de cijfers van januari vallen hoog uit. Een ander risico: de Amerikaanse centrale bank laat weten dat er nog meer renteverhogingen komen."
+    },
+    "uk": {
+     "statement": "Наше припущення: 5 березня 2027 року ставка, під яку уряд США позичає гроші на 10 років, буде нижчою, ніж на закритті 22 грудня 2026 року.",
+     "why": "На закритті 22 грудня 2026 року ця ставка становила близько 5,01 зі 100 на рік. Ринки чекають, що в січні ФРС підвищить ставку. Але нового тиску це підвищення, за оцінками, додасть небагато. Довіра споживачів у США в грудні впала й стерла більшу частину зростання після виборів. Довіра забудовників опустилася до найнижчого рівня за 15 років. Економіка дедалі помітніше сповільнюється. Інвестори активніше купують державні облігації. Це тягне ставки за облігаціями вниз. Ризик: інфляційний звіт у середу та січневі дані можуть виявитися гарячими й підштовхнути ставки вгору. Ризик: ФРС може дати сигнал про ще кілька підвищень ставки."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年三月5日，美国10年期国债利率会比2026年十二月22日收盘时更低。",
+     "why": "2026年十二月22日收盘时，美国10年期国债利率约为每年5.01%（每借100美元每年约付5.01美元利息）。市场预计美联储一月份加息，但这次加息带来的新压力不大。十二月美国消费者信心下滑，大选后的升幅几乎全部抹去。建筑商信心跌到15年来的最低。经济出现放缓迹象，这会拉低利率。资金在买入国债，这会压低债券利率。风险：明天公布的通胀报告和一月份的数据偏热。风险：美联储暗示还会多次加息。"
+    }
+   }
+  }
+ },
+ "UST10Y / ZN|down|2027-04-15|grounded": {
+  "ledger": {
+   "en_hash": "540d25eb6022f984b5ec550596b418a4bcd47b1bccb5c3d605079fcda371d078",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Zinsen, die der US-Staat für 10-jährige Anleihen zahlt, am 15. April 2027 niedriger sind als zum Handelsschluss am 22. Dezember 2026.",
+     "why": "Zum Handelsschluss am 22. Dezember 2026 zahlte der US-Staat für 10-jährige Anleihen mehr als 5 Dollar pro Jahr je 100 Dollar. In der Vergangenheit ist dieser Zins über ein Jahr in 49 von 100 Fällen gestiegen und etwa in der Hälfte der Fälle gefallen. Er liegt nahe seinem höchsten Stand seit 2007. Am 22. Dezember fiel das Verbrauchervertrauen um 10,2 Punkte, weil sich die Menschen um ihre Arbeitsplätze sorgen. Weniger Neueinstellungen bremsen die Wirtschaft, was die langfristigen Kreditkosten senken dürfte. Fallen die Aktienkurse, fließt Geld in sichere Staatsanleihen. Wir liegen falsch, wenn sich die Inflation wegen des Ölpreises beschleunigt."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 10 years will be lower on April 15, 2027 than at the close on December 22, 2026, when it was above 5 dollars a year per 100 dollars.",
+     "why": "This rate rises over a year 49 in 100 times, so it falls about half the time. It is near its highest level since 2007. On December 22, consumer confidence fell 10.2 points because of worry about jobs. Weaker hiring usually slows the economy, which pulls long-term borrowing costs down. A fall in stocks would also send money into safe government bonds. We are wrong if the rate is higher on April 15 than on December 22, for example if inflation keeps speeding up because of oil."
+    },
+    "es": {
+     "statement": "Esperamos que el interés que paga el Gobierno de EE. UU. por endeudarse a 10 años sea más bajo al cierre del 15 de abril de 2027 que al cierre del 22 de diciembre de 2026.",
+     "why": "Al cierre del 22 de diciembre de 2026, el Gobierno de EE. UU. pagaba más de 5 dólares al año por cada 100 que pedía prestados a 10 años. Este interés sube a lo largo de un año 49 de cada 100 veces y baja aproximadamente la mitad de las veces. Ahora está cerca de su nivel más alto desde 2007. El 22 de diciembre de 2026 la confianza de los consumidores cayó 10,2 puntos por la preocupación por el empleo. Una contratación más débil frena la economía, lo que debería abaratar el coste de endeudarse a largo plazo. Si la bolsa cae, entrará dinero en la deuda pública, considerada segura. Nos equivocaremos si el petróleo acelera la inflación."
+    },
+    "fr": {
+     "statement": "Nous pensons que le taux auquel l'État américain emprunte à 10 ans sera plus bas le 15 avril 2027 qu'à la clôture du 22 décembre 2026.",
+     "why": "À la clôture du 22 décembre 2026, le taux à 10 ans dépassait 5 dollars par an pour 100 dollars empruntés. Sur un an, il monte 49 fois sur 100 et baisse environ la moitié du temps. Il grimpe, près de son plus haut depuis 2007. Le 22 décembre, la confiance des consommateurs a chuté de 10,2 points, sur fond d'inquiétudes pour l'emploi. Le ralentissement des embauches freine l'économie, ce qui devrait faire baisser les coûts d'emprunt à long terme. Les actions reculent et l'argent afflue vers les obligations d'État, jugées sûres. Nous aurions tort si le pétrole faisait accélérer l'inflation."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il tasso che il governo americano paga per prendere in prestito denaro a 10 anni il 15 aprile 2027 sarà più basso rispetto alla chiusura del 22 dicembre 2026.",
+     "why": "Alla chiusura del 22 dicembre 2026 questo tasso era sopra 5 dollari l'anno ogni 100 presi in prestito. In passato è salito nell'arco di un anno 49 volte su 100, e quindi è sceso più o meno la metà delle volte. Oggi è salito vicino al livello più alto dal 2007. Il 22 dicembre la fiducia dei consumatori è calata di 10,2 punti per i timori sul lavoro: meno assunzioni rallentano l'economia, e questo tende a far scendere il costo dei prestiti a lungo termine. Un calo della Borsa porterebbe più denaro verso i titoli di Stato, considerati sicuri. Ci sbagliamo se il petrolio fa accelerare l'inflazione."
+    },
+    "ja": {
+     "statement": "米10年物国債の利回りは、2027年4月15日の終値が2026年12月22日の終値（100ドルにつき年5ドル超）を下回ると私たちは予想しています。",
+     "why": "2026年12月22日終値時点の米10年物国債の利回りは、100ドルにつき年5ドルを超える水準です。この利回りが年単位で上昇した割合は100回中49回です。低下した割合もおよそ半分です。利回りは2007年以来の高水準近くまで上がっています。12月22日の消費者信頼感指数は、雇用への不安から10.2ポイント低下しました。雇用の鈍化が景気を減速させます。その結果、長期金利は下がります。株価が下落します。安全な国債へ資金が流れ込みます。予想が外れるリスクとして、原油高でインフレが加速することが挙げられます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 10 jaar te lenen op 15 april 2027 lager ligt dan bij het slot van 22 december 2026.",
+     "why": "Bij het slot van 22 december 2026 lag deze rente boven 5 dollar per jaar per 100 dollar. Historisch stijgt deze rente over een jaar in 49 op de 100 gevallen. Ongeveer de helft van de tijd daalt hij. De rente staat dicht bij het hoogste niveau sinds 2007. Het consumentenvertrouwen daalde op 22 december 2026 met 10,2 punten, door zorgen over banen. Minder nieuwe banen remmen de economie af. Dat duwt de rente op langlopende leningen omlaag. Als aandelen dalen, stroomt er meer geld naar veilige staatsobligaties. Een risico: de inflatie loopt op door de olieprijs."
+    },
+    "uk": {
+     "statement": "Наше припущення: 15 квітня 2027 року ставка, під яку уряд США позичає гроші на 10 років, буде нижчою, ніж на закритті 22 грудня 2026 року.",
+     "why": "На закритті 22 грудня 2026 року ця ставка перевищувала 5 доларів на рік на кожні 100 доларів. За рік вона зростає в 49 зі 100 випадків. А знижується приблизно в половині випадків. Її рівень близький до найвищого з 2007 року. 22 грудня довіра споживачів упала на 10,2 пункту через тривоги за роботу. Слабший найм гальмує економіку. Це тягне довгострокові ставки вниз. Акції падають. Гроші йдуть у надійні державні облігації. Ризик: інфляція може прискоритися через нафту."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年四月15日，美国10年期国债利率会比2026年十二月22日收盘时更低。",
+     "why": "2026年十二月22日收盘时，美国10年期国债利率高于每年5%，即每借100美元每年要付超过5美元利息。过去，这个利率在一年里上升的情况占49%（每100次中有49次），下降的情况大约占一半。目前利率接近2007年以来的最高水平。十二月22日公布的消费者信心指数因人们担心就业而下跌10.2点。招聘放缓会拖慢经济，压低长期借款成本。股市下跌时，资金会流入安全的国债。风险：油价推高通胀，令通胀加速。"
+    }
+   }
+  }
+ }
+}
