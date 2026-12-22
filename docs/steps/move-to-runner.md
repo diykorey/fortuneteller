@@ -266,8 +266,9 @@ the laptop was asleep, so the half of the bar that checks the laptop could not b
 evening does not count either way.
 
 *Added 2026-12-22, the evening of 2026-12-21:* the runner's run 50925637960 started 18:30 New York
-and ended 19:19 (`gh run view 50925637960`), with no Nasdaq retry in its log. It had no calls to
-score and no guess to grade: the five lines it changed in `our-guesses.csv` gain only the day they
+and ended 19:19 (`gh run view 50925637960`), with no Nasdaq retry in its log (`gh run view
+50925637960 --log | grep -c 'retrying Nasdaq'` prints 0). It had no calls to score (*with nothing to
+score*, `gh pr view 760`) and no guess to grade: the five lines it changed in `our-guesses.csv` gain only the day they
 reached the front page (`git show b944232 -m --first-parent -- docs/predicts/our-guesses.csv`). It
 opened `scoreboard-2026-12-21` (`gh pr view
 760`: merged 00:19:08 UTC, 19:19 New York). The site builds (`gh api
@@ -280,5 +281,7 @@ The laptop was awake. It published the front pull request (`gh pr view 758`: mer
 grades are the laptop's* (`data/logs/score-2026-12-21.log`, kept on the laptop).
 
 **In plain words:** every part of the bar holds, so the evening passes, the first of three, and the
-page was out 41 minutes before the limit. Nothing was waiting for a grade, so the runner's grading
-is still not tested by an evening that counts.
+page was merged 41 minutes before the 20:00 limit. Nothing was waiting for a grade, so the runner's grading
+is still not tested by an evening that counts. The count of three rests on the amendment of
+2026-12-19, written after 2026-12-18 was read: by the bar as it stood before, 12-18 was a second
+miss, for want of the laptop's front pull request, and owed a decisions entry.
