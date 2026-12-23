@@ -718,6 +718,31 @@ reason does to the market, and the price a guess names.
   and a next try has its own amendment. The other days with a `langs/` file, 2026-11-22 to
   2026-12-20, are judged next, in an amendment that says which are written again.
 
+*The first try, 2026-12-23, and a second amendment before the second:* bars 1, 2 and 4 met, bar 3
+missed, so nothing was replaced.
+
+| Day | Texts read, published / new | Changed end | Reversed point | Held back | Calls, minutes |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | 727 / 626 | 14 / **0** | 6 / **0** | **17**, bar 5: missed | 34, 27.1 |
+| 2026-12-22 | 220 / 216 | 5 / **0** | 4 / **0** | **7**, bar 5: missed | 36, 11.8 |
+
+Commands as above; bar 5 (the five guesses) is not judged, as nothing was replaced.
+- **Why:** (a) of 2026-12-21's 17, 14 failed in English on numbers "not on the sheet": the
+  extractor now writes a point's numbers in its `fact`, and the sheet's numbers were read from the
+  notes alone. (b) Most of the rest failed on `way`: a risk's `way` has two honest readings
+  (attacks go up, shipments go down), and the form failed one of them although both named the
+  same effect on the market.
+- **The change:** the sheet's numbers are read from the notes and the facts; a `way` opposite to the sheet's
+  fails only where the reader and the sheet do not both name the same `effect`, `up` or `down`. A point
+  read as `missing` still fails. Two tests more plant each.
+- **What the change gives up:** a text that turns a fact round and keeps its effect ("rates fell,
+  which pushes gold down") now passes part 2; the judge's *reversed point* names it.
+- **The second try:** the same commands, bars and *After* on 2026-12-21 and 2026-12-22, and on
+  2026-12-20, whose texts were not read while making the change. The published files are not judged
+  again for the first two; for 2026-12-20 both are. Bar 5 is judged on the second try's file.
+- **Expected outcome:** bars 1, 2 and 4 pass on all three days. Bar 3 passes on 2026-12-20 and
+  2026-12-22 and may miss on 2026-12-21, which has 90 guesses. A miss is a miss.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.

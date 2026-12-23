@@ -6996,13 +6996,15 @@ def guess_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[st
     ways = [str(p["way"]) for p in sheet["points"]]
     seen = [str(w).strip().lower() for w in form.get("points") or []]
     turned = {("up", "down"), ("down", "up")}
-    if len(seen) != len(ways) or any(
-        g == "missing" or (g, w) in turned for g, w in zip(seen, ways)
-    ):
-        bad.append(f"points {seen} not {ways}")
-    # Step 96's amendment of 2026-12-23: what each point does to the market, and the end level.
+    # Step 96's amendments of 2026-12-23: what each point does to the market, and the end level. A
+    # point whose effect both name alike passes whatever its way: a risk's way is read both ways.
     effects = [str(p.get("effect", "none")) for p in sheet["points"]]
     read = [str(w).strip().lower() for w in form.get("effects") or []]
+    agreed = [r == e != "none" for r, e in zip(read, effects)] + [False] * len(ways)
+    if len(seen) != len(ways) or any(
+        g == "missing" or ((g, w) in turned and not same) for g, w, same in zip(seen, ways, agreed)
+    ):
+        bad.append(f"points {seen} not {ways}")
     if len(read) != len(effects) or any(pair in turned for pair in zip(read, effects)):
         bad.append(f"effects {read} not {effects}")
     if lang != "en" and guess_level(form) != sheet.get("level", "none"):
@@ -7150,8 +7152,8 @@ def languages_day(
                     for p in (pts if isinstance(pts, list) else [])
                     if isinstance(p, dict)
                 ]
-                # The sheet's numbers: the statement's (its dates, its close) and the notes'.
-                notes = " ".join(p["note"] for p in sheets[i]["points"])
+                # The sheet's numbers: the statement's (its dates, its close) and the points'.
+                notes = " ".join(f"{p['note']} {p['fact']}" for p in sheets[i]["points"])
                 said = guess_numbers(sheets[i]["english"]["statement"], "en")
                 sheets[i]["numbers"] = sorted(set(said) | set(guess_numbers(notes, "en")))
             forms = call(f"read en {attempt + 1}", read("en", failing, en_texts))

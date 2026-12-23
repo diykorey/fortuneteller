@@ -1165,6 +1165,42 @@ def test_part_2_fails_a_risk_turned_the_other_way_and_a_lost_end_level(
     assert bad == ([fault] if fault else [])
 
 
+@pytest.mark.parametrize(
+    ("effect", "way", "passes"),
+    [("up", "up", True), ("up", "missing", False), ("none", "up", False), ("none", "down", True)],
+)
+def test_a_way_read_the_other_way_passes_only_where_the_effect_is_agreed(
+    effect: str, way: str, passes: bool
+) -> None:
+    # given a sheet whose risk of cut shipments goes down and pushes oil up
+    sheet = OIL | {"points": [{"note": "attacks and shipments", "way": "down", "effect": "up"}]}
+    form = OIL | {"language": "German", "points": [way], "effects": [effect]}
+
+    # when a reader takes the attacks, not the shipments, as what goes up
+    bad = cli.guess_form_bad(form, sheet, "de")
+
+    # then it passes while the effect on the market is the sheet's, and never on a lost point
+    assert (bad == []) is passes, bad
+
+
+def test_the_sheets_numbers_are_its_points_facts_too() -> None:
+    # given an extractor that leaves Bitcoin's numbers out of its notes and in its facts
+    def run(prompt: str) -> str:
+        if prompt.startswith("Below are texts"):
+            facts = ["It fell 5.5 in 100.", "Rates rose 2 times."]
+            points = [
+                {"note": "a move", "way": p["way"], "fact": f} for p, f in zip(POINTS["BTC"], facts)
+            ]
+            return json.dumps({"0": points, "1": POINTS["ITB"]})
+        return _stub(prompt, [])
+
+    # when the day's languages are run
+    done = cli.languages_day(GUESS_ROWS, [], "2026-12-10", run=run)
+
+    # then the English passes and French is written
+    assert "fr" in done.record["BTC|down|2027-02-12|news"]["ledger"]["texts"]
+
+
 def test_an_english_ordinal_may_be_on_the_sheet_or_not() -> None:
     # given an English that says "a fourth straight day"
     text = {"statement": "It will be higher.", "why": "It rose for a fourth straight day."}
