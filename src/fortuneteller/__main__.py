@@ -6717,6 +6717,8 @@ EN_NUMBER_WORDS = {
     "million": 1e6,
     "billion": 1e9,
 }
+# An English ordinal's number may be on the sheet ("a fourth straight day", noted as 4) or not.
+EN_ORDINALS = ("third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth")
 
 
 def guess_key(r: Mapping[str, str]) -> str:
@@ -6839,7 +6841,13 @@ def guess_part1(pair: Mapping[str, str], numbers: Sequence[float], lang: str) ->
     if got != list(numbers):
         extra = [n for n in got if n not in numbers]
         lost = [n for n in numbers if n not in got]
-        bad.append(f"numbers: {extra} not on the sheet, {lost} missing")
+        if lang == "en":
+            ordinals = [
+                n for n, w in enumerate(EN_ORDINALS, 3) if re.search(rf"\b{w}\b", text, re.I)
+            ]
+            lost = [n for n in lost if n not in ordinals]
+        if extra or lost:
+            bad.append(f"numbers: {extra} not on the sheet, {lost} missing")
     if lang != "en":
         scale = "|".join(SCALES.get(lang, {}))
         plain = re.sub(rf"\d[\d.,\u00a0\u202f\u2009 ]*\s*(?:{scale})", " ", text) if scale else text
@@ -6867,9 +6875,15 @@ reasoning, in English. For each id, list the points the text makes, in order, ea
 note in plain English that names what the point is about and keeps every number the text gives,
 in digits (write a number the text spells as a word, such as "two", in digits; leave "one" and
 "a" as words), but does not say which way it goes, and its "way": "up" if the point says
-something is or goes higher, "down" if lower, else "none". The statement's own claim (the market
-higher or lower on its end date than at a close) is not a point. Answer with one JSON object and
-nothing else: {{"id": [{{"note": "...", "way": "..."}}, ...], ...}}.
+something is or goes higher, "down" if lower, else "none". Give each point two more fields:
+"fact", the whole of what the text says in it, in one plain English sentence with who does what,
+every number, whether a rate or a price is above, below or near a level, and, for a risk, that it
+would prove the guess wrong; and "effect", the way the text says or clearly means the point pushes
+the price of the guessed market itself, "up", "down", or "none" where it means neither (for a guess
+that oil falls, "we are wrong if attacks cut shipments" pushes oil "up"). The statement's own claim
+(the market higher or lower on its end date than at a close) is not a point. Answer with one JSON
+object and nothing else: {{"id": [{{"note": "...", "way": "...", "fact": "...", "effect": "..."}},
+...], ...}}.
 
 {texts}
 """
@@ -6879,9 +6893,12 @@ with no financial education, as a native {name} writer would, in {name}'s usual 
 markets' usual names, never sentence by sentence from English. Each guess below is a fact sheet:
 the market, the guess's direction, the day whose close it compares with ("from") and its end day
 ("last"), its label (the makers' own guess, not a tested forecast; write it as their guess, "we
-expect", "we are wrong if"), and its points in order, each a note with its way. For each id write
-two texts: "statement", one sentence saying the market will be higher or lower at its end day than
-at the close of its from day; "why", the points in order, each saying its way. Use every number in
+expect", "we are wrong if"), its "claim", what the guess says will happen, and its points in order,
+each a note with its way, its "fact", all the point says, and its "effect", the way it pushes the
+guessed market's price. For each id write two texts: "statement", one sentence saying what the claim
+says, with every price in it and what that price is (a level the market will end below or above, the
+close, or where it traded); "why", the points in order, each saying its fact, so that a reader sees
+which way it pushes the market wherever its effect is not "none". Use every number in
 "numbers" (they are in the notes and the statement's dates and close), in digits, with the same
 value (a scale word such as million or billion may follow its digits); write no other number, and
 never spell a number as a word ("one" and "a" may be words).
@@ -6901,8 +6918,9 @@ GUESS_REWRITE = """You wrote the {name} texts below for a page of market guesses
 sheets, and a check failed each for the reason given. Write each again in {name} from its sheet,
 following the same rules: native {name} phrasing; every number in "numbers" in digits with the
 same value, no other number, no number spelled as a word ("one" and "a" may be words); each date's
-day and year in digits; nothing the points do not say; the confidence in "hedge" stated where it
-is not "none", and none where it is; no link. Answer with one
+day and year in digits; the statement saying the claim with every price in it and what that price
+is; each point saying its "fact" and pushing the market the way of its "effect"; nothing the points
+do not say; the confidence in "hedge" stated where it is not "none", and none where it is; no link. Answer with one
 JSON object and nothing else: {{"id": {{"statement": "...", "why": "..."}}, ...}}.
 
 The markets, by code:
@@ -6919,10 +6937,15 @@ with, and "last", its end day, each as YYYY-MM-DD; "label", "our guess" if it is
 guess, "tested forecast" if it presents a pattern tested on past data; "hedge", the confidence it
 states ("low", "medium", "high") or "none"; "language", the language it is written in, in
 English; "points", for each note in order, "up", "down" or "none" as the text says it, or
-"missing" if the text does not make it; "extra", true if the text claims anything not among the
+"missing" if the text does not make it; "effects", for each note in order, the way the text says or
+clearly means the point pushes the price of the guessed market itself, "up", "down", or "none" where
+it means neither; "level", the price or index level the statement says the market will end below or
+above, as a plain number, or "none" where it only compares with the close of a day (a close it gives
+the price of is still "none"); "extra", true if the text claims anything not among the
 notes and the statement, else false. Answer with one JSON object and nothing else:
 {{"id": {{"market": "...", "direction": "...", "from": "...", "last": "...", "label": "...",
-"hedge": "...", "language": "...", "points": [...], "extra": false}}, ...}}.
+"hedge": "...", "language": "...", "points": [...], "effects": [...], "level": "none",
+"extra": false}}, ...}}.
 
 The markets, by code:
 {markets}
@@ -6942,6 +6965,12 @@ def _answer_object(text: str) -> dict[str, object]:
         if isinstance(found, dict):
             return found
     return {}
+
+
+def guess_level(form: Mapping[str, object]) -> str:
+    """The end level a reader's form names, as a number's text; "none" where it names none."""
+    found = re.search(r"\d+(?:\.\d+)?", str(form.get("level", "none")).replace(",", ""))
+    return f"{float(found.group()):g}" if found else "none"
 
 
 def guess_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[str]:
@@ -6971,9 +7000,20 @@ def guess_form_bad(form: object, sheet: Mapping[str, Any], lang: str) -> list[st
         g == "missing" or (g, w) in turned for g, w in zip(seen, ways)
     ):
         bad.append(f"points {seen} not {ways}")
+    # Step 96's amendment of 2026-12-23: what each point does to the market, and the end level.
+    effects = [str(p.get("effect", "none")) for p in sheet["points"]]
+    read = [str(w).strip().lower() for w in form.get("effects") or []]
+    if len(read) != len(effects) or any(pair in turned for pair in zip(read, effects)):
+        bad.append(f"effects {read} not {effects}")
+    if lang != "en" and guess_level(form) != sheet.get("level", "none"):
+        bad.append(f"level {guess_level(form)} not {sheet.get('level', 'none')}")
     if form.get("extra"):
         bad.append("extra")
     return bad
+
+
+# A guess's sheet as its writers see it.
+SHEET_SHOWN = tuple("market direction from last label hedge claim level numbers points".split())
 
 
 class LanguagesRun(NamedTuple):
@@ -7035,6 +7075,8 @@ def languages_day(
                 "last": r["last"],
                 "label": "our guess",
                 "hedge": r.get("confidence") or "none",
+                "claim": pair["statement"],
+                "level": "none",
                 "english": pair,
                 "numbers": [],
             }
@@ -7057,9 +7099,8 @@ def languages_day(
             return "\n\n".join(out)
 
         def sheet_text(ids: Sequence[str]) -> str:
-            shown = ("market", "direction", "from", "last", "label", "hedge", "numbers", "points")
             return "\n\n".join(
-                f"{i}: " + json.dumps({f: sheets[i][f] for f in shown}, ensure_ascii=False)
+                f"{i}: " + json.dumps({f: sheets[i][f] for f in SHEET_SHOWN}, ensure_ascii=False)
                 for i in ids
             )
 
@@ -7100,7 +7141,12 @@ def languages_day(
             for i in failing:
                 pts = found.get(i)
                 sheets[i]["points"] = [
-                    {"note": str(p.get("note", "")), "way": str(p.get("way", "none"))}
+                    {
+                        "note": str(p.get("note", "")),
+                        "way": str(p.get("way", "none")),
+                        "fact": str(p.get("fact", "")),
+                        "effect": str(p.get("effect", "none")),
+                    }
                     for p in (pts if isinstance(pts, list) else [])
                     if isinstance(p, dict)
                 ]
@@ -7115,6 +7161,7 @@ def languages_day(
                 if i not in bad_en and isinstance(form, dict):
                     stated = str(form.get("hedge", "none")).strip().lower()
                     sheets[i]["hedge"] = stated if stated in ("low", "medium", "high") else "none"
+                    sheets[i]["level"] = guess_level(form)
             failing = list(bad_en)
             if not failing:
                 break
@@ -7146,7 +7193,7 @@ def languages_day(
                             name=LANG_NAMES[lang],
                             markets=market_list(),
                             items="\n\n".join(
-                                f"{i}: sheet {json.dumps({f: sheets[i][f] for f in ('market', 'direction', 'from', 'last', 'label', 'hedge', 'numbers', 'points')}, ensure_ascii=False)}\n"
+                                f"{i}: sheet {json.dumps({f: sheets[i][f] for f in SHEET_SHOWN}, ensure_ascii=False)}\n"
                                 f"wrote {json.dumps(texts[lang].get(i), ensure_ascii=False)}\nfailed: {'; '.join(bad[lang][i])}"
                                 for i in failing_ids
                             ),

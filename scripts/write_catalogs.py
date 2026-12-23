@@ -10,6 +10,7 @@ then checked (part 1 by code, part 3 by two fresh readers). Usage:
   write_catalogs.py basketform OUT LANG...   row 3c's part 2, on the food basket's lines
   write_catalogs.py basketreaders OUT LANG... row 3c's nine readers, on the lines as rendered
   write_catalogs.py guessreaders OUT DAY LANG... row 4a's nine readers, on History's cards
+  write_catalogs.py guessmeaning OUT DAY FILE LANG... each text in FILE against its English
   write_catalogs.py reviewreaders OUT LANG... row 4d's nine readers, on the reviews as shown
 Every model answer is saved in OUT; nothing is written into the repository. Row 2a: with
 OUT/keys.json (a list of keys), only those keys are sheeted, written and read, and each
@@ -834,6 +835,62 @@ def guessreaders(out: Path, day: str, langs: list[str]) -> None:
             print("   ", b)
 
 
+GUESS_MEANING = """You read {name} and English. Below are market guesses, each in English and in {name}. The {name}
+was written freely, not sentence by sentence: other wording, order or emphasis, and a detail left
+out or added that does not change the guess, are fine. For each id answer: "level", true if the
+{name} gives a different end condition from the English (another date or direction, or an end price
+the English names that is lost, changed or turned into something else); "reversed", a list of the
+points where the {name} says the opposite of the English, or says or clearly means a reason or a
+risk pushes the market the other way from the English, or makes a number something it is not in the
+English (a rate already above a level said to be heading for it), each in a few English words, []
+if none. Be strict but do not invent. Answer with one JSON object and nothing else:
+{{"id": {{"level": false, "reversed": []}}, ...}}.
+
+{texts}
+"""
+
+
+def guessmeaning(out: Path, day: str, source: Path, langs: list[str]) -> None:
+    """Step 96's amendment of 2026-12-23: one fresh reader a language compares each text in the
+    ``langs`` file ``source`` with its English, and names a changed end or a reversed point."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    record = json.loads(source.read_text())
+    pairs = [
+        (f"{k} {kind}", e["texts"]) for k, kinds in record.items() for kind, e in kinds.items()
+    ]
+
+    def one(lang: str) -> tuple[list[str], dict[str, object]]:
+        shown = [(k, t) for k, t in pairs if lang in t]
+        texts = "\n\n".join(
+            f"{i}:\nEnglish: {t['en']['statement']} {t['en']['why']}\n"
+            f"{NAMES[lang][0]}: {t[lang]['statement']} {t[lang]['why']}"
+            for i, (_, t) in enumerate(shown)
+        )
+        prompt = GUESS_MEANING.format(name=NAMES[lang][0], texts=texts)
+        return [k for k, _ in shown], answer_json(cli._run_model(prompt, web=False))
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        done = dict(zip(langs, pool.map(one, langs)))
+    texts = levels = turned = 0
+    for lang, (names, form) in done.items():
+        lines = []
+        for i, name in enumerate(names):
+            f = form.get(str(i))
+            if not isinstance(f, dict):
+                raise SystemExit(f"{day} {lang}: no answer for {name}")
+            levels += bool(f.get("level"))
+            turned += bool(f.get("reversed"))
+            if f.get("level") or f.get("reversed"):
+                lines.append(f"    {name}: level {bool(f.get('level'))}, {f.get('reversed')}")
+        texts += len(names)
+        (out / f"{day}.meaning-{lang}.json").write_text(
+            json.dumps({"names": names, "form": form}, ensure_ascii=False, indent=1)
+        )
+        print(f"{day} {lang}: {len(names)} texts, {len(lines)} flagged", *lines, sep="\n")
+    print(f"{day}: {texts} texts, {levels} with a changed end, {turned} with a reversed point")
+
+
 REVIEW_READ = """Below are short reviews from a {name} web page about market guesses, each looking
 back at a guess after it was graded. From each text alone, fill a form in English: "market", its
 code from the list below; "grade", "came true" if the review says the guess came true, else "did
@@ -924,6 +981,9 @@ def main() -> None:
         return
     if step == "guessreaders":
         guessreaders(out, sys.argv[3], sys.argv[4:])
+        return
+    if step == "guessmeaning":
+        guessmeaning(out, sys.argv[3], Path(sys.argv[4]), sys.argv[5:])
         return
     if step == "guesscards":
         for lang in sys.argv[4:]:

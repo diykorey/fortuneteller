@@ -662,6 +662,52 @@ from-day follows its English.
   a meaning the form does not name passes, as for guesses.
 - **Calls:** at most 36 for the run and 9 for the readers.
 
+*Amended 2026-12-23, before its first model call, asked by the owner:* a translation keeps what each
+reason does to the market, and the price a guess names.
+- **What went wrong:** the guesses of 2026-12-22 and the front page of 2026-12-21, read by hand,
+  held a US rate rise said to push the market up where the English says down, and an oil guess
+  whose "below 88 dollars" is gone from its five published texts, the German turning it into "88
+  calendar days". Three guesses were held in all eight languages for the words "a fourth straight
+  day".
+- **The cause:** the eight writers never see the English. Their sheet has each point as a note
+  without its direction, and a `way` that says whether the thing named goes up, not what it does to
+  the market: for oil guessed down, "attacks affecting real Gulf oil shipments, down" is a reason
+  oil *rises*. An end price reaches them as a bare number in a list. Part 2 asks the reader for the
+  same `way`, so it passes a reversed reason. And "fourth" is noted as 4, which part 1 did not find
+  in the English.
+- **The rule:** the extractor gives each point two more fields: `fact`, all the text says in it, and
+  `effect`, the way it pushes the guessed market's price (`up`, `down`, `none`). The writers' sheet
+  adds both, and `claim`, the statement in English. The texts are still written natively from the
+  sheet, never sentence by sentence. The reader gets the notes alone, as before, and fills
+  `effects` and `level`, the end price the statement names, or `none`. A text fails on an effect
+  opposite to the sheet's (`none` passes either way, as for `way`), and one of the eight on a
+  `level` other than the one the English reader found. In English, an ordinal from "third" to
+  "tenth" may be on the sheet as a number or not.
+- **The tests** (`uv run pytest tests/test_languages.py`): a planted risk turned the other way, a
+  lost end price and a changed one each fail; "fourth" passes in English with 4 on the sheet or not;
+  the writers' prompts hold the claim and the facts, and no reader's prompt holds a fact.
+- **Judged on:** the guesses of 2026-12-21 and 2026-12-22, every text written again from nothing
+  (`uv run fortuneteller languages --day D --save OUT`, their `langs/` files moved away first). A fresh reader a
+  language then compares each text with its English and names a changed end or a reversed point
+  (`uv run python scripts/write_catalogs.py guessmeaning OUT D FILE fr de it es nl zh-Hans ja uk`),
+  once on the published file and once on the new one, its two prints compared. Every flag counts;
+  none is argued away, and what I think of one is written beside it.
+- **The bars,** on each day: (1) 0 new texts with a changed end; (2) at most 1 in 50 new texts with a
+  reversed point, and fewer than the published file's share; (3) at most 5 guesses held back, as in
+  the confidence rule; (4) at most 36 calls and under 30 minutes. And (5) on 2026-12-22 the five
+  guesses missing a language (oil to 2027-03-19, gold, Europe, the UK, Canada to 2027-02-05) are
+  in all nine.
+- **Known limits:** the judge is the same model as the writers, so an error they share can pass; it
+  is read once, so its own noise is in both counts; the two days are the ones the fault was found
+  on; and an extraction that has an effect wrong is written wrong in all eight, caught only by the English
+  reader or the judge.
+- **Expected outcome:** bars 1, 3 and 4 pass; bar 2 passes on both days, the published share between 1 in 20
+  and 1 in 5; bar 5 may miss one language, as each evening has.
+- **After:** if every bar but the fifth passes, the new texts replace the two days' published ones and the evening
+  job uses the rule from its first run after the merge. If bar 1 or 2 misses, nothing is replaced
+  and the miss is recorded. The older days are judged next, with `guessmeaning` alone, in an
+  amendment of their own that says which are written again.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
