@@ -290,7 +290,7 @@ miss, for want of the laptop's front pull request, and owed a decisions entry.
 *Added 2026-12-23, the evening of 2026-12-22:* the runner's run 51198142841 started 18:30 New York
 and ended 19:18 (`gh run view 51198142841`), with no Nasdaq retry in its log (`gh run view
 51198142841 --log | grep -c 'retrying Nasdaq'` prints 0). It had no calls to score (*with nothing to
-score*) and opened `scoreboard-2026-12-22` (`gh pr view 767`: merged 00:18:19 UTC, 19:18 New York).
+score*, `gh pr view 767`) and opened `scoreboard-2026-12-22` (the same command: merged 00:18:19 UTC, 19:18 New York).
 The site builds (`gh api repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit
 165b8b0: one created at 00:18:20 UTC that *errored*, as on the evenings before, and one created at
 00:18:22 and *built* by 00:18:55. The page's `written` is 2026-12-22 (`git show
@@ -300,14 +300,16 @@ The laptop was awake. Its log says *the runner merged scoreboard-2026-12-22* and
 are the laptop's*, but also *front-2026-12-22 holds a commit by another account; left open*
 (`data/logs/score-2026-12-22.log`, kept on the laptop). The front pull request, #765, held a commit
 made on this laptop for the owner, rewording two cards, under an email that GitHub does not link to
-the owner's account, so the job took it for someone else's. It was merged by hand at 23:22:01 UTC,
+the owner's account, so the job took it for someone else's (`gh api
+repos/diykorey/fortuneteller/commits/9cae089 --jq .author` prints nothing). It was merged by hand at 23:22:01 UTC,
 18:22 New York (`gh pr view 765`).
 
-**In plain words:** the runner's own part held for the third evening running, but the laptop did not
+**In plain words:** the runner's own part held for the third evening running, though nothing was
+waiting for a grade on any of the three, so its grading is still not tested; but the laptop did not
 publish the front page's guesses by itself, so by the bar the evening is a miss, the second after
 2026-12-17. The cause is not the runner's: the job does not know the owner's commits from this
-laptop. The owner adds the email to the GitHub account; until then a front pull request with such a
-commit is merged by hand, and its evening is a miss. The third try goes on, by
+laptop. The owner chose to add the email to the GitHub account, not done as this is written; until then the job
+leaves a front pull request with such a commit open. The third try goes on, by
 [the owner's decision](../decisions.md#2026-12-23-the-runners-evenings-go-on-after-a-second-miss-by-the-owner);
 2026-12-18 stays *not counted*. One evening of three has passed, 2026-12-21; the other two are taken
 from the next weekday evenings, 2026-12-23 and 12-24.
