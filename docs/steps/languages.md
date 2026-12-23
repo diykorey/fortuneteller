@@ -1310,3 +1310,7 @@ stays a miss. The Chinese check no longer counts the number in a weekday (周五
 as in 每周三次, three times a week, still counts. The days before 2026-12-19 keep their old
 translations until they are judged, under an amendment of their own.
 
+*Done 2026-12-23:* the four files are replaced, and the front page's guesses of 2026-12-22 on the
+nine pages with them. A guess held in a language shows there in English, marked, as the amendment
+says, even where it had an old translation.
+
