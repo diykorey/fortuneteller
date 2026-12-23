@@ -1266,3 +1266,34 @@ the first after it.
 
 - **Follow-up:** the draft could pass `--save data/logs/<day>` to `languages`, so an evening's
   rounds can be counted. Not done here.
+
+### What each reason does to the market, and the price a guess names (2026-12-23)
+
+**In plain words:** the translations now say which way each reason pushes the market and keep the
+price a guess names. On four days a separate reader compared every text with its English: in the
+published ones it found 35 with the guess's end changed and 31 with a reason turned round, of 1,591; in the
+new ones none with a changed end and 3 with a turned reason, of 1,683. Three of the four days met
+every bar. The fourth, 2026-12-21, held back 6 of its 90 guesses where the bar was 5, so by the
+rule nothing is replaced until the owner decides. No native speaker read the texts, and the
+reader is the same model as the writers.
+
+The third try, [evidence](languages-effects.txt), its two commands as in the amendment:
+
+| Day | Guesses | Texts read, published / new | (1) Changed end | (2) Reversed point | (3) Held back, at most 5 | (4) Calls, minutes | (5) The five guesses |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | 58 | 451 / 495 | 16 / **0**: met | 9 / **2**, 0.4 in 100: met | 2: met | 30, 21.4: met | |
+| 2026-12-20 | 22 | 193 / 214 | 0 / **0**: met | 12 / **0**: met | 2: met | 22, 8.9: met | |
+| 2026-12-21 | 90 | 727 / 726 | 14 / **0**: met | 6 / **1**, 0.1 in 100: met | **6: missed** | 34, 22.7: met | |
+| 2026-12-22 | 26 | 220 / 248 | 5 / **0**: met | 4 / **0**: met | 0: met | 24, 10.8: met | all in nine: met |
+
+- **It took three tries.** The first two missed bar 3 and are in the amendments above. Three of the
+  four days shaped the changes; 2026-12-19, looked at only in the third, met every bar, as
+  2026-12-20 did not when it was new in the second.
+- **2026-12-21's six:** four in every language, their English failing its own check (VIX for an
+  `extra`, T5YIE and USDCNY for a "two" left out of the notes, CORN for effects the two readings named
+  differently), and two in Chinese alone, for the number word 五, which is also in 周五, Friday. None
+  was held for a wrong translation that a person found; the texts were not read by one.
+- **The published shares** were lower than the 5 to 20 in 100 expected: 1 to 6 in 100 for a reversed point.
+- **The three flags in the new texts,** which count: two Ukrainian XLE texts and a Dutch 10-year rate text
+  present a recent rise as pushing the market up, where the English expects it to be given back.
+

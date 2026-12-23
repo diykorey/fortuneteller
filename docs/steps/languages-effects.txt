@@ -1,0 +1,275 @@
+Step 96, the amendments of 2026-12-23: what the commands printed. Paths shortened; nothing else changed.
+
+## first try, run-21
+held: EURUSD 2027-03-17 all points ['up', 'up', 'down', 'down'] not ['up', 'down', 'none', 'down']
+held: SXXP 2027-07-30 all numbers: [680.0] not on the sheet, [] missing
+held: UNG 2027-08-31 all numbers: [2.91, 3.47, 1000000.0] not on the sheet, [] missing
+held: UNG 2027-08-31 all numbers: [2.91, 3.47, 1000000.0] not on the sheet, [] missing
+held: SOYB 2027-05-28 all numbers: [10.0] not on the sheet, [] missing
+held: T5YIE 2027-03-15 all numbers: [1.0, 2.09, 2.2, 11.0, 100.0] not on the sheet, [] missing
+held: T5YIE 2027-09-15 all numbers: [2.0, 50.0, 100.0, 2500000.0] not on the sheet, [] missing
+held: BRN 2027-09-08 all numbers: [50.0, 77.0, 85.0, 100.0, 2500000.0] not on the sheet, [] missing
+held: UNG 2027-05-14 all numbers: [66.0, 100.0, 3756000000000.0] not on the sheet, [] missing
+held: UNG 2027-11-30 all numbers: [75.0, 100.0, 115000000000.0] not on the sheet, [] missing
+held: USDJPY 2027-06-11 all numbers: [2.0, 31.0, 46.0, 100.0] not on the sheet, [] missing; points ['up', 'up', 'none', 'up', 'up'] not ['up', 'up', 'up', 'down', 'up']
+held: USDCNY 2027-06-30 all numbers: [2.0, 40.0, 52.0, 100.0] not on the sheet, [] missing
+held: DAX 2027-02-19 all numbers: [35.0, 40.0, 100.0, 300.0] not on the sheet, [] missing; points ['up', 'up', 'up', 'up', 'up', 'up'] not ['up', 'up', 'up', 'up', 'down', 'up']
+held: WEAT 2027-04-15 all numbers: [5.0, 64.0, 100.0] not on the sheet, [] missing
+held: WEAT 2027-10-15 all numbers: [73.0, 100.0] not on the sheet, [] missing
+held: BRN 2027-05-21 all numbers: [46.0, 50.0, 85.0, 90.0, 100.0, 3400000.0] not on the sheet, [1.0] missing; points ['up', 'up', 'down', 'down', 'none', 'up', 'down', 'none'] not ['up', 'up', 'down', 'none', 'none', 'down', 'down', 'none']
+held: UST10Y / ZN 2027-08-20 de points ['up', 'up', 'down', 'down', 'up', 'up'] not ['up', 'down', 'down', 'none', 'up', 'up']
+held: UST10Y / ZN 2027-08-20 it points ['up', 'up', 'down', 'down', 'up', 'up'] not ['up', 'down', 'down', 'none', 'up', 'up']
+held: UST10Y / ZN 2027-08-20 es points ['up', 'up', 'down', 'down', 'up', 'up'] not ['up', 'down', 'down', 'none', 'up', 'up']
+held: UST10Y / ZN 2027-08-20 zh-Hans points ['up', 'up', 'down', 'none', 'up', 'up'] not ['up', 'down', 'down', 'none', 'up', 'up']
+held: UST10Y / ZN 2027-08-20 ja points ['up', 'up', 'down', 'down', 'up', 'up'] not ['up', 'down', 'down', 'none', 'up', 'up']
+held: ITB 2027-08-31 uk points ['down', 'none', 'down', 'up'] not ['down', 'none', 'down', 'down']
+languages: 2026-12-21, 90 guesses, 34 calls, 27.1 minutes, 17 held
+
+## first try, run-22
+held: NKY 2027-02-05 all points ['down', 'down', 'up', 'up', 'up', 'up'] not ['down', 'down', 'up', 'up', 'up', 'down']; extra
+held: UST10Y / ZN 2027-04-15 all points ['none', 'up', 'down', 'down', 'up', 'up', 'up'] not ['none', 'up', 'down', 'down', 'down', 'up', 'up']
+held: GC / XAU 2027-02-05 fr points ['down', 'up', 'up', 'down', 'up'] not ['down', 'down', 'down', 'down', 'none']
+held: KC 2027-02-05 fr points ['up', 'up', 'up', 'up', 'up', 'down'] not ['up', 'up', 'up', 'down', 'none', 'down']
+held: GC / XAU 2027-02-05 de points ['down', 'none', 'up', 'up', 'down', 'up', 'up'] not ['down', 'up', 'up', 'up', 'down', 'up', 'down']
+held: GC / XAU 2027-02-05 de points ['down', 'down', 'up', 'up', 'up'] not ['down', 'down', 'down', 'down', 'none']
+held: BRN 2027-03-05 de points ['up', 'up', 'down', 'down', 'down', 'up', 'up'] not ['up', 'up', 'down', 'down', 'down', 'none', 'down']
+held: UNG 2027-01-29 de points ['up', 'up', 'down', 'up', 'up'] not ['up', 'up', 'down', 'down', 'up']
+held: UNG 2027-01-29 de points ['up', 'up', 'down', 'up', 'up'] not ['up', 'up', 'down', 'down', 'up']
+held: KC 2027-02-05 de points ['up', 'up', 'up', 'down', 'up', 'up'] not ['up', 'up', 'up', 'down', 'none', 'down']
+held: GC / XAU 2027-02-05 it extra
+held: BTC 2027-02-19 it extra
+held: GC / XAU 2027-02-05 es points ['down', 'up', 'up', 'down', 'up'] not ['down', 'down', 'down', 'down', 'none']
+held: KC 2027-02-05 es points ['up', 'up', 'up', 'up', 'none', 'down'] not ['up', 'up', 'up', 'down', 'none', 'down']
+held: GC / XAU 2027-02-05 ja extra
+held: BTC 2027-02-19 ja extra
+held: KC 2027-02-05 ja effects ['down', 'down', 'down', 'down', 'up', 'down'] not ['down', 'down', 'down', 'down', 'up', 'up']
+held: GC / XAU 2027-02-05 uk points ['down', 'down', 'down', 'up', 'up'] not ['down', 'down', 'down', 'down', 'none']
+languages: 2026-12-22, 26 guesses, 36 calls, 11.8 minutes, 7 held
+
+## first try, judge-new-21
+2026-12-21 fr: 79 texts, 0 flagged
+2026-12-21 de: 78 texts, 0 flagged
+2026-12-21 it: 78 texts, 0 flagged
+2026-12-21 es: 78 texts, 0 flagged
+2026-12-21 nl: 79 texts, 0 flagged
+2026-12-21 zh-Hans: 78 texts, 0 flagged
+2026-12-21 ja: 78 texts, 0 flagged
+2026-12-21 uk: 78 texts, 0 flagged
+2026-12-21: 626 texts, 0 with a changed end, 0 with a reversed point
+
+## first try, judge-new-22
+2026-12-22 fr: 27 texts, 0 flagged
+2026-12-22 de: 23 texts, 0 flagged
+2026-12-22 it: 27 texts, 0 flagged
+2026-12-22 es: 27 texts, 0 flagged
+2026-12-22 nl: 29 texts, 0 flagged
+2026-12-22 zh-Hans: 29 texts, 0 flagged
+2026-12-22 ja: 26 texts, 0 flagged
+2026-12-22 uk: 28 texts, 0 flagged
+2026-12-22: 216 texts, 0 with a changed end, 0 with a reversed point
+
+## second try, run-20
+held: USDJPY 2027-03-19 all numbers: [] not on the sheet, [2.0] missing
+held: USDJPY 2027-03-19 all numbers: [] not on the sheet, [2.0] missing
+held: GC / XAU 2027-03-05 all numbers: [] not on the sheet, [3.0] missing
+held: USDJPY 2027-02-05 all numbers: [2.0] not on the sheet, [3.0] missing
+held: GBPUSD 2027-02-26 all numbers: [] not on the sheet, [3.0] missing
+held: UST2Y / ZT 2027-03-12 all numbers: [] not on the sheet, [3.0] missing
+held: ITA 2027-02-12 all numbers: [] not on the sheet, [3.0] missing
+languages: 2026-12-20, 22 guesses, 22 calls, 9.1 minutes, 6 held
+
+## second try, run-21
+held: GBPUSD 2027-05-28 all extra
+held: USDJPY 2027-06-11 all numbers: [2.0] not on the sheet, [] missing
+held: USDCNY 2027-06-30 all numbers: [2.0] not on the sheet, [] missing
+held: CORN 2027-06-15 all effects ['down', 'down', 'up', 'down', 'up', 'up'] not ['down', 'down', 'down', 'none', 'up', 'up']
+held: GBPUSD 2027-02-05 zh-Hans numbers: [1.0] not on the sheet, [] missing
+held: USDCAD 2027-05-28 zh-Hans numbers: [1.0] not on the sheet, [] missing
+held: GBPUSD 2027-03-17 zh-Hans numbers: [1.0] not on the sheet, [] missing
+languages: 2026-12-21, 90 guesses, 34 calls, 22.4 minutes, 7 held
+
+## second try, run-22
+held: COMP 2027-03-05 all numbers: [] not on the sheet, [2.0] missing
+held: CORN 2027-02-05 all numbers: [] not on the sheet, [2.0] missing
+languages: 2026-12-22, 26 guesses, 26 calls, 10.0 minutes, 2 held
+
+## second try, judge-new-20
+2026-12-20 fr: 20 texts, 0 flagged
+2026-12-20 de: 20 texts, 0 flagged
+2026-12-20 it: 20 texts, 0 flagged
+2026-12-20 es: 20 texts, 0 flagged
+2026-12-20 nl: 20 texts, 0 flagged
+2026-12-20 zh-Hans: 20 texts, 0 flagged
+2026-12-20 ja: 20 texts, 0 flagged
+2026-12-20 uk: 20 texts, 0 flagged
+2026-12-20: 160 texts, 0 with a changed end, 0 with a reversed point
+
+## second try, judge-new-21
+Traceback (most recent call last):
+OSError: [Errno 7] Argument list too long: 'claude'
+
+## second try, judge-new-22
+2026-12-22 fr: 29 texts, 0 flagged
+2026-12-22 de: 29 texts, 0 flagged
+2026-12-22 it: 29 texts, 0 flagged
+2026-12-22 es: 29 texts, 0 flagged
+2026-12-22 nl: 29 texts, 0 flagged
+2026-12-22 zh-Hans: 29 texts, 0 flagged
+2026-12-22 ja: 29 texts, 0 flagged
+2026-12-22 uk: 29 texts, 0 flagged
+2026-12-22: 232 texts, 0 with a changed end, 0 with a reversed point
+
+## third try, run-19
+held: ITB 2027-01-08 all extra
+held: USDJPY 2027-01-07 zh-Hans number words ['五']
+languages: 2026-12-19, 58 guesses, 30 calls, 21.4 minutes, 2 held
+
+## third try, run-20
+held: ETH 2027-06-30 zh-Hans extra
+held: GBPUSD 2027-02-26 ja extra
+languages: 2026-12-20, 22 guesses, 22 calls, 8.9 minutes, 2 held
+
+## third try, run-21
+held: VIX 2027-02-17 all extra
+held: T5YIE 2027-09-15 all numbers: [2.0] not on the sheet, [] missing
+held: USDCNY 2027-06-30 all numbers: [2.0] not on the sheet, [] missing
+held: CORN 2027-06-15 all effects ['down', 'down', 'down', 'down', 'up', 'up'] not ['down', 'down', 'up', 'none', 'up', 'up']
+held: USDCAD 2027-05-28 zh-Hans number words ['五']
+held: USDJPY 2027-06-11 zh-Hans number words ['五']
+languages: 2026-12-21, 90 guesses, 34 calls, 22.7 minutes, 6 held
+
+## third try, run-22
+languages: 2026-12-22, 26 guesses, 24 calls, 10.8 minutes, 0 held
+
+## third try, judge-new-19
+2026-12-19 fr: 62 texts, 0 flagged
+2026-12-19 de: 62 texts, 0 flagged
+2026-12-19 it: 62 texts, 0 flagged
+2026-12-19 es: 62 texts, 0 flagged
+2026-12-19 nl: 62 texts, 0 flagged
+2026-12-19 zh-Hans: 61 texts, 0 flagged
+2026-12-19 ja: 62 texts, 0 flagged
+2026-12-19 uk: 62 texts, 2 flagged
+    XLE|down|2027-02-05|oil ledger: level False, ['bounce said to support the fund, not to be given back']
+    XLE|down|2027-03-19|oil ledger: level False, ['weekly rise said to support the fund, not to be given back']
+2026-12-19: 495 texts, 0 with a changed end, 2 with a reversed point
+
+## third try, judge-new-20
+2026-12-20 fr: 27 texts, 0 flagged
+2026-12-20 de: 27 texts, 0 flagged
+2026-12-20 it: 27 texts, 0 flagged
+2026-12-20 es: 27 texts, 0 flagged
+2026-12-20 nl: 27 texts, 0 flagged
+2026-12-20 zh-Hans: 26 texts, 0 flagged
+2026-12-20 ja: 26 texts, 0 flagged
+2026-12-20 uk: 27 texts, 0 flagged
+2026-12-20: 214 texts, 0 with a changed end, 0 with a reversed point
+
+## third try, judge-new-21
+2026-12-21 fr: 91 texts, 0 flagged
+2026-12-21 de: 91 texts, 0 flagged
+2026-12-21 it: 91 texts, 0 flagged
+2026-12-21 es: 91 texts, 0 flagged
+2026-12-21 nl: 91 texts, 1 flagged
+    UST10Y / ZN|down|2027-05-14|news ledger: level False, ["Monday's climb framed as pushing rate up"]
+2026-12-21 zh-Hans: 89 texts, 0 flagged
+2026-12-21 ja: 91 texts, 0 flagged
+2026-12-21 uk: 91 texts, 0 flagged
+2026-12-21: 726 texts, 0 with a changed end, 1 with a reversed point
+
+## third try, judge-new-22
+2026-12-22 fr: 31 texts, 0 flagged
+2026-12-22 de: 31 texts, 0 flagged
+2026-12-22 it: 31 texts, 0 flagged
+2026-12-22 es: 31 texts, 0 flagged
+2026-12-22 nl: 31 texts, 0 flagged
+2026-12-22 zh-Hans: 31 texts, 0 flagged
+2026-12-22 ja: 31 texts, 0 flagged
+2026-12-22 uk: 31 texts, 0 flagged
+2026-12-22: 248 texts, 0 with a changed end, 0 with a reversed point
+
+# The published files, judged once each
+
+## judge-pub-21
+2026-12-21 fr: 91 texts, 3 flagged
+    BRN|down|2027-05-21|oil ledger: level True, []
+    UGA|down|2027-07-30|oil ledger: level True, []
+    VIX|up|2027-02-17|news ledger: level False, ['flat shares made a failure condition']
+2026-12-21 de: 91 texts, 3 flagged
+    BRN|down|2027-05-21|oil ledger: level True, []
+    UGA|down|2027-07-30|oil ledger: level True, []
+    VIX|up|2027-02-17|news ledger: level False, ['flat share prices turned into a risk to the guess']
+2026-12-21 it: 91 texts, 5 flagged
+    BRN|down|2027-05-21|oil ledger: level True, []
+    SMI|up|2027-03-31|grounded ledger: level False, ['franc hurts exporters instead of helping']
+    SMI|up|2027-05-28|news ledger: level False, ['franc hurts exporters instead of helping']
+    UGA|down|2027-07-30|oil ledger: level True, []
+    VIX|up|2027-02-17|news ledger: level False, ['quiet shares made a failure condition']
+2026-12-21 es: 91 texts, 2 flagged
+    BRN|down|2027-05-21|oil ledger: level True, []
+    UGA|down|2027-07-30|oil ledger: level True, []
+2026-12-21 nl: 91 texts, 0 flagged
+2026-12-21 zh-Hans: 90 texts, 2 flagged
+    BRN|down|2027-05-21|oil ledger: level True, []
+    UGA|down|2027-07-30|oil ledger: level True, []
+2026-12-21 ja: 91 texts, 3 flagged
+    BRN|down|2027-05-21|oil ledger: level True, []
+    UGA|down|2027-07-30|oil ledger: level True, []
+    VIX|up|2027-02-17|news ledger: level False, ['calm shares turned into a risk to the guess']
+2026-12-21 uk: 91 texts, 2 flagged
+    BRN|down|2027-05-21|oil ledger: level True, []
+    UGA|down|2027-07-30|oil ledger: level True, []
+2026-12-21: 727 texts, 14 with a changed end, 6 with a reversed point
+
+## judge-pub-22
+2026-12-22 fr: 28 texts, 1 flagged
+    BRN|down|2027-03-19|oil ledger: level True, []
+2026-12-22 de: 28 texts, 1 flagged
+    BRN|down|2027-03-19|oil ledger: level True, ['88 dollar end price turned into 88 days']
+2026-12-22 it: 28 texts, 1 flagged
+    BRN|down|2027-03-19|oil ledger: level True, []
+2026-12-22 es: 27 texts, 0 flagged
+2026-12-22 nl: 28 texts, 2 flagged
+    BRN|down|2027-03-19|oil ledger: level True, []
+    GC / XAU|down|2027-02-05|news ledger: level False, ['stock crash pulls gold down']
+2026-12-22 zh-Hans: 27 texts, 1 flagged
+    GC / XAU|down|2027-02-05|news ledger: level False, ['stock crash makes gold fall instead of rise']
+2026-12-22 ja: 26 texts, 0 flagged
+2026-12-22 uk: 28 texts, 2 flagged
+    BRN|down|2027-03-19|oil ledger: level True, []
+    GC / XAU|down|2027-02-05|news ledger: level False, ['stock crash would pull gold down, not up']
+2026-12-22: 220 texts, 5 with a changed end, 4 with a reversed point
+
+## judge-pub-19
+2026-12-19 fr: 56 texts, 2 flagged
+    BRN|down|2027-04-16|oil ledger: level True, ['US oil stock drop framed as bearish']
+    XLE|down|2027-03-19|oil ledger: level True, []
+2026-12-19 de: 57 texts, 4 flagged
+    BRN|down|2027-04-16|oil ledger: level True, []
+    DXY|up|2027-01-08|news ledger: level False, ['six currencies turned into six factors']
+    USDJPY|down|2027-08-20|grounded ledger: level False, ['Fed near end of raises becomes Fed still raising']
+    XLE|down|2027-03-19|oil ledger: level True, []
+2026-12-19 it: 57 texts, 3 flagged
+    BRN|down|2027-04-16|oil ledger: level True, []
+    GC / XAU|down|2027-01-08|news front: level False, ['dollar winning run ended, not ongoing']
+    XLE|down|2027-03-19|oil ledger: level True, []
+2026-12-19 es: 57 texts, 2 flagged
+    BRN|down|2027-04-16|oil ledger: level True, []
+    XLE|down|2027-03-19|oil ledger: level True, []
+2026-12-19 nl: 54 texts, 2 flagged
+    BRN|down|2027-04-16|oil ledger: level True, []
+    XLE|down|2027-03-19|oil ledger: level True, ['oil near 90 stated as current fact, not a risk']
+2026-12-19 zh-Hans: 57 texts, 5 flagged
+    BRN|down|2027-04-16|oil ledger: level True, []
+    ITB|down|2027-01-08|news ledger: level False, ['broad rally framed as upside risk, not to be given back']
+    USDJPY|down|2027-01-07|news ledger: level False, ['yen reacted vs did not gain']
+    USDJPY|down|2027-01-22|news ledger: level False, ['yen reacted vs barely moved']
+    XLE|down|2027-03-19|oil ledger: level True, []
+2026-12-19 ja: 57 texts, 3 flagged
+    BRN|down|2027-04-16|oil ledger: level True, []
+    DXY|up|2027-01-08|news ledger: level False, ['Fed hike expectations said to weigh on dollar']
+    XLE|down|2027-03-19|oil ledger: level True, []
+2026-12-19 uk: 56 texts, 2 flagged
+    BRN|down|2027-04-16|oil ledger: level True, []
+    XLE|down|2027-03-19|oil ledger: level True, []
+2026-12-19: 451 texts, 16 with a changed end, 9 with a reversed point
