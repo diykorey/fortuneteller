@@ -662,6 +662,110 @@ from-day follows its English.
   a meaning the form does not name passes, as for guesses.
 - **Calls:** at most 36 for the run and 9 for the readers.
 
+*Amended 2026-12-23, before its first model call, asked by the owner:* a translation keeps what each
+reason does to the market, and the price a guess names.
+- **What went wrong:** the guesses of 2026-12-22 and the front page of 2026-12-21, read by hand,
+  held a US rate rise said to push the market up where the English says down, and an oil guess
+  whose "below 88 dollars" is gone from its five published texts, the German turning it into "88
+  calendar days". Three guesses were held in all eight languages for the words "a fourth straight
+  day".
+- **The cause:** the eight writers never see the English. Their sheet has each point as a note
+  without its direction, and a `way` that says whether the thing named goes up, not what it does to
+  the market: for oil guessed down, "attacks affecting real Gulf oil shipments, down" is a reason
+  oil *rises*. An end price reaches them as a bare number in a list. Part 2 asks the reader for the
+  same `way`, so it passes a reversed reason. And "fourth" is noted as 4, which part 1 did not find
+  in the English.
+- **The rule:** the extractor gives each point two more fields: `fact`, all the text says in it, and
+  `effect`, the way it pushes the guessed market's price (`up`, `down`, `none`). The writers' sheet
+  adds both, and `claim`, the statement in English. The texts are still written natively from the
+  sheet, never sentence by sentence. The reader gets the notes alone, as before, and fills
+  `effects` (its own reading of each point's `effect`, in order) and `level`, the end price the
+  statement names, or `none`; the English reader's `level` goes on the sheet as the one the eight must match. A text fails on an effect
+  opposite to the sheet's (`none` passes either way, as for `way`), and one of the eight on a
+  `level` other than the one the English reader found. In English, an ordinal from "third" to
+  "tenth" may be on the sheet as a number or not (*widened by the third amendment below*).
+- **The tests** (`uv run pytest tests/test_languages.py`): a planted risk turned the other way, a
+  lost end price and a changed one each fail; "fourth" passes in English with 4 on the sheet or not;
+  the writers' prompts hold the claim and the facts, and no reader's prompt holds a fact.
+- **Judged on:** the guesses of 2026-12-21 and 2026-12-22, two files a day: the published one
+  (`docs/predicts/langs/D.json` on `origin/main` 165b8b0) and a new one, written with that file moved
+  away first, so nothing is kept, by `uv run fortuneteller languages --day D --save OUT`. On each
+  file a fresh reader a language compares every text with its English:
+  `uv run python scripts/write_catalogs.py guessmeaning OUT D FILE fr de it es nl zh-Hans ja uk`, 8
+  calls a file, 32 in all, outside the bars' calls. A *text* is one guess's statement and reasoning
+  in one of the eight languages; a front-page guess has two. The command prints the texts read, those with
+  a **changed end** (another date or direction, or an end price lost, changed or turned into
+  something else) and those with a **reversed point** (the opposite of the English, a reason or risk
+  pushing the market the other way, or a number made something it is not); its prompt,
+  `GUESS_MEANING`, defines both. Every flag counts towards the bars, even one a person reading it finds wrong.
+- **The bars,** on each day: (1) 0 new texts with a changed end; (2) new texts with a reversed point
+  at most 2 in 100 of the new texts read, and a smaller share than the published file's (if that is
+  0, the new one's must be 0 too); (3) at most 5 guesses held back, the confidence rule's expected number;
+  (4) at most 36 calls and under 30 minutes, as the command prints. (5) On 2026-12-22, all nine
+  languages for `BRN|down|2027-03-19|oil`, `GC / XAU|down|2027-02-05|news`,
+  `SXXP|up|2027-01-22|news`, `UKX|up|2027-01-22|news` and `TSX|up|2027-02-05|news`, which lack
+  between one and eight today.
+- **Known limits:** the judge is the same model as the writers, so an error they share can pass; it
+  is read once, so its own noise is in both counts; the two days are the ones the fault was found
+  on; an `effect` the extractor has wrong is written wrong in all eight, caught only by the English
+  reader or the judge; and nothing measures whether a text now follows its English `claim` too
+  closely, as nothing did before.
+- **Expected outcome:** bars 1 to 4 pass; bar 5 misses, by one language on one guess, as most evenings
+  hold something. The published files' shares are a guess from the few read by hand: 5 to 20 in 100.
+- **After:** if bars 1 to 4 pass, the new texts replace the two days' published ones and the evening
+  job uses the rule from its first run after the merge; a miss of bar 5 is recorded and its texts
+  stay in English, marked. If any of bars 1 to 4 misses, nothing is replaced, the miss is recorded,
+  and a next try has its own amendment. The other days with a `langs/` file, 2026-11-22 to
+  2026-12-20, are judged next, in an amendment that says which are written again.
+
+*The first try, 2026-12-23, and a second amendment before the second:* bars 1, 2 and 4 met, bar 3
+missed, so nothing was replaced.
+
+| Day | Texts read, published / new | Changed end | Reversed point | Held back | Calls, minutes |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | 727 / 626 | 14 / **0** | 6 / **0** | **17**, bar 5: missed | 34, 27.1 |
+| 2026-12-22 | 220 / 216 | 5 / **0** | 4 / **0** | **7**, bar 5: missed | 36, 11.8 |
+
+Commands as above; bar 5 (the five guesses) is not judged, as nothing was replaced.
+- **Why:** (a) of 2026-12-21's 17, 14 failed in English on numbers "not on the sheet": the
+  extractor now writes a point's numbers in its `fact`, and the sheet's numbers were read from the
+  notes alone. (b) Most of the rest failed on `way`: a risk's `way` has two honest readings
+  (attacks go up, shipments go down), and the form failed one of them although both named the
+  same effect on the market.
+- **The change:** the sheet's numbers are read from the notes and the facts; a `way` opposite to the sheet's
+  fails only where the reader and the sheet do not both name the same `effect`, `up` or `down`. A point
+  read as `missing` still fails. Two tests more plant each.
+- **What the change gives up:** a text that turns a fact round and keeps its effect ("rates fell,
+  which pushes gold down") now passes part 2; the judge's *reversed point* names it.
+- **The second try:** the same commands, bars and *After* on 2026-12-21 and 2026-12-22, and on
+  2026-12-20, whose texts were not read while making the change. The published files are not judged
+  again for the first two; for 2026-12-20 both are. Bar 5 is judged on the second try's file.
+- **Expected outcome:** bars 1, 2 and 4 pass on all three days. Bar 3 passes on 2026-12-20 and
+  2026-12-22 and may miss on 2026-12-21, which has 90 guesses. A miss is a miss.
+
+*The second try, 2026-12-23, and a third amendment before the third:* 2026-12-22 met every bar;
+bar 3 missed on the other two days, so nothing was replaced.
+
+| Day | Texts read, published / new | Changed end | Reversed point | Held back | Calls, minutes | The five guesses |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | 193 / 160 | 0 / 0 | 12 / **0** | **6**: missed | 22, 9.1 | |
+| 2026-12-21 | 727 / not read: the judge's prompt was too long for a command line | 14 / not read | 6 / not read | **7**: missed | 34, 22.4 | |
+| 2026-12-22 | 220 / 232 | 5 / **0** | 4 / **0** | 2 | 26, 10.0 | all in nine |
+
+- **Why:** two of 2026-12-21's were held in English for their meaning, CORN, whose `effects` its
+  reader and the extractor named differently, and GBPUSD, for an `extra`. The rest are number
+  words: "twice" and "a second" noted as 2, "a quarter" noted as 3 months, "two forces" left out of
+  the notes, and the Chinese "每1英镑", each 1 pound, read as an added 1.
+- **The change:** in English "twice", "second", "both" and "quarter" may be on the sheet as numbers
+  or not, as the ordinals may; the 1 of 每1 is not counted in Chinese. "Two" left out still fails. A
+  prompt reaches the model on its standard input: the longest of 2026-12-21 was 117 KB, near the
+  128 KB Linux takes as one argument, which a day of 100 guesses would pass. The judge reads at most
+  40 texts a call, so 2026-12-21 takes 2 or 3 a language.
+- **The third try:** the same commands, bars and *After* on 2026-12-20, 2026-12-21 and 2026-12-22,
+  all written again from nothing, and on 2026-12-19, not looked at so far. Of the published files
+  only 2026-12-19's is judged. This is the last try on these bars: a miss goes to the owner.
+- **Expected outcome:** every bar passes on the four days, 2026-12-21 the nearest to missing bar 3.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -1162,3 +1266,47 @@ the first after it.
 
 - **Follow-up:** the draft could pass `--save data/logs/<day>` to `languages`, so an evening's
   rounds can be counted. Not done here.
+
+### What each reason does to the market, and the price a guess names (2026-12-23)
+
+**In plain words:** written the new way, the translations keep the price a guess names and nearly
+always say rightly which way each reason pushes the market; the published ones are still the old. On four days a separate reader compared every text with its English: in the
+published ones it found 35 with the guess's end changed and 31 with a reason turned round, of 1,591; in the
+new ones none with a changed end and 3 with a turned reason, of 1,683. Three of the four days met
+every bar. The fourth, 2026-12-21, held back 6 of its 90 guesses where the bar was 5, so by the
+rule nothing is replaced until the owner decides. No native speaker read the texts, and the
+reader is the same model as the writers.
+
+The third try, [evidence](languages-effects.txt), its two commands as in the amendment; the totals,
+shares and bar 5 are counted from their output in the evidence's last section:
+
+| Day | Guesses | Texts read, published / new | (1) Changed end | (2) Reversed point | (3) Held back, at most 5 | (4) Calls, minutes | (5) The five guesses |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | 58 | 451 / 495 | 16 / **0**: met | 9 / **2**, 0.4 in 100: met | 2: met | 30, 21.4: met | |
+| 2026-12-20 | 22 | 193 / 214 | 0 / **0**: met | 12 / **0**: met | 2: met | 22, 8.9: met | |
+| 2026-12-21 | 90 | 727 / 726 | 14 / **0**: met | 6 / **1**, 0.1 in 100: met | **6: missed** | 34, 22.7: met | |
+| 2026-12-22 | 26 | 220 / 248 | 5 / **0**: met | 4 / **0**: met | 0: met | 24, 10.8: met | all in nine: met |
+
+- **It took three tries.** The first two missed bar 3 and are in the amendments above. Three of the
+  four days shaped the changes; 2026-12-19, looked at only in the third, met every bar, as
+  2026-12-20 did not when it was new in the second.
+- **2026-12-21's six:** four in every language, their English failing its own check (VIX for an
+  `extra`, T5YIE and USDCNY for a "two" left out of the notes, CORN for effects the two readings named
+  differently), and two in Chinese alone, for the number word 五, five, which is there only in 周五, Friday (the evidence's last lines). That is a
+  fault of the check, not of the texts.
+- **The published shares** of reversed points, expected 5 to 20 in 100, were 0.8, 1.8, 2.0 and 6.2:
+  only 2026-12-20's was in the range.
+- **What weakens the comparison:** the checks were loosened after seeing which guesses of these same days they
+  held, so bar 3 is partly tuned to them, against the Legend's rule; 2026-12-19 alone was not. And
+  the published files of 2026-12-21 and 2026-12-22 were read in the first try, all of a language's texts in one
+  call, the new ones at most 40 a call, so the two readings were not alike.
+- **The three flags in the new texts,** which count: two Ukrainian XLE texts and a Dutch 10-year rate text
+  present a recent rise as pushing the market up, where the English expects it to be given back.
+
+*Decided 2026-12-23, by the owner:* the miss of 2026-12-21, 6 held where at most 5 may be, is
+accepted: the new translator writes from the next draft on, and the four days' published files are
+replaced by the third try's, in a pull request of their own. The bar stays 5, and the verdict above
+stays a miss. The Chinese check no longer counts the number in a weekday (周五); a count beside one,
+as in 每周三次, three times a week, still counts. The days before 2026-12-19 keep their old
+translations until they are judged, under an amendment of their own.
+

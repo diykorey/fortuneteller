@@ -850,6 +850,7 @@ def _stub(prompt: str, calls: list[str]) -> str:
             "hedge": "none",
             "language": cli.LANG_NAMES[lang],
             "points": [p["way"] for p in POINTS[market]],
+            "effects": [p.get("effect", "none") for p in POINTS[market]],
             "extra": lang == "ja" and market == "BTC",
         }
     return json.dumps(forms)
@@ -1099,7 +1100,7 @@ def test_part_2_passes_a_languages_base_name_and_none_but_not_a_turned_or_lost_p
     sheet = {"market": "BTC", "direction": "down", "from": "2026-12-10", "last": "2027-02-12"}
     sheet |= {"label": "our guess", "hedge": "low"}
     sheet["points"] = [{"note": "a", "way": "up"}, {"note": "b", "way": "down"}]  # type: ignore[assignment]
-    form = {k: v for k, v in sheet.items() if k != "points"}
+    form = {k: v for k, v in sheet.items() if k != "points"} | {"effects": ["none", "none"]}
 
     # when part 2 compares the form naming the language and the points
     bad = cli.guess_form_bad(form | {"language": language, "points": points}, sheet, "zh-Hans")
@@ -1133,6 +1134,138 @@ def test_part_2_holds_a_translation_to_the_confidence_its_english_states(
 
     # then a dropped or added confidence fails in a translation; English may state none
     assert (bad == []) is passes, bad
+
+
+OIL = {"market": "BRN", "direction": "down", "from": "2026-12-22", "last": "2027-03-19"}
+OIL |= {"label": "our guess", "hedge": "low"}
+
+
+@pytest.mark.parametrize(
+    ("effect", "level", "fault"),
+    [
+        ("up", "88", ""),
+        ("none", "88 dollars", ""),
+        ("down", "88", "effects ['down'] not ['up']"),
+        ("up", "none", "level none not 88"),
+        ("up", "90", "level 90 not 88"),
+    ],
+)
+def test_part_2_fails_a_risk_turned_the_other_way_and_a_lost_end_level(
+    effect: str, level: str, fault: str
+) -> None:
+    # given oil guessed below 88 dollars, wrong if attacks cut shipments and so lift the price
+    note = {"note": "attacks and shipments", "way": "down", "effect": "up"}
+    sheet = OIL | {"level": "88", "points": [note]}
+    form = OIL | {"language": "German", "points": ["down"], "effects": [effect], "level": level}
+
+    # when part 2 compares a German text's form
+    bad = cli.guess_form_bad(form, sheet, "de")
+
+    # then the risk said to push oil down fails, and so does an end level lost or changed
+    assert bad == ([fault] if fault else [])
+
+
+@pytest.mark.parametrize(
+    ("effect", "way", "passes"),
+    [("up", "up", True), ("up", "missing", False), ("none", "up", False), ("none", "down", True)],
+)
+def test_a_way_read_the_other_way_passes_only_where_the_effect_is_agreed(
+    effect: str, way: str, passes: bool
+) -> None:
+    # given a sheet whose risk of cut shipments goes down and pushes oil up
+    sheet = OIL | {"points": [{"note": "attacks and shipments", "way": "down", "effect": "up"}]}
+    form = OIL | {"language": "German", "points": [way], "effects": [effect]}
+
+    # when a reader takes the attacks, not the shipments, as what goes up
+    bad = cli.guess_form_bad(form, sheet, "de")
+
+    # then it passes while the effect on the market is the sheet's, and never on a lost point
+    assert (bad == []) is passes, bad
+
+
+def test_chinese_may_price_each_1_pound_but_not_add_a_1() -> None:
+    # given a Chinese text pricing the pound "each 1 pound", and one with a 1 of its own
+    pound = {"statement": "每1英镑能换到的美元将更少。", "why": "5比4。"}
+    added = {"statement": "英镑将下跌1%。", "why": "5比4。"}
+
+    # when part 1 reads them against a sheet of 4 and 5
+    found = [cli.guess_part1(t, [4.0, 5.0], "zh-Hans") for t in (pound, added)]
+
+    # then only the added 1 fails
+    assert found == [[], ["numbers: [1.0] not on the sheet, [] missing"]]
+
+
+def test_a_prompt_longer_than_one_argument_may_be_reaches_the_model(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given a model command that answers how much it was sent
+    fake = tmp_path / "claude"
+    fake.write_text('#!/bin/sh\necho "{\\"result\\": \\"$(wc -c | tr -d " ")\\"}"\n')
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}:/usr/bin:/bin")
+
+    # when it is sent 200,000 bytes, over Linux's 131,072 for one argument
+    answer = cli._run_model("x" * 200_000, web=False)
+
+    # then all of them arrive
+    assert answer == "200000"
+
+
+def test_the_sheets_numbers_are_its_points_facts_too() -> None:
+    # given an extractor that leaves Bitcoin's numbers out of its notes and in its facts
+    def run(prompt: str) -> str:
+        if prompt.startswith("Below are texts"):
+            facts = ["It fell 5.5 in 100.", "Rates rose 2 times."]
+            points = [
+                {"note": "a move", "way": p["way"], "fact": f} for p, f in zip(POINTS["BTC"], facts)
+            ]
+            return json.dumps({"0": points, "1": POINTS["ITB"]})
+        return _stub(prompt, [])
+
+    # when the day's languages are run
+    done = cli.languages_day(GUESS_ROWS, [], "2026-12-10", run=run)
+
+    # then the English passes and French is written
+    assert "fr" in done.record["BTC|down|2027-02-12|news"]["ledger"]["texts"]
+
+
+def test_an_english_ordinal_may_be_on_the_sheet_or_not() -> None:
+    # given an English that says "a fourth straight day"
+    text = {"statement": "It will be higher.", "why": "It rose for a fourth straight day."}
+
+    # when part 1 reads it against a sheet that notes the 4, one that does not, and one with a 5
+    found = [cli.guess_part1(text, n, "en") for n in ([4.0], [], [5.0])]
+
+    # then only the number it never says fails; "twice" and "a quarter" count alike, and a
+    # translation must still write the sheet's 4
+    twice = {"statement": "It will fall.", "why": "They bought twice, and it fell over a quarter."}
+    assert cli.guess_part1(twice, [2.0, 3.0], "en") == []
+    assert found == [[], [], ["numbers: [] not on the sheet, [5.0] missing"]]
+    assert cli.guess_part1({"statement": "Es steigt.", "why": "x"}, [4.0], "de")
+
+
+def test_the_writers_get_the_claim_and_what_each_point_does_to_the_market() -> None:
+    # given a day whose Bitcoin points carry a fact and an effect
+    prompts: list[str] = []
+
+    def run(prompt: str) -> str:
+        prompts.append(prompt)
+        if prompt.startswith("Below are texts"):
+            points = [p | {"fact": "Bitcoin fell.", "effect": "none"} for p in POINTS["BTC"]]
+            return json.dumps({"0": points, "1": POINTS["ITB"]})
+        return _stub(prompt, [])
+
+    # when the day's languages are run
+    cli.languages_day(GUESS_ROWS, [], "2026-12-10", run=run)
+
+    # then every writer's and rewriter's sheet holds the statement's claim and the point's fact
+    wrote = [p for p in prompts if p.startswith("You w")]
+    assert len(wrote) > 8
+    assert all('"claim"' in p and '"effect"' in p for p in wrote)
+    assert all(GUESS_ROWS[0]["statement"] in p for p in wrote if '"market": "BTC"' in p)
+    assert all("Bitcoin fell." in p for p in wrote if '"market": "BTC"' in p)
+    # and no reader is told the facts or effects it is asked for
+    assert not any("Bitcoin fell." in p for p in prompts if p.startswith("Each text below"))
 
 
 def test_the_writers_are_asked_for_the_sheets_confidence() -> None:
@@ -1268,3 +1401,17 @@ def test_the_reviews_file_holds_each_ledger_review_it_was_written_from() -> None
         assert record["texts"]["en"] == ledger[key]["review"], key
         assert record["en_hash"] == cli.review_hash(record["texts"]["en"]), key
         assert set(record["texts"]) <= set(cli.LANGUAGES)
+
+
+def test_a_chinese_weekday_is_no_number_word() -> None:
+    # given
+    friday = {"statement": "周五收盘价会更低。", "why": "星期三公布4。"}
+    five = {"statement": "五个原因。", "why": "周五公布4。"}
+    thrice = {"statement": "每周三次。", "why": "4。"}
+
+    # when
+    found = [cli.guess_part1(t, [4.0], "zh-Hans") for t in (friday, five, thrice)]
+
+    # then
+    assert found[0] == []
+    assert found[1] and found[2]

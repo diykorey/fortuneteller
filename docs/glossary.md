@@ -1140,6 +1140,9 @@ Terms are grouped by what they are about, alphabetical within each group.
   against it.
 - **Native write-up** — *added 2026-12-09* ([step 96](steps/languages.md)): a text written in a
   language from its fact sheet, in that language's usual phrasing, not translated from another.
+- **Changed end, reversed point** — *added 2026-12-23* ([step 96](steps/languages.md)): two faults
+  of a translated guess, named by a fresh reader given it and its English: a date, direction or end
+  price lost or changed; and a reason or risk said to push the market the other way.
 - **Fact check** — *added 2026-12-09* ([step 96](steps/languages.md)): part 1, code finds every
   number and date of a text on its fact sheet and every count of the sheet in the text; part 2, a
   fresh reader given only the text fills a fixed JSON form, which code compares with the sheet

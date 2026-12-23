@@ -299,8 +299,11 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   after it merges. 4c, the past guesses, done 2026-12-14: all 395 guesses of 21 days written, the language chips
   shown; within the calls and minutes, 35 guesses held (at most 30 expected), the readers missed in
   Chinese by one card. 4d, the reviews, done 2026-12-14: all 20 in nine,
-  none held, the readers matching on every one; its evening bar from the first new review. Next:
-  4d's evening bar, from the first evening that writes a new review.
+  none held, the readers matching on every one; its evening bar from the first new review. Asked
+  2026-12-23: a translation keeps the price a guess names and what each reason does to the
+  market; over four days changed ends fell from 35 to 0 and turned reasons from 31 to 3, one bar
+  missed by one guess and accepted by the owner. Next: the four days' files replaced, the older
+  days judged, and 4d's evening bar, from the first evening that writes a new review.
 - **Step 86: the UK's Ofgem price cap** ([the spec](steps/ofgem-cap.md)): the cap on the page's
   UK part, now and next, and *our guess* of the next cap's direction from wholesale gas, kept
   before each announcement. The way chosen 2026-12-06 by the owner. Step 1 done: over 25
