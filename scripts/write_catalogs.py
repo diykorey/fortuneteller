@@ -862,13 +862,17 @@ def guessmeaning(out: Path, day: str, source: Path, langs: list[str]) -> None:
 
     def one(lang: str) -> tuple[list[str], dict[str, object]]:
         shown = [(k, t) for k, t in pairs if lang in t]
-        texts = "\n\n".join(
+        listed = [
             f"{i}:\nEnglish: {t['en']['statement']} {t['en']['why']}\n"
             f"{NAMES[lang][0]}: {t[lang]['statement']} {t[lang]['why']}"
             for i, (_, t) in enumerate(shown)
-        )
-        prompt = GUESS_MEANING.format(name=NAMES[lang][0], texts=texts)
-        return [k for k, _ in shown], answer_json(cli._run_model(prompt, web=False))
+        ]
+        form: dict[str, object] = {}
+        for at in range(0, len(listed), 40):
+            texts = "\n\n".join(listed[at : at + 40])
+            prompt = GUESS_MEANING.format(name=NAMES[lang][0], texts=texts)
+            form |= answer_json(cli._run_model(prompt, web=False))
+        return [k for k, _ in shown], form
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         done = dict(zip(langs, pool.map(one, langs)))

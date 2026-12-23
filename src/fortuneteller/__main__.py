@@ -4471,13 +4471,20 @@ def _run_model(prompt: str, web: bool) -> str:
     no tool but web search, none of the user's settings, hooks or servers, an environment of
     ``PATH`` and ``HOME`` alone and an empty folder (step 57, R6, docs/steps/technical-fixes.md)."""
     tools = "WebSearch" if web else ""
-    command = ["claude", "-p", prompt, "--model", GUESS_MODEL, "--output-format", "json"]
+    command = ["claude", "-p", "--model", GUESS_MODEL, "--output-format", "json"]
     command += ["--tools", tools, "--allowedTools", tools, "--strict-mcp-config"]
     command += ["--setting-sources", "project"]
     env = {name: os.environ[name] for name in ("PATH", "HOME") if name in os.environ}
     with tempfile.TemporaryDirectory() as empty:
         done = subprocess.run(
-            command, capture_output=True, text=True, timeout=1800, check=True, env=env, cwd=empty
+            command,
+            input=prompt,  # not an argument: Linux takes none over 128 KB, a day of 100 guesses
+            capture_output=True,
+            text=True,
+            timeout=1800,
+            check=True,
+            env=env,
+            cwd=empty,
         )
     return str(json.loads(done.stdout)["result"])
 
@@ -6717,8 +6724,10 @@ EN_NUMBER_WORDS = {
     "million": 1e6,
     "billion": 1e9,
 }
-# An English ordinal's number may be on the sheet ("a fourth straight day", noted as 4) or not.
-EN_ORDINALS = ("third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth")
+# English words whose number may be on the sheet or not: "a fourth straight day" is noted as 4,
+# "twice" as 2 times, "a quarter" as 3 months.
+EN_MAY_COUNT = {"twice": 2, "second": 2, "both": 2, "third": 3, "quarter": 3, "fourth": 4}
+EN_MAY_COUNT |= {"fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
 
 
 def guess_key(r: Mapping[str, str]) -> str:
@@ -6837,15 +6846,14 @@ def guess_part1(pair: Mapping[str, str], numbers: Sequence[float], lang: str) ->
     bad = []
     if not str(pair.get("statement", "")).strip() or not str(pair.get("why", "")).strip():
         return ["missing"]
-    got = guess_numbers(text, lang)
+    # Chinese prices a currency by "每1英镑", each 1 pound; that 1 is no number of the guess.
+    got = guess_numbers(re.sub(r"每1(?![\d.,])", "每", text) if lang == "zh-Hans" else text, lang)
     if got != list(numbers):
         extra = [n for n in got if n not in numbers]
         lost = [n for n in numbers if n not in got]
         if lang == "en":
-            ordinals = [
-                n for n, w in enumerate(EN_ORDINALS, 3) if re.search(rf"\b{w}\b", text, re.I)
-            ]
-            lost = [n for n in lost if n not in ordinals]
+            may = {n for w, n in EN_MAY_COUNT.items() if re.search(rf"\b{w}\b", text, re.I)}
+            lost = [n for n in lost if n not in may]
         if extra or lost:
             bad.append(f"numbers: {extra} not on the sheet, {lost} missing")
     if lang != "en":

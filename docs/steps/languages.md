@@ -683,7 +683,7 @@ reason does to the market, and the price a guess names.
   statement names, or `none`; the English reader's `level` goes on the sheet as the one the eight must match. A text fails on an effect
   opposite to the sheet's (`none` passes either way, as for `way`), and one of the eight on a
   `level` other than the one the English reader found. In English, an ordinal from "third" to
-  "tenth" may be on the sheet as a number or not.
+  "tenth" may be on the sheet as a number or not (*widened by the third amendment below*).
 - **The tests** (`uv run pytest tests/test_languages.py`): a planted risk turned the other way, a
   lost end price and a changed one each fail; "fourth" passes in English with 4 on the sheet or not;
   the writers' prompts hold the claim and the facts, and no reader's prompt holds a fact.
@@ -742,6 +742,29 @@ Commands as above; bar 5 (the five guesses) is not judged, as nothing was replac
   again for the first two; for 2026-12-20 both are. Bar 5 is judged on the second try's file.
 - **Expected outcome:** bars 1, 2 and 4 pass on all three days. Bar 3 passes on 2026-12-20 and
   2026-12-22 and may miss on 2026-12-21, which has 90 guesses. A miss is a miss.
+
+*The second try, 2026-12-23, and a third amendment before the third:* 2026-12-22 met every bar;
+bar 3 missed on the other two days, so nothing was replaced.
+
+| Day | Texts read, published / new | Changed end | Reversed point | Held back | Calls, minutes | The five guesses |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | 193 / 160 | 0 / 0 | 12 / **0** | **6**: missed | 22, 9.1 | |
+| 2026-12-21 | 727 / not read: the judge's prompt was too long for a command line | 14 / not read | 6 / not read | **7**: missed | 34, 22.4 | |
+| 2026-12-22 | 220 / 232 | 5 / **0** | 4 / **0** | 2 | 26, 10.0 | all in nine |
+
+- **Why:** two of 2026-12-21's were held in English for their meaning, CORN, whose `effects` its
+  reader and the extractor named differently, and GBPUSD, for an `extra`. The rest are number
+  words: "twice" and "a second" noted as 2, "a quarter" noted as 3 months, "two forces" left out of
+  the notes, and the Chinese "每1英镑", each 1 pound, read as an added 1.
+- **The change:** in English "twice", "second", "both" and "quarter" may be on the sheet as numbers
+  or not, as the ordinals may; the 1 of 每1 is not counted in Chinese. "Two" left out still fails. A
+  prompt reaches the model on its standard input: the longest of 2026-12-21 was 117 KB, near the
+  128 KB Linux takes as one argument, which a day of 100 guesses would pass. The judge reads at most
+  40 texts a call, so 2026-12-21 takes 2 or 3 a language.
+- **The third try:** the same commands, bars and *After* on 2026-12-20, 2026-12-21 and 2026-12-22,
+  all written again from nothing, and on 2026-12-19, not looked at so far. Of the published files
+  only 2026-12-19's is judged. This is the last try on these bars: a miss goes to the owner.
+- **Expected outcome:** every bar passes on the four days, 2026-12-21 the nearest to missing bar 3.
 
 ## How you know it is right
 

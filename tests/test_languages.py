@@ -1183,6 +1183,34 @@ def test_a_way_read_the_other_way_passes_only_where_the_effect_is_agreed(
     assert (bad == []) is passes, bad
 
 
+def test_chinese_may_price_each_1_pound_but_not_add_a_1() -> None:
+    # given a Chinese text pricing the pound "each 1 pound", and one with a 1 of its own
+    pound = {"statement": "每1英镑能换到的美元将更少。", "why": "5比4。"}
+    added = {"statement": "英镑将下跌1%。", "why": "5比4。"}
+
+    # when part 1 reads them against a sheet of 4 and 5
+    found = [cli.guess_part1(t, [4.0, 5.0], "zh-Hans") for t in (pound, added)]
+
+    # then only the added 1 fails
+    assert found == [[], ["numbers: [1.0] not on the sheet, [] missing"]]
+
+
+def test_a_prompt_longer_than_one_argument_may_be_reaches_the_model(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given a model command that answers how much it was sent
+    fake = tmp_path / "claude"
+    fake.write_text('#!/bin/sh\necho "{\\"result\\": \\"$(wc -c | tr -d " ")\\"}"\n')
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}:/usr/bin:/bin")
+
+    # when it is sent 200,000 bytes, over Linux's 131,072 for one argument
+    answer = cli._run_model("x" * 200_000, web=False)
+
+    # then all of them arrive
+    assert answer == "200000"
+
+
 def test_the_sheets_numbers_are_its_points_facts_too() -> None:
     # given an extractor that leaves Bitcoin's numbers out of its notes and in its facts
     def run(prompt: str) -> str:
@@ -1208,7 +1236,10 @@ def test_an_english_ordinal_may_be_on_the_sheet_or_not() -> None:
     # when part 1 reads it against a sheet that notes the 4, one that does not, and one with a 5
     found = [cli.guess_part1(text, n, "en") for n in ([4.0], [], [5.0])]
 
-    # then only the number it never says fails, and a translation must still write the sheet's 4
+    # then only the number it never says fails; "twice" and "a quarter" count alike, and a
+    # translation must still write the sheet's 4
+    twice = {"statement": "It will fall.", "why": "They bought twice, and it fell over a quarter."}
+    assert cli.guess_part1(twice, [2.0, 3.0], "en") == []
     assert found == [[], [], ["numbers: [] not on the sheet, [5.0] missing"]]
     assert cli.guess_part1({"statement": "Es steigt.", "why": "x"}, [4.0], "de")
 
