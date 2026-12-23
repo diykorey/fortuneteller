@@ -1269,15 +1269,16 @@ the first after it.
 
 ### What each reason does to the market, and the price a guess names (2026-12-23)
 
-**In plain words:** the translations now say which way each reason pushes the market and keep the
-price a guess names. On four days a separate reader compared every text with its English: in the
+**In plain words:** written the new way, the translations keep the price a guess names and nearly
+always say rightly which way each reason pushes the market; the published ones are still the old. On four days a separate reader compared every text with its English: in the
 published ones it found 35 with the guess's end changed and 31 with a reason turned round, of 1,591; in the
 new ones none with a changed end and 3 with a turned reason, of 1,683. Three of the four days met
 every bar. The fourth, 2026-12-21, held back 6 of its 90 guesses where the bar was 5, so by the
 rule nothing is replaced until the owner decides. No native speaker read the texts, and the
 reader is the same model as the writers.
 
-The third try, [evidence](languages-effects.txt), its two commands as in the amendment:
+The third try, [evidence](languages-effects.txt), its two commands as in the amendment; the totals,
+shares and bar 5 are counted from their output in the evidence's last section:
 
 | Day | Guesses | Texts read, published / new | (1) Changed end | (2) Reversed point | (3) Held back, at most 5 | (4) Calls, minutes | (5) The five guesses |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1291,9 +1292,14 @@ The third try, [evidence](languages-effects.txt), its two commands as in the ame
   2026-12-20 did not when it was new in the second.
 - **2026-12-21's six:** four in every language, their English failing its own check (VIX for an
   `extra`, T5YIE and USDCNY for a "two" left out of the notes, CORN for effects the two readings named
-  differently), and two in Chinese alone, for the number word 五, which is also in 周五, Friday. None
-  was held for a wrong translation that a person found; the texts were not read by one.
-- **The published shares** were lower than the 5 to 20 in 100 expected: 1 to 6 in 100 for a reversed point.
+  differently), and two in Chinese alone, for the number word 五, five, which is there only in 周五, Friday (the evidence's last lines). That is a
+  fault of the check, not of the texts.
+- **The published shares** of reversed points, expected 5 to 20 in 100, were 0.8, 1.8, 2.0 and 6.2:
+  only 2026-12-20's was in the range.
+- **What weakens the comparison:** the checks were loosened after seeing which guesses of these same days they
+  held, so bar 3 is partly tuned to them, against the Legend's rule; 2026-12-19 alone was not. And
+  the published files of 2026-12-21 and 2026-12-22 were read in the first try, all of a language's texts in one
+  call, the new ones at most 40 a call, so the two readings were not alike.
 - **The three flags in the new texts,** which count: two Ukrainian XLE texts and a Dutch 10-year rate text
   present a recent rise as pushing the market up, where the English expects it to be given back.
 

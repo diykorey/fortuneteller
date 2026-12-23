@@ -273,3 +273,48 @@ languages: 2026-12-22, 26 guesses, 24 calls, 10.8 minutes, 0 held
     BRN|down|2027-04-16|oil ledger: level True, []
     XLE|down|2027-03-19|oil ledger: level True, []
 2026-12-19: 451 texts, 16 with a changed end, 9 with a reversed point
+
+## judge-pub-20 (run with the second try)
+2026-12-20 fr: 21 texts, 0 flagged
+2026-12-20 de: 23 texts, 2 flagged
+    SHCOMP|up|2027-03-12|news front: level False, ["AI trade's weakness turned into an AI boom whose fading is the risk"]
+    SHCOMP|up|2027-03-12|news ledger: level False, ["AI trade's weakness turned into an AI boom whose fading is the risk"]
+2026-12-20 it: 25 texts, 2 flagged
+    UGA|down|2027-01-22|grounded ledger: level False, ['Brent staying above 90 becomes rising above 90']
+    USDJPY|down|2027-02-05|grounded ledger: level False, ['two forces both pushing the yen up become forces weighed against each other', 'dollar holding above 161 becomes rising above 161']
+2026-12-20 es: 24 texts, 0 flagged
+2026-12-20 nl: 25 texts, 0 flagged
+2026-12-20 zh-Hans: 25 texts, 2 flagged
+    SHCOMP|up|2027-03-12|news front: level False, ['AI trade drag said to be weakening']
+    SHCOMP|up|2027-03-12|news ledger: level False, ['AI trade drag said to be weakening']
+2026-12-20 ja: 25 texts, 2 flagged
+    VIX|up|2027-01-22|news front: level False, ['6,000 job loss shown as unsigned change']
+    VIX|up|2027-01-22|news ledger: level False, ['6,000 job loss shown as unsigned change']
+2026-12-20 uk: 25 texts, 4 flagged
+    SHCOMP|up|2027-03-12|news front: level False, ['AI trade drags stocks, its weakening called the risk']
+    SHCOMP|up|2027-03-12|news ledger: level False, ['AI trade drags stocks, its weakening called the risk']
+    VIX|up|2027-01-22|news front: level False, ['Warsh expected to say next steps, not withholding']
+    VIX|up|2027-01-22|news ledger: level False, ['Warsh expected to say next steps, not withholding']
+2026-12-20: 193 texts, 0 with a changed end, 12 with a reversed point
+
+# The totals, and bar 5: a count over the judge's prints and the third try's file
+published 2026-12-19: 451 texts, changed end 16, reversed 9 = 2.0 in 100
+published 2026-12-20: 193 texts, changed end 0, reversed 12 = 6.2 in 100
+published 2026-12-21: 727 texts, changed end 14, reversed 6 = 0.8 in 100
+published 2026-12-22: 220 texts, changed end 5, reversed 4 = 1.8 in 100
+published, four days: 1591 texts, changed end 35, reversed 31
+new, third try 2026-12-19: 495 texts, changed end 0, reversed 2 = 0.4 in 100
+new, third try 2026-12-20: 214 texts, changed end 0, reversed 0 = 0.0 in 100
+new, third try 2026-12-21: 726 texts, changed end 0, reversed 1 = 0.1 in 100
+new, third try 2026-12-22: 248 texts, changed end 0, reversed 0 = 0.0 in 100
+new, third try, four days: 1683 texts, changed end 0, reversed 3
+second/new22 held: ['held: COMP 2027-03-05 all numbers: [] not on the sheet, [2.0] missing', 'held: CORN 2027-02-05 all numbers: [] not on the sheet, [2.0] missing']
+new22 held: []
+third try BRN|down|2027-03-19|oil {'ledger': '9 languages'}
+third try GC / XAU|down|2027-02-05|news {'front': '9 languages', 'ledger': '9 languages'}
+third try SXXP|up|2027-01-22|news {'front': '9 languages', 'ledger': '9 languages'}
+third try UKX|up|2027-01-22|news {'ledger': '9 languages'}
+third try TSX|up|2027-02-05|news {'ledger': '9 languages'}
+held for 五: USDCAD 2027-05-28 ['上周五，一']
+held for 五: USDJPY 2027-06-11 ['上周五把利']
+held for 五: USDJPY 2027-01-07 ['周五，日']
