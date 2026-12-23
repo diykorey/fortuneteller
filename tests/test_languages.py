@@ -1401,3 +1401,17 @@ def test_the_reviews_file_holds_each_ledger_review_it_was_written_from() -> None
         assert record["texts"]["en"] == ledger[key]["review"], key
         assert record["en_hash"] == cli.review_hash(record["texts"]["en"]), key
         assert set(record["texts"]) <= set(cli.LANGUAGES)
+
+
+def test_a_chinese_weekday_is_no_number_word() -> None:
+    # given
+    friday = {"statement": "周五收盘价会更低。", "why": "星期三公布4。"}
+    five = {"statement": "五个原因。", "why": "周五公布4。"}
+    thrice = {"statement": "每周三次。", "why": "4。"}
+
+    # when
+    found = [cli.guess_part1(t, [4.0], "zh-Hans") for t in (friday, five, thrice)]
+
+    # then
+    assert found[0] == []
+    assert found[1] and found[2]

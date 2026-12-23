@@ -1303,3 +1303,10 @@ shares and bar 5 are counted from their output in the evidence's last section:
 - **The three flags in the new texts,** which count: two Ukrainian XLE texts and a Dutch 10-year rate text
   present a recent rise as pushing the market up, where the English expects it to be given back.
 
+*Decided 2026-12-23, by the owner:* the miss of 2026-12-21, 6 held where at most 5 may be, is
+accepted: the new translator writes from the next draft on, and the four days' published files are
+replaced by the third try's, in a pull request of their own. The bar stays 5, and the verdict above
+stays a miss. The Chinese check no longer counts the number in a weekday (周五); a count beside one,
+as in 每周三次, three times a week, still counts. The days before 2026-12-19 keep their old
+translations until they are judged, under an amendment of their own.
+

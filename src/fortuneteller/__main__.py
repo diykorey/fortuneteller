@@ -6860,6 +6860,10 @@ def guess_part1(pair: Mapping[str, str], numbers: Sequence[float], lang: str) ->
         scale = "|".join(SCALES.get(lang, {}))
         plain = re.sub(rf"\d[\d.,\u00a0\u202f\u2009 ]*\s*(?:{scale})", " ", text) if scale else text
         plain = re.sub(r"[一二三四五六七八九十]+月|三文鱼", " ", plain)
+        # 周五 is Friday, not a five; 每周三次, three times a week, still counts.
+        plain = re.sub(
+            r"(?<![一二两三四五六七八九十\d每])(?:周|星期|礼拜)[一二三四五六]", " ", plain
+        )
         listed: Any = catalogs()[lang].get("check.number_words", [])
         words = [str(w) for w in listed]
         hits = [

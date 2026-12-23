@@ -11,6 +11,19 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-23: The new translator is used though one bar was missed, by the owner
+
+- **What:** the translator that is told what each reason does to the market writes the pages from the
+  next draft on, and the published translations of 2026-12-19 to 12-22 are replaced by its own.
+  Chosen over using it for new days only, and over holding it back.
+- **Why:** over the four days the texts with the guess's end changed fell from 35 of 1,591 to 0 of
+  1,683, and those with a reason turned round from 31 to 3. The bar missed was 2026-12-21's: 6
+  guesses held back in some language, where at most 5 may be.
+- **Known when chosen:** the checks had been loosened after seeing what they held on three of the
+  four days, and the reader that compared the texts is the same model as the writers.
+- **Retires:** nothing; the bars stay as they are for the next trial.
+- **Where:** [the results](steps/languages.md#what-each-reason-does-to-the-market-and-the-price-a-guess-names-2026-12-23).
+
 ## 2026-12-17: On time at the gate is before New York opens, by the owner
 
 - **What:** the [gate](roadmap.md) of 2027-01-31 counts a release day as on time when its rows are
