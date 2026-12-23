@@ -11,6 +11,19 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-23: The runner's evenings go on after a second miss, by the owner
+
+- **What:** the evening of 2026-12-22 is a miss, the second of its bar after 2026-12-17, and the
+  third try goes on with the bar unchanged. 2026-12-18 stays *not counted*. Chosen over counting
+  2026-12-18 as a miss too, and over pausing until the cause is fixed.
+- **Why:** the runner's own part held on 2026-12-18, 12-21 and 12-22. What failed on 12-22 was the
+  laptop's: it left the front page's pull request open, because GitHub does not link the email of
+  the commits made on the laptop to the owner's account.
+- **The fix:** the owner adds that email to the GitHub account; the job's check stays as it is.
+  Chosen over loosening the check, which keeps a stranger's commit from being published.
+- **Retires:** nothing.
+- **Where:** [the evenings](steps/move-to-runner.md#the-evening).
+
 ## 2026-12-23: The new translator is used though one bar was missed, by the owner
 
 - **What:** the translator that is told what each reason does to the market writes the pages from the

@@ -407,7 +407,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   ([the fix](steps/consensus-fallback.md#amended-2026-12-18-a-day-nasdaq-does-not-answer)), its
   results read on the runner's evenings to 2026-12-31. The runner reaches Nasdaq again on Ubuntu
   24.04's own Python (#735); its evening of 2026-12-18 is not counted (the laptop asleep, nothing
-  to grade). The three evenings are 2026-12-21, which passes (nothing to grade), 12-22 and 12-23.
+  to grade). 2026-12-21 passes (nothing to grade); 12-22 is a miss, the laptop leaving the front
+  page's pull request open for a commit GitHub does not link to the owner, who goes on with the third
+  try ([why](decisions.md#2026-12-23-the-runners-evenings-go-on-after-a-second-miss-by-the-owner)).
+  Next: the evenings of 12-23 and 12-24, one of three passed.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
   from the headline instead of the core print. The next, claims of 2026-11-19, is logged (114
