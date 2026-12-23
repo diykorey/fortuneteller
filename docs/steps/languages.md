@@ -679,34 +679,44 @@ reason does to the market, and the price a guess names.
   `effect`, the way it pushes the guessed market's price (`up`, `down`, `none`). The writers' sheet
   adds both, and `claim`, the statement in English. The texts are still written natively from the
   sheet, never sentence by sentence. The reader gets the notes alone, as before, and fills
-  `effects` and `level`, the end price the statement names, or `none`. A text fails on an effect
+  `effects` (its own reading of each point's `effect`, in order) and `level`, the end price the
+  statement names, or `none`; the English reader's `level` goes on the sheet as the one the eight must match. A text fails on an effect
   opposite to the sheet's (`none` passes either way, as for `way`), and one of the eight on a
   `level` other than the one the English reader found. In English, an ordinal from "third" to
   "tenth" may be on the sheet as a number or not.
 - **The tests** (`uv run pytest tests/test_languages.py`): a planted risk turned the other way, a
   lost end price and a changed one each fail; "fourth" passes in English with 4 on the sheet or not;
   the writers' prompts hold the claim and the facts, and no reader's prompt holds a fact.
-- **Judged on:** the guesses of 2026-12-21 and 2026-12-22, every text written again from nothing
-  (`uv run fortuneteller languages --day D --save OUT`, their `langs/` files moved away first). A fresh reader a
-  language then compares each text with its English and names a changed end or a reversed point
-  (`uv run python scripts/write_catalogs.py guessmeaning OUT D FILE fr de it es nl zh-Hans ja uk`),
-  once on the published file and once on the new one, its two prints compared. Every flag counts;
-  none is argued away, and what I think of one is written beside it.
-- **The bars,** on each day: (1) 0 new texts with a changed end; (2) at most 1 in 50 new texts with a
-  reversed point, and fewer than the published file's share; (3) at most 5 guesses held back, as in
-  the confidence rule; (4) at most 36 calls and under 30 minutes. And (5) on 2026-12-22 the five
-  guesses missing a language (oil to 2027-03-19, gold, Europe, the UK, Canada to 2027-02-05) are
-  in all nine.
+- **Judged on:** the guesses of 2026-12-21 and 2026-12-22, two files a day: the published one
+  (`docs/predicts/langs/D.json` on `origin/main` 165b8b0) and a new one, written with that file moved
+  away first, so nothing is kept, by `uv run fortuneteller languages --day D --save OUT`. On each
+  file a fresh reader a language compares every text with its English:
+  `uv run python scripts/write_catalogs.py guessmeaning OUT D FILE fr de it es nl zh-Hans ja uk`, 8
+  calls a file, 32 in all, outside the bars' calls. A *text* is one guess's statement and reasoning
+  in one of the eight languages; a front-page guess has two. The command prints the texts read, those with
+  a **changed end** (another date or direction, or an end price lost, changed or turned into
+  something else) and those with a **reversed point** (the opposite of the English, a reason or risk
+  pushing the market the other way, or a number made something it is not); its prompt,
+  `GUESS_MEANING`, defines both. Every flag counts towards the bars, even one a person reading it finds wrong.
+- **The bars,** on each day: (1) 0 new texts with a changed end; (2) new texts with a reversed point
+  at most 2 in 100 of the new texts read, and a smaller share than the published file's (if that is
+  0, the new one's must be 0 too); (3) at most 5 guesses held back, the confidence rule's expected number;
+  (4) at most 36 calls and under 30 minutes, as the command prints. (5) On 2026-12-22, all nine
+  languages for `BRN|down|2027-03-19|oil`, `GC / XAU|down|2027-02-05|news`,
+  `SXXP|up|2027-01-22|news`, `UKX|up|2027-01-22|news` and `TSX|up|2027-02-05|news`, which lack
+  between one and eight today.
 - **Known limits:** the judge is the same model as the writers, so an error they share can pass; it
   is read once, so its own noise is in both counts; the two days are the ones the fault was found
-  on; and an extraction that has an effect wrong is written wrong in all eight, caught only by the English
-  reader or the judge.
-- **Expected outcome:** bars 1, 3 and 4 pass; bar 2 passes on both days, the published share between 1 in 20
-  and 1 in 5; bar 5 may miss one language, as each evening has.
-- **After:** if every bar but the fifth passes, the new texts replace the two days' published ones and the evening
-  job uses the rule from its first run after the merge. If bar 1 or 2 misses, nothing is replaced
-  and the miss is recorded. The older days are judged next, with `guessmeaning` alone, in an
-  amendment of their own that says which are written again.
+  on; an `effect` the extractor has wrong is written wrong in all eight, caught only by the English
+  reader or the judge; and nothing measures whether a text now follows its English `claim` too
+  closely, as nothing did before.
+- **Expected outcome:** bars 1 to 4 pass; bar 5 misses, by one language on one guess, as most evenings
+  hold something. The published files' shares are a guess from the few read by hand: 5 to 20 in 100.
+- **After:** if bars 1 to 4 pass, the new texts replace the two days' published ones and the evening
+  job uses the rule from its first run after the merge; a miss of bar 5 is recorded and its texts
+  stay in English, marked. If any of bars 1 to 4 misses, nothing is replaced, the miss is recorded,
+  and a next try has its own amendment. The other days with a `langs/` file, 2026-11-22 to
+  2026-12-20, are judged next, in an amendment that says which are written again.
 
 ## How you know it is right
 
