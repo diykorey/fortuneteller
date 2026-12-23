@@ -215,6 +215,7 @@ and 26; two failed. A run that fails and is run again would miss the bar: one of
 | 2026-12-17 | no: the run failed at 18:39 New York | graded, `score-2026-12-17` (#729) opened 20:32, merged 20:50 | #724, merged 18:07 | **miss** |
 | 2026-12-18 | yes: `scoreboard-2026-12-18` (#738), nothing to score, merged 19:11; site built by 19:11; page dated 2026-12-18 (commands below) | did nothing (the laptop was asleep) | none that evening: the laptop was asleep | **not counted** |
 | 2026-12-21 | yes: `scoreboard-2026-12-21` (#760), no calls to score, merged 19:19; site built by 19:19; page dated 2026-12-21 (commands below) | did nothing; it found no line of the grades that differs | #758, merged 18:07 | **pass** (1 of 3) |
+| 2026-12-22 | yes: `scoreboard-2026-12-22` (#767), no calls to score, merged 19:18; site built by 19:18; page dated 2026-12-22 (commands below) | did nothing; it found no line of the grades that differs | #765, **not published by the laptop's evening**; merged by hand 18:22 | **miss** |
 
 The run is 50183592883 (`gh run view 50183592883`): started 18:30, it stopped in `load-surprises`
 when Nasdaq's calendar did not answer for 2026-12-16 and 2026-12-17 after its 30 s and 90 s retries
@@ -285,3 +286,30 @@ page was merged 41 minutes before the 20:00 limit. Nothing was waiting for a gra
 is still not tested by an evening that counts. The count of three rests on the amendment of
 2026-12-19, written after 2026-12-18 was read: by the bar as it stood before, 12-18 was a second
 miss, for want of the laptop's front pull request, and owed a decisions entry.
+
+*Added 2026-12-23, the evening of 2026-12-22:* the runner's run 51198142841 started 18:30 New York
+and ended 19:18 (`gh run view 51198142841`), with no Nasdaq retry in its log (`gh run view
+51198142841 --log | grep -c 'retrying Nasdaq'` prints 0). It had no calls to score (*with nothing to
+score*, `gh pr view 767`) and opened `scoreboard-2026-12-22` (the same command: merged 00:18:19 UTC, 19:18 New York).
+The site builds (`gh api repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit
+165b8b0: one created at 00:18:20 UTC that *errored*, as on the evenings before, and one created at
+00:18:22 and *built* by 00:18:55. The page's `written` is 2026-12-22 (`git show
+165b8b0:docs/scoreboard/data.json`).
+
+The laptop was awake. Its log says *the runner merged scoreboard-2026-12-22* and *the runner's grades
+are the laptop's*, but also *front-2026-12-22 holds a commit by another account; left open*
+(`data/logs/score-2026-12-22.log`, kept on the laptop). The front pull request, #765, held a commit
+made on this laptop for the owner, rewording two cards, under an email that GitHub does not link to
+the owner's account, so the job took it for someone else's (`gh api
+repos/diykorey/fortuneteller/commits/9cae089 --jq .author` prints nothing). It was merged by hand at 23:22:01 UTC,
+18:22 New York (`gh pr view 765`).
+
+**In plain words:** the runner's own part held for the third evening running, though nothing was
+waiting for a grade on any of the three, so its grading is still not tested; but the laptop did not
+publish the front page's guesses by itself, so by the bar the evening is a miss, the second after
+2026-12-17. The cause is not the runner's: the job does not know the owner's commits from this
+laptop. The owner chose to add the email to the GitHub account, not done as this is written; until then the job
+leaves a front pull request with such a commit open. The third try goes on, by
+[the owner's decision](../decisions.md#2026-12-23-the-runners-evenings-go-on-after-a-second-miss-by-the-owner);
+2026-12-18 stays *not counted*. One evening of three has passed, 2026-12-21; the other two are taken
+from the next weekday evenings, 2026-12-23 and 12-24.
