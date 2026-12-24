@@ -1,5 +1,5 @@
 Step 80, step 1: the page, the chips, Today (docs/steps/new-page.md)
-Built 2026-12-04 from the live page's data (docs/predicts/index.html of a418354's day, written Thu Dec 3) and front.csv, with the new template and REGIONS.
+Built 2026-12-04 from the live page's data (docs/predicts/index.html of 70ee72d's day, written Thu Dec 3) and front.csv, with the new template and REGIONS.
 
 Widths: page scrollWidth against clientWidth, in a frame of the width (a scroll bar takes 15 px), every <details> opened, regions all / us / japan:
 light 390 all-today scrollWidth/clientWidth 375 375

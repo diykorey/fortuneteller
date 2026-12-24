@@ -52,7 +52,7 @@ Written from fact sheets in eight languages (39):
   usda: 22 published, 22 rebuilt, 22 the same in English
   The old code's saying_lines on the same database also gives the 5 published texts exactly.
 (b) uv run python scripts/studies_dump.py REPO en (the old code and page, PYTHONPATH at origin/main
-7c670dc's src) and uv run python scripts/studies_dump.py REPO en LINES (the new), compared:
+93a7661's src) and uv run python scripts/studies_dump.py REPO en LINES (the new), compared:
   sayings written: the same (1317 characters)
   sayings seen: the same (1321 characters)
   usda written: the same (3926 characters)

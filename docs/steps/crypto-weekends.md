@@ -126,7 +126,7 @@ the base rates' weekday count.
 
 ## Results
 
-Steps 2 to 4 in [#473](https://github.com/diykorey/fortuneteller/pull/473), merged 2026-11-26;
+Steps 2 to 4 in [#473](https://github.com/diykorey/fortuneteller-old/pull/473), merged 2026-11-26;
 step 5 checked 2026-12-03.
 
 - **Step 2, the tests: met.** The nine tests of `tests/test_crypto_weekends.py`, one for each

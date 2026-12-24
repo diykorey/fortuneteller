@@ -193,7 +193,7 @@ Written 2026-12-15.
 | 2026-12-16 | 86, of which the laptop's commit changed 21 | **0** | 27 min | 19:20 |
 
 The counts are `page.txt`, printed by each run's step *The page in shadow*: run 49674356058 against
-the laptop's commit 1b5df8e, run 49932117590 against its 16bfc37; the 21 are the files under the two
+the laptop's commit b09ed7e, run 49932117590 against its 78b65a5; the 21 are the files under the two
 folders in `git show --name-only` of those commits. *Page took* is that step's time and *evening
 done* the run's end, both in `gh run view`. The shadow takes the laptop's grades and big moves as
 given, so this tests the page alone.
@@ -247,10 +247,10 @@ and ended 19:11 (`gh run view 50410727949`), with no Nasdaq retry in its log (`g
 50410727949 --log | grep -c 'retrying Nasdaq'` prints 0), the first evening on Ubuntu 24.04's
 Python (#735). It had no calls to grade and opened `scoreboard-2026-12-18` (#738, `gh pr view
 738`: two files under `docs/scoreboard/`, merged 00:11:08 UTC, 19:11 New York). GitHub's site
-builds (`gh api repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit 05b0b30:
+builds (`gh api repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit f42be8e:
 one created at 00:11:09 UTC that *errored* (*Page build failed.*, no more given), and one created
 at 00:11:11 and *built* by 00:11:41 (its `updated_at`), 19:11 New York. The page's `written` is
-2026-12-18 (`git show 05b0b30:docs/scoreboard/data.json`).
+2026-12-18 (`git show f42be8e:docs/scoreboard/data.json`).
 
 The laptop was asleep: its last file of 12-18 is `data/logs/live-2026-12-18.log`, written at 16:21
 Kyiv, and its next, `remind-2026-12-19.log`, at 14:17 on 12-19, the time its timers caught up
@@ -270,12 +270,12 @@ evening does not count either way.
 and ended 19:19 (`gh run view 50925637960`), with no Nasdaq retry in its log (`gh run view
 50925637960 --log | grep -c 'retrying Nasdaq'` prints 0). It had no calls to score (*with nothing to
 score*, `gh pr view 760`) and no guess to grade: the five lines it changed in `our-guesses.csv` gain only the day they
-reached the front page (`git show b944232 -m --first-parent -- docs/predicts/our-guesses.csv`). It
+reached the front page (`git show 50772a8 -m --first-parent -- docs/predicts/our-guesses.csv`). It
 opened `scoreboard-2026-12-21` (`gh pr view
 760`: merged 00:19:08 UTC, 19:19 New York). The site builds (`gh api
-repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit b944232: one created at
+repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit 50772a8: one created at
 00:19:09 UTC that *errored*, as on 2026-12-18, and one created at 00:19:11 and *built* by 00:19:43.
-The page's `written` is 2026-12-21 (`git show b944232:docs/scoreboard/data.json`).
+The page's `written` is 2026-12-21 (`git show 50772a8:docs/scoreboard/data.json`).
 
 The laptop was awake. It published the front pull request (`gh pr view 758`: merged 23:07:50 UTC,
 18:07 New York), and its log ends *the runner merged scoreboard-2026-12-21* and *the runner's
@@ -292,9 +292,9 @@ and ended 19:18 (`gh run view 51198142841`), with no Nasdaq retry in its log (`g
 51198142841 --log | grep -c 'retrying Nasdaq'` prints 0). It had no calls to score (*with nothing to
 score*, `gh pr view 767`) and opened `scoreboard-2026-12-22` (the same command: merged 00:18:19 UTC, 19:18 New York).
 The site builds (`gh api repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit
-165b8b0: one created at 00:18:20 UTC that *errored*, as on the evenings before, and one created at
+d6a04b5: one created at 00:18:20 UTC that *errored*, as on the evenings before, and one created at
 00:18:22 and *built* by 00:18:55. The page's `written` is 2026-12-22 (`git show
-165b8b0:docs/scoreboard/data.json`).
+d6a04b5:docs/scoreboard/data.json`).
 
 The laptop was awake. Its log says *the runner merged scoreboard-2026-12-22* and *the runner's grades
 are the laptop's*, but also *front-2026-12-22 holds a commit by another account; left open*
@@ -308,8 +308,8 @@ repos/diykorey/fortuneteller/commits/9cae089 --jq .author` prints nothing). It w
 waiting for a grade on any of the three, so its grading is still not tested; but the laptop did not
 publish the front page's guesses by itself, so by the bar the evening is a miss, the second after
 2026-12-17. The cause is not the runner's: the job does not know the owner's commits from this
-laptop. The owner chose to add the email to the GitHub account, not done as this is written; until then the job
-leaves a front pull request with such a commit open. The third try goes on, by
+laptop. The owner first chose to add the email to the GitHub account; *amended 2026-12-24:* commits are
+made with the account's own email instead ([why](../decisions.md)). The third try goes on, by
 [the owner's decision](../decisions.md#2026-12-23-the-runners-evenings-go-on-after-a-second-miss-by-the-owner);
 2026-12-18 stays *not counted*. One evening of three has passed, 2026-12-21; the other two are taken
 from the next weekday evenings, 2026-12-23 and 12-24.

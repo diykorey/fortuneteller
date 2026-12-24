@@ -167,7 +167,7 @@ tests/test_second_sources.py`, 5 passed (5).
   shape as the laptop's. FRED, asked without a key, answered with HTTP 400 naming the key; the
   runner's evening `load-prices` already reads FRED's series with its key
   (`.github/workflows/jobs.yml`, `FT_FRED_API_KEY` from the repository's secrets), so FRED is not
-  new there. The workflow that asked the others is in commit `01900ba` of #562 and can be run
+  new there. The workflow that asked the others is in commit `e1ade27` of #562 and can be run
   again from it.
 - **The hand check is not wholly apart from the code:** it pairs each release with its closes
   by `closing_price_before_after` and `first_reaction_day`, as the check does; the closes and

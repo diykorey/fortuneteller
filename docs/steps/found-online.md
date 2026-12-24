@@ -75,7 +75,7 @@ own words. `llms.txt` is English, built from those strings and the addresses.
 - Only the owner can submit the sitemap in Search Console, where the site is verified.
 - Changing the GitHub repository's homepage link is a public change, so the owner approves it.
 
-**The audit as it stands (2026-12-14, `origin/main` 3ff2c48), the static HTML:**
+**The audit as it stands (2026-12-14, `origin/main` 7d960de), the static HTML:**
 
 | Page | `<title>` | Description | `<h1>` | canonical | hreflang | Open Graph | JSON-LD |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -249,10 +249,10 @@ the sitemap is submitted.
 | Bar | Result | Command |
 | --- | --- | --- |
 | Every check on all 19 pages, and both site-wide | Met: 0 of 198 failing, 0 site-wide ([evidence](found-online-step2.txt) section 1) | `uv run fortuneteller found-online` |
-| The baseline printed before any change | Done: 145 of 198 failing, 2 site-wide ([evidence](found-online-step1.txt)) | `uv run fortuneteller found-online` on `origin/main` b03e420 with the audit's code |
-| The audit's test passing in CI | Passes locally (5 tests); CI: passed, on `8d17b19`, CodeQL's one alert then fixed | `uv run pytest tests/test_found_online.py`; CI's `check` on [#687](https://github.com/diykorey/fortuneteller/pull/687) |
+| The baseline printed before any change | Done: 145 of 198 failing, 2 site-wide ([evidence](found-online-step1.txt)) | `uv run fortuneteller found-online` on `origin/main` 6b09ad3 with the audit's code |
+| The audit's test passing in CI | Passes locally (5 tests); CI: passed, on `63de635`, CodeQL's one alert then fixed | `uv run pytest tests/test_found_online.py`; CI's `check` on [#687](https://github.com/diykorey/fortuneteller-old/pull/687) |
 | Each of the eight copies at most 1.1 times the English page | Met: 0.999 (Chinese) to 1.029 (Ukrainian) | `stat -c %s`; evidence section 2 |
-| The existing page tests pass | Locally, three of the test files: 389 of 390, `test_every_kind_of_card_reads_easily[True]` failing, then passing alone (2 of 2), cause not shown. **Met:** the whole suite passed in CI on `8d17b19` | `uv run pytest -n auto tests/test_predicts.py tests/test_evening_prs.py tests/test_languages.py`; `uv run pytest tests/test_predicts.py::test_every_kind_of_card_reads_easily`; CI's `check` |
+| The existing page tests pass | Locally, three of the test files: 389 of 390, `test_every_kind_of_card_reads_easily[True]` failing, then passing alone (2 of 2), cause not shown. **Met:** the whole suite passed in CI on `63de635` | `uv run pytest -n auto tests/test_predicts.py tests/test_evening_prs.py tests/test_languages.py`; `uv run pytest tests/test_predicts.py::test_every_kind_of_card_reads_easily`; CI's `check` |
 | The `llms.txt` reader: its sentence names both things, its list of unknown words empty | **Missed:** the sentence names the record of guesses, not that it is about markets ("what happened after similar past events"); the list holds nine words and phrases | a fresh subagent given only `docs/llms.txt`, its prompt and answer in evidence section 4 |
 | Expected: the bars met | Missed on the reader | this table |
 | Expected: 145 of 198 failing at the baseline | Met: 145 | `uv run fortuneteller found-online`, [evidence](found-online-step1.txt) |

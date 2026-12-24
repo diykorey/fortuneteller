@@ -11,7 +11,7 @@ No native speaker read the eight languages.
    sub-page (guess_text, read_langs).
 
 2. The hand-run days: the ledger's two most recent with at least 12 guesses as 4a started
-   (origin/main 84e92d3: 2026-12-10, 12 guesses; 2026-12-05, 18; 12-06 to 12-09 have 3 to 9).
+   (origin/main 5ebb73f: 2026-12-10, 12 guesses; 2026-12-05, 18; 12-06 to 12-09 have 3 to 9).
    2026-12-10 (first day, before the second amendment):
      12 guesses, 17 English texts (5 front page, the rest ledger)
      calls: 36, in order: points 1, read en 1, points 2, read en 2, zh-Hans, fr, uk, ja, nl, de, it, es, nl, de, it, es, fr, ja, uk, zh-Hans, nl, zh-Hans, fr, es, uk, it, de, ja, nl, fr, de, it, zh-Hans, es, uk, ja

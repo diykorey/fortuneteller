@@ -73,7 +73,7 @@ study.sweets.title: 33 characters
 ==============================================================================
 
 uv run python scripts/studies_dump.py REPO en, run with the code before (PYTHONPATH=<checkout of
-main at 9c2d75f>/src, its page markup as it was) and after, on the published data block, then
+main at 1983b15>/src, its page markup as it was) and after, on the published data block, then
 uv run python scripts/studies_compare.py BEFORE AFTER, which printed:
 
 sections: 10 before, 10 after

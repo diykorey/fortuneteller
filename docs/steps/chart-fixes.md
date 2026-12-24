@@ -40,7 +40,7 @@ At the end, the charts that `day_charts` draws meet the checks of a data-visuali
   charts (in all, still open, came true, did not).
 - **Where the charts come from.** `day_section` and `day_charts` in `__main__.py` draw them as
   SVG; `fortuneteller scoreboard` writes them into the predictions page (since 2026-12-13,
-  [#672](https://github.com/diykorey/fortuneteller/pull/672)).
+  [#672](https://github.com/diykorey/fortuneteller-old/pull/672)).
 - **What makes it hard.** SVG text scales with the drawing, so a size that reads on a phone is
   too big on a desktop. The plan: a drawing 360 units wide, its text 16 units, shown at most
   480 px wide. That gives about 15.9 px on a 390 px phone and about 21 px on a desktop.

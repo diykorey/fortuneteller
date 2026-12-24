@@ -126,11 +126,11 @@ left out, `BRK/B` for `BRK-B`, the kinds' cells distinct and a week cell that ho
 `uv run pytest tests/test_scoreboard.py -k "reports_ahead or frozen_sp500 or largest_reports"`:
 3 passed.
 
-**Step 4, read 2026-12-18.** The page written on the evening of 2026-11-30 (commit b832bff, *Write
+**Step 4, read 2026-12-18.** The page written on the evening of 2026-11-30 (commit 5dabe61, *Write
 the page on 2026-11-30*, at 01:26 Kyiv on 12-01, 18:26 New York on 11-30) lists **12** reports in
 that week: 4 on 12-01, 1 on 12-02, 7 on 12-03, none on 12-04; and 6 more on 12-08 and 12-09, **18**
 in the seven weekdays it shows. Printed by
-`git show b832bff:docs/scoreboard/data.json | python3 -c 'import json,sys; [print(d["day"], len(d["reports"])) for d in json.load(sys.stdin)["earnings_ahead"]["days"]]'`.
+`git show 5dabe61:docs/scoreboard/data.json | python3 -c 'import json,sys; [print(d["day"], len(d["reports"])) for d in json.load(sys.stdin)["earnings_ahead"]["days"]]'`.
 All 18 are on the S&P 500 list (`data/seed/sp500.csv`), none with a later `out` row.
 
 **In plain words:** the page lists the S&P 500's coming reports. That week had 12, and the seven

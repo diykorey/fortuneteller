@@ -1,7 +1,7 @@
 The guess ledger's first week, read 2026-12-20 (docs/steps/guess-ledger.md#results).
 
-$ uv run python scripts/ledger_week.py 2b2d36e 2026-11-22 2026-11-28
-2b2d36e: stated 2026-11-22 to 2026-11-28
+$ uv run python scripts/ledger_week.py 03ce615 2026-11-22 2026-11-28
+03ce615: stated 2026-11-22 to 2026-11-28
 day         news  grounded  news open
 2026-11-22    10         0          7
 2026-11-23    13         9          8

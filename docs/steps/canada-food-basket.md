@@ -57,7 +57,7 @@ is.
   $5.50 in September 2026. Likely to cost more in October 2027 than in October 2026 …*". The
   forecast's months are the index's.
   *Amended 2026-12-02, written with step 2's results; the change itself was built on 2026-12-01
-  (commit edfe897), before the reader test and the owner's approval, both given these words:*
+  (commit 44fafe7), before the reader test and the owner's approval, both given these words:*
   the product follows "for example" ("*Fresh milk: for example milk, 2 litres, $5.50 …*"), so the
   line does not read as that product's forecast. Three foods carry a shorter name than StatCan's:
   *Fresh or frozen fish* and *Breakfast cereal and other cereal products* drop their brackets, and

@@ -1,6 +1,6 @@
 Step 32, step 1's evidence (docs/steps/ask-earnings.md), 2026-11-19.
 
-Two copies of the real store of 2026-11-19 16:08, with step 31's earnings and the 67 companies' closes loaded (as in step 31's results evidence); the Fed's FRED key and the main checkout's caches. scoreboard run once on main's code (69221a0, PR #367 merged) and once on this branch's, one after the other, each on its own copy, timed by bash's time.
+Two copies of the real store of 2026-11-19 16:08, with step 31's earnings and the 67 companies' closes loaded (as in step 31's results evidence); the Fed's FRED key and the main checkout's caches. scoreboard run once on main's code (1906c61, PR #367 merged) and once on this branch's, one after the other, each on its own copy, timed by bash's time.
 
 $ time fortuneteller scoreboard   (this branch)
 scoreboard: 33 events, 57 call rows, data to 2026-11-18; written to sbnew

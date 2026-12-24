@@ -302,8 +302,8 @@ survey's days, at the turn of a month, are larger than usual on 12 of 35 markets
   read: the yuan's source after step 1's bar check failed, and Shanghai's check moved, after its
   5-minute bars missed 0.05%, to the exchange's published close (both before any China flow
   existed); step 2's header; step 3's headers. Git confirms the order only for step 3's
-  (9d94c62, before the tables of 055b747); steps 1 and 2 put each amendment in the commit with
-  its results. Step 3's amendment was reworded in 055b747, "shares 23 of the survey's days" to
+  (8215978, before the tables of 64dcfb2); steps 1 and 2 put each amendment in the commit with
+  its results. Step 3's amendment was reworded in 64dcfb2, "shares 23 of the survey's days" to
   "49, 23 of them with no other flow", its numbers unchanged.
 - **The headers: right,** as amended, the code's count equal to the count by hand on each. The
   survey's 82 to 59 is not a gap the rule allows for: "How you know it is right" calls a gap

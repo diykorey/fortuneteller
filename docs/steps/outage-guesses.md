@@ -144,7 +144,7 @@ again every 15 minutes until 23:00 New York. A full outage still loses the day. 
 with stand-ins and the installed unit's settings; there has been no real outage yet.
 
 - **The seven tests: met.** `uv run pytest tests/test_evening_prs.py` printed 27 passed on
-  2026-12-12, in CI on [#655](https://github.com/diykorey/fortuneteller/pull/655) too: tests 1–6
+  2026-12-12, in CI on [#655](https://github.com/diykorey/fortuneteller-old/pull/655) too: tests 1–6
   are `test_guesses_made_while_github_cannot_be_reached_are_kept_on_the_laptop`,
   `test_the_next_run_publishes_the_kept_guesses_on_a_main_that_moved_without_guessing_again`,
   `test_a_merged_day_s_branch_left_on_the_laptop_is_not_pushed_again`,

@@ -94,8 +94,8 @@ card.went_this_way: 📊 Went this way in {right} of {called} {unit, select, cas
 scripts/english_dump.py: the page's text (innerText with every <details>
 open and every kind's charts shown, every aria-label and SVG title) on Today, History and
 Stats, built from one set of facts (a stated forecast of each shape, the ledger,
-forecasts.csv, basket.csv and the scoreboard's calls as on main 9de0a8d) by the code
-before (main 9de0a8d) and after. 669 lines each; diff: none.
+forecasts.csv, basket.csv and the scoreboard's calls as on main 0e6deb7) by the code
+before (main 0e6deb7) and after. 669 lines each; diff: none.
 
 ==============================================================================
 3. Calls

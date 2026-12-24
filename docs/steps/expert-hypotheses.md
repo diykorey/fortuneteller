@@ -131,7 +131,7 @@ the second reader's band, and the checks below.*
 ## Results
 
 *Measured 2026-11-21 ([evidence](expert-hypotheses-results.txt), [the rules](expert-hypotheses.csv));
-every rule's numbers from `scripts/expert_check.py 9a2f138` on a copy of the full store.*
+every rule's numbers from `scripts/expert_check.py 0884cb7` on a copy of the full store.*
 
 **In plain words:** the expert wrote 40 rules from the record to 2019, all of them testable. Tested
 once on 2020 onward, 5 pass, and every one restates an answer the record already gave; two only

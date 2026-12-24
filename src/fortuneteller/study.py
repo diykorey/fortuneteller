@@ -1579,6 +1579,12 @@ def missed_releases(
 # Step 12: a person's guess, graded beside the machine's call (docs/steps/beat-the-fortune-teller.md).
 GUESS_COLUMNS = ("flow", "instrument", "direction")
 GITHUB_REPO = "diykorey/fortuneteller"
+# The trigger files merged before 2026-12-24, whose pull requests stayed in the old repository
+# (docs/decisions.md): the commit that added each, and when GitHub merged it.
+OLD_REPOSITORY_MERGES = {
+    "d1f248098ece82bc60839b311be2ced2f969c1e3": "2026-11-11T08:33:18Z",
+    "708aa93bfb4221e9abc3d0bbb0b0909f896bb23f": "2026-11-19T15:44:22Z",
+}
 GUESS_FILE = re.compile(r"(\d{4}-\d{2}-\d{2})-([a-z0-9-]{1,20})\.csv")
 RIGHT, WRONG, WAITING, VOID = "right", "wrong", "waiting", "void"
 
@@ -1694,6 +1700,8 @@ def read_guesses(
 def merged_at(directory: Path, sha: str) -> datetime | None:
     """When GitHub merged the pull request whose merge commit is ``sha``; ``None`` when GitHub
     answers and none matches. A failure to ask is an error, so an outage cannot void a guess."""
+    if sha in OLD_REPOSITORY_MERGES:
+        return datetime.fromisoformat(OLD_REPOSITORY_MERGES[sha])
     reply = subprocess.run(
         ["gh", "api", f"repos/{GITHUB_REPO}/commits/{sha}/pulls"],
         cwd=directory,

@@ -1,4 +1,4 @@
-Step 66, step 1's recount, on main at 6926c8d (2026-11-30).
+Step 66, step 1's recount, on main at 4e49a64 (2026-11-30).
 The page: uv run python -I render_stats.py . view (writes view/index.html as the evening's write_stats does).
 The recount: python3 -I recount.py . view/index.html, counting the CSVs by hand, not by day_by_day.
 Both scripts are below the output.

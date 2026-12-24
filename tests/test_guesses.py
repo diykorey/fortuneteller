@@ -340,6 +340,23 @@ def test_score_stops_when_github_cannot_be_asked(
     assert "the guesses cannot be read" in capsys.readouterr().err
 
 
+def test_the_old_repository_s_triggers_keep_their_merge_times(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # given no gh to ask, and the commits that added the two triggers filed in the old repository
+    monkeypatch.setenv("PATH", str(tmp_path))
+    cpi, claims = study.OLD_REPOSITORY_MERGES
+
+    # when their merge times are read
+    times = [study.merged_at(tmp_path, sha) for sha in (cpi, claims)]
+
+    # then they are the times GitHub gave there
+    assert times == [
+        datetime(2026, 11, 11, 8, 33, 18, tzinfo=UTC),
+        datetime(2026, 11, 19, 15, 44, 22, tzinfo=UTC),
+    ]
+
+
 def test_merged_at_reads_github_s_answer(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # given a stand-in for gh that answers with two pull requests for any commit: one merged with
     # that commit as its merge commit, one closed unmerged

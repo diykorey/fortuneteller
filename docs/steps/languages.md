@@ -225,7 +225,7 @@ with its own amendment before it is built. This amendment is committed and pushe
 3b's code and its first model call.
 
 Row 3b's checks, fixed before its first model call. "The published data" is the data block of
-`docs/predicts/index.html` as written on 2026-12-10 (`origin/main` at `7c670dc`): 22 USDA lines,
+`docs/predicts/index.html` as written on 2026-12-10 (`origin/main` at `93a7661`): 22 USDA lines,
 each with both records, and 5 sayings, 4 *does not hold* and 1 *too few*.
 - **Key test, part 1,** on every new string, as for 3a: the same digits as the English (the
   sayings' 5, 2 and 500, the S&P 500 included).
@@ -292,7 +292,7 @@ page by name: the Stats tab counts `basket.csv`'s rows by region, and History ho
 guesses only.
 
 The branches, and which the published data reaches (the 165 lines of 2026-12-10, `origin/main` at
-`7c670dc`):
+`93a7661`):
 
 | Figure | Reached | Added |
 | --- | --- | --- |
@@ -512,7 +512,7 @@ a guess's confidence follows its English.
   and part 2 (`guess_form_bad`), passing `none`, let it through.
 - **Why not the ledger's confidence:** of the ledger's 395 guesses, 393 have one, but only 89 of
   their English texts state it: a case-blind count of statement and reasoning matching
-  `confiden|certain|sure` in `docs/predicts/our-guesses.csv` on `origin/main` e61862f, a keyword
+  `confiden|certain|sure` in `docs/predicts/our-guesses.csv` on `origin/main` 110168e, a keyword
   count and so approximate. A rule that every text states the ledger's confidence would fail most English texts
   and so hold their guesses in every language.
 - **The rule:** English keeps its own: its reader's `hedge` passes when it is `none` or the
@@ -550,7 +550,7 @@ a guess's confidence follows its English.
 *Amended 2026-12-14, before row 4c's first model call, by the owner*
 ([why](../decisions.md#2026-12-14-step-96s-row-4c-split-the-written-days-redone-by-the-owner)):
 - **4c's scope:** the 21 ledger days stated up to 2026-12-13, 395 guesses
-  (`docs/predicts/our-guesses.csv` on `origin/main` 4f7114c, rows counted by `stated`), each
+  (`docs/predicts/our-guesses.csv` on `origin/main` 637a2e8, rows counted by `stated`), each
   written by `fortuneteller languages --day D` under the rule of the amendment before it (a
   guess's confidence follows its English), then the language chips shown. They are the 17 days
   with no `langs/` file (2026-11-22 to 2026-12-04, 2026-12-06 to 2026-12-09) and the four written
@@ -625,7 +625,7 @@ from-day follows its English.
   ledger's `review` column, saying whether the guess came true and whether for its reasons
   ("Right direction, partly for its reasons"). The stats sub-page shows it as "Looking back: …"
   (`sub.review`, a catalog key in all nine). 20 guesses have one (the ledger on `origin/main`
-  eb41a2b), about 72 words each.
+  55de1b0), about 72 words each.
 - **Their file:** `docs/predicts/reviews.json` (outside `langs/`, whose files are days), keyed
   `stated|market|direction|last|guesser`, each with `en_hash` (SHA-256 of the English review) and
   `texts` by language, English included. A review is shown in a language where its `en_hash`
@@ -688,7 +688,7 @@ reason does to the market, and the price a guess names.
   lost end price and a changed one each fail; "fourth" passes in English with 4 on the sheet or not;
   the writers' prompts hold the claim and the facts, and no reader's prompt holds a fact.
 - **Judged on:** the guesses of 2026-12-21 and 2026-12-22, two files a day: the published one
-  (`docs/predicts/langs/D.json` on `origin/main` 165b8b0) and a new one, written with that file moved
+  (`docs/predicts/langs/D.json` on `origin/main` d6a04b5) and a new one, written with that file moved
   away first, so nothing is kept, by `uv run fortuneteller languages --day D --save OUT`. On each
   file a fresh reader a language compares every text with its English:
   `uv run python scripts/write_catalogs.py guessmeaning OUT D FILE fr de it es nl zh-Hans ja uk`, 8
@@ -1142,8 +1142,8 @@ cannot be judged: the job's output on these two evenings was not kept, as the lo
 | Bar | Result | Command |
 | --- | --- | --- |
 | The two evenings | 2026-12-12 (59 guesses) and 2026-12-13 (68), the first two after 4b's merge (#654, 2026-12-12 10:26Z), both over 12 | `gh pr view 654 --json mergedAt`; `held.py`, evidence section 3; [evidence](languages-step4b.txt) section 1 |
-| End to end, 2026-12-12 | **Missed:** `systemctl --user show` was not read that evening, and the next morning shows only the latest run, so the 14:00 start and status 0 are not shown. The file was committed in the front pull request [#660](https://github.com/diykorey/fortuneteller/pull/660) at 14:36 New York, and the published page holds it | `git log -- docs/predicts/langs/2026-12-12.json`; `gh api repos/diykorey/fortuneteller/pages/builds/latest`; evidence section 2 |
-| End to end, 2026-12-13 | Met, the unit read the next morning (12:00 EET), before the next run, not that evening: start 14:00:42 New York, status 0; the file committed in [#670](https://github.com/diykorey/fortuneteller/pull/670) at 14:34 New York, and the published page holds it | `systemctl --user show fortuneteller-draft.service -p ExecMainStartTimestamp,ExecMainExitTimestamp,ExecMainStatus`; same; evidence section 2 |
+| End to end, 2026-12-12 | **Missed:** `systemctl --user show` was not read that evening, and the next morning shows only the latest run, so the 14:00 start and status 0 are not shown. The file was committed in the front pull request [#660](https://github.com/diykorey/fortuneteller-old/pull/660) at 14:36 New York, and the published page holds it | `git log -- docs/predicts/langs/2026-12-12.json`; `gh api repos/diykorey/fortuneteller/pages/builds/latest`; evidence section 2 |
+| End to end, 2026-12-13 | Met, the unit read the next morning (12:00 EET), before the next run, not that evening: start 14:00:42 New York, status 0; the file committed in [#670](https://github.com/diykorey/fortuneteller-old/pull/670) at 14:34 New York, and the published page holds it | `systemctl --user show fortuneteller-draft.service -p ExecMainStartTimestamp,ExecMainExitTimestamp,ExecMainStatus`; same; evidence section 2 |
 | Minutes, under 30 | Met: at most 10.3 and 11.5, from the guesses' merge (#659 at 19:26:02Z, #668 at 19:22:42Z) to the file's commit (19:36:18Z, 19:34:09Z) | `gh pr view N --json mergedAt`; `git log`; evidence section 2 |
 | File committed before 18:00 New York | Met: 14:36 and 14:34 | same |
 | Calls, at most 36 an evening | **Not measured:** the call log went to the unit's output, not kept | evidence section 4 |

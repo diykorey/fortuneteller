@@ -31,7 +31,7 @@ by chance: about 0.2 answers on all history, 0.0 holds walk-forward
 # The with-a-report month counts 30 of 31 with no hole: Sandisk's month from 2026-10-29 has not
 # ended in the copy (its closes end 2026-11-18), so it is in neither column yet.
 
-# Every other flow's follows, both runs: main's code (a worktree of origin/main at a7cba7d, before
+# Every other flow's follows, both runs: main's code (a worktree of origin/main at b3b55d8, before
 # this step) against the step's branch, on the same copy:
 $ for e in fomc nfp retail cpi claims ecb ceo opec boe boj war crypto weather flood earnings additions; do
     for a in '' --after-the-day; do

@@ -1,7 +1,7 @@
 Step 96, row 4d: the reviews in nine languages. Evidence.
 No native speaker read the eight languages.
 
-1. The run: uv run fortuneteller languages --reviews --save data/logs/4d, on origin/main eb41a2b's
+1. The run: uv run fortuneteller languages --reviews --save data/logs/4d, on origin/main 55de1b0's
    ledger with 4d's code (the main checkout's data/logs/, not committed). Its output:
    languages: reviews, 20 reviews, 20 calls, 3.2 minutes, 0 held
    Its calls, in order: python -c "import json; print([c['call'] for c in

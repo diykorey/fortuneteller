@@ -31,7 +31,7 @@ stops). Counted by a one-off script reading the two files (side: -2 or less, +2 
 
 Step 3, the tester. FT_DB_PATH on step 40's store copy, run 2026-11-21:
 uv run python scripts/severity_check.py 5885102 data/cache/eightk/texts.csv
-  scores: docs/steps/severity-scores.csv at 5885102968de98202a2e0641ecd20c3456e69143, SHA-256 062740f243301a69b44d0ec029160f8944456eae940c819467bad2622a43d0fe
+  scores: docs/steps/severity-scores.csv at 5d2a0676283ea05b21b6f5c6fe7bc2806e5b3db4, SHA-256 062740f243301a69b44d0ec029160f8944456eae940c819467bad2622a43d0fe
   filings scored 400, members with closes 200 of 202; bad 43, neither 335, good 22
   cell             span  n    right  base   p        answer  period  walk (right/graded)
   bad, down        day    43    27  0.498  0.0597   no      -       0/0 -

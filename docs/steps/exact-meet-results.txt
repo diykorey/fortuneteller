@@ -71,7 +71,7 @@ by chance: about 0.3 answers on all history, 0.1 holds walk-forward
 
 # Step 31's and 36's outputs before this step: docs/steps/earnings-results.txt, docs/steps/earnings-sp500-results.txt.
 
-# Every other flow's follows, both runs: main's code (a worktree of origin/main at 6c29eec) against the
+# Every other flow's follows, both runs: main's code (a worktree of origin/main at ebc7f31) against the
 # branch's, on the same copy, compared by cmp (fomc's first main run carried uv's setup lines; re-run):
 fomc same (282 lines)
 fomc--after-the-day same (282 lines)

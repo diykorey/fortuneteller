@@ -228,7 +228,7 @@ laptop's and the runner's (run 45721845513, `score: waiting for triggers-2026-11
 merged`), on the triggers pull request #457, so by the rule above they are compared on the next
 evening both ran, 2026-11-26. The runner's run 45911302566 began grading at 23:30:20 UTC, before
 the laptop opened `score-2026-11-26` at 23:31:16 UTC. Its `trigger-log.csv` equals the laptop's at
-that pull request's merge, b16b292, byte for byte; its `score.txt` does not (`cmp`, then `diff`):
+that pull request's merge, b46fb2e, byte for byte; its `score.txt` does not (`cmp`, then `diff`):
 one line of 265, the claims replay's XLU row, reads 2 predicted and 1 right on the runner against
 5 and 3 on the laptop. The two stores hold different Nasdaq consensus for old claims weeks: the
 runner's `loads.txt` counts 706 claims surprises against Nasdaq's consensus. The laptop's
@@ -253,13 +253,13 @@ the job tree's `data/`).
 
 | Day | On time | The same rows | The same evening |
 | --- | --- | --- | --- |
-| 2026-12-03, claims | Yes: run 47106237732, `logged_at` 13:30:17 UTC, 17 seconds after the release | Yes: 6 and 6, equal but for `logged_at` | Yes: run 47227906692 against dcd1392, `score.txt` and `trigger-log.csv` byte for byte |
-| 2026-12-04, jobs report | Yes: run 47334823395, 13:30:13 UTC, 13 seconds after | Yes: 6 and 6, equal but for `logged_at` | Yes, on the next evening both ran, 2026-12-07: run 47944966507 against 74e30f4, both files byte for byte |
+| 2026-12-03, claims | Yes: run 47106237732, `logged_at` 13:30:17 UTC, 17 seconds after the release | Yes: 6 and 6, equal but for `logged_at` | Yes: run 47227906692 against 3637796, `score.txt` and `trigger-log.csv` byte for byte |
+| 2026-12-04, jobs report | Yes: run 47334823395, 13:30:13 UTC, 13 seconds after | Yes: 6 and 6, equal but for `logged_at` | Yes, on the next evening both ran, 2026-12-07: run 47944966507 against 45c6510, both files byte for byte |
 
 - **2026-12-04's evening** was not graded by either: both waited on `calls-nfp-2026-12-04` (the
   runner's run 47447235749 says so in its log; the laptop has no score commit of that day), so by
   the rule the next evening both ran is compared. The laptop alone ran on Saturday 2026-12-05
-  (f1507a3).
+  (cc3dd91).
 - **The files are the runner's own:** neither evening's checkout held the laptop's commit it is
   compared with. On 2026-12-07 the laptop's commit left the trigger log unchanged and the
   runner's equals it, so that day's equality there says little; on 2026-12-03 it changed.

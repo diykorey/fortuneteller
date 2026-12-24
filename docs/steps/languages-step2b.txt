@@ -72,7 +72,7 @@ message or number tested; it stays for dates, which the sub-page does not format
 3. English unchanged
 ==============================================================================
 
-scripts/stats_dump.py REPO OUT, with the code before (main bd2d513) and after, from main's
+scripts/stats_dump.py REPO OUT, with the code before (main 3d1024c) and after, from main's
 ledger (248 rows; the page lists its 167 news guesses); the English page's text, 1,100 lines each, differs in three, the
 planned change: a graded guess's move, (24089.6 to 24129.5) now (24,089.6 to 24,129.5), as
 the main page writes it. The markup, its text set aside, is identical. The diff: each page's

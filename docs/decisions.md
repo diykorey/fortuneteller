@@ -11,6 +11,22 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-24: The project moves to a new repository with one email, by the owner
+
+- **What:** `diykorey/fortuneteller` is a new repository. Its history is the old one's, commit for
+  commit, with the same files, dates and titles; every commit made on the laptop carries the owner's
+  private email, and the credit lines naming other addresses are gone. Chosen over leaving the
+  history alone, and over squashing it into a new branch.
+- **Why:** the project is the owner's private one, and most commits carried an address that is not
+  used for it. Squashing would have lost the commit times that show a guess was made before its
+  event.
+- **What it changes:** every commit has a new ID; those cited in the documents were replaced. Pull
+  requests and issues up to #777 are in the old repository, `fortuneteller-old`, which is private: a
+  `#` number in a text or a commit from before 2026-12-24 means that one, and its links open only for
+  the owner. The merge times of the two trigger files filed there are kept in `study.py`.
+- **Retires:** adding another address to the GitHub account.
+- **Where:** [the evening the job did not know the owner's commits](steps/move-to-runner.md#the-evening).
+
 ## 2026-12-23: The runner's evenings go on after a second miss, by the owner
 
 - **What:** the evening of 2026-12-22 is a miss, the second of its bar after 2026-12-17, and the
@@ -20,6 +36,7 @@ owner* marks a choice the owner made over another on the table.
   laptop's: it left the front page's pull request open, because GitHub does not link the email of
   the commits made on the laptop to the owner's account.
 - **The fix:** the owner adds that email to the GitHub account; the job's check stays as it is.
+  *Amended 2026-12-24:* commits are made with the account's own email instead.
   Chosen over loosening the check, which keeps a stranger's commit from being published.
 - **Retires:** nothing.
 - **Where:** [the evenings](steps/move-to-runner.md#the-evening).

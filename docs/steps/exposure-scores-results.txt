@@ -34,7 +34,7 @@ twice, not that the scores are right; that is the test's job.
 
 Step 3, the tester. FT_DB_PATH on step 40's store copy, the FRED key from .env, run 2026-11-21:
 uv run python scripts/exposure_check.py 2061186 data/cache/tenk/texts.csv
-  scores: docs/steps/exposure-scores.csv at 2061186b88a150b6c46278fd6bb028766172c62b, SHA-256 b6acac78fd8fccebb9354353e8b0e99b19a3f517ca02a2f6ca355707a57f1f3a
+  scores: docs/steps/exposure-scores.csv at 2c5941f8419c9c4d15d768e7e2b85ec63098496d, SHA-256 b6acac78fd8fccebb9354353e8b0e99b19a3f517ca02a2f6ca355707a57f1f3a
   members scored 426, with closes 425
   rubric    kind            span  hi/lo   n   right  base   p        answer  period  walk           | sector: hi/lo  n  right  answer | adds k/d  p
   oil       opec oil up     day   12/9    28    17  0.478  0.1196   no      -       0/0 -          |  7/9    28    18  no     | 0/1 1.0000
@@ -101,7 +101,7 @@ equal to the hand's. The hand-check script:
 After the results review, 2026-11-21: the tester extended to print the sector baseline's base,
 p, placebo and walk-forward, the members alone in their SIC group, and each kind's first spread;
 rerun the same way (the counts unchanged):
-  scores: docs/steps/exposure-scores.csv at 2061186b88a150b6c46278fd6bb028766172c62b, SHA-256 b6acac78fd8fccebb9354353e8b0e99b19a3f517ca02a2f6ca355707a57f1f3a
+  scores: docs/steps/exposure-scores.csv at 2c5941f8419c9c4d15d768e7e2b85ec63098496d, SHA-256 b6acac78fd8fccebb9354353e8b0e99b19a3f517ca02a2f6ca355707a57f1f3a
   members scored 426, with closes 425
   rubric    kind            span  hi/lo   n   right  base   p        answer  period  walk (right/graded) | sector: hi/lo  n  right  base   p        answer  period  walk | adds k/d  p
   oil: 11 members alone in their SIC group, left out

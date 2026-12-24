@@ -176,8 +176,8 @@ the yen to 2026-12-31 and the fear gauge to 2027-01-15. `docs/predicts/stats/ind
 written the same way, lists all 12 rows, all open.
 
 **The first week, 2026-11-22 to 2026-11-28, read 2026-12-20.** Every number here is printed by
-`uv run python scripts/ledger_week.py 2b2d36e 2026-11-22 2026-11-28`, which reads
-`docs/predicts/our-guesses.csv` as committed at `2b2d36e` (`main` on 2026-12-21); its output is in
+`uv run python scripts/ledger_week.py 03ce615 2026-11-22 2026-11-28`, which reads
+`docs/predicts/our-guesses.csv` as committed at `03ce615` (`main` on 2026-12-21); its output is in
 [guess-ledger-week1.txt](guess-ledger-week1.txt). *The ledger's guesses* are the news guesser's:
 the bar was written before [step 55](guesses-vs-base-rate.md) added the grounded guesser on
 2026-11-23, and the front page and the stats page read the news guesser's rows only (Technical
