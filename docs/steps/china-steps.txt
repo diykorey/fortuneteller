@@ -1,4 +1,4 @@
-Step 53, step 1's evidence (docs/steps/china.md): a copy of the store of 2026-11-21 (closes to 2026-11-19), the Canadian dollar's and Toronto's closes loaded with main's code (49585bd) first; run with main's code as it is, and with this change after the two markets' closes were loaded alone.
+Step 53, step 1's evidence (docs/steps/china.md): a copy of the store of 2026-11-21 (closes to 2026-11-19), the Canadian dollar's and Toronto's closes loaded with main's code (bd57793) first; run with main's code as it is, and with this change after the two markets' closes were loaded alone.
 
 $ load-prices for the two markets: study.store_daily_bars(symbol, ticker, closes to 2026-11-19, the yuan's from 2010-06-21), then study.store_observations(); rows, first, last
 USDCNY fred:DEXCHUS 4102 2010-06-21 2026-11-13 (FRED's last on 2026-11-23)

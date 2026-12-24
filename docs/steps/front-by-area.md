@@ -39,7 +39,7 @@ hand-made ones stay off the front page.
 This step measures nothing; it changes which cards the page shows. Written 2026-11-25, before
 building.
 
-- **Expected outcome:** on `main` at `28d0c5f` (its `front.csv`, `our-guesses.csv` and the two
+- **Expected outcome:** on `main` at `d11609e` (its `front.csv`, `our-guesses.csv` and the two
   stated forecasts), for New York's day 2026-11-25, the proposal keeps the yen, bitcoin and Brent
   and adds one news guess each in food, interest rates and gold: coffee to 2027-03-31, the US
   5-year yield to 2026-12-11 and gold to 2026-12-21, the first in each area by the existing order.
@@ -52,7 +52,7 @@ building.
 | # | Step | Done when |
 | --- | --- | --- |
 | 1 | This spec, reviewed by the goldfish | Each finding fixed in the spec or answered in the pull request |
-| 2 | Both caps removed | `FRONT_MOST` and the page's `slice(0, 5)` gone; tests: with two stated forecasts and three staying cards, the proposal adds one guess in each other area that has one and none in an area held; a staying card past its last day frees its area, a withdrawn one does not; the files at `28d0c5f` give the expected outcome's six; the page test finds eight cards and no horizontal scroll at both widths |
+| 2 | Both caps removed | `FRONT_MOST` and the page's `slice(0, 5)` gone; tests: with two stated forecasts and three staying cards, the proposal adds one guess in each other area that has one and none in an area held; a staying card past its last day frees its area, a withdrawn one does not; the files at `d11609e` give the expected outcome's six; the page test finds eight cards and no horizontal scroll at both widths |
 | 3 | The docs amended with a date | Every line that says five cards says one per area instead: `front-staging.md`, `honest-page.md`, `predicts.md`, `our-guesses.md`, `stated-forecasts.md`, `guess-ledger.md`, and the glossary's *area*, *front page* and *front pull request*; *staying card* added |
 | 4 | The first evening's proposal, and the page | The next `front-<day>` pull request printed in full for the owner; once merged, the published page shows one card per area and no horizontal scroll at both widths; Results here |
 
@@ -89,14 +89,14 @@ Read 2026-11-27.
 two widths read, a phone's and a laptop's, it needs no sideways scroll. It went live a day late,
 and its gold card is a newer guess than the rule named.
 
-- **Expected outcome: right.** On `main`'s files at `28d0c5f`, for New York's day 2026-11-25, the
+- **Expected outcome: right.** On `main`'s files at `d11609e`, for New York's day 2026-11-25, the
   proposal is the six the rule names: the yen, bitcoin and Brent stay; coffee to 2027-03-31, the
   US 5-year yield to 2026-12-11 and gold to 2026-12-21 join; no area holds two, and stocks and
   homes get no guess. Read with `draft_front` on those files in the build (#464), not a command
   of its own.
 - **On screen: right.** `uv run pytest tests/test_predicts.py -k one_card_per_area_past_five`
   renders the page with the two stated forecasts and guesses on the six expected markets (in
-  placeholder words, not those of `28d0c5f`) in headless Chrome at 420 and 1,280 pixels: 8
+  placeholder words, not those of `d11609e`) in headless Chrome at 420 and 1,280 pixels: 8
   cards, one per area, and the scroll width no wider than the page at both (2 passed,
   2026-11-27).
 - **Step 2's tests: right.** `uv run pytest tests/test_our_guesses.py tests/test_predicts.py -k
@@ -104,7 +104,7 @@ and its gold card is a newer guess than the rule named.
   empty area and none a held one; a staying card past its last day frees its area and a withdrawn
   one does not; the page tests above.
 - **Nothing tested changes: right.** The build (#464) touches no forecast code and not
-  `forecasts.csv` (`git show --stat b9edc72`).
+  `forecasts.csv` (`git show --stat 33b7a62`).
 - **Step 3: done.** The amendments are in #464: `front-staging.md`, `honest-page.md`,
   `predicts.md`, `our-guesses.md`, `stated-forecasts.md`, `guess-ledger.md`, and the glossary's
   *area*, *front page*, *front pull request* and *staying card*.

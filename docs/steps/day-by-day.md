@@ -57,7 +57,7 @@ it draws grades that are already kept.
 - **Counts:** for every kind and every day, the bar's three parts equal that day's rows by grade,
   void left out, and each day's two points equal that day's and the running *came true* of the
   rows decided by then.
-- **Expected outcome, written first,** from the files on `main` at 9b84952 (2026-11-30). The
+- **Expected outcome, written first,** from the files on `main` at 785d9f2 (2026-11-30). The
   evening's new rows add to them.
   - News guesses: 71 made from 2026-11-22 to 2026-11-29; 1 *did not*, 70 still waiting; the line
     a single day at 0%.
@@ -79,7 +79,7 @@ it draws grades that are already kept.
 
 **Step 1, 2026-11-30: built; every day's bar and points equal the files.** Numbers below are
 printed by the recount in [`day-by-day-step1.txt`](day-by-day-step1.txt), which names its
-commands and holds both scripts: the page is rendered from `main` at 6926c8d as the evening's
+commands and holds both scripts: the page is rendered from `main` at 4e49a64 as the evening's
 `write_stats` would write it, and each kind is counted again straight from its CSV, not by
 `day_by_day`, then compared day by day with the page's tables.
 
@@ -91,7 +91,7 @@ commands and holds both scripts: the page is rendered from `main` at 6926c8d as 
   2026-11-22) and 87 waiting; 1 day decided, 2026-11-27, 0 of 1. Grounded: 51 waiting on 8 days.
   Stated forecasts: 3 waiting, made 2026-11-21. Food basket: *None yet*. Live calls: 3 days,
   points 1 of 2, then 1 of 3 and 3 of 6 so far; 1 void left out.
-- **Expected outcome: right for every kind.** It was written from 9b84952; 6926c8d adds
+- **Expected outcome: right for every kind.** It was written from 785d9f2; 4e49a64 adds
   2026-11-30's evening, 17 news guesses and 4 grounded, all waiting, as the outcome allowed.
   Without that day, news is 71 with 1 *did not* and grounded 47, as expected; stated forecasts
   3; food basket none; live calls 3 and 3 with 1 void.

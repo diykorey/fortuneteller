@@ -117,8 +117,8 @@ two weekdays from 2026-11-24 with a release `live` called are Wednesday 2026-11-
 
 | Day | Runner's morning | Laptop's morning | Runner's evening | Laptop's evening |
 | --- | --- | --- | --- | --- |
-| 2026-11-25 | run 45614360703, started 12:30 UTC; its watch step printed `waiting 455s for 08:45 New York` at 13:37 UTC, then ended with no issue | [#467](https://github.com/diykorey/fortuneteller/pull/467), 19 rows | run 45721845513, 23:30 UTC, waiting on the triggers pull request #457 | ran and waited on #457, as [step 21's results](loop-off-the-laptop.md) record |
-| 2026-12-03 | run 47106237732, 12:30 UTC; `waiting 694s for 08:45 New York` at 13:33 UTC, then no issue | [#549](https://github.com/diykorey/fortuneteller/pull/549), 6 rows | run 47227906692, 23:30 UTC | [#561](https://github.com/diykorey/fortuneteller/pull/561), `score-2026-12-03`, opened 23:28 UTC |
+| 2026-11-25 | run 45614360703, started 12:30 UTC; its watch step printed `waiting 455s for 08:45 New York` at 13:37 UTC, then ended with no issue | [#467](https://github.com/diykorey/fortuneteller-old/pull/467), 19 rows | run 45721845513, 23:30 UTC, waiting on the triggers pull request #457 | ran and waited on #457, as [step 21's results](loop-off-the-laptop.md) record |
+| 2026-12-03 | run 47106237732, 12:30 UTC; `waiting 694s for 08:45 New York` at 13:33 UTC, then no issue | [#549](https://github.com/diykorey/fortuneteller-old/pull/549), 6 rows | run 47227906692, 23:30 UTC | [#561](https://github.com/diykorey/fortuneteller-old/pull/561), `score-2026-12-03`, opened 23:28 UTC |
 
 Where each comes from: the runs by `gh run list -R diykorey/fortuneteller -w jobs.yml --created
 2026-11-24..2026-12-05` (every run in that range was a `workflow_dispatch` and a *success*) and
@@ -138,13 +138,13 @@ outcome holds.**
 
 **After the two days, not part of the bar.** The same list to 2026-12-20 holds five issues.
 Release days 2026-12-04, 12-10 and 12-16 opened none. On 2026-12-17 the runner's morning opened
-[#719](https://github.com/diykorey/fortuneteller/issues/719), *The laptop did not log
+[#719](https://github.com/diykorey/fortuneteller-old/issues/719), *The laptop did not log
 2026-12-17's calls*, at 13:46:45 UTC (`gh issue view 719`). Claims came at 08:46:33 New York
 (the laptop's log, quoted in its failure issue #720), after the 08:45 the check waits for, so the
 runner compared its six rows before the laptop's had reached GitHub. Both had logged the same six
 silent rows; the runner's merged (#717), the laptop's closed (#718). A false alarm, of the kind
 the rule would have called *wrong* on a counting day.
-[#703](https://github.com/diykorey/fortuneteller/pull/703), merged later that day, moved the morning
+[#703](https://github.com/diykorey/fortuneteller-old/pull/703), merged later that day, moved the morning
 to the runner, the laptop now watching it and comparing at 08:45 or ten minutes after its own
 calls, whichever is later ([the move](move-to-runner.md), amended 2026-12-17), so a late release
 no longer looks unlogged. The other three, #726, #727 and #734, are titled *The runner's evening

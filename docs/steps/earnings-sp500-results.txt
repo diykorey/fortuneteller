@@ -38,7 +38,7 @@ below       month  vs S&P 500   3746 1124 1283 1339     0/74  0.32/0.33/0.35    
 by chance: about 0.3 answers on all history, 0.1 holds walk-forward
 (33m51s)
 
-# Every other flow's follows: main's code (a worktree of origin/main at 4fc824b) against this
+# Every other flow's follows: main's code (a worktree of origin/main at 7f1332e) against this
 # branch's, on the same copy (main's first run printed uv's venv lines, the rest identical):
 $ for e in ceo earnings opec additions; do follows --event $e (main) > main-$e.txt; (branch) > new-$e.txt; cmp main-$e.txt new-$e.txt; done
 ceo same; earnings same (12 lines); opec same (189 lines); additions same (6 lines)
@@ -55,7 +55,7 @@ ceo same; earnings same (12 lines); opec same (189 lines); additions same (6 lin
 24296 TJX   as expected 8-K 2026-11-18 09:19 NY  2026-11-17 129.85 -> 2026-11-18 140.30, SPY 7340.53 -> 7323.63: +8.28 vs +8.28  (9924 closes before)
 # Within 0.01 point on all five.
 
-# Every flow follows takes, both runs, main's code (a worktree of origin/main at 4fc824b, its venv
+# Every flow follows takes, both runs, main's code (a worktree of origin/main at 7f1332e, its venv
 # built first) against this branch's, on the same copy (replaces the four-flow check above):
 $ for e in fomc nfp retail cpi claims ecb ceo opec boe boj war crypto weather flood earnings additions; do for a in '' --after-the-day; do follows --event $e $a (main) > main; (branch) > new; cmp main new; done; done
 fomc same (282 lines)

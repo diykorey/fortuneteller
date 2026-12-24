@@ -21,7 +21,7 @@ is never called before it happens. *Amended 2026-11-22, by the owner:* the one e
 
 ## The 2026-08-05 reset — read before planning any work
 
-`main` was deliberately reset to `15ed679` on **2026-08-05**, discarding a built M0-R replay harness
+`main` was deliberately reset to `9bbb9bb` on **2026-08-05**, discarding a built M0-R replay harness
 and M1 offline prediction core. **Reason: it was over-engineered for the stage.** The discarded work
 is preserved in the `origin/main_05082026` branch (41 commits) — read it for reference, but do not
 restore it without asking.

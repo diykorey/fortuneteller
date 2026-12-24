@@ -26,8 +26,8 @@ price, regime or study from 2020 on. Marked 6 of 40:
 
 Step 3: the tester, 2026-11-21, on a copy of the full store (step 40's, closes to 2026-11-20).
 
-$ uv run python scripts/expert_check.py 9a2f138
-rules: docs/steps/expert-hypotheses.csv at 9a2f138, SHA-256 3cd2ec7b795e55da0c8999e2ff90aed9c1426786718f8bf625cb76e501662668
+$ uv run python scripts/expert_check.py 0884cb7
+rules: docs/steps/expert-hypotheses.csv at 0884cb7, SHA-256 3cd2ec7b795e55da0c8999e2ff90aed9c1426786718f8bf625cb76e501662668
 id  cond   n  dir/n   answer      chance   period  plain dir/n  adds p   walk        passes holds
  1  none   36   21/36   can't say    0.1095  -         21/36     0.0000  0/0 too few      -      -
  2  none   36   20/36   can't say    0.0568  -         20/36     0.0000  0/0 too few      -      -
@@ -110,7 +110,7 @@ nfp above UST5Y / ZF events 36 {'up': 21, 'about the same': 4, 'down': 11} cut 2
 cpi above UST5Y / ZF events 11 {'up': 5, 'about the same': 4, 'down': 2} cut 2.100
 Both equal the tester's rows 1 and 10.
 
-follows on main's code (origin/main 2e978bf) against this branch's, every flow both runs, on step 40's
+follows on main's code (origin/main f659161) against this branch's, every flow both runs, on step 40's
 store copy, compared by cmp:
 same fomc, same fomc--after-the-day, same nfp, same nfp--after-the-day, same retail, same retail--after-the-day, same cpi, same cpi--after-the-day, same claims, same claims--after-the-day, same ecb, same ecb--after-the-day, same ceo, same ceo--after-the-day, same opec, same opec--after-the-day, same boe, same boe--after-the-day, same boj, same boj--after-the-day, same war, same war--after-the-day, same crypto, same crypto--after-the-day, same weather, same weather--after-the-day, same flood, same flood--after-the-day, same earnings, same earnings--after-the-day, same additions, same additions--after-the-day, same earnings500, same earnings500--after-the-day, same splits, same splits--after-the-day
 36 of 36 the same.

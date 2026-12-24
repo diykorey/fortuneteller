@@ -27,7 +27,7 @@ Each render also records the body's size and line height ("body"): 18 px and 1.5
 and the charts), small (under 15 px), line (P under 1.5), wide (P over 75ch at 1280), images
 (a background image behind text).
 
-Before, today's page (main at fad15f0), English and Ukrainian, 16 renders:
+Before, today's page (main at 6cdeb27), English and Ukrainian, 16 renders:
   contrast 172, small 4188, line 0, wide 1250, images 0; other hosts none (the counter is
   taken out by the script). Among the contrast failures: the accent ("How it works", the tabs)
   5.7:1, the guess label 4.21:1, grey lines 6.92:1. The before's failures list no up or down

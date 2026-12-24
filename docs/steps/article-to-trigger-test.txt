@@ -1,5 +1,5 @@
 # uv run python -I scripts/article_texts.py read test data/cache/articles/test data/fortuneteller.duckdb
-# run once, 2026-11-15, rules frozen at fe7048d3f5106ca017647fbb764cc0aeb50e05b0
+# run once, 2026-11-15, rules frozen at eb118702c4653b2addaca8474ba64a72d01050d4
 1713 ceo read none
 1857 ceo read none
 2301 ceo read none

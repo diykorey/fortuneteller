@@ -19,7 +19,7 @@ from fortuneteller.sources import FredError, YahooError
 DATA = Path(__file__).parent / "data"
 # The runner's data/calls.csv after its live of 2026-11-19, run 44524466043's artifact, trimmed.
 RUNNER_2026_11_19 = DATA / "runner_calls_2026-11-19.csv"
-# main's data/calls.csv before and after PR #364 (merge 3077d54), the laptop's rows of 2026-11-19
+# main's data/calls.csv before and after PR #364 (merge 581a2e9), the laptop's rows of 2026-11-19
 # logged at 14:07 UTC, 37 minutes past their bar; trimmed.
 MAIN_BEFORE_364 = DATA / "main_calls_before_pr364.csv"
 MAIN_AFTER_364 = DATA / "main_calls_after_pr364.csv"

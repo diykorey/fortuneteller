@@ -2,12 +2,12 @@ Step 70, step 2: the first real drafts, read on 2026-12-15.
 
 Step 70 merged (#531, #532) on 2026-12-02 at 09:21 New York, before that day's 14:00 draft, so the
 first draft made by it is 2026-12-02's; the expected outcome's "first day after this merges" is
-2026-12-03's. Both are read. Commits: the drafts de25879 and d8a40a8, the pages as their front
-pull requests merged, 4cea5ae (#542) and fb8eda0 (#556).
+2026-12-03's. Both are read. Commits: the drafts e8fad44 and 36438c1, the pages as their front
+pull requests merged, b0a3c33 (#542) and 3f0c6c0 (#556).
 
 1. The proposals: uv run python five_first.py .
 
-2026-12-02 (de25879): 11 rows proposed, 5 new, 6 already on the page
+2026-12-02 (e8fad44): 11 rows proposed, 5 new, 6 already on the page
   pool: 12 news guesses of the day, in 4 areas: currencies, energy, interest rates and inflation, stocks
   SXXP         stocks                        up   medium  2027-01-15  news  2026-12-02  tag: momentum
   DXY          currencies                    up   medium  2027-02-12  news  2026-12-02  tag: interest rates
@@ -30,7 +30,7 @@ pull requests merged, 4cea5ae (#542) and fb8eda0 (#556).
     UST10Y / ZN  interest rates and inflation  low    2027-02-26 picked
     SX5E         stocks                        low    2027-03-31 
 
-2026-12-03 (d8a40a8): 16 rows proposed, 5 new, 11 already on the page
+2026-12-03 (36438c1): 16 rows proposed, 5 new, 11 already on the page
   pool: 9 news guesses of the day, in 4 areas: crypto, currencies, interest rates and inflation, stocks
   UST10Y / ZN  interest rates and inflation  down medium  2027-09-30  news  2026-12-03  tag: interest rates
   USDJPY       currencies                    down medium  2027-09-30  news  2026-12-03  tag: policy
@@ -51,7 +51,7 @@ pull requests merged, 4cea5ae (#542) and fb8eda0 (#556).
     ITA          stocks                        low    2027-11-30 
 
 2. The pages, for each merge: git archive <merge> docs/predicts docs/scoreboard/data.json |
-tar -x -C <folder>; then uv run python five_page.py <folder of 4cea5ae> <folder of fb8eda0>
+tar -x -C <folder>; then uv run python five_page.py <folder of b0a3c33> <folder of 3f0c6c0>
 
 2026-12-02: 11 rows in front.csv, 11 open; newest day 2026-12-02
   full cards: 7, 5 of them guesses; exactly the newest day's: True
@@ -78,7 +78,7 @@ import sys
 from fortuneteller.__main__ import AREAS
 
 REPO = sys.argv[1]
-DRAFTS = {"2026-12-02": "de25879", "2026-12-03": "d8a40a8"}
+DRAFTS = {"2026-12-02": "e8fad44", "2026-12-03": "36438c1"}
 RANK = {"high": 0, "medium": 1, "low": 2, "": 3}
 
 
@@ -136,7 +136,7 @@ five_page.py:
 Each folder holds `git archive <merge> docs/predicts docs/scoreboard/data.json`; the page is
 rendered in headless Chrome with its clock set to 19:00 New York of that evening, and its cards
 are matched to that commit's front.csv by their statement.
-Usage: uv run python five_page.py <folder of 4cea5ae> <folder of fb8eda0>
+Usage: uv run python five_page.py <folder of b0a3c33> <folder of 3f0c6c0>
 """
 
 import csv

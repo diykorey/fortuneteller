@@ -13,7 +13,7 @@ No native speaker read the eight languages.
 2. End to end
    2026-12-12:
      guesses pull request #659 merged 2026-12-12T19:26:02Z (gh pr view 659 --json mergedAt)
-     langs/2026-12-12.json committed in the front pull request #660, commit 8d06b82,
+     langs/2026-12-12.json committed in the front pull request #660, commit cfb2fb9,
        2026-12-12T19:36:18Z = 14:36 New York (git log -- docs/predicts/langs/2026-12-12.json)
      the languages run, from the guesses' merge to the commit: at most 10.3 minutes
      #660 merged 2026-12-13T08:33:52Z; no later commit touches the file
@@ -21,7 +21,7 @@ No native speaker read the eight languages.
        asks; read the next morning it shows only the latest run, so this part is not measured
    2026-12-13:
      guesses pull request #668 merged 2026-12-13T19:22:42Z
-     langs/2026-12-13.json committed in the front pull request #670, commit 25819f9,
+     langs/2026-12-13.json committed in the front pull request #670, commit b9ac785,
        2026-12-13T19:34:09Z = 14:34 New York
      the languages run: at most 11.5 minutes
      #670 merged 2026-12-13T19:57:42Z; no later commit touches the file
@@ -34,7 +34,7 @@ No native speaker read the eight languages.
    The published page: GitHub Pages serves main's docs/
      (gh api repos/diykorey/fortuneteller/pages -q .source: {"branch":"main","path":"/docs"});
      its latest build, gh api repos/diykorey/fortuneteller/pages/builds/latest:
-     status built, commit 9b99998, 2026-12-13T23:50:10Z, which holds both files as committed
+     status built, commit 58d1484, 2026-12-13T23:50:10Z, which holds both files as committed
      above, so the published langs/<day>.json is each evening's file.
 
 3. Held back
@@ -73,7 +73,7 @@ No native speaker read the eight languages.
 
 5. The nine readers
    uv run python scripts/write_catalogs.py guessreaders OUT DAY en fr de it es nl zh-Hans ja uk,
-   run 2026-12-14 06:52-06:59 EET from the main checkout at 9b99998, reading History's cards of
+   run 2026-12-14 06:52-06:59 EET from the main checkout at 58d1484, reading History's cards of
    each day as each language shows it (a held-back text shows in English, marked). Each line
    compares a language's reading (market, direction, label, confidence) with the English
    reader's; 18 calls:
@@ -121,6 +121,6 @@ No native speaker read the eight languages.
    2026-12-12 before 4a's code wrote it. So a translation that drops the confidence passes.
 
 6. The tests
-   uv run pytest -q -n auto tests/test_languages.py, on origin/main 9b99998: 41 passed (the
+   uv run pytest -q -n auto tests/test_languages.py, on origin/main 58d1484: 41 passed (the
    planted held-back tests, part 1, and the hash test over every committed langs/ file, these
    two days' included).

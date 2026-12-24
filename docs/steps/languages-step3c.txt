@@ -1,5 +1,5 @@
 Step 96, row 3c: the food basket's lines in nine languages. Evidence, 2026-12-11.
-OUT is the run's folder; REPO a folder holding origin/main 7c670dc's docs/predicts/index.html
+OUT is the run's folder; REPO a folder holding origin/main 93a7661's docs/predicts/index.html
 and basket.csv; DB the local database. Every model call is the Subscription LLM of rows 1 to 3b.
 
 1. The strings
@@ -259,7 +259,7 @@ the three basket.rose keys, printing as before ("1 past years").
   basket: 165 published, 165 rebuilt, 165 the same in English
   The first run kept the lines' `forecast` flag out of the rebuilt lines; the page then put
   them in another order. The script keeps it; the run above is after that fix.
-(b) uv run python scripts/studies_dump.py REPO en (the old code, PYTHONPATH at 7c670dc's src)
+(b) uv run python scripts/studies_dump.py REPO en (the old code, PYTHONPATH at 93a7661's src)
 and uv run python scripts/studies_dump.py REPO en OUT/lines.json (the new), compared:
   sayings written: the same (1317 characters)
   sayings seen: the same (1321 characters)

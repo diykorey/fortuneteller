@@ -30,7 +30,7 @@ Eleven pull requests, in this order, the ones that can lose an evening's work fi
    the scoreboard and predictions pages (`docs/scoreboard/`, `docs/predicts/`, the guess ledger
    among them) and merges them once their checks pass. When the triggers' log had changed too, both
    went into the triggers' pull request, which the job never merges, so the evening's guesses
-   stayed off `main` ([#433](https://github.com/diykorey/fortuneteller/pull/433), 2026-11-23). The
+   stayed off `main` ([#433](https://github.com/diykorey/fortuneteller-old/pull/433), 2026-11-23). The
    pages now go in their own pull request, merged on passing checks as on any such evening, and
    the log in the triggers' one, as before. The front pull request is untouched: the job never
    merges it.

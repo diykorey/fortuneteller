@@ -36,7 +36,7 @@ folded with "why" as other countries' lines without a forecast are.
 - **The year's change:** the latest month's index over the same month a year before, minus one,
   in percent to 0.1, matched by date; where that month a year before is missing, the latest
   month that has one, named, as `year_change` does since
-  [#535](https://github.com/diykorey/fortuneteller/pull/535) (the US lines).
+  [#535](https://github.com/diykorey/fortuneteller-old/pull/535) (the US lines).
 - **The page.** The nine lines go in Germany's fold, the folded list each country part keeps
   under its forecasts, headed "The other 9, with no forecast and why". The
   intro's sentence "its price index for each kind of food starts too late to test, so there is

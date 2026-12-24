@@ -137,7 +137,7 @@ earlier `front-` pull request only when `git rev-list --count origin/main..` giv
 UTC with the job's own title and body (*Tonight's proposal for the front page's guesses…*). It was
 opened 41 seconds after #410 (one card per area) was merged at 16:46:27 UTC, on a Sunday at 11:47
 New York, hours before the evening's 18:30, so by a run by hand (`gh pr view 410 --json mergedAt`,
-`gh pr view 411 --json createdAt`). The owner reworded it (e570c95) and merged it at 17:28 UTC.
+`gh pr view 411 --json createdAt`). The owner reworded it (c7ebc3b) and merged it at 17:28 UTC.
 The first the scheduled evening opened is **#434**, 2026-11-23 at 23:25 UTC, on a branch of its
 own from the evening's run, as step 3 read in the script; the owner closed it unmerged at 00:01
 UTC, keeping the words of #411 (its comment, `gh pr view 434`).

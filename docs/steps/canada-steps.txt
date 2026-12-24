@@ -1,4 +1,4 @@
-Step 52, step 1's evidence (docs/steps/canada.md): a copy of the store of 2026-11-22 (closes to 2026-11-19), run with main's code (6d700f5) as it is, and with this change after the two markets' closes were loaded alone.
+Step 52, step 1's evidence (docs/steps/canada.md): a copy of the store of 2026-11-22 (closes to 2026-11-19), run with main's code (336c24f) as it is, and with this change after the two markets' closes were loaded alone.
 
 $ the Bank of Canada's changes: Valet V39079 (https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2009-01-01, read 2026-11-22), each change matched to the calendar's decision on its day or the business day before; TradingView's CA 'Interest Rate' rows, 2008-01-01 to 2026-11-22
 calendar decisions 153, 2008-01-22 … 2026-10-28 (to 2026-09-02: 152)
@@ -1012,7 +1012,7 @@ with a kind 225: 77 above, 51 as expected, 97 below
 alone 189: 64 above, 44 as expected, 81 below; shared 36 with a kind (US retail sales 17, the Fed 13, US CPI 8, PCE 1, GDP 1), 38 counting the two without one
 the last two, fetched from TradingView's fourth quarter: 2026-10-19 (2026-09) below, alone; 2026-11-16 (2026-10) below, alone
 
-$ cmp, every other flow's follows (both runs, the Fed's --long) and raw-move output against step 2's store, main's code (b760c7f)
+$ cmp, every other flow's follows (both runs, the Fed's --long) and raw-move output against step 2's store, main's code (0797ef0)
 same      fol-additions-after.txt
 same      fol-additions.txt
 same      fol-boc-after.txt

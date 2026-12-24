@@ -5,7 +5,7 @@
 #   python3 -I fetch.py opraw        # the prices, 100 a page; raw replies kept out of the repository
 #   python3 -I probe.py opraw docs/steps/open-prices-lines.csv docs/predicts/index.html draw
 #   SHOPS_ONLY=1 python3 probe.py opraw docs/steps/open-prices-lines.csv docs/predicts/index.html draw
-# The page file is main at 8b27673, read for the UK joined prices of October 2026.
+# The page file is main at 5602dd4, read for the UK joined prices of October 2026.
 # The fetch asks by country code and date, so tests 1 and 3 see only what the API already filtered.
 #
 # Fetch log (country, page, total, pages), last lines:

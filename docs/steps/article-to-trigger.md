@@ -181,11 +181,11 @@ which prints:
   for*, *refuses*, *no plans to* and the like is not a departure, so a story about a CEO who stays
   is not read as one. Dev's counts did not move.
 
-**The frozen commit: `fe7048d3f5106ca017647fbb764cc0aeb50e05b0`**, written here before any test address is fetched.
+**The frozen commit: `eb118702c4653b2addaca8474ba64a72d01050d4`**, written here before any test address is fetched.
 
 **Step 3, 2026-11-15: *doesn't read*.** The test texts were fetched once by
 `scripts/article_texts.py fetch test`, the first at 17:29 UTC by the fetch log's `fetched_at`,
-after the frozen commit (17:21 UTC by `git log -1 --format=%cI fe7048d`);
+after the frozen commit (17:21 UTC by `git log -1 --format=%cI eb11870`);
 no row was left at the archive's rate limit. They were read once by
 `scripts/article_texts.py read test data/cache/articles/test data/fortuneteller.duckdb`; its
 output, the fetch counts and Nvidia's line are in [the evidence](article-to-trigger-test.txt).

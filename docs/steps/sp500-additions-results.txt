@@ -107,7 +107,7 @@ ALL          —            0.07 (1)     0.64 (95)    0.70 (35)
 
 moves = ratio >= 1.10 and p < 0.01; unclear = one of the two; doesn't = neither; other = days with no CPI, NFP, Fed, RET, PCE, GDP, ECB, HICP or ISM reaction
 
-# Every other flow's follows, main's code (the spec's commit a86f707) against this branch's, on
+# Every other flow's follows, main's code (the spec's commit 44a079a) against this branch's, on
 # the same copy of the store:
 $ for e in ceo earnings opec; do follows --event $e (main) > main-$e.txt; (branch) > new-$e.txt; cmp main-$e.txt new-$e.txt; done
 ceo same (6 lines)

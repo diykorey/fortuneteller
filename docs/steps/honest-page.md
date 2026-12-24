@@ -54,7 +54,7 @@ you know it is right* says.
   *Amended 2026-11-24, at step 5:* the page shows each card, like every card, until its end date;
   the evening's proposal keeps it in `front.csv` until it is graded. The same
   change finds why the evening proposal of 2026-11-23
-  ([#434](https://github.com/diykorey/fortuneteller/pull/434), closed unmerged) dropped the
+  ([#434](https://github.com/diykorey/fortuneteller-old/pull/434), closed unmerged) dropped the
   approved words of 2026-11-22 although their locked fields matched, and fixes it.
 - **The usual way (drift).** The long-run cards of [stated forecasts](stated-forecasts.md) are
   tested against a coin, so a market that usually rises passes. Their label becomes *The usual
@@ -110,7 +110,7 @@ the page says.
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | The ledger: `made`, the baseline, `by-hand` rows apart, 35 markets | Tests: a Nikkei guess made Monday 18:00 New York starts from Tuesday's Tokyo close; a euro guess made Monday 18:00 New York (winter) from Tuesday's 00:00 London bar; one made Monday 19:30 New York from Wednesday's; a bitcoin guess made Sunday 15:00 New York from Monday's close (its weekend closes are not stored, 635 or 636 a weekday and none on Saturday or Sunday, read 2026-11-24); *amended 2026-11-24, before step 1 was built (425b312): written first as "from Monday 00:00 UTC", which is no close of bitcoin's;* a guess made at a close's very instant from the next; the same across the March change of clocks; a `by-hand` row in no guesser's record, lessons or comparison, and still on the stats page, the front page's picks and the tally; `COIN` dropped with its reason. The hand count equal to the code's |
+| 1 | The ledger: `made`, the baseline, `by-hand` rows apart, 35 markets | Tests: a Nikkei guess made Monday 18:00 New York starts from Tuesday's Tokyo close; a euro guess made Monday 18:00 New York (winter) from Tuesday's 00:00 London bar; one made Monday 19:30 New York from Wednesday's; a bitcoin guess made Sunday 15:00 New York from Monday's close (its weekend closes are not stored, 635 or 636 a weekday and none on Saturday or Sunday, read 2026-11-24); *amended 2026-11-24, before step 1 was built (c26d816): written first as "from Monday 00:00 UTC", which is no close of bitcoin's;* a guess made at a close's very instant from the next; the same across the March change of clocks; a `by-hand` row in no guesser's record, lessons or comparison, and still on the stats page, the front page's picks and the tally; `COIN` dropped with its reason. The hand count equal to the code's |
 | 2 | The front page: cards stay until graded, *withdrawn*, five at most, the front tally, the dropped words found and fixed | Tests: a shown guess missing from tomorrow's picks stays; with five staying, no new pick shows; a withdrawn one shows its date and is in the front tally; the inputs of 2026-11-23's proposal give back the approved words. The cause written here |
 | 3 | The words: *the usual way*, counts, the guess card, reactions marked, the no-position line | Tests: no guess card carries the *up* or *down* badge class; no card says "in 10". The page seen in the browser at phone and desktop width, light and dark, nothing cut off or overlapping; a fresh reader with no financial training, as [predicts](predicts.md) has one, explains each card back correctly; the owner approves the words, printed in full in the console |
 | 4 | The seeds without the consensus figures | The two seeds' columns are `day,time,ticker,kind`; the earnings outputs identical on a copy of the store |
@@ -120,7 +120,7 @@ the page says.
 
 - **No guess can see its baseline:** step 1's tests place guesses just before and just after a
   close in Tokyo, London's 00:00 bar and bitcoin's 23:59 UTC close (*amended 2026-11-24, before
-  step 1 was built (425b312), from "bitcoin's UTC day"*); each starts from the first close
+  step 1 was built (c26d816), from "bitcoin's UTC day"*); each starts from the first close
   strictly after it was made.
 - **Nothing measured changes:** steps 3 and 4 compare every output on a copy of the store, as the
   country steps do.
@@ -316,13 +316,13 @@ code's `guess_start` on every row. *Corrected at step 5:* not on ten rows, step 
 
 | Rows | `made` (UTC) | Read against | Baseline close |
 | --- | --- | --- | --- |
-| `COMP`, `GC / XAU` | 2026-11-22 07:20:00 (735fd77) | Sunday in New York | Monday 2026-11-23 |
-| `VIX`, `SPY / ES`, `DXY`, `COIN`, `BRN`, `UGA`, `ITB` | 2026-11-22 09:08:01 (3e0345c) | Sunday in New York | Monday 2026-11-23 |
+| `COMP`, `GC / XAU` | 2026-11-22 07:20:00 (984e197) | Sunday in New York | Monday 2026-11-23 |
+| `VIX`, `SPY / ES`, `DXY`, `COIN`, `BRN`, `UGA`, `ITB` | 2026-11-22 09:08:01 (fd3536e) | Sunday in New York | Monday 2026-11-23 |
 | `USDJPY` | the same | after Sunday's 00:00 London bar | Monday 2026-11-23 |
 | `BTC` | the same | before Sunday's 23:59 UTC close, which is not stored | Monday 2026-11-23 |
 | `NKY` | the same | 18:08 Sunday in Tokyo; Monday is a holiday in Japan | Tuesday 2026-11-24 |
-| `UST10Y / ZN` | 2026-11-24 00:02:59 (0adfa50) | 19:02 Monday in New York, after the close | Tuesday 2026-11-24 |
-| The job's 21 of 2026-11-23 but `ETH` | 2026-11-23 23:25:41 (1ef7ff7, merged with #433) | after every close of Monday: New York, Europe, Tokyo, Shanghai, London's bar | Tuesday 2026-11-24 |
+| `UST10Y / ZN` | 2026-11-24 00:02:59 (4659dc9) | 19:02 Monday in New York, after the close | Tuesday 2026-11-24 |
+| The job's 21 of 2026-11-23 but `ETH` | 2026-11-23 23:25:41 (842ffc4, merged with #433) | after every close of Monday: New York, Europe, Tokyo, Shanghai, London's bar | Tuesday 2026-11-24 |
 | `ETH` of 2026-11-23 | the same | before Monday's 23:59 UTC close | Monday 2026-11-23 |
 
 Before, the twelve rows of 2026-11-22 started from Friday 2026-11-20's close; the job's of

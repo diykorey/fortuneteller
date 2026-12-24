@@ -113,15 +113,15 @@ scripts/scoreboard_check.py REV`, which reads `docs/scoreboard/data.json` (writt
 
 - **The jobs report of 2026-11-06: not as expected.** The laptop's lid was closed over the release
   ([loop-nets](loop-nets.md#the-goal)), so `live` logged no row. Its score pull request,
-  [#273](https://github.com/diykorey/fortuneteller/pull/273), was graded on Monday 2026-11-09 at
-  07:17 UTC. The page it wrote (`e2ee05c`) lists `nfp 2026-11-06` under `missed`, as `score.txt`
+  [#273](https://github.com/diykorey/fortuneteller-old/pull/273), was graded on Monday 2026-11-09 at
+  07:17 UTC. The page it wrote (`f5a3e40`) lists `nfp 2026-11-06` under `missed`, as `score.txt`
   does. The expected outcome, that day's calls on the page, did not happen: there were none.
-- **The page of 2026-11-09 (`e2ee05c`): passes.** Its 29 call rows equal `data/calls.csv`'s 29 on
+- **The page of 2026-11-09 (`f5a3e40`): passes.** Its 29 call rows equal `data/calls.csv`'s 29 on
   day, event, market, outcome, direction and actual, none on one side only. 26 are *silent* (no
   call, no grade); 3 are graded: CPI of 2026-10-14, the 10-year *wrong* and the dollar *right*,
   and retail sales of 2026-10-15, the 10-year *wrong*. In all 34 event and market rows of
   `score.txt`'s live columns, the graded and right counts equal the page's.
-- **The page of 2026-12-19 (`dfc00c2`, written by the evening job, which runs every day since
+- **The page of 2026-12-19 (`ce36177`, written by the evening job, which runs every day since
   [step 58](publishing-schedule.md)): passes.** Its 121 call rows equal `data/calls.csv`'s 121.
   69 are *silent* and 40 *small* (the surprise under the link's threshold): no call, no grade. Of
   the 12 calls and *too few* rows, 7 are right, 3 wrong and 2 *void*, the two `score.txt` names as
