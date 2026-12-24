@@ -216,3 +216,7 @@ day,market,symbol,move,link,model
 2026-12-23,Indian rupee,,a record low of 92.95 per US dollar,https://www.ibtimes.co.in/rupee-hits-record-low-92-95-against-us-dollar-december-23-what-driving-indian-currencys-fall-909386,claude-opus-5-5
 2026-12-23,Bitcoin,BTC,"jumped (up about 4.8% in 24 hours, to about $47,270)",https://finance.yahoo.com/markets/crypto/articles/bitcoin-jumps-anthropic-research-eases-123752062.html,claude-opus-5-5
 2026-12-23,S&P/ASX 200,,jumps,https://www.abc.net.au/news/2026-12-23/asx-markets-business-live-news/107530044,claude-opus-5-5
+2026-12-24,Anthropic shares,,"a record closing high, up 2.7% to $157.05, market value above $2 trillion",https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/,claude-opus-5-5
+2026-12-24,Bitcoin,BTC,"jumps 6% to $49,839",https://www.benzinga.com/markets/equities/26/12/64436387/stock-market-today-sp500-best-seven-day-run-since-april-2025-bitcoin-santa-rally,claude-opus-5-5
+2026-12-24,S&P 500,SPY / ES,"up 0.7% to 7,431, its best seven-session run since April 2025",https://www.benzinga.com/markets/equities/26/12/64436387/stock-market-today-sp500-best-seven-day-run-since-april-2025-bitcoin-santa-rally,claude-opus-5-5
+2026-12-24,Visa shares,,a record high,https://www.benzinga.com/trading-ideas/movers/26/12/64438019/visa-stock-hits-record-high-whats-driving-the-rally,claude-opus-5-5
