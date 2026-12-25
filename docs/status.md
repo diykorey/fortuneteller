@@ -399,7 +399,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   jobs report 2026-12-04 pass all three bars, so the shadow passes. Next: step 3, the morning call and the
   evening scoring moved to the runner, by the owner ([the spec](steps/move-to-runner.md)); the
   gate's four weeks must start by 2027-01-03. The morning's move is built, merged after
-  2026-12-17's claims; its first two days are 2026-12-23 and 12-24, 12-31 to spare.
+  2026-12-17's claims; its first day, 2026-12-23, passes, and its second is 2026-12-31, the last
+  allowed (12-24 had no release).
   The runner's page, in shadow, equalled the laptop's on both its evenings, 2026-12-15 (84 files)
   and 12-16 (86), so it passes. The evening's move is merged. Its first evening, 2026-12-17, failed
   twice on Nasdaq's calendar timing out on the runner (#726), and the laptop graded in its place;
@@ -410,7 +411,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   to grade). 2026-12-21 passes (nothing to grade); 12-22 is a miss, the laptop leaving the front
   page's pull request open for a commit GitHub does not link to the owner, who goes on with the third
   try ([why](decisions.md#2026-12-23-the-runners-evenings-go-on-after-a-second-miss-by-the-owner)).
-  Next: the evenings of 12-23 and 12-24, one of three passed.
+  12-23 is a miss too, the guesses published by hand
+  ([why](decisions.md#2026-12-25-the-evening-of-2026-12-23-is-a-miss-and-the-runners-evenings-go-on-by-the-owner));
+  12-24 passes. Next: the evening of 12-25, two of three passed, and the morning of 12-31. No evening
+  yet has had a call for the runner to grade.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
   from the headline instead of the core print. The next, claims of 2026-11-19, is logged (114

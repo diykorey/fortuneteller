@@ -185,6 +185,28 @@ Written 2026-12-15.
 
 ## Results
 
+### The morning
+
+| Release day | Runner's rows by 08:45 New York | `logged_at` after the release | Equal to the laptop's | Logged twice | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-23, PCE and claims | yes: pull request #769 opened 08:33:34 | 3 min 26 s (PCE, 15 rows), 3 min 29 s (claims, 6 rows) | yes | 0 of 21 | **pass** |
+| 2026-12-24 | no release | | | | not a release day |
+
+*Added 2026-12-25, the morning of 2026-12-23:* the runner's run 51332593595 was asked at 07:30 New
+York (`gh run view 51332593595 -R diykorey/fortuneteller-old`) and opened #769 with the day's rows
+(`gh pr view 769 -R diykorey/fortuneteller-old`: created 13:33:34 UTC). The times are `logged_at` in
+`data/calls.csv`, where no flow, day and market of 2026-12-23 is there twice. The laptop's log says
+*every row of 2026-12-23 is logged* and has no line of a differing one
+(`data/logs/live-2026-12-23.log`, kept on the laptop).
+
+The rule expected claims on 2026-12-24, from FRED's calendar; they came a day early, with PCE, and the
+laptop's log of 2026-12-24 says *no release today*. So the second of the two mornings is 2026-12-31,
+the last day the rule allows.
+
+**In plain words:** on the first release day it led, GitHub's machine logged all 21 rows within four
+minutes of the release, and the laptop, checking after it, found the same. One morning of two has
+passed. If 2026-12-31 fails, the laptop leads through the gate.
+
 ### The page in shadow
 
 | Evening | Files compared | Files that differ | Page took | Evening done, New York |
@@ -216,6 +238,8 @@ and 26; two failed. A run that fails and is run again would miss the bar: one of
 | 2026-12-18 | yes: `scoreboard-2026-12-18` (#738), nothing to score, merged 19:11; site built by 19:11; page dated 2026-12-18 (commands below) | did nothing (the laptop was asleep) | none that evening: the laptop was asleep | **not counted** |
 | 2026-12-21 | yes: `scoreboard-2026-12-21` (#760), no calls to score, merged 19:19; site built by 19:19; page dated 2026-12-21 (commands below) | did nothing; it found no line of the grades that differs | #758, merged 18:07 | **pass** (1 of 3) |
 | 2026-12-22 | yes: `scoreboard-2026-12-22` (#767), no calls to score, merged 19:18; site built by 19:18; page dated 2026-12-22 (commands below) | did nothing; it found no line of the grades that differs | #765, **not published by the laptop's evening**; merged by hand 18:22 | **miss** |
+| 2026-12-23 | yes: `score-2026-12-23` (#776), 21 rows, none of them a call, merged 19:07; site built by 19:08; page dated 2026-12-23 (commands below) | did nothing; it found no line of the grades that differs | #774, **not published by the laptop's evening**; merged by hand 17:14 | **miss** |
+| 2026-12-24 | yes: `scoreboard-2026-12-24` (#6), no calls to score, merged 19:13; site built by 19:14; page dated 2026-12-24 (commands below) | did nothing; it found no line of the grades that differs | #3, merged 18:08 | **pass** (2 of 3) |
 
 The run is 50183592883 (`gh run view 50183592883`): started 18:30, it stopped in `load-surprises`
 when Nasdaq's calendar did not answer for 2026-12-16 and 2026-12-17 after its 30 s and 90 s retries
@@ -313,3 +337,44 @@ made with the account's own email instead ([why](../decisions.md)). The third tr
 [the owner's decision](../decisions.md#2026-12-23-the-runners-evenings-go-on-after-a-second-miss-by-the-owner);
 2026-12-18 stays *not counted*. One evening of three has passed, 2026-12-21; the other two are taken
 from the next weekday evenings, 2026-12-23 and 12-24.
+
+*Added 2026-12-25, the evening of 2026-12-23,* in the old repository (`-R diykorey/fortuneteller-old`
+on each `gh` command of this paragraph and the next): the runner's run 51463931657 started 18:30 New York and ended 19:07 (`gh run
+view 51463931657`), with no Nasdaq retry in its log (`gh run view 51463931657 --log | grep -c
+'retrying Nasdaq'` prints 0). The morning had logged 21 rows, all without a direction, the surprises
+being small or the kind silent (`grep ,2026-12-23, data/calls.csv`), so `score.txt` changed only in its count
+of rows, 121 to 142 (`git diff c804d81^1 c804d81 -- data/score.txt`). It opened `score-2026-12-23`
+(`gh pr view 776`: merged 00:07:40 UTC, 19:07 New York). The old repository no longer has a site, so
+its list of site builds is gone; the run that built and published the merge is still there, done by
+00:08:22 UTC, 19:08 New York (`gh run view 51469988043`). The page's `written` is 2026-12-23 (`git show
+c804d81:docs/scoreboard/data.json`).
+
+The laptop was awake. Its log says *the runner merged score-2026-12-23* and *the runner's grades are
+the laptop's* (`data/logs/score-2026-12-23.log`, kept on the laptop). The front pull request, #774, was
+opened at 16:52 New York and merged by hand at 17:14 (`gh pr view 774`: 21:52:13 and 22:14:54 UTC), before the
+laptop's evening at 18:00. That evening could not have published it: it was not yet three hours old,
+and its rewording commit, made before the change of email, is one GitHub links to no account.
+
+**In plain words:** the runner did its part, but the front page's guesses were published by hand, so by
+the bar the evening is a miss, the third after 2026-12-17 and 12-22, and the owner
+[counts it so and goes on](../decisions.md#2026-12-25-the-evening-of-2026-12-23-is-a-miss-and-the-runners-evenings-go-on-by-the-owner).
+Its rows held no call, so the runner's grading of a call is still not tested.
+
+*Added 2026-12-25, the evening of 2026-12-24,* the first in the new repository: the runner's run
+51686603307 started 18:30 New York and ended 19:13 (`gh run view 51686603307`), with no Nasdaq retry
+in its log (`gh run view 51686603307 --log | grep -c 'retrying Nasdaq'` prints 0). It had no calls to
+score (*with nothing to score*, `gh pr view 6`) and opened `scoreboard-2026-12-24` (the same command:
+merged 00:13:44 UTC, 19:13 New York). The site builds (`gh api
+repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit e387ff7: one created at
+00:13:46 UTC that *errored*, as on the evenings before, and one created at 00:13:47 and *built* by
+00:14:20. The page's `written` is 2026-12-24 (`git show e387ff7:docs/scoreboard/data.json`).
+
+The laptop was awake. It published the front pull request (`gh pr view 3`: merged 23:08:42 UTC, 18:08
+New York), and its log says *front-2026-12-24 published*, *the runner merged scoreboard-2026-12-24*
+and *the runner's grades are the laptop's* (`data/logs/score-2026-12-24.log`, kept on the laptop). Its
+watch opened #4, that the runner's morning of 2026-12-24 was not started, in error: the morning ran in
+the old repository (run 51585323903, asked 07:30 New York), where the watch no longer looks.
+
+**In plain words:** every part of the bar holds, so the evening passes, the second of three; the
+third is taken from the next weekday evening, 2026-12-25. Nothing was waiting for a grade, so the
+runner's grading of a call is still not tested by any evening it has led.

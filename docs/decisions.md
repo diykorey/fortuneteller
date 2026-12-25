@@ -11,6 +11,18 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-25: The evening of 2026-12-23 is a miss and the runner's evenings go on, by the owner
+
+- **What:** the evening of 2026-12-23 is a miss, the third of its bar after 2026-12-17 and 12-22, and
+  the evenings go on with the bar unchanged. Chosen over not counting it, which would have needed the
+  bar amended after the evening was read.
+- **Why:** the front page's pull request was merged by hand before the laptop's evening, and the bar
+  asks the laptop to publish it. The runner's own part held. The cause is that of 12-22, the email of
+  the commits, changed on 2026-12-24, and a pull request opened late; the laptop published
+  2026-12-24's by itself.
+- **Retires:** nothing.
+- **Where:** [the evenings](steps/move-to-runner.md#the-evening).
+
 ## 2026-12-24: The project moves to a new repository with one email, by the owner
 
 - **What:** `diykorey/fortuneteller` is a new repository. Its history is the old one's, commit for
