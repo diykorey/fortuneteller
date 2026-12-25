@@ -261,9 +261,41 @@
   "ledger": {
    "en_hash": "98c4ff418314be68d481ee698d26b31077b2aff18e99aaeaf21e426b14b8cdb0",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Bitcoin am 12. Februar 2027 billiger sein wird als zum Handelsschluss am 15. Dezember 2026, als er bei rund 45.000 Dollar gehandelt wurde.",
+     "why": "Aus Fonds, die Bitcoin halten, haben Anleger zum 3. Mal in Folge an einem Tag Geld abgezogen, was den Kurs nach unten drückt. Der Bitcoin ist unter die Marke von 45.000 Dollar gerutscht, auch das belastet den Kurs. Bisher fiel der Bitcoin über ein Vierteljahr hinweg in 42 von 100 Fällen. Die anhaltenden Abflüsse aus Bitcoin-Fonds dürften einen Rückgang diesmal wahrscheinlicher machen als üblich, was den Kurs drückt. Steigende Zinsen in den USA machen sichere Sparanlagen attraktiver als den Bitcoin, das belastet den Kurs zusätzlich. Wir liegen falsch, wenn der Bitcoin nach dem steilen Absturz kräftig nach oben springt; das ist das größte Risiko für unsere Einschätzung."
+    },
     "en": {
      "statement": "The price of bitcoin will be lower on February 12, 2027 than at its close on December 15, 2026, when it traded near 45,000 dollars.",
      "why": "We expect bitcoin to keep falling while investors pull money out. Funds that hold bitcoin lost money for a third day in a row and the price slipped below 45,000 dollars. The base rate for a fall over a quarter is 42 in 100; steady withdrawals and rising US interest rates, which make safe savings more attractive, should beat it. After such a steep drop, a sharp bounce is the main risk. We are wrong if bitcoin closes at the same price or higher on the end date."
+    },
+    "es": {
+     "statement": "Creemos que el precio del bitcoin será más bajo el 12 de febrero de 2027 que a su cierre del 15 de diciembre de 2026, cuando cotizaba cerca de 45.000 dólares.",
+     "why": "Los fondos que invierten en bitcoin perdieron dinero por 3 días seguidos porque los inversores retiraron su capital, lo que empuja el precio a la baja. El precio del bitcoin cayó por debajo de los 45.000 dólares, otra señal que apunta a la baja. Históricamente, el bitcoin baja en un trimestre 42 de cada 100 veces. Creemos que las retiradas constantes de dinero de los fondos de bitcoin deberían pesar más que esa referencia histórica, lo que presiona el precio hacia abajo. La subida de los tipos de interés en Estados Unidos hace que el ahorro seguro resulte más atractivo que el bitcoin, y eso tira de su precio hacia abajo. Tras una caída tan fuerte, el principal riesgo es un rebote brusco que empuje el bitcoin al alza, y en ese caso nos equivocaríamos."
+    },
+    "fr": {
+     "statement": "Selon notre hypothèse, le bitcoin vaudra moins cher le 12 février 2027 qu'à sa clôture du 15 décembre 2026, quand il s'échangeait autour de 45 000 dollars.",
+     "why": "Les fonds qui détiennent du bitcoin ont subi des retraits pour le 3e jour consécutif, les investisseurs reprenant leur argent, ce qui pèse sur le prix. Le bitcoin est passé sous les 45 000 dollars, nouveau signe de faiblesse. Le taux de base d'une baisse du bitcoin sur un trimestre est de 42 sur 100, mais ces retraits réguliers devraient faire mieux que ce taux et tirer le prix vers le bas. La hausse des taux d'intérêt américains rend l'épargne sans risque plus attrayante que le bitcoin, ce qui pousse aussi son cours à la baisse. Le principal risque qui nous donnerait tort : après une chute aussi brutale, un fort rebond du bitcoin."
+    },
+    "it": {
+     "statement": "Prevediamo che il 12 febbraio 2027 il prezzo del bitcoin sia più basso rispetto alla chiusura del 15 dicembre 2026, quando era scambiato intorno ai 45.000 dollari.",
+     "why": "I fondi che detengono bitcoin hanno perso soldi per il 3° giorno consecutivo perché gli investitori hanno ritirato i loro capitali, e questo spinge il prezzo verso il basso. Il bitcoin è scivolato sotto i 45.000 dollari, altro segnale che lo spinge al ribasso. Storicamente il bitcoin scende nell'arco di un trimestre in 42 casi su 100. Secondo noi i ritiri costanti dai fondi in bitcoin dovrebbero far pendere la bilancia più di questa media storica, spingendo il prezzo in basso. I tassi d'interesse americani in salita rendono i risparmi sicuri più attraenti del bitcoin, che ne risente al ribasso. Ci sbagliamo soprattutto se, dopo un calo così brusco, arrivasse un forte rimbalzo che spingesse il bitcoin verso l'alto."
+    },
+    "ja": {
+     "statement": "私たちの予想では、ビットコインの価格は2027年2月12日に、45,000ドル前後で取引されていた2026年12月15日の終値より安くなっています。",
+     "why": "ビットコインを保有するファンドからは投資家が資金を引き揚げており、資金流出は3日連続となっています。これは価格を押し下げる材料です。価格が45,000ドルを割り込んだことも下落要因です。過去の傾向では、ビットコインが3か月の間に値下がりする確率は100回中42回です。ただ、ビットコインのファンドから資金の流出が着実に続いているため、下落の可能性はこの水準を上回るとみています。米国の金利上昇で、ビットコインより安全な預金などの魅力が高まっていることも下落要因です。とはいえ、これほど急落した後には大きく反発する可能性があり、それが値上がりにつながって私たちの予想が外れる主なリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat bitcoin op 12 februari 2027 lager staat dan bij het slot van 15 december 2026, toen bitcoin rond 45.000 dollar werd verhandeld.",
+     "why": "Fondsen die bitcoin aanhouden, verloren voor de 3e dag op rij geld doordat beleggers hun geld terugtrokken, wat de prijs drukt. De bitcoinprijs zakte onder de 45.000 dollar, nog een duw omlaag. De basiskans dat bitcoin over een kwartaal daalt, is 42 op de 100. De aanhoudende uitstroom uit bitcoinfondsen zou die basiskans moeten overtreffen en duwt de prijs omlaag. De stijgende Amerikaanse rente maakt veilig sparen aantrekkelijker dan bitcoin, wat de prijs drukt. Na zo'n steile daling is een scherpe opleving van bitcoin het grootste risico; dan hebben we het mis."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 12 лютого 2027 року біткоїн коштуватиме менше, ніж на закритті 15 грудня 2026 року, коли він торгувався біля 45 тисяч доларів.",
+     "why": "Фонди, що тримають біткоїн, уже 3-й день поспіль втрачають гроші, бо інвестори їх забирають, і це тисне на ціну вниз. Біткоїн опустився нижче 45 тисяч доларів, що теж тягне його донизу. Історично біткоїн дешевшає протягом кварталу в 42 випадках зі 100. Ми вважаємо, що постійний відтік грошей із біткоїн-фондів переважить цю звичну частоту й штовхне ціну вниз. Зростання відсоткових ставок у США робить надійні заощадження привабливішими за біткоїн, а це теж тисне на його ціну. Головний ризик для нашого припущення — різкий відскок біткоїна вгору після такого стрімкого падіння, і тоді ми помилимося."
+    },
+    "zh-Hans": {
+     "statement": "我们的猜测是：比特币在2027年二月12日的价格会低于2026年十二月15日的收盘价，当天比特币在45000美元附近交易。",
+     "why": "投资者不断撤资，持有比特币的基金已连续第3天出现资金流出，这会压低比特币价格；比特币价格跌破了45000美元，同样是向下的压力；从历史看，比特币在一个季度内下跌的机会大约是100次中有42次；我们认为持续不断的撤资会让这次下跌的可能高于这个历史水平，这对价格不利；美国利率上升，让稳妥的储蓄比比特币更有吸引力，比特币因此承压；不过，经历这样一轮大跌后，比特币可能猛烈反弹，这是让我们猜错的主要风险。"
     }
    }
   }
@@ -627,9 +659,41 @@
   "ledger": {
    "en_hash": "2e5d8ef4b5ea43e5f060cdbb923dac84d15f5cb4da399877e64a3d7bc575fc0c",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Ether am 8. Januar 2027 billiger sein wird als zum Handelsschluss am 15. Dezember 2026 (New Yorker Zeit); am Morgen jenes Tages wurde Ether bei rund 1.385 Dollar gehandelt.",
+     "why": "Ether hat an einem einzigen Tag rund 6 von 100 Dollar seines Werts verloren, was den Kurs nach unten drückt. Zudem ist Ether unter die Marke von 1.400 Dollar gefallen, auch das belastet den Kurs. Der Rückgang fiel stärker aus als beim Bitcoin, was ebenfalls gegen Ether spricht. Dieser größere Verlust deutet darauf hin, dass sich kaum Käufer finden, was den Kurs weiter belastet. Steigende Zinsen in den USA machen riskante Anlagen wie Ether weniger attraktiv, das drückt den Kurs zusätzlich. Wir liegen falsch, wenn sich US-Technologieaktien rasch erholen: Das könnte Ether nach oben ziehen."
+    },
     "en": {
      "statement": "Ether will be cheaper on January 8, 2027 than at the end of December 15, 2026 (New York time), after trading near 1,385 dollars that morning.",
      "why": "We expect ether, the second-largest digital coin, to slide further. It fell about 6 in 100 in a day and dropped below 1,400 dollars, a bigger fall than bitcoin's, which suggests buyers are scarce. Rising US rates make risky assets less attractive. A quick rebound in tech shares could lift it. A price on January 8, 2027 at or above the December 15, 2026 level proves us wrong."
+    },
+    "es": {
+     "statement": "Creemos que el ether valdrá menos el 8 de enero de 2027 que al cierre del 15 de diciembre de 2026 (hora de Nueva York); esa misma mañana cotizaba cerca de 1385 dólares.",
+     "why": "El ether perdió cerca de 6 de cada 100 dólares de su valor en un solo día, lo que empuja su precio a la baja. Además, cayó por debajo de los 1400 dólares, otra señal que apunta a la baja. Su caída fue mayor que la del bitcoin, lo que también presiona el precio hacia abajo. Esa caída más fuerte sugiere que escasean los compradores de ether, y eso pesa sobre su precio. La subida de los tipos de interés en Estados Unidos hace menos atractivos los activos de riesgo como el ether, lo que tira de su precio hacia abajo. En cambio, un rebote rápido de las acciones tecnológicas podría impulsar al alza el ether, y en ese caso nos equivocaríamos."
+    },
+    "fr": {
+     "statement": "Selon notre hypothèse, l'ether vaudra moins cher le 8 janvier 2027 qu'à la clôture du 15 décembre 2026 (heure de New York), après s'être échangé autour de 1 385 dollars le matin même.",
+     "why": "L'ether a perdu environ 6 sur 100 en une seule journée, ce qui pèse sur son prix. Il est passé sous la barre des 1 400 dollars, autre signal de baisse. Sa chute a été plus forte que celle du bitcoin, et cet écart laisse penser que les acheteurs d'ether se font rares, ce qui tire aussi le prix vers le bas. La hausse des taux d'intérêt américains rend les actifs risqués comme l'ether moins attrayants, ce qui pousse son cours à la baisse. Nous aurions tort en revanche si les valeurs technologiques rebondissaient rapidement : un tel rebond pourrait faire remonter l'ether."
+    },
+    "it": {
+     "statement": "Prevediamo che l'8 gennaio 2027 l'ether valga meno rispetto alla chiusura del 15 dicembre 2026 (ora di New York), dopo che quella mattina era scambiato intorno ai 1.385 dollari.",
+     "why": "In una sola giornata l'ether ha perso circa 6 su 100, e questo spinge il prezzo verso il basso. È sceso sotto i 1.400 dollari, altro segnale che lo spinge al ribasso. Il suo calo è stato più forte di quello del bitcoin, e anche questo pesa sul prezzo. Una discesa così marcata fa pensare che chi vuole comprare ether scarseggi, e ciò lo spinge ancora in basso. I tassi d'interesse americani in salita rendono meno attraenti gli investimenti rischiosi come l'ether, che ne risente al ribasso. Ci sbagliamo se i titoli tecnologici dovessero risalire in fretta: potrebbero trascinare l'ether verso l'alto."
+    },
+    "ja": {
+     "statement": "私たちの予想では、イーサリアムの価格は2027年1月8日に、2026年12月15日（ニューヨーク時間）の終値より安くなっています。なお、同日の朝は1,385ドル前後で取引されていました。",
+     "why": "イーサリアムは一日で100分の6ほど値下がりしており、価格を押し下げる材料です。1,400ドルも割り込み、これも下落要因です。下げ幅はビットコインより大きく、売りの勢いを示しています。これだけ大きく下げたことは、イーサリアムの買い手が少ないことを示しており、価格の重しになります。米国の金利上昇で、イーサリアムのようなリスクの高い資産の魅力が薄れており、これも下落要因です。一方、ハイテク株がすぐに反発すればイーサリアムも値上がりする可能性があり、その場合は私たちの予想が外れます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat ether op 8 januari 2027 goedkoper is dan bij het slot van 15 december 2026 (New Yorkse tijd); die ochtend werd ether nog verhandeld rond 1385 dollar.",
+     "why": "Ether zakte op één dag ongeveer 6 op de 100, wat de koers omlaag duwt. Ether kwam onder de 1400 dollar terecht, ook dat drukt de prijs. Ether viel harder dan bitcoin, nog een teken van neerwaartse druk. Die grotere daling doet vermoeden dat er weinig kopers voor ether zijn, wat de prijs verder drukt. De stijgende Amerikaanse rente maakt risicovolle beleggingen zoals ether minder aantrekkelijk, en dat duwt de prijs omlaag. Een snel herstel van techaandelen zou ether juist kunnen optillen; dan hebben we het mis."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 8 січня 2027 року ефір коштуватиме дешевше, ніж на закритті 15 грудня 2026 року за нью-йоркським часом; вранці того дня він торгувався біля 1385 доларів.",
+     "why": "Ефір за один день подешевшав приблизно на 6 зі 100, і це тисне на ціну вниз. Ефір опустився нижче 1400 доларів, що теж тягне його донизу. Ефір упав сильніше, ніж біткоїн, а це ще один аргумент за подальше зниження. Таке глибше падіння свідчить, що охочих купувати ефір мало, тож ціна й далі може знижуватися. Зростання відсоткових ставок у США робить ризиковані активи, як-от ефір, менш привабливими, і це тисне на його ціну вниз. Водночас швидкий відскок акцій технологічних компаній міг би підняти ефір угору, і тоді наше припущення не справдиться."
+    },
+    "zh-Hans": {
+     "statement": "我们的猜测是：以太币在2027年一月8日的价格会低于2026年十二月15日（纽约时间）的收盘价，当天上午以太币在1385美元附近交易。",
+     "why": "以太币一天之内每100美元跌去约6美元，这会继续压低价格；以太币跌破了1400美元，同样是向下的压力；以太币的跌幅比比特币还大，这对价格不利；跌得更狠说明买以太币的人很少，这也会拉低价格；美国利率上升，让以太币这类高风险资产吸引力下降，价格因此承压；不过，如果科技股很快反弹，可能带动以太币上涨，那样我们就猜错了。"
     }
    }
   }
@@ -1391,9 +1455,41 @@
   "ledger": {
    "en_hash": "5106e8059e890a820d430b827fe5708f5db1dada80ad81caf01210f54b056e53",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Sojabohnen-Fonds Teucrium Soybean Fund am 31. März 2027 niedriger schließen wird als zum Handelsschluss am 15. Dezember 2026.",
+     "why": "In Südamerika rückt die Sojaernte näher, was die Preise und damit den Fonds nach unten drückt. Am 14. Dezember 2026 fielen die Sojapreise den 2. Handelstag in Folge, auch das belastet den Fonds. Am frühen Morgen des 15. Dezember 2026 deuteten die Sojapreise ebenfalls nach unten, was den Fonds weiter drückt. Gutes Wetter für die Pflanzen in Südamerika belastet die Sojapreise und damit den Fonds. Auch der starke US-Dollar drückt auf die Sojapreise und den Fonds. Bisher fiel der Fonds über ein Jahr hinweg in 55 von 100 Fällen. Eine gesunde Konkurrenzernte in Südamerika dürfte einen Rückgang diesmal wahrscheinlicher machen als üblich, was den Fonds drückt. Wir liegen falsch, wenn China in großem Stil Sojabohnen kauft und die Preise damit nach oben treibt. Ebenso liegen wir falsch, wenn eine Trockenperiode in Brasilien die Preise steigen lässt."
+    },
     "en": {
      "statement": "The Teucrium Soybean Fund will close lower on March 31, 2027 than at its close on December 15, 2026.",
      "why": "We expect soybeans to fall as South America heads toward harvest. Prices fell for a second session on December 14 and pointed lower early on December 15, with good growing weather there and a strong dollar weighing. The base rate for a fall over a year is 55 in 100; a healthy rival crop should beat it. Large Chinese purchases or a dry spell in Brazil are the main risks. We are wrong if the fund closes at the same price or higher on the end date."
+    },
+    "es": {
+     "statement": "Creemos que el fondo Teucrium Soybean Fund cerrará más bajo el 31 de marzo de 2027 que a su cierre del 15 de diciembre de 2026.",
+     "why": "Sudamérica se acerca a su cosecha de soja, lo que empuja el fondo a la baja. Los precios de la soja cayeron por 2 sesiones seguidas el 14 de diciembre de 2026, otra presión a la baja. A primera hora del 15 de diciembre de 2026, los precios de la soja apuntaban de nuevo a la baja, lo que también pesa sobre el fondo. El buen tiempo para los cultivos en Sudamérica está lastrando los precios de la soja y empuja el fondo hacia abajo. La fortaleza del dólar estadounidense también pesa sobre los precios de la soja y tira del fondo a la baja. Históricamente, el fondo baja en un año 55 de cada 100 veces. Creemos que una buena cosecha rival en Sudamérica debería pesar más que esa referencia histórica, lo que presiona el fondo a la baja. En cambio, grandes compras de soja por parte de China son uno de los principales riesgos, ya que empujarían el fondo al alza, y en ese caso nos equivocaríamos. Una racha seca en Brasil es otro de esos riesgos principales: también empujaría el fondo al alza y nos daría la razón en contra."
+    },
+    "fr": {
+     "statement": "Selon notre hypothèse, le fonds Teucrium Soybean Fund (soja) clôturera plus bas le 31 mars 2027 qu'à sa clôture du 15 décembre 2026.",
+     "why": "L'Amérique du Sud approche de sa récolte de soja, ce qui pèse sur les prix. Les cours du soja ont baissé pour la 2e séance d'affilée le 14 décembre, et s'orientaient encore à la baisse tôt le 15 décembre. Une bonne météo de culture en Amérique du Sud pèse sur les prix, tout comme la vigueur du dollar américain. Le taux de base d'une baisse du fonds sur un an est de 55 sur 100, et une récolte concurrente en bonne santé en Amérique du Sud devrait faire mieux que ce taux en tirant les prix vers le bas. Les principaux risques qui nous donneraient tort : d'importants achats de soja par la Chine, ou un épisode de sécheresse au Brésil, qui pousseraient les prix à la hausse."
+    },
+    "it": {
+     "statement": "Prevediamo che il 31 marzo 2027 il Teucrium Soybean Fund chiuda più in basso rispetto alla chiusura del 15 dicembre 2026.",
+     "why": "Il Sud America si avvia verso il raccolto della soia, e questo spinge il fondo verso il basso. Il 14 dicembre i prezzi della soia sono scesi per la 2ª seduta consecutiva, altro segnale al ribasso. Nelle prime ore del 15 dicembre i prezzi della soia indicavano un'ulteriore discesa, e anche questo pesa sul fondo. Il buon clima per le coltivazioni in Sud America sta pesando sui prezzi della soia, spingendo il fondo in basso. Anche il dollaro americano forte pesa sui prezzi della soia, con lo stesso effetto al ribasso. Storicamente il fondo scende nell'arco di un anno in 55 casi su 100. Secondo noi un raccolto concorrente in buona salute in Sud America dovrebbe far pendere la bilancia più di questa media storica, spingendo il fondo al ribasso. Ci sbagliamo soprattutto se la Cina dovesse fare grossi acquisti di soia, che spingerebbero i prezzi verso l'alto. Un altro rischio principale è un periodo di siccità in Brasile, che farebbe salire i prezzi."
+    },
+    "ja": {
+     "statement": "私たちの予想では、テウクリウム大豆ファンド（Teucrium Soybean Fund）は2027年3月31日に、2026年12月15日の終値より安く引けます。",
+     "why": "南米は大豆の収穫期を迎えつつあり、価格の重しになります。大豆価格は12月14日に2営業日連続で下落し、これも下落要因です。12月15日の朝も大豆価格は下げ含みで、値下がりの流れが続いています。南米の良好な天候が大豆価格を押し下げています。ドル高も大豆価格の重しになっています。過去の傾向では、このファンドが一年間で値下がりする確率は100回のうち55回です。ただ、ライバル産地である南米の作柄が良好なため、下落の可能性はこの水準を上回るとみています。一方、中国による大豆の大量買い付けは価格を押し上げる要因で、私たちの予想が外れる主なリスクです。ブラジルの乾燥した天候も価格を押し上げる要因となり、予想が外れる主なリスクです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat het Teucrium Soybean Fund (sojabonen) op 31 maart 2027 lager sluit dan bij het slot van 15 december 2026.",
+     "why": "Zuid-Amerika gaat richting de sojaoogst, wat de prijs drukt. De sojaprijzen daalden op 14 december 2026 voor de 2e handelsdag op rij, een duw omlaag. Vroeg op 15 december 2026 wezen de sojaprijzen opnieuw lager, wat eveneens drukt. Goed groeiweer in Zuid-Amerika weegt op de sojaprijzen. Ook een sterke Amerikaanse dollar drukt de sojaprijzen. De basiskans dat het fonds over een jaar daalt, is 55 op de 100. Een gezonde concurrerende oogst in Zuid-Amerika zou die basiskans moeten overtreffen en duwt de prijs omlaag. Grote Chinese aankopen van sojabonen zijn een belangrijk risico dat de prijs zou opdrijven; dan hebben we het mis. Ook een droge periode in Brazilië zou de prijs kunnen opdrijven en ons ongelijk geven."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 березня 2027 року фонд Teucrium Soybean Fund, який відстежує ціни на сою, закриється нижче, ніж на закритті 15 грудня 2026 року.",
+     "why": "Південна Америка наближається до збору врожаю сої, і це тисне на ціни вниз. 14 грудня 2026 року соя дешевшала вже 2-гу торгову сесію поспіль, що тягне фонд донизу. Рано вранці 15 грудня 2026 року ціни на сою знову вказували на зниження, а це ще один чинник падіння. Добра погода для посівів у Південній Америці тисне на ціни сої вниз. Сильний долар США теж тягне ціни на сою донизу. Історично цей фонд дешевшає протягом року в 55 випадках зі 100. Ми вважаємо, що добрий урожай у Південній Америці, яка конкурує на ринку сої, переважить цю звичну частоту й потягне ціну вниз. Головні ризики, через які ми можемо помилитися, — великі закупівлі сої Китаєм і посуха в Бразилії: і те, і інше підштовхнуло б ціни вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们的猜测是：Teucrium大豆基金在2027年三月31日的收盘价会低于2026年十二月15日的收盘价。",
+     "why": "南美洲即将迎来大豆收获季，这会压低大豆价格；十二月14日，大豆价格连续第2个交易日下跌，这是向下的信号；十二月15日早盘，大豆价格仍然看跌，同样不利于价格；南美洲种植天气良好，正在拖累大豆价格；美元走强，也在压低大豆价格；从历史看，这只基金在一年内下跌的机会大约是100次中有55次；我们认为南美洲竞争对手的大豆长势良好，会让这次下跌的可能高于这个历史水平，这对价格不利；不过，如果中国大量采购大豆，价格可能上涨，这是让我们猜错的主要风险之一；巴西如果出现干旱，也可能推高价格，同样是让我们猜错的主要风险。"
     }
    }
   }
@@ -2675,6 +2771,10 @@
     "uk": {
      "statement": "Ми очікуємо, що 28 травня 2027 року долар коштуватиме в японських єнах менше, ніж на закритті торгів 15 грудня 2026 року.",
      "why": "На закритті 15 грудня 2026 року за долар давали близько 161 єни. Очікується, що цієї п’ятниці центральний банк Японії підвищить ставку до 1,5 єни на кожні 100. Дехто з аналітиків прогнозує, що до березня вона зросте до 1,75, а потім підніметься ще. Тож тримати єни стає менш накладно. Ми помилимося, якщо ставки у США зростуть. Це зміцнило б долар."
+    },
+    "zh-Hans": {
+     "statement": "我们的猜测是：到2027年五月28日，一美元能换到的日元会比2026年十二月15日收盘时少，当天收盘时一美元约可换161日元。",
+     "why": "市场预计日本央行本周五会把利率上调到1.5%（即每100日元一年付1.5日元利息），这会让日元走强、一美元换到的日元变少；一些预测者认为到三月日本利率会升到1.75%，之后还会继续上调，这同样会让美元兑日元走低；日本利率升高，持有日元的代价变小，这也会推高日元、压低美元兑日元；不过，如果美国继续加息，美元可能保持强势，那样我们就猜错了。"
     }
    }
   }

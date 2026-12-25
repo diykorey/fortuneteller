@@ -173,9 +173,41 @@
   "ledger": {
    "en_hash": "ac978e462669ffd16be1f7406b6ff38859af14f113c2d2dcdd79d29797d06dda",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Ether am 30. Juni 2027 weniger kosten wird als zum Handelsschluss am 3. Dezember 2026 (New Yorker Zeit).",
+     "why": "Ether, die Nummer 2 unter den Digitalwährungen, ist in dieser Woche zusammen mit Bitcoin abgestürzt, und das drückt auf den Preis. Ausgelöst wurde der Absturz durch Warnungen, Quantencomputer könnten die Verschlüsselung gefährden, auf der Digitalwährungen beruhen. Auch das spricht für einen fallenden Preis. Steigende Zinsen in den USA ziehen Geld aus riskanten Anlagen wie Ether ab, was den Preis zusätzlich belastet. Die Prognostiker rechnen damit, dass Ether bis Mitte 2027 unter Druck bleibt, also eher billiger wird. Wir liegen falsch, wenn die Sorgen um die Sicherheit von Kryptowährungen nachlassen und Käufer zurückkehren. Dann würde der Preis steigen, und Ether würde am 30. Juni 2027 mehr kosten als zum Handelsschluss am 3. Dezember 2026 in New York."
+    },
     "en": {
      "statement": "Ether will be cheaper on June 30, 2027 than at the end of December 3, 2026 (New York time).",
      "why": "Ether, the second-largest digital currency, fell along with bitcoin in this week's crash. The crash was set off by warnings that quantum computers may threaten the encryption digital currencies rely on. Rising US interest rates also draw money away from risky bets like this. We expect ether to stay under pressure into mid-2027. We are wrong if ether costs more on June 30, 2027 than at the end of today in New York, for example if fears about crypto security fade and buyers return."
+    },
+    "es": {
+     "statement": "Esperamos que el ether cueste menos el 30 de junio de 2027 que al cierre del 3 de diciembre de 2026, hora de Nueva York.",
+     "why": "El ether, la 2.ª mayor moneda digital, cayó junto con el bitcoin en el desplome de esta semana, lo que empuja su precio a la baja. Ese desplome lo desataron las advertencias de que los ordenadores cuánticos podrían amenazar el cifrado en el que se apoyan las monedas digitales, algo que también presiona al ether hacia abajo. La subida de los tipos de interés en EE. UU. aleja el dinero de las apuestas arriesgadas como el ether, lo que pesa sobre su precio. Los autores de esta previsión esperan que el ether siga bajo presión hasta mediados de 2027, lo que apunta a nuevas caídas. Nos equivocaremos si se disipan los temores sobre la seguridad de las criptomonedas y vuelven los compradores: eso haría subir el ether y lo dejaría más caro el 30 de junio de 2027 que al cierre del 3 de diciembre de 2026 en Nueva York."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, l'ether vaudra moins cher le 30 juin 2027 qu'à la clôture du 3 décembre 2026 (heure de New York).",
+     "why": "L'ether, 2e cryptomonnaie du marché, a chuté avec le bitcoin lors du krach de cette semaine, ce qui pèse sur son cours. Ce krach a été déclenché par des avertissements selon lesquels les ordinateurs quantiques pourraient menacer le chiffrement sur lequel reposent les cryptomonnaies, une inquiétude qui tire l'ether vers le bas. La hausse des taux d'intérêt américains détourne l'argent des placements risqués comme l'ether, ce qui pousse son prix à la baisse. Les prévisionnistes s'attendent à ce que l'ether reste sous pression jusqu'à la mi-2027. Nous aurons tort si les craintes sur la sécurité des cryptomonnaies s'apaisent et que les acheteurs reviennent : l'ether remonterait alors et coûterait plus cher le 30 juin 2027 qu'à la clôture du 3 décembre 2026 à New York."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 30 giugno 2027 l'ether costerà meno del suo prezzo di chiusura del 3 dicembre 2026 (ora di New York).",
+     "why": "L'ether, la 2ª criptovaluta al mondo per dimensioni, è crollato insieme al bitcoin questa settimana, e questo ne spinge il prezzo verso il basso. A scatenare il crollo sono stati gli avvertimenti secondo cui i computer quantistici potrebbero minacciare la crittografia su cui si reggono le valute digitali, un timore che pesa sul prezzo. Inoltre, il rialzo dei tassi d'interesse negli Stati Uniti allontana i capitali dagli investimenti rischiosi come l'ether, spingendolo ancora più giù. Gli analisti si aspettano che l'ether resti sotto pressione fino a metà 2027, il che lo spinge al ribasso. Ci sbagliamo se i timori sulla sicurezza delle criptovalute svaniranno e gli acquirenti torneranno, facendo risalire il prezzo: in quel caso, il 30 giugno 2027 l'ether costerebbe più che alla chiusura del 3 dicembre 2026 a New York."
+    },
+    "ja": {
+     "statement": "イーサ（イーサリアム）の価格は、2027年6月30日には2026年12月3日（ニューヨーク時間）の終値より安くなっている、というのが私たちの予想です。",
+     "why": "時価総額で暗号資産の2番目に大きいイーサは、今週の暴落でビットコインとともに値下がりしました。これは価格を押し下げる材料です。今週の暴落のきっかけは、暗号資産が頼りにしている暗号技術を量子コンピューターが脅かしかねない、という警告でした。この不安も価格の下押し要因です。また、米国の金利が上がると、イーサのようなリスクの高い投資からお金が離れやすくなり、これも値下がりにつながります。予想する専門家たちは、2027年半ばまでイーサには売り圧力がかかり続けるとみており、これも下げ方向の材料です。一方で、暗号資産の安全性への不安が和らいで買い手が戻ってくれば、2027年6月30日のイーサの価格がニューヨーク時間2026年12月3日の終値を上回り、私たちの予想は外れることになります。こちらは価格を押し上げる方向の材料です。"
+    },
+    "nl": {
+     "statement": "We verwachten dat ether op 30 juni 2027 goedkoper zal zijn dan bij het slot van 3 december 2026 (New Yorkse tijd).",
+     "why": "Ether, de nummer 2 onder de digitale munten, ging deze week samen met bitcoin onderuit in de crash, wat de prijs omlaag duwt. Die crash werd in gang gezet door waarschuwingen dat quantumcomputers de versleuteling waarop digitale munten steunen in gevaar kunnen brengen, en ook dat drukt de prijs. Daarnaast trekt de stijgende Amerikaanse rente geld weg uit risicovolle beleggingen zoals ether, wat de koers verder omlaag duwt. De voorspellers verwachten bovendien dat ether tot medio 2027 onder druk blijft, wat eveneens op een lagere prijs wijst. We zitten fout als de angst over de veiligheid van crypto wegebt en kopers terugkeren, zodat ether op 30 juni 2027 meer kost dan bij het slot van 3 december 2026 in New York; dat zou de prijs juist omhoog duwen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 червня 2027 року ефір коштуватиме дешевше, ніж на закритті торгів 3 грудня 2026 року за нью-йоркським часом.",
+     "why": "Ефір, 2-га за величиною цифрова валюта, цього тижня подешевшав разом із біткоїном під час обвалу, і це тягне його ціну вниз. Обвал спровокували застереження, що квантові комп'ютери можуть загрожувати шифруванню, на якому тримаються цифрові валюти, а це теж тисне на ціну ефіру вниз. Зростання відсоткових ставок у США відтягує гроші від ризикованих вкладень на кшталт ефіру, тож і це штовхає його ціну вниз. Прогнозисти очікують, що ефір залишатиметься під тиском до середини 2027 року, тобто ціна й надалі тяжітиме донизу. Ми помилимося, якщо страхи щодо безпеки криптовалют вщухнуть і покупці повернуться: тоді 30 червня 2027 року ефір коштуватиме дорожче, ніж на закритті 3 грудня 2026 року в Нью-Йорку, бо це підштовхнуло б його ціну вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，以太坊在2027年六月30日的价格将低于它在2026年十二月3日（纽约时间）的收盘价。",
+     "why": "以太坊是市值第2大的数字货币，本周随比特币一同暴跌，这让它的价格承受下跌压力。这轮暴跌的导火索，是有人警告量子计算机可能威胁数字货币赖以生存的加密技术，这同样在压低以太坊的价格。美国利率上升，把资金从以太坊这类高风险投资中吸走，令它的价格更难上涨。预测人士认为，以太坊到2027年年中都会持续承压，这也不利于它的价格。如果人们对加密货币安全的担忧消退、买家重新入场，使以太坊在2027年六月30日的价格高于2026年十二月3日纽约收盘价，那就说明我们猜错了；这种情况会推高以太坊的价格。"
     }
    }
   }

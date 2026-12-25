@@ -89,9 +89,41 @@
   "ledger": {
    "en_hash": "3d9ee83ea45a682f6bc2f7e0ec05d0a622772c7b54222ed5d677efc0acbb5fa3",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Bitcoin am 18. Dezember 2026 billiger ist als am 28. November 2026, als er bei rund 59.200 Dollar gehandelt wurde.",
+     "why": "Bitcoin hat am Samstag die Erholung vom Freitag wieder zunichtegemacht und ist unter 60.000 Dollar gefallen, ein Zeichen für weiter sinkende Kurse. An einem einzigen Tag wurden auf Kredit finanzierte Bitcoin-Wetten im Wert von mehr als 400 Millionen Dollar zwangsweise aufgelöst, was den Preis zusätzlich drückt. Fonds, die Bitcoin halten, verlieren weiter Geld von Anlegern, auch das belastet den Kurs. Ein bekanntes Stimmungsbarometer für Kryptowährungen ist auf 10 von 100 Punkten gefallen, was extreme Angst bedeutet und den Preis ebenfalls nach unten zieht. Die Zinsen in den USA steigen, dadurch werden riskante Anlagen wie Bitcoin weniger attraktiv und der Kurs gerät unter Druck. Wir erwarten, dass die Bitcoin-Verkäufe weitergehen und den Preis weiter senken. Wir liegen falsch, wenn Bitcoin am 18. Dezember bei 59.200 Dollar oder darüber steht."
+    },
     "en": {
      "statement": "Bitcoin will be cheaper on December 18, 2026 than on November 28, 2026, when it traded near 59,200 dollars.",
      "why": "Bitcoin wiped out Friday's bounce and fell below 60,000 dollars on Saturday. More than 400 million dollars of borrowed bets were forced closed in one day. Investment funds that hold bitcoin kept losing money from investors, and a popular crypto mood score fell to 10 out of 100, which means extreme fear. Rising US interest rates also make risky assets like this less attractive. We expect the selling to continue. We are wrong if bitcoin is at or above 59,200 dollars on December 18."
+    },
+    "es": {
+     "statement": "Creemos que el bitcoin valdrá menos el 18 de diciembre de 2026 que al cierre del 28 de noviembre de 2026, cuando cotizaba cerca de 59.200 dólares.",
+     "why": "El sábado el bitcoin borró el rebote del viernes y cayó por debajo de los 60.000 dólares, lo que empuja su precio a la baja. En un solo día se cerraron a la fuerza más de 400 millones de dólares en apuestas con dinero prestado sobre el bitcoin, lo que también presiona su precio a la baja. Los fondos de inversión que tienen bitcoin siguieron perdiendo dinero de sus inversores, otro empuje a la baja. Un índice muy seguido del ánimo en el mundo cripto cayó a 10 sobre 100, lo que indica miedo extremo y pesa sobre el precio. Los tipos de interés en Estados Unidos están subiendo, lo que hace menos atractivos los activos de riesgo como el bitcoin y empuja su precio a la baja. Esperamos que las ventas de bitcoin continúen, lo que seguiría bajando su precio. Nos equivocamos si el 18 de diciembre el bitcoin está en 59.200 dólares o por encima, es decir, si su precio sube."
+    },
+    "fr": {
+     "statement": "Selon nous, le bitcoin vaudra moins cher le 18 décembre 2026 que le 28 novembre 2026, date à laquelle il s'échangeait autour de 59 200 dollars.",
+     "why": "Samedi, le bitcoin a effacé le rebond de vendredi et est repassé sous les 60 000 dollars, ce qui tire son prix vers le bas. En une seule journée, plus de 400 millions de dollars de paris sur le bitcoin financés à crédit ont été liquidés de force, ce qui accentue la baisse. Les fonds d'investissement qui détiennent du bitcoin continuent de voir les investisseurs retirer leur argent, ce qui pèse sur le prix. Un indicateur très suivi du moral du marché des cryptomonnaies est tombé à 10 sur 100, ce qui traduit une peur extrême et pousse le prix à la baisse. Les taux d'intérêt américains montent, ce qui rend les placements risqués comme le bitcoin moins attrayants et le tire vers le bas. Nous nous attendons à ce que les ventes de bitcoin se poursuivent, ce qui ferait encore baisser son prix. Nous aurons tort si le bitcoin vaut 59 200 dollars ou plus le 18 décembre, c'est-à-dire s'il remonte."
+    },
+    "it": {
+     "statement": "Secondo la nostra stima, il 18 dicembre 2026 il bitcoin varrà meno rispetto al 28 novembre 2026, quando veniva scambiato intorno ai 59.200 dollari.",
+     "why": "Sabato il bitcoin ha cancellato il rimbalzo di venerdì ed è sceso sotto i 60.000 dollari, un segnale che spinge il prezzo al ribasso. In un solo giorno sono state chiuse d'ufficio scommesse sul bitcoin fatte con soldi presi in prestito per oltre 400 milioni di dollari, un'altra spinta verso il basso. I fondi d'investimento che detengono bitcoin continuano a perdere i soldi degli investitori, e anche questo pesa sul prezzo. Un noto indicatore dell'umore sul mercato delle criptovalute è sceso a 10 su 100, che significa paura estrema: altro fattore che spinge il prezzo giù. I tassi d'interesse negli Stati Uniti stanno salendo e questo rende meno attraenti gli investimenti rischiosi come il bitcoin, spingendone in basso il prezzo. Ci aspettiamo che le vendite di bitcoin continuino, con un'ulteriore pressione al ribasso. Ci sbagliamo se il prezzo risale e il 18 dicembre il bitcoin vale 59.200 dollari o più."
+    },
+    "ja": {
+     "statement": "2026年12月18日のビットコインの価格は、2026年11月28日に取引されていた59,200ドル前後より安くなると私たちは予想しています。",
+     "why": "土曜日、ビットコインは金曜日の反発分をすべて失い、6万ドルを割り込みました。これは価格を押し下げる材料です。また、借金をして行ったビットコインの取引が、わずか一日で4億ドルを超えて強制的に手じまいさせられ、これも下げにつながります。ビットコインを保有する投資信託からは投資家のお金が流出し続けており、価格の重しになっています。人気の暗号資産の心理指数は100点満点中10まで下がり、「極度の恐怖」を示しています。これも売りを誘う材料です。さらに、米国の金利が上がっているため、ビットコインのような値動きの大きい資産の魅力が薄れ、価格の下げ要因となっています。私たちはビットコインの売りが今後も続くと見ています。一方、12月18日にビットコインが59,200ドル以上であれば、この予想は外れとなります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat bitcoin op 18 december 2026 goedkoper is dan op 28 november 2026, toen de koers rond 59.200 dollar lag.",
+     "why": "Bitcoin wiste zaterdag de opleving van vrijdag uit en zakte onder de 60.000 dollar, wat de koers omlaag duwt. Op een enkele dag werden voor meer dan 400 miljoen dollar aan bitcoinweddenschappen met geleend geld gedwongen gesloten, wat de koers drukt. Beleggingsfondsen die bitcoin bezitten, bleven geld van beleggers kwijtraken, ook dat drukt de koers. Een populaire graadmeter voor de stemming op de cryptomarkt zakte naar 10 op 100, wat staat voor extreme angst; ook dat wijst omlaag. De Amerikaanse rente stijgt, waardoor riskante beleggingen zoals bitcoin minder aantrekkelijk worden en de koers onder druk komt. Wij verwachten dat de verkoop van bitcoin doorgaat, wat de koers verder omlaag zou duwen. We zitten ernaast als bitcoin op 18 december op of boven 59.200 dollar staat."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 18 грудня 2026 року біткоїн коштуватиме дешевше, ніж 28 листопада 2026 року, коли він торгувався біля 59 200 доларів.",
+     "why": "У суботу біткоїн звів нанівець п'ятничне відновлення і опустився нижче 60 000 доларів, що тисне на його ціну вниз. За один день примусово закрили ставки на біткоїн, зроблені на позичені гроші, на суму понад 400 мільйонів доларів, і це теж тягне ціну вниз. Інвестиційні фонди, які тримають біткоїн, і далі втрачають гроші інвесторів, що штовхає ціну вниз. Популярний показник настроїв на криптовалютному ринку впав до 10 зі 100, а це означає крайній страх, і він теж тисне на ціну вниз. Процентні ставки у США зростають, через що ризиковані активи, як-от біткоїн, стають менш привабливими, а це тягне його ціну вниз. Ми очікуємо, що продажі біткоїна триватимуть, і це тиснутиме на ціну вниз. Ми помиляємося, якщо 18 грудня біткоїн коштуватиме 59 200 доларів або більше, тобто якщо його ціна піде вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，2026年十二月18日比特币的价格将低于2026年十一月28日，当天比特币在59200美元附近交易。",
+     "why": "周六比特币抹去了周五的反弹，跌破60000美元，推动价格走低。一天之内，超过4亿美元借钱押注比特币的仓位被强制平仓，进一步加大了下跌压力。持有比特币的投资基金持续遭到投资者撤资，拖累币价。一个常用的加密货币情绪指数跌到10分（满分100分），代表极度恐惧，这也压制币价。美国利率正在上升，让比特币这类高风险资产的吸引力下降，不利于币价。我们预计比特币的抛售还会继续，价格将继续承压。如果十二月18日比特币价格等于或高于59200美元，就说明我们猜错了。"
     }
    }
   }
@@ -229,9 +261,41 @@
   "ledger": {
    "en_hash": "f1eec7cb7cbe1a57e54dfce1bfdc7933d5ef4450155a4ed8f6886432526b878d",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Ether am 31. Dezember 2026 billiger ist als am 28. November 2026, als er bei rund 1.650 Dollar gehandelt wurde.",
+     "why": "Ether ist am Samstag zusammen mit Bitcoin um etwa 4 von 100 auf rund 1.650 Dollar gefallen, was auf weitere Verluste hindeutet. Krypto-Fonds verlieren weiter Geld von Anlegern, was den Preis belastet. Das Stimmungsbarometer für Kryptowährungen steht auf extremer Angst, auch das drückt den Kurs. Die US-Notenbank Fed erhöht im Dezember die Zinsen, was meist zuerst die spekulativsten Anlagen trifft und Ether damit unter Druck setzt. Wir erwarten, dass Ether bis zum Jahresende weiter nachgibt. Wir liegen falsch, wenn Ether am 31. Dezember bei 1.650 Dollar oder darüber steht."
+    },
     "en": {
      "statement": "Ether will be cheaper on December 31, 2026 than on November 28, 2026, when it traded near 1,650 dollars.",
      "why": "Ether fell about 4 in 100 on Saturday to around 1,650 dollars, along with bitcoin. Crypto funds keep losing investors' money, and the crypto mood score sits at extreme fear. The Fed is raising rates in December, which usually hurts the most speculative assets first. We expect ether to keep sliding into year end. We are wrong if ether is at or above 1,650 dollars on December 31."
+    },
+    "es": {
+     "statement": "Creemos que el ether valdrá menos el 31 de diciembre de 2026 que al cierre del 28 de noviembre de 2026, cuando cotizaba cerca de 1.650 dólares.",
+     "why": "El sábado el ether perdió cerca de 4 de cada 100 dólares de su valor, hasta unos 1.650 dólares, arrastrado junto al bitcoin, lo que empuja su precio a la baja. Los fondos de criptomonedas siguen perdiendo dinero de sus inversores, lo que también presiona el precio a la baja. El índice del ánimo en el mundo cripto sigue en miedo extremo, lo que pesa sobre el precio. La Reserva Federal sube los tipos de interés en diciembre, algo que suele castigar primero a los activos más especulativos y que empuja el precio del ether a la baja. Esperamos que el ether siga cayendo hasta final de año. Nos equivocamos si el 31 de diciembre el ether está en 1.650 dólares o por encima, es decir, si su precio sube."
+    },
+    "fr": {
+     "statement": "Selon nous, l'ether vaudra moins cher le 31 décembre 2026 que le 28 novembre 2026, date à laquelle il s'échangeait autour de 1 650 dollars.",
+     "why": "Samedi, l'ether a perdu environ 4 dollars sur 100, dans le sillage du bitcoin, pour tomber vers 1 650 dollars, ce qui tire son prix vers le bas. Les fonds spécialisés dans les cryptomonnaies continuent de voir les investisseurs retirer leur argent, ce qui pèse sur le prix. L'indicateur du moral du marché des cryptomonnaies reste au niveau de la peur extrême, ce qui pousse aussi le prix à la baisse. La Fed, la banque centrale américaine, relève ses taux d'intérêt en décembre, ce qui frappe d'ordinaire en premier les placements les plus spéculatifs et tire donc l'ether vers le bas. Nous nous attendons à ce que l'ether continue de glisser jusqu'à la fin de l'année. Nous aurons tort si l'ether vaut 1 650 dollars ou plus le 31 décembre, c'est-à-dire s'il remonte."
+    },
+    "it": {
+     "statement": "Secondo la nostra stima, il 31 dicembre 2026 l'ether varrà meno rispetto al 28 novembre 2026, quando veniva scambiato intorno ai 1.650 dollari.",
+     "why": "Sabato l'ether, insieme al bitcoin, ha perso circa 4 su 100 del suo valore, scendendo intorno ai 1.650 dollari: un segnale che spinge il prezzo al ribasso. I fondi che investono in criptovalute continuano a perdere i soldi degli investitori, e anche questo pesa sul prezzo. L'indicatore dell'umore sul mercato delle criptovalute segna paura estrema, un altro fattore che spinge il prezzo giù. A dicembre la Fed, la banca centrale americana, alza i tassi d'interesse, e di solito questo colpisce per primi gli investimenti più speculativi, spingendo l'ether verso il basso. Ci aspettiamo che l'ether continui a scendere fino a fine anno. Ci sbagliamo se il prezzo risale e il 31 dicembre l'ether vale 1.650 dollari o più."
+    },
+    "ja": {
+     "statement": "2026年12月31日のイーサリアムの価格は、2026年11月28日に取引されていた1,650ドル前後より安くなると私たちは予想しています。",
+     "why": "土曜日、イーサリアムはビットコインと一緒に約100分の4値下がりし、1,650ドル前後になりました。これは価格を押し下げる材料です。暗号資産の投資信託からは投資家のお金が流出し続けており、これも下げにつながります。暗号資産の心理指数は「極度の恐怖」の水準にとどまっていて、売りを誘っています。また、米国の中央銀行にあたるFRBが12月に利上げをする見通しで、利上げはふつう、最も投機的な資産から先に打撃を与えるため、イーサリアムの下げ要因になります。私たちは、イーサリアムが年末にかけて下がり続けると見ています。一方、イーサリアムが値上がりし、12月31日に1,650ドル以上であれば、この予想は外れとなります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat ether op 31 december 2026 goedkoper is dan op 28 november 2026, toen de koers rond 1.650 dollar lag.",
+     "why": "Ether zakte zaterdag samen met bitcoin ongeveer 4 op de 100 naar zo'n 1.650 dollar, wat de koers omlaag duwt. Cryptofondsen blijven geld van beleggers kwijtraken, wat de koers drukt. De stemmingsmeter voor crypto staat op extreme angst, en ook dat wijst omlaag. De Fed verhoogt in december de rente, en dat raakt meestal eerst de meest speculatieve beleggingen, zodat ook ether onder druk komt. Wij verwachten dat ether tot het einde van het jaar verder wegzakt. We zitten ernaast als ether op 31 december op of boven 1.650 dollar staat."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 31 грудня 2026 року ефір коштуватиме дешевше, ніж 28 листопада 2026 року, коли він торгувався біля 1 650 доларів.",
+     "why": "У суботу ефір разом із біткоїном подешевшав приблизно на 4 долари з кожних 100 своєї ціни, до близько 1 650 доларів, що тисне на його ціну вниз. Криптовалютні фонди й далі втрачають гроші інвесторів, і це тягне ціну ефіру вниз. Показник настроїв на криптовалютному ринку тримається на рівні крайнього страху, що теж штовхає ціну вниз. ФРС, центральний банк США, у грудні підвищує процентні ставки, а це зазвичай насамперед б'є по найризикованіших активах і тягне ціну ефіру вниз. Ми очікуємо, що ефір і далі дешевшатиме до кінця року, тобто його ціна йтиме вниз. Ми помиляємося, якщо 31 грудня ефір коштуватиме 1 650 доларів або більше, тобто якщо його ціна піде вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，2026年十二月31日以太币的价格将低于2026年十一月28日，当天以太币在1650美元附近交易。",
+     "why": "周六以太币跟随比特币下跌，每100美元约跌去4美元，跌至1650美元左右，价格走弱。加密货币基金持续流失投资者的资金，拖累币价。加密货币情绪指数停留在极度恐惧区间，同样压制价格。美联储将在十二月加息，而加息通常最先打击投机性最强的资产，这对以太币不利。我们预计以太币到年底前还会继续下滑。如果十二月31日以太币价格等于或高于1650美元，就说明我们猜错了。"
     }
    }
   }
@@ -357,6 +421,10 @@
     "uk": {
      "statement": "Ми очікуємо, що 18 грудня 2026 року долар коштуватиме менше японських єн, ніж на закритті торгів 27 листопада 2026 року.",
      "why": "У п'ятницю за долар давали близько 159,5 єни, тобто курс підійшов майже до позначки 160. Ми очікуємо, що біля 160 єн за долар уряд Японії почне скуповувати єну, і це її зміцнить. За схожого курсу Японія вже купувала свою валюту раніше. 17 і 18 грудня 2026 року Банк Японії вирішуватиме, якою буде його ставка. Будь-який натяк на її підвищення додав би єні сили. Ми помилимося, якщо 18 грудня 2026 року долар коштуватиме 159,5 єни або більше."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，2026年十二月18日（日本央行公布利率决定当天）每美元能兑换的日元将少于2026年十一月27日，当天收盘时每美元约兑159.5日元。",
+     "why": "周五每美元约兑159.5日元，略低于160日元。交易员普遍认为，日本政府会在160日元附近出手买入日元，这会推动美元兑日元走低。日本政府过去也曾在类似水平入市买入日元，这同样有利于美元兑日元回落。日本央行将在十二月17日和18日开会决定利率。如果会上释放任何加息信号，日元会走强，美元兑日元随之下跌。如果十二月18日每美元能兑换159.5日元或更多，也就是美元兑日元不跌反涨，就说明我们猜错了。"
     }
    }
   }

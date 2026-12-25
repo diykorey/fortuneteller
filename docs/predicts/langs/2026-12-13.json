@@ -216,9 +216,41 @@
   "ledger": {
    "en_hash": "c7fdcecff47cc94c0f18f002bfb9f0a0c13ace63e60509b4bf4f2554ac09b7b9",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Bitcoin-Kurs am 26. Februar 2027 niedriger liegt als bei seinem Schlusskurs am 11. Dezember 2026.",
+     "why": "In der Woche bis zum 4. Dezember 2026 haben Anleger rund 1,8 Milliarden Dollar aus US-Bitcoin-Fonds abgezogen, mehr floss bisher nur in einer einzigen Woche ab; das belastet den Kurs. Seit November ist der Bitcoin-Kurs stark gefallen, und dieser Abwärtstrend drückt weiter auf den Preis. Steigende US-Zinsen machen riskante Anlagen wie Bitcoin weniger attraktiv, was den Kurs zusätzlich nach unten zieht. Wir rechnen damit, dass die Verkäufe bis ins neue Jahr anhalten, auch das spricht für fallende Kurse. In der Vergangenheit ist Bitcoin über ein Quartal hinweg in 42 von 100 Fällen gefallen. Die hohen Abflüsse aus den Bitcoin-Fonds machen einen Rückgang aus unserer Sicht aber wahrscheinlicher als diese 42 von 100, was für einen sinkenden Kurs spricht. Zuletzt ist allerdings wieder etwas Geld in Bitcoin-Fonds zurückgeflossen, was den Kurs stützt. Wir liegen falsch, wenn mehrere Wochen lang stetig neues Geld in Bitcoin-Fonds fließt, denn das würde den Preis nach oben treiben."
+    },
     "en": {
      "statement": "The price of bitcoin will be lower on February 26, 2027 than at its close on December 11, 2026.",
      "why": "Investors pulled about 1.8 billion dollars out of US bitcoin funds in the week ended December 4, the second-worst week on record, and the price has fallen sharply since November. Rising US interest rates make risky bets less attractive. We expect the selling to continue into the new year. Base rate: bitcoin fell over a quarter 42 in 100 times. The large withdrawals should beat that, though some money has returned lately. Several weeks of steady new money into the funds would prove us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que el precio del bitcóin estará el 26 de febrero de 2027 por debajo de su cierre del 11 de diciembre de 2026.",
+     "why": "En la semana que terminó el 4 de diciembre de 2026, los inversores retiraron unos 1800 millones de dólares de los fondos de bitcóin de Estados Unidos, una de las peores semanas registradas, solo superada por otra; esa salida de dinero presiona el precio a la baja. El precio del bitcóin ha caído con fuerza desde noviembre, otra señal bajista. La subida de los tipos de interés en Estados Unidos hace menos atractivas las apuestas arriesgadas como el bitcóin, lo que también empuja su precio hacia abajo. Esperamos que las ventas de bitcóin continúen en el año nuevo, lo que seguiría lastrando su precio. En el pasado, el bitcóin cayó a lo largo de un trimestre 42 de cada 100 veces. Creemos que las fuertes retiradas de dinero de los fondos de bitcóin hacen que una caída sea más probable que esas 42 de cada 100 veces, lo que apunta a la baja. Últimamente ha vuelto algo de dinero a los fondos de bitcóin, lo que juega a favor de una subida del precio. Nos habremos equivocado si durante varias semanas entra dinero nuevo de forma constante en los fondos de bitcóin, lo que impulsaría su precio al alza."
+    },
+    "fr": {
+     "statement": "Selon nous, le cours du bitcoin sera plus bas le 26 février 2027 qu'à sa clôture du 11 décembre 2026.",
+     "why": "Au cours de la semaine close le 4 décembre 2026, les investisseurs ont retiré environ 1,8 milliard de dollars des fonds américains investis en bitcoin, un montant que seule une autre semaine a dépassé : de quoi peser sur le cours. Le bitcoin a fortement chuté depuis novembre, ce qui pèse également. La remontée des taux d'intérêt américains rend les placements risqués comme le bitcoin moins attrayants, un autre facteur de baisse. Nous pensons que les ventes de bitcoin vont se poursuivre en début d'année, ce qui pousserait le cours vers le bas. Par le passé, le bitcoin a reculé sur un trimestre 42 fois sur 100. Mais à nos yeux, l'ampleur des retraits rend une baisse plus probable que ces 42 fois sur 100. À l'inverse, un peu d'argent est revenu ces derniers temps vers ces fonds, ce qui soutient le cours. Nous aurons tort si plusieurs semaines d'afflux réguliers d'argent frais vers les fonds bitcoin font remonter le cours."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il 26 febbraio 2027 il prezzo del bitcoin sarà più basso rispetto alla chiusura dell'11 dicembre 2026.",
+     "why": "Nella settimana terminata il 4 dicembre gli investitori hanno ritirato circa 1,8 miliardi di dollari dai fondi statunitensi sul bitcoin, e nella storia è andata peggio soltanto in un'altra settimana: un segnale che spinge il prezzo al ribasso. Da novembre il bitcoin è sceso in modo netto, e anche questo pesa sul prezzo. Il rialzo dei tassi d'interesse negli Stati Uniti rende meno attraenti le scommesse rischiose come il bitcoin, il che spinge il prezzo verso il basso. Ci aspettiamo che le vendite proseguano anche nel nuovo anno, con un'ulteriore spinta al ribasso. In passato il bitcoin è sceso nell'arco di un trimestre 42 volte su 100. Secondo noi, però, i forti ritiri dai fondi sul bitcoin rendono un calo più probabile di quel 42 su 100, e questo fa pendere la bilancia verso il ribasso. Di recente un po' di denaro è tornato nei fondi sul bitcoin, e questo invece sostiene il prezzo. Sbagliamo se per diverse settimane continua ad arrivare con regolarità denaro fresco nei fondi sul bitcoin, perché spingerebbe il prezzo verso l'alto."
+    },
+    "ja": {
+     "statement": "ビットコインの価格は、2027年2月26日時点で2026年12月11日の終値を下回ると私たちは予想しています。",
+     "why": "2026年12月4日までの週に、米国のビットコインファンドから約18億ドルの資金が流出し、過去最悪に次ぐ規模となりました。これは価格の下押し要因です。ビットコインの価格は11月以降、大きく値下がりしています。米国の金利上昇により、ビットコインのようなリスクの高い投資の魅力が薄れ、価格の重しになっています。私たちは、ビットコインの売りが年明け以降も続くと見ています。過去を振り返ると、ビットコインがクォーターを通じて値下がりしたのは100回のうち42回でした。ただ私たちは、ファンドからの大規模な資金流出を踏まえると、今回はこの100回のうち42回という割合よりも値下がりの可能性が高いと考えています。一方で、最近はビットコインファンドに一部の資金が戻ってきており、価格を支える材料になっています。ビットコインファンドへの安定した資金流入が数週間続いて価格が押し上げられれば、この予想は外れです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de bitcoinkoers op 26 februari 2027 lager staat dan bij het slot van 11 december 2026.",
+     "why": "Beleggers haalden in de week tot en met 4 december 2026 ongeveer 1,8 miljard dollar weg uit Amerikaanse bitcoinfondsen, de op een na slechtste week ooit gemeten; dat drukt de koers. De bitcoinkoers is sinds november flink gedaald, wat de neerwaartse druk versterkt. Stijgende Amerikaanse rentes maken risicovolle beleggingen zoals bitcoin minder aantrekkelijk, wat de koers omlaag duwt. Wij verwachten dat de verkoop van bitcoin in het nieuwe jaar doorgaat, wat de koers verder drukt. In het verleden daalde bitcoin over een kwartaal gemeten 42 op de 100 keer. Wij denken dat de grote uitstroom uit bitcoinfondsen een daling waarschijnlijker maakt dan die 42 op de 100, wat in de richting van een lagere koers wijst. Wel is er de laatste tijd weer wat geld naar bitcoinfondsen teruggestroomd, wat de koers steunt. Stroomt er een aantal weken achter elkaar gestaag nieuw geld in bitcoinfondsen, dan zou dat de koers opdrijven en hebben we het mis."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 26 лютого 2027 року біткоїн коштуватиме менше, ніж на закритті 11 грудня 2026 року.",
+     "why": "За тиждень, що завершився 4 грудня, інвестори вивели з американських біткоїн-фондів близько 1,8 мільярда доларів, і гіршим за всю історію був лише один тиждень, а такий відплив тисне на ціну вниз. З листопада біткоїн різко подешевшав, і це теж тягне його вниз. Зростання відсоткових ставок у США робить ризиковані вкладення, як-от біткоїн, менш привабливими, що знижує його ціну. Ми очікуємо, що розпродажі біткоїна триватимуть і в новому році, а це тиснутиме на ціну. У минулому біткоїн дешевшав за квартал у 42 зі 100 випадків. Втім, ми вважаємо, що через великі виведення грошей із біткоїн-фондів падіння цього разу ймовірніше, ніж ці 42 зі 100, і це говорить на користь зниження ціни. Водночас останнім часом частина грошей повернулася в біткоїн-фонди, що підтримує ціну. Ми помилимося, якщо кілька тижнів поспіль у біткоїн-фонди стабільно надходитимуть нові гроші, адже це підніме ціну."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，比特币在2027年2月26日的价格将低于其2026年12月11日的收盘价。",
+     "why": "截至12月4日的那周，投资者从美国比特币基金撤出约18亿美元，单周流出规模仅次于史上最差的一周，这对币价不利。自11月以来，比特币价格已大幅下跌，跌势继续压制币价。美国利率上升，让比特币这类高风险投资的吸引力下降，利空币价。我们预计比特币遭抛售的局面会延续到新年，继续打压币价。从历史看，比特币在一个季度内下跌的情况是100次里有42次。我们认为，比特币基金遭大规模撤资，应会让下跌的可能性高于100次里42次这一历史水平，这对币价不利。最近有部分资金重新流回比特币基金，对币价有一定支撑。如果接下来连续几周都有稳定的新资金流入比特币基金，币价就会被推高，这将证明我们判断错了。"
     }
    }
   }
@@ -1370,6 +1402,10 @@
     "uk": {
      "statement": "Ми очікуємо, що 30 квітня 2027 року швейцарський фондовий індекс SMI буде вищим, ніж на закритті торгів 11 грудня 2026 року.",
      "why": "Минулого тижня центробанк Швейцарії залишив ставку на рівні 0. У більшості інших багатих країн ставки вищі. Вклади в банках майже нічого не приносять швейцарцям, тож у них є причина тримати акції. Якщо франк слабшає, закордонні заробітки великих швейцарських компаній у франках зростають. Ми помилимося, якщо в березні центробанк Швейцарії підвищить ставку або якщо акції падатимуть і на інших ринках."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，瑞士股市主要指数（SMI）在2027年4月30日的收盘点位将高于2026年12月11日的收盘点位。",
+     "why": "我们预计到4月底瑞士股市会走高，这会带动指数上涨。瑞士央行上周把利率维持在0不变，这对瑞士股市是利好。其他多数发达国家正在加息。瑞士储户把钱存在银行几乎拿不到利息，这让他们有理由转而买股票，从而托举股价。瑞郎走弱，抬高了瑞士大公司的海外收益，对股价有利。如果瑞士央行在3月加息，股价可能承压，我们的判断就可能落空。如果股市整体大跌，也会拖累瑞士股市，让我们的判断落空。如果SMI在2027年4月30日的收盘点位不高于2026年12月11日的水平，就说明我们判断错了。"
     }
    }
   }

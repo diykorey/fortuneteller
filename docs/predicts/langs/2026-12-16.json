@@ -1891,9 +1891,41 @@
   "ledger": {
    "en_hash": "93582b81b12d7bd5252808666215341eff02910f94526932979145de288aed17",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Sojabohnen (Teucrium Soybean Fund) am 30. April 2027 billiger sind als zum Schlusskurs vom 16. Dezember 2026.",
+     "why": "Sojabohnen verbilligten sich am 15. Dezember den 3. Handelstag in Folge, auf rund 12,40 Dollar je Bushel. Als Grund für den Preisrückgang galt der starke Dollar, der auf den Sojapreis drückt. Bis Ende April dürfte der Großteil der brasilianischen Sojaernte auf dem Markt sein und mit US-Sojabohnen konkurrieren, was die Preise belastet. Wir erwarten, dass das Angebot aus Brasilien die Sojapreise nach unten drückt. Schlechtes Wetter in Südamerika würde die Preise dagegen nach oben treiben und könnte unsere Einschätzung widerlegen. Dasselbe gilt für große Sojakäufe Chinas: Sie würden die Preise stützen und könnten uns ebenfalls widerlegen."
+    },
     "en": {
      "statement": "Soybeans (Teucrium Soybean Fund) will be cheaper on April 30, 2027 than at the December 16, 2026 close.",
      "why": "Soybeans fell for a third day in a row on December 15, to about 12.40 dollars a bushel, with the strong dollar blamed. By the end of April most of Brazil's harvest should be on the market and competing with US beans. We expect that to push prices lower. Poor weather in South America or big Chinese purchases would hurt this guess. The same or a higher fund price on April 30 would prove us wrong."
+    },
+    "es": {
+     "statement": "Nuestra apuesta es que la soja (fondo Teucrium Soybean Fund) estará más barata el 30 de abril de 2027 que al cierre del 16 de diciembre de 2026.",
+     "why": "La soja bajó el 15 de diciembre de 2026 por 3.ª sesión consecutiva, hasta unos 12,40 dólares por bushel. La fortaleza del dólar se señaló como causa de esa caída, un factor que empuja el precio a la baja. Hacia finales de abril, la mayor parte de la cosecha de soja de Brasil debería haber llegado al mercado y competir con la soja estadounidense, lo que presiona el precio hacia abajo. Esperamos que esa oferta brasileña haga bajar los precios de la soja. En cambio, un mal tiempo en Sudamérica empujaría el precio al alza y podría echar por tierra nuestra apuesta. Lo mismo ocurriría con grandes compras de soja por parte de China, que harían subir el precio y podrían demostrar que nos equivocamos."
+    },
+    "fr": {
+     "statement": "Nous pensons que le soja (fonds Teucrium Soybean Fund) coûtera moins cher le 30 avril 2027 qu'à la clôture du 16 décembre 2026.",
+     "why": "Le 15 décembre 2026, le soja a baissé pour la 3e séance consécutive, à environ 12,40 dollars le boisseau. La vigueur du dollar a été désignée comme responsable de ce recul, ce qui pèse sur le prix du soja. D'ici fin avril 2027, l'essentiel de la récolte brésilienne de soja devrait arriver sur le marché et concurrencer le soja américain, ce qui tirerait les prix vers le bas. Nous nous attendons à ce que l'offre brésilienne fasse baisser les cours du soja. Nous nous tromperions si une météo défavorable en Amérique du Sud venait faire grimper les prix. De gros achats de soja par la Chine pousseraient eux aussi les prix à la hausse et pourraient nous donner tort."
+    },
+    "it": {
+     "statement": "Secondo noi la soia (fondo Teucrium Soybean Fund) costerà meno il 30 aprile 2027 rispetto alla chiusura del 16 dicembre 2026.",
+     "why": "Il 15 dicembre la soia è scesa per il 3° giorno consecutivo, a circa 12,40 dollari per bushel. Il calo è stato attribuito alla forza del dollaro, un fattore che spinge il prezzo della soia verso il basso. Entro fine aprile gran parte del raccolto brasiliano di soia dovrebbe arrivare sul mercato, facendo concorrenza alla soia americana e spingendo il prezzo al ribasso. Ci aspettiamo infatti che l'offerta proveniente dal Brasile faccia scendere il prezzo della soia. Sbagliamo se il maltempo dovesse colpire il Sud America: in quel caso il prezzo della soia verrebbe spinto verso l'alto. Lo stesso accadrebbe con grandi acquisti di soia da parte della Cina, che farebbero salire il prezzo e potrebbero smentire la nostra previsione."
+    },
+    "ja": {
+     "statement": "大豆（テュークリウム大豆ファンド）は、2027年4月30日には2026年12月16日の終値より安くなるというのが私たちの予想です。",
+     "why": "大豆は2026年12月15日まで3日続落し、ブッシェル当たり約12.4ドルとなりました。この値下がりはドル高が原因とされ、ドル高は大豆価格の下げ要因です。4月末までにはブラジル産大豆の大半が市場に出回って米国産と競合するとみられ、価格の下げ要因になります。私たちは、ブラジルからの供給が大豆価格を押し下げると予想しています。一方、南米で天候不順が起きれば価格の上昇要因となり、この予想が外れる可能性があります。中国による大豆の大量買い付けも価格を押し上げる要因で、予想が外れる原因になりえます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat sojabonen (Teucrium Soybean Fund) op 30 april 2027 goedkoper zijn dan bij het slot van 16 december 2026.",
+     "why": "Sojabonen daalden op 15 december voor de 3e dag op rij, tot zo'n 12,40 dollar per bushel. De sterke dollar kreeg de schuld van die prijsdaling; een sterke dollar drukt de sojaprijs. Tegen eind april zou het grootste deel van de Braziliaanse sojaoogst op de markt moeten zijn en concurreren met Amerikaanse sojabonen, wat de prijs omlaag duwt. Wij verwachten dat dat Braziliaanse aanbod de sojaprijs verder naar beneden drukt. Wij hebben het mis als het weer in Zuid-Amerika tegenzit: dat zou de prijs opdrijven. Ook grote Chinese aankopen van sojabonen zouden de prijs omhoog stuwen en ons ongelijk kunnen geven."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 квітня 2027 року соя (фонд Teucrium Soybean Fund) коштуватиме дешевше, ніж на закритті 16 грудня 2026 року.",
+     "why": "15 грудня соя дешевшала вже 3-й день поспіль і опустилася приблизно до 12,4 долара за бушель. Це падіння пояснювали сильним доларом, який тисне на ціни сої. До кінця квітня більша частина врожаю сої в Бразилії має надійти на ринок і конкуруватиме з американською соєю, що тиснутиме на ціни. Ми очікуємо, що бразильська пропозиція штовхатиме ціни на сою вниз. Ми помиляємося, якщо погода в Південній Америці буде поганою: це підштовхнуло б ціни вгору. Так само прогноз може не справдитися, якщо Китай закуповуватиме багато сої, бо це теж підняло б ціни."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，大豆（Teucrium大豆基金）在2027年4月30日的价格将低于2026年12月16日的收盘价。",
+     "why": "2026年12月15日，大豆价格连续第3天下跌，跌至每蒲式耳约12.4美元。美元走强被认为是大豆下跌的原因，这给大豆价格带来下行压力。到4月底，巴西大部分大豆收成应已上市，与美国大豆争夺买家，会压低大豆价格。我们预计巴西的供应会推动大豆价格走低。如果南美天气不好，大豆价格会被推高，我们的判断可能落空。如果中国大量采购大豆，也会推高大豆价格，我们的判断同样可能落空。"
     }
    }
   }
@@ -1988,9 +2020,41 @@
   "ledger": {
    "en_hash": "9382c962f43c1472456755b9cd678024e76d70763589e3d7c8586d0a4010933e",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Euro Stoxx 50, ein Index aus 50 großen Unternehmen der Eurozone, am 30. April 2027 höher schließt als zum Schlusskurs vom 16. Dezember 2026.",
+     "why": "Europäische Aktien gaben am 16. Dezember den 5. Handelstag in Folge nach. Schwache Konjunkturdaten aus der Eurozone trugen an diesem Tag zu den Verlusten bei, und solche Daten belasten den Index. Auch die Sorge vor einer Zinserhöhung drückte an diesem Tag auf die Kurse. Wir erwarten aber, dass europäische Aktien bis Ende April einen Teil ihrer Verluste wieder aufholen, was für steigende Kurse spricht. Ein schwächerer Euro verbilligt europäische Exporte im Ausland und dürfte die Erholung bis Ende April stützen. Auch niedrigere Ölpreise dürften den Aktien bis dahin Auftrieb geben. Ein tieferer Abschwung in Frankreich und Deutschland würde europäische Aktien dagegen belasten und könnte unsere Einschätzung widerlegen."
+    },
     "en": {
      "statement": "The Euro Stoxx 50, an index of 50 big eurozone companies, will close higher on April 30, 2027 than on December 16, 2026.",
      "why": "European shares fell for a fifth day in a row on December 16 as weak business figures met worry about a rate rise. We expect some of that fall to be recovered by the end of April, helped by a weaker euro, which makes European exports cheaper abroad, and by lower oil prices. A deeper downturn in France and Germany would hurt. A close on April 30 at or below the December 16 close would prove us wrong."
+    },
+    "es": {
+     "statement": "Nuestra apuesta es que el Euro Stoxx 50, el índice que reúne a 50 grandes empresas de la zona euro, cerrará el 30 de abril de 2027 por encima de su cierre del 16 de diciembre de 2026.",
+     "why": "Las bolsas europeas cayeron el 16 de diciembre de 2026 por 5.ª sesión consecutiva. Ese día, los flojos datos de actividad empresarial de la zona euro contribuyeron a hundirlas, algo que empuja el índice a la baja. El temor a una subida de los tipos de interés también ayudó a lastrarlas, otro factor que tira del índice hacia abajo. Aun así, esperamos que las bolsas europeas recuperen parte de lo perdido de aquí a finales de abril, lo que empujaría el índice al alza. Un euro más débil abarata las exportaciones europeas en el extranjero y debería ayudar a esa recuperación, lo que favorece la subida. La bajada del precio del petróleo también debería impulsar a las bolsas europeas hasta finales de abril, otro empujón al alza. En cambio, un empeoramiento de la crisis económica en Francia y Alemania perjudicaría a las bolsas europeas y presionaría el índice a la baja, y en ese caso nos equivocaríamos."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'Euro Stoxx 50, l'indice qui regroupe 50 grandes entreprises de la zone euro, terminera la séance du 30 avril 2027 au-dessus de son niveau de clôture du 16 décembre 2026.",
+     "why": "Le 16 décembre 2026, les actions européennes ont reculé pour la 5e séance d'affilée. De mauvais indicateurs d'activité dans la zone euro ont contribué à cette baisse, ce qui pèse sur l'indice. La crainte d'une hausse des taux d'intérêt a, elle aussi, fait reculer les actions européennes ce jour-là et tire l'indice vers le bas. Nous nous attendons à ce que les actions européennes regagnent une partie du terrain perdu d'ici fin avril 2027, ce qui soutiendrait l'indice. Un euro plus faible rend les exportations européennes moins chères à l'étranger et devrait aider les actions européennes à se redresser d'ici fin avril, un facteur de hausse pour l'indice. La baisse des prix du pétrole devrait également favoriser ce rebond et pousser l'indice vers le haut. En revanche, un ralentissement plus marqué de l'économie en France et en Allemagne pénaliserait les actions européennes, ferait baisser l'indice et pourrait nous donner tort."
+    },
+    "it": {
+     "statement": "Secondo noi l'Euro Stoxx 50, l'indice che raccoglie 50 grandi società dell'area euro, chiuderà il 30 aprile 2027 più in alto rispetto alla chiusura del 16 dicembre 2026.",
+     "why": "Il 16 dicembre le Borse europee hanno chiuso in calo per il 5° giorno di fila. Quel giorno a spingere giù le azioni europee hanno contribuito dati deboli sull'economia dell'area euro, un fattore che pesa sull'indice. Ha contribuito anche il timore di un rialzo dei tassi d'interesse, che a sua volta frena l'indice. Ci aspettiamo però che entro fine aprile le azioni europee recuperino una parte del terreno perso, e questo spingerebbe l'indice al rialzo. Un euro più debole rende le esportazioni europee più convenienti all'estero e dovrebbe favorire la ripresa delle azioni europee entro fine aprile, sostenendo l'indice. Anche un petrolio meno caro dovrebbe aiutare la ripresa entro fine aprile, spingendo l'indice verso l'alto. Sbagliamo se l'economia di Francia e Germania dovesse rallentare ancora di più: una frenata più profonda in questi Paesi farebbe scendere le azioni europee."
+    },
+    "ja": {
+     "statement": "ユーロ圏の大企業50社で構成される株価指数、ユーロ・ストックス50は、2027年4月30日の終値が2026年12月16日の終値を上回るというのが私たちの予想です。",
+     "why": "2026年12月16日、欧州株は5日続落しました。同日はユーロ圏の弱い景気指標が欧州株の下落を招き、相場を押し下げました。利上げへの懸念も同日の欧州株安につながり、下げ要因となりました。私たちは、4月末までに欧州株がこの下落分の一部を取り戻し、上昇に転じると見ています。ユーロ安で欧州の輸出品が海外で割安になるため、4月末にかけての欧州株の回復を後押しするとみられます。原油安も、4月末までの欧州株の回復を支える上昇材料になるとみています。一方で、フランスとドイツの景気悪化が深まれば欧州株の下げ要因となり、この予想が外れる可能性があります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Euro Stoxx 50, een graadmeter van 50 grote bedrijven uit de eurozone, op 30 april 2027 hoger sluit dan op 16 december 2026.",
+     "why": "Europese aandelen daalden op 16 december voor de 5e dag op rij. Zwakke cijfers over het bedrijfsleven in de eurozone hielpen de koersen die dag omlaag; zulke cijfers drukken de index. Ook de vrees voor een renteverhoging zette de beurs op 16 december onder druk, wat de index omlaag duwt. Wij verwachten dat Europese aandelen tegen eind april een deel van hun verlies goedmaken, en dat stuwt de index omhoog. Een zwakkere euro maakt Europese exportproducten in het buitenland goedkoper en zou het herstel tegen eind april moeten helpen, wat de index omhoog duwt. Ook een lagere olieprijs zou Europese aandelen tegen eind april uit het dal moeten helpen. Wij hebben het mis als de economie in Frankrijk en Duitsland dieper wegzakt: dat zou Europese aandelen schaden en de index omlaag trekken."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що індекс Euro Stoxx 50, до якого входять 50 великих компаній єврозони, 30 квітня 2027 року закриється вище, ніж 16 грудня 2026 року.",
+     "why": "16 грудня європейські акції знизилися вже 5-й день поспіль. Того дня їх тягнули вниз слабкі показники бізнесу в єврозоні, а це тисне на ринок. Падінню сприяли й побоювання щодо підвищення процентних ставок, що теж штовхає ціни акцій донизу. Ми очікуємо, що до кінця квітня європейські акції відіграють частину втрат, і це підтримує їхнє зростання. Слабший євро робить європейський експорт дешевшим за кордоном і має допомогти акціям відновитися до кінця квітня. Нижчі ціни на нафту також мають підтримати це відновлення. Ми помиляємося, якщо спад у Франції та Німеччині поглибиться: це вдарить по європейських акціях і потягне їх униз."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，由欧元区50家大公司组成的欧洲斯托克50指数，2027年4月30日的收盘价将高于2026年12月16日的收盘价。",
+     "why": "2026年12月16日，欧洲股市连续第5天下跌。当天欧元区经济数据疲弱，拖累欧洲股市走低，给欧洲斯托克50指数带来下行压力。市场担心加息，也是当天欧洲股市下跌的原因之一，同样压低了该指数。我们预计，到4月底欧洲股市会收复部分跌幅，有利于指数上涨。欧元走弱让欧洲出口商品在海外更便宜，应有助于欧洲股市在4月底前回升，推动指数上行。油价走低也应有助于欧洲股市在4月底前回暖，同样利好指数。如果法国和德国的经济衰退加深，欧洲股市会受到打击，指数将被压低，我们的判断可能因此落空。"
     }
    }
   }

@@ -1330,9 +1330,41 @@
   "ledger": {
    "en_hash": "74bcaf9285dc30840f5474cb1d48e13acdc7ea726e509af53f638d805e36fd8d",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass US-Hausbauaktien (der ITB-Fonds) am 8. Januar 2027 tiefer schließen als am 18. Dezember 2026.",
+     "why": "Im Dezember fiel die Stimmung der Hausbauer auf den tiefsten Stand seit 2012, und das belastet die Aktien. Die Bauträger senken ihre Hauspreise im Schnitt um etwa 7 Prozent, also rund 7 von 100 Dollar. Das ist so viel wie seit 2022 nicht mehr und drückt ebenfalls auf die Kurse. Die Zinsen für Hypotheken mit 30 Jahren Laufzeit liegen über 7 Prozent im Jahr, was die Aktien zusätzlich belastet. Die US-Notenbank Fed erhöht weiter die Zinsen, billigere Immobilienkredite sind also nicht in Sicht. Auch das spricht gegen die Aktien. Wir erwarten, dass Hausbauaktien bis Anfang Januar einen Teil der breiten Kursrally dieser Woche wieder abgeben. Falsch liegen wir, wenn die Hypothekenzinsen deutlich sinken, denn das würde die Aktien stützen. Ebenso liegen wir falsch, wenn starke Daten zu Neubauverkäufen die Hausbauaktien über den Schlusskurs vom Freitag heben."
+    },
     "en": {
      "statement": "US homebuilder stocks (ITB fund) will close lower on January 8, 2027 than on December 18, 2026.",
      "why": "In December homebuilder confidence fell to its lowest since 2012. Builders are cutting prices by about 7 in 100 on average, the most since 2022, and 30-year mortgage rates are above 7 in 100 a year. The Fed is still raising rates, so cheaper home loans are not near. We expect homebuilder stocks to give back some of this week's broad stock rally by early January. We would be wrong if mortgage rates fall clearly, or if strong new-home sales data lift the group above Friday's close."
+    },
+    "es": {
+     "statement": "Prevemos que las acciones de las constructoras de viviendas de Estados Unidos (fondo ITB) cerrarán el 8 de enero de 2027 por debajo de su cierre del 18 de diciembre de 2026.",
+     "why": "En diciembre, la confianza de los constructores de viviendas cayó a su nivel más bajo desde 2012, lo que pesa sobre estas acciones. Los constructores están rebajando el precio de las viviendas en torno a un 7 % de media (unos 7 de cada 100 dólares del precio), la mayor rebaja desde 2022, otra señal que las empuja a la baja. Los tipos de las hipotecas a 30 años superan el 7 % anual, lo que también juega en contra de estas acciones. La Reserva Federal sigue subiendo los tipos de interés, así que los préstamos hipotecarios más baratos no están cerca, otro factor que presiona a la baja. Esperamos que estas acciones devuelvan de aquí a principios de enero parte de la subida general de la bolsa de esta semana. Nos equivocaremos si los tipos hipotecarios bajan con claridad, lo que impulsaría al alza a las constructoras, o si unos buenos datos de ventas de viviendas nuevas elevan estas acciones por encima del cierre del viernes."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, les actions des constructeurs de logements américains (fonds ITB) termineront plus bas le 8 janvier 2027 qu'à la clôture du 18 décembre 2026.",
+     "why": "En décembre, la confiance des constructeurs de logements est tombée à son plus bas niveau depuis 2012, ce qui pèse sur leurs actions. Les constructeurs baissent leurs prix de vente d'environ 7 pour 100 en moyenne, du jamais-vu depuis 2022, ce qui tire aussi ces actions vers le bas. Les taux des crédits immobiliers sur 30 ans dépassent 7 pour 100 par an, ce qui freine encore le secteur. La Fed continue de relever ses taux : des prêts immobiliers moins chers ne sont donc pas pour tout de suite, autre facteur de baisse. Les auteurs s'attendent à ce que les actions des constructeurs rendent d'ici début janvier une partie de la hausse générale de la Bourse cette semaine, ce qui les ferait reculer. Nous aurions tort si les taux des crédits immobiliers baissaient nettement, ce qui soutiendrait ces actions, ou si de bons chiffres de ventes de logements neufs les faisaient remonter au-dessus de leur clôture de vendredi."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, l'8 gennaio 2027 le azioni dei costruttori di case americani (il fondo ITB) chiuderanno più in basso rispetto alla chiusura del 18 dicembre 2026.",
+     "why": "A dicembre la fiducia dei costruttori di case è scesa al livello più basso dal 2012, e questo spinge questi titoli al ribasso. I costruttori stanno tagliando i prezzi delle case in media di circa 7 su 100, il taglio più forte dal 2022, e anche questo pesa sulle loro azioni. I tassi dei mutui a 30 anni sono sopra 7 su 100 l'anno, un altro fattore che spinge al ribasso. La Fed sta ancora alzando i tassi, quindi mutui più convenienti non sono vicini, e anche questo spinge i titoli verso il basso. Ci aspettiamo che entro inizio gennaio le azioni dei costruttori restituiscano parte del rialzo generale della Borsa di questa settimana, cioè che scendano. Ci sbagliamo se i tassi dei mutui calano in modo netto, cosa che spingerebbe questi titoli al rialzo, oppure se dati forti sulle vendite di case nuove li portano sopra la chiusura di venerdì."
+    },
+    "ja": {
+     "statement": "米国の住宅建設株（ITBファンド）は、2027年1月8日の終値が2026年12月18日の終値を下回る、というのが私たちの予想です。",
+     "why": "12月、住宅建設業者の景況感は2012年以来の低い水準に落ち込みました。これは住宅建設株の値下がりにつながる材料です。住宅会社は販売価格を平均で約100分の7引き下げており、値下げ幅は2022年以来の大きさで、これも株価を押し下げます。30年固定の住宅ローン金利は年100分の7を上回っており、これも株価の重しです。FRB（米連邦準備制度理事会）はまだ利上げを続けているため、住宅ローンが安くなるのは当分先で、これも株価を押し下げる方向に働きます。私たちは、住宅建設株が今週の株式市場全体の上昇分の一部を1月上旬までに吐き出すとみています。一方、住宅ローン金利がはっきりと下がれば、株価は上がる方向に動き、この予想は外れです。また、新築住宅販売の統計が好調で、住宅建設株が金曜日の終値を上回るようなら、やはりこの予想は外れです。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de aandelen van Amerikaanse huizenbouwers (het ITB-fonds) op 8 januari 2027 lager sluiten dan op 18 december 2026.",
+     "why": "In december zakte het vertrouwen van huizenbouwers naar het laagste niveau sinds 2012, wat deze aandelen drukt. Bouwers verlagen hun huizenprijzen gemiddeld met zo'n 7 op de 100, de grootste kortingen sinds 2022, en ook dat drukt de koersen. De rente op een hypotheek met een looptijd van 30 jaar ligt boven 7 op de 100 per jaar, wat de aandelen omlaag duwt. De Amerikaanse centrale bank (de Fed) verhoogt de rente nog steeds, dus goedkopere hypotheken zijn niet in zicht; ook dat drukt de koersen. Wij verwachten dat de aandelen van huizenbouwers tegen begin januari een deel van de brede koersstijging van deze week weer inleveren. We zitten fout als de hypotheekrente duidelijk daalt, want dat zou deze aandelen omhoog stuwen. We zitten ook fout als sterke cijfers over de verkoop van nieuwbouwwoningen de aandelen van huizenbouwers boven het slot van vrijdag tillen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських будівельників житла (фонд ITB) 8 січня 2027 року закриються нижче, ніж 18 грудня 2026 року.",
+     "why": "У грудні впевненість будівельників житла впала до найнижчого рівня з 2012 року, і це тягне їхні акції вниз. Будівельники знижують ціни на житло в середньому приблизно на 7% (тобто на 7 доларів з кожних 100 ціни), найбільше з 2022 року, і це теж тисне на акції донизу. Ставки за 30-річною іпотекою перевищують 7% річних, що тягне акції будівельників униз. ФРС і далі підвищує ставки, тож дешевших кредитів на житло найближчим часом не буде, а це також тисне на ці акції донизу. Автори очікують, що до початку січня акції будівельників втратять частину цьоготижневого загального зростання фондового ринку, тобто підуть униз. Ми помилимося, якщо ставки за іпотекою помітно знизяться, бо це підштовхнуло б акції вгору. Ми також помилимося, якщо сильні дані про продажі нових будинків піднімуть акції будівельників вище рівня закриття в п'ятницю."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国住宅建筑商股票（ITB基金）在2027年1月8日的收盘价将低于2026年12月18日的收盘价。",
+     "why": "本月住宅建筑商信心跌至2012年以来最低，利空这类股票。建筑商平均降价约7%（即每100元降约7元），为2022年以来最大降幅，同样利空。30年期房贷利率高于年利率7%（即每100元每年7元以上），利空。美联储仍在加息，房贷近期难以变便宜，利空。作者预计到明年年初，住宅建筑商股票会回吐本周股市普涨中的部分涨幅，利空。如果房贷利率明显下降，我们就判断错了，这会推高这类股票。如果新房销售数据强劲，把住宅建筑商股票推升到周五收盘价之上，我们也判断错了，这同样会推高这类股票。"
     }
    }
   }
@@ -2271,6 +2303,10 @@
     "uk": {
      "statement": "Ми очікуємо, що 7 січня 2027 року за один долар США даватимуть менше японських єн, ніж на закритті 18 грудня 2026 року, коли він коштував близько 161,5 єни.",
      "why": "У п'ятницю Банк Японії підвищив ключову ставку до 1,5 зі 100, найвищого рівня з 1995 року, і це тисне на курс долара до єни вниз. Проте єна після цього не зміцнилася, і долар лишився біля 161,5 єни. Уряд Японії не раз попереджав, що може втрутитися й купувати єну, коли долар дорожчий за 160 єн, а це теж тягне курс униз. Кожне підвищення ставки Банком Японії звужує різницю між відсотковими ставками в США та Японії, що грає на користь єни. Оскільки підвищення ставки всі очікували, ми самі вважаємо цей прогноз слабким. Ми помилимося, якщо долар і далі дорожчатиме в напрямку 163 єн, а Токіо нічого не робитиме, бо тоді курс піде вгору. Тож наша впевненість у цьому прогнозі низька."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年1月7日，美元兑日元将低于2026年12月18日的收盘水平；当日收盘时，每美元约可兑换161.5日元。",
+     "why": "周五，日本央行将政策利率上调至1.5%（即每100元每年1.5元），为1995年以来最高水平，这会推动美元兑日元走低。加息后日元并未走强，美元兑日元仍停留在161.5附近。美元兑日元已高于160，日本政府多次警告可能出手买入日元，这对美元兑日元构成下行压力。日本央行每加息一次，美日利差就收窄一些，这也会推动美元兑日元走低。作者认为这次加息早在市场预料之中，因此这一判断的力度较弱。如果美元兑日元继续攀升，逼近高于当前水平的163，而日本政府迟迟不出手，我们就判断错了，这种情况意味着美元兑日元上涨。总的来说，我们对这一判断的信心不高。"
     }
    }
   }

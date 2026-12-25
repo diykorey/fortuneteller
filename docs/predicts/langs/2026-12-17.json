@@ -2098,6 +2098,10 @@
      "statement": "The US natural gas fund (UNG) will close lower on April 15, 2027 than at its close on December 17, 2026.",
      "why": "We expect gas to be cheaper once winter heating ends. Stores held 3,756 billion cubic feet after the latest weekly report, which is plentiful for mid-December, and prices fell today despite a larger draw than expected. The fund fell in 75 in 100 past years and 66 in 100 past quarters. Full stores this late in the year should push the odds a little higher. A long, hard freeze that drains stores and leaves the fund above today's close would prove us wrong."
     },
+    "es": {
+     "statement": "Creemos que el fondo de gas natural estadounidense (UNG) cerrará el 15 de abril de 2027 por debajo de su precio de cierre del 17 de diciembre de 2026.",
+     "why": "Esperamos que el gas se abarate cuando termine la temporada de calefacción del invierno, lo que empujaría el fondo a la baja. Las reservas de gas de Estados Unidos sumaban 3756000000000 pies cúbicos tras el último informe semanal, una cantidad abundante para mediados de diciembre, y eso presiona el precio a la baja. Hoy el precio del gas cayó pese a que la extracción semanal de las reservas fue mayor de lo esperado, otra señal a la baja. El fondo bajó en 75 de cada 100 años anteriores y en 66 de cada 100 trimestres anteriores, lo que también apunta a una caída. Con las reservas tan llenas a estas alturas del año, creemos que las probabilidades de acertar son algo mayores que esas tasas históricas, lo que refuerza la apuesta a la baja. Nos equivocaremos si una helada larga y dura vacía las reservas y deja el fondo por encima del cierre de hoy, un riesgo que empujaría su precio al alza."
+    },
     "fr": {
      "statement": "Nous pensons que le prix du gaz naturel aux États-Unis sera plus bas le 15 avril 2027 qu'à la clôture du 17 décembre 2026.",
      "why": "Le prix du gaz baisse en général quand le chauffage d'hiver s'arrête. Les stocks sont élevés pour une mi-décembre, à 3 756 milliards de pieds cubes. Le prix a reculé aujourd'hui, alors même qu'il est sorti plus de gaz des stocks que prévu. Le fonds qui suit ce marché a baissé 75 fois sur 100 sur les années passées, et 66 fois sur 100 sur les trimestres passés. Nous nous trompons si un gel long et rude vide les stocks et fait monter le fonds."
@@ -2301,9 +2305,41 @@
   "ledger": {
    "en_hash": "136adb552cddb40fde59336ae648a6dacb4614633a1872a86df63a7772bab4f2",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass man am 30. Juli 2027 für einen US-Dollar mehr kanadische Dollar bekommt als zum Schlusskurs vom 17. Dezember 2026.",
+     "why": "2 Kräfte dürften den kanadischen Dollar bis in den Sommer belasten, was den US-Dollar gegenüber dem kanadischen Dollar steigen lässt. Zum einen dürften höhere US-Zinsen den kanadischen Dollar schwächen und so den US-Dollar stützen. Zum anderen wird ein Überangebot an Öl erwartet, und Öl gehört zu den wichtigsten Exportgütern Kanadas; das dürfte den kanadischen Dollar ebenfalls belasten und den US-Dollar nach oben treiben. In der Vergangenheit legte der US-Dollar in 54 von 100 Jahren gegenüber dem kanadischen Dollar zu, was ebenfalls für einen Anstieg spricht. Beide Kräfte zusammen dürften unsere Einschätzung etwas besser abschneiden lassen als diese bisherige Quote, was ebenfalls für einen steigenden US-Dollar spricht. Allerdings notiert der kanadische Dollar nahe einem 21-Monats-Tief, die Bewegung könnte also schon weitgehend gelaufen sein; wir liegen falsch, wenn sich dieses Risiko bewahrheitet, denn dann würde der US-Dollar gegenüber dem kanadischen Dollar fallen."
+    },
     "en": {
      "statement": "One US dollar will buy more Canadian dollars on July 30, 2027 than at the close on December 17, 2026.",
      "why": "We expect two forces to weigh on the Canadian dollar into summer: higher US interest rates and a forecast glut of oil, one of Canada's main exports. The US dollar rose in 54 in 100 past years. Both forces together should do a little better than that. The risk is that the move is already old, as the Canadian dollar is near a 21-month low. A US dollar below today's close would prove us wrong."
+    },
+    "es": {
+     "statement": "Creemos que un dólar estadounidense comprará más dólares canadienses al cierre del 30 de julio de 2027 que al cierre del 17 de diciembre de 2026.",
+     "why": "Esperamos que 2 fuerzas debiliten al dólar canadiense de aquí al verano, lo que haría subir el dólar estadounidense frente a él. Los tipos de interés más altos en Estados Unidos pesarían sobre la moneda canadiense y empujarían el cambio al alza. También lo haría el exceso de petróleo que se prevé en el mercado, ya que el crudo es una de las principales exportaciones de Canadá. El dólar estadounidense se apreció frente al canadiense en 54 de cada 100 años anteriores, lo que también juega a favor de una subida. Creemos que estas 2 fuerzas juntas harán que nuestra apuesta salga algo mejor que esa tasa histórica, otro empuje al alza. Nos equivocaremos si el movimiento ya está agotado: el dólar canadiense está cerca de su nivel más bajo en 21 meses, y ese riesgo empujaría el cambio a la baja."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, un dollar américain permettra d'acheter davantage de dollars canadiens le 30 juillet 2027 qu'à la clôture du 17 décembre 2026.",
+     "why": "2 forces devraient peser sur le dollar canadien d'ici l'été, ce qui pousse le dollar américain à la hausse face à lui. D'abord, la hausse des taux d'intérêt américains devrait affaiblir le dollar canadien, au profit du billet vert. Ensuite, une surabondance de pétrole est attendue, or le pétrole est l'une des principales exportations du Canada : cela devrait elle aussi peser sur le dollar canadien et soutenir le dollar américain. Par le passé, le dollar américain s'est apprécié face au dollar canadien 54 années sur 100, ce qui va dans le sens de la hausse. Conjuguées, ces 2 forces devraient permettre à notre pronostic de faire un peu mieux que ce taux historique. Nous aurions tort si le mouvement était déjà trop avancé : le dollar canadien évolue près de son plus bas depuis 21 mois, et ce risque joue à la baisse du dollar américain face au dollar canadien."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, il 30 luglio 2027 con un dollaro statunitense si compreranno più dollari canadesi rispetto alla chiusura del 17 dicembre 2026.",
+     "why": "Ci aspettiamo che 2 forze pesino sul dollaro canadese fino all'estate, spingendo al rialzo il cambio tra dollaro statunitense e dollaro canadese. Una sono i tassi d'interesse più alti negli Stati Uniti, che dovrebbero indebolire il dollaro canadese e quindi far salire il cambio. L'altra è l'eccesso di offerta di petrolio previsto: il petrolio è una delle principali esportazioni del Canada, e questo dovrebbe pesare sul dollaro canadese, spingendo anche in questo caso il cambio verso l'alto. In passato il dollaro statunitense si è rafforzato sul dollaro canadese in 54 anni su 100, un dato che va nella direzione di un rialzo. Insieme, entrambe le forze dovrebbero far andare la nostra ipotesi un po' meglio della percentuale storica, il che sostiene il rialzo del cambio. Ci sbagliamo se il movimento si è già esaurito: il dollaro canadese è vicino al minimo degli ultimi 21 mesi, e questo rischio spingerebbe il cambio al ribasso."
+    },
+    "ja": {
+     "statement": "米ドルはカナダドルに対して、2027年7月30日には2026年12月17日の終値より高くなっている（ドル高・カナダドル安になっている）と私たちは予想しています。",
+     "why": "夏にかけて、2つの要因がカナダドルの重しになるとみており、米ドル高・カナダドル安の方向に働きます。まず、米国の金利が高いことがカナダドルの重しとなり、米ドル高・カナダドル安の方向に働きます。次に、カナダの主な輸出品である原油は供給過剰が予想されており、これもカナダドルの重しとなって米ドル高・カナダドル安の方向に働きます。過去の年間成績では、100回に54回の割合で米ドルがカナダドルに対して上昇しており、米ドル高の方向を示しています。この2つの要因が重なることで、私たちの予想は過去の割合を少し上回る結果になるとみており、これも米ドル高の方向の材料です。ただし、カナダドルはすでに21か月ぶりの安値圏にあり、この動きは出尽くしている可能性があります。そうなれば米ドル安・カナダドル高の方向に働き、私たちの予想は外れます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat je op 30 juli 2027 voor een Amerikaanse dollar meer Canadese dollars krijgt dan bij het slot van 17 december 2026.",
+     "why": "2 krachten zouden de Canadese dollar tot in de zomer moeten drukken, waardoor de Amerikaanse dollar tegenover de Canadese stijgt. Een hogere rente in de VS zou de Canadese dollar moeten verzwakken, dus de koers gaat omhoog. Een verwacht overschot aan olie, een van de belangrijkste exportproducten van Canada, zou de Canadese dollar ook moeten drukken en de koers omhoog duwen. De Amerikaanse dollar steeg in 54 van de 100 voorgaande jaren tegenover de Canadese dollar, wat voor een stijging pleit. Samen zouden beide krachten onze verwachting iets beter moeten laten uitpakken dan dat cijfer uit het verleden, wat de koers verder omhoog duwt. De Canadese dollar staat wel dicht bij het laagste punt in 21 maanden, dus de beweging kan al grotendeels achter de rug zijn; dat zou de koers omlaag duwen, en dan hebben we het mis."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 липня 2027 року за один долар США даватимуть більше канадських доларів, ніж на закритті 17 грудня 2026 року.",
+     "why": "Ми бачимо 2 чинники, які до літа тиснутимуть на канадський долар, а отже підштовхуватимуть курс долара США до канадського вгору. Один із них — вищі відсоткові ставки в США: вони мають послаблювати канадський долар і піднімати курс. Інший — прогнозований надлишок нафти на ринку, а нафта є одним із головних експортних товарів Канади, тож і це має послабити канадський долар і підняти курс. У 54 зі 100 минулих років долар США дорожчав щодо канадського долара, що теж на користь зростання курсу. Разом ці 2 чинники мають дати нашому прогнозу трохи кращі шанси, ніж ця історична частка, і це ще одна причина чекати зростання курсу. Ми помилимося, якщо цей рух уже значною мірою відбувся: канадський долар і так близько до свого мінімуму за 21 місяць, і такий ризик тиснув би курс униз."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，到2027年7月30日，一美元能换到的加元将比2026年12月17日收盘时更多。",
+     "why": "到夏季之前，有2股力量应会压制加元，从而推动美元兑加元上涨。首先，美国利率较高，这应会拖累加元，推动美元兑加元上涨。其次，市场预测石油将供过于求，而石油是加拿大的主要出口商品之一，这应会拖累加元，同样推动美元兑加元上涨。在过去的年份里，美元兑加元每100年中有54年上涨，这对上涨有利。这2股力量叠加起来，应会让我们这次猜测的表现比过去的比例略好，同样指向上涨。不过，加元已接近21个月来的低点，这波走势可能已经走得差不多了；如果这种风险成真，就说明我们猜错了，它会压低美元兑加元。"
     }
    }
   }
