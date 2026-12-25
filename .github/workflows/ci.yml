@@ -35,8 +35,24 @@ jobs:
         run: uv run mypy src
 
       # Step 96 (docs/steps/languages.md): the width check renders Chinese and Japanese.
+      # The package is kept between runs, and a download that stalls is cut and asked again: one of
+      # 2026-12-25 took 27 minutes, more than the runner's evening has to spare.
+      - name: Keep the CJK fonts
+        uses: actions/cache@v4
+        with:
+          path: ~/cjk-fonts
+          key: fonts-noto-cjk-1
+
       - name: Install CJK fonts
-        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-cjk
+        run: |
+          mkdir -p ~/cjk-fonts && cd ~/cjk-fonts
+          for _ in 1 2 3; do
+            ls ./*.deb >/dev/null 2>&1 && break
+            sudo timeout -k 5 60 apt-get update -q && timeout -k 5 120 apt-get download -q fonts-noto-cjk ||
+              rm -f ./*.deb
+          done
+          sudo dpkg -i ./*.deb
+          fc-list :lang=ja | grep -q 'Noto Sans CJK'
 
       - name: Test
         run: uv run pytest -n auto
