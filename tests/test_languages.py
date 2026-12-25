@@ -918,6 +918,27 @@ def test_a_kept_pair_with_its_english_unchanged_is_not_redone() -> None:
     assert calls.count("points") == 1
 
 
+def test_a_kept_pair_that_lacks_a_language_is_written_again_and_its_texts_stay() -> None:
+    # given a day whose Bitcoin guess lacks German and Japanese
+    first = cli.languages_day(GUESS_ROWS, [FRONT_ROW], "2026-12-10", run=lambda p: _stub(p, []))
+    key = "BTC|down|2027-02-12|news"
+    before = first.record[key]["ledger"]["texts"]
+    assert set(before) == set(cli.LANGUAGES) - {"de", "ja"}
+
+    def mended(prompt: str) -> str:
+        answer = _stub(prompt, []).replace("5,7 / 100", "5,5 / 100").replace("2 \\u00d7.", "2 \\u00d7!")
+        return answer.replace('"extra": true', '"extra": false')
+
+    # when the day is run again and the model's German and Japanese are right
+    done = cli.languages_day(GUESS_ROWS, [FRONT_ROW], "2026-12-10", first.record, run=mended)
+
+    # then the two are filled, and the languages already shown keep their words
+    after = done.record[key]["ledger"]["texts"]
+    assert set(after) == set(cli.LANGUAGES)
+    assert {lang: after[lang] for lang in before} == before
+    assert after["de"]["why"].endswith("!")
+
+
 @pytest.mark.parametrize(
     ("lang", "text"),
     [

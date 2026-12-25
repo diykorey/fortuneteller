@@ -7047,7 +7047,8 @@ def languages_day(
 ) -> LanguagesRun:
     """Step 96, row 4a: the day's guesses' texts in nine languages. One extraction and one English
     reading; the eight written at once and the nine read at once; a failing text rewritten and read
-    once more, then held back. A pair already in ``kept`` with its English unchanged is kept."""
+    once more, then held back. A pair already in ``kept`` with its English unchanged is kept; one
+    that lacks a language is written again, and the texts it has stay."""
     from concurrent.futures import ThreadPoolExecutor
 
     ask = run or (lambda prompt: _run_model(prompt, web=False))
@@ -7071,14 +7072,18 @@ def languages_day(
     by_key = {guess_key(r): r for r in rows}
     record: dict[str, dict[str, dict[str, object]]] = {}
     sheets: dict[str, dict[str, Any]] = {}
+    shown_before: dict[str, dict[str, dict[str, str]]] = {}
     for key, kinds in pairs.items():
         r = by_key[key]
         for kind, pair in kinds.items():
             old = (kept or {}).get(key, {}).get(kind)
-            if old and old.get("en_hash") == en_hash(pair):
-                record.setdefault(key, {})[kind] = old
-                continue
             ident = f"{len(sheets)}"
+            if old and old.get("en_hash") == en_hash(pair):
+                had: Any = old.get("texts", {})
+                if set(LANGUAGES) <= set(had):
+                    record.setdefault(key, {})[kind] = old
+                    continue
+                shown_before[ident] = had
             sheets[ident] = {
                 "key": key,
                 "kind": kind,
@@ -7240,6 +7245,7 @@ def languages_day(
                     for lang in others
                     if isinstance(texts[lang].get(i), dict)
                 }
+            shown |= shown_before.get(i, {})
             record.setdefault(str(s["key"]), {})[str(s["kind"])] = {
                 "en_hash": en_hash(english_pair),
                 "texts": shown,
