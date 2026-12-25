@@ -926,7 +926,9 @@ def test_a_kept_pair_that_lacks_a_language_is_written_again_and_its_texts_stay()
     assert set(before) == set(cli.LANGUAGES) - {"de", "ja"}
 
     def mended(prompt: str) -> str:
-        answer = _stub(prompt, []).replace("5,7 / 100", "5,5 / 100").replace("2 \\u00d7.", "2 \\u00d7!")
+        answer = (
+            _stub(prompt, []).replace("5,7 / 100", "5,5 / 100").replace("2 \\u00d7.", "2 \\u00d7!")
+        )
         return answer.replace('"extra": true', '"extra": false')
 
     # when the day is run again and the model's German and Japanese are right
