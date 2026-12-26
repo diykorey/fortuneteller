@@ -1,0 +1,60 @@
+The run of 2026-12-26 on three reviews (docs/steps/languages.md, "Three reviews short of a language")
+
+1. The script, run once: uv run python run.py OUT
+
+import json,sys,time
+from pathlib import Path
+from fortuneteller.__main__ import languages_reviews,review_key,_read_rows
+W=Path('docs/predicts');S=Path(sys.argv[1])
+want={'2026-11-23|GBPUSD|down|2026-12-18|news','2026-11-27|USDJPY|down|2026-12-21|grounded','2026-12-19|UNG|down|2026-12-22|news'}
+rows=[r for r in _read_rows(W/'our-guesses.csv') if review_key(r) in want]
+assert len(rows)==3
+t=time.time()
+d=languages_reviews(rows,None,save=S)
+(S/'out.json').write_text(json.dumps(d.record,ensure_ascii=False,indent=1))
+print(*d.held,sep='\n');print(d.calls,'calls',round((time.time()-t)/60,1),'minutes')
+
+2. Its output
+
+held: review 2026-11-27|USDJPY|down|2026-12-21|grounded es number words ['dos']
+held: review 2026-11-23|GBPUSD|down|2026-12-18|news ja missing; no form
+30 calls 2.0 minutes
+
+3. docs/predicts/reviews.json against main before it (80127e1): python compare.py, from the root
+
+import json, subprocess
+
+path = "docs/predicts/reviews.json"
+old = json.loads(subprocess.check_output(["git", "show", "80127e1:" + path]))
+new = json.load(open(path))
+pairs = [(k, lang) for k in old for lang in old[k]["texts"]]
+lost = sum(lang not in new[k]["texts"] for k, lang in pairs)
+changed = sum(new[k]["texts"].get(lang) != old[k]["texts"][lang] for k, lang in pairs) - lost
+added = sum(len(v["texts"]) for v in new.values()) - len(pairs) + lost
+whole = sum(len(v["texts"]) == 9 for v in new.values())
+print("lost", lost, "changed", changed, "added", added, "whole", whole, "of", len(new))
+for k, v in new.items():
+    if v["texts"]["en"].rstrip()[-1] not in ".!?)":
+        print("cut off:", k)
+
+lost 0 changed 0 added 4 whole 48 of 48
+cut off: 2026-11-27|USDJPY|down|2026-12-21|grounded
+cut off: 2026-12-19|SPY / ES|up|2026-12-23|news
+
+4. The texts added, each after its English
+
+2026-11-23|GBPUSD|down|2026-12-18|news es
+en: Right. GBPUSD fell from 1.3035 to 1.2792. The core case held: a Fed hike with hawkish guidance plus a broadly strong dollar. Whether the BoE hike was smaller or dovish isn't shown by the data. The pound fell roughly in line with the euro, so the move was mostly broad dollar strength, not UK-specific weakness. Right for the main reason; the UK-side arguments are unconfirmed.
+es: Nuestra apuesta sobre la libra frente al dólar acertó, pero el razonamiento solo se sostuvo en parte. La libra bajó de 1,3035 a 1,2792 dólares. Lo central se cumplió: la Reserva Federal subió los tipos con un mensaje firme y el dólar ganó fuerza en general. Los datos no aclaran si la subida del Banco de Inglaterra fue menor o más prudente. La libra se movió casi como el euro. El movimiento se debió sobre todo a que el dólar subió frente a casi todas las monedas, no a un problema propio del Reino Unido. Acertamos por el motivo principal; los argumentos británicos siguen sin confirmarse.
+
+2026-11-27|USDJPY|down|2026-12-21|grounded de
+en: Wrong. The dollar rose from 159.56 to 161.69 yen, so 160 did not act as a ceiling. The bet relied on government buying and a December 18 hike outweighing the slight upward lean, and on the closes neither stopped the rise. I cannot tell from price alone whether the bank held off or hiked and still sounded unsure. The reasoning named the risk that came true, last December's pattern, but gave it too little weight. The 'US hike' line also
+de: Unsere Prognose zum Dollar gegenüber dem Yen lag falsch, ebenso die Begründung. Der Dollar stieg von 159,56 auf 161,69 Yen; die Marke von 160 war keine Obergrenze. Wir hatten darauf gesetzt, dass Yen-Käufe der Regierung und eine Zinserhöhung am 18. Dezember schwerer wiegen als die leichte Gegentendenz – nach den Schlusskursen bremste keines den Anstieg. Ob die Notenbank stillhielt oder erhöhte und unsicher klang, zeigt der Kurs allein nicht. Das eingetretene Risiko, das Muster vom letzten Dezember, hatten wir genannt, aber unterschätzt. Unser Punkt zur „US-Zinserhöhung“ bricht hier ab.
+
+2026-12-19|UNG|down|2026-12-22|news fr
+en: Wrong: UNG rose from 10.17 to 10.31 in one session. The facts held: the big Dec 17 drop, the Friday slip, warmer forecasts and storage above average. But after a 7% drop and a further decline, a one-day bounce is common. One Monday forecast update could flip it, as we ourselves noted. Betting on more downside after a sharp fall over a single day had little edge. Not bad luck alone; the horizon was poorly chosen.
+fr: Notre pronostic ne s'est pas réalisé, et notre raisonnement n'était qu'en partie fondé. Le gaz naturel américain est monté de 10,17 à 10,31 sur une séance. Les faits avancés se sont vérifiés : le grand mouvement du 17 décembre, celui du vendredi, l'évolution des prévisions météo et le niveau des stocks par rapport à la moyenne. Or un rebond d'une journée est fréquent après un repli de 7 % prolongé. Comme nous l'avions signalé, une seule mise à jour des prévisions le lundi pouvait renverser l'issue. Miser sur la poursuite d'un mouvement brutal, à l'horizon d'une seule journée, offrait peu d'avantage. Ce n'était pas seulement de la malchance : l'horizon était mal choisi.
+
+2026-12-19|UNG|down|2026-12-22|news zh-Hans
+en: Wrong: UNG rose from 10.17 to 10.31 in one session. The facts held: the big Dec 17 drop, the Friday slip, warmer forecasts and storage above average. But after a 7% drop and a further decline, a one-day bounce is common. One Monday forecast update could flip it, as we ourselves noted. Betting on more downside after a sharp fall over a single day had little edge. Not bad luck alone; the horizon was poorly chosen.
+zh-Hans: 我们的猜测判定为错误，理由部分成立。美国天然气价格（UNG）在一个交易日内从10.17涨到10.31。支撑论据都没错：17日的大幅波动、上周最后一个交易日的走势、天气预报的转变，以及库存相对常年平均的水平。但在下跌7%并继续走低之后，单日反弹很常见；正如我们当初所说，周一的一次预报更新就可能扭转结果。押注急跌后单日延续跌势，本就没什么优势。这次失手不全是运气不好，时间跨度选得不当。
