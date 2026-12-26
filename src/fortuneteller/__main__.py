@@ -4449,6 +4449,8 @@ GUESS_FIELDS = (
     "shown",
 )
 GROUNDED_SPANS = (("week", 5), ("month", 21), ("quarter", 63), ("year", 252))
+SENTENCE_END = re.compile(r"[.!?][\"')\]\u2019\u201d]*$")
+ABBREVIATION = re.compile(r"\(?(?:(?:[A-Za-z]\.)+|vs\.|[Nn]o\.|approx\.|etc\.)")
 LESSONS_HEAD = re.compile(r"^## Version (\d+), (\d{4}-\d{2}-\d{2})$", re.M)
 
 
@@ -4922,6 +4924,19 @@ def grade_guesses(
     return graded
 
 
+def whole_sentences(text: str, most: int) -> str:
+    """``text`` if it is at most ``most`` words; else its whole sentences within them, or the
+    words themselves where no sentence ends."""
+    words = text.split()
+    if len(words) <= most:
+        return " ".join(words)
+    kept = words[:most]
+    for n in range(most, 0, -1):
+        if SENTENCE_END.search(kept[n - 1]) and not ABBREVIATION.fullmatch(kept[n - 1]):
+            return " ".join(kept[:n])
+    return " ".join(kept)
+
+
 def review_guesses(rows: list[dict[str, str]], ask: Callable[[str], str]) -> list[dict[str, str]]:
     """Each graded row with no review given the model's review of its own reasoning; the grade is
     never changed."""
@@ -4951,7 +4966,7 @@ def review_guesses(rows: list[dict[str, str]], ask: Callable[[str], str]) -> lis
     out = list(rows)
     for item in reviews:
         if isinstance(item, dict) and item.get("id") in due:
-            text = " ".join(str(item.get("review", "")).split()[:80])
+            text = whole_sentences(str(item.get("review", "")), 80)
             out[int(item["id"])] = {**out[int(item["id"])], "review": text}
     return out
 

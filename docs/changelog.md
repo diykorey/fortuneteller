@@ -7,6 +7,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-26 | Step 50: a look back at a guess that runs over 80 words ends with a whole sentence | [the review](steps/guess-ledger.md#the-way-to-reach-it) |
 | 2026-12-26 | Step 96: the three reviews short of a language filled by one run by hand; all 48 have nine | [results](steps/languages.md#three-reviews-short-of-a-language-2026-12-26) |
 | 2026-12-26 | Step 96: a small number spelled as a word no longer holds a guess; 68 of the 80 past texts short of a language now have all nine | [results](steps/languages.md#a-small-number-spelled-as-a-word-2026-12-26) |
 | 2026-12-26 | Step 21, step 3: the runner's weekday evenings pass, three of three (2026-12-21, 12-24, 12-25); the morning's second day is 2026-12-31 | [the evenings](steps/move-to-runner.md#the-evening) |
