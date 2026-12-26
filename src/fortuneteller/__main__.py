@@ -6726,8 +6726,19 @@ EN_NUMBER_WORDS = {
 }
 # English words whose number may be on the sheet or not: "a fourth straight day" is noted as 4,
 # "twice" as 2 times, "a quarter" as 3 months.
-EN_MAY_COUNT = {"twice": 2, "second": 2, "both": 2, "third": 3, "quarter": 3, "fourth": 4}
+EN_MAY_COUNT: dict[str, float] = {
+    "twice": 2,
+    "second": 2,
+    "both": 2,
+    "third": 3,
+    "quarter": 3,
+    "fourth": 4,
+}
 EN_MAY_COUNT |= {"fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
+EN_MAY_COUNT |= {"half": 0.5}
+# The number words that may be on no note once the extractor was asked twice: "over the next two
+# weeks", "two things could prove us wrong".
+EN_MAY_MISS = {w: n for w, n in EN_NUMBER_WORDS.items() if 2 <= n <= 12}
 
 
 def guess_key(r: Mapping[str, str]) -> str:
@@ -6804,6 +6815,13 @@ def guess_numbers(text: str, lang: str) -> list[float]:
     after it multiplied in, a date's month left out (an ISO date's, a CJK 12月); in English its
     number words too."""
     text = re.sub(r"\b(\d{4})-\d{2}-(\d{2})\b", r"\2 \1", text)
+    if lang == "en":
+        text = re.sub(
+            rf"\b({'|'.join(EN_MAY_MISS)}) and a half\b",
+            lambda m: f"{EN_MAY_MISS[m.group(1).lower()] + 0.5}",
+            text,
+            flags=re.I,
+        )
     text = re.sub(r"\d+(?=(?:\s*[〜~～\-–]\s*\d+)?\s*月)", "", text)
     dec, group = (
         (",", r"[.\u00a0\u202f\u2009 ]")
@@ -6839,9 +6857,12 @@ def guess_numbers(text: str, lang: str) -> list[float]:
     return sorted({round(v, 6) for v in found})
 
 
-def guess_part1(pair: Mapping[str, str], numbers: Sequence[float], lang: str) -> list[str]:
+def guess_part1(
+    pair: Mapping[str, str], numbers: Sequence[float], lang: str, asked_twice: bool = False
+) -> list[str]:
     """Part 1 on one text: its numbers, read in its language, are the sheet's, both ways; no number
-    word of its language outside a number's scale; no link."""
+    word of its language outside a number's scale; no link. ``asked_twice``: a small number the
+    English only spells as a word may be missing from the sheet."""
     text = f"{pair.get('statement', '')}\n{pair.get('why', '')}"
     bad = []
     if not str(pair.get("statement", "")).strip() or not str(pair.get("why", "")).strip():
@@ -6854,6 +6875,10 @@ def guess_part1(pair: Mapping[str, str], numbers: Sequence[float], lang: str) ->
         if lang == "en":
             may = {n for w, n in EN_MAY_COUNT.items() if re.search(rf"\b{w}\b", text, re.I)}
             lost = [n for n in lost if n not in may]
+            if asked_twice:
+                small = "|".join(EN_MAY_MISS)
+                digits = guess_numbers(re.sub(rf"\b(?:{small})s?\b", " ", text, flags=re.I), lang)
+                extra = [n for n in extra if n in digits or n not in EN_MAY_MISS.values()]
         if extra or lost:
             bad.append(f"numbers: {extra} not on the sheet, {lost} missing")
     if lang != "en":
@@ -7129,13 +7154,17 @@ def languages_day(
             )
 
         def judge(
-            lang: str, ids: Sequence[str], texts: Mapping[str, object], forms: Mapping[str, object]
+            lang: str,
+            ids: Sequence[str],
+            texts: Mapping[str, object],
+            forms: Mapping[str, object],
+            asked_twice: bool = False,
         ) -> dict[str, list[str]]:
             out = {}
             for i in ids:
                 t = texts.get(i)
                 bad = (
-                    guess_part1(t, sheets[i]["numbers"], lang)
+                    guess_part1(t, sheets[i]["numbers"], lang, asked_twice)
                     if isinstance(t, dict)
                     else ["missing"]
                 )
@@ -7174,7 +7203,7 @@ def languages_day(
                 said = guess_numbers(sheets[i]["english"]["statement"], "en")
                 sheets[i]["numbers"] = sorted(set(said) | set(guess_numbers(notes, "en")))
             forms = call(f"read en {attempt + 1}", read("en", failing, en_texts))
-            bad_en = judge("en", failing, en_texts, forms)
+            bad_en = judge("en", failing, en_texts, forms, asked_twice=attempt == 1)
             for i in failing:
                 form = forms.get(i)
                 if i not in bad_en and isinstance(form, dict):

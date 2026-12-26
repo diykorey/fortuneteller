@@ -1091,6 +1091,52 @@ def test_an_extraction_that_drops_a_number_is_redone_with_its_reason() -> None:
     assert "fr" in done.record["BTC|down|2027-02-12|news"]["ledger"]["texts"]
 
 
+@pytest.mark.parametrize(("said", "written"), [("two times", True), ("2 times", False)])
+def test_a_small_number_word_left_out_twice_passes_and_digits_do_not(
+    said: str, written: bool
+) -> None:
+    # given an extractor that drops Bitcoin's "two times" from its notes both times
+    rows = [r | {"reasoning": r["reasoning"].replace("two times", said)} for r in GUESS_ROWS]
+    assert any(said in r["reasoning"] for r in rows)
+    calls: list[str] = []
+
+    def run(prompt: str) -> str:
+        if prompt.startswith("Below are texts"):
+            calls.append("points")
+            return json.dumps({"0": POINTS["BTC"][:1], "1": POINTS["ITB"], "2": POINTS["ITB"]})
+        return _stub(prompt, calls)
+
+    # when the day's languages are run
+    done = cli.languages_day(rows, [FRONT_ROW], "2026-12-10", run=run)
+
+    # then it was asked twice, and the English passes only where the number was a word
+    assert calls.count("points") == 2
+    assert (
+        any(h.startswith("held: BTC 2027-02-12 all numbers: [2.0]") for h in done.held) != written
+    )
+
+
+def test_a_half_in_words_is_read_as_its_number() -> None:
+    # given texts with a fraction in words
+    years = {"statement": "It will fall.", "why": "The strongest in four and a half years."}
+    point = {"statement": "It will fall.", "why": "Rates rise by another half a point."}
+
+    # when part 1 reads them, then the half is part of the number, or may be on the sheet or not
+    assert cli.guess_part1(years, [4.5], "en") == []
+    assert cli.guess_part1(years, [4.0], "en")
+    assert cli.guess_part1(point, [0.5], "en") == cli.guess_part1(point, [], "en") == []
+
+
+def test_only_a_small_number_word_may_be_missing_from_the_sheet() -> None:
+    # given English texts whose number is on no note after two tries
+    def bad(why: str) -> list[str]:
+        return cli.guess_part1({"statement": "It will fall.", "why": why}, [], "en", True)
+
+    # when part 1 reads them, then a small word passes, and digits, zero and a scale word fail
+    assert bad("Two things could prove us wrong in eleven months.") == []
+    assert bad("Two things, and 2 more.") and bad("It is at zero.") and bad("A hundred ships.")
+
+
 def test_a_market_read_by_its_codes_first_part_passes_and_zero_is_a_number() -> None:
     # given a sheet for SPY / ES, a form naming SPY, and an English rate "at zero"
     sheet = {"market": "SPY / ES", "direction": "up", "from": "2026-12-10", "last": "2027-01-22"}
