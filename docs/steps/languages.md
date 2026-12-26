@@ -803,6 +803,8 @@ A review with its English unchanged is kept as it is, so no evening would try th
 - **Judged on:** the row 4d checks as they are; and the difference from `main`, which may only add these
   three texts. One held again stays in English, marked, and is not run a second time.
 - **Expected outcome:** two or three of the three filled, within 36 calls.
+- *Corrected 2026-12-26, after the run:* UNG lacked two languages, French and Chinese, so the missing
+  texts are four, not three. Chinese is taken from the same run by the same rule.
 
 ## How you know it is right
 
@@ -1381,3 +1383,22 @@ with the three short scripts that print the table's counts.
   2027-09-15 lack one to three languages; DXY's front page text, no longer in `front.csv`, lacks three.
 - **What weakens it:** the rule was written after reading the texts it held, so bar 1 is partly
   tuned to them. No native speaker read the texts, and the reader is the same model as the writers.
+
+### Three reviews short of a language (2026-12-26)
+
+**In plain words:** the three looks back that lacked a language now have all nine, so all 48 do. Nothing
+already shown changed.
+
+- **The run:** one, 30 calls and 2.0 minutes, within the 36 calls. It held two texts, USDJPY in Spanish and
+  GBPUSD in Japanese, both already on `main`, so neither was needed.
+- **Taken:** GBPUSD in Spanish, USDJPY in German, UNG in French and in Chinese. Against `main`: "lost 0 changed 0 added 4 whole 48 of 48".
+  [The evidence](languages-reviews.txt) holds the script, its output, the comparison and the four texts.
+- **Against the expected outcome,** two or three of three: three.
+- **Read beside the English:** the French is looser than its English: it names the move of December 17,
+  the forecasts and the storage without saying "drop", "warmer" or "above average". The check does not
+  ask for these in a review, and it passed.
+- **Found on the way:** two of the 48 English reviews stop in the middle of a sentence (USDJPY of
+  2026-11-27, SPY / ES of 2026-12-19 to 2026-12-23), because `review_guesses` cuts at 80 words. The German
+  says that its last point breaks off. Not fixed here.
+- **What weakens it:** the texts were written again until one passed, on the second try for each, and no
+  native speaker read them.
