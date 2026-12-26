@@ -794,6 +794,16 @@ English spells as a word no longer holds a guess in every language.
   then not published. A miss of (1) goes to the owner; nothing is run a second time.
 - **Expected outcome:** 15 to 20 of the 36 whole, and none failing (3).
 
+*Amended 2026-12-26, before its first model call, by the owner:* three reviews on `main` lack one
+language each: GBPUSD of 2026-11-23 (Spanish), USDJPY of 2026-11-27 (German), UNG of 2026-12-19 (French).
+A review with its English unchanged is kept as it is, so no evening would try them again.
+- **The run:** once, by hand, `languages_reviews` on the three alone, as if none were kept. Only the
+  missing language of each is taken from it; every text already shown stays. No code changes and no
+  evening retry is added.
+- **Judged on:** the row 4d checks as they are; and the difference from `main`, which may only add these
+  three texts. One held again stays in English, marked, and is not run a second time.
+- **Expected outcome:** two or three of the three filled, within 36 calls.
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
