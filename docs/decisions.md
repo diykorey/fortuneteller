@@ -13,14 +13,15 @@ owner* marks a choice the owner made over another on the table.
 
 ## 2026-12-26: The laptop is not needed for the weekday evening's grades and page
 
-- **What:** the runner grades the calls and writes the page on weekday evenings, and the laptop need
+- **What:** the runner grades the calls, logs the triggers and writes the page on weekday evenings, and the laptop need
   not be open for that. It still must be for the guesses, their languages, the front page's merge,
   the big moves, and Saturday's and Sunday's page. The morning call keeps the rule until its second
   day, 2026-12-31, is read.
 - **Why:** the evening's bar is met: 2026-12-21, 12-24 and 12-25 pass. No evening the runner has led
-  had a call with a direction to grade; the laptop goes on comparing the grades whenever it is awake.
+  had a new call with a direction to grade; the laptop goes on comparing the grades of each weekday
+  evening it runs on time.
 - **Retires:** [2026-11-10's "the laptop stays open"](#2026-11-10-the-laptop-stays-open-by-the-owner),
-  for the weekday evening's grades and page only.
+  for the weekday evening's grades, triggers and page only.
 - **Where:** [the evenings](steps/move-to-runner.md#the-evening).
 
 ## 2026-12-25: The evening of 2026-12-23 is a miss and the runner's evenings go on, by the owner

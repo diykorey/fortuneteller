@@ -416,7 +416,7 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   12-24 and 12-25 pass, so the evening's bar is met and the laptop is not needed for the weekday
   evening's grades and page
   ([why](decisions.md#2026-12-26-the-laptop-is-not-needed-for-the-weekday-evenings-grades-and-page)).
-  No evening the runner has led has had a direction to grade. Next: the morning of 12-31.
+  No evening the runner has led has had a new call with a direction to grade. Next: the morning of 12-31.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
   from the headline instead of the core print. The next, claims of 2026-11-19, is logged (114

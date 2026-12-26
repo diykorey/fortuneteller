@@ -151,7 +151,7 @@ Written 2026-12-15.
 | 2 | The morning's two days | The morning bar, per day, in Results |
 | 3 | The page in shadow: built 2026-12-15, passed 2026-12-16 | The page bar, per evening, in Results |
 | 4 | The evening moves: built 2026-12-16, merged after the page's two evenings | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
-| 5 | The evening's three days: passed 2026-12-25 | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
+| 5 | The evening's three days: passed 2026-12-25; the morning's half of the decision waits for 2026-12-31 | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
 
 ## How you know it is right
 
@@ -406,12 +406,14 @@ kept on the laptop).
 
 **In plain words:** every part of the bar holds, so the evening passes, the third of three, and **the
 evening's bar is met**, after three misses (2026-12-17, 12-22 and 12-23) and one evening not counted
-(12-18). The expected outcome, the runner's pull request merged by 19:30, held on all three evenings
-that pass. What they do not show: on none of them, nor on any other evening the runner has led, was
-there a call with a direction to grade, so that part rests on one day of the shadow run, the jobs
-report of 2026-12-04 with five such calls (`grep '2026-12-04,.*,call,' data/calls.csv`), and on the
-laptop's comparison, which goes on every evening it is awake. The laptop is no longer needed for the
-weekday evening's grades and page
+(12-18). The expected outcome held only in part: the runner's pull request was merged by 19:30 on
+the three evenings that pass, but the first evening was to pass and did not. What the three do not
+show: no evening the runner has led had a new call with a direction to grade. Each evening grades
+every earlier call again, and the two machines' grades agree; the last new ones, the five of the jobs
+report of 2026-12-04 (`grep '2026-12-04,.*,call,' data/calls.csv`), both graded the same on
+2026-12-07, in the shadow ([its results](loop-off-the-laptop.md#results), run 47944966507). The laptop
+goes on comparing the grades of each weekday evening it runs on time; one it catches up on later is
+not compared. It is no longer needed for the weekday evening's grades, triggers and page
 ([the decision](../decisions.md#2026-12-26-the-laptop-is-not-needed-for-the-weekday-evenings-grades-and-page));
 it still is for the guesses, the front page, the weekends and, until the morning's second day,
 2026-12-31, the morning call.
