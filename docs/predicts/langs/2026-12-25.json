@@ -46,6 +46,10 @@
   "ledger": {
    "en_hash": "de76216f71a44637fca972840cc1b46f89f52968dd0125ad3daef8b453d85bc1",
    "texts": {
+    "de": {
+     "statement": "Unsere Prognose: Der Bitcoin-Kurs wird am 31. August 2027 niedriger sein als bei seinem Schlusskurs vom 24. Dezember 2026, als Bitcoin bei rund 45.000 bis 48.000 Dollar gehandelt wurde.",
+     "why": "Bitcoin steigt über ein Jahr in 70 von 100 Fällen. Das spricht für steigende Kurse und macht unsere Prognose zu einer kühnen Aussage. Bitcoin steuert auf das schlechteste Quartal seiner Geschichte zu und ist von etwa 80.000 Dollar Ende Oktober auf rund 45.000 Dollar gefallen, was den Kurs nach unten zieht. Langfristige Anleger und Miner verkaufen weiter Bitcoin, und das drückt den Kurs. Aus Bitcoin-Fonds fließt weiter Geld ab, was den Preis ebenfalls belastet. Zudem hält sich die Sorge, dass Quantencomputer, künftige Rechner, die Sicherheit von Bitcoin knacken könnten, und auch das lastet auf dem Kurs. Steigende Zinsen nehmen Bitcoin das billige Geld weg, was den Preis zusätzlich drückt. Unsere Prognose wäre widerlegt, wenn sich die Abflüsse aus Bitcoin-Fonds umkehren und Bitcoin Ende August über seinem Kurs von Heiligabend steht."
+    },
     "en": {
      "statement": "The price of bitcoin will be lower on August 31, 2027 than at its close on December 24, 2026, when it traded near 45,000 to 48,000 dollars.",
      "why": "Bitcoin rises over a year 70 times in 100, so this is a bold guess. Bitcoin is heading for its worst quarter ever: from about 80,000 dollars in late October down to near 45,000 dollars. Long-term holders and miners keep selling, money keeps leaving bitcoin funds, and fears about quantum computers (future machines that might break its security) linger. Rising rates take away cheap money. We are wrong if the fund outflows reverse and bitcoin ends August above its Christmas Eve price."
@@ -97,9 +101,17 @@
      "statement": "Nous pensons que le prix de l'ether, la plus grosse monnaie numérique après le bitcoin, sera plus bas le 15 septembre 2027 qu'à sa clôture du 24 décembre 2026.",
      "why": "Sur un an, l'ether monte 54 fois sur 100, ce qui joue légèrement en faveur d'une hausse. Il recule avec le bitcoin, qui se dirige vers le pire trimestre de son histoire à mesure que l'argent quitte les fonds de cryptomonnaies, ce qui pèse sur son prix. Lors des longues baisses, l'ether est généralement plus durement touché que le bitcoin, autre facteur de baisse. Les hausses de taux de la Fed, la banque centrale américaine, font disparaître l'argent bon marché qui avait porté les cryptomonnaies, ce qui tire l'ether vers le bas. Son rebond de la veille de Noël semble sans lendemain, ce qui plaide aussi pour une baisse. Nous nous trompons si les fonds de cryptomonnaies attirent de nouveau de l'argent de façon régulière en 2027 et que l'ether termine la mi-septembre plus haut."
     },
+    "it": {
+     "statement": "Ci aspettiamo che il 15 settembre 2027 il prezzo dell'ether, la moneta digitale più grande dopo il bitcoin, sia più basso rispetto alla chiusura del 24 dicembre 2026.",
+     "why": "In un anno il prezzo dell'ether sale 54 volte su 100, un dato che spinge al rialzo. L'ether sta scendendo insieme al bitcoin, che si avvia a chiudere il peggior trimestre della sua storia mentre gli investitori ritirano i soldi dai fondi di criptovalute, e questo spinge il prezzo al ribasso. Nelle lunghe fasi di calo l'ether di solito perde più del bitcoin, un'altra spinta al ribasso. La Fed, la banca centrale americana, sta alzando i tassi d'interesse e così toglie il denaro a buon mercato che aveva fatto salire le criptovalute, il che spinge il prezzo verso il basso. Il rimbalzo dell'ether alla vigilia di Natale sembra destinato a durare poco, e anche questo spinge al ribasso. Sbagliamo se nel 2027 i fondi di criptovalute tornano a ricevere soldi in modo costante e l'ether chiude a metà settembre sopra la chiusura del 24 dicembre 2026: in quel caso il prezzo salirebbe."
+    },
     "ja": {
      "statement": "私たちは、ビットコインに次ぐ規模の暗号資産であるイーサの価格が、2027年9月15日には2026年12月24日の終値より安くなっていると予想しています。",
      "why": "イーサが一年で上昇するのは100回中54回です（価格の押し上げ要因）。暗号資産のファンドからお金が流出するなか、イーサは、クォーターとして過去最悪の下げになりそうなビットコインとともに値下がりしています（押し下げ要因）。長い下落局面では、イーサはふつうビットコイン以上に大きく下げます（押し下げ要因）。FRB（米連邦準備制度理事会）の利上げで、暗号資産を押し上げてきた安いお金がなくなりつつあります（押し下げ要因）。クリスマスイブのイーサの反発は、長続きしそうにありません（押し下げ要因）。2027年に暗号資産のファンドへ再び安定してお金が流れ込み、9月中旬のイーサが値上がりして終われば、この予想は外れです（押し上げ方向のリスク）。"
+    },
+    "uk": {
+     "statement": "Наш прогноз: 15 вересня 2027 року ефір, друга за величиною цифрова монета, коштуватиме менше, ніж на закритті 24 грудня 2026 року.",
+     "why": "Ефір дорожчає за рік у 54 випадках зі 100, і це підтримує зростання ціни. Проте ефір падає разом із біткоїном, який іде до найгіршого кварталу в історії, бо інвестори виводять гроші з криптофондів, і це тягне ціну вниз. Під час тривалих падінь ефір зазвичай втрачає більше, ніж біткоїн, що теж тисне на ціну. ФРС підвищує відсоткові ставки й прибирає дешеві гроші, які піднімали ціни криптовалют, і це штовхає ефір донизу. Відскок ціни ефіру напередодні Різдва, схоже, буде недовгим, що також тягне ціну вниз. Прогноз виявиться хибним, якщо у 2027 році в криптофонди знову стабільно надходитимуть гроші, а в середині вересня ефір коштуватиме більше, ніж на закритті 24 грудня 2026 року, а це підштовхнуло б ціну вгору."
     }
    }
   }

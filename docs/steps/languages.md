@@ -766,6 +766,34 @@ bar 3 missed on the other two days, so nothing was replaced.
   only 2026-12-19's is judged. This is the last try on these bars: a miss goes to the owner.
 - **Expected outcome:** every bar passes on the four days, 2026-12-21 the nearest to missing bar 3.
 
+*Amended 2026-12-26, before its code and its first model call, by the owner:* a small number the
+English spells as a word no longer holds a guess in every language.
+- **What went wrong:** 80 texts of past guesses lacked a language. Written again on 2026-12-26, 44
+  are whole and 36 are not. The last run held 15 of the 36 only for one word from "two" to
+  "eleven" that the extractor left out of its notes twice: "Two things could prove us wrong", "these
+  two pressures", "over the next two weeks", "in eleven months". The word opens a list or repeats the
+  span the end date gives. Four more were held for a fraction in words, one of them for its effects too: "four and a half years" was read as
+  4 against the notes' 4.5, and "half a point" as no number against 0.5.
+- **The rule:** in English, a word from "two" to "twelve", or "dozen", that is on no note fails the first
+  extraction, as now, so the extractor is asked again with the reason; after the second it passes.
+  This takes the place of the third amendment of 2026-12-23's *"Two" left out still fails*. "Two and
+  a half" is read as 2.5, for every word to twelve, and "half" may be on the sheet as 0.5 or not. A number
+  in digits, "zero", "twenty" and a scale word ("hundred", "million") fail both times, as now. So
+  does every number the notes hold and the English does not. Nothing changes for the eight other
+  languages, which must still write every number of the sheet and no other, nor for the reviews
+  but the reading of halves.
+- **What it gives up:** a count the extractor drops twice ("two more rate rises") is lost from the
+  translations, where the guess was held before.
+- **The tests** (`uv run pytest tests/test_languages.py`): "two" left out of the notes twice is written
+  in the eight; the same number in digits left out twice is held; "four and a half" is 4.5 and "half
+  a point" passes with 0.5 on the sheet or not.
+- **Judged on:** the 36 texts, their 15 days run again by `uv run fortuneteller languages --day D
+  --save OUT`. (1) At least 12 of the 36 are whole in nine languages. (2) No text already shown is lost
+  or changed. (3) Every English the new rule let pass is read by hand beside its notes: a word that
+  counts something a reader would miss (a number of rate rises, of attacks) fails its text, which is
+  then not published. A miss of (1) goes to the owner; nothing is run a second time.
+- **Expected outcome:** 15 to 20 of the 36 whole, and none failing (3).
+
 ## How you know it is right
 
 - **A number changed:** part 1 matches every number and date both ways.
@@ -1314,3 +1342,32 @@ translations until they are judged, under an amendment of their own.
 nine pages with them. A guess held in a language shows there in English, marked, as the amendment
 says, even where it had an old translation.
 
+### A small number spelled as a word (2026-12-26)
+
+**In plain words:** 24 of the 36 texts (of 35 past guesses) that lacked a language now have all nine.
+Nine of them passed because the check no longer stops at a word like "two" in "two things could prove
+us wrong", three with a fraction in words, now read right; the other 12 passed on being written again. Twelve texts still
+lack a language, for other reasons; a card that shows one shows it there in English, marked.
+
+[The evidence](languages-words.txt) holds the 36, the 15 runs' output, the 12 left and the comparison,
+with the three short scripts that print the table's counts.
+
+| Bar | Result | Verdict |
+| --- | --- | --- |
+| (1) At least 12 of the 36 whole | **24** | met |
+| (2) No text already shown lost or changed | the runs: **3 lost**, 0 changed, 173 added; none lost once the three were put back by hand | **missed** by the runs; what is published loses nothing |
+| (3) No word let pass counts something a reader would miss | 9 English texts passed with a word on no note, each read by hand beside its notes (both in the evidence): "two things" twice, "three things", "the two countries" twice, "two worries", "two facts", "six months", "two weeks"; none does | met |
+
+- **Against the expected outcome,** 15 to 20 whole: more, 24. Nine passed by the new rule and three hold
+  a fraction in words; the notes of the other 12 leave out no number, so they passed because the model
+  answered otherwise this time, which another run may do either way.
+- **The three put back:** a rerun drops a front page text whose row has left `front.csv` (DAX of
+  2026-12-06, DXY of 2026-12-10, BRN of 2026-12-20). They were taken from `main` as they were. The
+  fault stands: a rerun by hand must be compared with `main` before it is merged.
+- **The 12 left:** two of 2026-11-22 (COMP, GC / XAU) have no reasoning in English, so there is
+  nothing to write; COIN of that day is not in the reader's list of markets; UGA to 2027-11-19 names "218.8 million barrels, above
+  214.4", the second without its million; SPY / ES to 2027-03-12 and to 2027-10-15 are read two ways; ETH to 2027-04-30 is
+  read as saying something its notes do not. UGA to 2026-12-31, USDCAD's front page text, GBPUSD, and ETH to
+  2027-09-15 lack one to three languages; DXY's front page text, no longer in `front.csv`, lacks three.
+- **What weakens it:** the rule was written after reading the texts it held, so bar 1 is partly
+  tuned to them. No native speaker read the texts, and the reader is the same model as the writers.

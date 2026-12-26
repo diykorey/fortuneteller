@@ -304,9 +304,41 @@
   "ledger": {
    "en_hash": "522310d88f995a160c7145e5a2c3cd10662bbcc3bc9cae7fd5103370d9daa1dd",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Mais (gemessen am Teucrium Corn Fund) am 12. Februar 2027 billiger sein wird als zum Schlusskurs vom 14. Dezember 2026.",
+     "why": "Mais zur Lieferung im März wurde am Montag bei rund 4,43 Dollar je Scheffel gehandelt und lag damit nur knapp über dem bisherigen Rekordtief dieses Kontrakts von 4,41 Dollar; das spricht aus unserer Sicht für weiter fallende Preise. Getreide ist insgesamt schwach, was auch den Maispreis nach unten zieht. Der starke Dollar hält ausländische Käufer davon ab, US-Mais zu kaufen, und belastet so den Preis. Kräftige Exportaufträge könnten den Maispreis allerdings nach oben treiben, dann läge unsere Einschätzung falsch. Auch wenn die Schätzung für die US-Maisernte im Januar gesenkt wird, könnte der Preis steigen, und wir lägen ebenfalls daneben."
+    },
     "en": {
      "statement": "Corn (Teucrium Corn Fund) will be cheaper on February 12, 2027 than at the December 14, 2026 close.",
      "why": "Corn for March delivery traded near 4.43 dollars a bushel on Monday, only just above the lowest price that contract has ever had, 4.41 dollars. Grain prices are weak together, and the strong dollar discourages foreign buyers. We expect corn to drift lower into February. Strong export orders, or a cut to the US harvest estimate in January, could push it up instead. We are wrong if the fund closes on February 12, 2027 at or above its December 14, 2026 close."
+    },
+    "es": {
+     "statement": "Nuestra apuesta es que el maíz (fondo Teucrium Corn Fund) estará más barato el 12 de febrero de 2027 que al cierre del 14 de diciembre de 2026.",
+     "why": "El maíz con entrega en marzo cotizaba el lunes cerca de 4,43 dólares por bushel, apenas por encima del mínimo histórico de ese contrato, 4,41 dólares, algo que empuja su precio a la baja. Los cereales en su conjunto están flojos, lo que también presiona a la baja al maíz. La fortaleza del dólar desanima a los compradores extranjeros de maíz estadounidense, otro factor que empuja el precio hacia abajo. En cambio, unos pedidos de exportación sólidos podrían hacer subir el precio del maíz, y nos equivocaríamos. Del mismo modo, si en enero se recorta la estimación de la cosecha de maíz de Estados Unidos, el precio podría subir y nuestra apuesta fallaría."
+    },
+    "fr": {
+     "statement": "Nous pensons que le maïs (fonds Teucrium Corn Fund) sera moins cher le 12 février 2027 qu'à la clôture du 14 décembre 2026.",
+     "why": "Lundi, le maïs à livrer en mars s'échangeait autour de 4,43 dollars le boisseau, à peine au-dessus du plus bas historique du contrat, 4,41 dollars, ce qui tire les prix vers le bas. Les céréales sont faibles dans leur ensemble, ce qui pèse aussi sur le maïs. Le dollar fort décourage les acheteurs étrangers de se fournir en maïs américain, ce qui pousse son prix à la baisse. À l'inverse, de fortes commandes à l'exportation pourraient faire monter le maïs, et nous aurions alors tort. De même, une révision à la baisse de l'estimation de la récolte américaine de maïs en janvier pourrait faire grimper les prix et nous donner tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 12 febbraio 2027 il mais (Teucrium Corn Fund) varrà meno rispetto alla chiusura del 14 dicembre 2026.",
+     "why": "Lunedì il mais con consegna a marzo è stato scambiato intorno a 4,43 dollari per bushel, appena sopra il minimo storico del contratto, pari a 4,41 dollari, un segnale che spinge il prezzo verso il basso. I prezzi dei cereali sono deboli nel loro insieme, e anche questo pesa sul mais. Il dollaro forte scoraggia gli acquirenti esteri dal comprare mais americano, e questo spinge il prezzo al ribasso. Al contrario, ordini di esportazione robusti potrebbero far salire il prezzo del mais: in quel caso ci saremmo sbagliati. Anche un taglio della stima del raccolto di mais negli Stati Uniti, atteso a gennaio, potrebbe far salire i prezzi e smentire la nostra previsione."
+    },
+    "ja": {
+     "statement": "トウモロコシ（テュークリアム・コーン・ファンド）の価格は、2027年2月12日には2026年12月14日の終値より安くなっていると私たちは予想しています。",
+     "why": "春に受け渡すトウモロコシの先物は月曜日にブッシェルあたり4.43ドル前後で取引され、この先物の過去最安値である4.41ドルをわずかに上回る水準にとどまっており、相場の下押し材料です。穀物価格は全体として弱く、トウモロコシの値下がりにつながります。ドル高で海外の買い手が米国産トウモロコシを買いにくくなっており、これも価格を押し下げます。一方、輸出の注文が好調なら価格が上がり、私たちの予想が外れる可能性があります。また、年明けに米国のトウモロコシ収穫見通しが引き下げられれば価格が上がり、予想が外れることもあり得ます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat maïs (Teucrium Corn Fund) op 12 februari 2027 goedkoper zal zijn dan bij het slot van 14 december 2026.",
+     "why": "Maïs voor levering in maart werd maandag verhandeld rond 4,43 dollar per bushel, nauwelijks boven het laagste niveau ooit voor dit contract van 4,41 dollar, en dat drukt de prijs. Graanprijzen staan als geheel zwak, wat ook de maïsprijs omlaag trekt. De sterke dollar schrikt buitenlandse kopers af om Amerikaanse maïs te kopen, en ook dat duwt de prijs omlaag. Sterke exportorders zouden de maïsprijs wel kunnen opdrijven; dan zitten we ernaast. Ook als de Amerikaanse maïsoogst in januari lager wordt ingeschat, kan de prijs stijgen, en dan hebben we het mis."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що кукурудза (фонд Teucrium Corn Fund) 12 лютого 2027 року коштуватиме дешевше, ніж на закритті торгів 14 грудня 2026 року.",
+     "why": "У понеділок кукурудза з поставкою в березні торгувалася близько 4,43 долара за бушель, тобто лише трохи вище за історичний мінімум цього контракту в 4,41 долара, і це тисне на ціну вниз. Зерно загалом дешевшає, і це теж тягне кукурудзу донизу. Міцний долар відбиває в іноземних покупців охоту купувати американську кукурудзу, а отже, штовхає ціну вниз. Водночас сильні експортні замовлення могли б підняти ціну кукурудзи, і тоді ми помилимося. Так само ми помилимося, якщо в січні оцінку врожаю кукурудзи в США знизять, бо це може підштовхнути ціну вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，玉米价格（Teucrium玉米基金）在2027年2月12日将低于2026年12月14日的收盘价。",
+     "why": "周一，3月交割的玉米期货在每蒲式耳4.43美元附近交易，仅略高于该合约4.41美元的历史最低价，这对玉米价格形成向下的压力；粮食价格整体走弱，同样拖累玉米价格；美元走强，让外国买家不太愿意购买美国玉米，也会压低玉米价格；不过，如果美国玉米出口订单强劲，可能推高玉米价格，那样我们就猜错了；同样，如果1月份美国下调玉米产量预估，也可能推高玉米价格，证明我们的判断有误。"
     }
    }
   }
