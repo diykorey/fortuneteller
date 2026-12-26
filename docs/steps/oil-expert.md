@@ -38,7 +38,12 @@ prompt `oil-1`; a card of one on the public page reads "Predicted by our AI oil 
     pages (`www.eia.gov/dnav/pet/hist/LeafHandler.ashx`, series `WCESTUS1`, `WGTSTUS1` and
     `WDISTUS1`, in thousands of barrels), the week before and the year before (52 weeks back,
     as table 1 compares) taken from the same series. Checked 2026-12-15: the week to 2026-12-04,
-    and its week before equal to table 1's week to 2026-11-27 on all three rows.
+    and its week before equal to table 1's week to 2026-11-27 on all three rows. *Amended
+    2026-12-26, by the owner, before its code:* from 2026-12-19 `www.eia.gov` answers our request with 403, so
+    the same three series are read from EIA's own service for programs, with a free key
+    (`https://api.eia.gov/v2/seriesid/PET.WCESTUS1.W`, `FT_EIA_API_KEY` in `.env`). Judged on the
+    first call with the key: the week to 2026-12-04 and the week before it equal to those checked on
+    2026-12-15 for all three rows. Without the key the part reads "(not available today)", as now.
   - *Prices:* Brent's, `UGA`'s (a fund that follows US petrol prices) and `XLE`'s (a fund of US
     energy companies) last 21 closes in the store, each before the evening's draft, and the three
     markets' base rates from `base_rate_table`.
