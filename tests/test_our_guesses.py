@@ -302,6 +302,26 @@ def test_a_review_is_kept_on_a_graded_row_and_never_changes_its_grade() -> None:
     assert reviewed[1]["review"] == ""
 
 
+def test_a_review_too_long_ends_with_its_last_whole_sentence() -> None:
+    # given graded rows, and reviews over 80 words: two of sentences, one with none that ends
+    kept, _ = cli.keep_guesses(_answer(_g()), [], FRIDAY)
+    rows = [kept[0] | {"grade": "did not"} for _ in range(4)]
+    body = "Wrong. " + "word " * 60 + "at 1.5 it 'held.'"
+    texts = [
+        body + " The U.S. line" + " more" * 30 + ".",
+        "word " * 90,
+        "word " * 79 + "end.",
+        body + " Then vs. it" + " more" * 30 + ".",
+    ]
+    answer = json.dumps([{"id": i, "review": t} for i, t in enumerate(texts)])
+
+    # when reviewed
+    reviewed = [r["review"] for r in cli.review_guesses(rows, lambda prompt: answer)]
+
+    # then each ends with a whole sentence, not at an abbreviation; else it is cut at 80 words
+    assert reviewed == [body, " ".join(["word"] * 80), texts[2], body]
+
+
 def test_lessons_are_written_once_a_month_from_the_reviews_since_the_last() -> None:
     # given reviewed rows, and lessons at version 2 of October
     row = cli.keep_guesses(_answer(_g()), [], FRIDAY)[0][0]
