@@ -20,9 +20,26 @@ held: review 2026-11-27|USDJPY|down|2026-12-21|grounded es number words ['dos']
 held: review 2026-11-23|GBPUSD|down|2026-12-18|news ja missing; no form
 30 calls 2.0 minutes
 
-3. docs/predicts/reviews.json against main before it, text by text
+3. docs/predicts/reviews.json against main before it (80127e1): python compare.py, from the root
+
+import json, subprocess
+
+path = "docs/predicts/reviews.json"
+old = json.loads(subprocess.check_output(["git", "show", "80127e1:" + path]))
+new = json.load(open(path))
+pairs = [(k, lang) for k in old for lang in old[k]["texts"]]
+lost = sum(lang not in new[k]["texts"] for k, lang in pairs)
+changed = sum(new[k]["texts"].get(lang) != old[k]["texts"][lang] for k, lang in pairs) - lost
+added = sum(len(v["texts"]) for v in new.values()) - len(pairs) + lost
+whole = sum(len(v["texts"]) == 9 for v in new.values())
+print("lost", lost, "changed", changed, "added", added, "whole", whole, "of", len(new))
+for k, v in new.items():
+    if v["texts"]["en"].rstrip()[-1] not in ".!?)":
+        print("cut off:", k)
 
 lost 0 changed 0 added 4 whole 48 of 48
+cut off: 2026-11-27|USDJPY|down|2026-12-21|grounded
+cut off: 2026-12-19|SPY / ES|up|2026-12-23|news
 
 4. The texts added, each after its English
 

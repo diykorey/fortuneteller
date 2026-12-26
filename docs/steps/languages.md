@@ -1386,19 +1386,28 @@ with the three short scripts that print the table's counts.
 
 ### Three reviews short of a language (2026-12-26)
 
-**In plain words:** the three looks back that lacked a language now have all nine, so all 48 do. Nothing
-already shown changed.
+**In plain words:** three looks back lacked a language or, for UNG, two. They now have all nine, so all 48
+do, and nothing already shown changed. The two new UNG texts are vaguer than their English.
 
-- **The run:** one, 30 calls and 2.0 minutes, within the 36 calls. It held two texts, USDJPY in Spanish and
-  GBPUSD in Japanese, both already on `main`, so neither was needed.
-- **Taken:** GBPUSD in Spanish, USDJPY in German, UNG in French and in Chinese. Against `main`: "lost 0 changed 0 added 4 whole 48 of 48".
-  [The evidence](languages-reviews.txt) holds the script, its output, the comparison and the four texts.
-- **Against the expected outcome,** two or three of three: three.
-- **Read beside the English:** the French is looser than its English: it names the move of December 17,
-  the forecasts and the storage without saying "drop", "warmer" or "above average". The check does not
-  ask for these in a review, and it passed.
-- **Found on the way:** two of the 48 English reviews stop in the middle of a sentence (USDJPY of
-  2026-11-27, SPY / ES of 2026-12-19 to 2026-12-23), because `review_guesses` cuts at 80 words. The German
-  says that its last point breaks off. Not fixed here.
-- **What weakens it:** the texts were written again until one passed, on the second try for each, and no
-  native speaker read them.
+| Judged on | Result | Verdict |
+| --- | --- | --- |
+| The run: once, at most 36 calls | 30 calls, 2.0 minutes (evidence sections 1 and 2) | met |
+| Each text taken passes row 4d's checks: the numbers and the reader's form | 4 of 4: USDJPY in German and UNG in Chinese as first written, GBPUSD in Spanish and UNG in French after the one rewrite | met |
+| Against `main`, only these three texts added | lost 0, changed 0, **added 4** (evidence section 3) | **missed as written**: UNG's second missing language was overlooked; met by the rule as corrected after the run |
+
+- **Row 4d's other bars:** its tests pass (76, `uv run pytest tests/test_languages.py`). Its nine readers were
+  not run on these four texts, so their meaning rests on the form alone.
+- **Held in the run:** USDJPY in Spanish and GBPUSD in Japanese, both already on `main`, so not needed.
+- **Against the expected outcome,** two or three of the three reviews filled: three.
+- **Vaguer than the English:** UNG in French and in Chinese name the move of December 17, Friday's, the
+  forecasts and the storage without "drop", "slip", "warmer" or "above average". The writers see the notes,
+  not the English, and the extractor put the four in one note, without their directions and with the way
+  "none". The form compares a text with that note, so it cannot see the loss. Other reviews may have it too;
+  they were not looked at.
+- **Found on the way:** two of the 48 English reviews stop in the middle of a sentence (evidence section 3),
+  USDJPY of 2026-11-27 and SPY / ES of 2026-12-19 to 2026-12-23, because `review_guesses` cuts at 80
+  words. The German says that its last point breaks off. Not fixed here.
+- **What weakens it:** each text had failed on the evening that first wrote its review, and was tried again
+  until it passed. No native speaker read them.
+
+[The evidence](languages-reviews.txt) holds the scripts, their output and the four texts.
