@@ -28,3 +28,11 @@ No native speaker read the eight languages.
 
 4. The evening: the first draft after the merge that writes a new review, read from its log in
    data/logs/; recorded when it comes (within 7 evenings, else not measured).
+   Read 2026-12-26. The run lines of data/logs/draft-DAY.log, New York = UTC - 5:
+     2026-12-15 to 12-17   20 reviews, 0 calls (none new; 2026-12-18 has no draft log)
+     2026-12-19, by hand   run 13:05 UTC: 41 reviews, 26 calls, 6.4 minutes, 3 held (its pull request closed)
+     2026-12-19, evening   run 19:00 UTC: 41 reviews, 28 calls, 5.6 minutes, 1 held (GBPUSD of 2026-11-23, Spanish)
+     2026-12-23            42 reviews, 20 calls, 1.2 minutes, 1 held
+     2026-12-25            48 reviews, 24 calls, 2.8 minutes, 1 held
+     2026-12-26            49 reviews, 18 calls, 0.8 minutes, 0 held
+   reviews.json of 2026-12-19: commit fbe8f13, 21:38:42 +0200, 14:38 New York.
