@@ -71,6 +71,9 @@ At the end:
   grade and the market's move, and writes at most 80 words: which part of the reasoning held,
   which did not, and whether it was right for its reasons or by luck. The review never changes the
   grade.
+  *Amended 2026-12-26, by the owner:* a review over 80 words is kept to its last whole sentence within them,
+  not cut in the middle of one, as two of the first 48 were (USDJPY of 2026-11-27, SPY / ES of 2026-12-19 to
+  2026-12-23). Those two stay as they are.
 - **Lessons, monthly:** on the first evening `guess` runs in a month with no version of that
   month, before that evening's guesses, the model reads every review of a guess ending since the
   last version and writes `lessons.md` version *N + 1* (version 1 when there is none), at most 400
