@@ -240,33 +240,23 @@ for f in sorted(glob.glob(sys.argv[1]+"/docs/predicts/langs/2*.json")):
                 n+=1; print(f[-15:-5],kd,k,sorted(p["texts"]) if len(p["texts"])>1 else "en only")
 print(n)
 
-## compare.py CLONE
-import json,subprocess,collections
-R='/home/andriy/fortuneteller-move-wt'
-def g(*a): return subprocess.check_output(['git','-C',R,*a],text=True)
-files=g('ls-tree','--name-only','HEAD','docs/predicts/langs/').split()
-L={'en','fr','de','it','es','nl','zh-Hans','ja','uk'}
-def flat(o,p=()):
-    if isinstance(o,dict):
-        if 'texts' in o: yield p,o
-        else:
-            for k,v in o.items(): yield from flat(v,p+(k,))
-lost=chg=add=0; short0=[];short1=[]
-for f in files:
-    try: a=dict(flat(json.loads(g('show','048fdf8:'+f))))
-    except subprocess.CalledProcessError: a={}
-    b=dict(flat(json.loads(g('show','HEAD:'+f))))
-    for k in set(a)|set(b):
-        x=a.get(k,{}).get('texts',{});y=b.get(k,{}).get('texts',{})
-        for l in set(x)|set(y):
-            if l not in y: lost+=1
-            elif l not in x: add+=1
-            elif x[l]!=y[l]: chg+=1
-        if k in a and L-set(x): short0.append((f[-15:-5],k,sorted(L-set(x))))
-        if k in b and L-set(y): short1.append((f[-15:-5],k,sorted(L-set(y))))
-print(lost,chg,add,len(short0),len(short1))
-for s in sorted(short1): print(s)
-print(len({s[1][0] for s in short0}))
+## compare.py CLONE MAIN, MAIN the commit before the run
+import glob,json,subprocess,sys
+W=sys.argv[1]; MAIN=sys.argv[2]; lost=chg=add=whole=0
+for f in sorted(glob.glob(W+"/docs/predicts/langs/2*.json")):
+    day=f[-15:-5]
+    was=subprocess.run(["git","-C",W,"show",f"{MAIN}:docs/predicts/langs/{day}.json"],capture_output=True,text=True).stdout
+    old=json.loads(was); new=json.load(open(f))
+    for k,kinds in old.items():
+        for kd,p in kinds.items():
+            q=new.get(k,{}).get(kd)
+            if q is None: print("LOST TEXT",day,k,kd); lost+=1; continue
+            for l,t in p["texts"].items():
+                if l not in q["texts"]: lost+=1; print("LOST",day,k,l)
+                elif q["texts"][l]!=t: chg+=1; print("CHG",day,k,l)
+            a=len(q["texts"])-len(p["texts"]); add+=a
+            if a and len(q["texts"])==9: whole+=1
+print("lost",lost,"changed",chg,"added",add,"whole",whole)
 
 ## notes.py CLONE OLD, OLD holding main's files
 import json,sys
