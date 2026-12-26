@@ -11,6 +11,7 @@ constraint, not an accident: see [`legend.md`](legend.md).
 | Service | Account | Credential | Used for | Cost |
 | --- | --- | --- | --- | --- |
 | [FRED](https://fredaccount.stlouisfed.org/) — Federal Reserve Economic Data | Dedicated dev Gmail account | `FT_FRED_API_KEY` in `.env` | CPI release dates and actuals — [step 1](steps/step-1-releases.md); the breakeven's daily values for `load-prices` — [the breakeven](steps/breakeven.md) | Free |
+| [EIA open data](https://www.eia.gov/opendata/) — US Energy Information Administration | The owner's registration | `FT_EIA_API_KEY` in `.env` | The US oil stocks in the oil guesser's brief — [step 76](steps/oil-expert.md) | Free |
 | [GitHub](https://github.com/diykorey/fortuneteller) | `diykorey` | local git + `gh` auth | Code hosting, CI, issue tracker, the scoreboard on GitHub Pages | Free |
 | Yahoo Finance chart API | None | No key | Daily closes for every market but the breakeven: `load-prices` | Free, unofficial |
 | Nasdaq economic calendar | None | No key | The free consensus: [free consensus](steps/free-consensus.md) | Free, no stated terms |

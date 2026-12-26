@@ -91,10 +91,12 @@ export FT_DB_PATH="$main_checkout/data/fortuneteller.duckdb"
 export FT_CACHE_DIR="$main_checkout/data/cache"
 # A session holding the store makes each command wait up to 30 minutes, not fail.
 export FT_DB_WAIT=1800
-# FRED's key alone, for the Fed's group and home prices (docs/steps/stated-forecasts.md); the
-# rest of .env stays out of the job's environment.
+# FRED's key, for the Fed's group and home prices (docs/steps/stated-forecasts.md), and EIA's, for the
+# oil guesser's brief (docs/steps/oil-expert.md); the rest of .env stays out of the job's environment.
 FT_FRED_API_KEY=$(sed -n 's/^FT_FRED_API_KEY=//p' "$main_checkout/.env" 2>/dev/null | head -1)
 export FT_FRED_API_KEY
+FT_EIA_API_KEY=$(sed -n 's/^FT_EIA_API_KEY=//p' "$main_checkout/.env" 2>/dev/null | head -1)
+export FT_EIA_API_KEY
 
 # Step 100 (docs/steps/outage-guesses.md): the hour in New York (FT_NY_HOUR stands in for it in
 # the tests), and a note of what an outage already notified, and of a day missed.

@@ -1,7 +1,10 @@
 """Step 76 (docs/steps/oil-expert.md): the oil guesser and its brief."""
 
 import json
+import urllib.error
+import urllib.request
 from datetime import UTC, date, datetime
+from email.message import Message
 from pathlib import Path
 
 import pytest
@@ -10,26 +13,15 @@ from fortuneteller import __main__ as cli
 from fortuneteller import sources
 
 FRIDAY = date(2026, 11, 20)
+FETCH = sources.fetch_eia_series  # conftest puts a refusal in its place
 
 
-def _page(weeks: dict[date, int]) -> bytes:
-    """A weekly series' history page as EIA writes it: a row a month, each week's end and its
-    value in thousands of barrels, the month's empty cells kept."""
-    months: dict[tuple[int, int], list[date]] = {}
-    for day in sorted(weeks):
-        months.setdefault((day.year, day.month), []).append(day)
-    rows = []
-    for (year, month), days in months.items():
-        cells = "".join(
-            f"<td class='B5'>{d:%m/%d}&nbsp;</td>\n<td class='B3'>{weeks[d]:,}&nbsp;&nbsp;</td>\n"
-            for d in days
-        )
-        empty = "<td class='B5'>&nbsp;</td>\n<td class='B3'>&nbsp;&nbsp;</td>\n" * (5 - len(days))
-        rows.append(
-            f"<tr>\n<td class='B6'>&nbsp;&nbsp;{year}-{date(year, month, 1):%b}</td>\n"
-            f"{cells}{empty}</tr>"
-        )
-    return ("<table><tbody>" + "\n".join(rows) + "</tbody></table>").encode()
+def _page(weeks: dict[date, int], units: str = "MBBL") -> bytes:
+    """A weekly series as EIA's service answers it: a row a week, in thousands of barrels."""
+    data = [
+        {"period": d.isoformat(), "value": str(v), "units": units} for d, v in sorted(weeks.items())
+    ]
+    return json.dumps({"response": {"total": str(len(data)), "data": data}}).encode()
 
 
 NOW, BEFORE, YEAR = date(2026, 11, 27), date(2026, 11, 20), date(2025, 11, 28)
@@ -40,8 +32,8 @@ SERIES = {
 }
 
 
-def test_a_weekly_series_page_is_read_into_its_weeks() -> None:
-    # given two months, the second with empty cells
+def test_a_weekly_series_is_read_into_its_weeks() -> None:
+    # given
     page = _page(
         {date(2026, 11, 20): 418_906, date(2026, 11, 27): 422_194, date(2026, 12, 4): 424_555}
     )
@@ -79,10 +71,47 @@ def test_series_ending_on_different_weeks_are_refused() -> None:
         sources.eia_stocks(behind.__getitem__)
 
 
-def test_a_page_with_no_weeks_is_refused() -> None:
+@pytest.mark.parametrize(
+    ("answer", "error"),
+    [
+        (b"<html>Access Denied</html>", "not a weekly series"),
+        (b'{"error": "API_KEY_MISSING"}', "not a weekly series"),
+        (_page({}), "not a weekly series"),
+        (_page({NOW: 422_194}, units="MMBBL"), "not MBBL"),
+    ],
+)
+def test_an_answer_that_is_not_the_weekly_series_is_refused(answer: bytes, error: str) -> None:
     # when, then
-    with pytest.raises(sources.EiaError, match="not a weekly series"):
-        sources.parse_eia_series(b"<html>Access Restricted</html>")
+    with pytest.raises(sources.EiaError, match=error):
+        sources.parse_eia_series(answer)
+
+
+def test_a_refusal_names_its_status_and_never_the_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    # given EIA refusing the key
+    asked: list[str] = []
+
+    def refuse(request: urllib.request.Request, timeout: float, source: str) -> bytes:
+        asked.append(request.full_url)
+        raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", Message(), None)
+
+    monkeypatch.setattr(sources, "_ask", refuse)
+
+    # when
+    with pytest.raises(sources.EiaError) as refused:
+        FETCH("WCESTUS1", "secret-key")
+
+    # then the key was sent, and the error holds the status alone
+    assert asked == ["https://api.eia.gov/v2/seriesid/PET.WCESTUS1.W?api_key=secret-key"]
+    assert str(refused.value) == "EIA: HTTP 403"
+
+
+def test_without_a_key_eia_is_not_asked(monkeypatch: pytest.MonkeyPatch) -> None:
+    # given
+    monkeypatch.setattr(sources, "_ask", lambda *a: pytest.fail("asked"))
+
+    # when, then
+    with pytest.raises(sources.EiaError, match="no FT_EIA_API_KEY"):
+        FETCH("WCESTUS1", "")
 
 
 def test_the_headline_filter_keeps_opec_and_drops_a_bank_and_soil() -> None:

@@ -42,8 +42,8 @@ prompt `oil-1`; a card of one on the public page reads "Predicted by our AI oil 
     2026-12-26, by the owner, before its code:* from 2026-12-19 `www.eia.gov` answers our request with 403, so
     the same three series are read from EIA's own service for programs, with a free key
     (`https://api.eia.gov/v2/seriesid/PET.WCESTUS1.W`, `FT_EIA_API_KEY` in `.env`). Judged on the
-    first call with the key: the week to 2026-12-04 and the week before it equal to those checked on
-    2026-12-15 for all three rows. Without the key the part reads "(not available today)", as now.
+    first call with the key: on all three rows, the weeks to 2025-11-28, 2026-11-20 and 2026-11-27
+    equal to table 1's, as kept in `tests/test_oil_guesser.py`, but for a week EIA has since revised. Without the key the part reads "(not available today)", as now.
   - *Prices:* Brent's, `UGA`'s (a fund that follows US petrol prices) and `XLE`'s (a fund of US
     energy companies) last 21 closes in the store, each before the evening's draft, and the three
     markets' base rates from `base_rate_table`.
