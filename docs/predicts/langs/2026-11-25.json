@@ -132,9 +132,41 @@
   "ledger": {
    "en_hash": "154921a89cc61657304ff29a72ef1e5585d11121882e1861652d8046db823809",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der japanische Aktienindex Nikkei 225 am 31. Dezember 2026 tiefer schließt als am 25. November 2026.",
+     "why": "Der Nikkei 225 ist in der Vergangenheit nur in 42 von 100 Fällen innerhalb eines Monats gefallen, doch wir meinen, dass 2 aktuelle Nachrichten schwerer wiegen als diese Erfahrung. Ein kräftiger Ausverkauf bei KI-Chipaktien drückt die Kurse der großen japanischen Chip- und Technologiekonzerne und zieht damit den Index nach unten. Am 25. November haben die USA neue Zölle, also Einfuhrabgaben, gegen 14 Handelspartner vorgeschlagen, darunter Japan, und das belastet den Nikkei. Ein stärkerer Yen würde zudem die Auslandsgewinne japanischer Exporteure schmälern, was ebenfalls auf den Kursen lastet. Wir liegen falsch, wenn sich die KI-Chipaktien rasch erholen, denn das würde den Index nach oben treiben. Ebenso liegen wir falsch, wenn die USA ihre Zollpläne fallen lassen, was dem Nikkei Auftrieb gäbe."
+    },
     "en": {
      "statement": "Japan's Nikkei 225 stock index will close lower on December 31, 2026 than on November 25, 2026.",
      "why": "We expect Japanese stocks to lose ground over the next month. The Nikkei has fallen over a month only 42 in 100 times. Two pieces of news should beat that. First, a sharp sell-off in AI chip stocks is hitting Japan's large chip and tech companies. Second, on November 25 the US proposed new tariffs (import taxes) on 14 trading partners, Japan among them. A stronger yen would also cut the value of Japanese exporters' overseas profits. We would be wrong if AI chip stocks quickly recover or if the tariff plan is dropped."
+    },
+    "es": {
+     "statement": "Creemos que el Nikkei 225, el principal índice de la Bolsa de Tokio, cerrará el 31 de diciembre de 2026 por debajo de su cierre del 25 de noviembre de 2026.",
+     "why": "Históricamente, el Nikkei 225 solo ha bajado en 42 de cada 100 periodos de un mes, pero creemos que 2 noticias pesan más que esa estadística. Una fuerte caída de las acciones de chips para inteligencia artificial está arrastrando a los grandes fabricantes de chips y tecnológicas japoneses, lo que empuja el índice a la baja. El 25 de noviembre, Estados Unidos propuso nuevos aranceles (impuestos a las importaciones) a 14 socios comerciales, entre ellos Japón, algo que también presiona el índice a la baja. Un yen más fuerte reduciría el valor de los beneficios que los exportadores japoneses obtienen en el extranjero, otro factor que tira del índice hacia abajo. Nos equivocaremos si las acciones de chips para inteligencia artificial se recuperan rápidamente, lo que impulsaría el índice al alza, o si Estados Unidos abandona su plan de aranceles, que también lo haría subir."
+    },
+    "fr": {
+     "statement": "Nous pensons que le Nikkei 225, principal indice de la Bourse de Tokyo, terminera le 31 décembre 2026 sous son niveau de clôture du 25 novembre 2026.",
+     "why": "Sur une période d'un mois, le Nikkei 225 n'a baissé que 42 fois sur 100, mais nous estimons que 2 nouvelles devraient faire mentir cette moyenne. D'abord, la forte chute des valeurs liées aux puces d'intelligence artificielle entraîne à la baisse les actions des grands groupes japonais de semi-conducteurs et de technologie, ce qui pèse sur l'indice. Ensuite, le 25 novembre, les États-Unis ont proposé de nouveaux droits de douane (des taxes sur les importations) visant 14 partenaires commerciaux, dont le Japon, ce qui tire lui aussi l'indice vers le bas. Par ailleurs, un yen plus fort réduirait la valeur des bénéfices que les exportateurs japonais réalisent à l'étranger, un autre facteur de baisse. Nous aurions tort si les valeurs des puces d'IA se redressaient rapidement, ce qui ferait remonter l'indice, ou si les États-Unis renonçaient à leur projet de droits de douane, ce qui le soutiendrait aussi."
+    },
+    "it": {
+     "statement": "Secondo noi il Nikkei 225, il principale indice della Borsa di Tokyo, chiuderà il 31 dicembre 2026 più in basso rispetto alla chiusura del 25 novembre 2026.",
+     "why": "Il Nikkei 225 è sceso nell'arco di un mese solo 42 volte su 100, ma secondo noi 2 notizie dovrebbero avere più peso di questa media storica. Un forte calo dei titoli dei chip per l'intelligenza artificiale sta trascinando giù le azioni dei grandi gruppi giapponesi dei chip e della tecnologia, e questo spinge l'indice al ribasso. Il 25 novembre gli Stati Uniti hanno proposto nuovi dazi, cioè tasse sulle merci importate, contro 14 partner commerciali, tra cui il Giappone: anche questo spinge l'indice verso il basso. Uno yen più forte ridurrebbe il valore dei profitti che le aziende esportatrici giapponesi guadagnano all'estero, e anche questo spingerebbe l'indice al ribasso. Se i titoli dei chip per l'intelligenza artificiale si riprendessero in fretta, l'indice ne verrebbe spinto al rialzo e la nostra previsione si rivelerebbe sbagliata. Lo stesso accadrebbe se gli Stati Uniti rinunciassero al piano sui dazi, cosa che spingerebbe l'indice verso l'alto."
+    },
+    "ja": {
+     "statement": "日経平均株価（日経225）の2026年12月31日の終値は、2026年11月25日の終値を下回ると私たちは予想しています。",
+     "why": "日経225がひと月で下落したのは過去100回中42回にとどまりますが、私たちは2つのニュースがこの過去の割合を覆すと見ています。AI半導体株の急落が日本の大手半導体・ハイテク企業の株価を押し下げており、日経平均の下押し要因となっています。11月25日、米国は日本を含む14の貿易相手国に対して新たな関税（輸入品にかかる税）を提案しており、これも日経平均の下押し要因です。円高が進めば日本の輸出企業が海外で稼ぐ利益の価値が目減りするため、日経平均の下押し要因になります。一方、AI半導体株が早々に持ち直せば日経平均の押し上げ要因となり、私たちの予想は外れます。また、米国が関税案を取り下げた場合も押し上げ要因となり、予想は外れます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Japanse aandelenindex Nikkei 225 op 31 december 2026 lager slot dan bij het slot van 25 november 2026.",
+     "why": "Over een periode van een maand is de Nikkei 225 in het verleden maar 42 van de 100 keer gedaald, maar wij denken dat 2 nieuwsfeiten zwaarder wegen dan dat gemiddelde. Een flinke uitverkoop van AI-chipaandelen drukt de koersen van de grote Japanse chip- en techbedrijven, en dat trekt de Nikkei omlaag. Op 25 november stelden de Verenigde Staten nieuwe importheffingen voor op 14 handelspartners, waaronder Japan, en ook dat drukt de Nikkei. Een sterkere yen zou de buitenlandse winsten van Japanse exporteurs minder waard maken, wat de beurs eveneens omlaag duwt. We hebben het mis als AI-chipaandelen snel herstellen, want dat zou de Nikkei omhoog stuwen. We hebben het ook mis als de Verenigde Staten het plan voor de heffingen laten varen, want dat zou de Nikkei omhoog helpen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що японський фондовий індекс Nikkei 225 закриється 31 грудня 2026 року нижче, ніж закрився 25 листопада 2026 року.",
+     "why": "Індекс Nikkei 225 знижувався за місяць лише у 42 випадках зі 100, але ми вважаємо, що 2 новини мають переважити цю звичну статистику. Різкий розпродаж акцій виробників чипів для штучного інтелекту тягне донизу акції великих японських компаній, що виробляють чипи та технології, і цим тисне на індекс. 25 листопада США запропонували нові мита (податки на імпорт) для 14 торговельних партнерів, серед яких і Японія, і це теж тягне індекс униз. Міцніша єна зменшила б вартість закордонних прибутків японських експортерів, що також штовхає індекс донизу. Ми помиляємося, якщо акції виробників чипів для штучного інтелекту швидко відновляться, бо це підняло б індекс. Ми помиляємося й тоді, якщо США відмовляться від плану запровадити мита, бо це теж підштовхнуло б індекс угору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，日经225指数在2026年12月31日的收盘价将低于2026年11月25日的收盘价。",
+     "why": "从过去看，日经225指数在一个月里下跌的情况只占100次中的42次，但我们认为眼下有2条消息足以打破这个常见比例。AI芯片股遭到大幅抛售，正在拖累日本大型芯片和科技公司的股价，这会推低日经指数。2026年11月25日，美国提议对包括日本在内的14个贸易伙伴加征新关税（也就是进口税），这会给日本股市带来下行压力。日元走强会削减日本出口企业海外利润的价值，同样不利于日经指数。如果AI芯片股很快反弹，带动日本股市上涨，就说明我们猜错了。如果美国放弃这项关税计划，日本股市会因此走高，也说明我们猜错了。"
     }
    }
   }
@@ -201,6 +233,10 @@
     "fr": {
      "statement": "Selon nous, la Bourse chinoise sera plus basse le 31 décembre 2026 qu'à la clôture du 25 novembre 2026.",
      "why": "Sur un mois, l'indice de la Bourse de Shanghai a baissé 48 fois sur 100. Les États-Unis proposent d'augmenter les droits de douane sur les produits chinois, avec une nouvelle taxe de 20 %. Cette mesure pèserait sur les bénéfices des exportateurs chinois et sur le moral des investisseurs. Les Bourses mondiales baissent, sur fond d'interrogations sur les dépenses dans l'intelligence artificielle. Nous aurons tort si Pékin renforce son soutien à l'économie ou à la Bourse. Nous aurons également tort si les États-Unis revoient ces droits de douane à la baisse."
+    },
+    "it": {
+     "statement": "Secondo noi lo Shanghai Composite, il principale indice della Borsa cinese, chiuderà il 31 dicembre 2026 più in basso rispetto alla chiusura del 25 novembre 2026.",
+     "why": "Lo Shanghai Composite è sceso nell'arco di un mese 48 volte su 100. La nuova proposta americana di un dazio del 20% sulle merci cinesi mette sotto pressione i profitti delle aziende esportatrici cinesi e l'umore degli investitori, e questo spinge l'indice al ribasso. Le Borse di tutto il mondo stanno scendendo per i timori legati alla spesa per l'intelligenza artificiale, un altro fattore che spinge l'indice verso il basso. Se Pechino annunciasse nuove misure di sostegno all'economia o alla Borsa, l'indice ne verrebbe spinto al rialzo e la nostra previsione si rivelerebbe sbagliata. Lo stesso accadrebbe se gli Stati Uniti ammorbidissero rapidamente i dazi, cosa che spingerebbe l'indice verso l'alto."
     },
     "ja": {
      "statement": "中国の株式市場（上海総合指数）は、2026年12月31日の終値が2026年11月25日の終値より安くなると、私たちは予想しています。",

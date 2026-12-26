@@ -664,6 +664,10 @@
      "statement": "Lo Shanghai Composite, il principale indice azionario cinese, chiuderà il 5 febbraio 2027 più in alto rispetto al 24 dicembre 2026.",
      "why": "Il 23 dicembre 2026, a sorpresa per molti, Stati Uniti e Cina hanno concordato di prorogare di 6 mesi la loro tregua commerciale, fino al 10 luglio 2027, e questo spinge la Borsa cinese al rialzo. La tregua mantiene sospesi gli aumenti dei dazi e conferma la pausa della Cina sui limiti all'export di minerali rari, e anche questo spinge la Borsa cinese verso l'alto. Gli acquisti cinesi di soia statunitense sono aumentati nettamente, segno che i rapporti tra Stati Uniti e Cina sono più distesi, e questo sostiene la Borsa cinese. Su un trimestre, lo Shanghai Composite sale 51 volte su 100. Pensiamo che il minore rischio commerciale dovrebbe aiutare le azioni cinesi a fare meglio di questa frequenza di base, il che spinge verso il rialzo. Nuove minacce di dazi smentirebbero la nostra stima e spingerebbero la Borsa cinese al ribasso."
     },
+    "ja": {
+     "statement": "中国の代表的な株価指数である上海総合指数は、2027年2月5日の終値が2026年12月24日の終値を上回ると私たちは予想しています。",
+     "why": "12月23日、米国と中国は多くの人の予想に反して、貿易休戦を6カ月延長し、期限を2027年7月10日とすることで合意しました。これは株価の押し上げ要因です。この休戦によって関税の引き上げは見送られたままとなり、中国による希少鉱物の輸出規制の停止も続きます。これも株価を押し上げる材料です。中国による米国産大豆の購入は大きく増えており、米中関係が落ち着いてきている表れです。これも押し上げ要因です。クォーター単位で見ると、上海総合指数が上昇するのは100回中51回です。貿易をめぐるリスクが和らぐことで、中国株はこの割合を上回りやすいと私たちは考えています。これも押し上げ要因です。一方、新たな関税の脅しが出てくれば、株価は押し下げられ、この予想は外れることになります。"
+    },
     "nl": {
      "statement": "Wij verwachten dat de Shanghai Composite, de belangrijkste Chinese aandelenindex, op 5 februari 2027 hoger sluit dan op 24 december 2026.",
      "why": "Op 23 december spraken de VS en China, tot verrassing van velen, af hun handelsbestand met 6 maanden te verlengen, tot 10 juli 2027, wat Chinese aandelen steunt. Het bestand houdt hogere importheffingen tegen en handhaaft de Chinese pauze op exportbeperkingen voor zeldzame mineralen, ook gunstig voor de index. China koopt fors meer Amerikaanse sojabonen, een teken dat de verhouding tussen de VS en China rustiger is, wat de koersen helpt. Over een kwartaal stijgt de Shanghai Composite in 51 van de 100 gevallen. Wij denken dat het lagere handelsrisico Chinese aandelen beter laat doen dan die basiskans. Nieuwe dreigingen met importheffingen zouden de index drukken en ons ongelijk geven."
@@ -767,9 +771,41 @@
   "ledger": {
    "en_hash": "0419bacc61f03f8fbf4fd22c948aa1fdcd68a2d567e530b951d3e469be8d186c",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Aktienmarkt (S&P 500) am 7. Juli 2027 höher schließt als zum Schlusskurs vom 24. Dezember 2026.",
+     "why": "Diese Woche sind Käufer zu KI- und Chipaktien zurückgekehrt, nachdem diese Aktien kräftig gefallen waren, und das stützt den Markt. Am 23. Dezember schlossen fast 4 Aktien im Plus auf eine, die im Minus schloss, was ebenfalls für steigende Kurse spricht. Wir erwarten, dass das Gewinnwachstum der Unternehmen im Lauf von etwa 6 Monaten die Belastung durch höhere Zinsen übertrifft, was die Kurse nach oben treiben dürfte. Kommen die Zweifel zurück, wie die KI-Ausgaben bezahlt werden sollen, würde das die Kurse drücken, und wir lägen falsch. Ebenso lägen wir falsch, wenn die Fed, die US-Notenbank, die Zinsen bis weit ins Jahr 2027 hinein weiter anhebt, denn das würde den Markt belasten."
+    },
     "en": {
      "statement": "The US stock market (S&P 500) will close higher on July 7, 2027 than at its December 24, 2026 close.",
      "why": "Buyers came back to AI and chip stocks this week after a sharp fall, and on December 23 nearly four rising stocks for every falling one closed higher. Over about six months we expect profit growth to beat the drag from higher interest rates. This guess fails if the S&P 500 closes July 7 at or below its December 24 close. That could happen if doubts about how AI spending will be paid for come back, or if the Fed (the US central bank) keeps raising rates well into 2027."
+    },
+    "es": {
+     "statement": "Nuestra apuesta es que la bolsa estadounidense, medida por el S&P 500, cerrará el 7 de julio de 2027 por encima de su cierre del 24 de diciembre de 2026.",
+     "why": "Esta semana volvieron los compradores a las acciones de inteligencia artificial y de chips después de una fuerte caída, lo que empuja la bolsa al alza. El 23 de diciembre cerraron en positivo casi 4 valores por cada uno que cerró en negativo, otra señal que apunta hacia arriba. Esperamos que, en unos 6 meses, el crecimiento de los beneficios empresariales pese más que el lastre de unos tipos de interés más altos, lo que también favorece la subida. Nos equivocaremos si reaparecen las dudas sobre cómo se va a pagar el gasto en inteligencia artificial, porque eso tiraría de la bolsa a la baja. También nos equivocaremos si la Reserva Federal, el banco central de Estados Unidos, sigue subiendo los tipos hasta bien entrado 2027, algo que empujaría la bolsa hacia abajo."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, la Bourse américaine, mesurée par l'indice S&P 500, terminera la séance du 7 juillet 2027 plus haut qu'à sa clôture du 24 décembre 2026.",
+     "why": "Cette semaine, les acheteurs sont revenus sur les valeurs de l'intelligence artificielle et des semi-conducteurs après leur forte chute, ce qui soutient la Bourse. Le 23 décembre, près de 4 actions ont terminé en hausse pour une seule en baisse, un autre signe favorable à la hausse. Nous pensons aussi que, sur environ 6 mois, la croissance des bénéfices des entreprises l'emportera sur le frein que représente la hausse des taux d'intérêt, ce qui devrait porter le marché. En revanche, si les doutes sur le financement des dépenses en intelligence artificielle refaisaient surface, la Bourse en pâtirait et nous aurions tort. De même, si la Fed, la banque centrale américaine, continuait de relever ses taux jusque tard dans l'année 2027, le marché baisserait et notre pronostic serait démenti."
+    },
+    "it": {
+     "statement": "Prevediamo che la Borsa americana (l'indice S&P 500) chiuda il 7 luglio 2027 più in alto rispetto alla chiusura del 24 dicembre 2026.",
+     "why": "Questa settimana gli acquirenti sono tornati sui titoli legati all'intelligenza artificiale e sui produttori di chip, dopo un forte calo, e questo spinge la Borsa americana al rialzo. Il 23 dicembre, per ogni titolo che ha chiuso in calo, quasi 4 hanno chiuso in rialzo: un altro segnale che spinge verso l'alto. Ci aspettiamo che, nell'arco di circa 6 mesi, la crescita degli utili delle aziende pesi più del freno dovuto ai tassi d'interesse più alti, e anche questo spinge la Borsa al rialzo. Sbagliamo se tornano i dubbi su come verrà finanziata la spesa per l'intelligenza artificiale, che spingerebbero la Borsa al ribasso. Sbagliamo anche se la Fed, la banca centrale americana, continua ad alzare i tassi fino a 2027 inoltrato, cosa che spingerebbe la Borsa verso il basso."
+    },
+    "ja": {
+     "statement": "米国株式市場（S&P500）は、2027年7月7日の終値が2026年12月24日の終値を上回ると私たちは予想しています。",
+     "why": "今週、大きく下げていたAI・半導体株に買いが戻ってきました。これは株価の押し上げ要因です。2026年12月23日には、値上がり銘柄の数が値下がり銘柄のほぼ4倍に達しました。これも株価の押し上げ要因です。また、今後約6カ月間は、企業の利益の伸びが金利上昇による重しを上回ると私たちは見ています。これも株価を押し上げる材料です。一方、AIへの巨額投資の資金をどう賄うのかという疑念が再び強まれば、株価は押し下げられ、この予想は外れることになります。また、米国の中央銀行であるFRBが2027年に入っても長く利上げを続ける場合も、株価は押し下げられ、この予想は外れます。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de Amerikaanse aandelenmarkt (de S&P 500) op 7 juli 2027 hoger sluit dan bij het slot van 24 december 2026.",
+     "why": "Deze week keerden kopers terug naar AI- en chipaandelen nadat die flink waren gedaald, en dat duwt de markt omhoog. Op 23 december sloten bijna 4 aandelen hoger tegenover elk aandeel dat lager sloot, ook een signaal dat de koersen omhoog wijst. We verwachten dat de winstgroei van bedrijven het over ongeveer 6 maanden wint van de rem van de hogere rente, wat de koersen verder omhoog stuwt. Steken de twijfels over hoe de AI-uitgaven betaald moeten worden opnieuw de kop op, dan zitten we fout; dat zou de markt omlaag duwen. Blijft de Fed, de Amerikaanse centrale bank, tot ver in 2027 de rente verhogen, dan zitten we ook fout, want dat drukt de koersen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що американський фондовий ринок (індекс S&P 500) 7 липня 2027 року закриється вище, ніж на закритті 24 грудня 2026 року.",
+     "why": "Цього тижня покупці повернулися до акцій компаній зі штучного інтелекту та виробників чипів після їхнього різкого падіння, і це підштовхує ринок угору. 23 грудня на кожну одну акцію, що подешевшала, припадало майже 4 акції, що подорожчали, а це теж сигнал на зростання. Ми очікуємо, що впродовж приблизно 6 місяців зростання прибутків компаній переважить тиск вищих відсоткових ставок, і це підтримає ціни. Ми помилимося, якщо знову з'являться сумніви щодо того, як фінансуватимуть витрати на штучний інтелект, бо це потягнуло б ринок униз. Ми також помилимося, якщо ФРС, центральний банк США, і далі підвищуватиме ставки впродовж значної частини 2027 року, адже це тиснуло б на ринок донизу."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国股市（标普500指数）在2027年7月7日的收盘价会高于2026年12月24日的收盘价。",
+     "why": "首先，AI和芯片股此前大跌，本周买家重新入场，这有助于推高美股。其次，12月23日每有一只股票收跌，就有近4只股票收涨，这同样有利于美股上涨。再次，我们预计在约6个月内，企业利润增长会盖过利率走高带来的拖累，这也会推动美股走高。不过，如果市场对AI投资的资金来源再度产生疑虑，美股会受到打压，我们的判断就会落空。另外，如果美国央行美联储在2027年仍持续加息，也会压低美股，我们的判断同样会落空。"
     }
    }
   }
@@ -862,9 +898,41 @@
   "ledger": {
    "en_hash": "1ecb748ff9eb07d0dc9bc086288d6be2c7a70a525818485d78dddc974419b5b7",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Inflation, mit der Anleger für die nächsten 5 Jahre rechnen, am 7. Januar 2027 niedriger liegt als zum Schlusskurs vom 24. Dezember 2026.",
+     "why": "Die Spritpreise fallen, und das drückt die Inflationserwartungen. Der US-Durchschnittspreis für Normalbenzin sank in einer Woche um fast 10 Cent je Gallone auf etwa 3,36 Dollar, den tiefsten Stand seit März, was die Erwartungen ebenfalls nach unten zieht. Auch Diesel ist diese Woche billiger geworden, was in dieselbe Richtung wirkt. Am 24. Dezember gab zudem der Ölpreis leicht nach, was die Erwartungen weiter drückt. Die Inflationserwartungen der Anleger folgen den Spritpreisen meist von Woche zu Woche. Wir liegen falsch, wenn der Ölpreis wegen neuer Angriffe auf Tanker in die Höhe springt, denn das würde die Erwartungen nach oben treiben."
+    },
     "en": {
      "statement": "The inflation investors expect over the next 5 years will be lower on January 7, 2027 than at the December 24, 2026 close.",
      "why": "Fuel prices are falling. The US average for regular gasoline dropped nearly 10 cents a gallon in one week to about 3.36 dollars, the lowest since March. Diesel also dropped this week, and oil slipped on December 24. Investors' view of future inflation tends to follow fuel prices from week to week, so we expect it to ease into early January. The guess fails if the measure is at or above its December 24 close on January 7, for example if oil jumps on new tanker attacks."
+    },
+    "es": {
+     "statement": "Nuestra apuesta es que la inflación que los inversores esperan para los próximos 5 años será más baja el 7 de enero de 2027 que al cierre del 24 de diciembre de 2026.",
+     "why": "Los precios de los carburantes están bajando, lo que empuja a la baja la inflación que esperan los inversores. El precio medio de la gasolina normal en Estados Unidos cayó casi 10 centavos por galón en una sola semana, hasta unos 3,36 dólares, su nivel más bajo desde marzo, y eso también presiona esas expectativas hacia abajo. El gasóleo se abarató igualmente esta semana, otro empujón a la baja. El 24 de diciembre el petróleo retrocedió, lo que va en la misma dirección. La visión de los inversores sobre la inflación futura suele seguir semana a semana a los precios de los carburantes. Nos equivocaremos si el petróleo se dispara por nuevos ataques a petroleros, porque eso haría subir la inflación esperada."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'inflation attendue par les investisseurs sur les 5 prochaines années sera plus basse le 7 janvier 2027 qu'à la clôture du 24 décembre 2026.",
+     "why": "Les prix des carburants reculent, ce qui tire vers le bas les anticipations d'inflation. Aux États-Unis, le prix moyen de l'essence ordinaire a perdu près de 10 cents par gallon en une semaine, à environ 3,36 dollars, son plus bas niveau depuis mars, ce qui pousse dans le même sens. Les prix du gazole ont eux aussi baissé cette semaine, autre facteur de baisse. Le cours du pétrole a légèrement fléchi le 24 décembre, ce qui va également dans le sens d'une baisse. D'une semaine à l'autre, l'idée que les investisseurs se font de l'inflation future a tendance à suivre les prix des carburants. En revanche, si le pétrole s'envolait à cause de nouvelles attaques contre des pétroliers, les anticipations d'inflation remonteraient et nous aurions tort."
+    },
+    "it": {
+     "statement": "Prevediamo che l'inflazione che gli investitori si aspettano per i prossimi 5 anni sia più bassa il 7 gennaio 2027 rispetto alla chiusura del 24 dicembre 2026.",
+     "why": "I prezzi dei carburanti stanno scendendo, e questo spinge al ribasso l'inflazione attesa. Negli Stati Uniti il prezzo medio della benzina normale è calato in una settimana di quasi 10 centesimi al gallone, a circa 3,36 dollari, il livello più basso da marzo: anche questo spinge l'inflazione attesa verso il basso. Questa settimana è sceso anche il prezzo del gasolio, un'altra spinta al ribasso. Il 24 dicembre il prezzo del petrolio è calato leggermente, e anche questo spinge verso il basso. Di settimana in settimana, le previsioni degli investitori sull'inflazione futura tendono a seguire i prezzi dei carburanti. Sbagliamo se il prezzo del petrolio fa un balzo per nuovi attacchi alle petroliere, cosa che spingerebbe l'inflazione attesa al rialzo."
+    },
+    "ja": {
+     "statement": "投資家が予想する今後5年間のインフレ率（期待インフレ率）は、2027年1月7日には2026年12月24日の終値より低くなっていると私たちは予想しています。",
+     "why": "燃料価格が下がっており、期待インフレ率の押し下げ要因です。米国のレギュラーガソリンの平均価格は前の週から10セント近く下がり、ガロン当たり約3.36ドルと、3月以来の安値になりました。これも押し下げ要因です。軽油の価格も今週下がっており、これも押し下げ要因です。2026年12月24日には原油価格も小幅に下落しました。これも押し下げ要因です。投資家のインフレ見通しは、週ごとの燃料価格の動きにつられやすい傾向があります。ただし、新たなタンカー攻撃で原油価格が急騰すれば、期待インフレ率は押し上げられ、この予想は外れることになります。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de inflatie die beleggers voor de komende 5 jaar verwachten op 7 januari 2027 lager staat dan bij het slot van 24 december 2026.",
+     "why": "De brandstofprijzen dalen, en dat duwt de inflatieverwachting omlaag. De gemiddelde prijs van gewone benzine in de VS zakte in een week bijna 10 dollarcent per gallon, tot ongeveer 3,36 dollar, het laagste niveau sinds maart; ook dat drukt de verwachting. Diesel werd deze week eveneens goedkoper, wat in dezelfde richting werkt. Op 24 december gaf de olieprijs licht toe, wat de inflatieverwachting verder omlaag duwt. De inflatieverwachting van beleggers volgt de brandstofprijzen doorgaans van week tot week. Schiet de olieprijs omhoog door nieuwe aanvallen op tankers, dan zitten we fout; dat zou de inflatieverwachting juist opdrijven."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що інфляція, яку інвестори закладають на наступні 5 років, 7 січня 2027 року буде нижчою, ніж на закритті 24 грудня 2026 року.",
+     "why": "Пальне дешевшає, і це тягне інфляційні очікування вниз. Середня ціна звичайного бензину в США за тиждень знизилася майже на 10 центів за галон, приблизно до 3,36 долара, тобто до найнижчого рівня з березня, що теж штовхає очікування донизу. Цього тижня подешевшало й дизельне пальне, і це діє в той самий бік. 24 грудня трохи знизилася ціна на нафту, що також тисне на очікування вниз. Погляди інвесторів на майбутню інфляцію зазвичай із тижня в тиждень ідуть слідом за цінами на пальне. Ми помилимося, якщо нафта різко подорожчає через нові напади на танкери, адже це підштовхнуло б інфляційні очікування вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，投资者对未来5年通胀的预期在2027年1月7日会低于2026年12月24日的收盘水平。",
+     "why": "首先，燃油价格正在下跌，这会拉低通胀预期。其次，全美普通汽油均价一周内下跌近10美分/加仑，降至约3.36美元，为3月以来最低，这同样会拉低通胀预期。再次，柴油价格本周也有所下跌，进一步拉低通胀预期。此外，12月24日油价小幅走低，也会让通胀预期下降。投资者对未来通胀的看法往往每周都跟着燃油价格走。不过，如果油轮再遭袭击导致油价飙升，通胀预期会被推高，我们的判断就会落空。"
     }
    }
   }
@@ -1320,6 +1388,10 @@
     "it": {
      "statement": "Ci aspettiamo che il 9 aprile 2027 il tasso d'interesse che lo Stato americano paga per prendere in prestito denaro a 2 anni sia più alto rispetto alla chiusura del 24 dicembre 2026.",
      "why": "Alcuni analisti si aspettano che la Fed alzi i tassi sia a gennaio sia a marzo, un fattore che spinge il tasso verso l'alto. I prezzi di fondo crescono al ritmo più rapido da 3 anni, un'altra spinta al rialzo. Su un trimestre, storicamente il tasso a 2 anni sale 52 volte su 100. Con la Fed che continua ad alzare i tassi, pensiamo che il tasso a 2 anni abbia più probabilità di salire di quanto indichi questa media. Sbaglieremmo se la Fed si fermasse dopo gennaio e lasciasse intendere dei tagli, cosa che farebbe scendere il tasso."
+    },
+    "ja": {
+     "statement": "米国政府が2年間お金を借りる際の金利（米2年国債利回り）は、2027年4月9日には2026年12月24日の終値より高くなっていると私たちは予想しています。",
+     "why": "一部のアナリストは、米国の中央銀行であるFRBが1月と3月の両方で利上げすると予想しています。これは金利の押し上げ要因です。コア物価はここ3年で最も速いペースで上がっており、これも押し上げ要因です。3カ月単位で見ると、米2年国債利回りが上昇するのは100回中52回です。FRBがまだ利上げを続けているため、この金利がさらに上がる可能性はこの割合よりも高いと私たちは考えています。これも押し上げ要因です。一方、FRBが1月を最後に利上げを止め、利下げをほのめかせば、金利は押し下げられ、この予想は外れることになります。"
     },
     "nl": {
      "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 2 jaar te lenen op 9 april 2027 hoger staat dan bij het slot van 24 december 2026.",

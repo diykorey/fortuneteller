@@ -2841,6 +2841,10 @@
     "uk": {
      "statement": "Ми очікуємо, що 28 травня 2027 року долар США коштуватиме менше канадських доларів, ніж на закритті 21 грудня 2026 року.",
      "why": "У п'ятницю за долар США давали близько 1,44 канадського долара, тобто майже найбільше з березня 2025 року, і з такої висоти курс, на нашу думку, знижуватиметься. Опитування Reuters серед 29 експертів передбачає, що протягом року курс становитиме 1,37 канадського долара за долар США, і це тисне на курс униз. Державні витрати підтримують зростання економіки Канади, що зміцнює канадський долар. Розрив між ставками в США та Канаді міг би відкласти цей рух, підтримати долар США й довести, що ми помилилися."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，2027年5月28日每美元可兑换的加元将少于2026年12月21日收盘时的水平。",
+     "why": "上周五，每美元约可兑换1.44加元，接近2025年3月以来的最高水平。路透社对29位专家的调查显示，他们预计一年内每美元可兑换1.37加元，低于目前约1.44的水平，这会压低美元兑加元汇率。加拿大政府支出正在支撑本国经济增长，这对加元有利，同样会压低美元兑加元汇率。不过，美国与加拿大之间的利差可能延缓美元兑加元的下跌，这一风险会推高汇率，也可能让我们的判断落空。"
     }
    }
   }
@@ -3021,9 +3025,37 @@
   "ledger": {
    "en_hash": "3d1a9fdd39368d1374ff3aa49fa11e0e41b8bcc8376e0284fb047227af00540d",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass man für einen US-Dollar am 30. Juni 2027 mehr chinesische Yuan bekommt als zum Schlusskurs am 21. Dezember 2026.",
+     "why": "Wir erwarten, dass der Yuan gegenüber dem Dollar nachgibt, sodass ein Dollar mehr Yuan kostet. Die 2 Länder entfernen sich in ihrer Politik voneinander, was ebenfalls für einen stärkeren Dollar gegenüber dem Yuan spricht. China hat seine Referenzzinsen für Kredite am Montag unverändert gelassen, was den Dollar zum Yuan stützt. Im nächsten Jahr könnte China diese Kreditzinsen senken, auch das spricht für mehr Yuan pro Dollar. Die USA erhöhen dagegen ihre Zinsen, was den Dollar zusätzlich stärkt. China hat seinen täglichen Referenzkurs für den Yuan am Montag etwas schwächer festgelegt, was in dieselbe Richtung weist. In der Vergangenheit stieg der Dollar gegenüber dem Yuan über ein Quartal in 40 von 100 Fällen und über ein Jahr in 52 von 100 Fällen; diese Bilanz spricht eher gegen einen Anstieg. Wir gehen jedoch davon aus, dass der Zinsunterschied stärker wirkt als beide bisherigen Bilanzen und den Dollar nach oben treibt. Allerdings steuert China seine Währung eng und könnte die Bewegung verhindern, was den Kurs drücken würde; bekommt man am 30. Juni 2027 weniger Yuan für einen Dollar, liegen wir falsch."
+    },
     "en": {
      "statement": "One US dollar will buy more Chinese yuan on June 30, 2027 than at the close on December 21, 2026.",
      "why": "We expect the yuan to slip as the two countries move apart. China kept its lending rates unchanged on Monday and may cut them next year, while the US is raising its own. China also set its daily guide rate slightly weaker on Monday. Over a quarter, the dollar rose against the yuan 40 in 100 times, and over a year 52 in 100. The rate gap should beat both. China steers its currency closely and could block this. Fewer yuan per dollar on June 30 would prove us wrong."
+    },
+    "es": {
+     "statement": "Creemos que el 30 de junio de 2027 un dólar estadounidense comprará más yuanes chinos que al cierre del 21 de diciembre de 2026.",
+     "why": "Esperamos que el yuan se debilite frente al dólar, lo que haría subir el cambio. China y Estados Unidos se están distanciando en sus políticas, y esa divergencia entre los 2 países también empuja el dólar al alza frente al yuan. El lunes, China mantuvo sin cambios sus tipos de interés de referencia para préstamos, algo que favorece la subida del dólar. Además, China podría recortar esos tipos el año que viene, lo que también apunta al alza. Estados Unidos, en cambio, está subiendo sus tipos, otro empujón a favor del dólar. El lunes, China fijó su tipo de referencia diario para el yuan algo más débil, lo que va en la misma dirección. En el pasado, el dólar subió frente al yuan 40 de cada 100 veces en periodos de un trimestre y 52 de cada 100 en periodos de un año, un historial que juega en contra de nuestra apuesta. Aun así, creemos que la diferencia de tipos debería pesar más que ambos registros. El riesgo es que China controla de cerca su moneda y podría frenar el movimiento, lo que empujaría el cambio a la baja: si el 30 de junio un dólar compra menos yuanes, nos habremos equivocado."
+    },
+    "fr": {
+     "statement": "Selon nous, un dollar américain permettra d'acheter plus de yuans le 30 juin 2027 qu'à la clôture du 21 décembre 2026.",
+     "why": "Nous nous attendons à ce que le yuan s'effrite face au dollar, ce qui pousse le dollar à la hausse face à la monnaie chinoise. Selon nous, les politiques des 2 pays, la Chine et les États-Unis, divergent, ce qui joue aussi en faveur du dollar. La Chine a maintenu ses taux de prêt inchangés lundi, ce qui soutient le dollar face au yuan. Elle pourrait les abaisser l'an prochain, ce qui pousserait encore le dollar à la hausse. Les États-Unis, eux, relèvent leurs taux, autre facteur de hausse du dollar face au yuan. Lundi, la Chine a fixé son taux de référence quotidien du yuan légèrement plus faible, ce qui va dans le même sens. Par le passé, le dollar a progressé face au yuan 40 fois sur 100 sur un trimestre et 52 fois sur 100 sur un an, un historique qui pèse plutôt sur le dollar face à la monnaie chinoise. Nous estimons toutefois que l'écart de taux devrait l'emporter sur ces 2 historiques et pousser le dollar à la hausse. Enfin, la Chine pilote étroitement sa monnaie et pourrait bloquer ce mouvement, ce qui tirerait le dollar vers le bas face au yuan : si un dollar achète moins de yuans le 30 juin, nous aurons eu tort."
+    },
+    "it": {
+     "statement": "Prevediamo che il 30 giugno 2027 un dollaro americano compri più yuan cinesi rispetto alla chiusura del 21 dicembre 2026.",
+     "why": "Ci aspettiamo che lo yuan si indebolisca rispetto al dollaro, il che spinge il cambio tra dollaro e yuan al rialzo. Le politiche dei 2 Paesi, Cina e Stati Uniti, si stanno allontanando, e anche questo spinge il cambio verso l'alto. Lunedì la Cina ha lasciato invariati i suoi tassi sui prestiti, un altro fattore che spinge il cambio al rialzo. L'anno prossimo la Cina potrebbe tagliare i tassi sui prestiti, spingendo il cambio verso l'alto. Gli Stati Uniti stanno alzando i loro tassi, e anche questo spinge il cambio al rialzo. Lunedì la Cina ha fissato il suo tasso di riferimento giornaliero per lo yuan leggermente più debole, spingendo il cambio verso l'alto. In passato, nell'arco di un trimestre il dollaro è salito sullo yuan 40 volte su 100, e nell'arco di un anno 52 volte su 100: un dato che spinge il cambio al ribasso. Secondo noi, però, il divario tra i tassi dovrebbe contare più di questi precedenti storici, spingendo il cambio al rialzo. Infine, la Cina controlla da vicino la propria valuta e potrebbe bloccare il movimento, spingendo il cambio al ribasso: se il 30 giugno un dollaro comprasse meno yuan, avremmo sbagliato."
+    },
+    "nl": {
+     "statement": "We verwachten dat je voor een Amerikaanse dollar op 30 juni 2027 meer Chinese yuan krijgt dan bij het slot van 21 december 2026.",
+     "why": "We verwachten dat de yuan iets terrein verliest tegenover de dollar, wat de koers van de dollar tegenover de yuan omhoog duwt. Het beleid van de 2 landen, China en de VS, groeit volgens ons uit elkaar, en ook dat duwt de koers omhoog. China liet maandag zijn rentetarieven voor leningen ongewijzigd, wat de koers eveneens omhoog duwt. Volgend jaar kan China die tarieven mogelijk verlagen, wat de dollar tegenover de yuan verder laat stijgen. De VS verhogen juist hun rente, wat de koers ook omhoog duwt. China stelde maandag zijn dagelijkse richtkoers voor de yuan iets zwakker vast, opnieuw een duw omhoog voor de koers. In het verleden steeg de dollar tegenover de yuan over een kwartaal 40 van de 100 keer en over een jaar 52 van de 100 keer; dat pleit eerder voor een lagere koers. Toch denken we dat het renteverschil zwaarder weegt dan beide historische cijfers, wat de koers omhoog duwt. China houdt zijn munt strak in de hand en kan de beweging tegenhouden; dat duwt de koers omlaag, en als je op 30 juni 2027 minder yuan per dollar krijgt, zitten we fout."
+    },
+    "uk": {
+     "statement": "Наше припущення: 30 червня 2027 року за один долар США даватимуть більше китайських юанів, ніж на закритті 21 грудня 2026 року.",
+     "why": "Ми очікуємо, що юань трохи послабиться щодо долара, і це штовхає курс долара до юаня вгору. Політика цих 2 країн, Китаю та США, дедалі більше розходиться, що теж тягне курс угору. У понеділок Китай залишив свої ставки за кредитами без змін, і це підтримує зростання курсу. Наступного року Китай може знизити ці ставки, що також штовхає курс угору. США підвищують свої ставки, і це тягне курс угору. У понеділок Китай встановив щоденний орієнтовний курс юаня трохи слабшим, що теж підштовхує курс угору. Водночас історія свідчить проти нас: за квартал долар зростав щодо юаня в 40 випадках зі 100, а за рік — у 52 випадках зі 100, і це тягне в бік падіння курсу. Втім, ми вважаємо, що розрив у ставках має переважити обидва ці історичні показники, і це штовхає курс угору. Ризик у тому, що Китай пильно керує своєю валютою і може не допустити такого руху, а це тягне курс донизу; якщо 30 червня 2027 року за долар даватимуть менше юанів, ми помилимося."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，2027年6月30日每美元可兑换的人民币将多于2026年12月21日收盘时的水平。",
+     "why": "我们预计人民币兑美元将走弱，这会推高美元兑人民币汇率。我们认为中美2国的政策走向正在分化，这同样推高美元兑人民币。中国本周一维持贷款利率不变，这推高美元兑人民币。中国明年可能下调贷款利率，这也会推高美元兑人民币。美国正在加息，同样推高美元兑人民币。中国本周一将人民币中间价小幅调弱，也推高美元兑人民币。从历史看，在一个季度内，美元兑人民币每100次中有40次上涨，一年内每100次中有52次上涨，这一记录对美元兑人民币上涨不利。但我们认为，利差因素的作用应会超过这2项历史记录，从而推高美元兑人民币。风险在于，中国对汇率管控严格，可能阻止这一走势，压低美元兑人民币；如果2027年6月30日每美元可兑换的人民币更少，就说明我们判断错了。"
     }
    }
   }
@@ -3630,9 +3662,41 @@
   "ledger": {
    "en_hash": "8906385ec8940f073e73db9ab19b9390edcda94ce40e42ce7d801ae6e33971a1",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Angstindex der Börse (VIX) am 17. Februar 2027 höher steht als bei seinem Schlusskurs am 21. Dezember 2026.",
+     "why": "Der VIX ist in der vergangenen Woche deutlich gefallen, auf etwa 17,4 Punkte am Freitag. Laut dem Bericht bleiben am Markt aber große Sorgen, was den Angstindex nach oben treiben dürfte. Der Iran greift Öltanker an, auch das spricht für einen höheren VIX. Die US-Notenbank könnte die Zinsen im Januar erneut anheben, was den Index ebenfalls steigen lassen würde. Wir erwarten, dass bis Mitte Februar wieder etwas Nervosität zurückkehrt, was den VIX nach oben drücken dürfte. Die Aktienkurse müssen dabei allerdings nicht stark fallen, selbst wenn die Nervosität zurückkehrt."
+    },
     "en": {
      "statement": "The stock market's fear gauge (VIX) will be higher on February 17, 2027 than at its December 21, 2026 close.",
      "why": "The gauge fell sharply last week, to about 17.4 points on Friday, although big worries remain. Iran is attacking oil tankers, and another US rate increase may come in January. We expect some nervousness to return by mid-February, even if shares do not fall much. We are wrong if the gauge closes on February 17 at or below its December 21 close."
+    },
+    "es": {
+     "statement": "Creemos que el índice del miedo de la bolsa estadounidense (VIX) cerrará el 17 de febrero de 2027 más alto que en su cierre del 21 de diciembre de 2026.",
+     "why": "El VIX cayó con fuerza la semana pasada, hasta unos 17,4 puntos el viernes. Aun así, en el mercado siguen pesando grandes preocupaciones, lo que apunta a un VIX más alto. Irán está atacando petroleros, algo que también empuja el índice al alza. Además, la Reserva Federal podría volver a subir los tipos de interés en enero, otro factor que lo haría subir. Esperamos que cierto nerviosismo vuelva a mediados de febrero, lo que elevaría el VIX. Eso sí, puede que las acciones no caigan mucho aunque regrese ese nerviosismo."
+    },
+    "fr": {
+     "statement": "Selon nous, l'indice de la peur de Wall Street (VIX) terminera le 17 février 2027 plus haut qu'à sa clôture du 21 décembre 2026.",
+     "why": "Le VIX a fortement reculé la semaine dernière, à environ 17,4 points vendredi. Pourtant, de grosses inquiétudes subsistent sur les marchés, ce qui pousse l'indice de la peur à la hausse. L'Iran attaque des pétroliers, ce qui pousse lui aussi le VIX vers le haut. La banque centrale américaine pourrait de nouveau relever ses taux en janvier, autre facteur de hausse pour l'indice. Nous nous attendons à un retour d'une certaine nervosité d'ici la mi-février, ce qui ferait monter le VIX. Enfin, selon nous, les actions pourraient ne pas beaucoup baisser, même avec ce regain de nervosité."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, l'indice della paura di Wall Street (VIX) il 17 febbraio 2027 sarà più alto rispetto alla chiusura del 21 dicembre 2026.",
+     "why": "La settimana scorsa il VIX è sceso bruscamente, fino a circa 17,4 punti venerdì. Sul mercato restano però grandi timori, e questo spinge l'indice al rialzo. L'Iran sta attaccando le petroliere, un altro fattore che spinge il VIX verso l'alto. La banca centrale americana potrebbe alzare di nuovo i tassi a gennaio, il che spingerebbe l'indice al rialzo. Ci aspettiamo che un po' di nervosismo torni entro metà febbraio, facendo salire il VIX. Secondo noi, però, le azioni potrebbero non scendere molto anche se il nervosismo dovesse tornare."
+    },
+    "ja": {
+     "statement": "株式市場の「恐怖指数」と呼ばれるVIX指数は、2027年2月17日には2026年12月21日の終値よりも高くなっていると私たちは予想しています。",
+     "why": "VIX指数は先週大きく下がり、金曜日には17.4ポイント前後となりました。それでも市場には大きな不安が残っており、これは指数を押し上げる材料です。イランが石油タンカーへの攻撃を続けていることも、指数の上昇要因となります。米国の中央銀行（FRB）が1月に再び利上げする可能性があり、これも指数を押し上げる方向に働きます。私たちは、2月中旬までにはある程度の不安が市場に戻ってくるとみており、これも指数の上昇につながります。ただし、不安が戻っても株価はそれほど下がらないかもしれないと私たちは考えています。"
+    },
+    "nl": {
+     "statement": "We verwachten dat de angstmeter van de Amerikaanse aandelenmarkt, de VIX, op 17 februari 2027 hoger staat dan bij het slot van 21 december 2026.",
+     "why": "De VIX zakte vorige week flink, tot ongeveer 17,4 punten op vrijdag. Toch blijven er volgens de tekst grote zorgen in de markt, en dat duwt de VIX omhoog. Iran valt olietankers aan, wat de angst ook doet toenemen. De Amerikaanse centrale bank kan in januari de rente opnieuw verhogen, wat de VIX eveneens omhoog duwt. We verwachten dat er tegen half februari weer wat onrust terugkeert, wat de VIX laat stijgen. Wel denken we dat aandelen niet veel hoeven te dalen, ook als die onrust terugkomt."
+    },
+    "uk": {
+     "statement": "Наше припущення: індекс страху фондового ринку США (VIX) 17 лютого 2027 року буде вищим, ніж на закритті 21 грудня 2026 року.",
+     "why": "Минулого тижня VIX різко впав і в п'ятницю опустився приблизно до 17,4 пункту. Проте на ринку й далі лишаються великі тривоги, і це штовхає індекс страху вгору. Іран атакує нафтові танкери, що теж підштовхує VIX угору. Федеральна резервна система США в січні може знову підвищити ставку, а це також тягне індекс угору. Ми очікуємо, що до середини лютого певна нервовість повернеться на ринок, і це штовхатиме VIX угору. Водночас, на нашу думку, акції можуть і не надто впасти, навіть коли нервовість повернеться."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美股“恐慌指数”VIX在2027年2月17日的水平将高于2026年12月21日的收盘水平。",
+     "why": "VIX上周大幅回落，周五降至约17.4点。不过，市场上仍存在较大担忧，这会推高恐慌指数。伊朗正在袭击油轮，同样会推高恐慌指数。美联储下个月可能再次加息，这也会推高恐慌指数。我们预计到明年2月中旬，市场的紧张情绪会有所回归，进一步推高恐慌指数。我们也认为，即便紧张情绪回归，股价未必会大幅下跌。"
     }
    }
   }
