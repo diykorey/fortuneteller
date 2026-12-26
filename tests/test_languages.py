@@ -1103,8 +1103,9 @@ def test_a_small_number_word_left_out_twice_passes_and_digits_do_not(
     def run(prompt: str) -> str:
         if prompt.startswith("Below are texts"):
             calls.append("points")
-            return json.dumps({"0": POINTS["BTC"][:1], "1": POINTS["ITB"], "2": POINTS["ITB"]})
-        return _stub(prompt, calls)
+            unsaid = [POINTS["BTC"][0], {"note": "rate moves this year", "way": "up"}]
+            return json.dumps({"0": unsaid, "1": POINTS["ITB"], "2": POINTS["ITB"]})
+        return _stub(prompt, calls).replace(", 2 \\u00d7", "")
 
     # when the day's languages are run
     done = cli.languages_day(rows, [FRONT_ROW], "2026-12-10", run=run)

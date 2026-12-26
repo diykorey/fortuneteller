@@ -1344,20 +1344,23 @@ says, even where it had an old translation.
 
 ### A small number spelled as a word (2026-12-26)
 
-**In plain words:** 24 of the 36 past guesses that lacked a language now have all nine. The check
-that held most of them no longer stops at a word like "two" in "two things could prove us wrong".
-Twelve texts still lack a language, for other reasons, and show there in English, marked.
+**In plain words:** 24 of the 36 texts (of 35 past guesses) that lacked a language now have all nine.
+Nine of them passed because the check no longer stops at a word like "two" in "two things could prove
+us wrong", three with a fraction in words, now read right; the other 12 passed on being written again. Twelve texts still
+lack a language, for other reasons; a card that shows one shows it there in English, marked.
 
-[The evidence](languages-words.txt) holds the 36, the 15 runs' output, the 12 left and the comparison.
+[The evidence](languages-words.txt) holds the 36, the 15 runs' output, the 12 left and the comparison,
+with the three short scripts that print the table's counts.
 
 | Bar | Result | Verdict |
 | --- | --- | --- |
 | (1) At least 12 of the 36 whole | **24** | met |
-| (2) No text already shown lost or changed | 0 lost, 0 changed, 173 added | met, with three texts put back by hand |
-| (3) No word let pass counts something a reader would miss | 9 English texts passed with a word on no note, read by hand: "two things" twice, "three things", "the two countries" twice, "two worries", "two facts", "six months", "two weeks"; none does | met |
+| (2) No text already shown lost or changed | the runs: **3 lost**, 0 changed, 173 added; none lost once the three were put back by hand | **missed** by the runs; what is published loses nothing |
+| (3) No word let pass counts something a reader would miss | 9 English texts passed with a word on no note, each read by hand beside its notes (both in the evidence): "two things" twice, "three things", "the two countries" twice, "two worries", "two facts", "six months", "two weeks"; none does | met |
 
-- **Against the expected outcome,** 15 to 20 whole: more, 24. Nine passed by the new rule; the other 15 by the reading of halves
-  or because the model's second reading of them differed, which a run a day later may do either way.
+- **Against the expected outcome,** 15 to 20 whole: more, 24. Nine passed by the new rule and three hold
+  a fraction in words; the notes of the other 12 leave out no number, so they passed because the model
+  answered otherwise this time, which another run may do either way.
 - **The three put back:** a rerun drops a front page text whose row has left `front.csv` (DAX of
   2026-12-06, DXY of 2026-12-10, BRN of 2026-12-20). They were taken from `main` as they were. The
   fault stands: a rerun by hand must be compared with `main` before it is merged.
