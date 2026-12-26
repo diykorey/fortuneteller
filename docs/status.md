@@ -413,8 +413,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   try ([why](decisions.md#2026-12-23-the-runners-evenings-go-on-after-a-second-miss-by-the-owner)).
   12-23 is a miss too, the guesses published by hand
   ([why](decisions.md#2026-12-25-the-evening-of-2026-12-23-is-a-miss-and-the-runners-evenings-go-on-by-the-owner));
-  12-24 passes. Next: the evening of 12-25, two of three passed, and the morning of 12-31. No evening
-  yet has had a direction for the runner to grade.
+  12-24 and 12-25 pass, so the evening's bar is met and the laptop is not needed for the weekday
+  evening's grades and page
+  ([why](decisions.md#2026-12-26-the-laptop-is-not-needed-for-the-weekday-evenings-grades-and-page)).
+  No evening the runner has led has had a direction to grade. Next: the morning of 12-31.
 - **Step 18, part 2, step 3: the first triggers graded** ([the spec](steps/trigger-file.md)). The
   first trigger, CPI of 2026-11-10, is void: merged after every reaction close, and its kind read
   from the headline instead of the core print. The next, claims of 2026-11-19, is logged (114

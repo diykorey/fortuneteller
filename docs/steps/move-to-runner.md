@@ -151,7 +151,7 @@ Written 2026-12-15.
 | 2 | The morning's two days | The morning bar, per day, in Results |
 | 3 | The page in shadow: built 2026-12-15, passed 2026-12-16 | The page bar, per evening, in Results |
 | 4 | The evening moves: built 2026-12-16, merged after the page's two evenings | Tests as in step 1: graded and merged on passing checks; left open on failing ones; only loaded with a `calls-` pull request open; a check of an older commit not counted; the laptop's fallback running and standing down |
-| 5 | The evening's three days | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
+| 5 | The evening's three days: passed 2026-12-25 | The evening bar, per day, in Results; a decisions entry retires 2026-11-10's "keep the laptop open" for these two jobs |
 
 ## How you know it is right
 
@@ -249,6 +249,7 @@ and 26; two failed. A run that fails and is run again would miss the bar: one of
 | 2026-12-22 | yes: `scoreboard-2026-12-22` (#767), no calls to score, merged 19:18; site built by 19:18; page dated 2026-12-22 (commands below) | did nothing; it found no line of the grades that differs | #765, **not published by the laptop's evening**; merged by hand 18:22 | **miss** |
 | 2026-12-23 | yes: `score-2026-12-23` (#776), 21 rows, none with a direction, merged 19:07; site built by 19:08; page dated 2026-12-23 (commands below) | did nothing; it found no line of the grades that differs | #774, **not published by the laptop's evening**; merged by hand 17:14 | **miss** |
 | 2026-12-24 | yes: `scoreboard-2026-12-24` (#6), no calls to score, merged 19:13; site built by 19:14; page dated 2026-12-24 (commands below) | did nothing; it found no line of the grades that differs | #3, merged 18:08 | **pass** (2 of 3) |
+| 2026-12-25 | yes: `scoreboard-2026-12-25` (#14), no calls to score, merged 19:11; site built by 19:17; page dated 2026-12-25 (commands below) | did nothing; it found no line of the grades that differs | #11, merged 18:18 | **pass** (3 of 3) |
 
 The run is 50183592883 (`gh run view 50183592883`): started 18:30, it stopped in `load-surprises`
 when Nasdaq's calendar did not answer for 2026-12-16 and 2026-12-17 after its 30 s and 90 s retries
@@ -387,3 +388,30 @@ the old repository (`gh run view 51585323903 -R diykorey/fortuneteller-old`, ask
 **In plain words:** every part of the bar holds, so the evening passes, the second of three; the
 third is taken from the next weekday evening, 2026-12-25. Nothing was waiting for a grade, so the
 runner's grading of a direction is still not tested by any evening it has led.
+
+*Added 2026-12-26, the evening of 2026-12-25,* a Friday with US markets closed for Christmas: the bar
+asks for weekdays, so it counts. The runner's run 51864478243 started 18:30 New York and ended 19:11
+(`gh run view 51864478243`), with no Nasdaq retry in its log (`gh run view 51864478243 --log | grep -c
+'retrying Nasdaq'` prints 0). It had no calls to score (*with nothing to score*, `gh pr view 14`) and
+opened `scoreboard-2026-12-25` (`gh pr view 14 --json mergedAt`: 00:11:48 UTC, 19:11 New York). The
+site builds (`gh api repos/diykorey/fortuneteller/pages/builds`) hold two of its merge commit 703da89:
+one created at 00:11:49 UTC that *errored*, as on the evenings before, and one created at 00:11:50 and
+*built* by 00:17:29, 19:17 New York. The page's `written` is 2026-12-25 (`git show
+703da89:docs/scoreboard/data.json`).
+
+The laptop was awake. It published the front pull request (`gh pr view 11 --json mergedAt`: 23:18:39
+UTC, 18:18 New York), and its log says *front-2026-12-25 published*, *the runner merged
+scoreboard-2026-12-25* and *the runner's grades are the laptop's* (`data/logs/score-2026-12-25.log`,
+kept on the laptop).
+
+**In plain words:** every part of the bar holds, so the evening passes, the third of three, and **the
+evening's bar is met**, after three misses (2026-12-17, 12-22 and 12-23) and one evening not counted
+(12-18). The expected outcome, the runner's pull request merged by 19:30, held on all three evenings
+that pass. What they do not show: on none of them, nor on any other evening the runner has led, was
+there a call with a direction to grade, so that part rests on one day of the shadow run, the jobs
+report of 2026-12-04 with five such calls (`grep '2026-12-04,.*,call,' data/calls.csv`), and on the
+laptop's comparison, which goes on every evening it is awake. The laptop is no longer needed for the
+weekday evening's grades and page
+([the decision](../decisions.md#2026-12-26-the-laptop-is-not-needed-for-the-weekday-evenings-grades-and-page));
+it still is for the guesses, the front page, the weekends and, until the morning's second day,
+2026-12-31, the morning call.
