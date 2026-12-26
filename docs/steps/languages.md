@@ -1342,3 +1342,29 @@ translations until they are judged, under an amendment of their own.
 nine pages with them. A guess held in a language shows there in English, marked, as the amendment
 says, even where it had an old translation.
 
+### A small number spelled as a word (2026-12-26)
+
+**In plain words:** 24 of the 36 past guesses that lacked a language now have all nine. The check
+that held most of them no longer stops at a word like "two" in "two things could prove us wrong".
+Twelve texts still lack a language, for other reasons, and show there in English, marked.
+
+[The evidence](languages-words.txt) holds the 36, the 15 runs' output, the 12 left and the comparison.
+
+| Bar | Result | Verdict |
+| --- | --- | --- |
+| (1) At least 12 of the 36 whole | **24** | met |
+| (2) No text already shown lost or changed | 0 lost, 0 changed, 173 added | met, with three texts put back by hand |
+| (3) No word let pass counts something a reader would miss | 9 English texts passed with a word on no note, read by hand: "two things" twice, "three things", "the two countries" twice, "two worries", "two facts", "six months", "two weeks"; none does | met |
+
+- **Against the expected outcome,** 15 to 20 whole: more, 24. Nine passed by the new rule; the other 15 by the reading of halves
+  or because the model's second reading of them differed, which a run a day later may do either way.
+- **The three put back:** a rerun drops a front page text whose row has left `front.csv` (DAX of
+  2026-12-06, DXY of 2026-12-10, BRN of 2026-12-20). They were taken from `main` as they were. The
+  fault stands: a rerun by hand must be compared with `main` before it is merged.
+- **The 12 left:** two of 2026-11-22 (COMP, GC / XAU) have no reasoning in English, so there is
+  nothing to write; COIN of that day is not in the reader's list of markets; UGA to 2027-11-19 names "218.8 million barrels, above
+  214.4", the second without its million; SPY / ES to 2027-03-12 and to 2027-10-15 are read two ways; ETH to 2027-04-30 is
+  read as saying something its notes do not. UGA to 2026-12-31, USDCAD's front page text, GBPUSD, and ETH to
+  2027-09-15 lack one to three languages; DXY's front page text, no longer in `front.csv`, lacks three.
+- **What weakens it:** the rule was written after reading the texts it held, so bar 1 is partly
+  tuned to them. No native speaker read the texts, and the reader is the same model as the writers.

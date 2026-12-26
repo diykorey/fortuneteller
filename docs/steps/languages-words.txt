@@ -1,0 +1,123 @@
+Step 96, the amendment of 2026-12-26: what the commands printed. Nothing changed.
+
+## The 36 texts short of a language on main before the run, day, card, guess, languages held
+2026-11-22 ledger COIN|down|2026-12-31|news en only
+2026-11-22 ledger COMP|down|2026-11-27|news en only
+2026-11-22 ledger GC / XAU|down|2026-12-21|news en only
+2026-11-26 ledger VIX|down|2027-01-08|grounded en only
+2026-11-30 ledger EURUSD|down|2026-12-31|grounded en only
+2026-12-01 ledger COMP|up|2027-04-30|news en only
+2026-12-01 ledger USDCNY|down|2027-06-30|news en only
+2026-12-01 ledger USDJPY|down|2027-06-30|news en only
+2026-12-06 ledger UGA|down|2027-11-19|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-09 ledger UGA|down|2026-12-31|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-10 front DXY|up|2026-12-18|news ['en', 'es', 'fr', 'ja', 'uk', 'zh-Hans']
+2026-12-10 ledger SPY / ES|up|2027-01-22|news en only
+2026-12-13 ledger SPY / ES|up|2027-03-12|news en only
+2026-12-14 ledger CORN|down|2027-02-12|news en only
+2026-12-15 ledger COMP|up|2027-11-15|news en only
+2026-12-15 ledger ETH|down|2027-04-30|grounded en only
+2026-12-15 ledger SMI|up|2027-09-30|news en only
+2026-12-15 ledger SPY / ES|up|2027-10-15|news en only
+2026-12-15 ledger UKX|down|2027-02-12|grounded en only
+2026-12-15 front USDCAD|down|2027-04-30|news en only
+2026-12-15 ledger USDCAD|down|2027-04-30|news en only
+2026-12-15 ledger XLU|up|2027-09-30|news en only
+2026-12-17 ledger ITB|down|2027-01-22|grounded en only
+2026-12-17 ledger SPY / ES|up|2027-06-15|news en only
+2026-12-17 ledger T5YIE|down|2027-03-12|grounded en only
+2026-12-20 ledger ETH|down|2027-06-30|grounded ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'uk']
+2026-12-20 ledger GBPUSD|down|2027-02-26|grounded ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-21 ledger CORN|down|2027-06-15|grounded en only
+2026-12-21 ledger T5YIE|down|2027-09-15|grounded en only
+2026-12-21 ledger USDCNY|up|2027-06-30|grounded ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-21 ledger USDJPY|down|2027-06-11|grounded ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'uk']
+2026-12-23 ledger BRN|down|2027-01-08|news en only
+2026-12-23 ledger GC / XAU|down|2027-03-05|news en only
+2026-12-23 ledger UGA|down|2027-01-08|news en only
+2026-12-25 ledger BTC|down|2027-08-31|grounded ['en', 'es', 'fr', 'it', 'ja', 'nl', 'uk', 'zh-Hans']
+2026-12-25 ledger ETH|down|2027-09-15|grounded ['de', 'en', 'fr', 'ja']
+36
+
+## The runs: uv run fortuneteller languages --day D --save OUT
+held: COMP 2026-11-27 all missing; direction None not 'down'; from None not '2026-11-20'; last None not '2026-11-27'; label None not 'our guess'
+held: GC / XAU 2026-12-21 all missing; direction None not 'down'; from None not '2026-11-20'; last None not '2026-12-21'; label None not 'our guess'
+held: COIN 2026-12-31 all market None not 'COIN'
+languages: 2026-11-22, 12 guesses, 4 calls, 0.9 minutes, 3 held
+languages: 2026-11-26, 17 guesses, 22 calls, 1.7 minutes, 0 held
+languages: 2026-11-30, 21 guesses, 20 calls, 1.1 minutes, 0 held
+languages: 2026-12-01, 26 guesses, 20 calls, 2.2 minutes, 0 held
+held: UGA 2027-11-19 all numbers: [214.4] not on the sheet, [1.0, 214400000.0] missing
+languages: 2026-12-06, 9 guesses, 4 calls, 0.6 minutes, 1 held
+held: UGA 2026-12-31 zh-Hans numbers: [] not on the sheet, [11.0, 12.0] missing
+held: UGA 2026-12-31 ja numbers: [] not on the sheet, [11.0, 12.0] missing
+languages: 2026-12-09, 8 guesses, 28 calls, 1.1 minutes, 1 held
+languages: 2026-12-10, 12 guesses, 20 calls, 1.1 minutes, 0 held
+held: SPY / ES 2027-03-12 all hedge 'low' not 'medium'; points ['up', 'down', 'up', 'up', 'down', 'down', 'up', 'up', 'up', 'up'] not ['up', 'down', 'up', 'none', 'down', 'down', 'up', 'none', 'down', 'down']; effects ['up', 'down', 'down', 'down', 'up', 'up', 'up', 'down', 'down', 'up'] not ['up', 'down', 'down', 'down', 'up', 'up', 'up', 'none', 'down', 'down']
+languages: 2026-12-13, 68 guesses, 4 calls, 0.7 minutes, 1 held
+languages: 2026-12-14, 67 guesses, 18 calls, 0.7 minutes, 0 held
+held: SPY / ES 2027-10-15 all effects ['up', 'down', 'up', 'up', 'down'] not ['up', 'up', 'up', 'up', 'down']
+held: ETH 2027-04-30 all extra
+held: USDCAD 2027-04-30 zh-Hans number words ['两']
+languages: 2026-12-15, 88 guesses, 26 calls, 3.1 minutes, 3 held
+languages: 2026-12-17, 82 guesses, 24 calls, 2.4 minutes, 0 held
+held: ETH 2027-06-30 de extra
+held: GBPUSD 2027-02-26 de extra
+held: GBPUSD 2027-02-26 es extra
+held: GBPUSD 2027-02-26 nl extra
+held: ETH 2027-06-30 ja numbers: [1.0] not on the sheet, [] missing
+held: GBPUSD 2027-02-26 ja extra
+languages: 2026-12-20, 22 guesses, 30 calls, 1.9 minutes, 2 held
+languages: 2026-12-21, 90 guesses, 24 calls, 3.1 minutes, 0 held
+languages: 2026-12-23, 27 guesses, 20 calls, 15.3 minutes, 0 held
+held: ETH 2027-09-15 fr extra
+held: ETH 2027-09-15 es extra
+held: ETH 2027-09-15 nl extra
+held: ETH 2027-09-15 zh-Hans number words ['二']; extra
+held: ETH 2027-09-15 ja numbers: [1.0, 2.0] not on the sheet, [] missing; number words ['四']; extra
+languages: 2026-12-25, 17 guesses, 34 calls, 1.9 minutes, 1 held
+
+## The texts still short after them
+2026-11-22 ledger COIN|down|2026-12-31|news en only
+2026-11-22 ledger COMP|down|2026-11-27|news en only
+2026-11-22 ledger GC / XAU|down|2026-12-21|news en only
+2026-12-06 ledger UGA|down|2027-11-19|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-09 ledger UGA|down|2026-12-31|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-10 front DXY|up|2026-12-18|news ['en', 'es', 'fr', 'ja', 'uk', 'zh-Hans']
+2026-12-13 ledger SPY / ES|up|2027-03-12|news en only
+2026-12-15 ledger ETH|down|2027-04-30|grounded en only
+2026-12-15 ledger SPY / ES|up|2027-10-15|news en only
+2026-12-15 front USDCAD|down|2027-04-30|news ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'uk']
+2026-12-20 ledger GBPUSD|down|2027-02-26|grounded ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-25 ledger ETH|down|2027-09-15|grounded ['de', 'en', 'fr', 'it', 'ja', 'uk']
+12
+
+## The new files against main's, text by text, and each English that passed with a word on no note
+lost 0 changed 0 added 173 whole 24
+
+PASS 2026-11-26 VIX|down|2027-01-08|grounded [2.0]
+    nd on November 25 stocks recovered from a 1,000-point fall in the Dow to finish positive. Two things are already expected: the Fed (the US central bank) raising rates on December 9 an
+
+PASS 2026-11-30 EURUSD|down|2026-12-31|grounded [3.0]
+    e euro has risen against the dollar 50 times in 100, so this is a coin flip without news. Three things in today's news tip it. The US central bank (the Fed) is about 96 to 99 in 100 lik
+
+PASS 2026-12-01 COMP|up|2027-04-30|news [2.0]
+    ding on AI is still growing. We expect that to pull tech stocks back up over five months. Two things could prove us wrong: the Fed's rate rises push loan costs high enough to hurt tec
+
+PASS 2026-12-01 USDJPY|down|2027-06-30|news [2.0]
+    d the Fed is likely to stop raising rates during 2027. A smaller interest gap between the two countries should strengthen the yen by mid-2027. The guess fails if the dollar buys 160 y
+
+PASS 2026-12-10 SPY / ES|up|2027-01-22|news [2.0]
+     it closed near 7,139 points after a sharp drop. Today the S&P 500 fell about 1.6 in 100. Two worries drove it: a data-center builder stopped construction because it ran short of mone
+
+PASS 2026-12-17 SPY / ES|up|2027-06-15|news [6.0]
+    se higher on June 15, 2027 than on December 17, 2026. We expect US shares to be higher in six months. Thursday's rally showed investors still pay up for companies building artificial
+
+PASS 2026-12-17 T5YIE|down|2027-03-12|grounded [2.0]
+    nterest rates to slow prices further. This measure fell in 47 in 100 past quarters. Those two facts should beat that. It tends to follow oil, so a lasting jump in oil from the Gulf at
+
+PASS 2026-12-21 USDCNY|up|2027-06-30|grounded [2.0]
+    n June 30, 2027 than at the close on December 21, 2026. We expect the yuan to slip as the two countries move apart. China kept its lending rates unchanged on Monday and may cut them n
+
+PASS 2026-12-23 UGA|down|2027-01-08|news [2.0]
+    y is also a time of weak driving demand. We expect the fund to slip further over the next two weeks. We would be wrong if crude rebounds on fresh Middle East trouble or a US refinery
