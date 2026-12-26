@@ -390,9 +390,41 @@
   "ledger": {
    "en_hash": "4f0d4602380f4720411f4caf40fc874aaee2c2507b4e25f64aaf2fc73397f80d",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass US-Technologieaktien (Nasdaq Composite) am 15. November 2027 höher schließen als am 15. Dezember 2026.",
+     "why": "Wir rechnen damit, dass Technologieaktien in 11 Monaten höher stehen, weil sich die Nachfrage nach künstlicher Intelligenz weiterhin in echten Umsätzen niederschlägt; das spricht für steigende Kurse. Oracle meldete einen Umsatz von 22,1 Milliarden Dollar, das sind 38 Dollar mehr je 100 Dollar Umsatz im Vorjahr; auch das stützt die Kurse. Die Oracle-Aktie sprang nach oben, obwohl der Gesamtmarkt nachgab, ein weiteres Signal für steigende Kurse. Höhere Zinsen sind ein Hauptrisiko: Sie würden die Kurse drücken, und wir lägen falsch. Ebenso könnten Zweifel an den Ausgaben für künstliche Intelligenz die Kurse belasten und unsere Einschätzung widerlegen."
+    },
     "en": {
      "statement": "US tech stocks (Nasdaq Composite) will close higher on November 15, 2027 than on December 15, 2026.",
      "why": "We expect tech shares to be higher in eleven months because demand for artificial intelligence is still showing up in real sales. Oracle reported sales of 22.1 billion dollars, up 38 in 100 from a year earlier, and its shares jumped even as the wider market fell. Higher interest rates and doubts about spending on artificial intelligence are the main risks. A Nasdaq close on November 15, 2027 at or below the December 15, 2026 close proves us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que el Nasdaq Composite, el índice de las tecnológicas estadounidenses, cerrará más alto el 15 de noviembre de 2027 que el 15 de diciembre de 2026.",
+     "why": "Prevemos que las acciones tecnológicas estén más altas dentro de 11 meses, porque la demanda de inteligencia artificial sigue reflejándose en ventas reales, y eso empuja el índice al alza. Oracle declaró unas ventas de 22.100 millones de dólares, 38 dólares más por cada 100 que un año antes, un dato que también empuja al alza. Las acciones de Oracle se dispararon aunque el conjunto del mercado cayó, otra señal que tira hacia arriba. Unos tipos de interés más altos son uno de los principales riesgos que nos harían equivocarnos, porque empujarían el índice a la baja. Las dudas sobre el gasto en inteligencia artificial son el otro gran riesgo que nos daría por equivocados, y también lo empujarían a la baja."
+    },
+    "fr": {
+     "statement": "Selon nos prévisions, les valeurs technologiques américaines (indice Nasdaq Composite) termineront le 15 novembre 2027 plus haut qu'à leur clôture du 15 décembre 2026.",
+     "why": "Nous prévoyons une hausse des valeurs technologiques d'ici 11 mois, car la demande liée à l'intelligence artificielle se traduit toujours par de vraies ventes, ce qui pousse l'indice vers le haut. Oracle a annoncé un chiffre d'affaires de 22,1 milliards de dollars, en hausse de 38 sur 100 par rapport à l'an dernier, un signe favorable pour le secteur. L'action Oracle a bondi alors même que l'ensemble du marché reculait, ce qui plaide aussi pour la hausse. Parmi les principaux risques, une hausse des taux d'intérêt pèserait sur ces valeurs et nous donnerait tort. Autre risque majeur, les doutes sur les dépenses consacrées à l'intelligence artificielle tireraient l'indice vers le bas et nous donneraient tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 15 novembre 2027 i titoli tecnologici americani (indice Nasdaq Composite) chiuderanno più in alto rispetto alla chiusura del 15 dicembre 2026.",
+     "why": "Ci aspettiamo che fra 11 mesi i titoli tecnologici siano più in alto, perché la domanda di intelligenza artificiale continua a tradursi in vendite reali: un elemento che spinge il Nasdaq al rialzo. Oracle ha registrato ricavi per 22,1 miliardi di dollari, 38 su 100 in più rispetto a un anno prima, un dato che sostiene i titoli tecnologici. Le azioni Oracle sono balzate in avanti anche mentre il resto del mercato scendeva, un altro segnale che spinge verso l'alto. Un aumento dei tassi d'interesse è uno dei rischi principali che ci darebbero torto, perché spingerebbe il Nasdaq verso il basso. Anche i dubbi sulla spesa per l'intelligenza artificiale sono uno dei rischi principali che ci darebbero torto, perché farebbero scendere il Nasdaq."
+    },
+    "ja": {
+     "statement": "米国のハイテク株（ナスダック総合指数）は、2027年11月15日の終値が2026年12月15日の終値を上回ると私たちは予想しています。",
+     "why": "人工知能（AI）への需要が今も実際の売上に表れていることから、私たちはハイテク株が11か月後には今より上がっていると見ており、これは株価の押し上げ材料です。オラクルの売上高は221億ドルで、前年から38%増、つまり前年の100に対して38の割合で伸びており、これも上昇を後押しします。さらに、相場全体が下がるなかでもオラクル株は急伸しており、これも押し上げ材料です。一方、金利の上昇は株価を押し下げる要因で、この予想が外れる主なリスクです。AIへの投資に対する疑念も株価を押し下げる要因で、予想が外れる主なリスクになります。"
+    },
+    "nl": {
+     "statement": "Onze verwachting is dat Amerikaanse techaandelen (de Nasdaq Composite) op 15 november 2027 hoger sluiten dan op 15 december 2026.",
+     "why": "We verwachten dat techaandelen over 11 maanden hoger staan, omdat de vraag naar kunstmatige intelligentie nog altijd terug te zien is in echte omzet; dat stuwt de koersen op. Oracle boekte een omzet van 22,1 miljard dollar, 38 op de 100 meer dan een jaar eerder, en ook dat duwt de markt omhoog. De aandelen Oracle schoten omhoog terwijl de bredere markt juist daalde, nog een duw omhoog. Een hogere rente is een belangrijk risico: die drukt de koersen en dan zitten we ernaast. Twijfels over de uitgaven aan kunstmatige intelligentie zijn ook een belangrijk risico: die drukken de koersen en dan zitten we er eveneens naast."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 15 листопада 2027 року акції американських технологічних компаній (індекс Nasdaq Composite) закриються вище, ніж на закритті 15 грудня 2026 року.",
+     "why": "Ми вважаємо, що через 11 місяців акції технологічних компаній будуть дорожчими, бо попит на штучний інтелект і далі видно в реальних продажах, а це штовхає ринок угору. Oracle повідомила про виторг 22,1 мільярда доларів: на кожні 100 доларів торішнього виторгу компанія тепер заробляє на 38 доларів більше, і це теж аргумент на користь зростання. Акції Oracle злетіли, хоча ширший ринок тоді падав, що також підтримує ринок. Водночас вищі процентні ставки є головним ризиком, через який ми можемо помилитися: вони тягнули б акції вниз. Ще один головний ризик полягає в сумнівах щодо витрат на штучний інтелект: вони теж тиснули б на ринок униз і довели б, що ми помилилися."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国科技股（纳斯达克综合指数）在2027年11月15日的收盘价将高于2026年12月15日的收盘价。",
+     "why": "我们预计11个月后科技股会涨得更高，因为人工智能的需求仍在实实在在地变成销售收入，这会推高科技股。甲骨文公布的销售额为221亿美元，相当于一年前每100美元的销售额如今多出了38美元，这对科技股是利好。即便大盘下跌，甲骨文股价依然大涨，同样支撑科技股走高。利率上升是主要风险之一，会压低科技股，一旦出现就说明我们猜错了。市场对人工智能投入的疑虑也是主要风险，会拖累科技股，同样会让我们的判断落空。"
     }
    }
   }
@@ -1358,9 +1390,41 @@
   "ledger": {
    "en_hash": "57e61be268a451ea4668047eeabb3ef68f085a7a42a91567eaadea9924f1ae99",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Schweizer Leitindex SMI am 30. September 2027 höher schließt als am 15. Dezember 2026.",
+     "why": "Wir rechnen damit, dass Schweizer Aktien in den kommenden 9 Monaten steigen. Die Schweizerische Nationalbank hat ihren Leitzins am 10. Dezember bei 0 Prozent belassen, was die Kurse stützt. Die USA und andere Länder erhöhen ihre Zinsen, während der Schweizer Leitzins bei 0 bleibt; auch das spricht für steigende Kurse. Schweizer Ersparnisse werfen kaum etwas ab, deshalb wirken Schweizer Aktien attraktiver, was die Kurse nach oben treibt. Ein schwächerer Franken hilft den Schweizer Exporteuren und damit dem Index. Ein weltweiter Einbruch an den Aktienmärkten würde Schweizer Aktien dagegen belasten, dann lägen wir falsch. Dasselbe gilt für eine überraschende Zinserhöhung in der Schweiz, die die Kurse drücken würde."
+    },
     "en": {
      "statement": "Switzerland's main stock index (SMI) will close higher on September 30, 2027 than on December 15, 2026.",
      "why": "We expect Swiss shares to rise over the next nine months. The Swiss central bank kept its rate at zero on December 10 while the US and others are raising theirs, so savings there earn almost nothing and shares look more attractive. A weaker franc also helps Swiss exporters. A worldwide stock slump or a sudden Swiss rate rise would hurt. A close on September 30, 2027 at or below the December 15, 2026 close proves us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que el SMI, el principal índice de la bolsa suiza, cerrará más alto el 30 de septiembre de 2027 que el 15 de diciembre de 2026.",
+     "why": "Prevemos que la bolsa suiza suba en los próximos 9 meses, lo que empuja el índice al alza. El 10 de diciembre, el Banco Nacional Suizo mantuvo su tipo de interés en el 0 %, algo que favorece a las acciones. Estados Unidos y otros países están subiendo sus tipos de interés mientras el de Suiza sigue en el 0 %, lo que también empuja al alza. Como los ahorros en Suiza apenas rinden, las acciones suizas resultan más atractivas, otro empujón hacia arriba. Un franco más débil ayuda a los exportadores suizos, lo que favorece la subida del índice. Nos equivocaríamos si llegara un desplome de las bolsas en todo el mundo, que hundiría las acciones suizas. También nos equivocaríamos si el banco central suizo subiera los tipos de forma repentina, lo que golpearía a la bolsa y empujaría el índice a la baja."
+    },
+    "fr": {
+     "statement": "Selon nos prévisions, le SMI, principal indice de la Bourse suisse, terminera le 30 septembre 2027 plus haut qu'à sa clôture du 15 décembre 2026.",
+     "why": "Nous prévoyons une hausse des actions suisses au cours des 9 prochains mois. La Banque nationale suisse a maintenu son taux directeur à 0 % le 10 décembre, ce qui soutient la Bourse. Les États-Unis et d'autres pays relèvent leurs taux, alors que celui de la Suisse reste à 0 %, un autre élément favorable aux actions suisses. L'épargne ne rapporte presque rien en Suisse, ce qui rend les actions plus attrayantes et pousse leurs cours vers le haut. Un franc plus faible aide les exportateurs suisses, ce qui joue aussi en faveur de la hausse. En revanche, un effondrement des Bourses mondiales pèserait sur les actions suisses et nous donnerait tort. De même, une hausse soudaine des taux suisses ferait baisser les actions et nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 30 settembre 2027 il principale indice della Borsa svizzera (SMI) chiuderà più in alto rispetto alla chiusura del 15 dicembre 2026.",
+     "why": "Ci aspettiamo che le azioni svizzere salgano nei prossimi 9 mesi. Il 10 dicembre 2026 la Banca nazionale svizzera ha lasciato il tasso d'interesse a 0, una scelta che sostiene la Borsa. Gli Stati Uniti e altri Paesi stanno alzando i tassi, mentre quello svizzero resta a 0: anche questo spinge l'SMI verso l'alto. I risparmi in Svizzera non rendono quasi nulla, quindi le azioni svizzere diventano più interessanti, e questo spinge l'indice al rialzo. Un franco più debole aiuta le aziende svizzere che esportano, un altro fattore a favore della salita. Un crollo delle Borse di tutto il mondo colpirebbe le azioni svizzere e ci darebbe torto, spingendo l'indice verso il basso. Anche un improvviso rialzo dei tassi in Svizzera colpirebbe le azioni svizzere e ci darebbe torto, facendo scendere l'indice."
+    },
+    "ja": {
+     "statement": "スイスの代表的な株価指数（SMI）は、2027年9月30日の終値が2026年12月15日の終値を上回ると私たちは予想しています。",
+     "why": "私たちは、スイス株が今後9か月で上がると見ており、これは株価の押し上げ材料です。スイスの中央銀行は12月10日に政策金利を0%に据え置き、これも株価を支えます。米国などが利上げを進めるなかでスイスの金利は0%のままで、これも押し上げ材料です。スイスでは預金にほとんど利息がつかないため、相対的に株式の魅力が増しており、これも株価を押し上げます。また、フラン安はスイスの輸出企業の追い風となり、株価の押し上げ材料です。一方、世界的な株安が起きればスイス株も下がり、この予想は外れます。スイスが急に利上げすることもスイス株を押し下げ、予想が外れる要因になります。"
+    },
+    "nl": {
+     "statement": "Onze verwachting is dat de belangrijkste Zwitserse beursindex, de SMI, op 30 september 2027 hoger sluit dan op 15 december 2026.",
+     "why": "We verwachten dat Zwitserse aandelen de komende 9 maanden stijgen. De Zwitserse centrale bank hield de rente op 10 december op 0, wat de koersen omhoog helpt. De Verenigde Staten en andere landen verhogen hun rente, terwijl die in Zwitserland op 0 blijft; ook dat duwt de SMI omhoog. Zwitsers spaargeld levert vrijwel niets op, waardoor Zwitserse aandelen aantrekkelijker worden, en dat stuwt de koersen op. Een zwakkere frank helpt Zwitserse exporteurs, wat de index omhoog duwt. Een wereldwijde beurskrach zou Zwitserse aandelen omlaag trekken en ons ongelijk geven. Een onverwachte renteverhoging in Zwitserland zou de koersen eveneens drukken en ons ongelijk geven."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 вересня 2027 року головний індекс швейцарської біржі SMI закриється вище, ніж на закритті 15 грудня 2026 року.",
+     "why": "Ми вважаємо, що найближчі 9 місяців швейцарські акції зростатимуть. 10 грудня 2026 року Швейцарський національний банк залишив облікову ставку на рівні 0, і це підтримує ринок. США та інші країни підвищують свої ставки, тоді як у Швейцарії вона лишається на рівні 0, і це теж штовхає швейцарські акції вгору. Заощадження у Швейцарії майже нічого не приносять, тож акції виглядають привабливішими, що також грає на зростання. Слабший франк допомагає швейцарським експортерам, а це підтримує індекс. Ризики є: світовий обвал на біржах потягнув би швейцарські акції вниз і довів би, що ми помилилися. Так само раптове підвищення ставки у Швейцарії вдарило б по акціях і тиснуло б на індекс униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，瑞士股市主要指数（SMI）在2027年9月30日的收盘价将高于2026年12月15日的收盘价。",
+     "why": "我们预计未来9个月瑞士股市会上涨。瑞士央行在2026年12月10日把利率维持在0，这对瑞士股市有利。美国等国家正在加息，而瑞士利率仍停在0，这也有助于瑞士股市走高。瑞士的储蓄几乎没有利息，股票因此显得更有吸引力，推动股价上行。瑞士法郎走弱有利于瑞士出口企业，同样会推高股市。风险在于：全球股市一旦大跌，会拖累瑞士股市，说明我们猜错了；瑞士央行如果突然加息，也会打压瑞士股市，让我们的判断落空。"
     }
    }
   }
@@ -2109,9 +2173,41 @@
   "ledger": {
    "en_hash": "42dc43ae3f5c4fe3c1c3fc6eeb10bae8d216c1cec8679fa2bf4c4bd3020b95b1",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der britische Aktienindex FTSE 100 am 12. Februar 2027 tiefer schließt als zum Handelsschluss am 15. Dezember 2026.",
+     "why": "Wir rechnen mit fallenden britischen Aktienkursen, weil im FTSE 100 viele Banken und Ölkonzerne stecken und beide Branchen unter Druck stehen. Bankaktien gaben am 15. Dezember in ganz Europa nach, was den Index belastet. Auch der Ölpreis rutscht ab und zieht den Index nach unten. Die Grundwahrscheinlichkeit, dass der FTSE 100 innerhalb eines Quartals fällt, liegt bei 35 von 100. Wir glauben, dass die 2 Belastungen, bei den Banken und beim Öl, schwerer wiegen als diese Grundwahrscheinlichkeit von 35 von 100 und den Index nach unten drücken. Ein schwächeres Pfund könnte dem Index allerdings helfen, weil viele seiner Unternehmen ihr Geld im Ausland verdienen; das würde die Kurse stützen, und wir lägen falsch."
+    },
     "en": {
      "statement": "Britain's FTSE 100 stock index will close lower on February 12, 2027 than at its close on December 15, 2026.",
      "why": "We expect British shares to fall because the index holds many banks and oil companies, and both groups face trouble. Bank shares sank across Europe on December 15, and oil is sliding. The base rate for a fall over a quarter is 35 in 100; these two pressures should beat it. A weaker pound could help, since many of these firms earn money abroad. We are wrong if the index closes at the same level or higher on the end date."
+    },
+    "es": {
+     "statement": "Prevemos que el FTSE 100, el principal índice de la Bolsa de Londres, cerrará el 12 de febrero de 2027 por debajo de su cierre del 15 de diciembre de 2026.",
+     "why": "Prevemos que las acciones británicas caigan porque el FTSE 100 incluye muchos bancos y petroleras, y ambos sectores atraviesan dificultades, lo que empuja el índice a la baja. Las acciones de los bancos se hundieron en toda Europa el 15 de diciembre, otro empujón hacia abajo. El petróleo se está abaratando, lo que también tira del índice a la baja. Históricamente, el FTSE 100 cae en un trimestre en 35 de cada 100 casos. Creemos que las 2 presiones, la de los bancos y la del petróleo, deberían pesar más que esa referencia de 35 de cada 100, lo que apunta a la baja. Una libra más débil podría ayudar al índice, ya que muchas de sus empresas ganan dinero en el extranjero; eso lo empujaría al alza y nos haría equivocarnos."
+    },
+    "fr": {
+     "statement": "Selon nos prévisions, l'indice britannique FTSE 100 terminera le 12 février 2027 plus bas qu'à sa clôture du 15 décembre 2026.",
+     "why": "Nous prévoyons un recul des actions britanniques, car le FTSE 100 compte beaucoup de banques et de compagnies pétrolières, et ces 2 secteurs sont en difficulté. Les valeurs bancaires ont plongé partout en Europe le 15 décembre, ce qui pèse sur l'indice. Le pétrole est en baisse, ce qui tire aussi l'indice vers le bas. En temps normal, le FTSE 100 recule sur un trimestre dans 35 cas sur 100. Nous estimons que les 2 pressions, sur les banques et sur le pétrole, devraient l'emporter sur ce taux de 35 sur 100 et faire baisser l'indice. Une livre plus faible pourrait en revanche soutenir l'indice, car beaucoup de ses entreprises gagnent de l'argent à l'étranger, ce qui nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 12 febbraio 2027 l'indice britannico FTSE 100 chiuderà più in basso rispetto alla chiusura del 15 dicembre 2026.",
+     "why": "Ci aspettiamo un calo delle azioni britanniche, perché nel FTSE 100 pesano molto le banche e le compagnie petrolifere, ed entrambi i settori sono in difficoltà: questo spinge l'indice verso il basso. Il 15 dicembre 2026 i titoli bancari sono crollati in tutta Europa, un fattore che spinge al ribasso. Il petrolio continua a scendere, e anche questo pesa sull'indice. In passato la probabilità che il FTSE 100 scenda nell'arco di un trimestre è stata di 35 su 100. Pensiamo che le 2 pressioni, quella sulle banche e quella sul petrolio, siano più forti di quel 35 su 100, e quindi spingano l'indice verso il basso. Una sterlina più debole potrebbe invece aiutare l'indice, perché molte delle sue società guadagnano all'estero: spingerebbe il FTSE 100 verso l'alto e ci darebbe torto."
+    },
+    "ja": {
+     "statement": "英国のFTSE100種総合株価指数は、2027年2月12日の終値が2026年12月15日の終値を下回ると私たちは予想しています。",
+     "why": "FTSE100には銀行と石油会社が多く含まれ、そのどちらも逆風に直面しているため、私たちは英国株が下がると見ており、これは指数の押し下げ材料です。12月15日には欧州全体で銀行株が下落し、これも押し下げ材料です。原油価格もじりじりと下がっており、指数を押し下げます。FTSE100がクォーター単位で下落する確率は、過去の平均で100回に35回ほどです。私たちは、銀行と石油という2つの重しがこの100回に35回という平均を上回る下押し圧力になると考えています。ただし、FTSE100の企業の多くは海外で稼いでいるため、ポンド安になれば指数が押し上げられ、この予想が外れる可能性があります。"
+    },
+    "nl": {
+     "statement": "Onze verwachting is dat de Britse beursindex FTSE 100 op 12 februari 2027 lager sluit dan bij het slot van 15 december 2026.",
+     "why": "We verwachten dat Britse aandelen dalen, omdat de FTSE 100 veel banken en oliebedrijven bevat en die sectoren het allebei moeilijk hebben; dat drukt de index. Op 15 december zakten bankaandelen in heel Europa weg, wat de koersen omlaag trekt. De olieprijs zakt verder, wat de index eveneens drukt. De basiskans dat de FTSE 100 in een kwartaal daalt, is 35 op de 100. Wij denken dat de 2 drukfactoren, op banken en op olie, zwaarder wegen dan die basiskans van 35 op de 100, en dat trekt de index omlaag. Een zwakkere pond zou de index juist kunnen steunen, omdat veel van deze bedrijven hun geld in het buitenland verdienen; dan zitten we ernaast."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 12 лютого 2027 року британський індекс FTSE 100 закриється нижче, ніж на закритті 15 грудня 2026 року.",
+     "why": "Ми вважаємо, що британські акції подешевшають, бо в індексі FTSE 100 багато банків і нафтових компаній, а проблеми мають і ті, і ті, що тягне індекс униз. 15 грудня 2026 року акції банків падали по всій Європі, і це тисне на індекс. Нафта дешевшає, що теж штовхає його вниз. Історично FTSE 100 падає за квартал приблизно в 35 випадках зі 100. Ми думаємо, що 2 чинники тиску, на банки й на нафту, переважать ці 35 випадків зі 100 і потягнуть індекс униз. Водночас слабший фунт міг би підтримати індекс, бо багато його компаній заробляють за кордоном, і тоді виявилося б, що ми помилилися."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，英国富时100指数在2027年2月12日的收盘价将低于2026年12月15日的收盘价。",
+     "why": "我们预计英国股市会下跌，因为富时100指数里有大量银行和石油公司，而它们眼下都面临困境，这会拖累指数。2026年12月15日，欧洲各地的银行股普遍大跌，对指数形成拖累。油价持续下滑，同样会压低指数。按以往情况，富时100指数在一个季度内下跌的基准概率是每100次中有35次。我们认为，银行和石油这2重压力足以让下跌的可能性超过每100次35次的基准水平，从而推低指数。不过，英镑走弱可能托举指数，因为其中许多公司在海外赚钱，这会说明我们猜错了。"
     }
    }
   }
@@ -2333,18 +2429,78 @@
   "front": {
    "en_hash": "1a14d6228d8af82e4f29f1dae31a64c6c6faba2b7ad262cf269c717c7f0b030c",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass man am 30. April 2027 für einen US-Dollar weniger kanadische Dollar bekommt als zum Schlusskurs am 15. Dezember 2026, als ein US-Dollar rund 1,44 kanadische Dollar kostete.",
+     "why": "Wir rechnen damit, dass sich der kanadische Dollar bis zum Frühjahr von seinem tiefsten Stand seit etwa 21 Monaten erholt; das würde den Kurs des US-Dollars in kanadischen Dollar drücken. Die Royal Bank of Canada (RBC) erwartet, dass sich Kanadas Wirtschaft 2027 verbessert; auch das spricht für einen sinkenden Kurs. Zudem rechnet RBC damit, dass die kanadische Notenbank die Zinsen bis zur Jahresmitte 2027 um insgesamt einen weiteren halben Prozentpunkt anhebt, was den Kurs ebenfalls nach unten drücken würde. Ein Handelsabkommen zwischen Kanada und den USA über Autos und Stahl würde dem kanadischen Dollar helfen und den Kurs senken. Scheitern die Handelsgespräche, würde der Kurs dagegen steigen, dann lägen wir falsch. Das gilt auch für billigeres Öl, das den Kurs nach oben treiben würde."
+    },
     "en": {
      "statement": "One US dollar will buy fewer Canadian dollars on April 30, 2027 than at the December 15, 2026 close, when it bought about 1.44 Canadian dollars.",
      "why": "We expect the Canadian dollar to recover by spring from its weakest level in about 21 months. The bank RBC expects Canada's economy to improve in 2027 and its central bank to raise rates by another half a point in total in the first half. A trade deal with the US on cars and steel would help too. Failed talks or cheaper oil are the risks. A US dollar buying the same or more Canadian dollars on April 30, 2027 proves us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que un dólar estadounidense comprará menos dólares canadienses el 30 de abril de 2027 que al cierre del 15 de diciembre de 2026, cuando se cambiaba por unos 1,44 dólares canadienses.",
+     "why": "Prevemos que el dólar canadiense se recupere de aquí a la primavera desde su nivel más débil en unos 21 meses, lo que haría que el dólar estadounidense comprara menos dólares canadienses. RBC espera que la economía de Canadá mejore en 2027, algo que refuerza al dólar canadiense y empuja el cambio a la baja. RBC también espera que el Banco de Canadá suba los tipos de interés otro medio punto en total antes de mediados de 2027, lo que igualmente empujaría el cambio a la baja. Un acuerdo comercial entre Canadá y Estados Unidos sobre coches y acero ayudaría al dólar canadiense, de modo que el dólar estadounidense compraría menos dólares canadienses. Nos equivocaríamos si fracasaran las negociaciones comerciales, porque el dólar estadounidense compraría más dólares canadienses. Un petróleo más barato es otro riesgo que nos daría por equivocados, ya que empujaría el cambio al alza."
+    },
+    "fr": {
+     "statement": "Selon nos prévisions, un dollar américain permettra d'acheter moins de dollars canadiens le 30 avril 2027 qu'à la clôture du 15 décembre 2026, où il en valait environ 1,44.",
+     "why": "Nous prévoyons que le dollar canadien se redressera d'ici le printemps, après être tombé à son plus bas niveau depuis environ 21 mois, ce qui ferait reculer le dollar américain face à lui. La banque RBC s'attend à une amélioration de l'économie canadienne en 2027, ce qui pousserait aussi le dollar américain à la baisse face au dollar canadien. La RBC prévoit en outre que la Banque du Canada relèvera encore ses taux d'un demi-point au total entre janvier et juin 2027, ce qui soutiendrait le dollar canadien et pèserait sur le dollar américain. Un accord commercial entre le Canada et les États-Unis sur l'automobile et l'acier aiderait le dollar canadien, et ferait donc baisser ce taux de change. À l'inverse, un échec des négociations commerciales est un risque qui ferait remonter le dollar américain et nous donnerait tort. Une baisse du prix du pétrole est un autre risque, qui jouerait dans le même sens et nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 30 aprile 2027 con un dollaro americano si compreranno meno dollari canadesi rispetto alla chiusura del 15 dicembre 2026, quando se ne compravano circa 1,44.",
+     "why": "Ci aspettiamo che entro la primavera il dollaro canadese risalga dal suo livello più debole degli ultimi 21 mesi circa: un dollaro americano comprerebbe così meno dollari canadesi, e il cambio scenderebbe. La banca canadese RBC si aspetta che l'economia del Canada migliori nel 2027, e questo spinge il cambio verso il basso. RBC si aspetta inoltre che la Banca del Canada aumenti i tassi d'interesse di un altro mezzo punto in tutto nel primo semestre 2027, un altro fattore che fa scendere il cambio. Un accordo commerciale tra Canada e Stati Uniti su auto e acciaio darebbe una mano al dollaro canadese, spingendo il cambio al ribasso. Se i negoziati commerciali fallissero avremmo torto, perché il cambio salirebbe. Anche un calo del prezzo del petrolio è un rischio che ci darebbe torto, perché farebbe salire il cambio."
+    },
+    "ja": {
+     "statement": "2026年12月15日の終値では米ドルはおよそ1.44カナダドルに相当しましたが、2027年4月30日には米ドルで買えるカナダドルの額がこれより少なくなる（カナダドル高・米ドル安になる）と私たちは予想しています。",
+     "why": "私たちは、カナダドルがおよそ21か月ぶりの安値から春までに持ち直すと見ており、これは米ドル・カナダドル相場を押し下げる（カナダドル高の）材料です。ロイヤル・バンク・オブ・カナダ（RBC）は2027年にカナダ経済が上向くと予想しており、これもカナダドル高につながります。RBCはまた、カナダ銀行（中央銀行）が2027年前半にさらに合計で半ポイントの利上げをすると見ており、これもカナダドル高の材料です。自動車と鉄鋼をめぐってカナダと米国が貿易で合意すれば、カナダドルの支えとなり、相場を押し下げます。一方、貿易交渉が決裂すれば米ドル高・カナダドル安に振れ、この予想が外れるリスクとなります。原油安もカナダドル安を招いて相場を押し上げ、予想が外れるリスクです。"
+    },
+    "nl": {
+     "statement": "Onze verwachting is dat je op 30 april 2027 voor een Amerikaanse dollar minder Canadese dollars krijgt dan bij het slot van 15 december 2026, toen een dollar ongeveer 1,44 Canadese dollar opleverde.",
+     "why": "We verwachten dat de Canadese dollar zich in het voorjaar herstelt van zijn zwakste niveau in ongeveer 21 maanden, waardoor je voor een Amerikaanse dollar minder Canadese dollars krijgt. RBC verwacht dat de Canadese economie in 2027 aantrekt, wat de Canadese dollar sterker en de Amerikaanse dollar daartegenover goedkoper maakt. RBC verwacht ook dat de Canadese centrale bank de rente in de eerste jaarhelft van 2027 met in totaal nog een half procentpunt verhoogt, wat dezelfde kant op werkt. Een handelsakkoord tussen Canada en de Verenigde Staten over auto's en staal zou de Canadese dollar steunen, zodat je voor een Amerikaanse dollar minder Canadese dollars krijgt. Mislukte handelsbesprekingen zijn een risico: dan krijg je juist meer Canadese dollars voor een Amerikaanse dollar en zitten we ernaast. Goedkopere olie is ook een risico: ook dat maakt de Amerikaanse dollar meer Canadese dollars waard en geeft ons ongelijk."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 квітня 2027 року за один долар США даватимуть менше канадських доларів, ніж на закритті 15 грудня 2026 року, коли він коштував близько 1,44 канадського долара.",
+     "why": "Ми вважаємо, що до весни канадський долар відновиться після найслабшого рівня приблизно за 21 місяць, тож за американський долар даватимуть менше канадських. Банк RBC очікує, що 2027 року економіка Канади покращиться, а це зміцнює канадський долар і знижує курс. RBC також очікує, що до середини 2027 року Банк Канади підвищить ставку загалом ще на пів відсоткового пункту, що теж тисне на курс униз. Торговельна угода між Канадою та США щодо автомобілів і сталі допомогла б канадському долару, і курс знизився б. Ризики є: зрив торговельних переговорів підштовхнув би курс угору і довів би, що ми помилилися. Так само дешевша нафта ослабила б канадський долар, і за американський долар давали б більше."
     }
    }
   },
   "ledger": {
    "en_hash": "1a14d6228d8af82e4f29f1dae31a64c6c6faba2b7ad262cf269c717c7f0b030c",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass man am 30. April 2027 für einen US-Dollar weniger kanadische Dollar bekommt als zum Schlusskurs am 15. Dezember 2026, als ein US-Dollar rund 1,44 kanadische Dollar kostete.",
+     "why": "Wir rechnen damit, dass sich der kanadische Dollar bis zum Frühjahr von seinem tiefsten Stand seit etwa 21 Monaten erholt; das würde den Kurs des US-Dollars in kanadischen Dollar drücken. Die Royal Bank of Canada (RBC) erwartet, dass sich Kanadas Wirtschaft 2027 verbessert; auch das spricht für einen sinkenden Kurs. Zudem rechnet RBC damit, dass die kanadische Notenbank die Zinsen bis zur Jahresmitte 2027 um insgesamt einen weiteren halben Prozentpunkt anhebt, was den Kurs ebenfalls nach unten drücken würde. Ein Handelsabkommen zwischen Kanada und den USA über Autos und Stahl würde dem kanadischen Dollar helfen und den Kurs senken. Scheitern die Handelsgespräche, würde der Kurs dagegen steigen, dann lägen wir falsch. Das gilt auch für billigeres Öl, das den Kurs nach oben treiben würde."
+    },
     "en": {
      "statement": "One US dollar will buy fewer Canadian dollars on April 30, 2027 than at the December 15, 2026 close, when it bought about 1.44 Canadian dollars.",
      "why": "We expect the Canadian dollar to recover by spring from its weakest level in about 21 months. The bank RBC expects Canada's economy to improve in 2027 and its central bank to raise rates by another half a point in total in the first half. A trade deal with the US on cars and steel would help too. Failed talks or cheaper oil are the risks. A US dollar buying the same or more Canadian dollars on April 30, 2027 proves us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que un dólar estadounidense comprará menos dólares canadienses el 30 de abril de 2027 que al cierre del 15 de diciembre de 2026, cuando se cambiaba por unos 1,44 dólares canadienses.",
+     "why": "Prevemos que el dólar canadiense se recupere de aquí a la primavera desde su nivel más débil en unos 21 meses, lo que haría que el dólar estadounidense comprara menos dólares canadienses. RBC espera que la economía de Canadá mejore en 2027, algo que refuerza al dólar canadiense y empuja el cambio a la baja. RBC también espera que el Banco de Canadá suba los tipos de interés otro medio punto en total antes de mediados de 2027, lo que igualmente empujaría el cambio a la baja. Un acuerdo comercial entre Canadá y Estados Unidos sobre coches y acero ayudaría al dólar canadiense, de modo que el dólar estadounidense compraría menos dólares canadienses. Nos equivocaríamos si fracasaran las negociaciones comerciales, porque el dólar estadounidense compraría más dólares canadienses. Un petróleo más barato es otro riesgo que nos daría por equivocados, ya que empujaría el cambio al alza."
+    },
+    "fr": {
+     "statement": "Selon nos prévisions, un dollar américain permettra d'acheter moins de dollars canadiens le 30 avril 2027 qu'à la clôture du 15 décembre 2026, où il en valait environ 1,44.",
+     "why": "Nous prévoyons que le dollar canadien se redressera d'ici le printemps, après être tombé à son plus bas niveau depuis environ 21 mois, ce qui ferait reculer le dollar américain face à lui. La banque RBC s'attend à une amélioration de l'économie canadienne en 2027, ce qui pousserait aussi le dollar américain à la baisse face au dollar canadien. La RBC prévoit en outre que la Banque du Canada relèvera encore ses taux d'un demi-point au total entre janvier et juin 2027, ce qui soutiendrait le dollar canadien et pèserait sur le dollar américain. Un accord commercial entre le Canada et les États-Unis sur l'automobile et l'acier aiderait le dollar canadien, et ferait donc baisser ce taux de change. À l'inverse, un échec des négociations commerciales est un risque qui ferait remonter le dollar américain et nous donnerait tort. Une baisse du prix du pétrole est un autre risque, qui jouerait dans le même sens et nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 30 aprile 2027 un dollaro americano comprerà meno dollari canadesi rispetto alla chiusura del 15 dicembre 2026, quando ne comprava circa 1,44.",
+     "why": "Ci aspettiamo che entro la primavera il dollaro canadese si riprenda dal livello più basso degli ultimi 21 mesi circa: questo vuol dire che un dollaro americano comprerebbe meno dollari canadesi, quindi il cambio scenderebbe. La banca canadese RBC prevede che l'economia del Canada migliori nel 2027, un fattore che spinge il cambio verso il basso. RBC prevede anche che la Banca del Canada alzi i tassi d'interesse di un altro mezzo punto in tutto nel primo semestre 2027, e anche questo fa scendere il cambio. Un accordo commerciale tra Canada e Stati Uniti su auto e acciaio aiuterebbe il dollaro canadese, spingendo il cambio al ribasso. Il fallimento dei negoziati commerciali è un rischio che ci darebbe torto, perché farebbe salire il cambio. Anche un petrolio più a buon mercato è un rischio che ci darebbe torto, perché spingerebbe il cambio verso l'alto."
+    },
+    "ja": {
+     "statement": "2026年12月15日の終値では米ドルはおよそ1.44カナダドルに相当しましたが、2027年4月30日には米ドルで買えるカナダドルの額がこれより少なくなる（カナダドル高・米ドル安になる）と私たちは予想しています。",
+     "why": "私たちは、カナダドルがおよそ21か月ぶりの安値から春までに持ち直すと見ており、これは米ドル・カナダドル相場を押し下げる（カナダドル高の）材料です。ロイヤル・バンク・オブ・カナダ（RBC）は2027年にカナダ経済が上向くと予想しており、これもカナダドル高につながります。RBCはまた、カナダ銀行（中央銀行）が2027年前半にさらに合計で半ポイントの利上げをすると見ており、これもカナダドル高の材料です。自動車と鉄鋼をめぐってカナダと米国が貿易で合意すれば、カナダドルの支えとなり、相場を押し下げます。一方、貿易交渉が決裂すれば米ドル高・カナダドル安に振れ、この予想が外れるリスクとなります。原油安もカナダドル安を招いて相場を押し上げ、予想が外れるリスクです。"
+    },
+    "nl": {
+     "statement": "Onze verwachting is dat je op 30 april 2027 voor een Amerikaanse dollar minder Canadese dollars krijgt dan bij het slot van 15 december 2026, toen een dollar ongeveer 1,44 Canadese dollar opleverde.",
+     "why": "We verwachten dat de Canadese dollar zich in het voorjaar herstelt van zijn zwakste niveau in ongeveer 21 maanden, waardoor je voor een Amerikaanse dollar minder Canadese dollars krijgt. RBC verwacht dat de Canadese economie in 2027 aantrekt, wat de Canadese dollar sterker en de Amerikaanse dollar daartegenover goedkoper maakt. RBC verwacht ook dat de Canadese centrale bank de rente in de eerste jaarhelft van 2027 met in totaal nog een half procentpunt verhoogt, wat dezelfde kant op werkt. Een handelsakkoord tussen Canada en de Verenigde Staten over auto's en staal zou de Canadese dollar steunen, zodat je voor een Amerikaanse dollar minder Canadese dollars krijgt. Mislukte handelsbesprekingen zijn een risico: dan krijg je juist meer Canadese dollars voor een Amerikaanse dollar en zitten we ernaast. Goedkopere olie is ook een risico: ook dat maakt de Amerikaanse dollar meer Canadese dollars waard en geeft ons ongelijk."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 квітня 2027 року за один долар США даватимуть менше канадських доларів, ніж на закритті 15 грудня 2026 року, коли він коштував близько 1,44 канадського долара.",
+     "why": "Ми вважаємо, що до весни канадський долар відновиться після найслабшого рівня приблизно за 21 місяць, тож за американський долар даватимуть менше канадських. Банк RBC очікує, що 2027 року економіка Канади покращиться, а це зміцнює канадський долар і знижує курс. RBC також очікує, що до середини 2027 року Банк Канади підвищить ставку загалом ще на пів відсоткового пункту, що теж тисне на курс униз. Торговельна угода між Канадою та США щодо автомобілів і сталі допомогла б канадському долару, і курс знизився б. Ризики є: зрив торговельних переговорів підштовхнув би курс угору і довів би, що ми помилилися. Так само дешевша нафта ослабила б канадський долар, і за американський долар давали б більше."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，2027年4月30日一美元能换到的加元，将少于2026年12月15日收盘时的水平（当时一美元约可兑换1.44加元）。",
+     "why": "我们预计到春季，加元会从大约21个月以来的最弱水平回升，这意味着一美元能换到的加元会减少。加拿大皇家银行（RBC）预计加拿大经济将在2027年好转，这会推动美元兑加元走低。RBC还预计加拿大央行将在2027年上半年再累计加息半个点，同样会让美元兑加元下跌。如果加拿大与美国就汽车和钢铁达成贸易协议，加元会受益，美元兑加元也会随之走低。风险在于：贸易谈判一旦破裂，美元兑加元会走高，说明我们猜错了；油价下跌也会推高美元兑加元，同样会让我们的判断落空。"
     }
    }
   }
@@ -3725,9 +3881,41 @@
   "ledger": {
    "en_hash": "91b09d5873dd72d839cc1e994a40aab28da4326ab6132b9574f9e756e8f9a473",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Strom- und Wasserversorger (Fonds XLU) am 30. September 2027 höher schließen als am 15. Dezember 2026.",
+     "why": "Wir gehen davon aus, dass die Aktien der US-Strom- und Wasserversorger in den nächsten 9 Monaten steigen. Die Energiebehörde der US-Regierung rechnet mit einem Rekordstromverbrauch, angetrieben von den riesigen Rechenzentren hinter der künstlichen Intelligenz; das spricht für steigende Kurse. Ein Rekordverbrauch bedeutet mehr Umsatz für die Stromversorger, was die Kurse ebenfalls stützt. Sollten die US-Zinsen 2027 nicht weiter steigen, dürften die verlässlichen Dividenden dieser Unternehmen attraktiver wirken, ein weiterer Grund für höhere Kurse. Höhere Zinsen sind dagegen ein Risiko: Sie würden die Kurse drücken, und wir lägen falsch. Das gilt auch für politische Obergrenzen bei den Stromrechnungen, die die Kurse belasten würden."
+    },
     "en": {
      "statement": "US power and water company stocks (XLU fund) will close higher on September 30, 2027 than on December 15, 2026.",
      "why": "We expect these shares to rise over nine months. The US government's energy agency forecasts record electricity use, driven by the huge computer centres behind artificial intelligence, which means more sales for power companies. If US interest rates stop climbing in 2027, their steady dividends should also look better. Higher rates or political limits on power bills are the risks. A close on September 30, 2027 at or below the December 15, 2026 close proves us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que las acciones de las compañías eléctricas y de agua de Estados Unidos (el fondo XLU) cerrarán más altas el 30 de septiembre de 2027 que el 15 de diciembre de 2026.",
+     "why": "Prevemos que las acciones de las eléctricas y las compañías de agua estadounidenses suban en 9 meses, lo que empuja el fondo al alza. La agencia de energía del Gobierno de Estados Unidos pronostica un consumo eléctrico récord, impulsado por los enormes centros de datos que hay detrás de la inteligencia artificial, y eso empuja al alza. Un consumo eléctrico récord significa más ventas para las eléctricas, otro empujón hacia arriba. Si los tipos de interés en Estados Unidos dejan de subir en 2027, los dividendos estables de estas compañías resultarán más atractivos, lo que también favorece la subida. Unos tipos de interés más altos son un riesgo que nos haría equivocarnos, porque empujarían el fondo a la baja. Los límites políticos a las facturas de la luz son otro riesgo que nos daría por equivocados y que también tiraría hacia abajo."
+    },
+    "fr": {
+     "statement": "Selon nos prévisions, les actions des entreprises américaines d'électricité et d'eau (fonds XLU) termineront le 30 septembre 2027 plus haut qu'à leur clôture du 15 décembre 2026.",
+     "why": "Nous prévoyons une hausse de ces actions sur 9 mois. L'agence gouvernementale américaine chargée de l'énergie prévoit une consommation d'électricité record, tirée par les immenses centres de données qui font tourner l'intelligence artificielle, ce qui soutient ces valeurs. Une consommation record signifie davantage de ventes pour les producteurs d'électricité, et pousse donc leurs actions à la hausse. Si les taux d'intérêt américains cessent de grimper en 2027, les dividendes réguliers de ces entreprises devraient paraître plus intéressants, ce qui jouerait en faveur de la hausse. Une hausse des taux d'intérêt est en revanche un risque qui ferait baisser ces actions et nous donnerait tort. Le plafonnement des factures d'électricité par les pouvoirs publics est un autre risque, à la baisse, qui nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra previsione, il 30 settembre 2027 le azioni delle società americane di elettricità e acqua (fondo XLU) chiuderanno più in alto rispetto alla chiusura del 15 dicembre 2026.",
+     "why": "Ci aspettiamo che le azioni delle società americane di elettricità e acqua salgano nell'arco di 9 mesi. L'agenzia governativa americana per l'energia prevede consumi di elettricità da record, trainati dagli enormi centri di calcolo che fanno funzionare l'intelligenza artificiale: un fattore che spinge questi titoli al rialzo. Consumi record significano più vendite per le società elettriche, e anche questo spinge verso l'alto. Se nel 2027 i tassi d'interesse americani smetteranno di salire, i dividendi regolari di queste società dovrebbero diventare più attraenti, sostenendo i titoli. Un aumento dei tassi d'interesse è un rischio che ci darebbe torto, perché spingerebbe questi titoli verso il basso. Anche eventuali limiti politici alle bollette della luce sono un rischio che ci darebbe torto, perché farebbero scendere questi titoli."
+    },
+    "ja": {
+     "statement": "米国の公益株（電力・水道会社の株を集めたXLUファンド）は、2027年9月30日の終値が2026年12月15日の終値を上回ると私たちは予想しています。",
+     "why": "私たちは、米国の電力・水道会社の株が9か月で上がると見ており、これは株価の押し上げ材料です。米政府のエネルギー担当機関は、AIを支える巨大なデータセンターの影響で電力消費が過去最高になると予測しており、これも追い風です。電力消費が過去最高になれば電力会社の売上も増え、株価を押し上げます。2027年に米国の金利上昇が止まれば、これらの会社の安定した配当がより魅力的に見えるはずで、これも押し上げ材料です。一方、金利の上昇は株価を押し下げる要因で、この予想が外れるリスクです。電気料金への政治的な規制も株価を押し下げる要因で、予想が外れるリスクになります。"
+    },
+    "nl": {
+     "statement": "Onze verwachting is dat aandelen van Amerikaanse energie- en waterbedrijven (het fonds XLU) op 30 september 2027 hoger sluiten dan op 15 december 2026.",
+     "why": "We verwachten dat aandelen van Amerikaanse energie- en waterbedrijven over 9 maanden hoger staan. Het Amerikaanse energieagentschap van de overheid voorspelt een recordverbruik van stroom, aangejaagd door de enorme rekencentra achter kunstmatige intelligentie, en dat duwt deze aandelen omhoog. Een recordverbruik betekent meer omzet voor stroombedrijven, wat de koersen opstuwt. Als de Amerikaanse rente in 2027 niet verder oploopt, worden de stabiele dividenden van deze bedrijven aantrekkelijker, ook een duw omhoog. Een hogere rente is een risico: die drukt de koersen en dan zitten we ernaast. Politieke grenzen aan de energierekening zijn eveneens een risico: die drukken de koersen en dan zitten we er ook naast."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 30 вересня 2027 року акції американських енергетичних і комунальних компаній, які постачають електрику та воду (фонд XLU), закриються вище, ніж на закритті 15 грудня 2026 року.",
+     "why": "Ми вважаємо, що за 9 місяців акції американських компаній, які постачають електрику та воду, подорожчають. Енергетичне агентство уряду США прогнозує рекордне споживання електрики через величезні обчислювальні центри, на яких працює штучний інтелект, і це штовхає ці акції вгору. Рекордне споживання означає більші продажі для енергетичних компаній, а це теж грає на зростання. Якщо 2027 року процентні ставки в США перестануть зростати, стабільні дивіденди цих компаній виглядатимуть привабливішими, що підтримає їхні акції. Ризики є: вищі ставки тягнули б ці акції вниз і довели б, що ми помилилися. Так само на них тиснули б політичні обмеження на рахунки за електрику."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国电力和水务公司股票（XLU基金）在2027年9月30日的收盘价将高于2026年12月15日的收盘价。",
+     "why": "我们预计未来9个月美国电力和水务公司的股票会上涨。美国政府的能源机构预测，用电量将创下纪录，主要来自支撑人工智能的大型数据中心，这会推高这类股票。用电量创纪录意味着电力公司的销售收入增加，同样利好股价。如果美国利率在2027年不再继续攀升，这些公司稳定的分红会显得更有吸引力，也会推动股价上行。利率上升是一大风险，会压低这类股票，一旦出现就说明我们猜错了。政府出手限制电费也是风险，会拖累股价，同样会让我们的判断落空。"
     }
    }
   }

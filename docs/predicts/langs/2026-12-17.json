@@ -1156,9 +1156,41 @@
   "ledger": {
    "en_hash": "5137dc4d0fcd96a9d8b9129ba7486865f3bfbb952059d3fd640f71146ad936f7",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass US-Aktien von Wohnungsbauunternehmen (der Fonds ITB) am 22. Januar 2027 tiefer schließen als bei ihrem Schlusskurs am 17. Dezember 2026.",
+     "why": "Laut dem heute veröffentlichten Bericht wurde mit dem Bau von Einfamilienhäusern in einem Jahrestempo von 786.000 Häusern begonnen, so langsam wie seit 6,5 Jahren nicht mehr, und das belastet die Aktien. Auch die Baugenehmigungen sind laut dem Bericht gesunken, was ebenfalls auf die Kurse drückt. In der Vergangenheit fielen Aktien von Wohnungsbauern nur in 45 von 100 Monaten und in 42 von 100 Quartalen; diese Bilanz spricht eher für steigende Kurse, doch nach unserer Einschätzung sollten der schwache Wohnungsbau und die teuren Kredite schwerer wiegen. Immobilienkredite sind teuer, was nach unserer Einschätzung auf den Bauunternehmen lastet und die Kurse drücken dürfte. Wir liegen falsch, wenn die Kosten für Immobilienkredite rasch sinken, denn das würde die Kurse anschieben und den Fonds über seinen Schlusskurs vom 17. Dezember 2026 heben."
+    },
     "en": {
      "statement": "US homebuilder stocks (the ITB fund) will close lower on January 22, 2027 than at their close on December 17, 2026.",
      "why": "We expect builders to keep struggling. Today's report showed work started on single-family homes at a yearly pace of 786,000 homes, the slowest in six and a half years, and permits to build also fell. These stocks fell in 45 in 100 past months and 42 in 100 past quarters. Weak building and costly home loans should beat that. A quick drop in loan costs that lifts the fund above today's close would prove us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que las acciones de las constructoras de viviendas de EE. UU. (el fondo ITB) cerrarán el 22 de enero de 2027 por debajo de su cierre del 17 de diciembre de 2026.",
+     "why": "El informe de hoy mostró que las obras de viviendas unifamiliares arrancaron a un ritmo anual de 786.000 casas, el más lento en 6,5 años, lo que presiona estas acciones a la baja. El mismo informe mostró que también bajaron los permisos de construcción, otro empuje a la baja. En el pasado, estas acciones cayeron en 45 de cada 100 meses y en 42 de cada 100 trimestres, un historial que por sí solo favorece las subidas, aunque creemos que la debilidad de la construcción y lo caras que están las hipotecas deberían pesar más. Las hipotecas son caras, y creemos que eso debería lastrar a las constructoras, empujando el fondo a la baja. Nos equivocaríamos si el coste de las hipotecas bajara rápidamente y eso impulsara el fondo por encima del cierre de hoy."
+    },
+    "fr": {
+     "statement": "Notre pronostic : les actions des constructeurs de logements américains (le fonds ITB) clôtureront plus bas le 22 janvier 2027 qu'à leur clôture du 17 décembre 2026.",
+     "why": "Le rapport publié aujourd'hui montre que les mises en chantier de maisons individuelles ont ralenti à un rythme annuel de 786 000 logements, le plus faible depuis 6,5 ans, ce qui devrait tirer ces actions vers le bas. Le même rapport indique que les permis de construire ont eux aussi reculé, ce qui pousse également à la baisse. Par le passé, ces actions ont baissé 45 mois sur 100 et 42 trimestres sur 100, un historique qui plaide plutôt pour une hausse, mais que la faiblesse de la construction et la cherté du crédit devraient, selon nous, contredire. Les crédits immobiliers coûtent cher, ce qui devrait peser sur les constructeurs. Une baisse rapide du coût des crédits immobiliers qui ferait remonter le fonds au-dessus de sa clôture d'aujourd'hui nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, le azioni dei costruttori di case americani (il fondo ITB) chiuderanno il 22 gennaio 2027 più in basso rispetto alla chiusura del 17 dicembre 2026.",
+     "why": "Il rapporto di oggi mostra che i cantieri di case unifamiliari sono partiti a un ritmo annuo di 786.000 abitazioni, il più lento da 6,5 anni: un segnale che spinge il fondo al ribasso. Secondo lo stesso rapporto sono calati anche i permessi di costruzione, un altro fattore che pesa sul fondo. In passato le azioni dei costruttori sono scese in 45 mesi su 100 e in 42 trimestri su 100: un precedente che di per sé gioca a favore del rialzo, ma che secondo noi l'edilizia debole e i mutui cari dovrebbero smentire. I mutui sono cari e, secondo noi, questo dovrebbe pesare sui costruttori, spingendo il fondo verso il basso. Ci sbagliamo se il costo dei mutui scende in fretta e riporta il fondo sopra la chiusura di oggi: sarebbe una spinta al rialzo."
+    },
+    "ja": {
+     "statement": "わたしたちの予想では、米住宅建設株(ITBファンド)は2027年1月22日の終値が2026年12月17日の終値を下回ります。",
+     "why": "本日の統計では、戸建て住宅の着工ペースが年率786,000戸と6.5年ぶりの低水準となり、住宅建設株の下げ要因です。同じ統計で住宅の建築許可件数も減っており、これも下げ要因です。過去を見ると、住宅建設株が下がったのは100カ月のうち45カ月、100クオーターのうち42クオーターで、この傾向は株価を支える方向に働きますが、わたしたちは住宅建設の弱さと割高な住宅ローンがそれを上回るとみています。住宅ローンは割高で、住宅建設会社の重荷になるとみており、株価の下げ要因です。住宅ローンの金利が急低下してファンドが本日の終値を上回れば、この予想は外れます(株価の押し上げ要因)。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat Amerikaanse aandelen van huizenbouwers (het ITB-fonds) op 22 januari 2027 lager sluiten dan bij hun slot van 17 december 2026.",
+     "why": "Uit het rapport van vandaag bleek dat er op jaarbasis aan 786.000 eengezinswoningen werd begonnen, het laagste tempo in 6,5 jaar; dat drukt de koersen van huizenbouwers omlaag. Ook het aantal bouwvergunningen daalde, wat de koersen eveneens omlaag duwt. Aandelen van huizenbouwers daalden in het verleden in 45 van de 100 maanden en in 42 van de 100 kwartalen; dat verleden wijst eerder omhoog, maar volgens ons zouden de zwakke bouw en de dure hypotheken zwaarder moeten wegen. Hypotheken zijn duur, en dat zou volgens ons op de bouwers moeten drukken, dus omlaag. Als de hypotheekrente snel daalt en het fonds daardoor boven het slot van vandaag uitkomt, hebben we het mis; zo'n daling duwt de koersen omhoog."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських будівельників житла (фонд ITB) 22 січня 2027 року закриються нижче, ніж на закритті 17 грудня 2026 року.",
+     "why": "Свіжий звіт показав, що будівництво односімейних будинків починають із річним темпом 786 000 будинків, а це найповільніше за 6,5 року. Така новина тягне акції будівельників униз. Той самий звіт показав, що дозволів на будівництво житла теж поменшало, і це ще один чинник тиску вниз. Історично акції будівельників падали в 45 зі 100 минулих місяців і в 42 зі 100 минулих кварталів, тобто частіше вони не дешевшали, і сама по собі ця статистика підтримує ціну вгору. Проте, на нашу думку, слабке будівництво й дорога іпотека мають її переважити. Іпотечні кредити зараз дорогі, і ми вважаємо, що це тиснутиме на будівельників униз. Якщо іпотека швидко подешевшає і фонд підніметься вище закриття 17 грудня 2026 року, ми помилимося, адже таке здешевлення тягне акції вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国住宅建筑商股票（ITB基金）在2027年1月22日的收盘价将低于2026年12月17日的收盘价。",
+     "why": "今天的报告显示，单户住宅开工的年化速度为786000套，为6.5年来最慢，这对建筑商股票不利；报告还显示建房许可同样下降，这也会打压股价；过去100个月中建筑商股票有45个月下跌，过去100个季度中有42个季度下跌，这样的历史记录偏向上涨，但我们认为疲弱的建房活动和高昂的房贷成本应会压过它；房贷成本高企，我们认为这会拖累建筑商股价；如果房贷成本快速回落，令该基金涨回今天收盘价之上，我们的判断就错了，这种情况会推高股价。"
     }
    }
   }
@@ -1552,9 +1584,41 @@
   "ledger": {
    "en_hash": "c88bc6411d1dc79a2bc871122bbe3751a1e2cb435e3504a95af0329318d4266c",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Aktienmarkt (S&P 500) am 15. Juni 2027 höher schließt als bei seinem Schlusskurs am 17. Dezember 2026.",
+     "why": "Unsere Einschätzung ist, dass US-Aktien zum Enddatum höher stehen als beim Schlusskurs, was für steigende Kurse spricht. Die Kursrally am Donnerstag hat gezeigt, dass Anleger für Unternehmen, die künstliche Intelligenz entwickeln, weiterhin tief in die Tasche greifen, und das stützt den Markt. Der Dezember war für US-Aktien ein holpriger Monat. Die US-Notenbank Fed hat die Zinsen erneut angehoben, was auf die Kurse drückt; trotzdem zahlten Anleger weiter hohe Preise für KI-Unternehmen. Wenn die Gewinne der Unternehmen weiter wachsen, dürften ihnen die Aktienkurse folgen und nach oben gehen. Wir liegen falsch, wenn die Fed im Jahr 2027 die Zinsen noch mehrmals anhebt: Das ist eine der größten Gefahren, denn es würde die Kurse belasten. Ebenso liegen wir falsch, wenn die Ausgaben für künstliche Intelligenz gekürzt werden, was die Kurse ebenfalls drücken würde."
+    },
     "en": {
      "statement": "The US stock market (S&P 500) will close higher on June 15, 2027 than on December 17, 2026.",
      "why": "We expect US shares to be higher in six months. Thursday's rally showed investors still pay up for companies building artificial intelligence, even after a rough December and a fresh rate rise by the Fed, the US central bank. If company profits keep growing, share prices should follow. The main threats are several more rate rises in 2027 or a cut in spending on artificial intelligence. We are wrong if the index closes on June 15 at or below its December 17 close."
+    },
+    "es": {
+     "statement": "Prevemos que la bolsa estadounidense (el S&P 500) cerrará el 15 de junio de 2027 por encima de su cierre del 17 de diciembre de 2026.",
+     "why": "Esperamos que las acciones estadounidenses estén más altas en la fecha final que en ese cierre, lo que empuja la bolsa al alza. La subida del jueves demostró que los inversores siguen dispuestos a pagar caro por las empresas que desarrollan inteligencia artificial, otro empuje al alza. Diciembre fue un mes duro para las acciones estadounidenses. La Reserva Federal, el banco central de EE. UU., volvió a subir los tipos de interés, algo que presiona la bolsa a la baja, aunque aun así los inversores siguieron pagando caro por las empresas de inteligencia artificial. Si los beneficios de las empresas siguen creciendo, las cotizaciones deberían acompañarlos, lo que empuja al alza. Nos equivocaríamos, sobre todo, si la Reserva Federal encadenara varias subidas de tipos más en 2027, algo que hundiría la bolsa, o si se recortara el gasto en inteligencia artificial, que también la haría caer."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, la Bourse américaine (l'indice S&P 500) terminera plus haut le 15 juin 2027 qu'à sa clôture du 17 décembre 2026.",
+     "why": "Nous pensons que les actions américaines seront plus haut à l'échéance qu'à la clôture de départ, ce qui va dans le sens d'une hausse. La séance de hausse de jeudi a montré que les investisseurs restent prêts à payer cher les entreprises qui développent l'intelligence artificielle, un soutien pour le marché. Les actions américaines ont connu un mois de décembre difficile. La Fed, la banque centrale américaine, a de nouveau relevé ses taux, ce qui pèse sur les actions, même si les investisseurs ont continué de payer cher les entreprises de l'intelligence artificielle. Si les bénéfices des entreprises continuent de progresser, les cours devraient suivre, ce qui pousserait le marché à la hausse. Plusieurs nouvelles hausses de taux de la Fed en 2027 constituent une des principales menaces : elles feraient reculer le marché et nous donneraient tort. Une réduction des dépenses consacrées à l'intelligence artificielle est l'autre grande menace : elle tirerait le marché vers le bas et nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, la Borsa americana (l'indice S&P 500) chiuderà il 15 giugno 2027 più in alto rispetto alla chiusura del 17 dicembre 2026.",
+     "why": "Ci aspettiamo che alla data finale le azioni americane siano più alte rispetto alla chiusura di partenza, e questo spinge la Borsa al rialzo. Il rally di giovedì ha mostrato che gli investitori sono ancora disposti a pagare caro le aziende che sviluppano l'intelligenza artificiale, un segnale che sostiene i listini. A dicembre le azioni americane hanno vissuto un mese difficile. La Fed, la banca centrale americana, ha alzato di nuovo i tassi, cosa che di per sé pesa sulla Borsa; eppure gli investitori hanno continuato a pagare caro le aziende dell'intelligenza artificiale. Se gli utili delle aziende continueranno a crescere, i prezzi delle azioni dovrebbero seguirli verso l'alto. Ci sbagliamo se nel 2027 la Fed alzerà i tassi diverse altre volte: è uno dei rischi principali e spingerebbe la Borsa al ribasso. Ci sbagliamo anche se le spese per l'intelligenza artificiale venissero tagliate, l'altro rischio principale, che farebbe scendere le azioni."
+    },
+    "ja": {
+     "statement": "わたしたちの予想では、米国株(S&P 500)は2027年6月15日の終値が2026年12月17日の終値を上回ります。",
+     "why": "わたしたちは、期限の日までに米国株がこの終値より上がっていると予想しており、株価を押し上げる方向の見方です。木曜日の上昇相場では、人工知能(AI)を手がける企業に投資家が今も高い値段を払うことが示され、株価の追い風となります。米国株は12月に苦しい展開でした。米国の中央銀行にあたるFRBは新たな利上げに踏み切りましたが、それでも投資家はAI企業に高値を払いました。ただし、利上げそのものは株価の重荷です。企業の利益が伸び続ければ株価もそれについていくはずで、これは上昇要因です。予想が外れる主なリスクは、FRBが2027年に何度も利上げすること(株価の下げ要因)と、AIへの支出が減ること(同じく下げ要因)です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse aandelenmarkt (de S&P 500) op 15 juni 2027 hoger sluit dan bij het slot van 17 december 2026.",
+     "why": "Wij verwachten dat Amerikaanse aandelen op de einddatum hoger staan dan bij het slot, en dat duwt de markt omhoog. De koersstijging van donderdag liet zien dat beleggers nog altijd flink willen betalen voor bedrijven die kunstmatige intelligentie bouwen, wat de koersen omhoog duwt. Amerikaanse aandelen hadden wel een zware decembermaand. De Fed, de Amerikaanse centrale bank, heeft de rente opnieuw verhoogd, wat de koersen omlaag drukt, al betaalden beleggers toch nog veel voor bedrijven in kunstmatige intelligentie. Als de bedrijfswinsten blijven groeien, zouden de koersen die winsten moeten volgen, en dat duwt de markt omhoog. Meerdere nieuwe renteverhogingen door de Fed in 2027 zijn een grote bedreiging: die zouden de koersen omlaag drukken en ons ongelijk geven. Ook minder uitgaven aan kunstmatige intelligentie zouden de markt omlaag duwen en bewijzen dat we het mis hebben."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що американський фондовий ринок (індекс S&P 500) 15 червня 2027 року закриється вище, ніж 17 грудня 2026 року.",
+     "why": "Ми очікуємо, що до кінцевої дати американські акції будуть дорожчими, ніж на закритті, і це підштовхує ринок угору. Четвергове зростання показало, що інвестори й далі готові добре платити за компанії, які розвивають штучний інтелект, і це також тягне ринок угору. Грудень видався для американських акцій важким. ФРС, центральний банк США, знову підвищила ставку, а таке рішення тисне на акції вниз, хоча інвестори все одно не скупилися на компанії штучного інтелекту. Якщо прибутки компаній і далі зростатимуть, ціни акцій мають іти за ними, а це підтримує ринок угору. Головна загроза для нашого прогнозу полягає в тому, що ФРС ще кілька разів підвищить ставку у 2027 році: це тиснуло б на ринок униз, і тоді ми помилилися б. Друга головна загроза полягає в скороченні витрат на штучний інтелект: воно теж тягнуло б ринок униз і означало б, що ми помилилися."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国股市（标普500指数）在2027年6月15日的收盘价将高于2026年12月17日的收盘价。",
+     "why": "我们预计到截止日美股会高于当日收盘价，这对股市是利好；周四的上涨表明，投资者仍愿意为打造人工智能的公司付高价，这推动股价上行；美股12月表现不佳；美联储（美国央行）再度加息，投资者却仍愿为人工智能公司买单，不过加息本身会给股市带来压力；如果企业利润继续增长，股价应会随之上涨，这对股市有利；2027年美联储再多次加息是可能让我们判断出错的主要风险，这会压低股市；人工智能方面的支出削减同样是可能让我们判断出错的主要风险，也会拖累股市。"
     }
    }
   }
@@ -1692,9 +1756,41 @@
   "ledger": {
    "en_hash": "9a5c350911487c196d8ddb07dc1f256f8b9cae5ea8cb5686e3daef79c2a78e61",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Inflation, also der jährliche Anstieg der Preise, die Anleger für die nächsten 5 Jahre erwarten, am 12. März 2027 niedriger liegt als am 17. Dezember 2026.",
+     "why": "Unsere Einschätzung ist, dass sich Anleger weniger Sorgen über steigende Preise machen, was diesen Wert drücken dürfte. Die US-Verbraucherpreise sind im November leicht gesunken, weil Energie billiger wurde, und auch das spricht für einen Rückgang. Die Notenbank erhöht die Zinsen, um den Preisanstieg weiter zu bremsen, was die Inflationserwartungen dämpft. In der Vergangenheit ist dieser Wert nur in 47 von 100 Quartalen gefallen, also in weniger als der Hälfte; diese Bilanz spricht eher für einen Anstieg. Nach unserer Einschätzung sollten die Fakten zu den Verbraucherpreisen und den Zinserhöhungen aber schwerer wiegen als diese Bilanz, was für einen Rückgang spricht. Dieser Wert folgt meist dem Ölpreis. Wir liegen falsch, wenn die Angriffe am Golf den Ölpreis dauerhaft in die Höhe treiben und er über seinem Stand vom 17. Dezember 2026 bleibt, denn das würde auch diesen Wert nach oben treiben."
+    },
     "en": {
      "statement": "The inflation (yearly rise in prices) that investors expect over the next 5 years will be lower on March 12, 2027 than on December 17, 2026.",
      "why": "We expect investors to worry less about rising prices. US consumer prices slipped in November as energy became cheaper, and the central bank is raising interest rates to slow prices further. This measure fell in 47 in 100 past quarters. Those two facts should beat that. It tends to follow oil, so a lasting jump in oil from the Gulf attacks that leaves it above today's level would prove us wrong."
+    },
+    "es": {
+     "statement": "Prevemos que la inflación que los inversores esperan para los próximos 5 años será más baja el 12 de marzo de 2027 que el 17 de diciembre de 2026.",
+     "why": "Esperamos que a los inversores les preocupe menos la subida de los precios, lo que empuja esta medida a la baja. Los precios al consumo en EE. UU. bajaron ligeramente en noviembre gracias al abaratamiento de la energía, otro empuje a la baja. El banco central está subiendo los tipos de interés para frenar aún más la subida de los precios, lo que también presiona a la baja. En el pasado, esta medida cayó en 47 de cada 100 trimestres, es decir, en menos de la mitad, un historial que por sí solo favorece una subida. Aun así, creemos que los datos de precios al consumo y las subidas de tipos deberían pesar más que ese historial, empujando a la baja. Esta medida suele seguir al precio del petróleo. Nos equivocaríamos si los ataques en el Golfo provocaran un repunte duradero del petróleo que lo dejara por encima del nivel de hoy, lo que haría subir esta medida."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, l'inflation (la hausse annuelle des prix) que les investisseurs anticipent sur les 5 prochaines années sera plus basse le 12 mars 2027 que le 17 décembre 2026.",
+     "why": "Nous pensons que les investisseurs vont moins s'inquiéter de la hausse des prix, ce qui tirerait cette mesure vers le bas. Aux États-Unis, les prix à la consommation ont légèrement reculé en novembre grâce à la baisse des prix de l'énergie, un facteur de baisse. La banque centrale relève ses taux pour freiner davantage la hausse des prix, ce qui pousse aussi ces anticipations à la baisse. Par le passé, cette mesure n'a reculé que 47 trimestres sur 100, soit moins de la moitié du temps, ce qui plaide plutôt pour une hausse. Selon nous, les chiffres des prix à la consommation et les hausses de taux devraient toutefois l'emporter sur ce bilan, ce qui joue à la baisse. Cette mesure a tendance à suivre les prix du pétrole. Une flambée durable du pétrole après les attaques dans le Golfe, qui le maintiendrait au-dessus de son niveau de ce jour, ferait monter cette mesure et nous donnerait tort."
+    },
+    "it": {
+     "statement": "Secondo la nostra ipotesi, l'inflazione (l'aumento annuo dei prezzi) che gli investitori si aspettano per i prossimi 5 anni sarà più bassa il 12 marzo 2027 rispetto al 17 dicembre 2026.",
+     "why": "Ci aspettiamo che gli investitori si preoccupino meno dell'aumento dei prezzi, e questo spinge l'indicatore al ribasso. A novembre i prezzi al consumo negli Stati Uniti sono scesi leggermente grazie al calo dell'energia, un altro elemento che lo spinge verso il basso. La banca centrale sta alzando i tassi d'interesse per frenare ancora la corsa dei prezzi, e anche questo lo spinge giù. In passato questo indicatore è sceso in 47 trimestri su 100, quindi in una minoranza dei casi: un precedente che di per sé gioca a favore del rialzo. Secondo noi, però, i dati sui prezzi al consumo e sui rialzi dei tassi dovrebbero pesare più di questo precedente, spingendo l'indicatore al ribasso. Questo indicatore tende a seguire l'andamento del petrolio. Ci sbagliamo se gli attacchi nel Golfo provocano un rialzo duraturo del petrolio che lo lasci sopra il livello di oggi: questo spingerebbe l'indicatore verso l'alto."
+    },
+    "ja": {
+     "statement": "わたしたちの予想では、投資家が見込む今後5年間のインフレ率(物価の年間上昇率)は、2027年3月12日に2026年12月17日の水準を下回ります。",
+     "why": "わたしたちは、物価上昇への投資家の不安が和らぐと予想しており、この指標の押し下げ要因とみています。米国の11月の消費者物価はエネルギー価格の下落で小幅に低下し、これも押し下げ要因です。中央銀行は物価上昇をさらに抑えるために利上げを進めており、指標の低下につながります。過去にこの指標が下がったのは100クオーターのうち47クオーターで、下がった回のほうが少なく、この点は押し上げ方向に働きます。ただ、わたしたちは消費者物価と利上げをめぐる材料のほうが過去の傾向より重いとみており、押し下げ要因と考えます。この指標は原油価格に連動しやすい傾向があります。湾岸での攻撃で原油が持続的に急騰し、本日の水準を上回ったままになれば、この予想は外れます(指標の押し上げ要因)。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de inflatie (de jaarlijkse prijsstijging) die beleggers voor de komende 5 jaar verwachten, op 12 maart 2027 lager ligt dan op 17 december 2026.",
+     "why": "Wij verwachten dat beleggers zich minder zorgen gaan maken over stijgende prijzen, wat de verwachte inflatie omlaag duwt. De Amerikaanse consumentenprijzen daalden in november doordat energie goedkoper werd; ook dat duwt omlaag. De centrale bank verhoogt de rente om de prijsstijgingen verder af te remmen, wat de verwachte inflatie eveneens omlaag drukt. In het verleden daalde deze maatstaf in 47 van de 100 kwartalen, dus in een minderheid van de kwartalen, en dat wijst eerder omhoog. Volgens ons wegen de cijfers over de consumentenprijzen en de renteverhogingen zwaarder dan dat verleden, wat omlaag wijst. Deze maatstaf volgt doorgaans de olieprijs. Als de aanvallen in de Golf zorgen voor een blijvende sprong in de olieprijs, waardoor olie boven het huidige niveau blijft, hebben we het mis; dat zou de verwachte inflatie omhoog duwen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що інфляція (річне зростання цін), яку інвестори закладають на наступні 5 років, 12 березня 2027 року буде нижчою, ніж 17 грудня 2026 року.",
+     "why": "Ми очікуємо, що інвестори менше хвилюватимуться через зростання цін, і це тягне показник униз. У листопаді споживчі ціни в США трохи знизилися, бо подешевшала енергія, і це теж тисне на показник униз. Центральний банк підвищує відсоткові ставки, щоб іще більше пригальмувати зростання цін, а це тягне очікувану інфляцію вниз. Історично цей показник знижувався в 47 зі 100 минулих кварталів, тобто частіше він не падав, і сама по собі ця статистика підтримує його вгору. Проте, на нашу думку, свіжі дані про споживчі ціни та підвищення ставок мають переважити цю статистику й потягнути показник униз. Цей показник зазвичай рухається слідом за цінами на нафту. Якщо через атаки в Перській затоці нафта надовго подорожчає і залишиться вище рівня 17 грудня 2026 року, ми помилимося, адже таке подорожчання штовхає показник угору."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，投资者对未来5年通胀（物价每年上涨的幅度）的预期，在2027年3月12日将低于2026年12月17日的水平。",
+     "why": "我们预计投资者对物价上涨的担忧会减轻，这会压低该指标；由于能源变便宜，美国11月消费者物价有所回落，这同样会压低该指标；央行正在加息，以便让物价涨势再放缓，这也会拉低通胀预期；过去100个季度中，该指标有47个季度下跌，跌的季度比不跌的少，这样的历史记录对它偏向上行；但我们认为消费者物价和加息方面的事实应会压过历史记录，推动该指标走低；该指标往往跟随油价变动；如果海湾地区遭袭导致油价持续大涨，并停留在今天的水平之上，我们的判断就错了，这会推高该指标。"
     }
    }
   }

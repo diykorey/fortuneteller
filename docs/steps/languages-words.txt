@@ -1,0 +1,280 @@
+Step 96, the amendment of 2026-12-26: what the commands printed. Nothing changed.
+
+## The 36 texts short of a language on main before the run, day, card, guess, languages held
+2026-11-22 ledger COIN|down|2026-12-31|news en only
+2026-11-22 ledger COMP|down|2026-11-27|news en only
+2026-11-22 ledger GC / XAU|down|2026-12-21|news en only
+2026-11-26 ledger VIX|down|2027-01-08|grounded en only
+2026-11-30 ledger EURUSD|down|2026-12-31|grounded en only
+2026-12-01 ledger COMP|up|2027-04-30|news en only
+2026-12-01 ledger USDCNY|down|2027-06-30|news en only
+2026-12-01 ledger USDJPY|down|2027-06-30|news en only
+2026-12-06 ledger UGA|down|2027-11-19|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-09 ledger UGA|down|2026-12-31|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-10 front DXY|up|2026-12-18|news ['en', 'es', 'fr', 'ja', 'uk', 'zh-Hans']
+2026-12-10 ledger SPY / ES|up|2027-01-22|news en only
+2026-12-13 ledger SPY / ES|up|2027-03-12|news en only
+2026-12-14 ledger CORN|down|2027-02-12|news en only
+2026-12-15 ledger COMP|up|2027-11-15|news en only
+2026-12-15 ledger ETH|down|2027-04-30|grounded en only
+2026-12-15 ledger SMI|up|2027-09-30|news en only
+2026-12-15 ledger SPY / ES|up|2027-10-15|news en only
+2026-12-15 ledger UKX|down|2027-02-12|grounded en only
+2026-12-15 front USDCAD|down|2027-04-30|news en only
+2026-12-15 ledger USDCAD|down|2027-04-30|news en only
+2026-12-15 ledger XLU|up|2027-09-30|news en only
+2026-12-17 ledger ITB|down|2027-01-22|grounded en only
+2026-12-17 ledger SPY / ES|up|2027-06-15|news en only
+2026-12-17 ledger T5YIE|down|2027-03-12|grounded en only
+2026-12-20 ledger ETH|down|2027-06-30|grounded ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'uk']
+2026-12-20 ledger GBPUSD|down|2027-02-26|grounded ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-21 ledger CORN|down|2027-06-15|grounded en only
+2026-12-21 ledger T5YIE|down|2027-09-15|grounded en only
+2026-12-21 ledger USDCNY|up|2027-06-30|grounded ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-21 ledger USDJPY|down|2027-06-11|grounded ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'uk']
+2026-12-23 ledger BRN|down|2027-01-08|news en only
+2026-12-23 ledger GC / XAU|down|2027-03-05|news en only
+2026-12-23 ledger UGA|down|2027-01-08|news en only
+2026-12-25 ledger BTC|down|2027-08-31|grounded ['en', 'es', 'fr', 'it', 'ja', 'nl', 'uk', 'zh-Hans']
+2026-12-25 ledger ETH|down|2027-09-15|grounded ['de', 'en', 'fr', 'ja']
+36
+
+## The runs: uv run fortuneteller languages --day D --save OUT
+held: COMP 2026-11-27 all missing; direction None not 'down'; from None not '2026-11-20'; last None not '2026-11-27'; label None not 'our guess'
+held: GC / XAU 2026-12-21 all missing; direction None not 'down'; from None not '2026-11-20'; last None not '2026-12-21'; label None not 'our guess'
+held: COIN 2026-12-31 all market None not 'COIN'
+languages: 2026-11-22, 12 guesses, 4 calls, 0.9 minutes, 3 held
+languages: 2026-11-26, 17 guesses, 22 calls, 1.7 minutes, 0 held
+languages: 2026-11-30, 21 guesses, 20 calls, 1.1 minutes, 0 held
+languages: 2026-12-01, 26 guesses, 20 calls, 2.2 minutes, 0 held
+held: UGA 2027-11-19 all numbers: [214.4] not on the sheet, [1.0, 214400000.0] missing
+languages: 2026-12-06, 9 guesses, 4 calls, 0.6 minutes, 1 held
+held: UGA 2026-12-31 zh-Hans numbers: [] not on the sheet, [11.0, 12.0] missing
+held: UGA 2026-12-31 ja numbers: [] not on the sheet, [11.0, 12.0] missing
+languages: 2026-12-09, 8 guesses, 28 calls, 1.1 minutes, 1 held
+languages: 2026-12-10, 12 guesses, 20 calls, 1.1 minutes, 0 held
+held: SPY / ES 2027-03-12 all hedge 'low' not 'medium'; points ['up', 'down', 'up', 'up', 'down', 'down', 'up', 'up', 'up', 'up'] not ['up', 'down', 'up', 'none', 'down', 'down', 'up', 'none', 'down', 'down']; effects ['up', 'down', 'down', 'down', 'up', 'up', 'up', 'down', 'down', 'up'] not ['up', 'down', 'down', 'down', 'up', 'up', 'up', 'none', 'down', 'down']
+languages: 2026-12-13, 68 guesses, 4 calls, 0.7 minutes, 1 held
+languages: 2026-12-14, 67 guesses, 18 calls, 0.7 minutes, 0 held
+held: SPY / ES 2027-10-15 all effects ['up', 'down', 'up', 'up', 'down'] not ['up', 'up', 'up', 'up', 'down']
+held: ETH 2027-04-30 all extra
+held: USDCAD 2027-04-30 zh-Hans number words ['两']
+languages: 2026-12-15, 88 guesses, 26 calls, 3.1 minutes, 3 held
+languages: 2026-12-17, 82 guesses, 24 calls, 2.4 minutes, 0 held
+held: ETH 2027-06-30 de extra
+held: GBPUSD 2027-02-26 de extra
+held: GBPUSD 2027-02-26 es extra
+held: GBPUSD 2027-02-26 nl extra
+held: ETH 2027-06-30 ja numbers: [1.0] not on the sheet, [] missing
+held: GBPUSD 2027-02-26 ja extra
+languages: 2026-12-20, 22 guesses, 30 calls, 1.9 minutes, 2 held
+languages: 2026-12-21, 90 guesses, 24 calls, 3.1 minutes, 0 held
+languages: 2026-12-23, 27 guesses, 20 calls, 15.3 minutes, 0 held
+held: ETH 2027-09-15 fr extra
+held: ETH 2027-09-15 es extra
+held: ETH 2027-09-15 nl extra
+held: ETH 2027-09-15 zh-Hans number words ['二']; extra
+held: ETH 2027-09-15 ja numbers: [1.0, 2.0] not on the sheet, [] missing; number words ['四']; extra
+languages: 2026-12-25, 17 guesses, 34 calls, 1.9 minutes, 1 held
+
+## The texts still short after them
+2026-11-22 ledger COIN|down|2026-12-31|news en only
+2026-11-22 ledger COMP|down|2026-11-27|news en only
+2026-11-22 ledger GC / XAU|down|2026-12-21|news en only
+2026-12-06 ledger UGA|down|2027-11-19|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-09 ledger UGA|down|2026-12-31|oil ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-10 front DXY|up|2026-12-18|news ['en', 'es', 'fr', 'ja', 'uk', 'zh-Hans']
+2026-12-13 ledger SPY / ES|up|2027-03-12|news en only
+2026-12-15 ledger ETH|down|2027-04-30|grounded en only
+2026-12-15 ledger SPY / ES|up|2027-10-15|news en only
+2026-12-15 front USDCAD|down|2027-04-30|news ['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'uk']
+2026-12-20 ledger GBPUSD|down|2027-02-26|grounded ['de', 'en', 'es', 'fr', 'it', 'nl', 'uk', 'zh-Hans']
+2026-12-25 ledger ETH|down|2027-09-15|grounded ['de', 'en', 'fr', 'it', 'ja', 'uk']
+12
+
+## The new files against main's, text by text (compare.py below)
+As the runs left them:
+LOST TEXT 2026-12-06 DAX|up|2026-12-18|news front
+LOST TEXT 2026-12-10 DXY|up|2026-12-18|news front
+LOST TEXT 2026-12-20 BRN|up|2026-12-23|news front
+lost 3 changed 0 added 173 whole 24
+With those three put back from main by hand:
+lost 0 changed 0 added 173 whole 24
+
+## The 24 made whole: the numbers their notes leave out, the languages each had before, and, where a
+## number is left out, the English beside its notes (notes.py below)
+## 2026-11-26 ledger VIX|down|2027-01-08|grounded left out: [2.0] had 1
+EN: The stock market's fear gauge (VIX) will close lower on January 8, 2027 than it did on November 25, 2026. The fear gauge measures how big a swing traders expect in US stocks. It jumped after the AI sell-off pushed the S&P 500 more than 10 in 100 below its record, which is what a correction means. Over a span this long, the gauge has fallen 54 in 100 times (it rose 46 in 100 over a month). It usually drops back after a spike, and on November 25 stocks recovered from a 1,000-point fall in the Dow to finish positive. Two things are already expected: the Fed (the US central bank) raising rates on December 9 and the Bank of Japan raising rates on December 18. When nothing is left to surprise, fear tends to ease. We are wrong if AI stocks or Middle East attacks bring a fresh wave of selling.
+ - The fear gauge jumped after the AI sell-off pushed the S&P 500 more than 10 in 100 below its record, which is what a correction means.
+ - Over a span this long the fear gauge has fallen 54 in 100 times, while it rose 46 in 100 times over a month.
+ - The fear gauge usually drops back after a spike.
+ - On November 25 US stocks recovered from a 1,000-point fall in the Dow to finish positive.
+ - Traders already expect the Fed, the US central bank, to raise rates on December 9.
+ - Traders already expect the Bank of Japan to raise rates on December 18.
+ - When nothing is left to surprise traders, fear tends to ease.
+ - The guess would be proved wrong if AI stocks or Middle East attacks bring a fresh wave of selling in stocks.
+
+## 2026-11-30 ledger EURUSD|down|2026-12-31|grounded left out: [3.0] had 1
+EN: One euro will buy fewer US dollars on December 31, 2026 than at the close on November 30, 2026. We expect the euro to keep losing ground to the dollar through December. Over a month, the euro has risen against the dollar 50 times in 100, so this is a coin flip without news. Three things in today's news tip it. The US central bank (the Fed) is about 96 to 99 in 100 likely to raise its interest rate on December 9. German inflation cooled, which takes pressure off Europe's central bank to raise rates of its own. And the dollar index just hit a 20-month high. Higher US rates make dollars more attractive to hold. We are wrong if the Fed signals that this is its last rate rise, or if eurozone inflation surprises upward, and the euro ends the year above today's close.
+ - The guessers expect the euro to keep losing ground to the US dollar through December.
+ - Over a month, the euro has risen against the US dollar 50 times in 100, so without news the outcome is a coin flip.
+ - The US Federal Reserve is about 96 to 99 in 100 likely to raise its interest rate on December 9.
+ - German inflation cooled.
+ - Cooler German inflation takes pressure off the European Central Bank to raise its own interest rates.
+ - The US dollar index just hit a 20-month high.
+ - Higher US interest rates make US dollars more attractive to hold.
+ - The guess would be proved wrong if the US Federal Reserve signals that this is its last rate rise and the euro ends the year above the November 30 close.
+ - The guess would be proved wrong if eurozone inflation surprises upward and the euro ends the year above the November 30 close.
+
+## 2026-12-01 ledger COMP|up|2027-04-30|news left out: [2.0] had 1
+EN: US tech stocks (Nasdaq Composite) will close higher on April 30, 2027 than they close on December 1, 2026, when they traded near 24,700 points. Tech stocks fell about 10 in 100 in November. On December 1 they bounced by about 1 in 100 after Nvidia announced a partnership with Cerebras, and a big data-center power contract added to the lift. Spending on AI is still growing. We expect that to pull tech stocks back up over five months. Two things could prove us wrong: the Fed's rate rises push loan costs high enough to hurt tech companies, or Washington's questioning of Nvidia leads to new limits on the company. Either could leave the Nasdaq below its December 1 close on April 30, 2027.
+ - US tech stocks fell about 10 in 100 during November.
+ - On December 1, US tech stocks bounced by about 1 in 100 after Nvidia announced a partnership with Cerebras.
+ - A big data-center power contract added to the lift in tech stocks on December 1.
+ - Spending on AI is still growing.
+ - The guessers expect growing AI spending to pull tech stocks back up over 5 months.
+ - The Fed's rate rises could push loan costs high enough to hurt tech companies, which would prove the guess wrong.
+ - Washington's questioning of Nvidia could lead to new limits on the company, which would prove the guess wrong.
+ - Either risk could leave the Nasdaq below its December 1 close on April 30, 2027, which would prove the guess wrong.
+
+## 2026-12-01 ledger USDCNY|down|2027-06-30|news left out: [] had 1 half
+
+## 2026-12-01 ledger USDJPY|down|2027-06-30|news left out: [2.0] had 1
+EN: One US dollar will buy fewer Japanese yen on June 30, 2027 than on December 1, 2026, when it bought about 160 yen. The dollar is near 160 yen. Japan's officials have stepped into the market near this level in the past to support the yen. The Bank of Japan, Japan's central bank, is widely expected to raise its rate on December 18. Some analysts see another rise by March, and the Fed is likely to stop raising rates during 2027. A smaller interest gap between the two countries should strengthen the yen by mid-2027. The guess fails if the dollar buys 160 yen or more on June 30, 2027. That could happen if the Fed keeps raising rates while Japan moves slowly.
+ - One US dollar buys about 160 yen, near that level.
+ - Japan's officials have stepped into the market near 160 yen per dollar in the past to support the yen.
+ - The Bank of Japan is widely expected to raise its rate on December 18.
+ - Some analysts expect the Bank of Japan to raise its rate again by March.
+ - The Fed is likely to stop raising rates during 2027.
+ - A smaller interest gap between the US and Japan should strengthen the yen by mid-2027.
+ - The guess fails if one dollar buys 160 yen or more on June 30, 2027.
+ - The Fed could keep raising rates while Japan moves slowly, which would prove the guess wrong.
+
+## 2026-12-10 ledger SPY / ES|up|2027-01-22|news left out: [2.0] had 1
+EN: The US stock market (S&P 500) will close higher on January 22, 2027 than on December 10, 2026, when it closed near 7,139 points after a sharp drop. Today the S&P 500 fell about 1.6 in 100. Two worries drove it: a data-center builder stopped construction because it ran short of money, and the Fed (the US central bank) raised its interest rate. But the inflation report matched forecasts, and prices even fell slightly in November. We expect that after a scare like this, buyers come back within a few weeks, including in the usual year-end buying. We are wrong if more AI building projects get cancelled or funding problems spread to lenders, which would push the index below about 7,139 points on January 22.
+ - The S&P 500 fell about 1.6 in 100 today, closing near 7,139 points.
+ - A data-center builder stopped construction because it ran short of money, which worried investors.
+ - The Fed, the US central bank, raised its interest rate, which worried investors.
+ - The inflation report matched forecasts.
+ - Prices fell slightly in November.
+ - The guessers expect buyers to come back within a few weeks after a scare like this, including in the usual year-end buying.
+ - The guess would be proven wrong if more AI building projects get cancelled or funding problems spread to lenders, pushing the S&P 500 below about 7,139 points on January 22.
+
+## 2026-12-14 ledger CORN|down|2027-02-12|news left out: [] had 1
+
+## 2026-12-15 ledger COMP|up|2027-11-15|news left out: [] had 1
+
+## 2026-12-15 ledger SMI|up|2027-09-30|news left out: [] had 1
+
+## 2026-12-15 ledger UKX|down|2027-02-12|grounded left out: [] had 1
+
+## 2026-12-15 ledger USDCAD|down|2027-04-30|news left out: [] had 1 half
+
+## 2026-12-15 ledger XLU|up|2027-09-30|news left out: [] had 1
+
+## 2026-12-17 ledger ITB|down|2027-01-22|grounded left out: [] had 1 half
+
+## 2026-12-17 ledger SPY / ES|up|2027-06-15|news left out: [6.0] had 1
+EN: The US stock market (S&P 500) will close higher on June 15, 2027 than on December 17, 2026. We expect US shares to be higher in six months. Thursday's rally showed investors still pay up for companies building artificial intelligence, even after a rough December and a fresh rate rise by the Fed, the US central bank. If company profits keep growing, share prices should follow. The main threats are several more rate rises in 2027 or a cut in spending on artificial intelligence. We are wrong if the index closes on June 15 at or below its December 17 close.
+ - The writers expect US shares to be higher by the end date than at the close.
+ - Thursday's rally showed that investors still pay up for companies building artificial intelligence.
+ - US shares had a rough December.
+ - The Fed, the US central bank, made a fresh rate rise, yet investors still paid up for artificial intelligence companies.
+ - If company profits keep growing, share prices should follow them.
+ - Several more rate rises by the Fed in 2027 are a main threat that would prove the guess wrong.
+ - A cut in spending on artificial intelligence is a main threat that would prove the guess wrong.
+
+## 2026-12-17 ledger T5YIE|down|2027-03-12|grounded left out: [2.0] had 1
+EN: The inflation (yearly rise in prices) that investors expect over the next 5 years will be lower on March 12, 2027 than on December 17, 2026. We expect investors to worry less about rising prices. US consumer prices slipped in November as energy became cheaper, and the central bank is raising interest rates to slow prices further. This measure fell in 47 in 100 past quarters. Those two facts should beat that. It tends to follow oil, so a lasting jump in oil from the Gulf attacks that leaves it above today's level would prove us wrong.
+ - The writers expect investors to worry less about rising prices.
+ - US consumer prices slipped in November as energy became cheaper.
+ - The central bank is raising interest rates to slow price rises further.
+ - This measure fell in 47 in 100 past quarters, which is below half.
+ - The writers say the facts on consumer prices and rate rises should beat the past record.
+ - This measure tends to follow oil prices.
+ - A lasting jump in oil from the Gulf attacks that leaves oil above today's level would prove the guess wrong.
+
+## 2026-12-20 ledger ETH|down|2027-06-30|grounded left out: [] had 8
+
+## 2026-12-21 ledger CORN|down|2027-06-15|grounded left out: [] had 1
+
+## 2026-12-21 ledger T5YIE|down|2027-09-15|grounded left out: [] had 1
+
+## 2026-12-21 ledger USDCNY|up|2027-06-30|grounded left out: [2.0] had 8
+EN: One US dollar will buy more Chinese yuan on June 30, 2027 than at the close on December 21, 2026. We expect the yuan to slip as the two countries move apart. China kept its lending rates unchanged on Monday and may cut them next year, while the US is raising its own. China also set its daily guide rate slightly weaker on Monday. Over a quarter, the dollar rose against the yuan 40 in 100 times, and over a year 52 in 100. The rate gap should beat both. China steers its currency closely and could block this. Fewer yuan per dollar on June 30 would prove us wrong.
+ - The authors expect the yuan to slip as the US and China move apart.
+ - China kept its lending rates unchanged on Monday.
+ - China may cut its lending rates next year.
+ - The US is raising its own interest rates.
+ - China set its daily guide rate for the yuan slightly weaker on Monday.
+ - Over a quarter, the dollar rose against the yuan 40 in 100 times.
+ - Over a year, the dollar rose against the yuan 52 in 100 times.
+ - The authors say the interest rate gap between the US and China should give better odds than both the 40 in 100 quarterly and 52 in 100 yearly base rates.
+ - China steers its currency closely and could block the yuan's slide, which would prove the guess wrong.
+ - Fewer yuan per dollar on June 30 than at the close would prove the guess wrong.
+
+## 2026-12-21 ledger USDJPY|down|2027-06-11|grounded left out: [] had 8
+
+## 2026-12-23 ledger BRN|down|2027-01-08|news left out: [] had 1
+
+## 2026-12-23 ledger GC / XAU|down|2027-03-05|news left out: [] had 1
+
+## 2026-12-23 ledger UGA|down|2027-01-08|news left out: [2.0] had 1
+EN: US gasoline prices (UGA fund) will be lower on January 8, 2027 than at the December 23, 2026 close. Gasoline prices fell about 8 in 100 in November, according to the government's inflation report. Crude oil, the main input, dropped again on December 23 after President Trump played down new strikes on Iran. Early January is also a time of weak driving demand. We expect the fund to slip further over the next two weeks. We would be wrong if crude rebounds on fresh Middle East trouble or a US refinery outage tightens supply.
+ - The government's inflation report shows US gasoline prices fell about 8 in 100 in November.
+ - Crude oil, the main input for gasoline, dropped again on December 23 after President Trump played down new strikes on Iran.
+ - Driving demand is typically weak in early January.
+ - The guess would be proven wrong if crude oil rebounds on fresh Middle East trouble.
+ - The guess would be proven wrong if a US refinery outage tightens gasoline supply.
+
+## 2026-12-25 ledger BTC|down|2027-08-31|grounded left out: [] had 8
+
+## short.py FOLDER: the texts short of a language
+import json,glob,sys
+L=9;n=0
+for f in sorted(glob.glob(sys.argv[1]+"/docs/predicts/langs/2*.json")):
+    d=json.load(open(f))
+    for k,kinds in d.items():
+        for kd,p in kinds.items():
+            if isinstance(p,dict) and "texts" in p and len(p["texts"])<L:
+                n+=1; print(f[-15:-5],kd,k,sorted(p["texts"]) if len(p["texts"])>1 else "en only")
+print(n)
+
+## compare.py CLONE MAIN, MAIN the commit before the run
+import glob,json,subprocess,sys
+W=sys.argv[1]; MAIN=sys.argv[2]; lost=chg=add=whole=0
+for f in sorted(glob.glob(W+"/docs/predicts/langs/2*.json")):
+    day=f[-15:-5]
+    was=subprocess.run(["git","-C",W,"show",f"{MAIN}:docs/predicts/langs/{day}.json"],capture_output=True,text=True).stdout
+    old=json.loads(was); new=json.load(open(f))
+    for k,kinds in old.items():
+        for kd,p in kinds.items():
+            q=new.get(k,{}).get(kd)
+            if q is None: print("LOST TEXT",day,k,kd); lost+=1; continue
+            for l,t in p["texts"].items():
+                if l not in q["texts"]: lost+=1; print("LOST",day,k,l)
+                elif q["texts"][l]!=t: chg+=1; print("CHG",day,k,l)
+            a=len(q["texts"])-len(p["texts"]); add+=a
+            if a and len(q["texts"])==9: whole+=1
+print("lost",lost,"changed",chg,"added",add,"whole",whole)
+
+## notes.py CLONE OLD, OLD holding main's files
+import json,sys
+W=sys.argv[1]; sys.path.insert(0,W+"/src")
+from fortuneteller.__main__ import guess_numbers
+O="OUT"
+import glob
+old=sys.argv[2]
+for f in sorted(glob.glob(old+"/docs/predicts/langs/2*.json")):
+    day=f[-15:-5]; a=json.load(open(f)); b=json.load(open(f"{W}/docs/predicts/langs/{day}.json"))
+    for k,ks in a.items():
+        for kd,p in ks.items():
+            if len(p["texts"])==9 or len(b[k][kd]["texts"])<9: continue
+            d=json.load(open(f"{O}/{day}.calls.json"))
+            s=next(s for s in d["sheets"].values() if s["key"]==k and s["kind"]==kd)
+            en=s["english"]["statement"]+" "+s["english"]["why"]
+            ex=[n for n in guess_numbers(en,"en") if n not in s["numbers"]]
+            print("\n##",day,kd,k,"left out:",ex, "had",len(p["texts"]), "half" if " half" in en else "")
+            if ex:
+                print("EN:",en)
+                for q in s["points"]: print(" -",q["fact"])

@@ -7,6 +7,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-26 | Step 96: a small number spelled as a word no longer holds a guess; 68 of the 80 past texts short of a language now have all nine | [results](steps/languages.md#a-small-number-spelled-as-a-word-2026-12-26) |
 | 2026-12-26 | Step 21, step 3: the runner's weekday evenings pass, three of three (2026-12-21, 12-24, 12-25); the morning's second day is 2026-12-31 | [the evenings](steps/move-to-runner.md#the-evening) |
 | 2026-12-24 | The project moved to a new repository, its history kept commit for commit under one email; pull requests up to #777 stay in the old, private one | [#1](https://github.com/diykorey/fortuneteller/pull/1) |
 | 2026-12-23 | Step 96: translations keep the price a guess names and what each reason does to the market; the owner accepted one bar's narrow miss | [#768](https://github.com/diykorey/fortuneteller-old/pull/768) |

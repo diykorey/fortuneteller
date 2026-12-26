@@ -44,9 +44,41 @@
   "ledger": {
    "en_hash": "b05893926e3cc45e79b57cc0fe40835c0f5c165cebd695e2679e82aab0f9d792",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Preis für Rohöl der Sorte Brent am 8. Januar 2027 niedriger liegt als zum Handelsschluss am 23. Dezember 2026; an jenem Tag kostete ein Barrel rund 91 Dollar.",
+     "why": "Am 23. Dezember fiel Brent um etwa 3 Dollar je Barrel, nachdem Präsident Trump erklärt hatte, er plane vorerst keine neuen Angriffe auf Iran; das drückt den Ölpreis. Dieser Rückgang macht den angstgetriebenen Preissprung vom Vortag wieder zunichte, was ebenfalls für einen niedrigeren Ölpreis spricht. Die Kriegsgefahr rund um Iran ist gesunken, auch das belastet den Preis. Über die Feiertage ist der Handel ruhig, und wir erwarten, dass der Ölpreis in den nächsten 2 Wochen dadurch nach unten abdriftet. Wir liegen falsch, wenn es im Golf erneut Angriffe auf Tanker oder Ölanlagen gibt: Das würde Brent wieder über etwa 93 Dollar je Barrel treiben. Ebenso lägen wir falsch, wenn die USA ihren Kurs ändern und Iran drohen; auch dann stiege Brent wieder über etwa 93 Dollar je Barrel."
+    },
     "en": {
      "statement": "Brent crude oil will be cheaper on January 8, 2027 than at its December 23, 2026 settlement, after trading near 91 dollars a barrel that day.",
      "why": "Oil fell about 3 dollars on December 23 after President Trump said he had no near-term plan to resume strikes on Iran. That reverses the fear-driven jump of the day before. With less war risk and quiet holiday trading, we expect prices to drift lower over the next two weeks. We would be wrong if tankers or oil sites in the Gulf are attacked again, or if the US changes its stance and threatens Iran, which would push Brent back above about 93 dollars."
+    },
+    "es": {
+     "statement": "Creemos que el Brent estará más barato el 8 de enero de 2027 que en su cierre del 23 de diciembre de 2026, día en que cotizó cerca de 91 dólares por barril.",
+     "why": "El 23 de diciembre el Brent cayó unos 3 dólares por barril después de que el presidente Trump dijera que no tenía previsto reanudar pronto los ataques contra Irán, lo que empuja el precio a la baja. Esa caída deshace la subida del día anterior, provocada por el miedo, y apunta también a un petróleo más barato. El riesgo de guerra en torno a Irán es menor, lo que presiona igualmente el precio hacia abajo. Con las fiestas el mercado está tranquilo, y esperamos que eso permita que el petróleo vaya bajando poco a poco durante las próximas 2 semanas. Nos equivocamos si nuevos ataques contra petroleros o instalaciones petrolíferas del Golfo Pérsico vuelven a llevar el Brent por encima de unos 93 dólares por barril, porque harían subir el precio. También nos equivocamos si Estados Unidos cambia de postura y amenaza a Irán, lo que devolvería el Brent por encima de unos 93 dólares por barril."
+    },
+    "fr": {
+     "statement": "Nous pensons que le pétrole Brent sera moins cher le 8 janvier 2027 qu'à sa clôture du 23 décembre 2026, jour où il s'échangeait autour de 91 dollars le baril.",
+     "why": "Le 23 décembre, le Brent a perdu environ 3 dollars le baril après que le président Trump a déclaré ne pas prévoir de reprendre prochainement les frappes contre l'Iran, ce qui tire les prix vers le bas. Ce recul efface la flambée de la veille, provoquée par la peur, et pèse lui aussi sur les cours. Le risque de guerre autour de l'Iran a diminué, ce qui pousse encore le prix à la baisse. Pendant les fêtes, les échanges sont calmes, et nous nous attendons à ce que les cours du pétrole glissent doucement vers le bas au cours des 2 prochaines semaines. À l'inverse, de nouvelles attaques contre des pétroliers ou des installations pétrolières dans le Golfe feraient remonter le Brent au-dessus d'environ 93 dollars le baril, et nous aurions tort. De même, si les États-Unis changeaient de ton et menaçaient l'Iran, le Brent repartirait à la hausse au-dessus d'environ 93 dollars le baril, ce qui nous donnerait tort."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il petrolio Brent costi meno l'8 gennaio 2027 rispetto alla chiusura del 23 dicembre 2026, giornata in cui era scambiato intorno ai 91 dollari al barile.",
+     "why": "Il 23 dicembre il Brent è sceso di circa 3 dollari al barile dopo che il presidente Trump ha dichiarato di non avere in programma, a breve, una ripresa degli attacchi contro l'Iran, e questo spinge il prezzo verso il basso. Il calo del 23 dicembre annulla il balzo del giorno prima, dovuto alla paura, e anche questo pesa sul prezzo. Il rischio di guerra attorno all'Iran è più basso, il che spinge il petrolio al ribasso. Le contrattazioni del periodo festivo sono tranquille e, secondo noi, nelle prossime 2 settimane lasceranno scivolare il prezzo verso il basso. Ci sbagliamo se nuovi attacchi a petroliere o impianti petroliferi nel Golfo riporteranno il Brent sopra i 93 dollari circa al barile, spingendolo al rialzo. Ci sbagliamo anche se gli Stati Uniti cambieranno linea e minacceranno l'Iran: anche in questo caso il Brent risalirebbe sopra i 93 dollari circa al barile."
+    },
+    "ja": {
+     "statement": "北海ブレント原油は2026年12月23日にバレル当たり91ドル前後で取引されましたが、私たちは2027年1月8日の価格が同日の清算値を下回ると予想しています。",
+     "why": "12月23日、トランプ大統領がイランへの攻撃を近く再開する考えはないと述べたことを受け、ブレント原油はバレル当たり約3ドル下落しました。これは原油価格の下げ材料です。この日の下落は、前日に不安から急騰した分を打ち消す動きで、これも下げ材料です。イランをめぐる戦争リスクは低下しており、価格を押し下げる方向に働きます。年末年始の取引は閑散としており、この先2週間は原油価格がじりじりと下がっていくと私たちはみています。一方で、湾岸地域でタンカーや石油施設への攻撃が再び起きれば、ブレントはバレル当たり約93ドルを上回る水準まで押し上げられ、私たちの予想は外れることになります。また、米国が姿勢を変えてイランを威嚇した場合も、ブレントは約93ドルを上回る水準まで押し戻され、予想は外れることになります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat Brent-olie op 8 januari 2027 goedkoper is dan bij het slot van 23 december 2026, toen er rond 91 dollar per vat werd gehandeld.",
+     "why": "Brent zakte op 23 december zo'n 3 dollar per vat nadat president Trump zei dat hij op korte termijn geen plannen heeft om de aanvallen op Iran te hervatten; dat drukt de olieprijs. Die daling maakt de door angst gedreven prijssprong van de dag ervoor ongedaan, wat de prijs eveneens omlaag duwt. Het oorlogsrisico rond Iran is kleiner, en ook dat drukt de olieprijs. De handel rond de feestdagen is rustig; wij verwachten dat de olieprijs daardoor de komende 2 weken verder wegzakt. Nieuwe aanvallen op tankers of olie-installaties in de Golf zouden Brent weer boven ongeveer 93 dollar per vat stuwen, en dan zitten we ernaast. Dat geldt ook als de VS van koers verandert en Iran gaat bedreigen: ook dan zou Brent weer boven ongeveer 93 dollar per vat stijgen en hebben we het mis."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 8 січня 2027 року нафта марки Brent коштуватиме дешевше, ніж на закритті 23 грудня 2026 року, коли вона торгувалася біля 91 долара за барель.",
+     "why": "23 грудня Brent подешевшала приблизно на 3 долари за барель після того, як президент Трамп заявив, що найближчим часом не планує відновлювати удари по Ірану, і це тисне на ціну нафти вниз. Це падіння перекреслює викликаний страхом стрибок ціни напередодні, що також тягне нафту донизу. Ризик війни навколо Ірану зменшився, а це теж здешевлює нафту. Святкова торгівля спокійна, і ми очікуємо, що впродовж наступних 2 тижнів ціни на нафту поступово сповзатимуть донизу. Ми помиляємося, якщо знову почнуться атаки на танкери чи нафтові об'єкти в Перській затоці: вони підштовхнули б Brent угору, знову вище приблизно 93 доларів за барель. Так само ціну вгору, вище приблизно 93 доларів за барель, повернула б зміна позиції США з погрозами Ірану, і тоді наш прогноз не справдився б."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，布伦特原油在2027年1月8日的价格将低于2026年12月23日的结算价，当天油价在每桶91美元附近交易。",
+     "why": "12月23日，特朗普总统表示近期没有恢复打击伊朗的计划，布伦特原油随即每桶下跌约3美元，这会压低油价。当天的下跌抹去了前一天因担忧情绪而出现的涨幅，油价继续承压。伊朗周边的战争风险已经降低，这同样会压低油价。假日期间市场交易清淡，我们预计油价会在接下来2周里慢慢走低。如果海湾地区的油轮或石油设施再遭袭击，布伦特油价会被推回每桶约93美元以上，油价走高，那就说明我们猜错了。如果美国改变立场、对伊朗发出威胁，布伦特油价也会被推回每桶约93美元以上，油价走高，我们同样猜错了。"
     }
    }
   }
@@ -438,9 +470,41 @@
   "ledger": {
    "en_hash": "e7ad36a943d8abf0f2a5d0950fafe980d396d4a0957164d9f030963b85110df7",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass Gold am 5. März 2027 billiger ist als zum Handelsschluss am 23. Dezember 2026; an jenem Tag kostete eine Feinunze rund 3.600 Dollar.",
+     "why": "Am 23. Dezember notierte Gold bei rund 3.600 Dollar je Feinunze und damit etwa 887 Dollar unter dem Stand ein Jahr zuvor. Der Zins für 10-jährige US-Staatsanleihen liegt bei mehr als 5 Dollar je 100 Dollar im Jahr; das belastet den Goldpreis. Die Märkte sehen die Wahrscheinlichkeit, dass die US-Notenbank Fed im Januar die Zinsen erneut anhebt, bei etwa 84 zu 100, was ebenfalls gegen Gold spricht. Hohe Zinsen machen Gold, das selbst keine Zinsen abwirft, für Anleger weniger attraktiv; das drückt den Preis. Ruhigere Nachrichten aus Iran verringern die Nachfrage nach sicheren Häfen wie Gold und belasten den Preis zusätzlich. Wir liegen falsch, wenn ein Schreck an der Börse oder ein neuer Krieg die Käufer wieder ins Gold treibt, wie schon in früheren unruhigen Wochen; das würde den Goldpreis steigen lassen."
+    },
     "en": {
      "statement": "Gold will be cheaper on March 5, 2027 than at its December 23, 2026 close, after trading near 3,600 dollars an ounce that day.",
      "why": "Gold traded near 3,600 dollars an ounce on December 23, about 887 dollars below its level a year earlier. The US 10-year borrowing rate is above 5 in 100 a year, and markets put the chance of another Federal Reserve rate increase in January at about 84 in 100. High interest makes gold, which pays nothing, less attractive. Calmer Iran news also reduces demand for safety. We would be wrong if a stock market scare or new war sends buyers back to gold, as happened in earlier risk-off weeks."
+    },
+    "es": {
+     "statement": "Creemos que el oro estará más barato el 5 de marzo de 2027 que en su cierre del 23 de diciembre de 2026, día en que cotizó cerca de 3.600 dólares la onza.",
+     "why": "El 23 de diciembre el oro cotizaba cerca de 3.600 dólares la onza, unos 887 dólares por debajo de su nivel de un año antes. El interés que paga el Gobierno de Estados Unidos por endeudarse a 10 años supera el 5 por 100 anual, lo que pesa sobre el precio del oro. Los mercados calculan una probabilidad de alrededor de 84 sobre 100 de que la Reserva Federal vuelva a subir los tipos de interés en enero, lo que también empuja el oro a la baja. Con los tipos altos, el oro, que no da ningún rendimiento, resulta menos atractivo para los inversores, y eso hace bajar su precio. Las noticias más tranquilas sobre Irán reducen la demanda de valores refugio como el oro, otro motivo para que baje. Nos equivocamos si un susto en la bolsa o una nueva guerra devuelven a los compradores al oro, como ocurrió en semanas anteriores de huida del riesgo, lo que haría subir su precio."
+    },
+    "fr": {
+     "statement": "Nous pensons que l'or sera moins cher le 5 mars 2027 qu'à sa clôture du 23 décembre 2026, jour où il s'échangeait autour de 3600 dollars l'once.",
+     "why": "Le 23 décembre, l'or s'échangeait autour de 3600 dollars l'once, soit environ 887 dollars de moins qu'un an plus tôt. Le taux auquel l'État américain emprunte à 10 ans dépasse 5 % par an, ce qui pèse sur le prix de l'or. Les marchés estiment à environ 84 chances sur 100 que la Réserve fédérale (Fed) relève encore ses taux en janvier, ce qui pousse aussi l'or à la baisse. Quand les taux d'intérêt sont élevés, l'or, qui ne rapporte rien, attire moins les investisseurs, ce qui fait baisser son prix. Des nouvelles plus calmes sur l'Iran réduisent l'envie des investisseurs de se mettre à l'abri dans des valeurs refuges comme l'or, ce qui tire encore son prix vers le bas. En revanche, une frayeur sur les marchés boursiers ou une nouvelle guerre qui ramènerait les acheteurs vers l'or, comme lors de précédentes semaines de fuite devant le risque, ferait monter son prix et nous donnerait tort."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che l'oro costi meno il 5 marzo 2027 rispetto alla chiusura del 23 dicembre 2026, giornata in cui era scambiato intorno ai 3.600 dollari l'oncia.",
+     "why": "Il 23 dicembre l'oro era scambiato intorno ai 3.600 dollari l'oncia, circa 887 dollari in meno rispetto a un anno prima. Il tasso che lo Stato americano paga per prendere in prestito denaro a 10 anni supera 5 su 100 all'anno, e questo pesa sul prezzo dell'oro. I mercati stimano a circa 84 su 100 la probabilità che la Federal Reserve alzi di nuovo i tassi a gennaio: un'altra spinta al ribasso. I tassi alti rendono meno interessante l'oro, che non rende nulla, e ne frenano il prezzo. Le notizie più tranquille sull'Iran riducono la domanda di beni rifugio come l'oro, spingendone il prezzo verso il basso. Ci sbagliamo se uno spavento in Borsa o una nuova guerra riportassero gli acquirenti verso l'oro, come già successo nelle settimane di fuga dal rischio, facendone salire il prezzo."
+    },
+    "ja": {
+     "statement": "金は2026年12月23日にオンス当たり3,600ドル前後で取引されましたが、私たちは2027年3月5日の価格が同日の終値を下回ると予想しています。",
+     "why": "金は12月23日にオンス当たり3,600ドル前後で取引され、前年の同じ時期より約887ドル安い水準でした。米国が10年間お金を借りる際の金利は年100分の5を上回っており、これは金の下げ材料です。市場では、米連邦準備制度理事会（FRB）が1月に再び利上げする確率を100分の84ほどとみており、これも金を押し下げる方向に働きます。金利が高いと、利息を生まない金は投資家にとって魅力が薄れるため、これも下げ材料です。イランをめぐるニュースが落ち着いてきたことで、金のような安全資産を求める動きが弱まっており、これも価格を押し下げます。一方で、株式市場の急落や新たな戦争が起き、以前の不安が広がった局面のように買い手が再び金に向かえば、金価格は押し上げられ、私たちの予想は外れることになります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat goud op 5 maart 2027 goedkoper is dan bij het slot van 23 december 2026, toen er rond 3.600 dollar per troy ounce werd gehandeld.",
+     "why": "Goud werd op 23 december verhandeld rond 3.600 dollar per troy ounce, zo'n 887 dollar lager dan een jaar eerder. De rente die de Amerikaanse overheid betaalt om voor 10 jaar te lenen, ligt boven 5 op de 100 per jaar, en dat drukt de goudprijs. Beleggers schatten de kans dat de Federal Reserve, de Amerikaanse centrale bank, in januari de rente opnieuw verhoogt op ongeveer 84 op de 100, wat eveneens op goud drukt. Hoge rentes maken goud, dat zelf niets oplevert, minder aantrekkelijk voor beleggers, en dat duwt de prijs omlaag. Rustiger nieuws over Iran vermindert de vraag naar veilige beleggingen zoals goud, wat de prijs verder drukt. We zitten ernaast als een schrik op de aandelenbeurs of een nieuwe oorlog beleggers weer naar goud drijft, zoals in eerdere onrustige weken gebeurde; dat zou de goudprijs opdrijven."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 5 березня 2027 року золото коштуватиме дешевше, ніж на закритті 23 грудня 2026 року, коли воно торгувалося біля 3600 доларів за унцію.",
+     "why": "23 грудня золото торгувалося біля 3600 доларів за унцію, приблизно на 887 доларів дешевше, ніж роком раніше. Відсоток, під який уряд США позичає гроші на 10 років, перевищує 5 зі 100 на рік, і це тисне на ціну золота вниз. Ринки оцінюють імовірність того, що Федеральна резервна система в січні знову підвищить ставку, приблизно у 84 зі 100, що теж тягне золото донизу. Високі ставки роблять золото, яке не приносить жодного доходу, менш привабливим для інвесторів, а це знижує його ціну. Спокійніші новини щодо Ірану зменшують бажання інвесторів ховати гроші в надійних активах на кшталт золота, що також тисне на ціну вниз. Ми помиляємося, якщо паніка на фондовому ринку або нова війна знову приведе покупців до золота, як це траплялося в попередні тривожні тижні, адже це підняло б його ціну."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，黄金在2027年3月5日的价格将低于2026年12月23日的收盘价，当天金价在每盎司3600美元附近交易。",
+     "why": "12月23日金价在每盎司3600美元附近，比一年前低了约887美元。美国政府借10年期的钱，每年要付的利息已经超过每100元付5元，这会压低金价。市场估计，美联储1月再次加息的机会大约是100次里有84次，这也会压低金价。利率高的时候，不生利息的黄金对投资者的吸引力会下降，金价因此承压。伊朗方面的消息趋于平静，投资者对黄金这类避险资产的需求减少，这会压低金价。如果股市出现恐慌或爆发新的战争，让买家像此前几次市场避险时那样重新涌向黄金，金价会被推高，那就说明我们猜错了。"
     }
    }
   }
@@ -963,9 +1027,41 @@
   "ledger": {
    "en_hash": "52890dd0a231bdcd5364dbaf8a4756a40445756b82e6a8e760c9b12f83a83bb9",
    "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die US-Benzinpreise (gemessen am Fonds UGA) am 8. Januar 2027 niedriger stehen als zum Handelsschluss am 23. Dezember 2026.",
+     "why": "Laut dem Inflationsbericht der US-Regierung ist Benzin im November um etwa 8 Prozent billiger geworden, also um rund 8 Dollar je 100 Dollar; das spricht für weiter sinkende Preise. Rohöl, der wichtigste Ausgangsstoff für Benzin, gab am 23. Dezember erneut nach, nachdem Präsident Trump neue Angriffe auf Iran heruntergespielt hatte; das drückt auch den Benzinpreis. Anfang Januar wird in den USA üblicherweise wenig Auto gefahren, die schwache Nachfrage belastet den Preis zusätzlich. Wir liegen falsch, wenn Rohöl wegen neuer Unruhen im Nahen Osten wieder steigt, denn das würde Benzin verteuern. Ebenso lägen wir falsch, wenn der Ausfall einer US-Raffinerie das Benzinangebot verknappt und so den Preis nach oben treibt."
+    },
     "en": {
      "statement": "US gasoline prices (UGA fund) will be lower on January 8, 2027 than at the December 23, 2026 close.",
      "why": "Gasoline prices fell about 8 in 100 in November, according to the government's inflation report. Crude oil, the main input, dropped again on December 23 after President Trump played down new strikes on Iran. Early January is also a time of weak driving demand. We expect the fund to slip further over the next two weeks. We would be wrong if crude rebounds on fresh Middle East trouble or a US refinery outage tightens supply."
+    },
+    "es": {
+     "statement": "Creemos que los precios de la gasolina en Estados Unidos (fondo UGA) estarán más bajos el 8 de enero de 2027 que al cierre del 23 de diciembre de 2026.",
+     "why": "Según el informe de inflación del Gobierno, la gasolina en Estados Unidos bajó alrededor de un 8 por 100 en noviembre, lo que apunta a precios más bajos. El 23 de diciembre el crudo, la principal materia prima de la gasolina, volvió a caer después de que el presidente Trump restara importancia a posibles nuevos ataques contra Irán, otro empuje a la baja. A principios de enero la gente suele conducir poco, así que la demanda de gasolina es floja y eso también presiona el precio hacia abajo. Nos equivocamos si el crudo se recupera por nuevos problemas en Oriente Próximo, lo que haría subir la gasolina. También nos equivocamos si una avería en alguna refinería de Estados Unidos reduce la oferta de gasolina, lo que empujaría el precio al alza."
+    },
+    "fr": {
+     "statement": "Nous pensons que les prix de l'essence aux États-Unis (fonds UGA) seront plus bas le 8 janvier 2027 qu'à la clôture du 23 décembre 2026.",
+     "why": "Selon le rapport officiel sur l'inflation, les prix de l'essence aux États-Unis ont reculé d'environ 8 pour 100 en novembre, ce qui pousse à la baisse. Le pétrole brut, principale matière première de l'essence, a de nouveau baissé le 23 décembre après que le président Trump a minimisé la perspective de nouvelles frappes contre l'Iran, ce qui tire aussi les prix vers le bas. Début janvier, les Américains roulent généralement moins, et cette faible demande pèse sur les prix. En revanche, nous aurions tort si le pétrole brut rebondissait à cause de nouvelles tensions au Moyen-Orient, ce qui ferait monter l'essence. Nous aurions également tort si une panne dans une raffinerie américaine réduisait l'offre d'essence, ce qui ferait grimper les prix."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che i prezzi della benzina negli Stati Uniti (fondo UGA) siano più bassi l'8 gennaio 2027 rispetto alla chiusura del 23 dicembre 2026.",
+     "why": "Secondo il rapporto del governo sull'inflazione, a novembre la benzina negli Stati Uniti è scesa di circa 8 su 100, e questo spinge i prezzi verso il basso. Il 23 dicembre il greggio, la materia prima principale della benzina, è sceso di nuovo dopo che il presidente Trump ha ridimensionato l'ipotesi di nuovi attacchi contro l'Iran: un'altra spinta al ribasso. All'inizio di gennaio la domanda di carburante per gli spostamenti in auto è di solito debole, il che pesa ancora sui prezzi. Ci sbagliamo se il greggio tornerà a salire per nuove tensioni in Medio Oriente, spingendo la benzina al rialzo. Ci sbagliamo anche se un guasto in una raffineria americana riducesse l'offerta di benzina, facendone salire il prezzo."
+    },
+    "ja": {
+     "statement": "私たちは、米国のガソリン価格（UGAファンド）が2027年1月8日には2026年12月23日の終値を下回ると予想しています。",
+     "why": "政府の物価統計によると、米国のガソリン価格は11月に100分の8ほど下がりました。これはガソリン価格の下げ材料です。12月23日には、トランプ大統領がイランへの新たな攻撃に否定的な姿勢を示したことで、ガソリンの主な原料である原油が再び値下がりしました。これも下げ材料です。1月上旬は例年、車での移動が少なくガソリンの需要が弱まる時期で、これも価格を押し下げる方向に働きます。一方で、中東で新たな混乱が起きて原油が反発すれば、ガソリン価格は押し上げられ、私たちの予想は外れることになります。米国の製油所で操業停止が起きてガソリンの供給が細った場合も、価格は上がり、予想は外れることになります。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de Amerikaanse benzineprijzen (het fonds UGA) op 8 januari 2027 lager staan dan bij het slot van 23 december 2026.",
+     "why": "Volgens het inflatierapport van de Amerikaanse overheid daalden de benzineprijzen in de VS in november met zo'n 8 op de 100, wat op de prijs drukt. Ruwe olie, de belangrijkste grondstof voor benzine, zakte op 23 december opnieuw nadat president Trump nieuwe aanvallen op Iran bagatelliseerde; ook dat duwt de benzineprijs omlaag. Begin januari wordt er doorgaans weinig met de auto gereden, waardoor de vraag en dus de prijs laag blijft. We zitten ernaast als ruwe olie weer opveert door nieuwe onrust in het Midden-Oosten, want dat drijft de benzineprijs op. Ook een storing bij een Amerikaanse raffinaderij die het benzineaanbod krapper maakt, zou de prijs opdrijven en ons ongelijk geven."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 8 січня 2027 року ціни на бензин у США (фонд UGA) будуть нижчими, ніж на закритті 23 грудня 2026 року.",
+     "why": "Згідно з урядовим звітом про інфляцію, у листопаді бензин у США подешевшав приблизно на 8 зі 100, і це тисне на ціни вниз. 23 грудня нафта, головна сировина для бензину, знову подешевшала після того, як президент Трамп применшив імовірність нових ударів по Ірану, що теж тягне бензин донизу. На початку січня попит на пальне для поїздок зазвичай слабкий, а це також знижує ціни. Ми помиляємося, якщо нафта знову подорожчає через нові заворушення на Близькому Сході, адже це підштовхнуло б бензин угору. Наш прогноз також не справдиться, якщо аварія на нафтопереробному заводі в США скоротить постачання бензину, бо це підняло б ціни."
+    },
+    "zh-Hans": {
+     "statement": "我们预计，美国汽油价格（UGA基金）在2027年1月8日将低于2026年12月23日的收盘价。",
+     "why": "政府的通胀报告显示，11月美国汽油价格下跌，大约每100元跌了8元，这会压低汽油价格。汽油的主要原料是原油，12月23日特朗普总统淡化了对伊朗发动新打击的可能，原油价格再次下跌，汽油价格也随之承压。1月初开车出行的需求通常偏弱，这也会压低汽油价格。如果原油因中东再起风波而反弹，汽油价格会被推高，那就说明我们猜错了。如果美国炼油厂停产导致汽油供应趋紧，汽油价格也会被推高，我们同样猜错了。"
     }
    }
   }
