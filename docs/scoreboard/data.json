@@ -1,5 +1,5 @@
 {
- "written": "2026-12-26",
+ "written": "2026-12-27",
  "data_until": "2026-12-25",
  "markets": [
   "SPY / ES",
@@ -134,7 +134,7 @@
      "median_event": "1.05%",
      "median_other": "1.12%",
      "ratio": 0.93,
-     "p": 0.7697,
+     "p": 0.7737,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -262,7 +262,7 @@
      "median_event": "1.20%",
      "median_other": "1.24%",
      "ratio": 0.97,
-     "p": 0.6707,
+     "p": 0.6757,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -939,8 +939,8 @@
      "median_event": "1.23%",
      "median_other": "1.12%",
      "ratio": 1.1,
-     "p": 0.1656,
-     "verdict": "unclear"
+     "p": 0.1689,
+     "verdict": "doesn't"
     },
     "EURUSD": {
      "days": 275,
@@ -1065,9 +1065,9 @@
     "KC": {
      "days": 322,
      "median_event": "1.28%",
-     "median_other": "1.23%",
+     "median_other": "1.24%",
      "ratio": 1.04,
-     "p": 0.315,
+     "p": 0.3191,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -1663,7 +1663,7 @@
      "median_event": "1.30%",
      "median_other": "1.12%",
      "ratio": 1.16,
-     "p": 0.0871,
+     "p": 0.0882,
      "verdict": "unclear"
     },
     "EURUSD": {
@@ -1791,7 +1791,7 @@
      "median_event": "1.26%",
      "median_other": "1.24%",
      "ratio": 1.02,
-     "p": 0.4317,
+     "p": 0.433,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -2426,7 +2426,7 @@
      "median_event": "1.07%",
      "median_other": "1.12%",
      "ratio": 0.95,
-     "p": 0.7169,
+     "p": 0.7187,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -2554,7 +2554,7 @@
      "median_event": "1.13%",
      "median_other": "1.24%",
      "ratio": 0.92,
-     "p": 0.8766,
+     "p": 0.877,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -3189,7 +3189,7 @@
      "median_event": "0.94%",
      "median_other": "1.12%",
      "ratio": 0.84,
-     "p": 0.965,
+     "p": 0.9659,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -3317,7 +3317,7 @@
      "median_event": "1.26%",
      "median_other": "1.24%",
      "ratio": 1.02,
-     "p": 0.4225,
+     "p": 0.4226,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -4033,7 +4033,7 @@
      "median_event": "1.09%",
      "median_other": "1.12%",
      "ratio": 0.97,
-     "p": 0.5734,
+     "p": 0.5739,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -4161,7 +4161,7 @@
      "median_event": "1.17%",
      "median_other": "1.24%",
      "ratio": 0.95,
-     "p": 0.6535,
+     "p": 0.6536,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -4796,7 +4796,7 @@
      "median_event": "1.13%",
      "median_other": "1.12%",
      "ratio": 1.01,
-     "p": 0.4536,
+     "p": 0.4581,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -4924,7 +4924,7 @@
      "median_event": "1.20%",
      "median_other": "1.31%",
      "ratio": 0.92,
-     "p": 0.7824,
+     "p": 0.786,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -5111,9 +5111,9 @@
     "BRN": {
      "days": 145,
      "median_event": "1.04%",
-     "median_other": "1.25%",
+     "median_other": "1.26%",
      "ratio": 0.83,
-     "p": 0.9398,
+     "p": 0.9407,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -5241,7 +5241,7 @@
      "median_event": "1.07%",
      "median_other": "1.32%",
      "ratio": 0.81,
-     "p": 0.9702,
+     "p": 0.9707,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -6004,7 +6004,7 @@
      "median_event": "1.53%",
      "median_other": "1.31%",
      "ratio": 1.17,
-     "p": 0.0364,
+     "p": 0.0375,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -6639,7 +6639,7 @@
      "median_event": "1.09%",
      "median_other": "1.12%",
      "ratio": 0.97,
-     "p": 0.6246,
+     "p": 0.6252,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -6767,7 +6767,7 @@
      "median_event": "1.24%",
      "median_other": "1.32%",
      "ratio": 0.94,
-     "p": 0.8454,
+     "p": 0.8495,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -7402,7 +7402,7 @@
      "median_event": "1.18%",
      "median_other": "1.11%",
      "ratio": 1.06,
-     "p": 0.3051,
+     "p": 0.3114,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -7530,7 +7530,7 @@
      "median_event": "1.23%",
      "median_other": "1.31%",
      "ratio": 0.94,
-     "p": 0.7619,
+     "p": 0.7652,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -7847,7 +7847,7 @@
      "median_event": "1.29%",
      "median_other": "1.31%",
      "ratio": 0.99,
-     "p": 0.5907,
+     "p": 0.5954,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -8036,7 +8036,7 @@
      "median_event": "1.13%",
      "median_other": "1.15%",
      "ratio": 0.99,
-     "p": 0.5383,
+     "p": 0.5393,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -8164,7 +8164,7 @@
      "median_event": "1.32%",
      "median_other": "1.32%",
      "ratio": 1.0,
-     "p": 0.5167,
+     "p": 0.5208,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -8797,9 +8797,9 @@
     "BRN": {
      "days": 98,
      "median_event": "1.33%",
-     "median_other": "1.23%",
-     "ratio": 1.08,
-     "p": 0.2833,
+     "median_other": "1.24%",
+     "ratio": 1.07,
+     "p": 0.2935,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -8927,7 +8927,7 @@
      "median_event": "1.45%",
      "median_other": "1.39%",
      "ratio": 1.04,
-     "p": 0.3978,
+     "p": 0.4032,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -9562,7 +9562,7 @@
      "median_event": "1.23%",
      "median_other": "1.25%",
      "ratio": 0.98,
-     "p": 0.543,
+     "p": 0.5479,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -9690,7 +9690,7 @@
      "median_event": "1.02%",
      "median_other": "1.34%",
      "ratio": 0.76,
-     "p": 0.9658,
+     "p": 0.9662,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -11052,7 +11052,7 @@
      "median_event": "1.08%",
      "median_other": "1.24%",
      "ratio": 0.87,
-     "p": 0.6403,
+     "p": 0.6404,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -11368,9 +11368,9 @@
     "BRN": {
      "days": 44,
      "median_event": "1.04%",
-     "median_other": "1.23%",
+     "median_other": "1.24%",
      "ratio": 0.84,
-     "p": 0.8,
+     "p": 0.8085,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -11498,7 +11498,7 @@
      "median_event": "1.56%",
      "median_other": "1.39%",
      "ratio": 1.12,
-     "p": 0.2372,
+     "p": 0.2394,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -11924,7 +11924,7 @@
      "median_event": "0.93%",
      "median_other": "1.12%",
      "ratio": 0.84,
-     "p": 0.7409,
+     "p": 0.7411,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -12052,7 +12052,7 @@
      "median_event": "1.51%",
      "median_other": "1.23%",
      "ratio": 1.23,
-     "p": 0.1832,
+     "p": 0.1841,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -12863,7 +12863,7 @@
      "median_event": "1.15%",
      "median_other": "1.07%",
      "ratio": 1.08,
-     "p": 0.4155,
+     "p": 0.4178,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -12991,7 +12991,7 @@
      "median_event": "1.73%",
      "median_other": "1.24%",
      "ratio": 1.4,
-     "p": 0.1006,
+     "p": 0.101,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -13175,8 +13175,8 @@
      "days": 50,
      "median_event": "1.34%",
      "median_other": "1.12%",
-     "ratio": 1.2,
-     "p": 0.1794,
+     "ratio": 1.19,
+     "p": 0.1813,
      "verdict": "unclear"
     },
     "EURUSD": {
@@ -13304,7 +13304,7 @@
      "median_event": "0.98%",
      "median_other": "1.24%",
      "ratio": 0.79,
-     "p": 0.9282,
+     "p": 0.9293,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -13493,7 +13493,7 @@
      "median_event": "1.10%",
      "median_other": "1.12%",
      "ratio": 0.98,
-     "p": 0.5724,
+     "p": 0.5781,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -13621,7 +13621,7 @@
      "median_event": "1.24%",
      "median_other": "1.26%",
      "ratio": 0.98,
-     "p": 0.5689,
+     "p": 0.5696,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -13810,7 +13810,7 @@
      "median_event": "1.09%",
      "median_other": "1.18%",
      "ratio": 0.92,
-     "p": 0.6482,
+     "p": 0.6534,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -13938,7 +13938,7 @@
      "median_event": "1.09%",
      "median_other": "1.33%",
      "ratio": 0.82,
-     "p": 0.8452,
+     "p": 0.846,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -14127,7 +14127,7 @@
      "median_event": "1.08%",
      "median_other": "1.08%",
      "ratio": 1.0,
-     "p": 0.505,
+     "p": 0.5067,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -14255,7 +14255,7 @@
      "median_event": "1.52%",
      "median_other": "1.23%",
      "ratio": 1.24,
-     "p": 0.1587,
+     "p": 0.1589,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -14440,7 +14440,7 @@
      "median_event": "1.41%",
      "median_other": "1.21%",
      "ratio": 1.16,
-     "p": 0.2526,
+     "p": 0.2532,
      "verdict": "unclear"
     },
     "EURUSD": {
@@ -14567,8 +14567,8 @@
      "days": 32,
      "median_event": "1.64%",
      "median_other": "1.38%",
-     "ratio": 1.19,
-     "p": 0.171,
+     "ratio": 1.18,
+     "p": 0.1734,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -14755,9 +14755,9 @@
     "BRN": {
      "days": 21,
      "median_event": "0.91%",
-     "median_other": "1.12%",
+     "median_other": "1.13%",
      "ratio": 0.81,
-     "p": 0.7613,
+     "p": 0.7625,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -14885,7 +14885,7 @@
      "median_event": "1.65%",
      "median_other": "1.23%",
      "ratio": 1.34,
-     "p": 0.0808,
+     "p": 0.0815,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -15070,7 +15070,7 @@
      "median_event": "0.97%",
      "median_other": "1.07%",
      "ratio": 0.9,
-     "p": 0.6251,
+     "p": 0.6262,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -15198,7 +15198,7 @@
      "median_event": "0.85%",
      "median_other": "1.24%",
      "ratio": 0.69,
-     "p": 0.8874,
+     "p": 0.8879,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -15383,7 +15383,7 @@
      "median_event": "1.06%",
      "median_other": "1.14%",
      "ratio": 0.93,
-     "p": 0.9255,
+     "p": 0.9281,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -15511,7 +15511,7 @@
      "median_event": "1.28%",
      "median_other": "1.26%",
      "ratio": 1.02,
-     "p": 0.3239,
+     "p": 0.3334,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -15700,7 +15700,7 @@
      "median_event": "1.04%",
      "median_other": "1.13%",
      "ratio": 0.92,
-     "p": 0.7527,
+     "p": 0.7553,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -15828,7 +15828,7 @@
      "median_event": "1.25%",
      "median_other": "1.26%",
      "ratio": 0.99,
-     "p": 0.5295,
+     "p": 0.5312,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -16015,9 +16015,9 @@
     "BRN": {
      "days": 1965,
      "median_event": "1.04%",
-     "median_other": "1.16%",
+     "median_other": "1.17%",
      "ratio": 0.89,
-     "p": 0.9787,
+     "p": 0.981,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -16144,8 +16144,8 @@
      "days": 1990,
      "median_event": "1.28%",
      "median_other": "1.39%",
-     "ratio": 0.92,
-     "p": 0.9744,
+     "ratio": 0.91,
+     "p": 0.977,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -16334,7 +16334,7 @@
      "median_event": "1.12%",
      "median_other": "1.07%",
      "ratio": 1.04,
-     "p": 0.4026,
+     "p": 0.4045,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -16462,7 +16462,7 @@
      "median_event": "1.17%",
      "median_other": "1.29%",
      "ratio": 0.91,
-     "p": 0.7204,
+     "p": 0.7218,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -16651,7 +16651,7 @@
      "median_event": "1.41%",
      "median_other": "1.12%",
      "ratio": 1.26,
-     "p": 0.0405,
+     "p": 0.0407,
      "verdict": "unclear"
     },
     "EURUSD": {
@@ -16778,8 +16778,8 @@
      "days": 129,
      "median_event": "1.20%",
      "median_other": "1.27%",
-     "ratio": 0.95,
-     "p": 0.6819,
+     "ratio": 0.94,
+     "p": 0.6863,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -16968,7 +16968,7 @@
      "median_event": "1.16%",
      "median_other": "1.12%",
      "ratio": 1.04,
-     "p": 0.3585,
+     "p": 0.3624,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -17096,7 +17096,7 @@
      "median_event": "1.40%",
      "median_other": "1.26%",
      "ratio": 1.11,
-     "p": 0.1038,
+     "p": 0.1075,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -17676,7 +17676,7 @@
      "median_event": "1.09%",
      "median_other": "1.12%",
      "ratio": 0.97,
-     "p": 0.5747,
+     "p": 0.577,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -17804,7 +17804,7 @@
      "median_event": "1.42%",
      "median_other": "1.26%",
      "ratio": 1.13,
-     "p": 0.1146,
+     "p": 0.1148,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -18384,7 +18384,7 @@
      "median_event": "1.21%",
      "median_other": "1.12%",
      "ratio": 1.08,
-     "p": 0.3301,
+     "p": 0.3314,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -18510,9 +18510,9 @@
     "KC": {
      "days": 76,
      "median_event": "1.20%",
-     "median_other": "1.26%",
+     "median_other": "1.27%",
      "ratio": 0.95,
-     "p": 0.6415,
+     "p": 0.6431,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -19092,7 +19092,7 @@
      "median_event": "1.21%",
      "median_other": "1.11%",
      "ratio": 1.09,
-     "p": 0.2748,
+     "p": 0.2756,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -19220,7 +19220,7 @@
      "median_event": "1.31%",
      "median_other": "1.26%",
      "ratio": 1.04,
-     "p": 0.3305,
+     "p": 0.3329,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -19800,7 +19800,7 @@
      "median_event": "1.18%",
      "median_other": "1.12%",
      "ratio": 1.05,
-     "p": 0.3235,
+     "p": 0.326,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -19928,7 +19928,7 @@
      "median_event": "1.10%",
      "median_other": "1.28%",
      "ratio": 0.86,
-     "p": 0.9086,
+     "p": 0.9096,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -20508,7 +20508,7 @@
      "median_event": "1.06%",
      "median_other": "1.12%",
      "ratio": 0.95,
-     "p": 0.6219,
+     "p": 0.6235,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -20636,7 +20636,7 @@
      "median_event": "1.19%",
      "median_other": "1.26%",
      "ratio": 0.95,
-     "p": 0.5933,
+     "p": 0.5948,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -20825,7 +20825,7 @@
      "median_event": "1.25%",
      "median_other": "1.12%",
      "ratio": 1.12,
-     "p": 0.1652,
+     "p": 0.1662,
      "verdict": "unclear"
     },
     "EURUSD": {
@@ -20953,7 +20953,7 @@
      "median_event": "1.21%",
      "median_other": "1.27%",
      "ratio": 0.95,
-     "p": 0.6627,
+     "p": 0.6672,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -21533,7 +21533,7 @@
      "median_event": "1.10%",
      "median_other": "1.12%",
      "ratio": 0.98,
-     "p": 0.5383,
+     "p": 0.5435,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -21661,7 +21661,7 @@
      "median_event": "1.59%",
      "median_other": "1.31%",
      "ratio": 1.22,
-     "p": 0.0313,
+     "p": 0.0319,
      "verdict": "unclear"
     },
     "T5YIE": {
@@ -22377,7 +22377,7 @@
      "median_event": "1.06%",
      "median_other": "1.12%",
      "ratio": 0.95,
-     "p": 0.6807,
+     "p": 0.6844,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -22505,7 +22505,7 @@
      "median_event": "1.38%",
      "median_other": "1.31%",
      "ratio": 1.06,
-     "p": 0.3166,
+     "p": 0.3196,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -23139,8 +23139,8 @@
      "days": 119,
      "median_event": "1.00%",
      "median_other": "1.13%",
-     "ratio": 0.89,
-     "p": 0.8492,
+     "ratio": 0.88,
+     "p": 0.8529,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -23268,7 +23268,7 @@
      "median_event": "1.40%",
      "median_other": "1.31%",
      "ratio": 1.07,
-     "p": 0.253,
+     "p": 0.2576,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -23901,9 +23901,9 @@
     "BRN": {
      "days": 113,
      "median_event": "1.37%",
-     "median_other": "1.21%",
-     "ratio": 1.13,
-     "p": 0.1596,
+     "median_other": "1.22%",
+     "ratio": 1.12,
+     "p": 0.1653,
      "verdict": "unclear"
     },
     "EURUSD": {
@@ -24031,7 +24031,7 @@
      "median_event": "1.34%",
      "median_other": "1.31%",
      "ratio": 1.02,
-     "p": 0.4371,
+     "p": 0.4407,
      "verdict": "doesn't"
     },
     "T5YIE": {
@@ -24666,7 +24666,7 @@
      "median_event": "1.01%",
      "median_other": "1.25%",
      "ratio": 0.81,
-     "p": 0.878,
+     "p": 0.8813,
      "verdict": "doesn't"
     },
     "EURUSD": {
@@ -30617,9 +30617,9 @@
      "up": 42,
      "same": 39,
      "down": 34,
-     "base_up": 0.3567,
+     "base_up": 0.3565,
      "base_same": 0.3335,
-     "base_down": 0.3098,
+     "base_down": 0.31,
      "base_n": 4777,
      "answer": "can't say",
      "graded": 0,
@@ -30627,7 +30627,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After the Fed holding its rate, Brent crude oil over the next week: up 42, about the same 39, down 34, of 115. Over every week of its history: up 1704, about the same 1593, down 1480, of 4777. Answer: can't say. Not replayed."
+     "say": "After the Fed holding its rate, Brent crude oil over the next week: up 42, about the same 39, down 34, of 115. Over every week of its history: up 1703, about the same 1593, down 1481, of 4777. Answer: can't say. Not replayed."
     },
     {
      "kind": "hold",
@@ -35794,9 +35794,9 @@
      "up": 0,
      "same": 2,
      "down": 0,
-     "base_up": 0.4031,
+     "base_up": 0.4029,
      "base_same": 0.3334,
-     "base_down": 0.2634,
+     "base_down": 0.2637,
      "base_n": 4259,
      "answer": "too few",
      "graded": 0,
@@ -35807,7 +35807,7 @@
       "too few cycles"
      ],
      "period": false,
-     "say": "After a Fed rate cut, Coffee (arabica front month) over the next year: up 0, about the same 2, down 0, of 2. Over every year of its history: up 1717, about the same 1420, down 1122, of 4259. Too few events to answer: 2, against the 10 it needs. Not replayed. Counting each rate cycle once: too few cycles, from 2 cycles."
+     "say": "After a Fed rate cut, Coffee (arabica front month) over the next year: up 0, about the same 2, down 0, of 2. Over every year of its history: up 1716, about the same 1420, down 1123, of 4259. Too few events to answer: 2, against the 10 it needs. Not replayed. Counting each rate cycle once: too few cycles, from 2 cycles."
     },
     {
      "kind": "cut",
@@ -39290,9 +39290,9 @@
      "up": 0,
      "same": 2,
      "down": 0,
-     "base_up": 0.4755,
+     "base_up": 0.475,
      "base_same": 0.3337,
-     "base_down": 0.1908,
+     "base_down": 0.1914,
      "base_n": 1897,
      "answer": "too few",
      "graded": 0,
@@ -39303,7 +39303,7 @@
       "too few cycles"
      ],
      "period": false,
-     "say": "After a Fed rate hike, Coffee (arabica front month) over the next year: up 0, about the same 2, down 0, of 2. Over every year of its history: up 902, about the same 633, down 362, of 1897. Too few events to answer: 2, against the 10 it needs. Not replayed. Counting each rate cycle once: too few cycles, from 2 cycles."
+     "say": "After a Fed rate hike, Coffee (arabica front month) over the next year: up 0, about the same 2, down 0, of 2. Over every year of its history: up 901, about the same 633, down 363, of 1897. Too few events to answer: 2, against the 10 it needs. Not replayed. Counting each rate cycle once: too few cycles, from 2 cycles."
     },
     {
      "kind": "hike",
@@ -44371,9 +44371,9 @@
      "up": 13,
      "same": 17,
      "down": 21,
-     "base_up": 0.3501,
+     "base_up": 0.3499,
      "base_same": 0.3334,
-     "base_down": 0.3165,
+     "base_down": 0.3167,
      "base_n": 4670,
      "answer": "can't say",
      "graded": 0,
@@ -44381,7 +44381,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a jobs report below the consensus, Brent crude oil on the day: up 13, about the same 17, down 21, of 51. On every day of its history: up 1635, about the same 1557, down 1478, of 4670. Answer: can't say. Not replayed.",
+     "say": "After a jobs report below the consensus, Brent crude oil on the day: up 13, about the same 17, down 21, of 51. On every day of its history: up 1634, about the same 1557, down 1479, of 4670. Answer: can't say. Not replayed.",
      "open_until": "2026-12-04"
     },
     {
@@ -44705,8 +44705,8 @@
      "market": "KC",
      "market_name": "Coffee (arabica front month)",
      "up": 22,
-     "same": 10,
-     "down": 19,
+     "same": 11,
+     "down": 18,
      "base_up": 0.329,
      "base_same": 0.3335,
      "base_down": 0.3375,
@@ -44717,7 +44717,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a jobs report below the consensus, Coffee (arabica front month) on the day: up 22, about the same 10, down 19, of 51. On every day of its history: up 1556, about the same 1577, down 1596, of 4729. Answer: can't say. Not replayed.",
+     "say": "After a jobs report below the consensus, Coffee (arabica front month) on the day: up 22, about the same 11, down 18, of 51. On every day of its history: up 1556, about the same 1577, down 1596, of 4729. Answer: can't say. Not replayed.",
      "open_until": "2026-12-04"
     },
     {
@@ -49410,9 +49410,9 @@
      "up": 29,
      "same": 41,
      "down": 41,
-     "base_up": 0.3291,
+     "base_up": 0.3289,
      "base_same": 0.3333,
-     "base_down": 0.3376,
+     "base_down": 0.3378,
      "base_n": 4704,
      "answer": "can't say",
      "graded": 0,
@@ -49420,7 +49420,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a retail sales release as expected, Coffee (arabica front month) on the day: up 29, about the same 41, down 41, of 111. On every day of its history: up 1548, about the same 1568, down 1588, of 4704. Answer: can't say. Not replayed.",
+     "say": "After a retail sales release as expected, Coffee (arabica front month) on the day: up 29, about the same 41, down 41, of 111. On every day of its history: up 1547, about the same 1568, down 1589, of 4704. Answer: can't say. Not replayed.",
      "open_until": "2026-12-16"
     },
     {
@@ -49872,9 +49872,9 @@
      "up": 39,
      "same": 40,
      "down": 27,
-     "base_up": 0.352,
+     "base_up": 0.3518,
      "base_same": 0.3333,
-     "base_down": 0.3147,
+     "base_down": 0.3149,
      "base_n": 4605,
      "answer": "can't say",
      "graded": 0,
@@ -49882,7 +49882,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a retail sales release as expected, Brent crude oil over the next week: up 39, about the same 40, down 27, of 106. Over every week of its history: up 1621, about the same 1535, down 1449, of 4605. Answer: can't say. Not replayed.",
+     "say": "After a retail sales release as expected, Brent crude oil over the next week: up 39, about the same 40, down 27, of 106. Over every week of its history: up 1620, about the same 1535, down 1450, of 4605. Answer: can't say. Not replayed.",
      "open_until": "2026-12-22"
     },
     {
@@ -51461,9 +51461,9 @@
      "up": 25,
      "same": 20,
      "down": 17,
-     "base_up": 0.3498,
+     "base_up": 0.3495,
      "base_same": 0.3335,
-     "base_down": 0.3168,
+     "base_down": 0.317,
      "base_n": 4666,
      "answer": "can't say",
      "graded": 0,
@@ -51471,7 +51471,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a retail sales release below the consensus, Brent crude oil on the day: up 25, about the same 20, down 17, of 62. On every day of its history: up 1632, about the same 1556, down 1478, of 4666. Answer: can't say. Not replayed."
+     "say": "After a retail sales release below the consensus, Brent crude oil on the day: up 25, about the same 20, down 17, of 62. On every day of its history: up 1631, about the same 1556, down 1479, of 4666. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -52221,9 +52221,9 @@
      "up": 21,
      "same": 19,
      "down": 20,
-     "base_up": 0.3526,
+     "base_up": 0.3524,
      "base_same": 0.3333,
-     "base_down": 0.3141,
+     "base_down": 0.3143,
      "base_n": 4626,
      "answer": "can't say",
      "graded": 0,
@@ -52231,7 +52231,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a retail sales release below the consensus, Brent crude oil over the next week: up 21, about the same 19, down 20, of 60. Over every week of its history: up 1631, about the same 1542, down 1453, of 4626. Answer: can't say. Not replayed."
+     "say": "After a retail sales release below the consensus, Brent crude oil over the next week: up 21, about the same 19, down 20, of 60. Over every week of its history: up 1630, about the same 1542, down 1454, of 4626. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -56855,9 +56855,9 @@
      "up": 28,
      "same": 28,
      "down": 24,
-     "base_up": 0.3517,
+     "base_up": 0.3515,
      "base_same": 0.3335,
-     "base_down": 0.3148,
+     "base_down": 0.315,
      "base_n": 4603,
      "answer": "can't say",
      "graded": 0,
@@ -56865,7 +56865,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a CPI release as expected, Brent crude oil over the next week: up 28, about the same 28, down 24, of 80. Over every week of its history: up 1619, about the same 1535, down 1449, of 4603. Answer: can't say. Not replayed.",
+     "say": "After a CPI release as expected, Brent crude oil over the next week: up 28, about the same 28, down 24, of 80. Over every week of its history: up 1618, about the same 1535, down 1450, of 4603. Answer: can't say. Not replayed.",
      "open_until": "2026-12-16"
     },
     {
@@ -59204,9 +59204,9 @@
      "up": 23,
      "same": 36,
      "down": 17,
-     "base_up": 0.3526,
+     "base_up": 0.3524,
      "base_same": 0.3334,
-     "base_down": 0.3139,
+     "base_down": 0.3142,
      "base_n": 4625,
      "answer": "about the same",
      "graded": 0,
@@ -59214,7 +59214,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a CPI release below the consensus, Brent crude oil over the next week: up 23, about the same 36, down 17, of 76. Over every week of its history: up 1631, about the same 1542, down 1452, of 4625. Answer: about the same. Not replayed."
+     "say": "After a CPI release below the consensus, Brent crude oil over the next week: up 23, about the same 36, down 17, of 76. Over every week of its history: up 1630, about the same 1542, down 1453, of 4625. Answer: about the same. Not replayed."
     },
     {
      "kind": "below",
@@ -63033,9 +63033,9 @@
      "up": 84,
      "same": 77,
      "down": 55,
-     "base_up": 0.3499,
+     "base_up": 0.3497,
      "base_same": 0.3333,
-     "base_down": 0.3167,
+     "base_down": 0.317,
      "base_n": 3432,
      "answer": "can't say",
      "graded": 0,
@@ -63043,7 +63043,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a jobless claims report as expected, Brent crude oil on the day: up 84, about the same 77, down 55, of 216. On every day of its history: up 1201, about the same 1144, down 1087, of 3432. Answer: can't say. Not replayed."
+     "say": "After a jobless claims report as expected, Brent crude oil on the day: up 84, about the same 77, down 55, of 216. On every day of its history: up 1200, about the same 1144, down 1088, of 3432. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -63793,9 +63793,9 @@
      "up": 59,
      "same": 61,
      "down": 57,
-     "base_up": 0.3484,
+     "base_up": 0.3481,
      "base_same": 0.3334,
-     "base_down": 0.3182,
+     "base_down": 0.3185,
      "base_n": 3416,
      "answer": "can't say",
      "graded": 0,
@@ -63803,7 +63803,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a jobless claims report as expected, Brent crude oil over the next week: up 59, about the same 61, down 57, of 177. Over every week of its history: up 1190, about the same 1139, down 1087, of 3416. Answer: can't say. Not replayed."
+     "say": "After a jobless claims report as expected, Brent crude oil over the next week: up 59, about the same 61, down 57, of 177. Over every week of its history: up 1189, about the same 1139, down 1088, of 3416. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -66118,9 +66118,9 @@
      "up": 91,
      "same": 77,
      "down": 73,
-     "base_up": 0.3472,
+     "base_up": 0.3469,
      "base_same": 0.3335,
-     "base_down": 0.3193,
+     "base_down": 0.3196,
      "base_n": 3439,
      "answer": "can't say",
      "graded": 0,
@@ -66128,7 +66128,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a jobless claims report below the consensus, Brent crude oil over the next week: up 91, about the same 77, down 73, of 241. Over every week of its history: up 1194, about the same 1147, down 1098, of 3439. Answer: can't say. Not replayed.",
+     "say": "After a jobless claims report below the consensus, Brent crude oil over the next week: up 91, about the same 77, down 73, of 241. Over every week of its history: up 1193, about the same 1147, down 1099, of 3439. Answer: can't say. Not replayed.",
      "open_until": "2026-12-29"
     },
     {
@@ -67736,9 +67736,9 @@
      "up": 6,
      "same": 5,
      "down": 4,
-     "base_up": 0.3498,
+     "base_up": 0.3495,
      "base_same": 0.3334,
-     "base_down": 0.3168,
+     "base_down": 0.3171,
      "base_n": 3422,
      "answer": "can't say",
      "graded": 0,
@@ -67746,7 +67746,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an ECB rate cut, Brent crude oil on the day: up 6, about the same 5, down 4, of 15. On every day of its history: up 1197, about the same 1141, down 1084, of 3422. Answer: can't say. Not replayed."
+     "say": "After an ECB rate cut, Brent crude oil on the day: up 6, about the same 5, down 4, of 15. On every day of its history: up 1196, about the same 1141, down 1085, of 3422. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -70016,9 +70016,9 @@
      "up": 33,
      "same": 29,
      "down": 26,
-     "base_up": 0.3499,
+     "base_up": 0.3496,
      "base_same": 0.3334,
-     "base_down": 0.3167,
+     "base_down": 0.317,
      "base_n": 3398,
      "answer": "can't say",
      "graded": 0,
@@ -70026,7 +70026,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After the ECB holding its rate, Brent crude oil on the day: up 33, about the same 29, down 26, of 88. On every day of its history: up 1189, about the same 1133, down 1076, of 3398. Answer: can't say. Not replayed."
+     "say": "After the ECB holding its rate, Brent crude oil on the day: up 33, about the same 29, down 26, of 88. On every day of its history: up 1188, about the same 1133, down 1077, of 3398. Answer: can't say. Not replayed."
     },
     {
      "kind": "hold",
@@ -72303,9 +72303,9 @@
      "up": 8,
      "same": 1,
      "down": 4,
-     "base_up": 0.3504,
+     "base_up": 0.3495,
      "base_same": 0.3333,
-     "base_down": 0.3163,
+     "base_down": 0.3172,
      "base_n": 1116,
      "answer": "can't say",
      "graded": 0,
@@ -72313,7 +72313,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an ECB rate hike, Brent crude oil on the day: up 8, about the same 1, down 4, of 13. On every day of its history: up 391, about the same 372, down 353, of 1116. Answer: can't say. Not replayed.",
+     "say": "After an ECB rate hike, Brent crude oil on the day: up 8, about the same 1, down 4, of 13. On every day of its history: up 390, about the same 372, down 354, of 1116. Answer: can't say. Not replayed.",
      "open_until": "2026-12-17"
     },
     {
@@ -73896,12 +73896,12 @@
      "span": "month",
      "market": "BRN",
      "market_name": "Brent crude oil",
-     "up": 6,
-     "same": 2,
+     "up": 5,
+     "same": 3,
      "down": 4,
-     "base_up": 0.3084,
+     "base_up": 0.3075,
      "base_same": 0.3339,
-     "base_down": 0.3577,
+     "base_down": 0.3586,
      "base_n": 1096,
      "answer": "can't say",
      "graded": 0,
@@ -73909,7 +73909,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an ECB rate hike, Brent crude oil over the next month: up 6, about the same 2, down 4, of 12. Over every month of its history: up 338, about the same 366, down 392, of 1096. Answer: can't say. Not replayed.",
+     "say": "After an ECB rate hike, Brent crude oil over the next month: up 5, about the same 3, down 4, of 12. Over every month of its history: up 337, about the same 366, down 393, of 1096. Answer: can't say. Not replayed.",
      "open_until": "2027-01-14"
     },
     {
@@ -74800,9 +74800,9 @@
      "up": 23,
      "same": 12,
      "down": 14,
-     "base_up": 0.351,
+     "base_up": 0.3508,
      "base_same": 0.3335,
-     "base_down": 0.3155,
+     "base_down": 0.3157,
      "base_n": 4792,
      "answer": "can't say",
      "graded": 0,
@@ -74810,7 +74810,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an OPEC+ decision that sent oil up, Brent crude oil over the next day, counted from when oil's price closed: up 23, about the same 12, down 14, of 49. On every day of its history: up 1682, about the same 1598, down 1512, of 4792. Answer: can't say. Not replayed.",
+     "say": "After an OPEC+ decision that sent oil up, Brent crude oil over the next day, counted from when oil's price closed: up 23, about the same 12, down 14, of 49. On every day of its history: up 1681, about the same 1598, down 1513, of 4792. Answer: can't say. Not replayed.",
      "open_until": "2025-12-01"
     },
     {
@@ -75598,9 +75598,9 @@
      "up": 21,
      "same": 14,
      "down": 10,
-     "base_up": 0.3559,
+     "base_up": 0.3556,
      "base_same": 0.3333,
-     "base_down": 0.3108,
+     "base_down": 0.311,
      "base_n": 4752,
      "answer": "can't say",
      "graded": 0,
@@ -75608,7 +75608,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an OPEC+ decision that sent oil up, Brent crude oil over the next week, counted from when oil's price closed: up 21, about the same 14, down 10, of 45. Over every week of its history: up 1691, about the same 1584, down 1477, of 4752. Answer: can't say. Not replayed.",
+     "say": "After an OPEC+ decision that sent oil up, Brent crude oil over the next week, counted from when oil's price closed: up 21, about the same 14, down 10, of 45. Over every week of its history: up 1690, about the same 1584, down 1478, of 4752. Answer: can't say. Not replayed.",
      "open_until": "2025-12-05"
     },
     {
@@ -77947,9 +77947,9 @@
      "up": 13,
      "same": 3,
      "down": 15,
-     "base_up": 0.3542,
+     "base_up": 0.354,
      "base_same": 0.3333,
-     "base_down": 0.3124,
+     "base_down": 0.3127,
      "base_n": 4692,
      "answer": "can't say",
      "graded": 0,
@@ -77957,7 +77957,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an OPEC+ decision that sent oil down, Brent crude oil over the next week, counted from when oil's price closed: up 13, about the same 3, down 15, of 31. Over every week of its history: up 1662, about the same 1564, down 1466, of 4692. Answer: can't say. Not replayed."
+     "say": "After an OPEC+ decision that sent oil down, Brent crude oil over the next week, counted from when oil's price closed: up 13, about the same 3, down 15, of 31. Over every week of its history: up 1661, about the same 1564, down 1467, of 4692. Answer: can't say. Not replayed."
     },
     {
      "kind": "oil down",
@@ -79496,9 +79496,9 @@
      "up": 6,
      "same": 5,
      "down": 6,
-     "base_up": 0.3505,
+     "base_up": 0.3503,
      "base_same": 0.3335,
-     "base_down": 0.316,
+     "base_down": 0.3162,
      "base_n": 4690,
      "answer": "can't say",
      "graded": 0,
@@ -79506,7 +79506,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of England rate cut, Brent crude oil on the day: up 6, about the same 5, down 6, of 17. On every day of its history: up 1644, about the same 1564, down 1482, of 4690. Answer: can't say. Not replayed."
+     "say": "After a Bank of England rate cut, Brent crude oil on the day: up 6, about the same 5, down 6, of 17. On every day of its history: up 1643, about the same 1564, down 1483, of 4690. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -80256,9 +80256,9 @@
      "up": 6,
      "same": 2,
      "down": 9,
-     "base_up": 0.3542,
+     "base_up": 0.354,
      "base_same": 0.3333,
-     "base_down": 0.3125,
+     "base_down": 0.3127,
      "base_n": 4650,
      "answer": "can't say",
      "graded": 0,
@@ -80266,7 +80266,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of England rate cut, Brent crude oil over the next week: up 6, about the same 2, down 9, of 17. Over every week of its history: up 1647, about the same 1550, down 1453, of 4650. Answer: can't say. Not replayed."
+     "say": "After a Bank of England rate cut, Brent crude oil over the next week: up 6, about the same 2, down 9, of 17. Over every week of its history: up 1646, about the same 1550, down 1454, of 4650. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -81783,9 +81783,9 @@
      "up": 52,
      "same": 47,
      "down": 55,
-     "base_up": 0.3502,
+     "base_up": 0.35,
      "base_same": 0.3333,
-     "base_down": 0.3164,
+     "base_down": 0.3166,
      "base_n": 4671,
      "answer": "can't say",
      "graded": 0,
@@ -81793,7 +81793,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After the Bank of England holding its rate, Brent crude oil on the day: up 52, about the same 47, down 55, of 154. On every day of its history: up 1636, about the same 1557, down 1478, of 4671. Answer: can't say. Not replayed.",
+     "say": "After the Bank of England holding its rate, Brent crude oil on the day: up 52, about the same 47, down 55, of 154. On every day of its history: up 1635, about the same 1557, down 1479, of 4671. Answer: can't say. Not replayed.",
      "open_until": "2026-12-17"
     },
     {
@@ -84170,9 +84170,9 @@
      "up": 6,
      "same": 2,
      "down": 9,
-     "base_up": 0.3633,
+     "base_up": 0.3629,
      "base_same": 0.3333,
-     "base_down": 0.3033,
+     "base_down": 0.3038,
      "base_n": 2301,
      "answer": "can't say",
      "graded": 0,
@@ -84180,7 +84180,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of England rate hike, Brent crude oil on the day: up 6, about the same 2, down 9, of 17. On every day of its history: up 836, about the same 767, down 698, of 2301. Answer: can't say. Not replayed."
+     "say": "After a Bank of England rate hike, Brent crude oil on the day: up 6, about the same 2, down 9, of 17. On every day of its history: up 835, about the same 767, down 699, of 2301. Answer: can't say. Not replayed."
     },
     {
      "kind": "hike",
@@ -84930,9 +84930,9 @@
      "up": 7,
      "same": 4,
      "down": 6,
-     "base_up": 0.3605,
+     "base_up": 0.36,
      "base_same": 0.3335,
-     "base_down": 0.3061,
+     "base_down": 0.3065,
      "base_n": 2297,
      "answer": "can't say",
      "graded": 0,
@@ -84940,7 +84940,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of England rate hike, Brent crude oil over the next week: up 7, about the same 4, down 6, of 17. Over every week of its history: up 828, about the same 766, down 703, of 2297. Answer: can't say. Not replayed."
+     "say": "After a Bank of England rate hike, Brent crude oil over the next week: up 7, about the same 4, down 6, of 17. Over every week of its history: up 827, about the same 766, down 704, of 2297. Answer: can't say. Not replayed."
     },
     {
      "kind": "hike",
@@ -91382,9 +91382,9 @@
      "up": 4,
      "same": 2,
      "down": 1,
-     "base_up": 0.3553,
+     "base_up": 0.3539,
      "base_same": 0.3338,
-     "base_down": 0.3109,
+     "base_down": 0.3123,
      "base_n": 698,
      "answer": "too few",
      "graded": 0,
@@ -91392,7 +91392,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of Japan rate hike, Coffee (arabica front month) on the day: up 4, about the same 2, down 1, of 7. On every day of its history: up 248, about the same 233, down 217, of 698. Too few events to answer: 7, against the 10 it needs. Not replayed.",
+     "say": "After a Bank of Japan rate hike, Coffee (arabica front month) on the day: up 4, about the same 2, down 1, of 7. On every day of its history: up 247, about the same 233, down 218, of 698. Too few events to answer: 7, against the 10 it needs. Not replayed.",
      "open_until": "2026-12-18"
     },
     {
@@ -91842,11 +91842,11 @@
      "market": "BRN",
      "market_name": "Brent crude oil",
      "up": 0,
-     "same": 5,
-     "down": 2,
-     "base_up": 0.3343,
+     "same": 4,
+     "down": 3,
+     "base_up": 0.3329,
      "base_same": 0.3343,
-     "base_down": 0.3314,
+     "base_down": 0.3329,
      "base_n": 694,
      "answer": "too few",
      "graded": 0,
@@ -91854,7 +91854,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of Japan rate hike, Brent crude oil over the next week: up 0, about the same 5, down 2, of 7. Over every week of its history: up 232, about the same 232, down 230, of 694. Too few events to answer: 7, against the 10 it needs. Not replayed.",
+     "say": "After a Bank of Japan rate hike, Brent crude oil over the next week: up 0, about the same 4, down 3, of 7. Over every week of its history: up 231, about the same 232, down 231, of 694. Too few events to answer: 7, against the 10 it needs. Not replayed.",
      "open_until": "2026-12-24"
     },
     {
@@ -94257,9 +94257,9 @@
      "up": 12,
      "same": 9,
      "down": 6,
-     "base_up": 0.3571,
+     "base_up": 0.3569,
      "base_same": 0.3335,
-     "base_down": 0.3094,
+     "base_down": 0.3096,
      "base_n": 4360,
      "answer": "can't say",
      "graded": 0,
@@ -94267,7 +94267,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a violent act setting off an international crisis, Brent crude oil over the next week: up 12, about the same 9, down 6, of 27. Over every week of its history: up 1557, about the same 1454, down 1349, of 4360. Answer: can't say. Not replayed.",
+     "say": "After a violent act setting off an international crisis, Brent crude oil over the next week: up 12, about the same 9, down 6, of 27. Over every week of its history: up 1556, about the same 1454, down 1350, of 4360. Answer: can't say. Not replayed.",
      "open_until": "2021-05-04"
     },
     {
@@ -101496,9 +101496,9 @@
      "up": 7,
      "same": 6,
      "down": 9,
-     "base_up": 0.3553,
+     "base_up": 0.3551,
      "base_same": 0.3335,
-     "base_down": 0.3112,
+     "base_down": 0.3115,
      "base_n": 4267,
      "answer": "can't say",
      "graded": 0,
@@ -101506,7 +101506,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a billion-dollar US flood, Brent crude oil over the next week: up 7, about the same 6, down 9, of 22. Over every week of its history: up 1516, about the same 1423, down 1328, of 4267. Answer: can't say. Not replayed.",
+     "say": "After a billion-dollar US flood, Brent crude oil over the next week: up 7, about the same 6, down 9, of 22. Over every week of its history: up 1515, about the same 1423, down 1329, of 4267. Answer: can't say. Not replayed.",
      "open_until": "2024-06-20"
     },
     {
@@ -103323,9 +103323,9 @@
      "up": 9,
      "same": 1,
      "down": 11,
-     "base_up": 0.3501,
+     "base_up": 0.3499,
      "base_same": 0.3334,
-     "base_down": 0.3165,
+     "base_down": 0.3167,
      "base_n": 4673,
      "answer": "can't say",
      "graded": 0,
@@ -103333,7 +103333,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of Canada rate cut, Brent crude oil on the day: up 9, about the same 1, down 11, of 21. On every day of its history: up 1636, about the same 1558, down 1479, of 4673. Answer: can't say. Not replayed."
+     "say": "After a Bank of Canada rate cut, Brent crude oil on the day: up 9, about the same 1, down 11, of 21. On every day of its history: up 1635, about the same 1558, down 1480, of 4673. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -108757,9 +108757,9 @@
      "up": 8,
      "same": 5,
      "down": 6,
-     "base_up": 0.3543,
+     "base_up": 0.3541,
      "base_same": 0.3333,
-     "base_down": 0.3123,
+     "base_down": 0.3126,
      "base_n": 4095,
      "answer": "can't say",
      "graded": 0,
@@ -108767,7 +108767,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Bank of Canada rate hike, Brent crude oil over the next week: up 8, about the same 5, down 6, of 19. Over every week of its history: up 1451, about the same 1365, down 1279, of 4095. Answer: can't say. Not replayed."
+     "say": "After a Bank of Canada rate hike, Brent crude oil over the next week: up 8, about the same 5, down 6, of 19. Over every week of its history: up 1450, about the same 1365, down 1280, of 4095. Answer: can't say. Not replayed."
     },
     {
      "kind": "hike",
@@ -110626,9 +110626,9 @@
      "up": 6,
      "same": 4,
      "down": 4,
-     "base_up": 0.329,
+     "base_up": 0.3288,
      "base_same": 0.3334,
-     "base_down": 0.3376,
+     "base_down": 0.3378,
      "base_n": 4580,
      "answer": "can't say",
      "graded": 0,
@@ -110636,7 +110636,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an SNB rate cut, Coffee (arabica front month) on the day: up 6, about the same 4, down 4, of 14. On every day of its history: up 1507, about the same 1527, down 1546, of 4580. Answer: can't say. Not replayed."
+     "say": "After an SNB rate cut, Coffee (arabica front month) on the day: up 6, about the same 4, down 4, of 14. On every day of its history: up 1506, about the same 1527, down 1547, of 4580. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -111066,9 +111066,9 @@
      "up": 4,
      "same": 6,
      "down": 4,
-     "base_up": 0.3544,
+     "base_up": 0.3542,
      "base_same": 0.3334,
-     "base_down": 0.3122,
+     "base_down": 0.3124,
      "base_n": 4481,
      "answer": "can't say",
      "graded": 0,
@@ -111076,7 +111076,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an SNB rate cut, Brent crude oil over the next week: up 4, about the same 6, down 4, of 14. Over every week of its history: up 1588, about the same 1494, down 1399, of 4481. Answer: can't say. Not replayed."
+     "say": "After an SNB rate cut, Brent crude oil over the next week: up 4, about the same 6, down 4, of 14. Over every week of its history: up 1587, about the same 1494, down 1400, of 4481. Answer: can't say. Not replayed."
     },
     {
      "kind": "cut",
@@ -114980,9 +114980,9 @@
      "up": 1,
      "same": 1,
      "down": 3,
-     "base_up": 0.3494,
+     "base_up": 0.3486,
      "base_same": 0.3336,
-     "base_down": 0.3169,
+     "base_down": 0.3178,
      "base_n": 1139,
      "answer": "too few",
      "graded": 0,
@@ -114990,7 +114990,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After an SNB rate hike, Brent crude oil on the day: up 1, about the same 1, down 3, of 5. On every day of its history: up 398, about the same 380, down 361, of 1139. Too few events to answer: 5, against the 10 it needs. Not replayed."
+     "say": "After an SNB rate hike, Brent crude oil on the day: up 1, about the same 1, down 3, of 5. On every day of its history: up 397, about the same 380, down 362, of 1139. Too few events to answer: 5, against the 10 it needs. Not replayed."
     },
     {
      "kind": "hike",
@@ -118049,9 +118049,9 @@
      "up": 20,
      "same": 12,
      "down": 14,
-     "base_up": 0.3541,
+     "base_up": 0.3538,
      "base_same": 0.3334,
-     "base_down": 0.3125,
+     "base_down": 0.3128,
      "base_n": 4649,
      "answer": "can't say",
      "graded": 0,
@@ -118059,7 +118059,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Swiss CPI release above the consensus, Brent crude oil over the next week: up 20, about the same 12, down 14, of 46. Over every week of its history: up 1646, about the same 1550, down 1453, of 4649. Answer: can't say. Not replayed."
+     "say": "After a Swiss CPI release above the consensus, Brent crude oil over the next week: up 20, about the same 12, down 14, of 46. Over every week of its history: up 1645, about the same 1550, down 1454, of 4649. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -119576,9 +119576,9 @@
      "up": 18,
      "same": 19,
      "down": 9,
-     "base_up": 0.3501,
+     "base_up": 0.3499,
      "base_same": 0.3334,
-     "base_down": 0.3165,
+     "base_down": 0.3167,
      "base_n": 4673,
      "answer": "can't say",
      "graded": 0,
@@ -119586,7 +119586,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Swiss CPI release as expected, Brent crude oil on the day: up 18, about the same 19, down 9, of 46. On every day of its history: up 1636, about the same 1558, down 1479, of 4673. Answer: can't say. Not replayed.",
+     "say": "After a Swiss CPI release as expected, Brent crude oil on the day: up 18, about the same 19, down 9, of 46. On every day of its history: up 1635, about the same 1558, down 1480, of 4673. Answer: can't say. Not replayed.",
      "open_until": "2026-12-02"
     },
     {
@@ -121963,9 +121963,9 @@
      "up": 20,
      "same": 10,
      "down": 29,
-     "base_up": 0.3491,
+     "base_up": 0.3489,
      "base_same": 0.3333,
-     "base_down": 0.3176,
+     "base_down": 0.3178,
      "base_n": 4629,
      "answer": "can't say",
      "graded": 0,
@@ -121973,7 +121973,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Swiss CPI release below the consensus, Brent crude oil on the day: up 20, about the same 10, down 29, of 59. On every day of its history: up 1616, about the same 1543, down 1470, of 4629. Answer: can't say. Not replayed."
+     "say": "After a Swiss CPI release below the consensus, Brent crude oil on the day: up 20, about the same 10, down 29, of 59. On every day of its history: up 1615, about the same 1543, down 1471, of 4629. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -122723,9 +122723,9 @@
      "up": 18,
      "same": 17,
      "down": 24,
-     "base_up": 0.3513,
+     "base_up": 0.3511,
      "base_same": 0.3334,
-     "base_down": 0.3153,
+     "base_down": 0.3155,
      "base_n": 4589,
      "answer": "can't say",
      "graded": 0,
@@ -122733,7 +122733,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Swiss CPI release below the consensus, Brent crude oil over the next week: up 18, about the same 17, down 24, of 59. Over every week of its history: up 1612, about the same 1530, down 1447, of 4589. Answer: can't say. Not replayed."
+     "say": "After a Swiss CPI release below the consensus, Brent crude oil over the next week: up 18, about the same 17, down 24, of 59. Over every week of its history: up 1611, about the same 1530, down 1448, of 4589. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -124279,9 +124279,9 @@
      "up": 11,
      "same": 12,
      "down": 20,
-     "base_up": 0.3491,
+     "base_up": 0.3488,
      "base_same": 0.3334,
-     "base_down": 0.3174,
+     "base_down": 0.3177,
      "base_n": 3374,
      "answer": "can't say",
      "graded": 0,
@@ -124289,7 +124289,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US producer price release above the consensus, Brent crude oil on the day: up 11, about the same 12, down 20, of 43. On every day of its history: up 1178, about the same 1125, down 1071, of 3374. Answer: can't say. Not replayed.",
+     "say": "After a US producer price release above the consensus, Brent crude oil on the day: up 11, about the same 12, down 20, of 43. On every day of its history: up 1177, about the same 1125, down 1072, of 3374. Answer: can't say. Not replayed.",
      "open_until": "2026-12-15"
     },
     {
@@ -125077,9 +125077,9 @@
      "up": 17,
      "same": 15,
      "down": 11,
-     "base_up": 0.3469,
+     "base_up": 0.3466,
      "base_same": 0.3335,
-     "base_down": 0.3195,
+     "base_down": 0.3198,
      "base_n": 3358,
      "answer": "can't say",
      "graded": 0,
@@ -125087,7 +125087,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US producer price release above the consensus, Brent crude oil over the next week: up 17, about the same 15, down 11, of 43. Over every week of its history: up 1165, about the same 1120, down 1073, of 3358. Answer: can't say. Not replayed.",
+     "say": "After a US producer price release above the consensus, Brent crude oil over the next week: up 17, about the same 15, down 11, of 43. Over every week of its history: up 1164, about the same 1120, down 1074, of 3358. Answer: can't say. Not replayed.",
      "open_until": "2026-12-21"
     },
     {
@@ -127426,9 +127426,9 @@
      "up": 4,
      "same": 6,
      "down": 5,
-     "base_up": 0.3472,
+     "base_up": 0.3469,
      "base_same": 0.3335,
-     "base_down": 0.3193,
+     "base_down": 0.3196,
      "base_n": 3439,
      "answer": "can't say",
      "graded": 0,
@@ -127436,7 +127436,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US producer price release as expected, Brent crude oil over the next week: up 4, about the same 6, down 5, of 15. Over every week of its history: up 1194, about the same 1147, down 1098, of 3439. Answer: can't say. Not replayed."
+     "say": "After a US producer price release as expected, Brent crude oil over the next week: up 4, about the same 6, down 5, of 15. Over every week of its history: up 1193, about the same 1147, down 1099, of 3439. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -128946,9 +128946,9 @@
      "up": 12,
      "same": 14,
      "down": 12,
-     "base_up": 0.3482,
+     "base_up": 0.3479,
      "base_same": 0.3335,
-     "base_down": 0.3183,
+     "base_down": 0.3186,
      "base_n": 3352,
      "answer": "can't say",
      "graded": 0,
@@ -128956,7 +128956,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US producer price release below the consensus, Brent crude oil on the day: up 12, about the same 14, down 12, of 38. On every day of its history: up 1167, about the same 1118, down 1067, of 3352. Answer: can't say. Not replayed."
+     "say": "After a US producer price release below the consensus, Brent crude oil on the day: up 12, about the same 14, down 12, of 38. On every day of its history: up 1166, about the same 1118, down 1068, of 3352. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -129264,8 +129264,8 @@
      "market": "KC",
      "market_name": "Coffee (arabica front month)",
      "up": 12,
-     "same": 9,
-     "down": 18,
+     "same": 10,
+     "down": 17,
      "base_up": 0.3296,
      "base_same": 0.3334,
      "base_down": 0.337,
@@ -129276,7 +129276,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US producer price release below the consensus, Coffee (arabica front month) on the day: up 12, about the same 9, down 18, of 39. On every day of its history: up 1108, about the same 1121, down 1133, of 3362. Answer: can't say. Not replayed."
+     "say": "After a US producer price release below the consensus, Coffee (arabica front month) on the day: up 12, about the same 10, down 17, of 39. On every day of its history: up 1108, about the same 1121, down 1133, of 3362. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -129706,9 +129706,9 @@
      "up": 14,
      "same": 12,
      "down": 12,
-     "base_up": 0.3465,
+     "base_up": 0.3462,
      "base_same": 0.3333,
-     "base_down": 0.3201,
+     "base_down": 0.3204,
      "base_n": 3336,
      "answer": "can't say",
      "graded": 0,
@@ -129716,7 +129716,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US producer price release below the consensus, Brent crude oil over the next week: up 14, about the same 12, down 12, of 38. Over every week of its history: up 1156, about the same 1112, down 1068, of 3336. Answer: can't say. Not replayed."
+     "say": "After a US producer price release below the consensus, Brent crude oil over the next week: up 14, about the same 12, down 12, of 38. Over every week of its history: up 1155, about the same 1112, down 1069, of 3336. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -131255,9 +131255,9 @@
      "up": 10,
      "same": 11,
      "down": 7,
-     "base_up": 0.3498,
+     "base_up": 0.3495,
      "base_same": 0.3334,
-     "base_down": 0.3167,
+     "base_down": 0.3171,
      "base_n": 3173,
      "answer": "can't say",
      "graded": 0,
@@ -131265,7 +131265,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US housing starts release above the consensus, Brent crude oil on the day: up 10, about the same 11, down 7, of 28. On every day of its history: up 1110, about the same 1058, down 1005, of 3173. Answer: can't say. Not replayed."
+     "say": "After a US housing starts release above the consensus, Brent crude oil on the day: up 10, about the same 11, down 7, of 28. On every day of its history: up 1109, about the same 1058, down 1006, of 3173. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -132015,9 +132015,9 @@
      "up": 14,
      "same": 5,
      "down": 9,
-     "base_up": 0.3455,
+     "base_up": 0.3452,
      "base_same": 0.3335,
-     "base_down": 0.3209,
+     "base_down": 0.3212,
      "base_n": 3169,
      "answer": "can't say",
      "graded": 0,
@@ -132025,7 +132025,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US housing starts release above the consensus, Brent crude oil over the next week: up 14, about the same 5, down 9, of 28. Over every week of its history: up 1095, about the same 1057, down 1017, of 3169. Answer: can't say. Not replayed."
+     "say": "After a US housing starts release above the consensus, Brent crude oil over the next week: up 14, about the same 5, down 9, of 28. Over every week of its history: up 1094, about the same 1057, down 1018, of 3169. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -133878,9 +133878,9 @@
      "up": 11,
      "same": 15,
      "down": 12,
-     "base_up": 0.3296,
+     "base_up": 0.3293,
      "base_same": 0.3333,
-     "base_down": 0.3371,
+     "base_down": 0.3374,
      "base_n": 3465,
      "answer": "can't say",
      "graded": 0,
@@ -133888,7 +133888,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US housing starts release as expected, Coffee (arabica front month) on the day: up 11, about the same 15, down 12, of 38. On every day of its history: up 1142, about the same 1155, down 1168, of 3465. Answer: can't say. Not replayed.",
+     "say": "After a US housing starts release as expected, Coffee (arabica front month) on the day: up 11, about the same 15, down 12, of 38. On every day of its history: up 1141, about the same 1155, down 1169, of 3465. Answer: can't say. Not replayed.",
      "open_until": "2026-11-18"
     },
     {
@@ -141278,9 +141278,9 @@
      "up": 13,
      "same": 17,
      "down": 12,
-     "base_up": 0.3466,
+     "base_up": 0.3463,
      "base_same": 0.3333,
-     "base_down": 0.3201,
+     "base_down": 0.3204,
      "base_n": 3315,
      "answer": "can't say",
      "graded": 0,
@@ -141288,7 +141288,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US durable goods release as expected, Brent crude oil over the next week: up 13, about the same 17, down 12, of 42. Over every week of its history: up 1149, about the same 1105, down 1061, of 3315. Answer: can't say. Not replayed."
+     "say": "After a US durable goods release as expected, Brent crude oil over the next week: up 13, about the same 17, down 12, of 42. Over every week of its history: up 1148, about the same 1105, down 1062, of 3315. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -142805,9 +142805,9 @@
      "up": 14,
      "same": 12,
      "down": 6,
-     "base_up": 0.3498,
+     "base_up": 0.3495,
      "base_same": 0.3334,
-     "base_down": 0.3168,
+     "base_down": 0.3171,
      "base_n": 3428,
      "answer": "can't say",
      "graded": 8,
@@ -142815,7 +142815,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US durable goods release below the consensus, Brent crude oil on the day: up 14, about the same 12, down 6, of 32. On every day of its history: up 1199, about the same 1143, down 1086, of 3428. Answer: can't say. Too few replayed to judge: right 1 of 8.",
+     "say": "After a US durable goods release below the consensus, Brent crude oil on the day: up 14, about the same 12, down 6, of 32. On every day of its history: up 1198, about the same 1143, down 1087, of 3428. Answer: can't say. Too few replayed to judge: right 1 of 8.",
      "open_until": "2026-12-23"
     },
     {
@@ -143603,9 +143603,9 @@
      "up": 13,
      "same": 8,
      "down": 11,
-     "base_up": 0.3479,
+     "base_up": 0.3476,
      "base_same": 0.3335,
-     "base_down": 0.3186,
+     "base_down": 0.3189,
      "base_n": 3412,
      "answer": "can't say",
      "graded": 0,
@@ -143613,7 +143613,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US durable goods release below the consensus, Brent crude oil over the next week: up 13, about the same 8, down 11, of 32. Over every week of its history: up 1187, about the same 1138, down 1087, of 3412. Answer: can't say. Not replayed.",
+     "say": "After a US durable goods release below the consensus, Brent crude oil over the next week: up 13, about the same 8, down 11, of 32. Over every week of its history: up 1186, about the same 1138, down 1088, of 3412. Answer: can't say. Not replayed.",
      "open_until": "2026-12-29"
     },
     {
@@ -145226,8 +145226,8 @@
      "market": "BRN",
      "market_name": "Brent crude oil",
      "up": 14,
-     "same": 8,
-     "down": 16,
+     "same": 9,
+     "down": 15,
      "base_up": 0.3596,
      "base_same": 0.3336,
      "base_down": 0.3068,
@@ -145238,7 +145238,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US job openings release above the consensus, Brent crude oil on the day: up 14, about the same 8, down 16, of 38. On every day of its history: up 1022, about the same 948, down 872, of 2842. Answer: can't say. Not replayed.",
+     "say": "After a US job openings release above the consensus, Brent crude oil on the day: up 14, about the same 9, down 15, of 38. On every day of its history: up 1022, about the same 948, down 872, of 2842. Answer: can't say. Not replayed.",
      "open_until": "2026-11-03"
     },
     {
@@ -145564,9 +145564,9 @@
      "up": 11,
      "same": 9,
      "down": 18,
-     "base_up": 0.3336,
+     "base_up": 0.3332,
      "base_same": 0.3336,
-     "base_down": 0.3329,
+     "base_down": 0.3332,
      "base_n": 2842,
      "answer": "can't say",
      "graded": 0,
@@ -145574,7 +145574,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US job openings release above the consensus, Coffee (arabica front month) on the day: up 11, about the same 9, down 18, of 38. On every day of its history: up 948, about the same 948, down 946, of 2842. Answer: can't say. Not replayed.",
+     "say": "After a US job openings release above the consensus, Coffee (arabica front month) on the day: up 11, about the same 9, down 18, of 38. On every day of its history: up 947, about the same 948, down 947, of 2842. Answer: can't say. Not replayed.",
      "open_until": "2026-11-03"
     },
     {
@@ -146026,9 +146026,9 @@
      "up": 10,
      "same": 13,
      "down": 15,
-     "base_up": 0.3591,
+     "base_up": 0.3587,
      "base_same": 0.3333,
-     "base_down": 0.3076,
+     "base_down": 0.308,
      "base_n": 2838,
      "answer": "can't say",
      "graded": 0,
@@ -146036,7 +146036,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US job openings release above the consensus, Brent crude oil over the next week: up 10, about the same 13, down 15, of 38. Over every week of its history: up 1019, about the same 946, down 873, of 2838. Answer: can't say. Not replayed.",
+     "say": "After a US job openings release above the consensus, Brent crude oil over the next week: up 10, about the same 13, down 15, of 38. Over every week of its history: up 1018, about the same 946, down 874, of 2838. Answer: can't say. Not replayed.",
      "open_until": "2026-11-09"
     },
     {
@@ -150215,9 +150215,9 @@
      "up": 9,
      "same": 12,
      "down": 5,
-     "base_up": 0.3339,
+     "base_up": 0.3336,
      "base_same": 0.3336,
-     "base_down": 0.3325,
+     "base_down": 0.3329,
      "base_n": 2779,
      "answer": "can't say",
      "graded": 0,
@@ -150225,7 +150225,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a US job openings release below the consensus, Coffee (arabica front month) on the day: up 9, about the same 12, down 5, of 26. On every day of its history: up 928, about the same 927, down 924, of 2779. Answer: can't say. Not replayed."
+     "say": "After a US job openings release below the consensus, Coffee (arabica front month) on the day: up 9, about the same 12, down 5, of 26. On every day of its history: up 927, about the same 927, down 925, of 2779. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -152524,9 +152524,9 @@
      "up": 5,
      "same": 4,
      "down": 6,
-     "base_up": 0.3305,
+     "base_up": 0.3301,
      "base_same": 0.3336,
-     "base_down": 0.336,
+     "base_down": 0.3363,
      "base_n": 2545,
      "answer": "can't say",
      "graded": 0,
@@ -152534,7 +152534,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Michigan consumer sentiment release above the consensus, Coffee (arabica front month) on the day: up 5, about the same 4, down 6, of 15. On every day of its history: up 841, about the same 849, down 855, of 2545. Answer: can't say. Not replayed."
+     "say": "After a Michigan consumer sentiment release above the consensus, Coffee (arabica front month) on the day: up 5, about the same 4, down 6, of 15. On every day of its history: up 840, about the same 849, down 856, of 2545. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -152964,9 +152964,9 @@
      "up": 6,
      "same": 3,
      "down": 7,
-     "base_up": 0.364,
+     "base_up": 0.3636,
      "base_same": 0.3333,
-     "base_down": 0.3026,
+     "base_down": 0.303,
      "base_n": 2541,
      "answer": "can't say",
      "graded": 0,
@@ -152974,7 +152974,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Michigan consumer sentiment release above the consensus, Brent crude oil over the next week: up 6, about the same 3, down 7, of 16. Over every week of its history: up 925, about the same 847, down 769, of 2541. Answer: can't say. Not replayed."
+     "say": "After a Michigan consumer sentiment release above the consensus, Brent crude oil over the next week: up 6, about the same 3, down 7, of 16. Over every week of its history: up 924, about the same 847, down 770, of 2541. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -155244,9 +155244,9 @@
      "up": 5,
      "same": 8,
      "down": 8,
-     "base_up": 0.3614,
+     "base_up": 0.361,
      "base_same": 0.3335,
-     "base_down": 0.3051,
+     "base_down": 0.3055,
      "base_n": 2648,
      "answer": "can't say",
      "graded": 0,
@@ -155254,7 +155254,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Michigan consumer sentiment release as expected, Brent crude oil over the next week: up 5, about the same 8, down 8, of 21. Over every week of its history: up 957, about the same 883, down 808, of 2648. Answer: can't say. Not replayed."
+     "say": "After a Michigan consumer sentiment release as expected, Brent crude oil over the next week: up 5, about the same 8, down 8, of 21. Over every week of its history: up 956, about the same 883, down 809, of 2648. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -157569,9 +157569,9 @@
      "up": 7,
      "same": 11,
      "down": 5,
-     "base_up": 0.3546,
+     "base_up": 0.3542,
      "base_same": 0.3334,
-     "base_down": 0.312,
+     "base_down": 0.3123,
      "base_n": 2981,
      "answer": "can't say",
      "graded": 0,
@@ -157579,7 +157579,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Michigan consumer sentiment release below the consensus, Brent crude oil over the next week: up 7, about the same 11, down 5, of 23. Over every week of its history: up 1057, about the same 994, down 930, of 2981. Answer: can't say. Not replayed.",
+     "say": "After a Michigan consumer sentiment release below the consensus, Brent crude oil over the next week: up 7, about the same 11, down 5, of 23. Over every week of its history: up 1056, about the same 994, down 931, of 2981. Answer: can't say. Not replayed.",
      "open_until": "2026-10-15"
     },
     {
@@ -159187,9 +159187,9 @@
      "up": 20,
      "same": 24,
      "down": 20,
-     "base_up": 0.3486,
+     "base_up": 0.3484,
      "base_same": 0.3335,
-     "base_down": 0.3179,
+     "base_down": 0.3181,
      "base_n": 4618,
      "answer": "can't say",
      "graded": 0,
@@ -159197,7 +159197,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Canadian CPI release above the consensus, Brent crude oil on the day: up 20, about the same 24, down 20, of 64. On every day of its history: up 1610, about the same 1540, down 1468, of 4618. Answer: can't say. Not replayed."
+     "say": "After a Canadian CPI release above the consensus, Brent crude oil on the day: up 20, about the same 24, down 20, of 64. On every day of its history: up 1609, about the same 1540, down 1469, of 4618. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -159507,9 +159507,9 @@
      "up": 26,
      "same": 21,
      "down": 18,
-     "base_up": 0.3286,
+     "base_up": 0.3284,
      "base_same": 0.3333,
-     "base_down": 0.338,
+     "base_down": 0.3383,
      "base_n": 4677,
      "answer": "can't say",
      "graded": 0,
@@ -159517,7 +159517,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Canadian CPI release above the consensus, Coffee (arabica front month) on the day: up 26, about the same 21, down 18, of 65. On every day of its history: up 1537, about the same 1559, down 1581, of 4677. Answer: can't say. Not replayed."
+     "say": "After a Canadian CPI release above the consensus, Coffee (arabica front month) on the day: up 26, about the same 21, down 18, of 65. On every day of its history: up 1536, about the same 1559, down 1582, of 4677. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -159947,9 +159947,9 @@
      "up": 23,
      "same": 22,
      "down": 18,
-     "base_up": 0.3506,
+     "base_up": 0.3504,
      "base_same": 0.3333,
-     "base_down": 0.3161,
+     "base_down": 0.3163,
      "base_n": 4578,
      "answer": "can't say",
      "graded": 0,
@@ -159957,7 +159957,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Canadian CPI release above the consensus, Brent crude oil over the next week: up 23, about the same 22, down 18, of 63. Over every week of its history: up 1605, about the same 1526, down 1447, of 4578. Answer: can't say. Not replayed."
+     "say": "After a Canadian CPI release above the consensus, Brent crude oil over the next week: up 23, about the same 22, down 18, of 63. Over every week of its history: up 1604, about the same 1526, down 1448, of 4578. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -162227,9 +162227,9 @@
      "up": 17,
      "same": 19,
      "down": 8,
-     "base_up": 0.3542,
+     "base_up": 0.3539,
      "base_same": 0.3333,
-     "base_down": 0.3125,
+     "base_down": 0.3127,
      "base_n": 4659,
      "answer": "can't say",
      "graded": 4,
@@ -162237,7 +162237,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Canadian CPI release as expected, Brent crude oil over the next week: up 17, about the same 19, down 8, of 44. Over every week of its history: up 1650, about the same 1553, down 1456, of 4659. Answer: can't say. Too few replayed to judge: right 2 of 4."
+     "say": "After a Canadian CPI release as expected, Brent crude oil over the next week: up 17, about the same 19, down 8, of 44. Over every week of its history: up 1649, about the same 1553, down 1457, of 4659. Answer: can't say. Too few replayed to judge: right 2 of 4."
     },
     {
      "kind": "as expected",
@@ -164552,9 +164552,9 @@
      "up": 35,
      "same": 28,
      "down": 17,
-     "base_up": 0.3518,
+     "base_up": 0.3516,
      "base_same": 0.3333,
-     "base_down": 0.3149,
+     "base_down": 0.3151,
      "base_n": 4602,
      "answer": "can't say",
      "graded": 0,
@@ -164562,7 +164562,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Canadian CPI release below the consensus, Brent crude oil over the next week: up 35, about the same 28, down 17, of 80. Over every week of its history: up 1619, about the same 1534, down 1449, of 4602. Answer: can't say. Not replayed.",
+     "say": "After a Canadian CPI release below the consensus, Brent crude oil over the next week: up 35, about the same 28, down 17, of 80. Over every week of its history: up 1618, about the same 1534, down 1450, of 4602. Answer: can't say. Not replayed.",
      "open_until": "2026-12-18"
     },
     {
@@ -166490,9 +166490,9 @@
      "up": 15,
      "same": 11,
      "down": 12,
-     "base_up": 0.3262,
+     "base_up": 0.3259,
      "base_same": 0.3334,
-     "base_down": 0.3404,
+     "base_down": 0.3406,
      "base_n": 3740,
      "answer": "can't say",
      "graded": 0,
@@ -166500,7 +166500,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 11, down 12, of 38. On every day of its history: up 1220, about the same 1247, down 1273, of 3740. Answer: can't say. Not replayed."
+     "say": "After a Chinese CPI release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 11, down 12, of 38. On every day of its history: up 1219, about the same 1247, down 1274, of 3740. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -166930,9 +166930,9 @@
      "up": 14,
      "same": 16,
      "down": 7,
-     "base_up": 0.3491,
+     "base_up": 0.3488,
      "base_same": 0.3333,
-     "base_down": 0.3176,
+     "base_down": 0.3179,
      "base_n": 3690,
      "answer": "can't say",
      "graded": 0,
@@ -166940,7 +166940,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release above the consensus, Brent crude oil over the next week: up 14, about the same 16, down 7, of 37. Over every week of its history: up 1288, about the same 1230, down 1172, of 3690. Answer: can't say. Not replayed."
+     "say": "After a Chinese CPI release above the consensus, Brent crude oil over the next week: up 14, about the same 16, down 7, of 37. Over every week of its history: up 1287, about the same 1230, down 1173, of 3690. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -168457,9 +168457,9 @@
      "up": 9,
      "same": 8,
      "down": 5,
-     "base_up": 0.351,
+     "base_up": 0.3507,
      "base_same": 0.3333,
-     "base_down": 0.3157,
+     "base_down": 0.316,
      "base_n": 3114,
      "answer": "can't say",
      "graded": 0,
@@ -168467,7 +168467,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release as expected, Brent crude oil on the day: up 9, about the same 8, down 5, of 22. On every day of its history: up 1093, about the same 1038, down 983, of 3114. Answer: can't say. Not replayed.",
+     "say": "After a Chinese CPI release as expected, Brent crude oil on the day: up 9, about the same 8, down 5, of 22. On every day of its history: up 1092, about the same 1038, down 984, of 3114. Answer: can't say. Not replayed.",
      "open_until": "2026-12-09"
     },
     {
@@ -168793,9 +168793,9 @@
      "up": 6,
      "same": 9,
      "down": 8,
-     "base_up": 0.3312,
+     "base_up": 0.3309,
      "base_same": 0.3334,
-     "base_down": 0.3354,
+     "base_down": 0.3357,
      "base_n": 3113,
      "answer": "can't say",
      "graded": 0,
@@ -168803,7 +168803,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release as expected, Coffee (arabica front month) on the day: up 6, about the same 9, down 8, of 23. On every day of its history: up 1031, about the same 1038, down 1044, of 3113. Answer: can't say. Not replayed.",
+     "say": "After a Chinese CPI release as expected, Coffee (arabica front month) on the day: up 6, about the same 9, down 8, of 23. On every day of its history: up 1030, about the same 1038, down 1045, of 3113. Answer: can't say. Not replayed.",
      "open_until": "2026-12-09"
     },
     {
@@ -169255,9 +169255,9 @@
      "up": 8,
      "same": 6,
      "down": 8,
-     "base_up": 0.3463,
+     "base_up": 0.346,
      "base_same": 0.3334,
-     "base_down": 0.3203,
+     "base_down": 0.3206,
      "base_n": 3110,
      "answer": "can't say",
      "graded": 0,
@@ -169265,7 +169265,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release as expected, Brent crude oil over the next week: up 8, about the same 6, down 8, of 22. Over every week of its history: up 1077, about the same 1037, down 996, of 3110. Answer: can't say. Not replayed.",
+     "say": "After a Chinese CPI release as expected, Brent crude oil over the next week: up 8, about the same 6, down 8, of 22. Over every week of its history: up 1076, about the same 1037, down 997, of 3110. Answer: can't say. Not replayed.",
      "open_until": "2026-12-15"
     },
     {
@@ -170844,9 +170844,9 @@
      "up": 19,
      "same": 18,
      "down": 18,
-     "base_up": 0.3499,
+     "base_up": 0.3497,
      "base_same": 0.3333,
-     "base_down": 0.3167,
+     "base_down": 0.317,
      "base_n": 3615,
      "answer": "can't say",
      "graded": 0,
@@ -170854,7 +170854,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release below the consensus, Brent crude oil on the day: up 19, about the same 18, down 18, of 55. On every day of its history: up 1265, about the same 1205, down 1145, of 3615. Answer: can't say. Not replayed."
+     "say": "After a Chinese CPI release below the consensus, Brent crude oil on the day: up 19, about the same 18, down 18, of 55. On every day of its history: up 1264, about the same 1205, down 1146, of 3615. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -171164,9 +171164,9 @@
      "up": 14,
      "same": 18,
      "down": 23,
-     "base_up": 0.3277,
+     "base_up": 0.3275,
      "base_same": 0.3335,
-     "base_down": 0.3387,
+     "base_down": 0.339,
      "base_n": 3637,
      "answer": "can't say",
      "graded": 0,
@@ -171174,7 +171174,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release below the consensus, Coffee (arabica front month) on the day: up 14, about the same 18, down 23, of 55. On every day of its history: up 1192, about the same 1213, down 1232, of 3637. Answer: can't say. Not replayed."
+     "say": "After a Chinese CPI release below the consensus, Coffee (arabica front month) on the day: up 14, about the same 18, down 23, of 55. On every day of its history: up 1191, about the same 1213, down 1233, of 3637. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -171604,9 +171604,9 @@
      "up": 21,
      "same": 19,
      "down": 15,
-     "base_up": 0.3518,
+     "base_up": 0.3515,
      "base_same": 0.3334,
-     "base_down": 0.3147,
+     "base_down": 0.315,
      "base_n": 3587,
      "answer": "can't say",
      "graded": 0,
@@ -171614,7 +171614,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese CPI release below the consensus, Brent crude oil over the next week: up 21, about the same 19, down 15, of 55. Over every week of its history: up 1262, about the same 1196, down 1129, of 3587. Answer: can't say. Not replayed."
+     "say": "After a Chinese CPI release below the consensus, Brent crude oil over the next week: up 21, about the same 19, down 15, of 55. Over every week of its history: up 1261, about the same 1196, down 1130, of 3587. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -173473,9 +173473,9 @@
      "up": 5,
      "same": 8,
      "down": 3,
-     "base_up": 0.326,
+     "base_up": 0.3257,
      "base_same": 0.3335,
-     "base_down": 0.3405,
+     "base_down": 0.3408,
      "base_n": 3979,
      "answer": "can't say",
      "graded": 0,
@@ -173483,7 +173483,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese factory survey above the consensus, Coffee (arabica front month) on the day: up 5, about the same 8, down 3, of 16. On every day of its history: up 1297, about the same 1327, down 1355, of 3979. Answer: can't say. Not replayed."
+     "say": "After a Chinese factory survey above the consensus, Coffee (arabica front month) on the day: up 5, about the same 8, down 3, of 16. On every day of its history: up 1296, about the same 1327, down 1356, of 3979. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -173913,9 +173913,9 @@
      "up": 10,
      "same": 2,
      "down": 5,
-     "base_up": 0.3499,
+     "base_up": 0.3496,
      "base_same": 0.3335,
-     "base_down": 0.3166,
+     "base_down": 0.3169,
      "base_n": 3913,
      "answer": "can't say",
      "graded": 0,
@@ -173923,7 +173923,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese factory survey above the consensus, Brent crude oil over the next week: up 10, about the same 2, down 5, of 17. Over every week of its history: up 1369, about the same 1305, down 1239, of 3913. Answer: can't say. Not replayed."
+     "say": "After a Chinese factory survey above the consensus, Brent crude oil over the next week: up 10, about the same 2, down 5, of 17. Over every week of its history: up 1368, about the same 1305, down 1240, of 3913. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -175440,9 +175440,9 @@
      "up": 3,
      "same": 8,
      "down": 3,
-     "base_up": 0.3484,
+     "base_up": 0.3482,
      "base_same": 0.3335,
-     "base_down": 0.3181,
+     "base_down": 0.3183,
      "base_n": 3883,
      "answer": "can't say",
      "graded": 0,
@@ -175450,7 +175450,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese factory survey as expected, Brent crude oil on the day: up 3, about the same 8, down 3, of 14. On every day of its history: up 1353, about the same 1295, down 1235, of 3883. Answer: can't say. Not replayed.",
+     "say": "After a Chinese factory survey as expected, Brent crude oil on the day: up 3, about the same 8, down 3, of 14. On every day of its history: up 1352, about the same 1295, down 1236, of 3883. Answer: can't say. Not replayed.",
      "open_until": "2026-11-30"
     },
     {
@@ -175776,9 +175776,9 @@
      "up": 4,
      "same": 6,
      "down": 5,
-     "base_up": 0.3264,
+     "base_up": 0.3262,
      "base_same": 0.3333,
-     "base_down": 0.3402,
+     "base_down": 0.3405,
      "base_n": 3915,
      "answer": "can't say",
      "graded": 0,
@@ -175786,7 +175786,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese factory survey as expected, Coffee (arabica front month) on the day: up 4, about the same 6, down 5, of 15. On every day of its history: up 1278, about the same 1305, down 1332, of 3915. Answer: can't say. Not replayed.",
+     "say": "After a Chinese factory survey as expected, Coffee (arabica front month) on the day: up 4, about the same 6, down 5, of 15. On every day of its history: up 1277, about the same 1305, down 1333, of 3915. Answer: can't say. Not replayed.",
      "open_until": "2026-11-30"
     },
     {
@@ -180456,9 +180456,9 @@
      "up": 13,
      "same": 17,
      "down": 14,
-     "base_up": 0.3258,
+     "base_up": 0.3255,
      "base_same": 0.3335,
-     "base_down": 0.3407,
+     "base_down": 0.341,
      "base_n": 3886,
      "answer": "can't say",
      "graded": 0,
@@ -180466,7 +180466,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese industrial output release above the consensus, Coffee (arabica front month) on the day: up 13, about the same 17, down 14, of 44. On every day of its history: up 1266, about the same 1296, down 1324, of 3886. Answer: can't say. Not replayed."
+     "say": "After a Chinese industrial output release above the consensus, Coffee (arabica front month) on the day: up 13, about the same 17, down 14, of 44. On every day of its history: up 1265, about the same 1296, down 1325, of 3886. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -182416,9 +182416,9 @@
      "up": 7,
      "same": 13,
      "down": 12,
-     "base_up": 0.3473,
+     "base_up": 0.3471,
      "base_same": 0.3335,
-     "base_down": 0.3191,
+     "base_down": 0.3194,
      "base_n": 3547,
      "answer": "can't say",
      "graded": 0,
@@ -182426,7 +182426,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese industrial output release as expected, Brent crude oil on the day: up 7, about the same 13, down 12, of 32. On every day of its history: up 1232, about the same 1183, down 1132, of 3547. Answer: can't say. Not replayed."
+     "say": "After a Chinese industrial output release as expected, Brent crude oil on the day: up 7, about the same 13, down 12, of 32. On every day of its history: up 1231, about the same 1183, down 1133, of 3547. Answer: can't say. Not replayed."
     },
     {
      "kind": "as expected",
@@ -182736,9 +182736,9 @@
      "up": 8,
      "same": 16,
      "down": 10,
-     "base_up": 0.3285,
+     "base_up": 0.3282,
      "base_same": 0.3335,
-     "base_down": 0.338,
+     "base_down": 0.3383,
      "base_n": 3565,
      "answer": "can't say",
      "graded": 8,
@@ -182746,7 +182746,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese industrial output release as expected, Coffee (arabica front month) on the day: up 8, about the same 16, down 10, of 34. On every day of its history: up 1171, about the same 1189, down 1205, of 3565. Answer: can't say. Too few replayed to judge: right 3 of 8."
+     "say": "After a Chinese industrial output release as expected, Coffee (arabica front month) on the day: up 8, about the same 16, down 10, of 34. On every day of its history: up 1170, about the same 1189, down 1206, of 3565. Answer: can't say. Too few replayed to judge: right 3 of 8."
     },
     {
      "kind": "as expected",
@@ -184703,9 +184703,9 @@
      "up": 16,
      "same": 7,
      "down": 10,
-     "base_up": 0.3498,
+     "base_up": 0.3495,
      "base_same": 0.3334,
-     "base_down": 0.3168,
+     "base_down": 0.3171,
      "base_n": 3611,
      "answer": "can't say",
      "graded": 0,
@@ -184713,7 +184713,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese industrial output release below the consensus, Brent crude oil on the day: up 16, about the same 7, down 10, of 33. On every day of its history: up 1263, about the same 1204, down 1144, of 3611. Answer: can't say. Not replayed.",
+     "say": "After a Chinese industrial output release below the consensus, Brent crude oil on the day: up 16, about the same 7, down 10, of 33. On every day of its history: up 1262, about the same 1204, down 1145, of 3611. Answer: can't say. Not replayed.",
      "open_until": "2026-12-15"
     },
     {
@@ -185039,9 +185039,9 @@
      "up": 11,
      "same": 8,
      "down": 14,
-     "base_up": 0.3278,
+     "base_up": 0.3276,
      "base_same": 0.3333,
-     "base_down": 0.3388,
+     "base_down": 0.3391,
      "base_n": 3633,
      "answer": "can't say",
      "graded": 0,
@@ -185049,7 +185049,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese industrial output release below the consensus, Coffee (arabica front month) on the day: up 11, about the same 8, down 14, of 33. On every day of its history: up 1191, about the same 1211, down 1231, of 3633. Answer: can't say. Not replayed.",
+     "say": "After a Chinese industrial output release below the consensus, Coffee (arabica front month) on the day: up 11, about the same 8, down 14, of 33. On every day of its history: up 1190, about the same 1211, down 1232, of 3633. Answer: can't say. Not replayed.",
      "open_until": "2026-12-15"
     },
     {
@@ -187439,9 +187439,9 @@
      "up": 15,
      "same": 17,
      "down": 10,
-     "base_up": 0.3269,
+     "base_up": 0.3266,
      "base_same": 0.3333,
-     "base_down": 0.3398,
+     "base_down": 0.34,
      "base_n": 4032,
      "answer": "can't say",
      "graded": 0,
@@ -187449,7 +187449,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 17, down 10, of 42. On every day of its history: up 1318, about the same 1344, down 1370, of 4032. Answer: can't say. Not replayed."
+     "say": "After a Chinese trade release above the consensus, Coffee (arabica front month) on the day: up 15, about the same 17, down 10, of 42. On every day of its history: up 1317, about the same 1344, down 1371, of 4032. Answer: can't say. Not replayed."
     },
     {
      "kind": "above",
@@ -187879,9 +187879,9 @@
      "up": 7,
      "same": 17,
      "down": 16,
-     "base_up": 0.3527,
+     "base_up": 0.3524,
      "base_same": 0.3335,
-     "base_down": 0.3138,
+     "base_down": 0.3141,
      "base_n": 3961,
      "answer": "can't say",
      "graded": 1,
@@ -187889,7 +187889,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release above the consensus, Brent crude oil over the next week: up 7, about the same 17, down 16, of 40. Over every week of its history: up 1397, about the same 1321, down 1243, of 3961. Answer: can't say. Too few replayed to judge: right 0 of 1."
+     "say": "After a Chinese trade release above the consensus, Brent crude oil over the next week: up 7, about the same 17, down 16, of 40. Over every week of its history: up 1396, about the same 1321, down 1244, of 3961. Answer: can't say. Too few replayed to judge: right 0 of 1."
     },
     {
      "kind": "above",
@@ -189742,9 +189742,9 @@
      "up": 19,
      "same": 13,
      "down": 13,
-     "base_up": 0.3262,
+     "base_up": 0.326,
      "base_same": 0.3333,
-     "base_down": 0.3405,
+     "base_down": 0.3407,
      "base_n": 3930,
      "answer": "can't say",
      "graded": 0,
@@ -189752,7 +189752,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release as expected, Coffee (arabica front month) on the day: up 19, about the same 13, down 13, of 45. On every day of its history: up 1282, about the same 1310, down 1338, of 3930. Answer: can't say. Not replayed.",
+     "say": "After a Chinese trade release as expected, Coffee (arabica front month) on the day: up 19, about the same 13, down 13, of 45. On every day of its history: up 1281, about the same 1310, down 1339, of 3930. Answer: can't say. Not replayed.",
      "open_until": "2026-12-08"
     },
     {
@@ -190204,9 +190204,9 @@
      "up": 13,
      "same": 11,
      "down": 21,
-     "base_up": 0.3497,
+     "base_up": 0.3495,
      "base_same": 0.3334,
-     "base_down": 0.3169,
+     "base_down": 0.3171,
      "base_n": 3866,
      "answer": "can't say",
      "graded": 0,
@@ -190214,7 +190214,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release as expected, Brent crude oil over the next week: up 13, about the same 11, down 21, of 45. Over every week of its history: up 1352, about the same 1289, down 1225, of 3866. Answer: can't say. Not replayed.",
+     "say": "After a Chinese trade release as expected, Brent crude oil over the next week: up 13, about the same 11, down 21, of 45. Over every week of its history: up 1351, about the same 1289, down 1226, of 3866. Answer: can't say. Not replayed.",
      "open_until": "2026-12-14"
     },
     {
@@ -191791,8 +191791,8 @@
      "market": "BRN",
      "market_name": "Brent crude oil",
      "up": 12,
-     "same": 16,
-     "down": 14,
+     "same": 17,
+     "down": 13,
      "base_up": 0.3498,
      "base_same": 0.3334,
      "base_down": 0.3168,
@@ -191803,7 +191803,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release below the consensus, Brent crude oil on the day: up 12, about the same 16, down 14, of 42. On every day of its history: up 1391, about the same 1326, down 1260, of 3977. Answer: can't say. Not replayed."
+     "say": "After a Chinese trade release below the consensus, Brent crude oil on the day: up 12, about the same 17, down 13, of 42. On every day of its history: up 1391, about the same 1326, down 1260, of 3977. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -192113,9 +192113,9 @@
      "up": 14,
      "same": 16,
      "down": 12,
-     "base_up": 0.3264,
+     "base_up": 0.3262,
      "base_same": 0.3334,
-     "base_down": 0.3401,
+     "base_down": 0.3404,
      "base_n": 4013,
      "answer": "can't say",
      "graded": 0,
@@ -192123,7 +192123,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release below the consensus, Coffee (arabica front month) on the day: up 14, about the same 16, down 12, of 42. On every day of its history: up 1310, about the same 1338, down 1365, of 4013. Answer: can't say. Not replayed."
+     "say": "After a Chinese trade release below the consensus, Coffee (arabica front month) on the day: up 14, about the same 16, down 12, of 42. On every day of its history: up 1309, about the same 1338, down 1366, of 4013. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
@@ -192553,9 +192553,9 @@
      "up": 12,
      "same": 11,
      "down": 18,
-     "base_up": 0.3502,
+     "base_up": 0.35,
      "base_same": 0.3333,
-     "base_down": 0.3164,
+     "base_down": 0.3167,
      "base_n": 3906,
      "answer": "can't say",
      "graded": 0,
@@ -192563,7 +192563,7 @@
      "verdict": "too few",
      "cycles": null,
      "period": false,
-     "say": "After a Chinese trade release below the consensus, Brent crude oil over the next week: up 12, about the same 11, down 18, of 41. Over every week of its history: up 1368, about the same 1302, down 1236, of 3906. Answer: can't say. Not replayed."
+     "say": "After a Chinese trade release below the consensus, Brent crude oil over the next week: up 12, about the same 11, down 18, of 41. Over every week of its history: up 1367, about the same 1302, down 1237, of 3906. Answer: can't say. Not replayed."
     },
     {
      "kind": "below",
