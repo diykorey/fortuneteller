@@ -2,6 +2,7 @@
 
 import functools
 import http.server
+import json
 import re
 import shutil
 import subprocess
@@ -53,6 +54,28 @@ def test_a_front_page_pull_request_leaves_the_audit_passing(tmp_path: Path) -> N
 
     # then check 10 still reads the day the page was built from
     assert bad == []
+
+
+def test_another_guessers_card_is_written_in_the_pages_language(tmp_path: Path) -> None:
+    # given a front page card the oil guesser wrote, its German kept under that guesser's name
+    row = {"stated": "2099-01-01", "market": "BRN", "direction": "down", "last": "2099-02-01"}
+    text = {"statement": "Oil lower.", "why": "More oil."}
+    german = {"statement": "Öl tiefer.", "why": "Mehr Öl."}
+    ledger = {**row, "statement": "Oil lower.", "reasoning": "More oil.", "guesser": "oil"}
+    cli._write_rows(tmp_path / "front.csv", cli.FRONT_FIELDS, [{**row, **text}])
+    cli._write_rows(tmp_path / "our-guesses.csv", list(ledger), [ledger])
+    kept = {"en_hash": cli.en_hash(text), "texts": {"en": text, "de": german}}
+    (tmp_path / "langs").mkdir()
+    (tmp_path / "langs" / "2099-01-01.json").write_text(
+        json.dumps({cli.guess_key(ledger): {"front": kept}})
+    )
+
+    # when the pages are written
+    cli.write_predicts(tmp_path, (Path(cli.__file__).parent / "predicts.html").read_text())
+
+    # then the German page carries the German card before its script runs
+    cards = (tmp_path / "de" / "index.html").read_text().split('id="predictions"')[1]
+    assert "Öl tiefer." in cards and "Mehr Öl." in cards and "Oil lower." not in cards
 
 
 def test_the_head_block_is_written_once() -> None:
