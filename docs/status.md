@@ -382,8 +382,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   week's row: 8 visitors, no post; the second, 45 visitors, the first post (2026-11-23), 3
   reactions; each LinkedIn export kept, its counts in `be-seen-posts.csv`, its viewers in
   `be-seen-viewers.csv`. The two weeks after it, to 2026-12-13: 3 visitors each, no post; the week of
-  2026-12-14, 30 visitors, no post. Next: the second post, then the row of the week of
-  2026-12-21, on Monday 2026-12-28.
+  2026-12-14, 30 visitors, no post; the week of 2026-12-21, 12 visitors, the second post, 2
+  reactions. Next: the third post, with the page's address, then the row of the week of
+  2026-12-28, on Monday 2027-01-04.
 - **Step 21: the loop off the laptop** ([the spec](steps/loop-off-the-laptop.md)): the jobs on
   GitHub Actions. Step 1 done: every source answers the runner; the store cannot be rebuilt from
   empty (TradingView rewrote 2025's claims weeks), so it must travel encrypted. Step 2, the shadow

@@ -122,6 +122,17 @@ sitemap was submitted in Search Console that Tuesday, 2026-12-15, as the owner s
 after the next Monday as `weekly-post` asks it, `sources.fetch_umami_visitors` for the week. Its draft: *No call this week*,
 releases retail sales 2026-12-16 and jobless claims 2026-12-17, the record 4 right, 1 wrong.
 
+**The sixth week, 2026-12-21 to 2026-12-27, read 2026-12-28.** The owner posted the second post on
+LinkedIn on Monday 2026-12-21: four sentences and a picture of the page, its text, as the owner
+gave it, without the page's address. `fortuneteller weekly-post` printed `visitors: 12` for the
+week, 11 of them on the first three days (each day asked by `sources.fetch_umami_visitors`; a
+visitor of two days is in both), below the 30 to 50 expected for the first post's week and within
+the 10 to 20 after it. LinkedIn's export, read 2026-12-28, shows 917 impressions and 614 members
+reached, near three times the first post's 320 and 219, with 2 reactions and 1 comment against 3
+and 1, and no link engagements. More people saw it and fewer came. A missing address could be why,
+but two posts do not show it. The week of 2026-12-14, read again, is still 30. The draft: *No call
+this week*, releases core PCE and jobless claims 2026-12-23, the record 4 right, 1 wrong.
+
 ## How you know it is right
 
 - The page written by `fortuneteller scoreboard` has the tag exactly once; the page opened from a
