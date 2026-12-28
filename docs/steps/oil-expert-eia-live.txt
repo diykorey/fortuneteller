@@ -1,0 +1,13 @@
+EIA's own service, the first call with the key, 2026-12-28 (the amendment of 2026-12-26).
+FT_EIA_API_KEY=<the key> uv run python -c '
+import os
+from datetime import date
+from fortuneteller import sources
+for s in ("WCESTUS1", "WGTSTUS1", "WDISTUS1"):
+    w = sources.parse_eia_series(sources.fetch_eia_series(s, os.environ["FT_EIA_API_KEY"]))
+    days = (date(2025, 11, 28), date(2026, 11, 20), date(2026, 11, 27), max(w))
+    print(s, *(f"{d} {w[d]:.3f}" for d in days))
+'
+WCESTUS1 2025-11-28 427.503 2026-11-20 418.906 2026-11-27 422.194 2026-12-18 423.309
+WGTSTUS1 2025-11-28 214.422 2026-11-20 217.682 2026-11-27 218.820 2026-12-18 227.221
+WDISTUS1 2025-11-28 114.286 2026-11-20 105.616 2026-11-27 106.809 2026-12-18 115.001

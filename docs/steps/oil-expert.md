@@ -183,6 +183,14 @@ docs/predicts/our-guesses.csv docs/steps/oil-expert-step1.txt .`). The step was 
   `HTTPError` on 2026-12-19 to 12-22 and 12-24 to 12-26, so on those evenings the brief had no US stocks
   again; 2026-12-23's names none. A 403 is a refusal, which `_ask` rightly does not ask again, so a retry would not help.
   The guesser still wrote on most of them.
+  *Fixed 2026-12-28:* the first call with the key, by the amendment of 2026-12-26: on all three
+  rows the weeks to 2025-11-28, 2026-11-20 and 2026-11-27 equal table 1's as kept in the tests,
+  9 of 9, none revised ([the calls and their figures](oil-expert-eia-live.txt)). The brief's part
+  built the same day holds the week to 2026-12-18. The 403 went with our name: the service refused
+  the key too when the request's User-Agent was `fortuneteller`, twice, and answered it, twice,
+  under Python's own, so the request now sends no name of ours; the key says who asks. Whether
+  `www.eia.gov` refuses for the same reason was not settled. To come: the first evening's saved
+  prompt with these figures in it.
 - **Prices' part:** 315 closes (21 for each of the three markets, on five evenings), each
   before its evening and each equal to the store's close for that day. The brief was behind on
   three evenings: 2026-12-04's lacked 2026-12-03's close, 2026-12-05's (a Saturday) lacked

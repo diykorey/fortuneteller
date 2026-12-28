@@ -89,9 +89,11 @@ def test_an_answer_that_is_not_the_weekly_series_is_refused(answer: bytes, error
 def test_a_refusal_names_its_status_and_never_the_key(monkeypatch: pytest.MonkeyPatch) -> None:
     # given EIA refusing the key
     asked: list[str] = []
+    named: list[bool] = []
 
     def refuse(request: urllib.request.Request, timeout: float, source: str) -> bytes:
         asked.append(request.full_url)
+        named.append(request.has_header("User-agent"))
         raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", Message(), None)
 
     monkeypatch.setattr(sources, "_ask", refuse)
@@ -100,7 +102,9 @@ def test_a_refusal_names_its_status_and_never_the_key(monkeypatch: pytest.Monkey
     with pytest.raises(sources.EiaError) as refused:
         FETCH("WCESTUS1", "secret-key")
 
-    # then the key was sent, and the error holds the status alone
+    # then the key was sent with no name of ours, which EIA refuses, and the error holds the
+    # status alone
+    assert named == [False]
     assert asked == ["https://api.eia.gov/v2/seriesid/PET.WCESTUS1.W?api_key=secret-key"]
     assert str(refused.value) == "EIA: HTTP 403"
 
