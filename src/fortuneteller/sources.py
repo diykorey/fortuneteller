@@ -1459,20 +1459,18 @@ def parse_eurostat_months(
 
 
 # Step 76 (docs/steps/oil-expert.md): the US stocks of EIA's Weekly Petroleum Status Report, its
-# table 1's three rows, read as each row's weekly series from EIA's public history pages, free and
-# without an account (amended 2026-12-15: the table's own CSV at ir.eia.gov answers 403).
-EIA_SERIES_URL = "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s={series}&f=W"
+# table 1's three rows, read as each row's weekly series from EIA's service for programs, with a
+# free key (amended 2026-12-26: its web pages answer our requests 403).
+EIA_SERIES_URL = "https://api.eia.gov/v2/seriesid/PET.{series}.W?api_key={key}"
 EIA_ROWS = {
     "Commercial (Excluding SPR)": "WCESTUS1",
     "Total Motor Gasoline": "WGTSTUS1",
     "Distillate Fuel Oil": "WDISTUS1",
 }
-_EIA_MONTH = re.compile(r"<td class='B6'>(?:&nbsp;)*(\d{4})-\w{3}</td>(.*?)</tr>", re.S)
-_EIA_WEEK = re.compile(r"<td class='B5'>(\d\d)/(\d\d)&nbsp;</td>\s*<td class='B3'>([\d,]+)")
 
 
 class EiaError(RuntimeError):
-    """EIA did not answer, or answered with a page not a weekly series."""
+    """EIA did not answer, or answered with something not a weekly series."""
 
 
 @dataclass(frozen=True)
@@ -1485,38 +1483,48 @@ class EiaStocks:
     year_before: float
 
 
-def fetch_eia_series(series: str, timeout: float = 60.0) -> bytes:
-    """One weekly series' history page from EIA."""
-    url = EIA_SERIES_URL.format(series=series)
-    request = urllib.request.Request(url, headers={"User-Agent": "fortuneteller"})
+def fetch_eia_series(series: str, api_key: str, timeout: float = 60.0) -> bytes:
+    """One weekly series from EIA. No error quotes the URL, which holds the key. The request has
+    urllib's own User-Agent: EIA's server answers 403 to the name fortuneteller."""
+    if not api_key:
+        raise EiaError("EIA: no FT_EIA_API_KEY")
+    url = EIA_SERIES_URL.format(series=series, key=urllib.parse.quote(api_key, safe=""))
+    request = urllib.request.Request(url)
     try:
         return _ask(request, timeout, "EIA")
+    except urllib.error.HTTPError as exc:
+        raise EiaError(f"EIA: HTTP {exc.code}") from None
     except NETWORK_FAILURE as exc:
         raise EiaError(f"EIA: {type(exc).__name__}") from None
 
 
 def parse_eia_series(payload: bytes) -> dict[date, float]:
-    """A weekly series' history page as each week's end and its value, in millions of barrels
-    (the page gives thousands); a page with no weeks raises ``EiaError``."""
-    text = payload.decode("utf-8", errors="replace")
-    weeks = {
-        date(int(year), int(month), int(day)): int(value.replace(",", "")) / 1000
-        for year, row in _EIA_MONTH.findall(text)
-        for month, day, value in _EIA_WEEK.findall(row)
-    }
+    """A weekly series as each week's end and its value, in millions of barrels (EIA gives
+    thousands, ``MBBL``); anything else raises ``EiaError``."""
+    try:
+        rows = json.loads(payload)["response"]["data"]
+        weeks = {
+            date.fromisoformat(r["period"]): float(r["value"]) / 1000
+            for r in rows
+            if r["value"] is not None
+        }
+        units = {r["units"] for r in rows}
+    except (ValueError, KeyError, TypeError):
+        raise EiaError("EIA: not a weekly series") from None
     if not weeks:
         raise EiaError("EIA: not a weekly series")
+    if units != {"MBBL"}:
+        raise EiaError(f"EIA: units {sorted(map(str, units))}, not MBBL")
     return weeks
 
 
 def eia_stocks(
-    fetch: Callable[[str], bytes] | None = None,
+    fetch: Callable[[str], bytes],
 ) -> tuple[date, date, date, list[EiaStocks]]:
     """The latest week's end, the week before's and the same week a year before (52 weeks back,
     as table 1 compares), and ``EIA_ROWS`` in that order; series that end on different weeks, or
     lack one of the three, raise ``EiaError``."""
-    read = fetch or fetch_eia_series
-    series = {name: parse_eia_series(read(code)) for name, code in EIA_ROWS.items()}
+    series = {name: parse_eia_series(fetch(code)) for name, code in EIA_ROWS.items()}
     now = max(next(iter(series.values())))
     before, year = now - timedelta(days=7), now - timedelta(days=364)
     out = []
