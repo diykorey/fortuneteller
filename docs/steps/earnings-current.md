@@ -218,8 +218,8 @@ was. By Yahoo's estimate the same report is *as expected*.
 *2026-12-28, LAST 2026-12-25.* Every line quoted is in [the evidence](earnings-current-results.txt),
 under its date.
 
-**In plain words:** no Dow member reported in Christmas week, so the seed is unchanged and the
-page with it.
+**In plain words:** no Dow member reported in Christmas week, so the seed is unchanged, and
+with it what the page reads of earnings.
 
 - **The new rows:** none. Nasdaq's pages of 2026-12-21 to 2026-12-25 hold 25 reports, none by a
   ticker anywhere in `data/seed/dow.csv`, joined or left. `seed ... 2026-12-25`: `wrote 2214
@@ -227,4 +227,6 @@ page with it.
 - **History unchanged:** right. `git diff -U0 data/seed/earnings.csv` is empty.
 - **The seed test** (`uv run pytest -q tests/test_seed_data.py -k earnings`): 4 passed, 1 skipped,
   the S&P 500's figures, which this refresh does not write.
-- **The hand check and the page's change:** none due, no new report and no seed change.
+- **The hand check:** none due, no new report.
+- **The page's change:** none, taken from the unchanged seed; `follows` was not run before and
+  after, as on 2026-11-30.

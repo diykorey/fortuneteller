@@ -300,4 +300,17 @@ $ uv run pytest -q tests/test_seed_data.py -k earnings
 4 passed, 1 skipped, 77 deselected
 
 Nasdaq's pages of 2026-12-21 to 2026-12-25 against every ticker in data/seed/dow.csv, joined or left: 25 reports (5, 5, 7, 0, 8); none by a ticker ever a member.
-(Counted by: python3 -I -c over data/cache/earnings/nasdaq/2026-12-2[1-5].json, each page's data.rows, the symbols in data/seed/dow.csv.)
+$ python3 -I -c '
+import csv, json
+dow = {r["ticker"] for r in csv.DictReader(open("data/seed/dow.csv"))}
+for day in range(21, 26):
+    page = json.load(open(f"data/cache/earnings/nasdaq/2026-12-{day}.json"))
+    rows = page["data"]["rows"] or []
+    print(day, len(rows), [r["symbol"] for r in rows if r["symbol"] in dow])
+'
+21 5 []
+22 5 []
+23 7 []
+24 0 []
+25 8 []
+(The 8 on Christmas Day are as Nasdaq files them: SIDU, OTLK, PVL, AAME, SCLX, YCBD, ENLV, SGRX.)
