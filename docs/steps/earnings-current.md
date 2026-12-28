@@ -212,3 +212,21 @@ was. By Yahoo's estimate the same report is *as expected*.
   its replay from 708 right of 1,360 to 708 of 1,361; it did not hold and does not. The week's
   cell is unchanged: Nike's week after the reaction had not ended on 2026-12-18, the store's last
   close. With `--after-the-day`, only the header changes.
+
+### Step 3: the refresh of 2026-12-28
+
+*2026-12-28, LAST 2026-12-25.* Every line quoted is in [the evidence](earnings-current-results.txt),
+under its date.
+
+**In plain words:** no Dow member reported in Christmas week, so the seed is unchanged, and
+with it what the page reads of earnings.
+
+- **The new rows:** none. Nasdaq's pages of 2026-12-21 to 2026-12-25 hold 25 reports, none by a
+  ticker anywhere in `data/seed/dow.csv`, joined or left. `seed ... 2026-12-25`: `wrote 2214
+  reports`, as on 2026-12-21.
+- **History unchanged:** right. `git diff -U0 data/seed/earnings.csv` is empty.
+- **The seed test** (`uv run pytest -q tests/test_seed_data.py -k earnings`): 4 passed, 1 skipped,
+  the S&P 500's figures, which this refresh does not write.
+- **The hand check:** none due, no new report.
+- **The page's change:** none, taken from the unchanged seed; `follows` was not run before and
+  after, as on 2026-11-30.
