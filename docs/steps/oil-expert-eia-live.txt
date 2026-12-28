@@ -11,3 +11,26 @@ for s in ("WCESTUS1", "WGTSTUS1", "WDISTUS1"):
 WCESTUS1 2025-11-28 427.503 2026-11-20 418.906 2026-11-27 422.194 2026-12-18 423.309
 WGTSTUS1 2025-11-28 214.422 2026-11-20 217.682 2026-11-27 218.820 2026-12-18 227.221
 WDISTUS1 2025-11-28 114.286 2026-11-20 105.616 2026-11-27 106.809 2026-12-18 115.001
+
+The brief's part, built the same day (the command guesses, which the draft runs, calls it):
+FT_EIA_API_KEY=<the key> uv run python -c 'import fortuneteller.__main__ as c; print(c._eia_part(None))'
+In millions of barrels, the week to 2026-12-18, the week to 2026-12-11 and the week to 2025-12-19:
+Crude oil, without the government's emergency reserve: 423.309, a week before 422.481, a year before 424.822
+Petrol (gasoline): 227.221, a week before 226.344, a year before 228.489
+Diesel and heating oil: 115.001, a week before 113.34, a year before 118.702
+
+The same address and key, asked under our name and under urllib's own, twice each:
+FT_EIA_API_KEY=<the key> uv run python -c '
+import os, urllib.error, urllib.request
+url = "https://api.eia.gov/v2/seriesid/PET.WCESTUS1.W?api_key=" + os.environ["FT_EIA_API_KEY"]
+for headers in ({"User-Agent": "fortuneteller"}, {}) * 2:
+    try:
+        status = urllib.request.urlopen(urllib.request.Request(url, headers=headers)).status
+    except urllib.error.HTTPError as exc:
+        status = exc.code
+    print(headers.get("User-Agent", "urllib default"), status)
+'
+fortuneteller 403
+urllib default 200
+fortuneteller 403
+urllib default 200
