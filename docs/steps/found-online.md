@@ -272,6 +272,14 @@ the sitemap is submitted.
   English (`test_a_days_translations_are_read_when_the_page_was_written_before_its_file`, failing
   without the change). After the rebuild, the German and Ukrainian pages show 2026-12-14's
   guesses in their language.
+- **Found and fixed on 2026-12-28:** a front-page card written by a guesser other than the news one
+  stood in English in the plain HTML of the eight other languages. `front.csv` does not say who
+  wrote a card, and the page writer looked its translation up under the news guesser's name. The
+  audit did the same, so check 10 passed. The page's script pairs the card with the ledger, so a
+  visitor's browser showed the translation; a reader that runs no script got the English. Both
+  now take the guesser from the ledger (`test_another_guessers_card_is_written_in_the_pages_language`,
+  failing without the change). The corrected audit failed check 10 on eight pages, each for the
+  Brent card of 2026-12-27, and passes once their cards are written again.
 - **`llms.txt` rewritten, 2026-12-15, in the owner's words:** the owner approved a plainer text,
   then six short explanations of the words the second reader did not know. Three fresh readers,
   each given only the file and the same prompt:
