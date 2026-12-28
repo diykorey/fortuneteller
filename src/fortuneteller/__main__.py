@@ -4676,8 +4676,11 @@ def oil_headlines(headlines: str) -> str:
 
 
 def _eia_part(fetch: Callable[[str], bytes] | None) -> str:
+    key = settings.eia_api_key.get_secret_value() if settings.eia_api_key else ""
     try:
-        now, before, year, rows = sources.eia_stocks(fetch)
+        now, before, year, rows = sources.eia_stocks(
+            fetch or (lambda series: sources.fetch_eia_series(series, key))
+        )
     except sources.EiaError as exc:
         print(f"guess: oil: {exc}", file=sys.stderr)
         return NOT_TODAY

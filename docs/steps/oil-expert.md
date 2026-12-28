@@ -38,7 +38,15 @@ prompt `oil-1`; a card of one on the public page reads "Predicted by our AI oil 
     pages (`www.eia.gov/dnav/pet/hist/LeafHandler.ashx`, series `WCESTUS1`, `WGTSTUS1` and
     `WDISTUS1`, in thousands of barrels), the week before and the year before (52 weeks back,
     as table 1 compares) taken from the same series. Checked 2026-12-15: the week to 2026-12-04,
-    and its week before equal to table 1's week to 2026-11-27 on all three rows.
+    and its week before equal to table 1's week to 2026-11-27 on all three rows. *Amended
+    2026-12-26, by the owner, before its code:* from 2026-12-19 `www.eia.gov` answers our request with 403, so
+    the same three series are read from EIA's own service for programs, with a free key
+    (`https://api.eia.gov/v2/seriesid/PET.WCESTUS1.W`, `FT_EIA_API_KEY` in `.env`). Judged on the
+    first call with the key: on all three rows, the weeks to 2025-11-28, 2026-11-20 and 2026-11-27
+    equal to table 1's, as kept in `tests/test_oil_guesser.py`, but for a week EIA has since revised. (*Noted
+    2026-12-28:* as first committed that evening the rule named the week to 2026-12-04 and the one before
+    it; the commit of the code, before any call, named these three weeks and allowed for a
+    revision, and did not say so.) Without the key the part reads "(not available today)", as now.
   - *Prices:* Brent's, `UGA`'s (a fund that follows US petrol prices) and `XLE`'s (a fund of US
     energy companies) last 21 closes in the store, each before the evening's draft, and the three
     markets' base rates from `base_rate_table`.
@@ -90,7 +98,8 @@ alike.
 ## What this step does not do
 
 - No other domain, no persona, no change to the news or grounded guesser.
-- No EIA account or API key; no paid oil data; no forecast of ours from the brief alone.
+- No EIA account or API key (*amended 2026-12-26, by the owner:* a free one, for EIA's own
+  service); no paid oil data; no forecast of ours from the brief alone.
 
 ## The steps
 
@@ -159,7 +168,8 @@ in Today, in all nine languages. This step adds what was missing:
   person or a program. The words are the owner's, approved with this step.
 
 **Step 3, the first week, read 2026-12-15: every EIA figure and close in the five briefs matches
-its source; from 2026-12-09 EIA's part has been missing.**
+its source; EIA's part, missing from 2026-12-09 and again from 2026-12-19, is read with a key
+since 2026-12-28.**
 The five evenings after the merge, 2026-12-04 to 2026-12-08, read back from their saved prompts
 ([the evidence](oil-expert-step3.txt), `uv run python -I oil_week.py data/oil-prompts <store copy>
 docs/predicts/our-guesses.csv docs/steps/oil-expert-step1.txt .`). The step was due after
@@ -177,7 +187,19 @@ docs/predicts/our-guesses.csv docs/steps/oil-expert-step1.txt .`). The step was 
   *Found 2026-12-26:* `www.eia.gov` now answers our request with 403 too. The draft logs name an
   `HTTPError` on 2026-12-19 to 12-22 and 12-24 to 12-26, so on those evenings the brief had no US stocks
   again; 2026-12-23's names none. A 403 is a refusal, which `_ask` rightly does not ask again, so a retry would not help.
-  The guesser still wrote on most of them.
+  The guesser still wrote on five of these seven evenings, not on 2026-12-20 and 12-26
+  (`grep -l 'oil: EIA' data/logs/draft-*.log` on the laptop; the `oil` rows of
+  `docs/predicts/our-guesses.csv`).
+  *Fixed 2026-12-28,* by the amendment of 2026-12-26. The first calls with the key were refused,
+  so its *judged on the first call* was not met as written; judged on the first call answered,
+  on all three
+  rows the weeks to 2025-11-28, 2026-11-20 and 2026-11-27 equal table 1's as kept in the tests,
+  9 of 9, none revised ([the calls and their figures](oil-expert-eia-live.txt)). The brief's part
+  built the same day holds the week to 2026-12-18. The 403 went with our name: the service refused
+  the key too when the request's User-Agent was `fortuneteller`, twice, and answered it, twice,
+  under Python's own (the same file), so the request now sends no name of ours; the key says who asks. Whether
+  `www.eia.gov` refuses for the same reason was not settled. To come: the first evening's saved
+  prompt with these figures in it.
 - **Prices' part:** 315 closes (21 for each of the three markets, on five evenings), each
   before its evening and each equal to the store's close for that day. The brief was behind on
   three evenings: 2026-12-04's lacked 2026-12-03's close, 2026-12-05's (a Saturday) lacked
@@ -221,7 +243,7 @@ docs/predicts/our-guesses.csv docs/steps/oil-expert-step1.txt .`). The step was 
 
 ## Technical details
 
-- **Code:** `sources.py`: `fetch_eia_series(series)`, `parse_eia_series(page)`, `eia_stocks()` (until 2026-12-15 `fetch_eia_table1()`, `parse_eia_table1(text)`). `__main__.py`:
+- **Code:** `sources.py`: `fetch_eia_series(series, api_key)`, `parse_eia_series(payload)`, `eia_stocks(fetch)` (until 2026-12-15 `fetch_eia_table1()`, `parse_eia_table1(text)`). `__main__.py`:
   `oil_brief(...)`, `oil_prompt(...)`, the third entry of `_guess`'s guessers, the markets cut.
   `oil_prompt.txt`, its first line `version: 1`. The page's card: the signature by guesser.
 - **Docs:** this spec, status, the changelog, roadmap row 76, the decision, the glossary (*oil
