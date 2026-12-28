@@ -6784,6 +6784,22 @@ def guess_pairs(
     return out
 
 
+def front_with_guessers(predicts: Path) -> list[dict[str, str]]:
+    """``front.csv``'s rows, each with the guesser of the ledger row ``guess_pairs`` pairs it with:
+    the file has no such column, and a translation is kept under its guesser's name."""
+
+    def key(r: Mapping[str, str]) -> tuple[str, str, str, str]:
+        return (r["stated"], r["market"], r["direction"], r["last"])
+
+    def rows(name: str) -> list[dict[str, str]]:
+        return _read_rows(predicts / name) if (predicts / name).exists() else []
+
+    guessers: dict[tuple[str, str, str, str], str] = {}
+    for r in rows("our-guesses.csv"):
+        guessers.setdefault(key(r), r.get("guesser") or "news")
+    return [{**r, "guesser": guessers.get(key(r), "news")} for r in rows("front.csv")]
+
+
 def en_hash(pair: Mapping[str, str]) -> str:
     import hashlib
 
@@ -7708,8 +7724,7 @@ def found_online(docs: Path) -> list[str]:
     sitemap_path = docs / "sitemap.xml"
     sitemap = sitemap_path.read_text() if sitemap_path.exists() else ""
     listed = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
-    front_path = docs / "predicts" / "front.csv"
-    front = _read_rows(front_path) if front_path.exists() else []
+    front = front_with_guessers(docs / "predicts")
     langs = read_langs(docs / "predicts" / "langs")
     keys = {
         "predicts": ("page.title", "page.description"),
@@ -7931,7 +7946,7 @@ def predicts_lang_page(
 def write_predicts(predicts: Path, page: str) -> None:
     """Step 103: the predicts page, written once in English (``predicts_page``), in all nine
     languages, each with the front-page guesses of ``front.csv``'s newest day."""
-    front = _read_rows(predicts / "front.csv") if (predicts / "front.csv").exists() else []
+    front = front_with_guessers(predicts)
     langs = read_langs(predicts / "langs")
     for lang in LANGUAGES:
         out = predicts / "index.html" if lang == "en" else predicts / lang / "index.html"
