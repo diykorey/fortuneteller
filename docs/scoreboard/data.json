@@ -1,5 +1,5 @@
 {
- "written": "2026-12-27",
+ "written": "2026-12-28",
  "data_until": "2026-12-25",
  "markets": [
   "SPY / ES",
@@ -194405,6 +194405,18 @@
    "If it is in line: did not hold.",
    "If it misses: down, right 2506 of 3798 replayed."
   ],
-  "days": []
+  "days": [
+   {
+    "day": "2027-01-06",
+    "reports": [
+     {
+      "symbol": "STZ",
+      "name": "Constellation Brands Inc",
+      "time": "after the close",
+      "cap": 22653984800.0
+     }
+    ]
+   }
+  ]
  }
 }
