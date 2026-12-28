@@ -283,3 +283,21 @@ $ fortuneteller follows --event earnings --after-the-day            (before to a
 < follows: 2213 earnings reports 2008-01-10 … 2026-12-02: 1514 above, 457 as expected, 242 below, spans from the reaction close
 ---
 > follows: 2214 earnings reports 2008-01-10 … 2026-12-17: 1515 above, 457 as expected, 242 below, spans from the reaction close
+
+
+Step 33's refresh of 2026-12-28, LAST 2026-12-25, on the same caches.
+
+$ uv run python -I scripts/nasdaq_earnings.py fetch data/cache/earnings/nasdaq 2026-12-25
+4953 pages saved; 0 failed
+$ uv run python -I scripts/sec_8k_times.py fetch data/cache/earnings/sec            (its last line)
+XOM 2115436 [34088]
+$ uv run python -I scripts/nasdaq_earnings.py seed data/cache/earnings/nasdaq data/cache/earnings/sec 2026-12-25
+wrote 2214 reports to data/seed/earnings.csv: above 1515, as expected 457, below 242
+left out: no 8-K 5, no kind 8
+no 8-K: 2008-01-30 MRK, 2008-04-21 MRK, 2009-05-15 HPQ, 2017-04-21 GE, 2017-10-24 RTX
+$ git diff -U0 data/seed/earnings.csv            (empty)
+$ uv run pytest -q tests/test_seed_data.py -k earnings
+4 passed, 1 skipped, 77 deselected
+
+Nasdaq's pages of 2026-12-21 to 2026-12-25 against every ticker in data/seed/dow.csv, joined or left: 25 reports (5, 5, 7, 0, 8); none by a ticker ever a member.
+(Counted by: python3 -I -c over data/cache/earnings/nasdaq/2026-12-2[1-5].json, each page's data.rows, the symbols in data/seed/dow.csv.)
