@@ -1484,11 +1484,12 @@ class EiaStocks:
 
 
 def fetch_eia_series(series: str, api_key: str, timeout: float = 60.0) -> bytes:
-    """One weekly series from EIA. No error quotes the URL, which holds the key."""
+    """One weekly series from EIA. No error quotes the URL, which holds the key. The request has
+    urllib's own User-Agent: EIA's server answers 403 to the name fortuneteller."""
     if not api_key:
         raise EiaError("EIA: no FT_EIA_API_KEY")
     url = EIA_SERIES_URL.format(series=series, key=urllib.parse.quote(api_key, safe=""))
-    request = urllib.request.Request(url, headers={"User-Agent": "fortuneteller"})
+    request = urllib.request.Request(url)
     try:
         return _ask(request, timeout, "EIA")
     except urllib.error.HTTPError as exc:
