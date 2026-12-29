@@ -1,0 +1,44 @@
+Why the USDA fold came and went, 2026-12-29 (docs/steps/usda-food-forecasts.md).
+
+The laptop asks ERS for its three files, under our name and under urllib's own:
+python3 - <<'P'
+import urllib.error, urllib.request
+base = "https://www.ers.usda.gov/media/"
+for path in (
+    "6456/consumer-price-index-cpi-forecasts-previously-published-estimates.csv",
+    "6464/historical-consumer-price-index-cpi-forecast-series.csv",
+    "6462/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.csv",
+):
+    for headers in ({"User-Agent": "fortuneteller"}, {}):
+        try:
+            status = urllib.request.urlopen(urllib.request.Request(base + path, headers=headers)).status
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+        print(path[:4], headers.get("User-Agent", "urllib default"), status)
+P
+6456 fortuneteller 403
+6456 urllib default 403
+6464 fortuneteller 403
+6464 urllib default 403
+6462 fortuneteller 403
+6462 urllib default 403
+
+The USDA lines in each page written since 2026-12-22. "German pump prices" pages are the laptop's;
+a weekday's "Write the page" and "Score the calls" are the runner's, a weekend's the laptop's:
+for c in $(git log --format=%h --since=2026-12-22 --until=2026-12-29T17:00 origin/main -- docs/predicts/index.html); do
+  n=$(git show $c:docs/predicts/index.html | python3 -c 'import json,re,sys; print(len(json.loads(re.search(r"<script id=\"data\" type=\"application/json\">(.*?)</script>", sys.stdin.read(), re.S).group(1))["usda"]))')
+  echo "$n lines  $(git log -1 --date=format:'%m-%d' --format='%ad %h %s' $c)"
+done
+0 lines  12-29 432fd97 German pump prices on 2026-12-29
+22 lines  12-28 aa7213c Write the page on 2026-12-28
+0 lines  12-28 6182cf9 German pump prices on 2026-12-28
+0 lines  12-28 a8b69b9 Write the page on 2026-12-27
+0 lines  12-27 e055bb5 Write the page on 2026-12-26
+22 lines  12-25 2078cd4 Write the page on 2026-12-25
+0 lines  12-25 dd69ad4 German pump prices on 2026-12-25
+22 lines  12-24 13fc64b Write the page on 2026-12-24
+0 lines  12-24 beef633 German pump prices on 2026-12-24
+22 lines  12-23 e237207 Score the calls on 2026-12-23
+0 lines  12-23 b90fb0c German pump prices on 2026-12-23
+22 lines  12-23 7fd3cda Write the page on 2026-12-22
+22 lines  12-22 f1fe7a6 The predicts pages show the reworded S&P 500 guess

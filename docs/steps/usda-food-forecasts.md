@@ -159,7 +159,7 @@ figure: `usda_lines.py`, `usda_build.py`, `widths.js` and `uv run pytest -q test
   2026, for 2027), its best guess and range, and its two counts from step 1. On the saved files
   all food reads "best guess +3.0% in 2027 (range −0.7% to +6.9%). Narrow range right 3 of 20
   years; wide range right 19 of 23." The 22 lines' counts sum to 69 of 440 and 444 of 498,
-  step 1's. A file that fails to download leaves the fold out and is named on stderr.
+  step 1's. A file that fails to download left the fold out, until [2026-12-29](#the-fold-kept-when-ers-refuses-2026-12-29), and is named on stderr.
 - **Widths:** at 390 and 1280 px, light and dark, the page's `scrollWidth` equals its
   `clientWidth` (375 and 1265 inside a borderless frame of that width) and no element of the fold
   overflows, every fold opened.
@@ -182,7 +182,8 @@ under our name and under Python's own, so it is not the name that EIA's refused.
 still answered. The page therefore lost the fold each time the laptop wrote it and had it back
 each weekday evening the runner did: the pages of 2026-12-23 to 12-25 and 12-28 alternate, and
 those of 2026-12-26 and 12-27, a weekend, have none. The page now keeps the lines it had when a
-download fails, still named on stderr; nothing is sent under a browser's name. The lines come back
+download fails, still named on stderr; nothing is sent under a browser's name.
+The commands and what they printed are in [the evidence](usda-forecasts-kept.txt). The lines come back
 with the runner's next page. If the runner is refused too, they stay as they were, so a new month's
 forecasts would be missed: the log line is the sign.
 
