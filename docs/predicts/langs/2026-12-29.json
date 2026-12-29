@@ -1,0 +1,512 @@
+{
+ "DXY|up|2026-12-31|grounded": {
+  "ledger": {
+   "en_hash": "e2920c5c8e334eef9265c1ac50ff06638e818ca517a77721882c2c73575c53ab",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der US-Dollar-Index, der den Dollar mit anderen wichtigen Währungen vergleicht, am 31. Dezember 2026 höher steht als zu seinem Schlusskurs am 29. Dezember 2026, als er bei fast 106,4 Punkten lag.",
+     "why": "Wir rechnen damit, dass der Dollar-Index in den letzten Handelstagen des Jahres leicht zulegt. Über kurze Zeiträume steigt der Dollar-Index in etwa 50 von 100 Fällen. Der Zins für 10-jährige US-Staatsanleihen liegt inzwischen über 5 Dollar pro Jahr je 100 Dollar. Das lockt Geld aus dem Ausland in den Dollar und stützt den Index. Die Nachricht von US-Angriffen auf Kuba trieb Anleger in den Dollar als sicheren Hafen, was den Index ebenfalls nach oben treibt. Der Index steht bei fast 106,4 Punkten, nahe seinem höchsten Stand seit 21 Monaten von 106,65 Punkten. Wir liegen falsch, wenn Händler vor dem Jahresende ihre Dollar-Gewinne mitnehmen und der Index am 31. Dezember unter 106,4 Punkten schließt. Das würde den Dollar schwächen. Ebenso liegen wir falsch, wenn die Spannungen nachlassen und der Index deshalb am 31. Dezember unter 106,4 Punkten schließt."
+    },
+    "en": {
+     "statement": "The US dollar index, which measures the dollar against other major currencies, will be higher on December 31, 2026 than at its close on December 29, 2026, near 106.4 points.",
+     "why": "We expect the dollar to tick up over these last two trading days of the year. Over a short span it rises about 50 in 100 times. Two things push it up today. The 10-year US borrowing rate has gone above 5 dollars a year per 100 dollars, which draws in money from abroad. And news of US strikes on Cuba sent buyers to the dollar as a safe place to hold money. The index sits near 106.4 points, close to its highest level in 21 months, 106.65 points. We are wrong if traders cash in their dollar gains before the year ends, or if the tensions ease, and the index closes on December 31 below 106.4 points."
+    },
+    "es": {
+     "statement": "Creemos que el índice del dólar estadounidense, que mide el dólar frente a otras grandes monedas, estará más alto el 31 de diciembre de 2026 que en su cierre del 29 de diciembre de 2026, cerca de 106,4 puntos.",
+     "why": "Esperamos que el índice suba un poco en las últimas sesiones del año. En periodos cortos, el índice sube aproximadamente 50 de cada 100 veces. El tipo de interés de la deuda de Estados Unidos a 10 años ha superado los 5 dólares al año por cada 100 dólares, lo que atrae dinero del extranjero hacia el dólar y lo empuja al alza. La noticia de los ataques de Estados Unidos contra Cuba llevó a los compradores al dólar como refugio, otro impulso al alza. El índice ronda los 106,4 puntos, cerca de su máximo en 21 meses, de 106,65 puntos. Nos equivocaremos si los operadores recogen sus ganancias en dólares antes de fin de año y el índice cierra el 31 de diciembre por debajo de 106,4 puntos, lo que lo empujaría a la baja. También nos equivocaremos si las tensiones se calman y el índice cierra el 31 de diciembre por debajo de 106,4 puntos, de nuevo a la baja."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, l'indice du dollar, qui mesure le dollar face aux autres grandes monnaies, sera plus haut le 31 décembre 2026 qu'à sa clôture du 29 décembre 2026, proche de 106,4 points.",
+     "why": "Nous nous attendons à ce que l'indice du dollar progresse légèrement lors des dernières séances de l'année. Sur une courte période, cet indice monte environ 50 fois sur 100. Le taux d'emprunt américain à 10 ans a dépassé 5 dollars par an pour 100 dollars, ce qui attire vers le dollar des capitaux venus de l'étranger et pousse l'indice à la hausse. L'annonce de frappes américaines sur Cuba a poussé les acheteurs vers le dollar, perçu comme une valeur refuge, ce qui le fait monter. L'indice se situe près de 106,4 points, tout proche de son plus haut depuis 21 mois, à 106,65 points. Si les investisseurs encaissent leurs gains sur le dollar avant la fin de l'année et que l'indice clôture le 31 décembre sous 106,4 points, nous aurons tort, un scénario qui ferait baisser l'indice. Si les tensions s'apaisent et que l'indice termine le 31 décembre sous 106,4 points, nous aurons également tort, ce qui le tirerait vers le bas."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 31 dicembre 2026 l'indice del dollaro, che misura il dollaro rispetto alle altre principali valute, sia più alto rispetto alla chiusura del 29 dicembre 2026, vicina a 106,4 punti.",
+     "why": "Chi scrive si aspetta che l'indice del dollaro salga leggermente negli ultimi giorni di contrattazione dell'anno. Su periodi brevi l'indice sale circa 50 volte su 100. Il tasso a cui il governo americano si indebita a 10 anni ha superato i 5 dollari l'anno ogni 100 dollari, e questo attira capitali dall'estero verso il dollaro, spingendolo in su. Le notizie degli attacchi americani a Cuba hanno portato gli investitori verso il dollaro come bene rifugio, un'altra spinta al rialzo. L'indice è vicino a 106,4 punti, a un passo dal massimo degli ultimi 21 mesi di 106,65 punti. Ci sbagliamo se gli operatori incasseranno i guadagni sul dollaro prima della fine dell'anno e l'indice chiuderà il 31 dicembre sotto 106,4 punti: una spinta al ribasso. Ci sbagliamo anche se le tensioni si allenteranno e l'indice chiuderà il 31 dicembre sotto 106,4 punti, un'altra spinta verso il basso."
+    },
+    "ja": {
+     "statement": "私たちの予想では、主要通貨に対するドルの強さを示すドルインデックスは、2026年12月31日に、2026年12月29日の終値である106.4ポイント前後より高くなります。",
+     "why": "年末最後の数営業日で、ドルインデックスは小幅に上がると私たちはみています。これはドル高方向の見方です。短い期間では、ドルインデックスが上がるのは100回のうち50回ほどです。米国の10年物国債利回りが年5%（100ドルにつき年5ドル）を超え、海外からドルへの資金流入を招いており、ドル高要因です。米国のキューバ攻撃の報道を受け、安全な資金の置き場としてドルが買われており、これもドル高要因です。ドルインデックスは106.4ポイント前後と、21カ月ぶりの高値である106.65ポイントに近い水準にあります。一方、年末前にトレーダーがドルの利益を確定し、12月31日の終値が106.4ポイントを下回れば、予想は外れです。これはドル安要因です。緊張が和らぎ、12月31日の終値が106.4ポイントを下回った場合も外れで、これもドル安要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de dollarindex, die de dollar meet tegenover andere grote munten, op 31 december 2026 hoger staat dan bij het slot van 29 december 2026, toen die rond 106,4 punten stond.",
+     "why": "Wij verwachten dat de dollarindex in de laatste handelsdagen van het jaar iets oploopt, wat de index omhoog duwt. Over een korte periode stijgt de dollarindex in ongeveer 50 van de 100 gevallen. De Amerikaanse 10-jaarsrente is boven 5 dollar per jaar per 100 dollar uitgekomen, wat geld uit het buitenland naar de dollar trekt en de index omhoog duwt. Het nieuws over Amerikaanse aanvallen op Cuba dreef kopers naar de dollar als veilige haven, wat de index omhoog duwt. De index staat rond 106,4 punten, dicht bij zijn hoogste stand in 21 maanden van 106,65 punten. Als handelaren hun winst op de dollar voor het jaareinde binnenhalen en de index op 31 december onder 106,4 punten sluit, zitten we fout; dat drukt de index. Als de spanningen afnemen en de index op 31 december onder 106,4 punten sluit, zitten we ook fout; ook dat drukt de index."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що індекс долара США, який показує силу долара щодо інших основних валют, 31 грудня 2026 року буде вищим, ніж на закритті 29 грудня 2026 року, коли він становив близько 106,4 пункту.",
+     "why": "Автори очікують, що в останні торгові дні року індекс долара трохи підросте. На короткому відрізку часу цей індекс зростає приблизно в 50 випадках зі 100. Ставка, за якою уряд США позичає гроші на 10 років, перевищила 5 доларів на рік на кожні 100 доларів, а це притягує в долар гроші з-за кордону й штовхає індекс угору. Новини про удари США по Кубі змусили покупців шукати в доларі надійне місце для грошей, що теж підтримує індекс. Індекс тримається близько 106,4 пункту, неподалік від свого 21-місячного максимуму в 106,65 пункту. Ми помилимося, якщо трейдери до кінця року зафіксують прибуток на доларі і 31 грудня індекс закриється нижче 106,4 пункту; це тиск униз. Так само ми помилимося, якщо напруга спаде і 31 грудня індекс закриється нижче 106,4 пункту, що теж тягне його вниз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，衡量美元对其他主要货币强弱的美元指数，在2026年十二月31日会高于2026年十二月29日的收盘水平；当天收盘时约为106.4点。",
+     "why": "我们预计美元指数会在年底最后几个交易日小幅走高。在很短的时间里，美元指数上涨的概率约为每100次中有50次。美国10年期借款利率已经升到每100美元每年超过5美元，这吸引海外资金流入美元，推高美元指数。美国空袭古巴的消息让买家把美元当作避险去处，这也推高美元指数。美元指数目前在106.4点附近，接近21个月来的最高点106.65点。如果交易员在年底前兑现美元上的盈利，指数在十二月31日收在106.4点以下，我们就猜错了，这会压低美元指数。如果紧张局势缓和，指数在十二月31日收在106.4点以下，我们也会猜错，这同样会让美元指数走低。"
+    }
+   }
+  }
+ },
+ "ITA|up|2027-02-12|news": {
+  "front": {
+   "en_hash": "9f139aa42e5644eaced37b35ee5888b145cb4500458bef06c7b4122d20d26476",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Rüstungskonzerne (Fonds ITA) am 12. Februar 2027 höher schließen als am 29. Dezember 2026.",
+     "why": "Die USA haben diese Woche militärische Ziele in Havanna angegriffen, was den Rüstungsaktien Auftrieb gibt. Die Angriffe auf Tanker in der Nähe des Golfs gehen weiter, und auch das stützt die Kurse. Die Spannungen zwischen den USA und China wegen des Chip-Gesetzes nehmen zu, was die Aktien ebenfalls nach oben treibt. Mehr Konflikte bringen den Waffenherstellern meist mehr Aufträge und Unterstützung und heben so ihre Kurse. Wir liegen falsch, wenn der ITA-Fonds am 12. Februar tiefer schließt, etwa weil der Einsatz auf Kuba schnell endet und Anleger Rüstungsaktien verkaufen, um andere Aktien zu kaufen. Das würde die Kurse drücken."
+    },
+    "en": {
+     "statement": "US defence company stocks (ITA fund) will close higher on February 12, 2027 than on December 29, 2026.",
+     "why": "The US struck military sites in Havana this week. Tanker attacks near the Gulf continue, and tension with China over the chip law is rising. More conflict usually means more orders and support for weapons makers. We expect defence stocks to gain by mid-February. We are wrong if the fund closes lower on February 12, for example if the Cuba operation ends quickly and investors sell defence shares to buy other stocks."
+    },
+    "es": {
+     "statement": "Prevemos que las acciones de las empresas de defensa de Estados Unidos (fondo ITA) cerrarán el 12 de febrero de 2027 por encima de su cierre del 29 de diciembre de 2026.",
+     "why": "Estados Unidos bombardeó esta semana instalaciones militares en La Habana, lo que empuja el fondo al alza. Los ataques a petroleros cerca del Golfo continúan, otro impulso al alza. La tensión entre Estados Unidos y China por la ley de chips va en aumento, y eso también favorece la subida. Más conflictos suelen traducirse en más pedidos y más apoyo para los fabricantes de armas, de nuevo al alza. Nos equivocaremos si el fondo ITA cierra más bajo el 12 de febrero, por ejemplo si la operación en Cuba acaba pronto y los inversores venden acciones de defensa para comprar otras; eso lo empujaría a la baja."
+    },
+    "fr": {
+     "statement": "Nous pensons que le fonds ITA, qui regroupe les actions des entreprises américaines de défense, clôturera plus haut le 12 février 2027 que le 29 décembre 2026.",
+     "why": "Cette semaine, les États-Unis ont bombardé des sites militaires à La Havane, ce qui tire ces actions vers le haut. Les attaques de pétroliers près du Golfe continuent, ce qui les pousse aussi à la hausse. La tension monte entre les États-Unis et la Chine à propos de la loi sur les semi-conducteurs, ce qui les soutient encore. Plus de conflits signifie d'ordinaire plus de commandes et d'appui pour les fabricants d'armes, ce qui fait grimper leurs actions. Nous nous tromperons si le fonds ITA clôture plus bas le 12 février, par exemple si l'opération à Cuba prend fin vite et que les investisseurs délaissent les valeurs de défense au profit d'autres actions, ce qui les ferait reculer."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni delle aziende della difesa americane (fondo ITA) chiudano il 12 febbraio 2027 più in alto rispetto alla chiusura del 29 dicembre 2026.",
+     "why": "Gli Stati Uniti hanno colpito questa settimana obiettivi militari all'Avana e vicino al Golfo proseguono gli attacchi alle petroliere: entrambi i fatti spingono verso l'alto i titoli della difesa. Sale poi la tensione tra Stati Uniti e Cina sulla legge sui chip, che spinge anch'essa il fondo al rialzo. Più conflitti portano di solito più ordini e più sostegno ai produttori di armi, un'altra spinta verso l'alto. Ci sbagliamo se il fondo ITA chiuderà il 12 febbraio più in basso, per esempio se l'operazione a Cuba si chiuderà in fretta e gli investitori lasceranno i titoli della difesa per altre azioni: in quel caso la spinta sarebbe al ribasso."
+    },
+    "ja": {
+     "statement": "米国の防衛関連株（ITAファンド）は、2027年2月12日に2026年12月29日の終値より高く引けると私たちは予想しています。",
+     "why": "今週、米国がハバナの軍事施設を攻撃しました。これは防衛株を押し上げる材料です。湾岸近くでのタンカー攻撃も続いており、追い風となります。半導体法をめぐって米中の緊張が高まっていることも、防衛株の上昇要因です。紛争が増えれば、兵器メーカーへの注文や支援も増えやすく、株価を押し上げます。一方、キューバでの作戦がすぐに終わり、投資家が防衛株を売ってほかの株を買うなどして、ITAファンドの2月12日の終値が下落していれば、予想は外れです。これは株価を押し下げる方向に働きます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat het ITA-fonds, dat belegt in Amerikaanse defensiebedrijven, op 12 februari 2027 hoger sluit dan op 29 december 2026.",
+     "why": "Deze week vielen de VS militaire doelen in Havana aan, wat het fonds omhoog duwt. Bij de Golf worden nog steeds tankers aangevallen, wat de koers ook omhoog duwt. De spanning tussen de VS en China rond de chipwet neemt toe, en dat steunt het fonds. Meer conflict betekent voor wapenmakers doorgaans meer orders en meer steun, wat de koers omhoog duwt. We hebben het mis als het ITA-fonds op 12 februari lager sluit, bijvoorbeeld omdat de operatie op Cuba snel voorbij is en beleggers hun defensieaandelen inruilen voor andere aandelen; dat zou het fonds omlaag drukken."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських оборонних компаній (фонд ITA) 12 лютого 2027 року закриються вище, ніж 29 грудня 2026 року.",
+     "why": "Цього тижня США завдали ударів по військових об'єктах у Гавані, і це підштовхує акції оборонних компаній угору. Біля Перської затоки тривають напади на танкери, що теж штовхає ці акції вгору. Напруга між США та Китаєм через закон про чипи зростає, і це також тягне їх угору. Більше конфліктів зазвичай означає більше замовлень і підтримки для виробників зброї, тож їхні акції ростуть. Ми помилимося, якщо 12 лютого фонд ITA закриється нижче, наприклад якщо операція на Кубі швидко завершиться, а інвестори продаватимуть акції оборонних компаній, щоб купити інші; це тягнуло б фонд униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，2027年二月12日，美国国防军工股（ITA基金）的收盘价会比2026年十二月29日更高。",
+     "why": "本周美国对哈瓦那的军事设施发动了空袭，这推高国防军工股。海湾一带的油轮袭击仍未停止，这同样利好这类股票。中美之间因芯片法案而起的紧张局势正在加剧，也利好军工股。冲突一多，武器制造商往往就能获得更多订单和支持，这推动ITA基金走高。如果ITA基金二月12日收盘反而更低，我们就猜错了，比如对古巴的行动迅速收场，投资者抛售国防股、改买其他股票，这会压低这些股票。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "9f139aa42e5644eaced37b35ee5888b145cb4500458bef06c7b4122d20d26476",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Rüstungskonzerne (Fonds ITA) am 12. Februar 2027 höher schließen als am 29. Dezember 2026.",
+     "why": "Die USA haben diese Woche militärische Ziele in Havanna angegriffen, was den Rüstungsaktien Auftrieb gibt. Die Angriffe auf Tanker in der Nähe des Golfs gehen weiter, und auch das stützt die Kurse. Die Spannungen zwischen den USA und China wegen des Chip-Gesetzes nehmen zu, was die Aktien ebenfalls nach oben treibt. Mehr Konflikte bringen den Waffenherstellern meist mehr Aufträge und Unterstützung und heben so ihre Kurse. Wir liegen falsch, wenn der ITA-Fonds am 12. Februar tiefer schließt, etwa weil der Einsatz auf Kuba schnell endet und Anleger Rüstungsaktien verkaufen, um andere Aktien zu kaufen. Das würde die Kurse drücken."
+    },
+    "en": {
+     "statement": "US defence company stocks (ITA fund) will close higher on February 12, 2027 than on December 29, 2026.",
+     "why": "The US struck military sites in Havana this week. Tanker attacks near the Gulf continue, and tension with China over the chip law is rising. More conflict usually means more orders and support for weapons makers. We expect defence stocks to gain by mid-February. We are wrong if the fund closes lower on February 12, for example if the Cuba operation ends quickly and investors sell defence shares to buy other stocks."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las empresas de defensa de Estados Unidos (fondo ITA) cerrarán el 12 de febrero de 2027 más altas que el 29 de diciembre de 2026.",
+     "why": "Esta semana Estados Unidos atacó instalaciones militares en La Habana, lo que favorece una subida del fondo. Siguen los ataques a petroleros cerca del Golfo, otro empuje al alza. Crece la tensión entre Estados Unidos y China por la ley de chips, que también juega a favor. Más conflictos suelen traer más pedidos y más apoyo a los fabricantes de armas, lo que empuja el fondo al alza. Nos equivocaremos si el fondo ITA cierra más bajo el 12 de febrero, por ejemplo si la operación en Cuba termina pronto y los inversores venden acciones de defensa para comprar otras; eso lo empujaría a la baja."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, les actions des entreprises américaines de défense (fonds ITA) termineront plus haut le 12 février 2027 qu'à la clôture du 29 décembre 2026.",
+     "why": "Les États-Unis ont frappé des sites militaires à La Havane cette semaine, ce qui pousse ces actions à la hausse. Les attaques contre des pétroliers près du Golfe se poursuivent, ce qui les soutient également. Les tensions entre les États-Unis et la Chine autour de la loi sur les semi-conducteurs s'aggravent, un autre facteur de hausse. Davantage de conflits apporte en général plus de commandes et de soutien aux fabricants d'armes, ce qui fait monter leurs actions. Nous aurons tort si le fonds ITA termine plus bas le 12 février, par exemple si l'opération à Cuba s'achève rapidement et que les investisseurs vendent leurs actions de défense pour acheter d'autres titres, ce qui les ferait baisser."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni delle aziende della difesa americane (fondo ITA) chiudano il 12 febbraio 2027 più in alto rispetto alla chiusura del 29 dicembre 2026.",
+     "why": "Questa settimana gli Stati Uniti hanno colpito obiettivi militari all'Avana, e gli attacchi alle petroliere vicino al Golfo continuano: fatti che spingono al rialzo i titoli della difesa. Cresce anche la tensione tra Stati Uniti e Cina sulla legge sui chip, un'altra spinta verso l'alto. Più conflitti di solito significano più ordini e più sostegno per i produttori di armi, e questo spinge il fondo in su. Ci sbagliamo se il fondo ITA chiuderà il 12 febbraio più in basso, per esempio se l'operazione a Cuba finirà presto e gli investitori venderanno i titoli della difesa per comprare altre azioni: una spinta al ribasso."
+    },
+    "ja": {
+     "statement": "私たちの予想では、米国の防衛関連株（ITAファンド）は、2027年2月12日の終値が2026年12月29日の終値を上回ります。",
+     "why": "米国は今週、ハバナの軍事施設を攻撃しました。防衛株の追い風です。湾岸近くではタンカーへの攻撃が続いており、これも追い風です。半導体法をめぐる米中の緊張も高まっており、防衛株を押し上げる材料です。紛争が増えると、兵器メーカーへの受注や支援も増えるのが通例で、株価の上昇要因になります。一方、キューバでの作戦が早く終わり、投資家が防衛株を売って他の株に乗り換えるなどして、2月12日にITAファンドが下落して引ければ、予想は外れです。これは株価の下げ要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat het ITA-fonds met aandelen van Amerikaanse defensiebedrijven op 12 februari 2027 hoger sluit dan op 29 december 2026.",
+     "why": "De VS hebben deze week militaire doelen in Havana aangevallen, wat de koers omhoog duwt. De aanvallen op tankers bij de Golf gaan door, en ook dat duwt het fonds omhoog. De spanning tussen de VS en China over de chipwet loopt op, wat de koers steunt. Meer conflict levert wapenmakers meestal meer orders en steun op, wat het fonds omhoog duwt. We zitten fout als het ITA-fonds op 12 februari lager sluit, bijvoorbeeld als de operatie op Cuba snel afloopt en beleggers defensieaandelen verkopen om andere aandelen te kopen; dat zou de koers omlaag drukken."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських оборонних компаній (фонд ITA) 12 лютого 2027 року закриються вище, ніж 29 грудня 2026 року.",
+     "why": "Цього тижня США завдали ударів по військових об'єктах у Гавані, і це підштовхує акції оборонних компаній угору. Біля Перської затоки тривають напади на танкери, що теж штовхає ці акції вгору. Напруга між США та Китаєм через закон про чипи зростає, і це також тягне їх угору. Більше конфліктів зазвичай означає більше замовлень і підтримки для виробників зброї, тож їхні акції ростуть. Ми помилимося, якщо 12 лютого фонд ITA закриється нижче, наприклад якщо операція на Кубі швидко завершиться, а інвестори продаватимуть акції оборонних компаній, щоб купити інші; це тягнуло б фонд униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国国防军工股（ITA基金）在2027年二月12日的收盘价将高于2026年十二月29日的收盘价。",
+     "why": "美国本周空袭了哈瓦那的军事目标，这利好国防军工股。海湾附近的油轮遇袭事件仍在继续，这也推高这类股票。美国和中国围绕芯片法案的紧张关系不断升级，同样利好军工股。冲突越多，军火商通常就会拿到越多订单和支持，这推动ITA基金上涨。如果ITA基金在二月12日收盘走低，我们就猜错了，比如古巴的军事行动很快结束，投资者卖出国防股转买其他股票，这会拖累这些股票。"
+    }
+   }
+  }
+ },
+ "ITA|up|2027-04-30|grounded": {
+  "ledger": {
+   "en_hash": "95c0944ae8e97e9a6b01c9c5489774ca1884a3330587c139a13c93ca03214663",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Rüstungskonzerne (Fonds ITA) am 30. April 2027 höher schließen als zu ihrem Schlusskurs am 29. Dezember 2026.",
+     "why": "Über einen solchen Zeitraum ist der ITA-Fonds in etwa 71 von 100 Fällen gestiegen, die Messlatte für unsere Einschätzung liegt also hoch. Die USA haben vor Kuba in großem Umfang Truppen zusammengezogen, und es gibt Berichte über US-Angriffe dort. Das treibt die Rüstungsaktien. Irans Streitkräfte haben Minenangriffe auf Schiffe in der Straße von Hormus gemeldet, was die Kurse ebenfalls stützt. Die Kämpfe zwischen den USA und dem Iran ziehen sich durch das ganze Jahr 2026, was den Aktien Auftrieb gibt. Diese Konflikte deuten auf höhere Rüstungsausgaben und mehr Aufträge für die Rüstungsfirmen hin und heben so ihre Kurse. Wir liegen falsch, wenn Friedensabkommen oder Kürzungen im US-Verteidigungshaushalt den ITA-Fonds bis zum 30. April unter den heutigen Schlusskurs drücken."
+    },
+    "en": {
+     "statement": "US defence company stocks (the ITA fund) will close higher on April 30, 2027 than at their close on December 29, 2026.",
+     "why": "We expect defence stocks to be higher by the end of April. Over a span like this they have risen about 71 in 100 times, so the bar is high. The news gives a reason to clear it. The US has a large military buildup near Cuba and reports of strikes there, Iran's forces have claimed mine attacks on shipping in the Strait of Hormuz, and the US-Iran fighting has gone on through 2026. All of this points to more weapons spending and more orders. We are wrong if peace deals or US budget cuts to defence push the ITA fund below today's close by April 30."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las empresas de defensa de Estados Unidos (fondo ITA) cerrarán el 30 de abril de 2027 más altas que en su cierre del 29 de diciembre de 2026.",
+     "why": "En periodos como este, el fondo ITA ha subido alrededor de 71 de cada 100 veces, así que el listón para nuestra previsión es alto. Estados Unidos mantiene un gran despliegue militar cerca de Cuba y hay informes de ataques estadounidenses allí, lo que empuja el fondo al alza. Las fuerzas iraníes han reivindicado ataques con minas contra barcos en el estrecho de Ormuz, otro impulso al alza. Los combates entre Estados Unidos e Irán se han prolongado durante todo 2026, lo que también favorece una subida. Estos conflictos apuntan a más gasto en armamento y más pedidos para las empresas de defensa, de nuevo al alza. Nos equivocaremos si acuerdos de paz o recortes del presupuesto de defensa de Estados Unidos llevan el fondo ITA por debajo del cierre de hoy de aquí al 30 de abril; eso lo empujaría a la baja."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, les actions des entreprises américaines de défense (fonds ITA) termineront plus haut le 30 avril 2027 qu'à leur clôture du 29 décembre 2026.",
+     "why": "Sur une période comparable, le fonds ITA a monté environ 71 fois sur 100, ce qui place la barre haut pour notre pronostic. Les États-Unis ont massé d'importantes forces militaires près de Cuba et des frappes américaines y sont signalées, ce qui pousse ces actions à la hausse. Les forces iraniennes ont revendiqué des attaques à la mine contre des navires dans le détroit d'Ormuz, ce qui les soutient aussi. Les combats entre les États-Unis et l'Iran se sont poursuivis tout au long de 2026, un autre facteur de hausse. Ces conflits laissent prévoir davantage de dépenses d'armement et de commandes pour les entreprises de défense, ce qui fait monter leurs actions. Nous aurons tort si des accords de paix ou des coupes dans le budget américain de la défense font passer le fonds ITA sous la clôture d'aujourd'hui d'ici le 30 avril, ce qui le ferait baisser."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni delle aziende della difesa americane (fondo ITA) chiudano il 30 aprile 2027 più in alto rispetto alla chiusura del 29 dicembre 2026.",
+     "why": "Su un periodo come questo, il fondo ITA è salito circa 71 volte su 100, quindi l'asticella per la nostra ipotesi è alta. Gli Stati Uniti hanno ammassato molte forze militari vicino a Cuba e si parla di attacchi americani sull'isola, cosa che spinge al rialzo i titoli della difesa. Le forze iraniane hanno rivendicato attacchi con mine contro le navi nello Stretto di Hormuz, e i combattimenti tra Stati Uniti e Iran sono andati avanti per tutto il 2026: altre spinte verso l'alto. Questi conflitti fanno pensare a più spese per armi e più ordini per le aziende della difesa, che spingono il fondo in su. Ci sbagliamo se accordi di pace o tagli al bilancio della difesa americano porteranno il fondo ITA sotto la chiusura di oggi entro il 30 aprile: una spinta al ribasso."
+    },
+    "ja": {
+     "statement": "私たちの予想では、米国の防衛関連株（ITAファンド）は、2027年4月30日の終値が2026年12月29日の終値を上回ります。",
+     "why": "同じくらいの期間でITAファンドが上がったのは100回のうちおよそ71回で、この予想が当たったと言えるためのハードルは高めです。米国はキューバ近くで大規模な軍備増強を進め、米軍による攻撃も伝えられており、防衛株の追い風です。イランの部隊はホルムズ海峡で船舶に機雷攻撃を行ったと主張しており、これも追い風です。米国とイランの戦闘は2026年を通じて続いており、防衛株を押し上げる材料です。こうした紛争は、兵器への支出や防衛企業への受注が増えることを示しており、株価の上昇要因です。一方、和平合意や米国の国防予算削減によって、4月30日までにITAファンドが今日の終値を下回れば、予想は外れです。これは株価の下げ要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat het ITA-fonds met aandelen van Amerikaanse defensiebedrijven op 30 april 2027 hoger sluit dan bij het slot van 29 december 2026.",
+     "why": "Over een periode als deze is het ITA-fonds in ongeveer 71 van de 100 gevallen gestegen, dus de lat ligt hoog. De VS trekken een grote militaire macht samen bij Cuba en er zijn berichten over Amerikaanse aanvallen daar, wat het fonds omhoog duwt. Iraanse strijdkrachten zeggen mijnaanvallen op schepen in de Straat van Hormuz te hebben uitgevoerd, wat de koers omhoog duwt. De gevechten tussen de VS en Iran zijn het hele jaar 2026 doorgegaan, en ook dat duwt het fonds omhoog. Deze conflicten wijzen op meer uitgaven aan wapens en meer orders voor defensiebedrijven, wat de koers omhoog duwt. We zitten fout als vredesakkoorden of bezuinigingen op de Amerikaanse defensiebegroting het fonds tegen 30 april onder het slot van vandaag duwen; dat drukt de koers."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських оборонних компаній (фонд ITA) 30 квітня 2027 року закриються вище, ніж на закритті 29 грудня 2026 року.",
+     "why": "За подібний період фонд ITA зростав приблизно в 71 випадку зі 100, тож планка для нашого припущення висока. США зосередили великі військові сили біля Куби, і є повідомлення про американські удари там, що штовхає акції оборонних компаній угору. Сили Ірану заявили про мінні атаки на судна в Ормузькій протоці, і це теж підтримує ці акції. Бойові дії між США та Іраном тривали весь 2026 рік, що також тягне їх угору. Усі ці конфлікти вказують на більші витрати на зброю та більше замовлень для оборонних компаній, тож їхні акції ростуть. Ми помилимося, якщо мирні угоди чи скорочення оборонного бюджету США опустять фонд ITA нижче сьогоднішнього закриття до 30 квітня; це тиск униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国国防军工股（ITA基金）在2027年四月30日的收盘价将高于2026年十二月29日的收盘价。",
+     "why": "在类似长度的时间里，ITA基金上涨的次数约为每100次中有71次，所以这个猜测的门槛很高。美国在古巴附近大规模集结军力，还有美军空袭当地的报道，这利好军工股。伊朗军队声称在霍尔木兹海峡用水雷袭击了船只，这也推高军工股。美伊之间的战斗贯穿了整个2026年，同样利好这类股票。这些冲突意味着武器开支增加、国防企业订单增多，推动ITA基金上涨。如果和平协议或美国削减国防预算，让ITA基金到四月30日跌到今天的收盘价之下，我们就猜错了，这会拖累这些股票。"
+    }
+   }
+  }
+ },
+ "ITA|up|2027-12-15|grounded": {
+  "ledger": {
+   "en_hash": "23cf80331c06531fb5d5cf9341477c0bca8c9868d25a04b421ff5ea1b510fcd9",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Rüstungskonzerne (Fonds ITA) am 15. Dezember 2027 höher schließen als zu ihrem Schlusskurs am 29. Dezember 2026.",
+     "why": "Über ein Jahr ist der ITA-Fonds bisher in 81 von 100 Fällen gestiegen. Unsere Einschätzung zählt also nur, wenn die Nachrichtenlage mehr hergibt als das. Die USA stehen in offenen Konflikten mit dem Iran und nun auch mit Kuba, was die Rüstungsaktien stützt. Die Straße von Hormus ist seit Wochen für Schiffe weitgehend gesperrt, was den Kursen Auftrieb gibt. Nach solchen Konflikten schließen Regierungen oft große, mehrjährige Rüstungsverträge, und das Geld fließt dann über Jahre. Das treibt die Aktien. Wir liegen falsch, wenn dauerhafte Friedensabkommen, Kürzungen im US-Verteidigungshaushalt oder ein breiter Kurseinbruch am Aktienmarkt den ITA-Fonds am 15. Dezember 2027 unter dem heutigen Schlusskurs halten."
+    },
+    "en": {
+     "statement": "US defence company stocks (the ITA fund) will close higher on December 15, 2027 than at their close on December 29, 2026.",
+     "why": "We expect defence stocks to be higher in a year. Their base rate over a year is high, 81 in 100, so this guess counts only if the news beats it. We think it does: the US is in open conflicts with Iran and now Cuba, and the Strait of Hormuz has been mostly closed to ships for weeks. Governments tend to sign big multi-year weapons deals after conflicts like these, and the money keeps arriving for years. We are wrong if lasting peace deals, US defence budget cuts or a broad stock market fall leave the ITA fund below today's close on December 15, 2027."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las empresas de defensa de Estados Unidos (fondo ITA) cerrarán el 15 de diciembre de 2027 más altas que en su cierre del 29 de diciembre de 2026.",
+     "why": "En periodos de un año, el fondo ITA sube 81 de cada 100 veces, así que nuestra previsión solo tiene mérito si las noticias superan esa referencia. Estados Unidos mantiene conflictos abiertos con Irán y ahora también con Cuba, lo que empuja el fondo al alza. El estrecho de Ormuz lleva semanas casi cerrado al paso de barcos, otro impulso al alza. Tras conflictos así, los gobiernos suelen firmar grandes contratos de armamento a varios años, y el dinero sigue llegando durante años, lo que también lo empuja hacia arriba. Nos equivocaremos si acuerdos de paz duraderos, recortes del presupuesto de defensa de Estados Unidos o una caída general de la bolsa dejan el fondo ITA por debajo del cierre de hoy el 15 de diciembre de 2027; eso lo empujaría a la baja."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, les actions des entreprises américaines de défense (fonds ITA) termineront plus haut le 15 décembre 2027 qu'à leur clôture du 29 décembre 2026.",
+     "why": "Sur un an, le fonds ITA monte 81 fois sur 100 : notre pronostic ne vaut que si l'actualité fait mieux que cette tendance. Les États-Unis sont en conflit ouvert avec l'Iran et désormais avec Cuba, ce qui pousse ces actions à la hausse. Le détroit d'Ormuz est en grande partie fermé aux navires depuis des semaines, ce qui les soutient également. Après de tels conflits, les gouvernements signent souvent de gros contrats d'armement sur plusieurs années, et l'argent continue d'arriver longtemps, ce qui fait monter ces actions. Nous aurons tort si des accords de paix durables, des coupes dans le budget américain de la défense ou une chute générale de la Bourse laissent le fonds ITA sous la clôture d'aujourd'hui le 15 décembre 2027, ce qui le ferait baisser."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni delle aziende della difesa americane (fondo ITA) chiudano il 15 dicembre 2027 più in alto rispetto alla chiusura del 29 dicembre 2026.",
+     "why": "Su un anno, il fondo ITA sale di base 81 volte su 100, quindi la nostra ipotesi conta solo se le notizie fanno meglio di così. Gli Stati Uniti sono in conflitto aperto con l'Iran e ora anche con Cuba, e lo Stretto di Hormuz è rimasto per settimane quasi chiuso alle navi: fatti che spingono al rialzo i titoli della difesa. Dopo conflitti come questi i governi tendono a firmare grandi contratti per armi su più anni, e i soldi continuano ad arrivare a lungo, un'altra spinta verso l'alto. Ci sbagliamo se accordi di pace duraturi, tagli al bilancio della difesa americano o un calo generale della Borsa lasceranno il fondo ITA sotto la chiusura di oggi il 15 dicembre 2027: una spinta al ribasso."
+    },
+    "ja": {
+     "statement": "私たちの予想では、米国の防衛関連株（ITAファンド）は、2027年12月15日の終値が2026年12月29日の終値を上回ります。",
+     "why": "年間で見ると、ITAファンドが上がる割合はもともと100回のうち81回あり、ニュースがそれを上回る理由になって初めてこの予想に意味があります。米国はイランと、そして今やキューバとも公然と衝突しており、防衛株の追い風です。ホルムズ海峡は数週間にわたり船がほとんど通れない状態が続いており、これも追い風です。こうした紛争の後には、各国政府が複数年にわたる大型の兵器契約を結ぶ傾向があり、その資金は何年も入り続けます。これも株価の上昇要因です。一方、恒久的な和平合意や米国の国防予算削減、あるいは株式市場全体の下落によって、2027年12月15日にITAファンドが今日の終値を下回れば、予想は外れです。これは株価の下げ要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat het ITA-fonds met aandelen van Amerikaanse defensiebedrijven op 15 december 2027 hoger sluit dan bij het slot van 29 december 2026.",
+     "why": "Over een jaar stijgt het ITA-fonds in 81 van de 100 gevallen, dus onze verwachting telt alleen als het nieuws die kans nog overtreft. De VS zitten in open conflicten met Iran en nu ook met Cuba, wat het fonds omhoog duwt. De Straat van Hormuz is al weken grotendeels dicht voor schepen, wat de koers omhoog duwt. Na conflicten als deze sluiten regeringen vaak grote wapencontracten voor meerdere jaren, en het geld blijft jarenlang binnenkomen, wat het fonds omhoog duwt. We zitten fout als blijvende vredesakkoorden, bezuinigingen op de Amerikaanse defensiebegroting of een brede daling van de aandelenmarkt het fonds op 15 december 2027 onder het slot van vandaag laten eindigen; dat drukt de koers."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських оборонних компаній (фонд ITA) 15 грудня 2027 року закриються вище, ніж на закритті 29 грудня 2026 року.",
+     "why": "За рік фонд ITA зазвичай зростає в 81 випадку зі 100, тож наше припущення має вагу, лише якщо новини переважують цю ймовірність. США перебувають у відкритих конфліктах з Іраном, а тепер і з Кубою, і це штовхає акції оборонних компаній угору. Ормузька протока вже кілька тижнів майже закрита для суден, що теж підтримує ці акції. Після таких конфліктів уряди зазвичай підписують великі багаторічні контракти на зброю, і гроші надходять роками, а це тягне акції вгору. Ми помилимося, якщо тривкі мирні угоди, скорочення оборонного бюджету США або загальне падіння фондового ринку залишать фонд ITA нижче сьогоднішнього закриття 15 грудня 2027 року; це тиск униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国国防军工股（ITA基金）在2027年十二月15日的收盘价将高于2026年十二月29日的收盘价。",
+     "why": "以一年为期，ITA基金上涨的基础概率是每100次中有81次，所以只有消息面强过这个概率，这个猜测才算数。美国正与伊朗、如今还有古巴处于公开冲突之中，这利好军工股。霍尔木兹海峡已连续数周基本不让船只通行，这也推高军工股。经历这类冲突后，各国政府往往会签下为期多年的大额武器合同，资金会连续多年到账，这推动ITA基金上涨。如果出现持久的和平协议、美国削减国防预算或股市整体下跌，让ITA基金在2027年十二月15日收在今天的收盘价之下，我们就猜错了，这会拖累这些股票。"
+    }
+   }
+  }
+ },
+ "ITB|down|2027-03-05|news": {
+  "front": {
+   "en_hash": "33a0ae456df457da60c3e97af3a0b24b0842dadc897fcf80822c5619342df270",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Hausbauer (Fonds ITB) am 5. März 2027 tiefer schließen als am 29. Dezember 2026.",
+     "why": "Der Zins, den die US-Regierung für 10-jährige Kredite zahlt, liegt bei über 5 Dollar pro Jahr je 100 Dollar, und die Zinsen für Immobilienkredite folgen ihm. Das belastet die Aktien der Hausbauer. Der übliche Zins für 30-jährige Hypotheken in den USA liegt über 7 Dollar pro Jahr je 100 Dollar und damit nahe seinem Hoch des Jahres 2026. Auch das drückt auf die Kurse. Die US-Notenbank Fed hat die Zinsen im Dezember angehoben und rechnet für 2027 mit mindestens 2 weiteren Erhöhungen, was ebenfalls für fallende Kurse spricht. Teure Kredite halten Käufer von neuen Häusern fern. Das schadet den Baufirmen und drückt ihre Aktien. Wir liegen falsch, wenn der ITB-Fonds am 5. März höher schließt, etwa weil die Zinsen Anfang 2027 kräftig sinken. Das würde die Kurse steigen lassen."
+    },
+    "en": {
+     "statement": "US homebuilder stocks (ITB fund) will close lower on March 5, 2027 than on December 29, 2026.",
+     "why": "The US government's 10-year borrowing rate is above 5 in 100 a year, and home loan rates follow it. The usual 30-year home loan rate is already above 7 in 100 a year, near its high for 2026. The Fed raised rates in December and expects at least two more raises in 2027. Costly loans keep buyers away from new homes, which hurts the companies that build them. We are wrong if the fund closes higher on March 5, for example if interest rates fall sharply in early 2027."
+    },
+    "es": {
+     "statement": "Prevemos que las acciones de las constructoras de viviendas de Estados Unidos (fondo ITB) cerrarán el 5 de marzo de 2027 por debajo de su cierre del 29 de diciembre de 2026.",
+     "why": "El Gobierno de Estados Unidos paga por endeudarse a 10 años más de 5 dólares al año por cada 100, y los tipos hipotecarios siguen ese tipo; eso tira de estas acciones hacia abajo. La hipoteca habitual a 30 años en Estados Unidos cuesta más de 7 dólares al año por cada 100, cerca de su máximo de 2026, otro freno para el fondo. La Reserva Federal (la Fed) subió los tipos en diciembre y espera al menos 2 subidas más en 2027, lo que también presiona el fondo a la baja. Con préstamos tan caros, los compradores se apartan de las viviendas nuevas y las constructoras salen perjudicadas, de nuevo a la baja. Nos equivocaremos si el fondo ITB cierra más alto el 5 de marzo, por ejemplo si los tipos de interés bajan con fuerza a principios de 2027; eso lo empujaría al alza."
+    },
+    "fr": {
+     "statement": "Nous pensons que le fonds ITB, qui regroupe les actions des constructeurs de logements américains, clôturera plus bas le 5 mars 2027 que le 29 décembre 2026.",
+     "why": "Aux États-Unis, le taux d'emprunt de l'État à 10 ans est supérieur à 5 pour 100 par an, et les taux des prêts immobiliers suivent ce mouvement, ce qui fait baisser ces actions. Le taux courant du prêt immobilier à 30 ans dépasse 7 pour 100 par an, tout près de son sommet de 2026, ce qui pèse lui aussi sur elles. La Fed a augmenté ses taux en décembre et s'attend à au moins 2 hausses supplémentaires en 2027, ce qui les pousse encore vers le bas. Quand le crédit coûte cher, les acheteurs se détournent des logements neufs, au détriment des constructeurs, dont les actions reculent. Nous nous tromperons si le fonds ITB clôture plus haut le 5 mars, par exemple en cas de forte baisse des taux d'intérêt début 2027, ce qui ferait grimper ces actions."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni dei costruttori di case americani (fondo ITB) chiudano il 5 marzo 2027 più in basso rispetto alla chiusura del 29 dicembre 2026.",
+     "why": "Il governo americano paga oltre 5 dollari l'anno ogni 100 presi in prestito a 10 anni, e i tassi dei mutui seguono questo livello: una spinta al ribasso per i titoli dei costruttori. Il tasso tipico di un mutuo americano a 30 anni è sopra i 7 dollari l'anno ogni 100, vicino al massimo del 2026, e anche questo spinge giù il fondo. A dicembre la Fed ha alzato i tassi e si aspetta almeno altri 2 rialzi nel 2027, altro peso sul fondo. Con mutui così cari gli acquirenti stanno alla larga dalle case nuove, e ne soffrono le aziende che le costruiscono: il fondo viene spinto verso il basso. Ci sbagliamo se il fondo ITB chiuderà il 5 marzo più in alto, per esempio se all'inizio del 2027 i tassi d'interesse caleranno bruscamente: una spinta al rialzo."
+    },
+    "ja": {
+     "statement": "米国の住宅建設株（ITBファンド）は、2027年3月5日の終値が2026年12月29日の終値より安くなると私たちは予想しています。",
+     "why": "米国の10年物国債利回りは年5%（100ドルにつき年5ドル）を上回っており、住宅ローン金利もこれに沿って動きます。住宅建設株の下げ要因です。米国でよく使われる30年住宅ローンの金利は年7%を超え、2026年の高値近くにあり、これも株価を押し下げます。FRBは12月に利上げし、2027年にも少なくとも2回の利上げを見込んでいて、株価には逆風です。借り入れが高くつくと新築住宅を買う人が減り、住宅を建てる企業が打撃を受けます。これも下げ要因です。一方、2027年初めに金利が急低下するなどして、ITBファンドの3月5日の終値が上昇していれば、予想は外れです。これは株価を押し上げる方向に働きます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat het ITB-fonds, dat belegt in Amerikaanse huizenbouwers, op 5 maart 2027 lager sluit dan op 29 december 2026.",
+     "why": "De Amerikaanse overheid betaalt voor een lening van 10 jaar meer dan 5 dollar per 100 dollar per jaar, en de hypotheekrente beweegt mee; dat duwt het fonds omlaag. De gangbare Amerikaanse hypotheekrente voor 30 jaar ligt boven 7 dollar per 100 dollar per jaar, vlak bij de top van 2026, wat de koers drukt. De Fed (de Amerikaanse centrale bank) verhoogde in december de rente en rekent op minstens 2 verdere verhogingen in 2027, wat het fonds ook omlaag duwt. Dure leningen schrikken kopers van nieuwe huizen af, en dat raakt de bedrijven die ze bouwen, wat de koers verder drukt. We hebben het mis als het ITB-fonds op 5 maart hoger sluit, bijvoorbeeld doordat de rente begin 2027 sterk daalt; dat zou het fonds omhoog duwen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських компаній, які будують житло (фонд ITB), 5 березня 2027 року закриються нижче, ніж 29 грудня 2026 року.",
+     "why": "Ставка, за якою уряд США позичає гроші на 10 років, перевищує 5 доларів на рік на кожні 100 доларів, а ставки за іпотекою йдуть слідом за нею, і це тисне на акції забудовників униз. Звичайна ставка за 30-річною іпотекою в США вища за 7 доларів на рік на кожні 100 доларів і близька до свого максимуму 2026 року, що теж тягне ці акції вниз. ФРС у грудні підвищила ставки й очікує щонайменше ще 2 підвищення у 2027 році, а це ще один тиск униз. Дорогі кредити відлякують покупців нових будинків, а це шкодить компаніям, які їх будують, і тягне їхні акції вниз. Ми помилимося, якщо фонд ITB 5 березня закриється вище, наприклад якщо на початку 2027 року процентні ставки різко впадуть; це підштовхнуло б акції вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，2027年三月5日，美国住宅建筑商股票（ITB基金）的收盘价会比2026年十二月29日更低。",
+     "why": "美国政府10年期借款的利息已超过每100美元每年5美元，房贷利率也随之走高，这拖累住宅建筑商股票。美国常见的30年期房贷利率已超过每100美元每年7美元，逼近2026年的高点，这同样压低这些股票。美联储十二月加了息，还预计2027年至少再加息2次，这对ITB基金是利空。贷款成本高，买家对新房望而却步，建房公司跟着吃亏，这推动ITB基金走低。如果ITB基金三月5日收盘反而更高，我们就猜错了，比如2027年初利率急剧下降，这会让这些股票上涨。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "33a0ae456df457da60c3e97af3a0b24b0842dadc897fcf80822c5619342df270",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass die Aktien der US-Hausbauer (Fonds ITB) am 5. März 2027 tiefer schließen als am 29. Dezember 2026.",
+     "why": "Der Zins, den die US-Regierung für 10-jährige Kredite zahlt, liegt bei über 5 Dollar pro Jahr je 100 Dollar, und die Zinsen für Immobilienkredite folgen ihm. Das belastet die Aktien der Hausbauer. Der übliche Zins für 30-jährige Hypotheken in den USA liegt über 7 Dollar pro Jahr je 100 Dollar und damit nahe seinem Hoch des Jahres 2026. Auch das drückt auf die Kurse. Die US-Notenbank Fed hat die Zinsen im Dezember angehoben und rechnet für 2027 mit mindestens 2 weiteren Erhöhungen, was ebenfalls für fallende Kurse spricht. Teure Kredite halten Käufer von neuen Häusern fern. Das schadet den Baufirmen und drückt ihre Aktien. Wir liegen falsch, wenn der ITB-Fonds am 5. März höher schließt, etwa weil die Zinsen Anfang 2027 kräftig sinken. Das würde die Kurse steigen lassen."
+    },
+    "en": {
+     "statement": "US homebuilder stocks (ITB fund) will close lower on March 5, 2027 than on December 29, 2026.",
+     "why": "The US government's 10-year borrowing rate is above 5 in 100 a year, and home loan rates follow it. The usual 30-year home loan rate is already above 7 in 100 a year, near its high for 2026. The Fed raised rates in December and expects at least two more raises in 2027. Costly loans keep buyers away from new homes, which hurts the companies that build them. We are wrong if the fund closes higher on March 5, for example if interest rates fall sharply in early 2027."
+    },
+    "es": {
+     "statement": "Creemos que las acciones de las constructoras de viviendas de Estados Unidos (fondo ITB) cerrarán el 5 de marzo de 2027 más bajas que el 29 de diciembre de 2026.",
+     "why": "El tipo de interés al que se endeuda el Gobierno de Estados Unidos a 10 años supera los 5 dólares al año por cada 100 prestados, y los tipos de las hipotecas lo siguen; eso pesa sobre estas acciones. La hipoteca habitual a 30 años en Estados Unidos supera los 7 dólares al año por cada 100, cerca de su máximo de 2026, otro lastre para el fondo. La Reserva Federal (la Fed) subió los tipos en diciembre y prevé al menos 2 subidas más en 2027, lo que también empuja el fondo a la baja. Los préstamos caros alejan a los compradores de las viviendas nuevas y perjudican a las empresas que las construyen, de nuevo a la baja. Nos equivocaremos si el fondo ITB cierra más alto el 5 de marzo, por ejemplo si los tipos de interés caen con fuerza a principios de 2027; eso lo empujaría al alza."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, les actions des constructeurs de logements américains (fonds ITB) termineront plus bas le 5 mars 2027 qu'à la clôture du 29 décembre 2026.",
+     "why": "Le taux d'emprunt de l'État américain à 10 ans dépasse 5 pour 100 par an, et les taux des crédits immobiliers le suivent, ce qui pèse sur ces actions. Le taux habituel du crédit immobilier à 30 ans aux États-Unis dépasse 7 pour 100 par an, près de son plus haut de 2026, ce qui les tire aussi vers le bas. La Fed a relevé ses taux en décembre et prévoit au moins 2 nouvelles hausses en 2027, un autre facteur de baisse. Des crédits chers éloignent les acheteurs des logements neufs, ce qui nuit aux entreprises qui les construisent et fait reculer leurs actions. Nous aurons tort si le fonds ITB termine plus haut le 5 mars, par exemple si les taux d'intérêt chutent nettement début 2027, ce qui ferait monter ces actions."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che le azioni dei costruttori di case americani (fondo ITB) chiudano il 5 marzo 2027 più in basso rispetto alla chiusura del 29 dicembre 2026.",
+     "why": "Il tasso a cui il governo americano si indebita a 10 anni è sopra i 5 dollari l'anno ogni 100 presi in prestito, e i tassi dei mutui lo seguono: questo spinge al ribasso i titoli dei costruttori. Il tasso tipico di un mutuo americano a 30 anni supera i 7 dollari l'anno ogni 100, vicino al massimo del 2026, e anche questo pesa sul fondo. A dicembre la Fed ha alzato i tassi e prevede almeno altri 2 rialzi nel 2027, un'altra spinta verso il basso. Mutui così cari tengono lontani gli acquirenti dalle case nuove e danneggiano le aziende che le costruiscono, spingendo giù il fondo. Ci sbagliamo se il fondo ITB chiuderà il 5 marzo più in alto, per esempio se i tassi d'interesse scenderanno nettamente all'inizio del 2027: in quel caso la spinta sarebbe al rialzo."
+    },
+    "ja": {
+     "statement": "私たちの予想では、米国の住宅建設株（ITBファンド）は、2027年3月5日の終値が2026年12月29日の終値を下回ります。",
+     "why": "米国の10年物国債利回りは年5%（100ドルを借りると年5ドル）を超えており、住宅ローン金利はこれに連動します。住宅建設株には下げ要因です。米国の標準的な30年住宅ローン金利は年7%を超え、2026年の高値に近い水準にあり、これも株価の重しです。FRBは12月に利上げし、2027年も少なくとも2回の利上げを見込んでおり、株価を押し下げる方向に働きます。ローンの負担が重いと新築住宅の買い手が遠のき、住宅を建てる企業の業績を圧迫します。これも下げ要因です。一方、2027年初めに金利が大きく下がるなどして、ITBファンドが3月5日に上昇して引ければ、予想は外れです。これは株価の上昇要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat het ITB-fonds met aandelen van Amerikaanse huizenbouwers op 5 maart 2027 lager sluit dan op 29 december 2026.",
+     "why": "De rente die de Amerikaanse overheid betaalt om voor 10 jaar te lenen, ligt boven 5 dollar per 100 dollar per jaar, en de hypotheekrente volgt die; dat drukt de koers van huizenbouwers. De gebruikelijke Amerikaanse hypotheekrente voor 30 jaar ligt boven 7 dollar per 100 dollar per jaar, dicht bij het hoogste punt van 2026, wat het fonds omlaag duwt. De Fed (de Amerikaanse centrale bank) verhoogde in december de rente en verwacht in 2027 nog minstens 2 verhogingen, en ook dat drukt de koers. Dure leningen houden kopers weg bij nieuwe huizen, en dat schaadt de bedrijven die ze bouwen, wat het fonds verder omlaag duwt. We zitten fout als het ITB-fonds op 5 maart hoger sluit, bijvoorbeeld als de rente begin 2027 flink daalt; dat zou de koers juist omhoog duwen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що акції американських компаній, які будують житло (фонд ITB), 5 березня 2027 року закриються нижче, ніж 29 грудня 2026 року.",
+     "why": "Ставка, за якою уряд США позичає гроші на 10 років, перевищує 5 доларів на рік на кожні 100 доларів, а ставки за іпотекою йдуть слідом за нею, і це тисне на акції забудовників униз. Звичайна ставка за 30-річною іпотекою в США вища за 7 доларів на рік на кожні 100 доларів і близька до свого максимуму 2026 року, що теж тягне ці акції вниз. ФРС у грудні підвищила ставки й очікує щонайменше ще 2 підвищення у 2027 році, а це ще один тиск униз. Дорогі кредити відлякують покупців нових будинків, а це шкодить компаніям, які їх будують, і тягне їхні акції вниз. Ми помилимося, якщо фонд ITB 5 березня закриється вище, наприклад якщо на початку 2027 року процентні ставки різко впадуть; це підштовхнуло б акції вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国住宅建筑商股票（ITB基金）在2027年三月5日的收盘价将低于2026年十二月29日的收盘价。",
+     "why": "美国政府借10年期的钱，每借100美元每年要付超过5美元的利息，而房贷利率跟着它走，这对住宅建筑商股票不利。美国常见的30年期房贷，每借100美元每年的利息超过7美元，接近2026年的最高水平，这也压低这些股票。美联储十二月加息，并预计2027年至少还要再加息2次，这同样是利空。贷款太贵，买家就不愿买新房，盖房子的公司因此受损，这推动ITB基金下跌。如果ITB基金在三月5日收盘走高，我们就猜错了，比如2027年初利率大幅回落，这会推高这些股票。"
+    }
+   }
+  }
+ },
+ "USDJPY|down|2027-03-05|news": {
+  "front": {
+   "en_hash": "256e66cc4c3792402fd3d4e5f292d75afdac24622fec076cfc3311fd25e2f135",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass man am 5. März 2027 für einen US-Dollar weniger japanische Yen bekommt als zum Handelsschluss am 29. Dezember 2026, als ein Dollar etwa 162 bis 163 Yen kostete.",
+     "why": "Der Yen liegt nahe seinem schwächsten Stand seit Juli. Das spricht dafür, dass der Dollar gegenüber dem Yen fällt. Im Juli, als ein Dollar fast 164 Yen kostete, kauften Japan und die USA gemeinsam Yen und trieben ihn damit wieder nach oben. Auch das spricht für einen sinkenden Dollar. Strategen sehen bei etwa 165 Yen je Dollar die Marke, an der Japan erneut eingreifen würde, um den Yen zu stützen. Das drückt den Dollar gegenüber dem Yen. Die japanische Notenbank hat im Dezember ihre Leitzinsen angehoben, was ebenfalls gegen den Dollar wirkt. Höhere Zinsen in Japan machen es attraktiver, Yen zu halten, und drücken so den Dollarkurs. Wir liegen falsch, wenn ein Dollar am 5. März mehr als etwa 163 Yen kostet, etwa weil die USA die Zinsen weiter anheben und niemand den Yen stützt. Das würde den Dollar gegenüber dem Yen steigen lassen."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on March 5, 2027 than at the December 29, 2026 close, when it bought about 162 to 163 yen.",
+     "why": "The yen is near its weakest since July. In July, a level near 164 yen per dollar led Japan and the US to buy yen together, which pushed it back up. Strategists see about 165 yen as the line where Japan steps in again. Japan's central bank also raised its rates in December. Higher rates make the yen more attractive to hold. We expect the dollar to buy fewer yen by early March. We are wrong if the dollar buys more than about 163 yen on March 5, for example if the US keeps raising rates and nobody steps in to support the yen."
+    },
+    "es": {
+     "statement": "Prevemos que el 5 de marzo de 2027 un dólar estadounidense comprará menos yenes que al cierre del 29 de diciembre de 2026, cuando compraba entre 162 y 163 yenes.",
+     "why": "El yen se encuentra cerca de su nivel más débil desde julio, lo que, a nuestro juicio, favorece que el dólar retroceda frente al yen. En julio, cuando el dólar rondaba los 164 yenes, Japón y Estados Unidos compraron yenes de forma conjunta y el yen remontó, otro motivo para que el dólar baje frente al yen. Los estrategas creen que Japón volvería a intervenir para sostener el yen en torno a 165 yenes por dólar, lo que también frena al dólar. El Banco de Japón subió los tipos de interés en diciembre, y eso empuja al dólar a la baja frente al yen. Con tipos japoneses más altos resulta más atractivo tener yenes, de nuevo a la baja para el dólar. Nos equivocaremos si el 5 de marzo un dólar compra más de unos 163 yenes, por ejemplo si Estados Unidos sigue subiendo los tipos y nadie sostiene el yen; eso empujaría el dólar al alza frente al yen."
+    },
+    "fr": {
+     "statement": "Nous pensons qu'un dollar américain permettra d'obtenir moins de yens le 5 mars 2027 qu'à la clôture du 29 décembre 2026, où il en valait environ 162 à 163.",
+     "why": "Le yen évolue près de son point le plus faible depuis juillet, ce qui pousse le dollar à la baisse face à lui. En juillet, alors que le dollar s'échangeait près de 164 yens, le Japon et les États-Unis ont acheté des yens de concert, ce qui a relancé le yen et fait reculer le dollar. Les stratèges estiment que le Japon interviendrait à nouveau vers 165 yens pour un dollar afin de soutenir sa monnaie, ce qui limite la hausse du dollar face au yen. La Banque du Japon a augmenté ses taux en décembre ; or des taux japonais plus hauts rendent le yen plus attrayant, ce qui fait baisser le dollar face au yen. Nous nous tromperons si le dollar dépasse environ 163 yens le 5 mars, par exemple si les États-Unis poursuivent leurs hausses de taux sans que personne ne vienne soutenir le yen, ce qui ferait grimper le dollar face au yen."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 5 marzo 2027 un dollaro compri meno yen rispetto alla chiusura del 29 dicembre 2026, quando ne comprava tra 162 e 163.",
+     "why": "Lo yen si trova vicino al suo livello più debole da luglio, cosa che spinge al ribasso il cambio dollaro-yen, cioè verso meno yen per dollaro. A luglio, con un dollaro che comprava quasi 164 yen, Giappone e Stati Uniti hanno comprato yen insieme e lo hanno fatto risalire: anche questo spinge il dollaro a comprare meno yen. Secondo gli strateghi, intorno a 165 yen per dollaro il Giappone interverrebbe di nuovo per sostenere lo yen, un'altra spinta al ribasso per il cambio. A dicembre la Banca del Giappone ha alzato i tassi d'interesse, e con tassi giapponesi più alti tenere yen diventa più conveniente: fattori che spingono il dollaro a comprare meno yen. Ci sbagliamo se il 5 marzo un dollaro comprerà più di circa 163 yen, per esempio se gli Stati Uniti continueranno ad alzare i tassi e nessuno sosterrà lo yen: in quel caso il cambio verrebbe spinto al rialzo."
+    },
+    "ja": {
+     "statement": "私たちの予想では、ドル円相場が162〜163円ほどだった2026年12月29日の終値と比べ、2027年3月5日にはドル安・円高、つまりドルで買える円が少なくなっています。",
+     "why": "円は7月以来の安値圏にあり、ここからは円高・ドル安に向かう材料とみています。7月、ドルが164円近くに達した場面では、日本と米国が一緒に円を買い、円を押し上げました。これもドル円の下げ要因です。ストラテジストは、165円前後で日本が再び円を支える介入に動くとみており、ドル円の上昇を抑える要因です。日銀は12月に利上げしており、ドル円を押し下げる方向に働きます。日本の金利が上がれば円を持つ魅力が増し、これも円高・ドル安につながります。一方、3月5日にドルが163円程度より多くの円を買える状態であれば、予想は外れです。たとえば米国が利上げを続け、円を支える動きがどこからも出ない場合で、これはドル円の上昇要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat een Amerikaanse dollar op 5 maart 2027 minder Japanse yen waard is dan bij het slot van 29 december 2026, toen je er ongeveer 162 tot 163 yen voor kreeg.",
+     "why": "De yen zit dicht bij zijn zwakste stand sinds juli, wat pleit voor een lagere dollar tegenover de yen. Toen een dollar in juli bijna 164 yen kostte, kochten Japan en de VS samen yen, waarna de yen weer steeg; dat duwt de dollar in yen omlaag. Strategen zien rond 165 yen per dollar de grens waarop Japan opnieuw zou ingrijpen om de yen te steunen, en ook dat drukt de dollar tegenover de yen. In december verhoogde de Japanse centrale bank de rente, wat de dollar in yen omlaag duwt. Door de hogere Japanse rente wordt het aantrekkelijker om yen aan te houden, wat de dollar tegenover de yen verder drukt. We hebben het mis als een dollar op 5 maart meer dan ongeveer 163 yen oplevert, bijvoorbeeld omdat de VS de rente blijft verhogen en niemand de yen steunt; dat zou de dollar in yen omhoog duwen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 5 березня 2027 року за долар США даватимуть менше японських єн, ніж на закритті 29 грудня 2026 року, коли за нього давали приблизно 162–163 єни.",
+     "why": "Єна зараз близька до найслабшого рівня з липня, і це тисне на курс долара до єни вниз. У липні, коли за долар давали близько 164 єн, Японія та США разом купували єну, і вона знову зміцніла, що теж штовхає курс долара до єни вниз. Стратеги вважають, що приблизно при 165 єнах за долар Японія знову втрутиться, щоб підтримати єну, а це тисне на курс долара вниз. У грудні Банк Японії підвищив процентні ставки, і це штовхає курс долара до єни вниз. Вищі ставки в Японії роблять єну привабливішою для зберігання, що теж тягне курс долара вниз. Ми помилимося, якщо 5 березня за долар даватимуть більше ніж приблизно 163 єни, наприклад якщо США й далі підвищуватимуть ставки, а єну ніхто не підтримає; це тягнуло б курс долара до єни вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，2027年三月5日一美元能兑换的日元，将少于2026年十二月29日收盘时的约162至163日元。",
+     "why": "日元眼下已逼近七月以来的最弱水平，这给美元兑日元带来下行压力。七月时，一美元能换近164日元，日本和美国随即联手买入日元，把日元拉了回来，这对美元兑日元不利。在策略师看来，一美元兑约165日元是日本会再度出手支撑日元的关口，这也限制美元兑日元的涨幅。日本央行十二月加息，推动美元兑日元走低。日本利率上升，让持有日元更划算，同样压低美元兑日元。如果三月5日一美元能兑换的日元超过约163日元，我们就猜错了，比如美国不断加息、而没有人出面支撑日元，这会推高美元兑日元。"
+    }
+   }
+  },
+  "ledger": {
+   "en_hash": "256e66cc4c3792402fd3d4e5f292d75afdac24622fec076cfc3311fd25e2f135",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass man am 5. März 2027 für einen US-Dollar weniger japanische Yen bekommt als zum Handelsschluss am 29. Dezember 2026, als ein Dollar etwa 162 bis 163 Yen kostete.",
+     "why": "Der Yen liegt nahe seinem schwächsten Stand seit Juli. Das spricht dafür, dass der Dollar gegenüber dem Yen fällt. Im Juli, als ein Dollar fast 164 Yen kostete, kauften Japan und die USA gemeinsam Yen und trieben ihn damit wieder nach oben. Auch das spricht für einen sinkenden Dollar. Strategen sehen bei etwa 165 Yen je Dollar die Marke, an der Japan erneut eingreifen würde, um den Yen zu stützen. Das drückt den Dollar gegenüber dem Yen. Die japanische Notenbank hat im Dezember ihre Leitzinsen angehoben, was ebenfalls gegen den Dollar wirkt. Höhere Zinsen in Japan machen es attraktiver, Yen zu halten, und drücken so den Dollarkurs. Wir liegen falsch, wenn ein Dollar am 5. März mehr als etwa 163 Yen kostet, etwa weil die USA die Zinsen weiter anheben und niemand den Yen stützt. Das würde den Dollar gegenüber dem Yen steigen lassen."
+    },
+    "en": {
+     "statement": "One US dollar will buy fewer Japanese yen on March 5, 2027 than at the December 29, 2026 close, when it bought about 162 to 163 yen.",
+     "why": "The yen is near its weakest since July. In July, a level near 164 yen per dollar led Japan and the US to buy yen together, which pushed it back up. Strategists see about 165 yen as the line where Japan steps in again. Japan's central bank also raised its rates in December. Higher rates make the yen more attractive to hold. We expect the dollar to buy fewer yen by early March. We are wrong if the dollar buys more than about 163 yen on March 5, for example if the US keeps raising rates and nobody steps in to support the yen."
+    },
+    "es": {
+     "statement": "Creemos que el 5 de marzo de 2027 un dólar estadounidense comprará menos yenes que al cierre del 29 de diciembre de 2026, cuando compraba entre 162 y 163 yenes.",
+     "why": "El yen está cerca de su nivel más débil desde julio, algo que, según nuestra previsión, juega a favor de que el dólar baje frente al yen. En julio, con el dólar cerca de 164 yenes, Japón y Estados Unidos compraron yenes juntos y el yen se recuperó, lo que también empuja a la baja lo que vale el dólar en yenes. Los estrategas sitúan en torno a 165 yenes por dólar el nivel en el que Japón volvería a intervenir para sostener el yen, otro freno para el dólar. El Banco de Japón subió los tipos de interés en diciembre, lo que presiona al dólar a la baja frente al yen. Unos tipos japoneses más altos hacen más atractivo tener yenes, otro empuje a la baja para el dólar. Nos equivocaremos si el 5 de marzo un dólar compra más de unos 163 yenes, por ejemplo si Estados Unidos sigue subiendo los tipos y nadie sale a sostener el yen; eso empujaría el dólar al alza frente al yen."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, le 5 mars 2027, un dollar américain s'échangera contre moins de yens qu'à la clôture du 29 décembre 2026, où il valait environ 162 à 163 yens.",
+     "why": "Le yen est proche de son plus bas niveau depuis juillet, ce qui pousse le dollar à la baisse face au yen. En juillet, quand le dollar valait près de 164 yens, le Japon et les États-Unis ont acheté ensemble des yens, ce qui a fait remonter la devise japonaise et reculer le dollar face à elle. Les stratèges situent vers 165 yens pour un dollar le seuil où le Japon interviendrait de nouveau pour soutenir le yen, ce qui pèse sur le dollar face au yen. La Banque du Japon a relevé ses taux en décembre, ce qui tire le dollar vers le bas face au yen. Des taux japonais plus élevés rendent en effet le yen plus intéressant à détenir, ce qui joue aussi contre le dollar face au yen. Nous aurons tort si le dollar vaut plus d'environ 163 yens le 5 mars, par exemple si les États-Unis continuent de relever leurs taux et que personne n'intervient pour soutenir le yen, un scénario qui ferait monter le dollar face au yen."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 5 marzo 2027 un dollaro compri meno yen rispetto alla chiusura del 29 dicembre 2026, quando ne comprava tra 162 e 163.",
+     "why": "Lo yen è vicino al suo livello più debole da luglio, e questo spinge al ribasso il cambio dollaro-yen, cioè verso meno yen per dollaro. A luglio, quando un dollaro comprava quasi 164 yen, Giappone e Stati Uniti hanno comprato yen insieme, facendolo risalire: un precedente che spinge il dollaro a comprare meno yen. Gli strateghi indicano in circa 165 yen per dollaro la soglia oltre la quale il Giappone tornerebbe a intervenire a sostegno dello yen, e anche questo spinge il cambio al ribasso. A dicembre la Banca del Giappone ha alzato i tassi d'interesse, e tassi giapponesi più alti rendono più conveniente tenere yen: entrambi i fattori spingono il dollaro a comprare meno yen. Ci sbagliamo se il 5 marzo un dollaro comprerà più di circa 163 yen, per esempio se gli Stati Uniti continueranno ad alzare i tassi e nessuno interverrà a sostegno dello yen: uno scenario che spingerebbe il cambio al rialzo."
+    },
+    "ja": {
+     "statement": "私たちの予想では、2027年3月5日のドル円相場は、2026年12月29日の終値（ドルが162〜163円ほどで取引されていた水準）よりもドル安・円高、つまりドルで買える円が少ない状態になります。",
+     "why": "円は7月以来の安値に近づいており、これはドル円の下落（円高）につながる材料とみています。7月にドルが164円近くまで上がった際には、日本と米国がそろって円買いを行い、円を押し戻しました。これもドル円を押し下げる材料です。ストラテジストは、165円前後を日本が再び円買い介入に動く水準とみており、ドル円の上値を抑える要因になります。日銀は12月に利上げしました。これは円高・ドル安方向に働きます。日本の金利が上がると円を持つ魅力が高まり、これも円高・ドル安につながります。一方、3月5日にドル円が163円程度を上回っていれば、この予想は外れです。たとえば米国が利上げを続け、誰も円を支えに動かない場合で、これはドル円を押し上げる方向に働きます。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat je op 5 maart 2027 voor een Amerikaanse dollar minder Japanse yen krijgt dan bij het slot van 29 december 2026, toen een dollar ongeveer 162 tot 163 yen opleverde.",
+     "why": "De yen staat dicht bij zijn zwakste niveau sinds juli, en dat maakt een daling van de dollar tegenover de yen waarschijnlijker. In juli, toen een dollar bijna 164 yen kostte, kochten Japan en de VS samen yen op, waardoor de yen weer aantrok; ook dat wijst op een lagere dollar in yen. Strategen zien ongeveer 165 yen per dollar als de grens waarop Japan opnieuw zou ingrijpen om de yen te steunen, wat de dollar tegenover de yen omlaag duwt. De Japanse centrale bank verhoogde in december de rente, wat de dollar in yen omlaag drukt. Een hogere Japanse rente maakt het aantrekkelijker om yen aan te houden, en ook dat drukt de dollar tegenover de yen. We zitten fout als een dollar op 5 maart meer dan ongeveer 163 yen oplevert, bijvoorbeeld als de VS de rente blijft verhogen en niemand de yen te hulp schiet; dat zou de dollar tegenover de yen juist omhoog duwen."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що 5 березня 2027 року за долар США даватимуть менше японських єн, ніж на закритті 29 грудня 2026 року, коли за нього давали приблизно 162–163 єни.",
+     "why": "Єна зараз близька до найслабшого рівня з липня, і це тисне на курс долара до єни вниз. У липні, коли за долар давали близько 164 єн, Японія та США разом купували єну, і вона знову зміцніла, що теж штовхає курс долара до єни вниз. Стратеги вважають, що приблизно при 165 єнах за долар Японія знову втрутиться, щоб підтримати єну, а це тисне на курс долара вниз. У грудні Банк Японії підвищив процентні ставки, і це штовхає курс долара до єни вниз. Вищі ставки в Японії роблять єну привабливішою для зберігання, що теж тягне курс долара вниз. Ми помилимося, якщо 5 березня за долар даватимуть більше ніж приблизно 163 єни, наприклад якщо США й далі підвищуватимуть ставки, а єну ніхто не підтримає; це тягнуло б курс долара до єни вгору."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，到2027年三月5日，一美元能换到的日元会比2026年十二月29日收盘时少；当天收盘时，一美元约可兑换162至163日元。",
+     "why": "日元已经接近七月以来最弱的水平，这对美元兑日元是向下的推力。七月份，一美元换到近164日元时，日本和美国曾联手买入日元，把日元推了回去，这让美元兑日元承压。策略师认为，一美元兑约165日元是日本会再次出手托住日元的位置，这也压制美元兑日元继续上涨。日本央行在十二月加息，这推动日元走强、美元兑日元走低。日本利率越高，持有日元就越有吸引力，这同样让美元兑日元往下走。如果到三月5日一美元能换到超过约163日元，我们就猜错了，比如美国继续加息、又没有人出手支撑日元，这会推高美元兑日元。"
+    }
+   }
+  }
+ },
+ "UST10Y / ZN|up|2027-03-12|grounded": {
+  "ledger": {
+   "en_hash": "1caa142ef5eeacca230ffe865c53f986a5032f90bd146a2aed056f11e636f45d",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Zins, den die US-Regierung für 10-jährige Kredite zahlt, am 12. März 2027 höher liegt als zum Handelsschluss am 29. Dezember 2026, als er bei fast 5,08 Dollar pro Jahr je 100 Dollar stand.",
+     "why": "In einem Zeitraum von etwa einem Quartal ist der 10-jährige US-Zins in 51 von 100 Fällen gestiegen, also fast so oft wie bei einem Münzwurf. Die Nachrichtenlage spricht aus unserer Sicht für einen steigenden 10-jährigen Zins. Die Fed hat ihren Leitzins am 9. Dezember auf 4 bis 4,25 Dollar je 100 Dollar angehoben, was den Zins nach oben treibt. Berichten zufolge steigen die Preise noch immer zu schnell, und auch das spricht für höhere Zinsen. Prognostiker, darunter Goldman Sachs, erwarten Anfang 2027 weitere Zinserhöhungen der Fed, womöglich schon im März. Das treibt den Zins ebenfalls nach oben. Heute stieg der 10-jährige US-Zins über 5,1 Dollar je 100 Dollar und damit auf den höchsten Stand seit Anfang Dezember, was für weiter steigende Zinsen spricht. Wir liegen falsch, wenn die Inflationsberichte im Januar oder Februar milder ausfallen und der Zins am 12. März unter dem heutigen Stand liegt. Das würde den Zins drücken. Ebenso liegen wir falsch, wenn Sorgen um die Konjunktur Anleger in Staatsanleihen treiben und den 10-jährigen Zins bis zum 12. März unter das heutige Niveau drücken."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 10 years will be higher on March 12, 2027 than at the close on December 29, 2026, when it was near 5.08 dollars a year per 100 dollars.",
+     "why": "We expect this borrowing cost to keep rising into March. Over a span of about a quarter it has risen 51 in 100 times, so this is close to a coin flip. The news tips it upward. The Fed (the US central bank) raised its rate to 4 to 4.25 dollars per 100 dollars on December 9, and reports say prices are still rising too fast. Forecasters, Goldman Sachs among them, expect more rate rises in early 2027, with a possible one in March. Today the 10-year rate went above 5.1 dollars per 100 dollars, its highest since early December. We are wrong if inflation reports cool in January or February, or if fears about the economy send investors into government bonds and push the rate below today's level by March 12."
+    },
+    "es": {
+     "statement": "Creemos que el tipo de interés que paga el Gobierno de Estados Unidos por endeudarse a 10 años será más alto el 12 de marzo de 2027 que al cierre del 29 de diciembre de 2026, cuando rondaba los 5,08 dólares al año por cada 100 dólares.",
+     "why": "En periodos de aproximadamente un trimestre, este tipo ha subido 51 de cada 100 veces, casi como lanzar una moneda al aire. Creemos que las noticias lo inclinan al alza. La Fed subió su tipo de interés hasta entre 4 y 4,25 dólares por cada 100 dólares el 9 de diciembre, lo que lo empuja hacia arriba. Los informes indican que los precios siguen subiendo demasiado rápido, otro impulso al alza. Los analistas, entre ellos Goldman Sachs, esperan más subidas de la Fed a principios de 2027, con una posible en marzo, lo que también lo empuja al alza. Hoy el tipo a 10 años ha superado los 5,1 dólares por cada 100 dólares, su nivel más alto desde principios de diciembre, otra señal al alza. Nos equivocaremos si los datos de inflación se moderan en enero o febrero y el tipo acaba el 12 de marzo por debajo del nivel de hoy; eso lo empujaría a la baja. También nos equivocaremos si el miedo por la economía lleva a los inversores a refugiarse en bonos del Gobierno y eso empuja el tipo a 10 años por debajo del nivel de hoy el 12 de marzo."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, le taux auquel l'État américain emprunte sur 10 ans sera plus élevé le 12 mars 2027 qu'à la clôture du 29 décembre 2026, où il était proche de 5,08 dollars par an pour 100 dollars empruntés.",
+     "why": "Sur une période d'environ un trimestre, le taux américain à 10 ans a monté 51 fois sur 100, soit presque pile ou face. Nous estimons que l'actualité fait pencher ce taux vers le haut. La Fed a relevé son taux le 9 décembre, entre 4 et 4,25 dollars pour 100 dollars, ce qui pousse le taux à 10 ans à la hausse. Les rapports indiquent que les prix augmentent encore trop vite, ce qui le pousse aussi vers le haut. Les prévisionnistes, dont Goldman Sachs, attendent d'autres hausses de taux de la Fed début 2027, peut-être en mars, ce qui le tire également vers le haut. Aujourd'hui, le taux à 10 ans a dépassé 5,1 dollars pour 100 dollars, son plus haut depuis début décembre, signe d'une tendance haussière. Nous aurons tort si les chiffres de l'inflation se calment en janvier ou en février et que le taux finit sous son niveau d'aujourd'hui d'ici le 12 mars, ce qui le ferait baisser. Nous aurons aussi tort si les craintes sur l'économie poussent les investisseurs vers les obligations d'État et font passer le taux à 10 ans sous son niveau actuel d'ici le 12 mars, ce qui le tirerait vers le bas."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 12 marzo 2027 il tasso che il governo americano paga per indebitarsi a 10 anni sia più alto rispetto alla chiusura del 29 dicembre 2026, quando era vicino a 5,08 dollari l'anno ogni 100 dollari.",
+     "why": "Su un periodo di circa un trimestre, questo tasso è salito 51 volte su 100, quasi come lanciare una moneta. Secondo chi scrive, le notizie fanno pendere il tasso a 10 anni verso l'alto. Il 9 dicembre la Fed ha alzato il suo tasso a un livello tra 4 e 4,25 dollari ogni 100 dollari, una spinta al rialzo. I dati dicono che i prezzi crescono ancora troppo in fretta, e anche questo spinge il tasso in su. Le previsioni, tra cui quelle di Goldman Sachs, indicano altri rialzi della Fed all'inizio del 2027, forse anche a marzo: un'altra spinta verso l'alto. Oggi il tasso a 10 anni ha superato 5,1 dollari ogni 100 dollari, il livello più alto da inizio dicembre, e anche questo lo spinge al rialzo. Ci sbagliamo se a gennaio o febbraio i dati sull'inflazione si raffredderanno e il tasso finirà sotto il livello di oggi entro il 12 marzo, cosa che lo spingerebbe al ribasso. Ci sbagliamo anche se i timori per l'economia porteranno gli investitori verso i titoli di Stato, spingendo il tasso a 10 anni sotto il livello di oggi entro il 12 marzo."
+    },
+    "ja": {
+     "statement": "私たちの予想では、米国の10年物国債利回り（米政府が10年間お金を借りるときの金利）は、2027年3月12日に、2026年12月29日の終値である年5.08%前後（100ドルにつき年5.08ドル）より高くなります。",
+     "why": "過去を見ると、ほぼワンクォーターの期間で10年物利回りが上がったのは100回のうち51回で、コイン投げとほとんど変わりません。そのうえで私たちは、ニュースが10年物利回りを押し上げる方向に傾いているとみています。FRBは12月9日に政策金利を年4〜4.25%（100ドルにつき年4〜4.25ドル）に引き上げており、利回りの上昇要因です。物価の上昇ペースが依然として速すぎるとの報告もあり、これも上昇要因です。ゴールドマン・サックスなどの予測機関は2027年初めにさらなる利上げを見込み、3月の利上げもありうるとしており、利回りを押し上げます。今日、10年物利回りは5.1%（100ドルにつき5.1ドル）を超え、12月初め以来の高さとなりました。これも上昇要因です。ただし、1月か2月の物価統計が落ち着き、3月12日までに利回りが今日の水準を下回れば、予想は外れです。これは利回りの低下要因です。景気への不安から投資家が国債に資金を移し、3月12日までに10年物利回りが今日の水準を下回る場合も外れで、これも低下要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 10 jaar te lenen op 12 maart 2027 hoger ligt dan bij het slot van 29 december 2026, toen die rond 5,08 dollar per jaar per 100 dollar lag.",
+     "why": "Over een periode van ongeveer een kwartaal is de Amerikaanse 10-jaarsrente in 51 van de 100 gevallen gestegen, vrijwel kop of munt. Volgens ons duwt het nieuws de 10-jaarsrente omhoog. De Fed (de Amerikaanse centrale bank) verhoogde op 9 december haar rente naar 4 tot 4,25 dollar per 100 dollar, wat de 10-jaarsrente omhoog duwt. Berichten wijzen erop dat de prijzen nog te snel stijgen, en ook dat duwt de rente omhoog. Voorspellers, onder wie Goldman Sachs, verwachten begin 2027 meer renteverhogingen door de Fed, mogelijk al in maart, wat de rente verder opstuwt. Vandaag kwam de 10-jaarsrente boven 5,1 dollar per 100 dollar uit, het hoogste niveau sinds begin december, wat de rente in dezelfde richting duwt. We zitten fout als de inflatiecijfers in januari of februari afkoelen en de rente op 12 maart onder het huidige niveau eindigt; dat duwt de rente omlaag. We zitten ook fout als zorgen over de economie beleggers naar staatsobligaties drijven en de 10-jaarsrente daardoor op 12 maart onder het huidige niveau uitkomt; ook dat duwt de rente omlaag."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що ставка, за якою уряд США позичає гроші на 10 років, 12 березня 2027 року буде вищою, ніж на закритті 29 грудня 2026 року, коли вона становила близько 5,08 долара на рік на кожні 100 доларів позики.",
+     "why": "За період приблизно в квартал ця ставка зростала в 51 випадку зі 100, тобто майже як при підкиданні монетки. На думку авторів, новини схиляють ставку на 10 років угору. 9 грудня ФРС підвищила свою ставку до 4–4,25 долара на кожні 100 доларів, що штовхає ставку на 10 років угору. Звіти свідчать, що ціни й далі ростуть надто швидко, і це теж тягне її вгору. Прогнозисти, зокрема Goldman Sachs, очікують нових підвищень ставки ФРС на початку 2027 року, можливо, і в березні, що підштовхує її вгору. Сьогодні ставка на 10 років перевищила 5,1 долара на кожні 100 доларів, найвищий рівень з початку грудня, і це теж поштовх угору. Ми помилимося, якщо в січні чи лютому звіти про інфляцію покажуть охолодження і до 12 березня ставка опуститься нижче сьогоднішнього рівня; це тиснуло б на неї вниз. Так само ми помилимося, якщо страх за економіку змусить інвесторів купувати державні облігації і до 12 березня ставка на 10 років опуститься нижче сьогоднішнього рівня; це теж тиск униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国政府借10年期的钱要付的利息，在2027年三月12日会高于2026年十二月29日收盘时的水平；当天收盘时约为每100美元每年5.08美元。",
+     "why": "以大约一个季度为期，美国10年期借款利率上涨的次数约为每100次中有51次，差不多是抛硬币的概率。撰写者认为，眼下的消息让10年期利率偏向上涨。美联储在十二月9日把利率上调到每100美元4至4.25美元，这推高10年期利率。报告显示物价仍然涨得太快，这也推动利率上行。包括高盛在内的预测机构预计美联储会在2027年初继续加息，三月就可能加一次，这同样推高利率。今天美国10年期利率升破每100美元5.1美元，是十二月初以来的最高水平，这也是向上的推力。如果一月或二月的通胀数据降温，到三月12日利率收在今天的水平之下，我们就猜错了，这会压低利率。如果对经济的担忧促使投资者买入国债，到三月12日把10年期利率压到今天的水平之下，我们也会猜错，这会让利率下行。"
+    }
+   }
+  }
+ },
+ "UST5Y / ZF|up|2027-04-30|grounded": {
+  "ledger": {
+   "en_hash": "3216c7fca69e163da9a723e4d389a2692ca88875de73afc93eae4577dad00847",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass der Zins, den die US-Regierung für 5-jährige Kredite zahlt, am 30. April 2027 höher liegt als zum Handelsschluss am 29. Dezember 2026.",
+     "why": "Über etwa 4 Monate ist der 5-jährige US-Zins in rund 52 von 100 Fällen gestiegen. Der 5-jährige Zins spiegelt wider, was Anleger von der Fed in den nächsten Jahren erwarten. In der 2. Jahreshälfte 2026 hat die Fed die Zinsen 2-mal angehoben, was den Zins nach oben treibt. Analysten erwarten, dass die Fed die Zinsen bis zur Jahresmitte 2027 weiter anhebt, weil sich die Inflation hartnäckig hält. Auch das spricht für einen höheren Zins. Jede Zinserhöhung der Fed, mit der Anleger nicht ganz gerechnet haben, dürfte den 5-jährigen Zins weiter anheben. Wir liegen falsch, wenn die Fed bis zum Frühjahr signalisiert, dass sie mit den Erhöhungen fertig ist, etwa nach schwachen Arbeitsmarktdaten oder milderen Preisdaten, und der 5-jährige Zins Ende April unter dem heutigen Schlussstand liegt. Das würde den Zins drücken."
+    },
+    "en": {
+     "statement": "The interest the US government pays to borrow for 5 years will be higher on April 30, 2027 than at the close on December 29, 2026.",
+     "why": "We expect the 5-year borrowing cost to be higher at the end of April. Over about four months it has risen roughly 52 in 100 times. The 5-year rate tracks what investors expect the Fed (the US central bank) to do over the next few years. The Fed raised rates twice in the second half of 2026, and analysts expect it to keep raising them in the first half of 2027 because inflation (the yearly rise in prices) is sticky. Each rise that investors had not fully expected should lift this rate. We are wrong if the Fed signals by spring that it is done, for example after weak jobs reports or cooler price reports, and the 5-year rate ends April below today's close."
+    },
+    "es": {
+     "statement": "Creemos que el tipo de interés que paga el Gobierno de Estados Unidos por endeudarse a 5 años será más alto el 30 de abril de 2027 que al cierre del 29 de diciembre de 2026.",
+     "why": "En periodos de unos 4 meses, este tipo ha subido aproximadamente 52 de cada 100 veces. El tipo a 5 años refleja lo que los inversores esperan que haga la Fed en los próximos años. La Fed subió los tipos 2 veces entre julio y diciembre de 2026, lo que lo empuja al alza. Los analistas esperan que la Fed siga subiendo los tipos entre enero y junio de 2027 porque la inflación no cede, otro impulso al alza. Cada subida de la Fed que los inversores no hubieran previsto del todo debería elevar el tipo a 5 años. Nos equivocaremos si de aquí a la primavera la Fed da a entender que ha terminado de subir, por ejemplo tras datos de empleo flojos o de precios más moderados, y el tipo a 5 años termina abril por debajo del cierre de hoy; eso lo empujaría a la baja."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, le taux auquel l'État américain emprunte sur 5 ans sera plus élevé le 30 avril 2027 qu'à la clôture du 29 décembre 2026.",
+     "why": "Sur environ 4 mois, le taux américain à 5 ans a monté à peu près 52 fois sur 100. Ce taux suit ce que les investisseurs attendent de la Fed pour les prochaines années. La Fed a relevé ses taux 2 fois entre juillet et décembre 2026, ce qui pousse le taux à 5 ans à la hausse. Les analystes s'attendent à ce qu'elle continue de les relever entre janvier et juin 2027 parce que l'inflation résiste, ce qui le tire aussi vers le haut. Chaque hausse de la Fed que les investisseurs n'avaient pas entièrement prévue devrait faire monter le taux à 5 ans. Nous aurons tort si la Fed laisse entendre d'ici le printemps qu'elle a fini de relever ses taux, par exemple après de mauvais chiffres de l'emploi ou des prix plus sages, et que le taux à 5 ans termine avril sous la clôture d'aujourd'hui, ce qui le ferait baisser."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il 30 aprile 2027 il tasso che il governo americano paga per indebitarsi a 5 anni sia più alto rispetto alla chiusura del 29 dicembre 2026.",
+     "why": "Su circa 4 mesi, questo tasso è salito più o meno 52 volte su 100. Il tasso a 5 anni segue ciò che gli investitori si aspettano dalla Fed nei prossimi anni. Nella seconda metà del 2026 la Fed ha alzato i tassi 2 volte, e questo spinge il tasso a 5 anni verso l'alto. Gli analisti prevedono che la Fed continui ad alzarli nella prima metà del 2027 perché l'inflazione non accenna a calare, un'altra spinta al rialzo. Ogni rialzo della Fed che gli investitori non avevano del tutto previsto dovrebbe far salire il tasso a 5 anni. Ci sbagliamo se entro la primavera la Fed farà capire di aver finito con i rialzi, per esempio dopo dati deboli sul lavoro o prezzi in rallentamento, e il tasso a 5 anni chiuderà aprile sotto la chiusura di oggi: una spinta al ribasso."
+    },
+    "ja": {
+     "statement": "私たちの予想では、米国の5年物国債利回り（米政府が5年間お金を借りるときの金利）は、2027年4月30日に2026年12月29日の終値より高くなります。",
+     "why": "4カ月ほどの期間で5年物利回りが上がったのは、過去100回のうちおよそ52回です。5年物利回りは、今後数年のFRBの動きについての投資家の見方を映します。FRBは2026年後半に2回利上げしており、利回りの押し上げ要因です。インフレが根強いため、アナリストはFRBが2027年前半も利上げを続けるとみており、これも上昇要因です。投資家が十分に予想していなかった利上げがあるたびに、5年物利回りは上がるはずです。一方、雇用統計の弱さや物価統計の落ち着きを受けて、FRBが春までに利上げの打ち止めを示し、4月末の利回りが今日の終値を下回れば、予想は外れです。これは利回りの低下要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de rente die de Amerikaanse overheid betaalt om voor 5 jaar te lenen op 30 april 2027 hoger ligt dan bij het slot van 29 december 2026.",
+     "why": "Over ongeveer 4 maanden is de Amerikaanse 5-jaarsrente in ruwweg 52 van de 100 gevallen gestegen. De 5-jaarsrente volgt wat beleggers verwachten dat de Fed (de Amerikaanse centrale bank) de komende jaren doet. De Fed verhoogde in het laatste deel van 2026 de rente 2 keer, wat de 5-jaarsrente omhoog duwt. Analisten verwachten dat de Fed tot de zomer van 2027 de rente blijft verhogen omdat de inflatie hardnekkig is, wat de rente omhoog duwt. Elke renteverhoging die beleggers niet volledig hadden verwacht, zou de 5-jaarsrente moeten optillen. We zitten fout als de Fed tegen het voorjaar laat weten dat ze klaar is met verhogen, bijvoorbeeld na zwakke banencijfers of koelere prijscijfers, en de 5-jaarsrente eind april onder het slot van vandaag uitkomt; dat duwt de rente omlaag."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що ставка, за якою уряд США позичає гроші на 5 років, 30 квітня 2027 року буде вищою, ніж на закритті 29 грудня 2026 року.",
+     "why": "За приблизно 4 місяці ця ставка зростала приблизно в 52 випадках зі 100. Ставка на 5 років відображає, чого інвестори чекають від ФРС у найближчі кілька років. У липні–грудні 2026 року ФРС підвищувала ставки 2 рази, що штовхає ставку на 5 років угору. Аналітики очікують, що ФРС і в січні–червні 2027 року підвищуватиме ставки, бо інфляція вперто не спадає, і це теж тягне її вгору. Кожне підвищення ставки ФРС, якого інвестори повністю не чекали, має піднімати ставку на 5 років. Ми помилимося, якщо до весни ФРС дасть зрозуміти, що підвищення закінчилися, наприклад після слабких звітів про ринок праці чи повільнішого зростання цін, і наприкінці квітня ставка на 5 років буде нижчою за сьогоднішнє закриття; це тиск униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，美国政府借5年期的钱要付的利息，在2027年四月30日会高于2026年十二月29日收盘时的水平。",
+     "why": "以大约4个月为期，美国5年期借款利率上涨的次数约为每100次中有52次。5年期利率反映的是投资者对美联储未来几年动作的预期。美联储在2026年下半年加息了2次，这推高5年期利率。分析人士认为通胀顽固，预计美联储在2027年上半年还会继续加息，这也推动利率上行。每一次出乎投资者意料的加息，都应会抬高5年期利率。如果美联储在春天前就表示不再加息，比如在就业数据疲弱或物价数据降温之后，5年期利率在四月底收在今天的收盘水平之下，我们就猜错了，这会压低利率。"
+    }
+   }
+  }
+ },
+ "VIX|up|2027-12-10|grounded": {
+  "ledger": {
+   "en_hash": "3a44a4ebcfbe508c67410044f73a4bd4b5bdd6a08cfccbd6908d49c12d6c631e",
+   "texts": {
+    "de": {
+     "statement": "Wir erwarten, dass das Angstbarometer der Börse (VIX) am 10. Dezember 2027 höher schließt als zu seinem Schlusskurs am 29. Dezember 2026, als es bei etwa 15 bis 16 Punkten lag.",
+     "why": "Über ein Jahr ist der VIX nur in 48 von 100 Fällen gestiegen. Heute startet der VIX niedrig, bei fast 15,4 Punkten, was für einen Anstieg spricht. Langfristig liegt er üblicherweise bei etwa 17 bis 19 Punkten, also über dem heutigen Stand, und auch das spricht für einen höheren VIX. Startet der VIX so niedrig, hat er mehr Luft nach oben als nach unten. Die US-Angriffe auf Kuba bringen zusätzliches Risiko, das Anleger verunsichern und den VIX steigen lassen könnte. Ebenso erhöhen Angriffe auf Schiffe in der Nähe des Iran das Risiko und können den VIX nach oben treiben. Der Zins für 10-jährige US-Staatsanleihen liegt über 5 Dollar je 100 Dollar, was zusätzliches Risiko bringt und den VIX steigen lassen kann. Die Fed dürfte die Zinsen 2027 weiter anheben, was Anleger ebenfalls verunsichern und den VIX nach oben treiben kann. Wir liegen falsch, wenn 2027 ruhig verläuft, die Inflation abklingt, die Konflikte enden und der VIX am 10. Dezember 2027 unter dem heutigen Schlusskurs schließt. Das würde den VIX drücken."
+    },
+    "en": {
+     "statement": "The stock market's fear gauge (VIX) will close higher on December 10, 2027 than at its close on December 29, 2026, when it was near 15 to 16 points.",
+     "why": "We expect the fear gauge to be higher a year from now. Over a year it has risen only 48 in 100 times. But it starts low today, near 15.4 points, while its usual level over the long run is around 17 to 19 points. When it starts this low, it has more room to rise than to fall. The news adds risks that could scare investors: US strikes on Cuba, attacks on shipping near Iran, a 10-year US borrowing rate above 5 dollars per 100 dollars, and the Fed (the US central bank) expected to keep raising rates in 2027. We are wrong if 2027 turns out calm, with inflation fading and the conflicts ending, and the gauge closes December 10, 2027 below today's close."
+    },
+    "es": {
+     "statement": "Creemos que el índice del miedo del mercado bursátil (VIX) cerrará el 10 de diciembre de 2027 más alto que en su cierre del 29 de diciembre de 2026, cuando estaba entre 15 y 16 puntos.",
+     "why": "En periodos de un año, el VIX solo ha subido 48 de cada 100 veces. Hoy parte de un nivel bajo, cerca de 15,4 puntos, lo que favorece una subida. Su nivel habitual a largo plazo ronda los 17 a 19 puntos, por encima del actual, otro empuje al alza. Cuando el VIX parte de tan abajo, tiene más margen para subir que para bajar, lo que también lo empuja hacia arriba. Los ataques de Estados Unidos contra Cuba añaden un riesgo que podría asustar a los inversores y empujar el VIX al alza. Los ataques a barcos cerca de Irán añaden otro riesgo que podría asustarlos, también al alza. El tipo de interés de la deuda de Estados Unidos a 10 años supera los 5 dólares por cada 100 dólares, otro riesgo que podría asustar a los inversores y elevar el VIX. Además, se espera que la Fed siga subiendo los tipos en 2027, lo que también podría asustarlos y empuja al alza. Nos equivocaremos si 2027 resulta tranquilo, con la inflación a la baja y los conflictos terminados, y el VIX cierra el 10 de diciembre de 2027 por debajo del cierre de hoy; eso lo empujaría a la baja."
+    },
+    "fr": {
+     "statement": "Selon notre pronostic, l'indice de la peur à Wall Street (VIX) terminera plus haut le 10 décembre 2027 qu'à sa clôture du 29 décembre 2026, où il était proche de 15 à 16 points.",
+     "why": "Sur un an, le VIX n'a monté que 48 fois sur 100. Il part aujourd'hui d'un niveau bas, près de 15,4 points, ce qui joue en faveur d'une hausse. Son niveau habituel sur longue période tourne autour de 17 à 19 points, au-dessus du niveau actuel, ce qui le pousse aussi vers le haut. Quand le VIX part d'aussi bas, il a plus de marge pour monter que pour baisser. Les frappes américaines sur Cuba ajoutent un risque qui pourrait effrayer les investisseurs et faire grimper l'indice. Les attaques contre des navires près de l'Iran ajoutent elles aussi un risque qui pourrait l'orienter à la hausse. Le taux d'emprunt américain à 10 ans dépasse 5 dollars pour 100 dollars, un risque de plus qui pourrait inquiéter les investisseurs et faire monter le VIX. La Fed devrait continuer de relever ses taux en 2027, ce qui ajoute encore un risque susceptible de pousser l'indice vers le haut. Nous aurons tort si 2027 se révèle calme, avec une inflation qui reflue et des conflits qui prennent fin, et que le VIX clôture le 10 décembre 2027 sous son niveau d'aujourd'hui, ce qui le ferait baisser."
+    },
+    "it": {
+     "statement": "Ci aspettiamo che il VIX, l'indice della paura della Borsa americana, chiuda il 10 dicembre 2027 più in alto rispetto alla chiusura del 29 dicembre 2026, quando era tra 15 e 16 punti.",
+     "why": "Su un anno, il VIX è salito solo 48 volte su 100. Oggi parte da un livello basso, vicino a 15,4 punti, e questo lo spinge verso l'alto. Il suo livello abituale nel lungo periodo è tra 17 e 19 punti, sopra quello di oggi: un'altra spinta al rialzo. Quando parte così in basso, il VIX ha più spazio per salire che per scendere, e anche questo lo spinge in su. Gli attacchi americani a Cuba e quelli alle navi vicino all'Iran aggiungono rischi che potrebbero spaventare gli investitori, spingendo il VIX verso l'alto. Lo stesso vale per il tasso a 10 anni del governo americano, sopra i 5 dollari ogni 100 dollari, e per i rialzi dei tassi che la Fed dovrebbe continuare a fare nel 2027. Ci sbagliamo se il 2027 sarà un anno tranquillo, con l'inflazione in calo e i conflitti finiti, e il VIX chiuderà il 10 dicembre 2027 sotto la chiusura di oggi: una spinta al ribasso."
+    },
+    "ja": {
+     "statement": "私たちの予想では、株式市場の恐怖指数（VIX）は、2027年12月10日の終値が、15〜16ポイント前後だった2026年12月29日の終値を上回ります。",
+     "why": "年単位で見ると、VIXが上がったのは100回のうち48回にとどまります。VIXは今日、15.4ポイント前後という低い水準から始まっており、上昇しやすい要因です。VIXの長期的な平常水準は17〜19ポイントほどと今日の水準より高く、これも上昇要因です。VIXがこれほど低い所から始まると、下がる余地より上がる余地のほうが大きくなり、上昇要因になります。米国のキューバ攻撃は投資家を不安にさせかねないリスクで、VIXを押し上げる材料です。イラン近海での船舶への攻撃も同じく投資家を不安にさせかねず、上昇要因です。米国の10年物国債利回りが年5%（100ドルにつき年5ドル）を超えていることも、投資家を怖がらせかねないリスクで、VIXを押し上げます。FRBが2027年も利上げを続けるとみられていることも同様のリスクで、上昇要因です。一方、2027年が平穏に推移し、インフレが収まり紛争も終わって、2027年12月10日の終値が今日の終値を下回れば、予想は外れです。これはVIXの下げ要因です。"
+    },
+    "nl": {
+     "statement": "Wij verwachten dat de angstmeter van de aandelenmarkt (de VIX) op 10 december 2027 hoger sluit dan bij het slot van 29 december 2026, toen die rond 15 tot 16 punten stond.",
+     "why": "Over een jaar is de VIX in slechts 48 van de 100 gevallen gestegen. De VIX begint vandaag laag, rond 15,4 punten, wat ruimte geeft om te stijgen. Op lange termijn ligt de VIX meestal rond 17 tot 19 punten, boven het huidige niveau, wat hem omhoog trekt. Als de VIX zo laag begint, heeft hij meer ruimte om te stijgen dan om te dalen, wat hem omhoog duwt. Amerikaanse aanvallen op Cuba brengen risico mee dat beleggers kan afschrikken, wat de VIX omhoog duwt. Aanvallen op de scheepvaart bij Iran voegen risico toe dat beleggers bang kan maken, en ook dat duwt de VIX omhoog. De Amerikaanse 10-jaarsrente ligt boven 5 dollar per 100 dollar, wat risico toevoegt dat beleggers kan afschrikken en de VIX omhoog duwt. Naar verwachting blijft de Fed (de Amerikaanse centrale bank) in 2027 de rente verhogen, wat ook risico toevoegt en de VIX omhoog duwt. We zitten fout als 2027 rustig verloopt, met wegebbende inflatie en conflicten die aflopen, en de VIX op 10 december 2027 onder het slot van vandaag sluit; dat duwt de VIX omlaag."
+    },
+    "uk": {
+     "statement": "Ми очікуємо, що «індекс страху» фондового ринку VIX 10 грудня 2027 року закриється вище, ніж на закритті 29 грудня 2026 року, коли він становив близько 15–16 пунктів.",
+     "why": "За рік VIX зростав лише в 48 випадках зі 100. Сьогодні індекс стартує з низького рівня, близько 15,4 пункту, і це працює на його зростання. Його звичайний довгостроковий рівень становить приблизно 17–19 пунктів, вище за нинішній, що теж тягне його вгору. Коли VIX починає з такого низького рівня, у нього більше простору для зростання, ніж для падіння. Удари США по Кубі додають ризику, який може налякати інвесторів, і штовхають індекс угору. Напади на судна біля Ірану так само додають ризику й підштовхують його вгору. Ставка, за якою уряд США позичає гроші на 10 років, перевищує 5 доларів на кожні 100 доларів, і це ще один ризик, що може налякати інвесторів і підняти індекс. Очікується, що у 2027 році ФРС і далі підвищуватиме ставки, а це теж ризик, який тягне VIX угору. Ми помилимося, якщо 2027 рік виявиться спокійним, інфляція згасне, конфлікти закінчаться і 10 грудня 2027 року VIX закриється нижче сьогоднішнього закриття; це тиск униз."
+    },
+    "zh-Hans": {
+     "statement": "我们猜测，股市恐慌指数（VIX）在2027年十二月10日的收盘值将高于2026年十二月29日的收盘值；当天收盘时约在15至16点。",
+     "why": "以一年为期，VIX上涨的次数只有每100次中的48次。VIX今天的起点很低，约为15.4点，这给它留出了上涨的空间。VIX的长期常见水平约为17至19点，高于今天，这也意味着它更可能往上走。VIX从这么低的位置出发，往上走的空间比往下走大，这推动它上涨。美国空袭古巴增添了可能吓到投资者的风险，这会推高VIX。伊朗附近的航运遇袭也增添了这类风险，同样推高VIX。美国10年期借款利率高于每100美元5美元，增加了让投资者担忧的风险，这也推高VIX。市场预计美联储2027年会继续加息，这同样增添风险，推高VIX。如果2027年风平浪静，通胀消退、冲突结束，VIX在2027年十二月10日收在今天的收盘值之下，我们就猜错了，这会压低VIX。"
+    }
+   }
+  }
+ }
+}
