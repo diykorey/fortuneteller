@@ -198,8 +198,8 @@ docs/predicts/our-guesses.csv docs/steps/oil-expert-step1.txt .`). The step was 
   built the same day holds the week to 2026-12-18. The 403 went with our name: the service refused
   the key too when the request's User-Agent was `fortuneteller`, twice, and answered it, twice,
   under Python's own (the same file), so the request now sends no name of ours; the key says who asks. Whether
-  `www.eia.gov` refuses for the same reason was not settled. To come: the first evening's saved
-  prompt with these figures in it.
+  `www.eia.gov` refuses for the same reason was not settled. The first evening's saved
+  prompt, 2026-12-28's, holds the same nine figures, and that draft's log names no EIA error.
 - **Prices' part:** 315 closes (21 for each of the three markets, on five evenings), each
   before its evening and each equal to the store's close for that day. The brief was behind on
   three evenings: 2026-12-04's lacked 2026-12-03's close, 2026-12-05's (a Saturday) lacked

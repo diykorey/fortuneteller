@@ -5484,7 +5484,7 @@ def _signed(value: float) -> str:
 def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, object]]:
     """Step 75's fold on the page: each group's latest forecast for next year by ERS's current
     method, with its two records, all food first, as a name and keyed parts (``line_words``). A
-    file that fails leaves the fold out."""
+    file that fails gives none, and the page keeps the lines it had (``kept_usda``)."""
     got: dict[str, bytes] = {}
 
     def once(path: str) -> bytes:
@@ -5530,6 +5530,16 @@ def usda_lines(fetch: Callable[[str], bytes] | None = None) -> list[dict[str, ob
             else ["usda.wide", {"held": new.held, "graded": new.graded}],
         ]
         lines.append({"group": group, "name": f"usda.group.{group}", "says": says})
+    return lines
+
+
+def kept_usda(page: Path) -> list[dict[str, object]]:
+    """The USDA lines of the page as last written, for an evening ERS does not answer; none
+    where there is no page or it holds none."""
+    html = page.read_text() if page.exists() else ""
+    data = re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S)
+    lines = json.loads(data.group(1)).get("usda", []) if data else []
+    assert isinstance(lines, list)
     return lines
 
 
@@ -6209,7 +6219,7 @@ def stated_forecasts(
             for line in lines
         ],
         "basket_tally": forecast_tally(kept),
-        "usda": usda_lines(),
+        "usda": usda_lines() or kept_usda(kept_path.parent / "index.html"),
         "sayings": _page_sayings(con),
         "days": write_days(ledger, kept_path.parent / "days"),
         "langs": sorted(q.stem for q in (kept_path.parent / "langs").glob("*.json")),

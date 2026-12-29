@@ -1,6 +1,7 @@
 """Step 75 (docs/steps/usda-food-forecasts.md): ERS's food forecasts graded a year ahead."""
 
 from datetime import date
+from pathlib import Path
 
 import pytest
 
@@ -191,7 +192,7 @@ def test_the_page_shows_next_years_latest_forecast_all_food_first() -> None:
     ]
 
 
-def test_a_failed_file_leaves_the_fold_out_and_names_it(
+def test_a_failed_file_gives_no_lines_and_names_it(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     # given the method file failing
@@ -209,3 +210,16 @@ def test_a_failed_file_leaves_the_fold_out_and_names_it(
     # then
     assert lines == []
     assert "USDA forecasts: method: ERS: TimeoutError" in capsys.readouterr().err
+
+
+def test_the_lines_of_the_last_page_are_kept(tmp_path: Path) -> None:
+    # given a page written with one line, one written with none, and no page
+    line = {"group": "Eggs", "name": "usda.group.Eggs", "says": [["usda.guess", {"mid": 1}]]}
+    (tmp_path / "with.html").write_text(cli.predicts_page({"usda": [line]}))
+    (tmp_path / "none.html").write_text(cli.predicts_page({"usda": []}))
+
+    # when
+    kept = [cli.kept_usda(tmp_path / f"{name}.html") for name in ("with", "none", "missing")]
+
+    # then
+    assert kept == [[line], [], []]
