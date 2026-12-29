@@ -7,6 +7,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-29 | Step 75: the page keeps the USDA's food forecasts when their site refuses a download | [why](steps/usda-food-forecasts.md#the-fold-kept-when-ers-refuses-2026-12-29) |
 | 2026-12-28 | Step 33's refresh of 2026-12-28: no Dow member reported in Christmas week, the seed unchanged | [#30](https://github.com/diykorey/fortuneteller/pull/30) |
 | 2026-12-28 | Step 76: the oil guesser's US stocks read from EIA's own service with a free key, equal to table 1 on all nine figures checked | [results](steps/oil-expert.md#results) |
 | 2026-12-28 | Step 103: a front-page card by the oil or the look-up guesser is in the page's language in its plain HTML too, and the audit sees it when it is not | [results](steps/found-online.md) |
