@@ -7,6 +7,9 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-30 | Step 49: the test at 30 graded guesses, read at 51: 30 came true, no better than a coin | [results](steps/our-guesses.md#results) |
+| 2026-12-30 | Step 48: the first two stated forecasts graded, both came true | [results](steps/stated-forecasts.md#results) |
+| 2026-12-30 | Step 101: over five evenings no kept guess links a paywalled page; one of five links opened by hand does not carry its guess's news | [results](steps/free-links.md#results) |
 | 2026-12-29 | Step 75: the page keeps the USDA's food forecasts when their site refuses a download | [why](steps/usda-food-forecasts.md#the-fold-kept-when-ers-refuses-2026-12-29) |
 | 2026-12-28 | Step 33's refresh of 2026-12-28: no Dow member reported in Christmas week, the seed unchanged | [#30](https://github.com/diykorey/fortuneteller/pull/30) |
 | 2026-12-28 | Step 76: the oil guesser's US stocks read from EIA's own service with a free key, equal to table 1 on all nine figures checked | [results](steps/oil-expert.md#results) |

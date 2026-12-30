@@ -1,0 +1,35 @@
+Step 49, the test at 30 graded guesses. Read 2026-12-30 on docs/predicts/our-guesses.csv.
+
+== python3 -I guesses_test.py docs/predicts/our-guesses.csv
+graded by end date: 2026-11-27 1, 2026-12-04 5, 2026-12-10 1, 2026-12-11 14, 2026-12-18 21, 2026-12-21 2, 2026-12-22 1, 2026-12-23 5, 2026-12-24 1
+ending by 2026-12-18: 25 right of 42, p 0.140, no better than a coin | always up 18, always down 24 | said up 9, down 33
+ending by 2026-12-21: 26 right of 44, p 0.146, no better than a coin | always up 19, always down 25 | said up 9, down 35
+ending by 2026-12-22: 26 right of 45, p 0.186, no better than a coin | always up 20, always down 25 | said up 9, down 36
+ending by 2026-12-23: 29 right of 50, p 0.161, no better than a coin | always up 24, always down 26 | said up 11, down 39
+ending by 2026-12-24: 30 right of 51, p 0.131, no better than a coin | always up 24, always down 27 | said up 11, down 40
+without the by-hand guess: 29 right of 50, p 0.161, no better than a coin | always up 23, always down 27 | said up 10, down 40
+markets: VIX 7, UNG 5, BTC 4, GC / XAU 4, DXY 3, ETH 3, UST10Y / ZN 3, COMP 2, SPY / ES 2, BRN 2, ITB 2, USDJPY 2, UGA 2, UST5Y / ZF 1, USDCAD 1, NKY 1, EURUSD 1, GBPUSD 1, XLE 1, SHCOMP 1, UKX 1, DAX 1, ITA 1
+
+== guesses_test.py
+import collections, csv, sys
+from math import comb
+
+rows = [r for r in csv.DictReader(open(sys.argv[1])) if r["grade"]]
+rows.sort(key=lambda r: (r["last"], r["stated"]))
+
+def line(name, some):
+    n, right = len(some), sum(r["grade"] == "came true" for r in some)
+    p = sum(comb(n, i) for i in range(right, n + 1)) / 2**n
+    up = sum((r["direction"] == "up") == (r["grade"] == "came true") for r in some)
+    said = sum(r["direction"] == "up" for r in some)
+    print(f"{name}: {right} right of {n}, p {p:.3f}, {'better than a coin' if p < 0.01 else 'no better than a coin'}"
+          f" | always up {up}, always down {n - up} | said up {said}, down {n - said}")
+
+ends = collections.Counter(r["last"] for r in rows)
+print("graded by end date:", ", ".join(f"{d} {n}" for d, n in sorted(ends.items())))
+for day in sorted(ends):
+    some = [r for r in rows if r["last"] <= day]
+    if len(some) >= 30:
+        line(f"ending by {day}", some)
+line("without the by-hand guess", [r for r in rows if r["prompt"] != "by-hand"])
+print("markets:", ", ".join(f"{m} {n}" for m, n in collections.Counter(r["market"] for r in rows).most_common()))

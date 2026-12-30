@@ -170,3 +170,18 @@ holds, and none can be stated until one does. The expectation also named the job
 **Step 3, the page, 2026-11-21.** The same run kept three forecasts in `forecasts.csv`: the S&P
 500 and the Nasdaq higher on 2026-12-21 than on 2026-11-20 (a month), and US home prices higher in
 August 2027 than in August 2026 (a year).
+
+**Step 4, published 2026-11-22; the first grades, 2026-12-21.** The page with its three stated
+forecasts was committed on 2026-11-22 (`d5d460f`). The rows of `docs/predicts/forecasts.csv` on
+2026-12-30, with FRED's closes (`SP500`, `NASDAQCOM`) read that day as a check from outside the store:
+
+| Stated | Market | Span | Says | Last day | Close before | Close on the last day | Grade |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-21 | S&P 500 | month | up | 2026-12-21 | 6,910.39 | 7,349.16 | came true |
+| 2026-11-21 | Nasdaq Composite | month | up | 2026-12-21 | 22,617.73 | 25,017.28 | came true |
+| 2026-11-21 | US home prices | year | up | August 2027 | | | open |
+| 2026-12-22 | S&P 500 | month | up | 2027-01-20 | | | open |
+
+Both grades agree with FRED's closes. Two are too few to say anything about the rule, and they are
+closer to one than two: the two markets move together. **In plain words:** the first two tested
+forecasts came true. The page goes on stating and grading them each evening.

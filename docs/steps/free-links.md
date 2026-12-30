@@ -118,7 +118,34 @@ answered with, whether kept or dropped for any reason. `news-2`'s first five eve
 
 ## Results
 
-Step 2, the first five evenings, and Bars 1 to 5 are not measured yet.
+**Step 2, 2026-12-30: done; Bars 1 to 4 met, Bar 5 missed.** Read over `news-3`'s first five
+evenings, 2026-12-14 to 12-17 and 12-19. No draft ran on 12-18, so 12-19 takes its place, as the
+rule says. The counts, the five links and the script are in
+[`free-links-step2.txt`](free-links-step2.txt).
+
+| Bar | Asked | Found | Verdict |
+| --- | --- | --- | --- |
+| 1, no Bloomberg link kept | 0 | 0 of 192 | met |
+| 2, dropped as paywalled | under a tenth of those offered | 0 of 192 | met |
+| 3, guesses not lost | at least 40 kept | 192 | met |
+| 4, no other paywall | 0 on six sites | 0 | met |
+| 5, five links opened by hand | all five | four | missed |
+
+- **Bar 5's failure is not a paywall.** All five pages show their whole text with no sign-in. The
+  fourth, `tradingeconomics.com/commodity/coffee`, is a price page rewritten each day. On
+  2026-12-30 its entries for 2026-12-17 put coffee above 2.80 dollars a pound, the highest since
+  November. The guess of 2026-12-16 says around 2.70, close to its lowest since June. So the link
+  does not carry the guess's news, and the guess may have rested on an old figure. Three
+  guesses in the ledger have this link, two of them the grounded guesser's.
+- **A smaller difference, not a failure:** the oil page says "unknown projectiles" hit the
+  tankers; the guess says Iran attacked them.
+- **The counts agree:** on each evening the ledger's rows equal the log's "kept", 12-19's three
+  runs added up.
+- **The expected outcome:** right on Bars 1 to 4, though far more were offered than the 50 to 60
+  expected (192). Wrong on Bar 5.
+- **What it means in plain words:** the guesser no longer links pages a reader must pay for. One
+  of five links checked led to a page that changes daily and no longer backs the guess.
+  Refusing such pages would be a step of its own, the owner's choice.
 
 **Step 1, 2026-12-13: done; the rule is built.** The tests are in
 [`free-links-step1.txt`](free-links-step1.txt): 28 passed. The command at its top runs the three
