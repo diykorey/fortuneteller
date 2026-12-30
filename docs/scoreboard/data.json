@@ -1,5 +1,5 @@
 {
- "written": "2026-12-29",
+ "written": "2026-12-30",
  "data_until": "2026-12-29",
  "markets": [
   "SPY / ES",
@@ -27260,10 +27260,10 @@
    "event": "claims",
    "label": "CLM",
    "measure": "initial_claims",
-   "consensus": 189.0,
+   "consensus": 188.0,
    "consensus_from": "Nasdaq",
-   "below": 184.0,
-   "above": 194.0,
+   "below": 183.0,
+   "above": 193.0,
    "step": "5k",
    "shared": [],
    "links": {
@@ -27320,14 +27320,6 @@
  ],
  "watch": [
   {
-   "day": "2026-12-30",
-   "time": "20:30",
-   "event": "cnpmi",
-   "label": "NPM",
-   "title": "NBS Manufacturing PMI",
-   "lesser": true
-  },
-  {
    "day": "2027-01-05",
    "time": "02:30",
    "event": "chcpi",
@@ -27358,6 +27350,14 @@
    "label": "JOLTS",
    "title": "JOLTs Job Openings",
    "lesser": true
+  },
+  {
+   "day": "2027-01-06",
+   "time": "05:00",
+   "event": "hicp",
+   "label": "HICP",
+   "title": "Core Inflation Rate YoY Flash",
+   "lesser": false
   }
  ],
  "market_names": {
