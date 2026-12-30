@@ -626,5 +626,6 @@
   "basket.rose.price": "过去{years, plural, other {#}}年中，有{up, plural, other {#}}年价格上涨。",
   "basket.rose.prices": "过去{years, plural, other {#}}年中，这类商品的价格有{up, plural, other {#}}年上涨。",
   "basket.rose.index": "过去{years, plural, other {#}}年中，该指数有{up, plural, other {#}}年上涨。",
-  "theme.dark": "深色模式"
+  "theme.dark": "深色模式",
+  "top.score": "我们根据新闻做的猜测已核对{checked}次，猜中{right}次；抛硬币约中{coin}次。{luck, select, yes {可能只是运气。} other {}}"
 }

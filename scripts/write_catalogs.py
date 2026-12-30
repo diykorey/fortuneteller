@@ -183,6 +183,11 @@ FILLS = [
         {"day": "2026-11-30", "right": 1, "decided": 2, "so_far": 4, "total": 7},
         {"numbers": [1, 2, 4, 7], "dates": ["2026-11-30"], "way": "none", "span": "none"},
     ),
+    (
+        "top.score",
+        {"right": 23, "checked": 38, "coin": 19, "luck": "yes"},
+        {"numbers": [19, 23, 38], "dates": [], "way": "none", "span": "*"},
+    ),
     ("chart.voided", {"n": 1}, {"numbers": [1], "dates": [], "way": "none", "span": "none"}),
     ("chart.voided", {"n": 3}, {"numbers": [3], "dates": [], "way": "none", "span": "none"}),
     (

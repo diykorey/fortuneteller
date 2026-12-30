@@ -9,6 +9,7 @@
   "how.usual": "<b>The usual way:</b> the way a market has gone most of the time over a stretch this long, in its whole history. Markets like stocks and homes rise more often than they fall, so this is what they normally do, whatever the news: not a forecast from news.",
   "how.guess": "<b>💭 Our guess:</b> a hunch from today's news, with no record behind it yet.",
   "how.scored": "Each says which way, not by how much. Every one is kept and checked when its time is up, and the two kinds are scored apart. For fun, not financial advice.",
+  "top.score": "{right} of our {checked} checked news guesses came true. A coin toss would get about {coin}.{luck, select, yes { It may just be luck.} other {}}",
   "aria.region": "Region",
   "aria.view": "View",
   "aria.language": "Language",

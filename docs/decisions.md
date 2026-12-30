@@ -11,6 +11,15 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-31: The score at the top and two menus, by the owner
+
+- **What:** the predictions page says on its first screen how many checked news guesses came true,
+  beside what a coin would get, and folds the language and region rows into two menus.
+- **Why:** a fresh reader met two rows of buttons before the first forecast and no word of how the
+  guesses had done.
+- **Not chosen:** everyday topics first, and one guess always due within a week.
+- **Where:** [step 105](steps/page-top.md).
+
 ## 2026-12-26: The laptop is not needed for the weekday evening's grades and page
 
 - **What:** the runner grades the calls, logs the triggers and writes the page on weekday evenings, and the laptop need

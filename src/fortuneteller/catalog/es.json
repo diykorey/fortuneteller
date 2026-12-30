@@ -630,5 +630,6 @@
   "basket.rose.price": "Su precio subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
   "basket.rose.prices": "Sus precios subieron en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
   "basket.rose.index": "El índice subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
-  "theme.dark": "Modo oscuro"
+  "theme.dark": "Modo oscuro",
+  "top.score": "Acertamos {right} de {checked} previsiones por noticias ya comprobadas. Al azar, unas {coin}.{luck, select, yes { Puede ser suerte.} other {}}"
 }

@@ -629,5 +629,6 @@
   "basket.rose.price": "Der Preis stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
   "basket.rose.prices": "Die Preise stiegen in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
   "basket.rose.index": "Der Index stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
-  "theme.dark": "Dunkles Design"
+  "theme.dark": "Dunkles Design",
+  "top.score": "Unsere News-Tipps: {right} von {checked} geprüften richtig, Münzwurf: etwa {coin}.{luck, select, yes { Vielleicht nur Glück.} other {}}"
 }

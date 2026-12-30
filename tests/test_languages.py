@@ -18,6 +18,8 @@ CATALOG = Path(cli.__file__).parent / "catalog"
 # kind keys, time zones, link and CSS words. The basket prefixes and the kind's name are data the
 # Python still writes in English (row 2).
 NOT_SHOWN = {
+    ".menu summary",  # step 105: a selector, and a key's name
+    "Escape",
     "came true",
     "did not",
     "changed to",
