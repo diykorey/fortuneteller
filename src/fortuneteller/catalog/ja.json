@@ -626,5 +626,5 @@
   "basket.rose.prices": "これらの価格が上がったのは、過去{years, plural, other {#}}年のうち{up, plural, other {#}}年です。",
   "basket.rose.index": "過去{years, plural, other {#}}年のうち、指数が上がったのは{up, plural, other {#}}年でした。",
   "theme.dark": "ダークモード",
-  "top.score": "ニュース予想：判定済み{checked}件中{right}件的中（コイン投げなら約{coin}件）。{luck, select, yes {偶然かもしれません。} other {}}"
+  "top.score": "ニュースからの当サイト予想、判定済{checked}件中{right}件的中。コイン投げなら約{coin}件。{luck, select, yes {偶然かも。} other {}}"
 }

@@ -39,7 +39,9 @@ page than it does today, in all nine languages.
 Written 2026-12-31, after today's page was measured. *Amended the same day,* after the fresh
 review and a first draft of the page (whose first card stood 2 px lower than today, then 32 px
 higher once the phone's empty margins were trimmed), before the words were written in other
-languages: the luck sentence, part 2 in rule 5, the answers in rule 6, the tests named in 1 and 3.
+languages: the luck sentence, part 2 in rule 5, the answers in rule 6, the tests named in 1 and 3. The spec
+was committed with the results, so git does not show the order. *Amended 2026-12-31, after part 2's
+first run:* its form's *span* (days, months, cases) is left open for this line, which has none.
 "Phone" is a 390 by 844 px frame, All regions, Today.
 
 1. **The score equals Stats:** in a browser, the line's two counts equal the news kind's *came
@@ -81,24 +83,24 @@ two rows give up.
 
 ## Results
 
-**Step 1, 2026-12-31: built.** All six rules met. Numbers from
-`uv run python scripts/page_top.py` on the page of 2026-12-30 and on the same data in the new
-template, kept in [`page-top.txt`](page-top.txt).
+**Step 1, 2026-12-31: built.** All six rules met; the expected gain was wrong. The commands and
+what they printed, the words' checks and the reader's answers are in [`page-top.txt`](page-top.txt).
 
 1. **Met.** On the real page the line says 23 of 38; Stats' news tiles say 23 came true and 15 did
-   not. The tests pass (`uv run pytest tests/test_predicts.py`). The one with 2,000 guesses caught
-   a fault: past about a thousand checked the chance came out as 0 and the luck sentence went.
-2. **Met.** The first card starts higher in every language, in px: en 506 to 440, de 562 to 520,
+   not, and the line is the same with Japan chosen (`scripts/page_top.py`). The tests pass
+   (`uv run pytest tests/test_predicts.py`). The one with 2,000 guesses caught a fault: over a
+   large count the chance came out as 0 and the luck sentence went.
+2. **Met.** The first card starts higher in every language, in px: en 506 to 440, de 562 to 496,
    fr 534 to 468, it 559 to 493, es 587 to 520, nl 596 to 555, uk 559 to 517, ja 538 to 472,
-   zh-Hans 475 to 409: by 41 to 67, against 10 to 60 expected. The two menus alone only paid for
-   the line; the gain is the phone's empty margins trimmed and the line set in 16 px.
-3. **Met,** in the browser test.
+   zh-Hans 475 to 409. **By 41 to 67, where 10 to 60 was expected:** seven of nine gain more.
+3. **Met,** in the browser test of the menus and the score; that the cards follow the region is
+   an older test's (`test_a_region_change_starts_again_from_its_newest_day`).
 4. **Met:** none of the 22 views is wider than its frame, menus shut or open, and every open list
    lies inside it.
-5. **Met in the second round for six languages, in the third for Italian and Spanish.** The first
-   round failed part 3 in six: they added that the difference is small, which the instructions
-   had hinted at, and most lines were so long that the card fell lower than before. Italian then dropped *our*; Spanish dropped *news*, which part 3 passed
-   and a reading by eye caught. Part 2 first flagged five languages only for calling the counts
-   *cases*; the form's *span*, which says nothing about this line, was then left open.
+5. **Met, after up to three rounds.** The first failed part 3 in six languages: they added that
+   the difference is small, which the instructions had hinted at. The second was shorter; Italian
+   dropped *our*, which part 3 caught, and Spanish dropped *news*, which it passed. German,
+   Ukrainian, Japanese and Chinese dropped *our* too and part 3 passed them; the results review
+   found it. All six were written again and pass.
 6. **Met,** four of four. The reader also asked where the underlined line leads, and found
    "a guess with no record yet" on a card at odds with the line above it. Neither is changed here.

@@ -630,5 +630,5 @@
   "basket.rose.prices": "За {years, plural, one {# минулий рік} few {# минулі роки} many {# минулих років} other {# року}} ціни зростали {up, plural, one {# раз} few {# рази} many {# разів} other {# раза}}.",
   "basket.rose.index": "За {years, plural, one {# минулий рік} few {# минулі роки} many {# минулих років} other {# року}} індекс зростав {up, plural, one {# раз} few {# рази} many {# разів} other {# раза}}.",
   "theme.dark": "Темна тема",
-  "top.score": "Прогнози з новин: збулося {right} з {checked} перевірених, у монетки — близько {coin}.{luck, select, yes { Може, це везіння.} other {}}"
+  "top.score": "Наші прогнози за новинами: збулося {right} з {checked} перевірених. Монетка — близько {coin}.{luck, select, yes { Може, це везіння.} other {}}"
 }

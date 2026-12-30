@@ -42,6 +42,12 @@ async function look(lang, width, theme) {
   }
   const score = d.getElementById('score');
   got.score = score ? score.textContent : '';
+  got.japan = null;
+  if (score) {
+    d.querySelector('[data-region=japan]').click();
+    got.japan = d.getElementById('region-now').textContent !== '' && score.textContent === got.score;
+    d.querySelector('[data-region=all]').click();
+  }
   got.news = [...d.querySelector('#kinds .kindcard').querySelectorAll('.counts b')].map((b) => b.textContent);
   f.remove();
   return got;
@@ -101,7 +107,8 @@ def main() -> None:
     for g in json.loads(html.unescape(found[1])):
         print(
             f"{g['lang']:<8}{g['width']:<5} {g['theme']:<6}card {g['card']:<4} over {g['over']} "
-            f"lists inside {g['lists']} news {g['news']} {g['score']}"
+            f"lists inside {g['lists']} news {g['news']} "
+            f"same under Japan {g['japan']} {g['score']}"
         )
 
 

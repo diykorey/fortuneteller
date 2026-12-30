@@ -22,26 +22,63 @@ en      720   dark  card 592  over [0] lists inside [] news ['593', '555', '23',
 en      1280  light card 490  over [0] lists inside [] news ['593', '555', '23', '15'] 
 en      1280  dark  card 490  over [0] lists inside [] news ['593', '555', '23', '15'] 
 
-$ uv run python scripts/page_top.py OUT    # the same data in the new template
-en      390   light card 440  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
-en      390   dark  card 440  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
-de      390   light card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 von 38 bisher geprüften News-Tipps stimmten. Per Münzwurf etwa 19. Das kann Glück sein.
-de      390   dark  card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 von 38 bisher geprüften News-Tipps stimmten. Per Münzwurf etwa 19. Das kann Glück sein.
-fr      390   light card 468  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Nos 38 prévisions d'actu vérifiées : 23 justes. Au hasard : env. 19. Peut-être la chance.
-fr      390   dark  card 468  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Nos 38 prévisions d'actu vérifiées : 23 justes. Au hasard : env. 19. Peut-être la chance.
-it      390   light card 493  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Le nostre stime dalle notizie: 23 giuste su 38 verificate. A caso, circa 19. Forse è fortuna.
-it      390   dark  card 493  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Le nostre stime dalle notizie: 23 giuste su 38 verificate. A caso, circa 19. Forse è fortuna.
-es      390   light card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Acertamos 23 de 38 previsiones por noticias ya comprobadas. Al azar, unas 19. Puede ser suerte.
-es      390   dark  card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Acertamos 23 de 38 previsiones por noticias ya comprobadas. Al azar, unas 19. Puede ser suerte.
-nl      390   light card 555  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Uitgekomen: 23 van onze 38 nagekeken nieuwsgokken. Kop of munt: zo'n 19. Dat kan geluk zijn.
-nl      390   dark  card 555  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Uitgekomen: 23 van onze 38 nagekeken nieuwsgokken. Kop of munt: zo'n 19. Dat kan geluk zijn.
-uk      390   light card 517  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Прогнози з новин: збулося 23 з 38 перевірених, у монетки — близько 19. Може, це везіння.
-uk      390   dark  card 517  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Прогнози з новин: збулося 23 з 38 перевірених, у монетки — близько 19. Може, це везіння.
-ja      390   light card 472  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] ニュース予想：判定済み38件中23件的中（コイン投げなら約19件）。偶然かもしれません。
-ja      390   dark  card 472  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] ニュース予想：判定済み38件中23件的中（コイン投げなら約19件）。偶然かもしれません。
-zh-Hans 390   light card 409  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 已验证的38条新闻预测中，23条猜中；抛硬币约能中19条。这也可能只是运气。
-zh-Hans 390   dark  card 409  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 已验证的38条新闻预测中，23条猜中；抛硬币约能中19条。这也可能只是运气。
-en      720   light card 486  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
-en      720   dark  card 486  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
-en      1280  light card 435  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
-en      1280  dark  card 435  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+$ uv run python scripts/page_top.py OUT
+# OUT: a copy of docs/, its predicts pages written again by write_predicts(OUT/predicts,
+# predicts_page(data)), data being the JSON in docs/predicts/index.html
+en      390   light card 440  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      390   dark  card 440  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+de      390   light card 496  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Unsere News-Tipps: 23 von 38 geprüften richtig, Münzwurf: etwa 19. Vielleicht nur Glück.
+de      390   dark  card 496  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Unsere News-Tipps: 23 von 38 geprüften richtig, Münzwurf: etwa 19. Vielleicht nur Glück.
+fr      390   light card 468  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Nos 38 prévisions d'actu vérifiées : 23 justes. Au hasard : env. 19. Peut-être la chance.
+fr      390   dark  card 468  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Nos 38 prévisions d'actu vérifiées : 23 justes. Au hasard : env. 19. Peut-être la chance.
+it      390   light card 493  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Le nostre stime dalle notizie: 23 giuste su 38 verificate. A caso, circa 19. Forse è fortuna.
+it      390   dark  card 493  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Le nostre stime dalle notizie: 23 giuste su 38 verificate. A caso, circa 19. Forse è fortuna.
+es      390   light card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Acertamos 23 de 38 previsiones por noticias ya comprobadas. Al azar, unas 19. Puede ser suerte.
+es      390   dark  card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Acertamos 23 de 38 previsiones por noticias ya comprobadas. Al azar, unas 19. Puede ser suerte.
+nl      390   light card 555  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Uitgekomen: 23 van onze 38 nagekeken nieuwsgokken. Kop of munt: zo'n 19. Dat kan geluk zijn.
+nl      390   dark  card 555  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Uitgekomen: 23 van onze 38 nagekeken nieuwsgokken. Kop of munt: zo'n 19. Dat kan geluk zijn.
+uk      390   light card 517  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Наші прогнози за новинами: збулося 23 з 38 перевірених. Монетка — близько 19. Може, це везіння.
+uk      390   dark  card 517  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True Наші прогнози за новинами: збулося 23 з 38 перевірених. Монетка — близько 19. Може, це везіння.
+ja      390   light card 472  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True ニュースからの当サイト予想、判定済38件中23件的中。コイン投げなら約19件。偶然かも。
+ja      390   dark  card 472  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True ニュースからの当サイト予想、判定済38件中23件的中。コイン投げなら約19件。偶然かも。
+zh-Hans 390   light card 409  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 我们根据新闻做的猜测已核对38次，猜中23次；抛硬币约中19次。可能只是运气。
+zh-Hans 390   dark  card 409  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 我们根据新闻做的猜测已核对38次，猜中23次；抛硬币约中19次。可能只是运气。
+en      720   light card 486  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      720   dark  card 486  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      1280  light card 435  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      1280  dark  card 435  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] same under Japan True 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+
+$ uv run python scripts/write_catalogs.py filled OUT LANG; ... check OUT LANG   # keys.json: top.score
+English: {right} of our {checked} checked news guesses came true. A coin toss would get about {coin}.{luck, select, yes { It may just be luck.} other {}}
+fr: part 1 []; part 2 numbers [38, 23, 19]; part 3 same True
+  Nos 38 prévisions d'actu vérifiées : 23 justes. Au hasard : env. 19. Peut-être la chance.
+  read back: Of our {checked} news-based forecasts that have been checked, {right} were right; pure guessing would get about {coin} right.{luck, select, yes { That could just be luck.} other {}}
+de: part 1 []; part 2 numbers [23, 38, 19]; part 3 same True
+  Unsere News-Tipps: 23 von 38 geprüften richtig, Münzwurf: etwa 19. Vielleicht nur Glück.
+  read back: Our guesses from the news: {right} of the {checked} already checked were right, while tossing a coin would get about {coin} right.{luck, select, yes { This might just be luck.} other {}}
+it: part 1 []; part 2 numbers [23, 38, 19]; part 3 same True
+  Le nostre stime dalle notizie: 23 giuste su 38 verificate. A caso, circa 19. Forse è fortuna.
+  read back: Our guesses based on the news: {right} were right out of {checked} that have been checked. Guessing at random would get about {coin} right.{luck, select, yes { This might just be luck.} other {}}
+es: part 1 []; part 2 numbers [23, 38, 19]; part 3 same True
+  Acertamos 23 de 38 previsiones por noticias ya comprobadas. Al azar, unas 19. Puede ser suerte.
+  read back: We got {right} of {checked} news-based forecasts right, out of those already checked. Guessing at random would get about {coin} right.{luck, select, yes { This could just be luck.} other {}}
+nl: part 1 []; part 2 numbers [23, 38, 19]; part 3 same True
+  Uitgekomen: 23 van onze 38 nagekeken nieuwsgokken. Kop of munt: zo'n 19. Dat kan geluk zijn.
+  read back: Came true: {right} of our {checked} checked news-based guesses. Flipping a coin would get about {coin}.{luck, select, yes { That could just be luck.} other {}}
+zh-Hans: part 1 []; part 2 numbers [38, 23, 19]; part 3 same True
+  我们根据新闻做的猜测已核对38次，猜中23次；抛硬币约中19次。可能只是运气。
+  read back: Our guesses based on the news have been checked {checked} times and were right {right} times; flipping a coin would have been right about {coin} times. {luck, select, yes {This may just be luck.} other {}}
+ja: part 1 []; part 2 numbers [38, 23, 19]; part 3 same True
+  ニュースからの当サイト予想、判定済38件中23件的中。コイン投げなら約19件。偶然かも。
+  read back: Of our own forecasts made from the news, {right} out of {checked} that have been checked came true; flipping a coin would get about {coin} right. {luck, select, yes {That could just be luck.} other {}}
+uk: part 1 []; part 2 numbers [23, 38, 19]; part 3 same True
+  Наші прогнози за новинами: збулося 23 з 38 перевірених. Монетка — близько 19. Може, це везіння.
+  read back: Our news-based forecasts: {right} of the {checked} that have been checked came true, while flipping a coin would get about {coin} right.{luck, select, yes { This may just be luck.} other {}}
+
+First round, part 3, six languages: 'B adds the claim that the difference is small' (fr, de, it, es, uk; ja the same and 'pick up or down').
+
+The fresh reader, shown the English phone screen alone, in short:
+1. How many checked guesses came true: '23 of 38'.
+2. Does it show the site beats chance: 'No ... ahead of the coin, but not by enough to show skill'.
+3. The language: the 'English' dropdown at the top left.
+4. One region: the 'Region: All' dropdown next to it.
