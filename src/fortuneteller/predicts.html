@@ -116,12 +116,15 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); display: grid; 
   .market { font-size: 20px; }
 }
 main { max-width: 960px; }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 10px; margin: 0 -16px; }
-.chips::after { content: ''; flex: none; width: 8px; }
-.chips[hidden] { display: none; }
-@media (max-width: 699px) { .chips { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); } }
+.score { margin: 6px 0 4px; font-size: 16px; }
+.menus { position: relative; z-index: 2; display: flex; gap: 8px; margin: 0 0 14px; }
+.menu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 4px; background: var(--card); color: var(--ink); font-size: 15px; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ''; margin: -4px 0 0 10px; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.menu .chips { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 699px) { main { padding-top: 12px; } .menus { margin-bottom: 10px; } details.how { margin-bottom: 4px; } }
 .chips button, .chips a { flex: none; display: inline-flex; align-items: center; text-decoration: none; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; min-height: 44px; }
-@media (min-width: 700px) { .chips { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 4px 0 10px; } .chips::after { display: none; } }
 .chips button[aria-pressed="true"], .chips a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--line); margin: 0 0 16px; }
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 12px 4px; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--muted); cursor: pointer; min-height: 48px; }
@@ -272,18 +275,21 @@ ol#predictions, ol.cards { gap: 28px; }
 </head>
 <body>
 <main>
-  <nav class="chips" id="langs" data-t-aria="aria.language"></nav>
+  <div class="menus">
+    <details class="menu"><summary id="lang-now"></summary><nav class="chips" id="langs" data-t-aria="aria.language"></nav></details>
+    <details class="menu"><summary id="region-now"></summary><nav class="chips" id="regions" data-t-aria="aria.region"></nav></details>
+  </div>
   <div class="masthead"><a class="home" id="home" href="./">__LOGO__
   <h1 data-t-html="head.h1"></h1></a>
   <button type="button" class="theme" id="theme" data-t-aria="theme.dark"></button></div>
   <p class="sub" data-t="head.sub"></p>
+  <p class="score" id="score" hidden><a class="more-link" href="#" data-go="stats"></a></p>
   <details class="how">
     <summary data-t="how.summary"></summary>
     <p data-t-html="how.usual"></p>
     <p data-t-html="how.guess"></p>
     <p data-t="how.scored"></p>
   </details>
-  <nav class="chips" id="regions" data-t-aria="aria.region"></nav>
   <div class="tabs" role="tablist" data-t-aria="aria.view">
     <button role="tab" id="tab-today" data-tab="today" data-t="tab.today"></button>
     <button role="tab" id="tab-history" data-tab="history" data-t="tab.history"></button>
@@ -624,6 +630,20 @@ function kindCounts(rows, region, regions, basket) {
   const expected = rated ? Math.round(checked.reduce((s, r) => s + Number(r[2]), 0) * 10) / 10 : null;
   return { all: mine.length, open: mine.length - right - wrong, right, wrong, checked: checked.length, expected, tooFew: checked.length < 30 };
 }
+// Step 105 (docs/steps/page-top.md): the top line's score, the news guesses' alone, every region
+// counted; the coin's half rounded, halves up; luck while a coin does as well one time in 100 or
+// more. None while nothing is checked.
+function topScore(kinds) {
+  const news = (kinds || []).find((k) => k.kind === 'news');
+  const c = kindCounts(news ? news.rows : [], 'all', {}, false);
+  if (!c.checked) return null;
+  let p = 0, log = -c.checked * Math.LN2;  // in logs: 0.5 to a large count is 0 in a double
+  for (let k = 0; k <= c.checked; k++) {
+    if (k >= c.right) p += Math.exp(log);
+    log += Math.log((c.checked - k) / (k + 1));
+  }
+  return { checked: c.checked, right: c.right, coin: Math.round(c.checked / 2), luck: p < 0.01 ? 'no' : 'yes' };
+}
 // Step 92: German pump prices today are shown while their latest read is at most four days old.
 const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
 // logic:end
@@ -715,6 +735,19 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
     if (code === LANG) a.setAttribute('aria-current', 'true');
     return a;
   }));
+  const langNow = document.getElementById('lang-now');
+  langNow.textContent = say('lang.name');
+  langNow.setAttribute('aria-label', say('aria.language') + say('lines.colon') + say('lang.name'));
+  const score = topScore(data.kinds);
+  document.getElementById('score').hidden = !score;
+  if (score) document.querySelector('#score a').textContent = say('top.score', score);
+  // Step 105: one menu open at a time; a choice, Escape or a click elsewhere closes it.
+  const shutMenus = (but) => document.querySelectorAll('.menu[open]').forEach((m) => { if (m !== but) m.open = false; });
+  document.addEventListener('click', (e) => shutMenus(e.target.closest('.menu summary') && e.target.closest('.menu')));
+  document.addEventListener('keydown', (e) => {
+    const open = e.key === 'Escape' && document.querySelector('.menu[open]');
+    if (open) { open.open = false; open.querySelector('summary').focus(); }
+  });
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   const thisYear = today.slice(0, 4);
   const at = (iso) => new Date(iso + 'T12:00:00Z');
@@ -904,10 +937,7 @@ const build = (p, tag) => {
       b.setAttribute('aria-pressed', String(key === state.region));
       return b;
     }));
-    const chips = document.getElementById('regions');
-    const pressed = chips.querySelector('[aria-pressed="true"]');
-    const from = pressed.getBoundingClientRect().left - chips.getBoundingClientRect().left + chips.scrollLeft;
-    if (from + pressed.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollLeft = from - 16;
+    document.getElementById('region-now').textContent = say('aria.region') + say('lines.colon') + say('region.' + state.region);
     TABS.forEach((t) => {
       document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === state.tab));
       document.getElementById(t).hidden = t !== state.tab;
@@ -1053,7 +1083,7 @@ const build = (p, tag) => {
       drawToday(front, say('region.' + state.region));
       return;
     }
-    if (r) { state.region = r.dataset.region; state.shown = 1; }
+    if (r) { state.region = r.dataset.region; state.shown = 1; document.getElementById('region-now').focus(); }
     else if (t) state.tab = t.dataset.tab;
     else if (g) { e.preventDefault(); state.tab = g.dataset.go; window.scrollTo(0, 0); }
     else return;

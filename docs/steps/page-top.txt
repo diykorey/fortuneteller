@@ -1,0 +1,47 @@
+$ uv run python scripts/page_top.py docs   # the page of 2026-12-30, before
+en      390   light card 506  over [0] lists inside [] news ['593', '555', '23', '15'] 
+en      390   dark  card 506  over [0] lists inside [] news ['593', '555', '23', '15'] 
+de      390   light card 562  over [0] lists inside [] news ['593', '555', '23', '15'] 
+de      390   dark  card 562  over [0] lists inside [] news ['593', '555', '23', '15'] 
+fr      390   light card 534  over [0] lists inside [] news ['593', '555', '23', '15'] 
+fr      390   dark  card 534  over [0] lists inside [] news ['593', '555', '23', '15'] 
+it      390   light card 559  over [0] lists inside [] news ['593', '555', '23', '15'] 
+it      390   dark  card 559  over [0] lists inside [] news ['593', '555', '23', '15'] 
+es      390   light card 587  over [0] lists inside [] news ['593', '555', '23', '15'] 
+es      390   dark  card 587  over [0] lists inside [] news ['593', '555', '23', '15'] 
+nl      390   light card 596  over [0] lists inside [] news ['593', '555', '23', '15'] 
+nl      390   dark  card 596  over [0] lists inside [] news ['593', '555', '23', '15'] 
+uk      390   light card 559  over [0] lists inside [] news ['593', '555', '23', '15'] 
+uk      390   dark  card 559  over [0] lists inside [] news ['593', '555', '23', '15'] 
+ja      390   light card 538  over [0] lists inside [] news ['593', '555', '23', '15'] 
+ja      390   dark  card 538  over [0] lists inside [] news ['593', '555', '23', '15'] 
+zh-Hans 390   light card 475  over [0] lists inside [] news ['593', '555', '23', '15'] 
+zh-Hans 390   dark  card 475  over [0] lists inside [] news ['593', '555', '23', '15'] 
+en      720   light card 592  over [0] lists inside [] news ['593', '555', '23', '15'] 
+en      720   dark  card 592  over [0] lists inside [] news ['593', '555', '23', '15'] 
+en      1280  light card 490  over [0] lists inside [] news ['593', '555', '23', '15'] 
+en      1280  dark  card 490  over [0] lists inside [] news ['593', '555', '23', '15'] 
+
+$ uv run python scripts/page_top.py OUT    # the same data in the new template
+en      390   light card 440  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      390   dark  card 440  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+de      390   light card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 von 38 bisher geprüften News-Tipps stimmten. Per Münzwurf etwa 19. Das kann Glück sein.
+de      390   dark  card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 von 38 bisher geprüften News-Tipps stimmten. Per Münzwurf etwa 19. Das kann Glück sein.
+fr      390   light card 468  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Nos 38 prévisions d'actu vérifiées : 23 justes. Au hasard : env. 19. Peut-être la chance.
+fr      390   dark  card 468  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Nos 38 prévisions d'actu vérifiées : 23 justes. Au hasard : env. 19. Peut-être la chance.
+it      390   light card 493  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Le nostre stime dalle notizie: 23 giuste su 38 verificate. A caso, circa 19. Forse è fortuna.
+it      390   dark  card 493  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Le nostre stime dalle notizie: 23 giuste su 38 verificate. A caso, circa 19. Forse è fortuna.
+es      390   light card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Acertamos 23 de 38 previsiones por noticias ya comprobadas. Al azar, unas 19. Puede ser suerte.
+es      390   dark  card 520  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Acertamos 23 de 38 previsiones por noticias ya comprobadas. Al azar, unas 19. Puede ser suerte.
+nl      390   light card 555  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Uitgekomen: 23 van onze 38 nagekeken nieuwsgokken. Kop of munt: zo'n 19. Dat kan geluk zijn.
+nl      390   dark  card 555  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Uitgekomen: 23 van onze 38 nagekeken nieuwsgokken. Kop of munt: zo'n 19. Dat kan geluk zijn.
+uk      390   light card 517  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Прогнози з новин: збулося 23 з 38 перевірених, у монетки — близько 19. Може, це везіння.
+uk      390   dark  card 517  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] Прогнози з новин: збулося 23 з 38 перевірених, у монетки — близько 19. Може, це везіння.
+ja      390   light card 472  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] ニュース予想：判定済み38件中23件的中（コイン投げなら約19件）。偶然かもしれません。
+ja      390   dark  card 472  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] ニュース予想：判定済み38件中23件的中（コイン投げなら約19件）。偶然かもしれません。
+zh-Hans 390   light card 409  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 已验证的38条新闻预测中，23条猜中；抛硬币约能中19条。这也可能只是运气。
+zh-Hans 390   dark  card 409  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 已验证的38条新闻预测中，23条猜中；抛硬币约能中19条。这也可能只是运气。
+en      720   light card 486  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      720   dark  card 486  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      1280  light card 435  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.
+en      1280  dark  card 435  over [0, 0, 0] lists inside [True, True] news ['593', '555', '23', '15'] 23 of our 38 checked news guesses came true. A coin toss would get about 19. It may just be luck.

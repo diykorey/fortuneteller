@@ -628,5 +628,6 @@
   "basket.rose.price": "De prijs steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
   "basket.rose.prices": "De prijzen stegen in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
   "basket.rose.index": "De index steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
-  "theme.dark": "Donker thema"
+  "theme.dark": "Donker thema",
+  "top.score": "Uitgekomen: {right} van onze {checked} nagekeken nieuwsgokken. Kop of munt: zo'n {coin}.{luck, select, yes { Dat kan geluk zijn.} other {}}"
 }

@@ -271,6 +271,10 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 105: the top of the predictions page** ([the spec](steps/page-top.md)): our score on the
+  first screen and the language and region rows as two menus, in nine languages. Asked 2026-12-31
+  by the owner. Built, all six rules met: the first card starts 41 to 67 px higher on a phone.
+  Next: the owner's yes to the screenshots.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. Spec merged (#634); built in April 2027, by 2027-04-30.

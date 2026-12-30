@@ -943,6 +943,106 @@ def test_a_kinds_four_counts_and_base_rate_sum_by_region() -> None:
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_the_top_score_counts_the_news_guesses_alone_and_halves_up() -> None:
+    # given 3 news guesses checked and one open, other kinds beside them, and nothing checked
+    news = [["COMP", "came true"], ["VIX", "did not"], ["USDJPY", "came true"], ["DAX", ""]]
+    kinds = [{"kind": "grounded", "rows": [["COMP", "came true"]]}, {"kind": "news", "rows": news}]
+    unchecked = [{"kind": "news", "rows": [["DAX", ""]]}]
+
+    # when the top line's score is taken
+    got = _logic(
+        f"[topScore({json.dumps(kinds)}), topScore({json.dumps(unchecked)}), topScore([]), topScore()]"
+    )
+
+    # then the news guesses alone are counted, half of 3 is told as 2, and none checked has no score
+    assert got == [{"checked": 3, "right": 2, "coin": 2, "luck": "yes"}, None, None, None]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_the_top_score_calls_it_luck_until_a_coin_does_as_well_under_once_in_100() -> None:
+    # given 37 checked with 26 and with 27 right, step 49's bar (27), and 2,000 with 1,000 right
+    def kinds(right: int, wrong: int) -> str:
+        rows = [["COMP", "came true"]] * right + [["COMP", "did not"]] * wrong
+        return json.dumps([{"kind": "news", "rows": rows}])
+
+    # when each is scored
+    calls = ", ".join(
+        f"topScore({kinds(r, w)}).luck" for r, w in ((26, 11), (27, 10), (1000, 1000))
+    )
+    got = _logic(f"[{calls}]")
+
+    # then only the one at the bar is not put down to luck
+    assert got == ["yes", "no", "yes"]
+
+
+@pytest.mark.skipif(shutil.which("google-chrome") is None, reason="needs google-chrome")
+def test_the_score_equals_stats_and_the_menus_open_choose_and_close(tmp_path: Path) -> None:
+    # given the page with three checked news guesses, one of them under Japan
+    stated, front, ledger = _today_fixture()
+    news = [
+        {**ledger[0], "market": m, "grade": g, "base_rate": "0.5"}
+        for m, g in (
+            ("COMP", "came true"),
+            ("USDJPY", "did not"),
+            ("VIX", "came true"),
+            ("DAX", ""),
+        )
+    ]
+    script = (
+        "const q = (s) => document.querySelector(s), log = {};"
+        " const press = (n) => n.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));"
+        " const open = () => [...document.querySelectorAll('.menu')].map((m) => m.open);"
+        " log.start = open(); log.region = q('#region-now').textContent; log.lang = q('#lang-now').textContent;"
+        " log.links = [...document.querySelectorAll('#langs a')].map((a) => a.getAttribute('href'));"
+        " q('#lang-now').click(); log.langOpen = open(); q('#region-now').click(); log.regionOpen = open();"
+        " document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); log.escaped = open();"
+        " q('#region-now').click(); press(q('[data-region=japan]')); log.chosen = open();"
+        " log.japanScore = q('#score').textContent;"
+        " log.after = q('#region-now').textContent; log.address = location.hash; log.focus = document.activeElement.id;"
+        " q('#lang-now').click(); press(q('h1').ownerDocument.querySelector('.sub')); log.outside = open();"
+        " press(q('[data-region=all]')); press(q('#score a')); log.tab = q('[role=tab][aria-selected=true]').id;"
+        " log.score = q('#score').textContent;"
+        " log.tiles = [...q('#kinds .kindcard').querySelectorAll('.counts b')].map((b) => b.textContent);"
+        " document.body.appendChild(Object.assign(document.createElement('pre'),"
+        " { id: 'log', textContent: JSON.stringify(log) }));"
+    )
+
+    # when Chrome opens, chooses from and closes the menus, then follows the score
+    dom = _render(
+        tmp_path,
+        390,
+        stated,
+        front,
+        ledger=ledger,
+        kinds=[("news", news)],
+        script=script,
+        needs="#log",
+    )
+
+    # then each menu works alone, and the score is the news kind's tiles
+    found = re.search(r'<pre id="log">(.*?)</pre>', dom, re.S)
+    assert found is not None
+    log = json.loads(html.unescape(found.group(1)))
+    assert log["start"] == [False, False] and log["langOpen"] == [True, False]
+    assert log["regionOpen"] == [False, True] and log["escaped"] == [False, False]
+    assert log["chosen"] == [False, False] and log["outside"] == [False, False]
+    assert (log["lang"], log["region"], log["after"]) == ("English", "Region: All", "Region: Japan")
+    assert log["address"] == "#japan-today" and log["focus"] == "region-now"
+    assert [h.split("#")[0] for h in log["links"]] == [
+        "./" if code == "en" else f"{code}/" for code in cli.LANGUAGES
+    ]
+    assert log["tab"] == "tab-stats" and log["tiles"] == ["4", "1", "2", "1"]
+    assert (
+        log["japanScore"]
+        == log["score"]
+        == (
+            "2 of our 3 checked news guesses came true. A coin toss would get about 2."
+            " It may just be luck."
+        )
+    )
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
 def test_too_few_to_judge_under_30_checked() -> None:
     # given a kind with 29 checked and one with 30
     def rows(n: int) -> str:
