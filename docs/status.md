@@ -13,15 +13,15 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 ## Last completed
 
 **Step 49: our guesses** ([the spec](steps/our-guesses.md#results)), done 2026-12-30: the test at 30
-graded guesses, read late: 30 of 51 came true, no better than a coin (p 0.131, bar 0.01), as
-expected. The guessing goes on under step 50.
+graded guesses, read late: 22 of the news guesser's 37 graded came true, no better than a coin
+(p 0.162, bar 0.01), as expected. The guessing goes on under step 50.
 
 **Step 48: stated forecasts** ([the spec](steps/stated-forecasts.md#results)), done 2026-12-30: the first
 two graded, the S&P 500 and the Nasdaq over a month to 2026-12-21, both came true; two are open.
 
 **Step 101: free links for the evening's guesses** ([the spec](steps/free-links.md#results)), done
-2026-12-30: over five evenings none of 192 kept guesses links a paywalled page; one of five links
-opened by hand, a price page that changes daily, does not carry the guess's news (bar missed).
+2026-12-30: over five evenings none of 192 kept guesses links Bloomberg or six other paywalled
+sites; one of five links opened by hand, a price page that changes daily, does not carry the guess's news (bar missed).
 
 **Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md#results)), done 2026-12-20:
 on the two release days, 2026-11-25 and 12-03, both machines ran their mornings and evenings and

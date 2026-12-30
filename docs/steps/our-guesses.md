@@ -135,23 +135,30 @@ these two headed *Our guess*, each linked to its news, and two tallies: tested 0
 not, 3 open; guesses 0, 0, 2. It is live at `https://diykorey.github.io/fortuneteller/predicts/`
 once this step's pull request is merged. The test at 30 graded guesses is not yet due.
 
-**The test at 30 graded, read 2026-12-30: no better than a coin.** The counts and the script are in
-[`our-guesses-test.txt`](our-guesses-test.txt). The 30th grade came with the 21 guesses that ended on
-2026-12-18, so the first reading is at 42. It was due then and is read late, so today's is beside it:
+**The test at 30 graded, read 2026-12-30: no better than a coin.** The counts, the command and the
+script are in [`our-guesses-test.txt`](our-guesses-test.txt). *Amended 2026-12-30:* step 4's row left
+this test to a later step; it is read here instead.
 
-| Guesses ending by | Graded | Came true | p against a coin (bar, below 0.01) | *Always up* | *Always down* |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-18 | 42 | 25 | 0.140 | 18 | 24 |
-| 2026-12-24, all so far | 51 | 30 | 0.131 | 24 | 27 |
+The test is of the news guesser, the only one there was when the rule was written. The guess
+written by hand is left out, as [step 56](honest-page.md) says. Its 30th grade came on 2026-12-18.
+It was due then and is read late, so today's reading is beside it:
 
-- **The verdict:** neither reading passes. The expected outcome, no better than a coin, is right.
-- **What the guesser says:** *down* 40 times of 51. *Always down* would have had 27 right on the
-  same rows, three fewer than the guesses. The *always down* count was not in the rule; it is
+| News guesser's guesses ending by | Graded | Came true | Needed to pass | p (bar, below 0.01) | *Always up* | *Always down* |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | 32 | 18 | 24 | 0.298 | 14 | 18 |
+| 2026-12-24, all so far | 37 | 22 | 27 | 0.162 | 17 | 20 |
+
+- **The verdict:** neither reading passes. The expected outcome was 10 to 20 right at 30; no evening had
+  exactly 30, and 18 of 32 is in line with it.
+- **What the guesser says:** *down* 29 times of 37. *Always down* would have had 20 right on the
+  same rows, two fewer than the guesses. The *always down* count was not in the rule; it is
   added here because the guesses lean that way.
-- **The guesses are not independent:** many end on the same day, and 7 are on one market (the VIX).
-  The p treats them as if they were, so it flatters them.
-- **All guessers are counted:** the news guesser's, the grounded one's, the oil one's, and one written
-  by hand. Without that one it is 29 of 50, p 0.161.
-- **What it means in plain words:** 30 of our first 51 guesses came true. That is a little over half,
-  and luck alone would do as well or better about 13 times in 100. The page may give the count, but
-  not say the guesses beat chance.
+- **The others, apart, too few to judge:** the grounded guesser 7 of 12, the oil guesser 0 of 1, the one by
+  hand 1 of 1. All together 30 of 51, p 0.131.
+- **The guesses are not independent:** many end on the same day, and several are on one market. The p
+  treats them as if they were, so it flatters them.
+- **The close each guess is graded from** changed on 2026-11-24 ([step 56](honest-page.md)), before
+  any was graded.
+- **What it means in plain words:** of the news guesser's 37 guesses graded so far, 22 came true. That
+  is a little over half, and no proof of skill: a coin would do as well or better at least 16 times
+  in 100.

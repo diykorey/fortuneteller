@@ -173,7 +173,8 @@ August 2027 than in August 2026 (a year).
 
 **Step 4, published 2026-11-22; the first grades, 2026-12-21.** The page with its three stated
 forecasts was committed on 2026-11-22 (`d5d460f`). The rows of `docs/predicts/forecasts.csv` on
-2026-12-30, with FRED's closes (`SP500`, `NASDAQCOM`) read that day as a check from outside the store:
+2026-12-30, with the closes of the store, which decided the grades (this and the rest of step 4 is in
+[`stated-forecasts-step4.txt`](stated-forecasts-step4.txt), with its commands):
 
 | Stated | Market | Span | Says | Last day | Close before | Close on the last day | Grade |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -182,6 +183,14 @@ forecasts was committed on 2026-11-22 (`d5d460f`). The rows of `docs/predicts/fo
 | 2026-11-21 | US home prices | year | up | August 2027 | | | open |
 | 2026-12-22 | S&P 500 | month | up | 2027-01-20 | | | open |
 
-Both grades agree with FRED's closes. Two are too few to say anything about the rule, and they are
-closer to one than two: the two markets move together. **In plain words:** the first two tested
-forecasts came true. The page goes on stating and grading them each evening.
+- **Checked from outside the store:** FRED's closes for the four days give the same two grades.
+- **Live:** read on 2026-12-30, the published page shows the two open forecasts and the tally, two came
+  true and none did not.
+- **The S&P 500's month still held when stated again:** the page of 2026-12-22 shows it right 402 of
+  666, 60.4% against the bar of 60%, as on 2026-11-21.
+- **The Nasdaq was not stated again,** the page having shown one card per area since 2026-11-22: it and
+  the S&P 500 are one area.
+- **Two are too few to say anything about the rule,** and closer to one than two: the two markets move
+  together.
+- **What it means in plain words:** the first two tested forecasts came true, which is too few to prove
+  anything. The page goes on stating and grading them.
