@@ -231,3 +231,12 @@ day,market,symbol,move,link,model
 2026-12-29,Philippine peso,,fresh record low of 64.485 per dollar during intraday trading,https://www.gmanetwork.com/news/money/economy/1013996/peso-touches-fresh-historic-low-at-p64-485-1-during-intraday-trading/story/,claude-opus-5-5
 2026-12-29,EUR/USD,EURUSD,new 2026 low at 1.0621,https://www.tmgm.com/eng/analysis/market-news/article/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040,claude-opus-5-5
 2026-12-29,GBP/USD,GBPUSD,new 2026 low at 1.2728,https://www.tmgm.com/eng/analysis/market-news/article/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040,claude-opus-5-5
+2026-12-30,Nikkei 225,NKY,"record year-end close at 61,060.46, up 0.50% on the day; annual gain of 21.3%, the biggest on record",https://jen.jiji.com/business/markets/2026123000719/,claude-opus-5-5
+2026-12-30,TOPIX,,"record year-end closing high at 3,981.45, up 0.63%",https://jen.jiji.com/business/markets/2026123000719/,claude-opus-5-5
+2026-12-30,Indonesian rupiah,,"record low of Rp 18,501 per dollar",https://www.archynewsy.com/rupiah-hits-record-low-18-501-per-dollar-government/,claude-opus-5-5
+2026-12-30,Patanjali Foods shares,,"plunged 26%, the steepest single-day fall on record for the stock",https://businesstoday.in/markets/stocks/story/patanjali-foods-shares-plunge-26-as-buyback-uncertainty-weighs-on-investor-sentiment-576409-2026-12-30,claude-opus-5-5
+2026-12-30,Dixon Technologies shares,,"fell as much as 14%, then soared 13% from the day's low",https://www.businesstoday.in/markets/stocks/story/dixon-tech-shares-soar-13-from-days-low-heres-what-triggered-recovery-576411-2026-12-30,claude-opus-5-5
+2026-12-30,Qualys shares,,all-time high at $256.11,https://www.investing.com/news/company-news/qualys-stock-hits-alltime-high-at-25611-usd-93CH-5107464,claude-opus-5-5
+2026-12-30,Palo Alto Networks shares,,up about 5.1% to a record high,https://www.investing.com/news/stock-market-news/why-is-palo-alto-networks-stock-surging-today-93CH-5107532,claude-opus-5-5
+2026-12-30,SentinelOne shares,,jumped 11.7% to a one-year high of $40.86,https://finance.yahoo.com/markets/stocks/articles/sentinelone-stock-jumps-11-7-215409041.html,claude-opus-5-5
+2026-12-30,RS Group shares,,plunged about 6.3% after a cybersecurity incident and a profit warning,https://www.investing.com/news/stock-market-news/why-is-rs-stock-plunging-today-93CH-5107141,claude-opus-5-5
