@@ -12,6 +12,17 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 49: our guesses** ([the spec](steps/our-guesses.md#results)), done 2026-12-30: the test at 30
+graded guesses, read late: 22 of the news guesser's 37 graded came true, no better than a coin
+(p 0.162, bar 0.01), as expected. The guessing goes on under step 50.
+
+**Step 48: stated forecasts** ([the spec](steps/stated-forecasts.md#results)), done 2026-12-30: the first
+two graded, the S&P 500 and the Nasdaq over a month to 2026-12-21, both came true; two are open.
+
+**Step 101: free links for the evening's guesses** ([the spec](steps/free-links.md#results)), done
+2026-12-30: over five evenings none of 192 kept guesses links Bloomberg or six other paywalled
+sites; one of five links opened by hand, a price page that changes daily, does not carry the guess's news (bar missed).
+
 **Step 46: the loop's safety nets** ([the spec](steps/loop-nets.md#results)), done 2026-12-20:
 on the two release days, 2026-11-25 and 12-03, both machines ran their mornings and evenings and
 no watch opened an issue. On 2026-12-17 the runner's watch opened one in error (#719), the
@@ -260,11 +271,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
-- **Step 101: free links for the evening's guesses** ([the spec](steps/free-links.md)): the
-  news guesser keeps no guess linking a paywalled bloomberg.com page; its guesses kept as
-  `news-3`. Asked 2026-12-13 by the owner, after step 71's first week. Step 1 done 2026-12-13:
-  the rule built, and each evening job's output kept on the laptop (the owner's fold-in). Next:
-  step 2, the first five evenings counted.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. Spec merged (#634); built in April 2027, by 2027-04-30.
@@ -344,14 +350,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   10; its first lessons written 2026-12-06. The first week, 2026-11-22 to 11-28, kept 5 to 13 news
   guesses an evening, under the 15 to 50 expected. Next: the test, once 30 evenings have every
   guess graded.
-- **Step 49: our guesses** ([the spec](steps/our-guesses.md)): the evening's guesses from the
-  news beside the tested forecasts, scored apart; no *if* cards. Asked for by the owner
-  2026-11-22. Published with its first two guesses; the evening job guesses each weekday. Next:
-  the test at 30 graded guesses (21 so far).
-- **Step 48: stated forecasts** ([the spec](steps/stated-forecasts.md)): the page says what
-  will happen, from the long run and after news, each kept and graded. Asked for by the owner
-  2026-11-21. 5 of 29 pairs hold; three forecasts stated and kept, the first graded on
-  2026-12-21. Next: step 4, its first grades in Results.
 - **Step 44: a page a stranger reads** ([the spec](steps/readers.md)): the first screen on the
   answers that hold, market names outside a closed *workings*, and the Dow's reports of the next
   seven days with what followed each kind, for step 23's readers. Chosen 2026-11-21 by the owner.

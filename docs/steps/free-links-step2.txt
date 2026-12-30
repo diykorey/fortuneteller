@@ -1,0 +1,97 @@
+Step 101, step 2: the first five evenings of news-3. Read 2026-12-30.
+The logs stay on the laptop; their guess lines are printed in full here.
+
+== Bars 1 to 4, and bar 5's draw: python3 -I free_links_check.py docs/predicts/our-guesses.csv data/logs
+2026-12-18 no draft log | ledger rows by any guesser 0
+   run draft 2026-12-14T19:00:48Z
+   guess: news: 31 kept, 0 dropped
+2026-12-14 runs 1 | ledger 31 | log 31 | dropped 0 | paywalled 0 | agree
+   run draft 2026-12-15T19:00:34Z
+   guess: news: 47 kept, 0 dropped
+2026-12-15 runs 1 | ledger 47 | log 47 | dropped 0 | paywalled 0 | agree
+   run draft 2026-12-16T19:32:01Z
+   guess: news: 42 kept, 0 dropped
+2026-12-16 runs 1 | ledger 42 | log 42 | dropped 0 | paywalled 0 | agree
+   run draft 2026-12-17T19:00:20Z
+   guess: news: 35 kept, 0 dropped
+2026-12-17 runs 1 | ledger 35 | log 35 | dropped 0 | paywalled 0 | agree
+   run draft 2026-12-19T12:17:23Z
+   guess: news: 17 kept, 0 dropped
+   run draft 2026-12-19T13:05:24Z
+   guess: news: 13 kept, 0 dropped
+   run draft 2026-12-19T19:00:49Z
+   guess: news: 7 kept, 0 dropped
+2026-12-19 runs 3 | ledger 37 | log 37 | dropped 0 | paywalled 0 | agree
+Bar 1: met | 0 of 192 kept link bloomberg.com
+Bar 2: met | 0 dropped as paywalled of 192 offered
+Bar 3: met | 192 kept, at least 40
+Bar 4: met | 0 on the six other paywalled sites
+Bar 5's five, opened by hand below:
+  https://www.ibtimes.com.au/oil-prices-rebound-us-stockpile-drop-middle-east-attacks-1880618
+  https://fxstreet.com/news/euro-keeps-its-gain-from-the-ecb-rate-rise-for-a-single-day-202612182219
+  https://www.fxempire.com/forecasts/article/natural-gas-news-warmer-january-forecast-challenges-bullish-gas-trend-1652788
+  https://tradingeconomics.com/commodity/coffee
+  https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html
+Links to the coffee price page, which carries no article number:
+  2026-12-16 news
+  2026-12-17 grounded
+  2026-12-17 grounded
+
+== Bar 5, each page opened once on 2026-12-30
+1. www.ibtimes.com.au, oil: opened, whole text, no sign-in. Same news: Brent back at 84 dollars on
+   2026-12-16, US stocks down, the 2027 surplus. It says "unknown projectiles" hit the tankers; the
+   guess says Iran did.
+2. fxstreet.com, the euro: opened, whole text, no sign-in. Same news, nine weeks of falls included.
+3. www.fxempire.com, natural gas: opened, whole text, no sign-in. Same news.
+4. tradingeconomics.com/commodity/coffee: opened, whole text, no sign-in. NOT the same news. The
+   address is a price page rewritten each day. Its entries for 2026-12-17 put arabica above 2.80
+   dollars a pound, the highest since November; the guess of 2026-12-16 says around 2.70, close to
+   its lowest since June. Nothing on warehouses filling from Brazil's harvest.
+5. www.cnbc.com, Treasury yields: opened, whole text, no sign-in. Same news.
+Four pass, one fails: missed.
+
+== free_links_check.py
+import csv, datetime, pathlib, random, re, sys
+from urllib.parse import urlsplit
+
+ledger, logs = sys.argv[1], pathlib.Path(sys.argv[2])
+everyone = list(csv.DictReader(open(ledger)))
+rows = [r for r in everyone if r["prompt"] == "news-3"]
+days, day = [], datetime.date(2026, 12, 14)
+while len(days) < 5:
+    if (logs / f"draft-{day}.log").exists():
+        days.append(str(day))
+    else:
+        print(day, "no draft log | ledger rows by any guesser", sum(r["stated"] == str(day) for r in everyone))
+    day += datetime.timedelta(1)
+kept = [r for r in rows if r["stated"] in days]
+offered = paywalled = 0
+for day in days:
+    log = (logs / f"draft-{day}.log").read_text()
+    for text in re.findall(r"^(?:run draft|guess: news:).*", log, re.M):
+        print("  ", text)
+    counts = [tuple(map(int, m)) for m in re.findall(r"^guess: news: (\d+) kept, (\d+) dropped", log, re.M)]
+    wall = len(re.findall(r"^guess: news: dropped .*: a paywalled source$", log, re.M))
+    mine = sum(r["stated"] == day for r in kept)
+    said = sum(k for k, _ in counts)
+    print(day, "runs", len(counts), "| ledger", mine, "| log", said, "| dropped", sum(d for _, d in counts),
+          "| paywalled", wall, "|", "agree" if mine == said else "DIFFER")
+    offered += sum(k + d for k, d in counts)
+    paywalled += wall
+hosts = [(urlsplit(r["source"]).hostname or "").lower() for r in kept]
+on = lambda host, site: host == site or host.endswith("." + site)
+others = ["wsj.com", "ft.com", "nytimes.com", "economist.com", "barrons.com", "washingtonpost.com"]
+bloomberg = sum(on(h, "bloomberg.com") for h in hosts)
+walls = [h for h in hosts if any(on(h, s) for s in others)]
+word = lambda ok: "met" if ok else "missed"
+print("Bar 1:", word(bloomberg == 0), "|", bloomberg, "of", len(kept), "kept link bloomberg.com")
+print("Bar 2:", word(paywalled * 10 < offered), "|", paywalled, "dropped as paywalled of", offered, "offered")
+print("Bar 3:", word(len(kept) >= 40), "|", len(kept), "kept, at least 40")
+print("Bar 4:", word(not walls), "|", len(walls), "on the six other paywalled sites")
+print("Bar 5's five, opened by hand below:")
+for link in random.Random(101).sample(sorted(r["source"] for r in kept), 5):
+    print(" ", link)
+print("Links to the coffee price page, which carries no article number:")
+for r in everyone:
+    if r["source"].rstrip("/").endswith("tradingeconomics.com/commodity/coffee"):
+        print(" ", r["stated"], r["guesser"])

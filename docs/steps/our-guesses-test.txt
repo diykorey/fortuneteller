@@ -1,0 +1,40 @@
+Step 49, the test at 30 graded guesses. Read 2026-12-30 on docs/predicts/our-guesses.csv as of
+commit a824e9b. The script is printed below; save it as guesses_test.py to run it.
+
+== python3 -I guesses_test.py docs/predicts/our-guesses.csv
+news guesser, graded by end date: 2026-11-27 1, 2026-12-04 4, 2026-12-10 1, 2026-12-11 9, 2026-12-18 17, 2026-12-21 1, 2026-12-22 1, 2026-12-23 3
+news guesser, ending by 2026-12-18, the first day with 30: 18 right of 32, p 0.298, needed 24 | always up 14, always down 18 | said up 6, down 26
+news guesser, all graded: 22 right of 37, p 0.162, needed 27 | always up 17, always down 20 | said up 8, down 29
+grounded guesser, all graded: 7 right of 12, p 0.387, needed 11 | always up 5, always down 7 | said up 2, down 10
+oil guesser, all graded: 0 right of 1, p 1.000, needed None | always up 1, always down 0 | said up 0, down 1
+by hand: 1 right of 1, p 0.500, needed None | always up 1, always down 0 | said up 1, down 0
+all together: 30 right of 51, p 0.131, needed 35 | always up 24, always down 27 | said up 11, down 40
+news guesser's markets: VIX 4, BTC 3, GC / XAU 3, UNG 3, COMP 2, SPY / ES 2
+
+== guesses_test.py
+import collections, csv, sys
+from math import comb
+
+every = list(csv.DictReader(open(sys.argv[1])))
+rows = sorted((r for r in every if r["grade"]), key=lambda r: (r["last"], r["stated"]))
+chance = lambda right, n: sum(comb(n, i) for i in range(right, n + 1)) / 2**n
+
+def line(name, some):
+    n, right = len(some), sum(r["grade"] == "came true" for r in some)
+    need = next((k for k in range(n + 1) if chance(k, n) < 0.01), None)
+    up = sum((r["direction"] == "up") == (r["grade"] == "came true") for r in some)
+    said = sum(r["direction"] == "up" for r in some)
+    print(f"{name}: {right} right of {n}, p {chance(right, n):.3f}, needed {need}"
+          f" | always up {up}, always down {n - up} | said up {said}, down {n - said}")
+
+news = [r for r in rows if r["guesser"] == "news" and r["prompt"] != "by-hand"]
+ends = collections.Counter(r["last"] for r in news)
+print("news guesser, graded by end date:", ", ".join(f"{d} {n}" for d, n in sorted(ends.items())))
+first = next(d for d in sorted(ends) if sum(r["last"] <= d for r in news) >= 30)
+line(f"news guesser, ending by {first}, the first day with 30", [r for r in news if r["last"] <= first])
+line("news guesser, all graded", news)
+for name in ("grounded", "oil"):
+    line(f"{name} guesser, all graded", [r for r in rows if r["guesser"] == name])
+line("by hand", [r for r in rows if r["prompt"] == "by-hand"])
+line("all together", rows)
+print("news guesser's markets:", ", ".join(f"{m} {n}" for m, n in collections.Counter(r["market"] for r in news).most_common(6)))

@@ -1,0 +1,24 @@
+Step 48, step 4: the first grades. Read 2026-12-30. The scripts and commands are printed here.
+
+== The store's closes, which decided the grades: uv run python closes.py data/fortuneteller.duckdb
+SPY / ES 2026-11-20 6910.39013671875 yahoo:^GSPC
+SPY / ES 2026-12-21 7349.16015625 yahoo:^GSPC
+COMP 2026-11-20 22617.73046875 yahoo:^IXIC
+COMP 2026-12-21 25017.279296875 yahoo:^IXIC
+
+== FRED's, from outside the store: curl 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500,NASDAQCOM&cosd=2026-11-20&coed=2026-12-21'
+2026-11-20,6910.39,22617.730
+2026-12-21,7349.16,25017.280
+
+== The live page's own data, https://diykorey.github.io/fortuneteller/predicts/ (market, last day, right, forecasts)
+live page written 2026-12-30 | tally {'came_true': 2, 'did_not': 0, 'open': 2} | [('SPY / ES', '2027-01-20', 403, 667), ('US home prices', '2027-08-01', 29, 34)]
+
+== The page of 2026-12-22, git show 67e376c:docs/predicts/index.html, its `stated` data
+SPY / ES, month, up, made 2026-12-22, right 402 of 666
+
+== closes.py
+import sys, duckdb
+c = duckdb.connect(sys.argv[1], read_only=True)
+for m in ("SPY / ES", "COMP"):
+    for day, close, source in c.execute("select day, close, source from daily_bars where instrument = ? and day in ('2026-11-20', '2026-12-21') order by day", [m]).fetchall():
+        print(m, day, close, source)
