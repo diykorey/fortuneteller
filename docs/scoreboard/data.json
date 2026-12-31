@@ -1,5 +1,5 @@
 {
- "written": "2026-12-30",
+ "written": "2026-12-31",
  "data_until": "2026-12-30",
  "markets": [
   "SPY / ES",
@@ -27253,71 +27253,7 @@
  "guesses": [],
  "bad_guesses": [],
  "handles": [],
- "ahead": [
-  {
-   "day": "2026-12-31",
-   "time": "08:30",
-   "event": "claims",
-   "label": "CLM",
-   "measure": "initial_claims",
-   "consensus": 188.0,
-   "consensus_from": "Nasdaq",
-   "below": 183.0,
-   "above": 193.0,
-   "step": "5k",
-   "shared": [],
-   "links": {
-    "UST10Y / ZN": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "DXY": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "EURUSD": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "UST5Y / ZF": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    },
-    "XLU": {
-     "above": null,
-     "below": null,
-     "right": 3,
-     "predictions": 5,
-     "always_right": 1,
-     "verdict": "too few"
-    },
-    "UST2Y / ZT": {
-     "above": null,
-     "below": null,
-     "right": 0,
-     "predictions": 0,
-     "always_right": 0,
-     "verdict": "too few"
-    }
-   }
-  }
- ],
+ "ahead": [],
  "watch": [
   {
    "day": "2027-01-05",
@@ -27358,6 +27294,14 @@
    "label": "HICP",
    "title": "Core Inflation Rate YoY Flash",
    "lesser": false
+  },
+  {
+   "day": "2027-01-06",
+   "time": "22:00",
+   "event": "cntrade",
+   "label": "NTR",
+   "title": "Exports YoY",
+   "lesser": true
   }
  ],
  "market_names": {
@@ -194445,7 +194389,7 @@
       "symbol": "STZ",
       "name": "Constellation Brands Inc",
       "time": "after the close",
-      "cap": 22151465000.0
+      "cap": 22324047900.0
      }
     ]
    }
