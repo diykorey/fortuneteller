@@ -170,4 +170,5 @@ in all nine languages, so there it is a matter of being found but not chosen.
 - **Indexed:** a `site:` search on Google lists nine pages, `predicts/` in each language, and neither
   a stats page nor the scoreboard. Bing's showed an empty page, so nothing is known there.
 - **Found on the way:** Google calls the site "GitHub Pages documentation" in its results.
+- **Step 103's six questions,** through web search by a fresh subagent: 0 of 6, an early reading.
 - **Not read yet:** Search Console's count and Umami's visits.
