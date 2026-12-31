@@ -3,7 +3,7 @@
 > Step 106 of the [Roadmap](../roadmap.md), asked 2026-12-31 by the owner, who chose these
 > seven rows over the quick fixes alone ([why](../decisions.md#2026-12-31-a-page-for-each-study-so-ai-tools-can-cite-us-by-the-owner)).
 > It follows [step 103](found-online.md). Terms are in the [Glossary](../glossary.md): *GEO*,
-> *sitemap*, *hreflang*, *catalog*, *runner*, *IndexNow*, *study page*, *cited*.
+> *sitemap*, *hreflang*, *catalog*, *IndexNow*, *study page*, *cited*.
 
 ## The goal
 
@@ -69,6 +69,12 @@ allows it and otherwise in a temporary chat. A tool that asks for a sign-in or a
 pass is *not measured*, and so is one that stops answering; the counts then say "of" what was asked.
 The readings are compared only on the tools measured both times. The maintainer asks, and the
 evidence is `docs/steps/visibility-answers.csv`, one row per answer.
+
+*Amended 2026-12-31, during the baseline, after question 1 alone was seen on two tools (Bing and Google, neither citing us):*
+Perplexity and Copilot answer nothing without a sign-in, so Bing's AI Mode (Microsoft's, signed out)
+and Google's AI Mode take their places. ChatGPT is asked in temporary chats set to
+*Unpersonalized* and Gemini in temporary chats, both in the owner's account, ChatGPT's a paid one;
+Google's AI Mode knows the owner's account, language and country. The four are the same at every reading.
 
 **Cited** means the answer or its list of sources links to `diykorey.github.io/fortuneteller` or
 `github.com/diykorey/fortuneteller`. For every answer the evidence keeps the date, the tool, whether it
