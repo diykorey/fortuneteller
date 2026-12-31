@@ -7645,6 +7645,13 @@ def review_text(lang: str, r: Mapping[str, str], reviews: Mapping[str, Any]) -> 
 # plain HTML before any script runs, checked against the rule written first.
 SITE = "https://diykorey.github.io/fortuneteller/"
 
+# Step 106 (docs/steps/visibility.md): the studies with a page of their own at
+# predicts/studies/<folder>/: the study's catalog name, the day it was measured and its spec.
+STUDY_PAGES = {
+    "football-and-stock-markets": ("sports", "2026-12-09", "sports-results.md"),
+}
+REPOSITORY = "https://github.com/diykorey/fortuneteller"
+
 # llms.txt in the owner's approved English (2026-12-15), the addresses filled in.
 LLMS_TEXT = """# FortuneTeller
 
@@ -7686,14 +7693,26 @@ checked against what really happened, and every result stays on the site.
 
 
 def site_pages() -> list[tuple[str, str, str]]:
-    """The 19 pages people read: (path under docs/, language, kind), kind "predicts", "stats" or
-    "scoreboard"."""
+    """The pages people read: (path under docs/, language, kind), kind "predicts", "stats",
+    "scoreboard" or, for a study's own page, its folder in ``STUDY_PAGES``. Step 103's 19 first."""
     pages = []
-    for kind, folder in (("predicts", "predicts/"), ("stats", "predicts/stats/")):
+    for kind in ("predicts", "stats"):
+        folder = page_folder(kind)
         for lang in LANGUAGES:
             pages.append((folder + ("" if lang == "en" else lang + "/") + "index.html", lang, kind))
     pages.append(("scoreboard/index.html", "en", "scoreboard"))
+    for kind in STUDY_PAGES:
+        for lang in LANGUAGES:
+            path = page_folder(kind) + ("" if lang == "en" else lang + "/") + "index.html"
+            pages.append((path, lang, kind))
     return pages
+
+
+def page_folder(kind: str) -> str:
+    """The folder under docs/ of a kind of page's English one, its languages beneath it."""
+    return {"predicts": "predicts/", "stats": "predicts/stats/"}.get(
+        kind, f"predicts/studies/{kind}/"
+    )
 
 
 def page_address(path: str) -> str:
@@ -7739,6 +7758,10 @@ def found_online(docs: Path) -> list[str]:
     keys = {
         "predicts": ("page.title", "page.description"),
         "stats": ("sub.title", "sub.description"),
+        **{
+            kind: (f"study.{name}.question", f"study.{name}.answer")
+            for kind, (name, _, _) in STUDY_PAGES.items()
+        },
     }
     for path, lang, kind in site_pages():
         checks = range(11) if kind == "predicts" else range(10)
@@ -7791,7 +7814,7 @@ def found_online(docs: Path) -> list[str]:
                     r'<link rel="alternate" href="([^"]+)" hreflang="([^"]+)"', head
                 )
             )
-            folder = "predicts/" if kind == "predicts" else "predicts/stats/"
+            folder = page_folder(kind)
             want_alts = {
                 code: SITE + folder + ("" if code == "en" else code + "/") for code in LANGUAGES
             }
@@ -7865,7 +7888,7 @@ def with_head(html: str, path: str, lang: str, kind: str, title: str, descriptio
     if '<link rel="canonical"' not in head:
         tags.append(f'<link rel="canonical" href="{address}">')
     if kind != "scoreboard":
-        tags += _hreflang("predicts/" if kind == "predicts" else "predicts/stats/")
+        tags += _hreflang(page_folder(kind))
     if 'property="og:' not in head:
         tags += [
             '<meta property="og:type" content="website">',
@@ -7946,11 +7969,69 @@ def predicts_lang_page(
         f'<link rel="canonical" href="{SITE}predicts/">', f'<link rel="canonical" href="{address}">'
     )
     if lang != "en":
+        for kind in STUDY_PAGES:
+            top = top.replace(f'href="studies/{kind}/"', f'href="studies/{kind}/{lang}/"')
         top = top.replace('<html lang="en">', f'<html lang="{lang}" data-lang="{lang}">', 1)
         top = top.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
     return with_head(
         top + rest, path, lang, "predicts", say(lang, "page.title"), say(lang, "page.description")
     )
+
+
+def study_page(kind: str, lang: str) -> str:
+    """Step 106: one study's own page in ``lang``: its question, its answer, how it was checked and
+    what was found as the Studies tab words them, its sources and its other languages."""
+    from html import escape
+
+    from babel import Locale
+    from babel.dates import format_date
+
+    name, day, spec = STUDY_PAGES[kind]
+    where = Locale.parse({"en": "en_US", "zh-Hans": "zh_Hans"}.get(lang, lang))
+    measured = say(
+        lang, "studypage.measured", day=format_date(date.fromisoformat(day), "long", locale=where)
+    )
+    detail = say(lang, "studypage.detail", spec=f"{REPOSITORY}/blob/main/docs/steps/{spec}")
+    up = "../../" if lang == "en" else "../../../"
+    home = up + ("" if lang == "en" else lang + "/")
+    question, answer = say(lang, f"study.{name}.question"), say(lang, f"study.{name}.answer")
+    others = " · ".join(
+        f'<a href="{page_address(page_folder(kind))}{"" if c == "en" else c + "/"}" lang="{c}" '
+        f'hreflang="{c}">{escape(say(c, "lang.name"))}</a>'
+        for c in LANGUAGES
+        if c != lang
+    )
+    body = "\n".join(
+        [
+            f'<p class="meta"><a href="{home}">FortuneTeller</a></p>',
+            f"<h1>{escape(question)}</h1>",
+            f'<p class="statement">{escape(answer)}</p>',
+            f'<p class="meta">{escape(measured)}</p>',
+            f"<h2>{escape(say(lang, 'studypage.found'))}</h2>",
+            f"<ul>{say(lang, f'study.{name}.said')}</ul>",
+            f"<h2>{escape(say(lang, 'studypage.checked'))}</h2>",
+            f"<p>{escape(say(lang, f'study.{name}.hint'))}</p>",
+            f"<h2>{escape(say(lang, 'studypage.sources'))}</h2>",
+            f"<p>{say(lang, f'study.{name}.sources')}</p>",
+            f"<p>{detail}</p>",
+            f'<p><a href="{home}#all-studies">{escape(say(lang, "studypage.more"))}</a></p>',
+            f'<p class="meta">{others}</p>',
+            f'<p class="meta">{escape(say(lang, "footer.fun"))} {say(lang, "footer.made_by")}</p>',
+        ]
+    )
+    page = (
+        files("fortuneteller")
+        .joinpath("stats.html")
+        .read_text()
+        .replace('<html lang="en">', f'<html lang="{lang}">')
+        .replace("__STATS_TITLE__", escape(question))
+        .replace("__STATS_DESCRIPTION__", escape(answer))
+        .replace("__STATS_BODY__", body)
+        .replace("__THEME_LABEL__", escape(say(lang, "theme.dark")))
+        .replace("__FONTS__", up + "fonts/")
+    )
+    path = page_folder(kind) + ("" if lang == "en" else lang + "/") + "index.html"
+    return with_head(page, path, lang, kind, question, answer)
 
 
 def write_predicts(predicts: Path, page: str) -> None:
@@ -7962,6 +8043,10 @@ def write_predicts(predicts: Path, page: str) -> None:
         out = predicts / "index.html" if lang == "en" else predicts / lang / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(predicts_lang_page(page, lang, front, langs))
+        for kind in STUDY_PAGES:
+            own = predicts / "studies" / kind / ("" if lang == "en" else lang) / "index.html"
+            own.parent.mkdir(parents=True, exist_ok=True)
+            own.write_text(study_page(kind, lang))
 
 
 def write_site_files(docs: Path) -> None:
@@ -7980,6 +8065,7 @@ def write_site_files(docs: Path) -> None:
         "predicts": max((r["stated"] for r in front), default=""),
         "stats": max((r["last"] for r in ledger if r.get("grade")), default=""),
         "scoreboard": written[:10],
+        **{kind: day for kind, (_, day, _) in STUDY_PAGES.items()},
     }
     urls = []
     for path, lang, kind in site_pages():
@@ -7987,7 +8073,7 @@ def write_site_files(docs: Path) -> None:
         if kind != "scoreboard":
             alts = "".join(
                 f'\n  <xhtml:link rel="alternate" hreflang="{m.group(2)}" href="{m.group(1)}"/>'
-                for line in _hreflang("predicts/" if kind == "predicts" else "predicts/stats/")
+                for line in _hreflang(page_folder(kind))
                 if (m := re.search(r'href="([^"]+)" hreflang="([^"]+)"', line))
             )
         lastmod = f"\n  <lastmod>{days[kind]}</lastmod>" if days[kind] else ""

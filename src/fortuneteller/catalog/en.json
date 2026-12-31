@@ -632,5 +632,15 @@
   "basket.rose.price": "Its price rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
   "basket.rose.prices": "Its prices rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
   "basket.rose.index": "It rose in {up, plural, other {#}} of {years, plural, other {#}} past years.",
-  "theme.dark": "Dark theme"
+  "theme.dark": "Dark theme",
+  "study.sports.question": "Does the stock market fall when the national team loses?",
+  "study.sports.answer": "We found no reliable sign of it. After 310 soccer losses at World Cups and European Championships, share prices in the losing country fell on the next trading day 111 times, rose 90 times and stayed about the same 109 times. That is a few more falls than rises, as a 2007 study found, but too few to rule out luck. Basketball and baseball showed nothing either, and a pattern in ice hockey did not last.",
+  "study.sports.sources": "Soccer results: <a href=\"https://github.com/martj42/international_results\">International football results</a>, free to reuse. Other games: Wikipedia, and basketball's world federation FIBA for the oldest European ones. Stock indexes: Yahoo Finance. The 2007 study: <a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a>, by Alex Edmans, Diego García and Øyvind Norli.",
+  "studypage.found": "What we found",
+  "studypage.checked": "How we checked",
+  "studypage.sources": "Where the numbers come from",
+  "studypage.measured": "Measured on {day}.",
+  "studypage.detail": "The rules we set before looking, every count and the code are <a href=\"{spec}\">open for anyone to check</a>.",
+  "studypage.more": "All our studies",
+  "studypage.link": "This study on a page of its own"
 }
