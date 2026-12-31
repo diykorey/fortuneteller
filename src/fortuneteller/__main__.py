@@ -7877,7 +7877,7 @@ def with_head(html: str, path: str, lang: str, kind: str, title: str, descriptio
     ld: dict[str, object] = {
         "@context": "https://schema.org",
         "@type": {"predicts": "WebSite", "stats": "Dataset"}.get(kind, "WebPage"),
-        "name": title,
+        "name": "FortuneTeller" if kind == "predicts" else title,
         "description": description,
         "url": address,
         "inLanguage": lang,
