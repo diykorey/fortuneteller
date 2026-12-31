@@ -292,3 +292,6 @@ the sitemap is submitted.
 
   The bar stays missed. The words each reader lists change from reader to reader, so the file is
   kept as the owner approved it.
+- **Read early, 2026-12-31, before [step 106](visibility.md) changed anything:** the six questions, 0 of
+  6. The reading of 2027-01-12 comes after some of that step's changes, whose dates its Results
+  give.

@@ -271,6 +271,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 ## In progress
 
+- **Step 106: seen by search and AI tools** ([the spec](steps/visibility.md)): a page for each of ten
+  studies, the sitemap kept current, and twelve fixed questions put to AI tools before and after.
+  Chosen 2026-12-31 by the owner. Next: the baseline, before anything else changes.
 - **Step 105: the top of the predictions page** ([the spec](steps/page-top.md)): our score on the
   first screen and the language and region rows as two menus, in nine languages. Asked 2026-12-31
   by the owner. Built, all six rules met: the first card starts 41 to 67 px higher on a phone.

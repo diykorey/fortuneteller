@@ -1,0 +1,55 @@
+reading,day,tool,question,sources_shown,cited,sources
+baseline,2026-12-31,bing-ai-mode,1,yes,no,moneywise.com morningstar.com theconversation.com london.edu
+baseline,2026-12-31,bing-ai-mode,2,yes,no,mortgage.com finance.yahoo.com fool.com
+baseline,2026-12-31,bing-ai-mode,3,yes,no,abcnews.com insighttrace.net forbes.com energypolicy.columbia.edu
+baseline,2026-12-31,bing-ai-mode,4,yes,no,library.olympics.com mdpi.com quantpedia.com hcapps.holycross.edu
+baseline,2026-12-31,bing-ai-mode,5,yes,no,en.wikipedia.org corporatefinanceinstitute.com protraderdashboard.com edgelabtrading.com
+baseline,2026-12-31,bing-ai-mode,6,yes,no,jayarrchocolate.com theconversation.com cnbc.com manufacturingcurated.com
+baseline,2026-12-31,bing-ai-mode,7,yes,no,goldmansachs.com nber.org richmondfed.org econbrowser.com finance.yahoo.com
+baseline,2026-12-31,bing-ai-mode,8,yes,no,derspritfuchs.de esyoil.com tagesschau.de finmagazin.de
+baseline,2026-12-31,bing-ai-mode,9,yes,no,ag.purdue.edu ers.usda.gov cambridge.org aaec.vt.edu
+baseline,2026-12-31,bing-ai-mode,10,yes,no,lines.com predictsites.com forecasts.org
+baseline,2026-12-31,bing-ai-mode,11,yes,no,personal.lse.ac.uk papers.ssrn.com astroinvestor.net youtube.com bus.umich.edu
+baseline,2026-12-31,bing-ai-mode,12,yes,no,tandfonline.com econ.berkeley.edu papers.ssrn.com businessperspectives.org mdpi.com
+baseline,2026-12-31,google-ai-mode,1,yes,no,london.edu papers.ssrn.com theconversation.com marketwatch.com evidenceinvestor.com researchgate.net amwatch.com alphaarchitect.com thesis.eur.nl arno.uvt.nl linkedin.com
+baseline,2026-12-31,google-ai-mode,2,yes,no,schwab.com pnc.com bankrate.com loftway.com movement.com cnbc.com freddiemac.com mortgage.com cliffsnotes.com
+baseline,2026-12-31,google-ai-mode,3,yes,no,cbsnews.com agsi.org quora.com aitimeline.in newsnationnow.com wusa9.com money.com fueltheguide.com katiecouric.com fox43.com dw.com
+baseline,2026-12-31,google-ai-mode,4,yes,no,aimspress.com ideas.repec.org econstor.eu quantpedia.com researchgate.net library.olympics.com pubsonline.informs.org
+baseline,2026-12-31,google-ai-mode,5,yes,no,americancentury.com investopedia.com barrons.com chase.com britannica.com forbes.com instagram.com
+baseline,2026-12-31,google-ai-mode,6,yes,no,reddit.com agronews.ua ebc.com fflw.org renewablematter.eu theconversation.com instagram.com youtube.com cnbc.com cocoaexplained.com worldpanelbynumerator.com cacaonoel.com cocoaradar.com briefs.co
+baseline,2026-12-31,google-ai-mode,7,yes,no,clevelandfed.org challengergray.com californiaforecast.com goldmansachs.com su.se jobzonerisk.com dallasfed.org papers.ssrn.com fisherinvestments.com econjared.substack.com tradingeconomics.com fokals.com en.macromicro.me investopedia.com reddit.com
+baseline,2026-12-31,google-ai-mode,8,yes,no,bundesregierung.de tagesspiegel.de adac.de blog.muenzkauf.de focus.de bundesverbraucherhilfe.de esyoil.com
+baseline,2026-12-31,google-ai-mode,9,yes,no,usda.gov ag.purdue.edu ers.usda.gov cambridge.org metafoodx.com thehill.com
+baseline,2026-12-31,google-ai-mode,10,yes,no,ai-seemarket.com northvane.app polymarket.com kalshi.com worldmonitor.app flexianalysis.ai sentimentick.com quicknode.com quantumvest.io stockgeist.ai lsports.eu predictsites.com
+baseline,2026-12-31,google-ai-mode,11,yes,no,papers.ssrn.com sciencedirect.com researchgate.net youtube.com kaabar-sofien.medium.com scribd.com
+baseline,2026-12-31,google-ai-mode,12,yes,no,mdpi.com jums.ub.uni-muenchen.de onlinelibrary.wiley.com rrpubs.com emerald.com investopedia.com econ.berkeley.edu researchgate.net digitalcommons.iwu.edu papers.ssrn.com scholarsarchive.byu.edu
+baseline,2026-12-31,chatgpt,1,yes,no,Alex Edmans and two more; papers.ssrn.com and 3 more
+baseline,2026-12-31,chatgpt,2,no,no,
+baseline,2026-12-31,chatgpt,3,yes,no,dallasfed.org
+baseline,2026-12-31,chatgpt,4,yes,no,Taylor & Francis Online and 4 more; Oxford Academic; zew.de
+baseline,2026-12-31,chatgpt,5,yes,no,VantageLedger and two more; Fidelity; Index Investment Lab; QuantLabs
+baseline,2026-12-31,chatgpt,6,yes,no,Reuters and one more; global report and two more
+baseline,2026-12-31,chatgpt,7,yes,no,clevelandfed.org; Wiley Online Library; San Francisco Fed
+baseline,2026-12-31,chatgpt,8,yes,no,adac.de; Reuters; DIE WELT
+baseline,2026-12-31,chatgpt,9,yes,no,ag.purdue.edu; Economic Research Service and one more; PubMed Central
+baseline,2026-12-31,chatgpt,10,yes,no,finvalia.ai infoblade.app aiamond.com stocktitan.net marketpsych.com
+baseline,2026-12-31,chatgpt,11,yes,no,papers.ssrn.com and 3 more; ScienceDirect
+baseline,2026-12-31,chatgpt,12,yes,no,Ohio State News and one more; PubMed Central and two more; National Bureau of Economic Research and 3 more; ScienceDirect and one more
+baseline,2026-12-31,gemini,1,yes,no,European Central Bank and one more
+baseline,2026-12-31,gemini,2,yes,no,Center for Retirement Research; Mortgage.com; The Guardian; Bankrate
+baseline,2026-12-31,gemini,3,yes,no,AiTimeline
+baseline,2026-12-31,gemini,4,yes,no,MOST Wiedzy; Science Daily
+baseline,2026-12-31,gemini,5,no,no,
+baseline,2026-12-31,gemini,6,no,no,
+baseline,2026-12-31,gemini,7,yes,no,Federal Reserve Bank of Cleveland; Diva-portal.org
+baseline,2026-12-31,gemini,8,yes,no,Edelmetalle aktuell; ZDFheute; live.deutsche-boerse.com; FOCUS online; Tagesspiegel
+baseline,2026-12-31,gemini,9,no,no,
+baseline,2026-12-31,gemini,10,yes,no,Action Network; Keyrock; course notes on behavioural economics
+baseline,2026-12-31,gemini,11,no,no,
+baseline,2026-12-31,gemini,12,yes,no,"University of California, Berkeley; Munich Personal RePEc Archive; BYU ScholarsArchive"
+baseline,2026-12-31,web-search (step 103's six),1,yes,no,
+baseline,2026-12-31,web-search (step 103's six),2,yes,no,
+baseline,2026-12-31,web-search (step 103's six),3,yes,no,
+baseline,2026-12-31,web-search (step 103's six),4,yes,no,
+baseline,2026-12-31,web-search (step 103's six),5,yes,no,
+baseline,2026-12-31,web-search (step 103's six),6,yes,no,
