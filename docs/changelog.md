@@ -7,6 +7,8 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-31 | Step 105: our score at the top of the predictions page, and the languages and regions as two menus, live in nine languages | [results](steps/page-top.md#results) |
+| 2026-12-31 | Step 21, step 3: the runner's second morning is a miss, its timer did not start it; the laptop leads the morning through the gate | [the morning](steps/move-to-runner.md#the-morning) |
 | 2026-12-30 | Step 49: the test at 30 graded guesses, read at the news guesser's 37: 22 came true, no better than a coin | [results](steps/our-guesses.md#results) |
 | 2026-12-30 | Step 48: the first two stated forecasts graded, both came true | [results](steps/stated-forecasts.md#results) |
 | 2026-12-30 | Step 101: over five evenings no kept guess links Bloomberg or six other paywalled sites; one of five links opened by hand does not carry its guess's news | [results](steps/free-links.md#results) |

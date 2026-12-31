@@ -11,6 +11,16 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-31: The laptop leads the morning through the gate, by the owner
+
+- **What:** the runner's morning of 2026-12-31 counts as a miss, so the laptop stays open for the
+  morning call until the gate of 2027-01-31, with the runner beside it.
+- **Why:** the outside timer did not start the run. Started by hand it was on time and right, but the
+  bar is for mornings nobody watches.
+- **Retires:** nothing; [2026-11-10's "the laptop stays open"](#2026-11-10-the-laptop-stays-open-by-the-owner)
+  keeps holding for the morning.
+- **Where:** [the mornings](steps/move-to-runner.md#the-morning).
+
 ## 2026-12-31: A page for each study, so AI tools can cite us, by the owner
 
 - **What:** each of ten measured studies gets a light page of its own in nine languages, its question as

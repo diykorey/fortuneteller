@@ -172,3 +172,27 @@ in all nine languages, so there it is a matter of being found but not chosen.
 - **Found on the way:** Google calls the site "GitHub Pages documentation" in its results.
 - **Step 103's six questions,** through web search by a fresh subagent: 0 of 6, an early reading.
 - **Not read yet:** Search Console's count and Umami's visits.
+
+### The words (2026-12-31)
+
+Approved by the owner 2026-12-31. The GitHub description and topics were set the same day:
+
+> Guesses whether prices will go up or down after the news, checks every guess, and studies what past
+> events did to markets. For fun, not financial advice.
+
+Topics: forecasting, stock-market, event-study, economics, news, open-data, python.
+
+The predictions page's title and description, the other eight written and checked by step 96's way (three
+strings of 16 rewritten once: French and Spanish had dropped *prices*, Dutch *when its time is up*):
+
+| | Title | Description |
+| --- | --- | --- |
+| en | Will prices go up or down? Guesses from the news, checked \| FortuneTeller | Free guesses on whether shares, oil, food, currencies and Bitcoin will go up or down after the news, each checked when its time is up. For fun, not financial advice. |
+| fr | Prix : hausse ou baisse ? Pronostics sur l'actu, vérifiés \| FortuneTeller | Actions, pétrole, denrées, monnaies, Bitcoin : hausse ou baisse après l'actu ? Prévisions gratuites, vérifiées à échéance. Pour le jeu, pas un conseil financier. |
+| de | Preise rauf oder runter? News-Prognosen, nachgeprüft \| FortuneTeller | Gratis-Prognosen nach den News: Steigen oder fallen Aktien, Öl, Lebensmittel, Währungen und Bitcoin? Nach Ablauf geprüft. Nur zur Unterhaltung, keine Anlageberatung. |
+| it | Prezzi su o giù? Previsioni dalle notizie, poi verificate \| FortuneTeller | Previsioni gratis dalle notizie: azioni, petrolio, cibo, valute e Bitcoin saliranno o scenderanno? Verificate a scadenza. Per gioco, non è consulenza finanziaria. |
+| es | ¿Suben o bajan los precios? Pronósticos de noticias, revisados \| FortuneTeller | Predicciones gratis según las noticias: ¿suben o bajan las acciones, el petróleo, los alimentos, las monedas y Bitcoin? Al acabar el plazo, vemos si acertaron. Solo por diversión, no es consejo financiero. |
+| nl | Prijzen omhoog of omlaag? Nieuwsvoorspellingen, nagekeken \| FortuneTeller | Gratis voorspellingen na het nieuws: gaan aandelen, olie, voedsel, valuta en Bitcoin omhoog of omlaag? Gecheckt zodra de tijd om is. Voor de lol, geen financieel advies. |
+| zh-Hans | 价格会涨还是会跌？看新闻做预测，事后逐条核对 \| FortuneTeller | 免费预测股票、石油、食品、各国货币和Bitcoin的价格会涨还是会跌。每条预测都根据新闻做出，到期后核对是否猜对。仅供娱乐，不构成投资建议。 |
+| ja | 相場は上がる？下がる？ニュースから予想して結果を答え合わせ \| FortuneTeller | 株、原油、食料、外国のお金（通貨）、ビットコインの値段が上がるか下がるかを、ニュースをもとに無料で予想。期間が終わったら、当たったかどうかを毎回答え合わせします。お楽しみ用のサイトで、投資の助言ではありません。 |
+| uk | Ціни зростуть чи впадуть? Прогнози з новин і перевірка \| FortuneTeller | Безкоштовні прогнози за новинами: куди підуть ціни на акції, нафту, продукти, валюти й Bitcoin. Кожен перевіряємо, коли мине його строк. Лише для розваги, не фінансова порада. |

@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 105: the top of the predictions page** ([the spec](steps/page-top.md#results)), done
+2026-12-31: our score on the first screen and the language and region rows as two menus, live in nine
+languages; the first card starts 41 to 67 px higher on a phone.
+
 **Step 49: our guesses** ([the spec](steps/our-guesses.md#results)), done 2026-12-30: the test at 30
 graded guesses, read late: 22 of the news guesser's 37 graded came true, no better than a coin
 (p 0.162, bar 0.01), as expected. The guessing goes on under step 50.
@@ -273,11 +277,9 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 
 - **Step 106: seen by search and AI tools** ([the spec](steps/visibility.md)): a page for each of ten
   studies, the sitemap kept current, and twelve fixed questions put to AI tools before and after.
-  Chosen 2026-12-31 by the owner. Next: the baseline, before anything else changes.
-- **Step 105: the top of the predictions page** ([the spec](steps/page-top.md)): our score on the
-  first screen and the language and region rows as two menus, in nine languages. Asked 2026-12-31
-  by the owner. Built, all six rules met: the first card starts 41 to 67 px higher on a phone.
-  Next: the owner's yes to the screenshots.
+  Chosen 2026-12-31 by the owner. The baseline, 2026-12-31: 0 of 48
+  answers cite us. The sitemap fix merged and the GitHub words set the same day. Next: the first study
+  page, for the owner's yes.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. Spec merged (#634); built in April 2027, by 2027-04-30.
@@ -407,8 +409,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   jobs report 2026-12-04 pass all three bars, so the shadow passes. Next: step 3, the morning call and the
   evening scoring moved to the runner, by the owner ([the spec](steps/move-to-runner.md)); the
   gate's four weeks must start by 2027-01-03. The morning's move is built, merged after
-  2026-12-17's claims; its first day, 2026-12-23, passes, and its second is 2026-12-31, the last
-  allowed (12-24 had no release).
+  2026-12-17's claims; its first day, 2026-12-23, passes; its second, 2026-12-31, is a miss: the outside
+  timer did not start it. The laptop leads the morning through the gate of 2027-01-31, by the owner.
   The runner's page, in shadow, equalled the laptop's on both its evenings, 2026-12-15 (84 files)
   and 12-16 (86), so it passes. The evening's move is merged. Its first evening, 2026-12-17, failed
   twice on Nasdaq's calendar timing out on the runner (#726), and the laptop graded in its place;

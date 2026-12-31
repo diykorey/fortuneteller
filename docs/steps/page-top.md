@@ -104,3 +104,6 @@ what they printed, the words' checks and the reader's answers are in [`page-top.
    found it. All six were written again and pass.
 6. **Met,** four of four. The reader also asked where the underlined line leads, and found
    "a guess with no record yet" on a card at odds with the line above it. Neither is changed here.
+
+**Step 2, 2026-12-31: live** in all nine languages by 16:31 Kyiv time, after the owner's yes at 01:23
+the same day ([#48](https://github.com/diykorey/fortuneteller/pull/48)).
