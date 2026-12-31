@@ -11,6 +11,18 @@ amended there with a date.
 Each entry: **what** was decided, **why**, what it **retires**, and **where** the detail is. *By the
 owner* marks a choice the owner made over another on the table.
 
+## 2026-12-31: A page for each study, so AI tools can cite us, by the owner
+
+- **What:** each of ten measured studies gets a light page of its own in nine languages, its question as
+  the title; the sitemap is kept current and search engines are told of changes; twelve fixed
+  questions are put to AI tools before and after, and what is kept is decided on 2027-02-28.
+- **Why:** the studies are our only first-hand findings, and all sit on one 980 KB page whose title
+  matches nothing people ask.
+- **Retires:** step 103's "no new words written for search terms", for these pages, the predictions
+  page's title and description, and the GitHub description.
+- **Not chosen:** only the quick fixes; a page per guess or per market; more on `llms.txt`; paid tools.
+- **Where:** [step 106](steps/visibility.md).
+
 ## 2026-12-31: The score at the top and two menus, by the owner
 
 - **What:** the predictions page says on its first screen how many checked news guesses came true,

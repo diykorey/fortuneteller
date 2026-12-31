@@ -784,6 +784,12 @@ Terms are grouped by what they are about, alphabetical within each group.
   tool for a site's owner, showing which pages Google has indexed and the searches that showed them.
 - **llms.txt** — *added 2026-12-14* ([found online](steps/found-online.md)): a plain text file at
   a site's root describing the site and its pages for AI tools; a proposal, not a standard.
+- **IndexNow** — *added 2026-12-31* ([step 106](steps/visibility.md)): a free way for a site to tell
+  search engines, Bing among them, that a page changed, instead of waiting to be visited.
+- **Study page** — *added 2026-12-31* ([step 106](steps/visibility.md)): a page of its own for one
+  study, its question as the title.
+- **Cited** — *added 2026-12-31* ([step 106](steps/visibility.md)): an AI tool's answer, or its
+  list of sources, links to our site or our repository.
 - **CVD** (colour vision deficiency) — *added 2026-12-13*: colour blindness, most often of
   red and green; about 1 man in 12 has some form.
 - **ERS** (Economic Research Service) — *added 2026-12-03* ([step 75](steps/usda-food-forecasts.md)):
