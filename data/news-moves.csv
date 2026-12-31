@@ -240,3 +240,10 @@ day,market,symbol,move,link,model
 2026-12-30,Palo Alto Networks shares,,up about 5.1% to a record high,https://www.investing.com/news/stock-market-news/why-is-palo-alto-networks-stock-surging-today-93CH-5107532,claude-opus-5-5
 2026-12-30,SentinelOne shares,,jumped 11.7% to a one-year high of $40.86,https://finance.yahoo.com/markets/stocks/articles/sentinelone-stock-jumps-11-7-215409041.html,claude-opus-5-5
 2026-12-30,RS Group shares,,plunged about 6.3% after a cybersecurity incident and a profit warning,https://www.investing.com/news/stock-market-news/why-is-rs-stock-plunging-today-93CH-5107141,claude-opus-5-5
+2026-12-31,copper,,"US futures up 10% to $6.031/lb, the best day since July 2025; one report says they briefly rose more than 19% intraday, a record",https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html,claude-opus-5-5
+2026-12-31,Brent crude oil,BRN,up 7% to $90.33,https://cnbc.com/2026/12/31/treasury-yields-iran-war.html,claude-opus-5-5
+2026-12-31,WTI crude oil,,up 5.9% to $80.87,https://cnbc.com/2026/12/31/treasury-yields-iran-war.html,claude-opus-5-5
+2026-12-31,US Treasury 10Y,UST10Y / ZN,yield jumps to 5.2%,https://cnbc.com/2026/12/31/treasury-yields-iran-war.html,claude-opus-5-5
+2026-12-31,Freeport-McMoRan,,up 12.5%,https://cnbc.com/2026/12/31/copper-prices-trump-tariff.html,claude-opus-5-5
+2026-12-31,silver,,"surges 7% (spot $43.86, up 7.26%)",https://usagold.com/daily-precious-metals-market-report-december-31-2026,claude-opus-5-5
+2026-12-31,Bitcoin,BTC,"surges over 7% intraday past $51,000 to a one-month high",https://www.tradingkey.com/analysis/cryptocurrencies/btc/262366002-crypto-bitcoin-btc-price-etf-fed-xau-gold-tradingkey,claude-opus-5-5
