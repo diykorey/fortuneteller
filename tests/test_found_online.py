@@ -78,6 +78,20 @@ def test_another_guessers_card_is_written_in_the_pages_language(tmp_path: Path) 
     assert "Öl tiefer." in cards and "Mehr Öl." in cards and "Oil lower." not in cards
 
 
+def test_the_site_files_written_are_the_ones_both_jobs_commit(tmp_path: Path) -> None:
+    # given an empty site
+    # when its site-wide files are written
+    cli.write_site_files(tmp_path)
+
+    # then each is named wherever a job commits the pages, on the laptop and on the runner
+    written = " ".join(f"docs/{f.name}" for f in sorted(tmp_path.iterdir(), reverse=True))
+    root = DOCS.parent
+    for job in ("scripts/release-day.sh", ".github/workflows/jobs.yml"):
+        text = (root / job).read_text()
+        pages = re.findall(r"docs/(?:predicts docs/scoreboard|scoreboard docs/predicts).*", text)
+        assert pages and all(written in line for line in pages), job
+
+
 def test_the_head_block_is_written_once() -> None:
     # given a page written with its head block
     html = "<html><head><title>T</title></head><body></body></html>"

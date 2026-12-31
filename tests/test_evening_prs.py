@@ -22,6 +22,9 @@ from fortuneteller import study
 SCRIPT = Path(__file__).parents[1] / "scripts" / "release-day.sh"
 GIT = shutil.which("git") or "git"
 
+# What the stand-in for `scoreboard` writes, and an evening's page pull request must hold.
+PAGES = ["docs/llms.txt", "docs/scoreboard/data.json", "docs/sitemap.xml"]
+
 GH = """#!/usr/bin/env bash
 echo "gh $*" >> "$CALLS"
 case "$1 $2" in
@@ -58,7 +61,9 @@ case "$5" in
         [ -z "${PUMP_FAILS:-}" ] || exit 1
         echo "Berlin,e5,1.779" > "$dir/docs/predicts/pump-today.csv" ;;
     triggers) echo "2026-11-23,a trigger,graded" >> "$dir/data/trigger-log.csv" ;;
-    scoreboard) echo '{"written": "tonight"}' > "$dir/docs/scoreboard/data.json" ;;
+    scoreboard)
+        echo '{"written": "tonight"}' > "$dir/docs/scoreboard/data.json"
+        echo tonight | tee "$dir/docs/sitemap.xml" > "$dir/docs/llms.txt" ;;
     score) echo "${SCORED:-nothing to score}" ;;
     big-moves) [ -z "${BIG:-}" ] || echo "day,market" > "$dir/data/big-moves.csv" ;;
     guess)
@@ -133,6 +138,8 @@ def _job(tmp_path: Path) -> Job:
         "data/score.txt": "nothing to score\n",
         "data/calls.csv": CALLS_HEADER,
         "docs/scoreboard/data.json": '{"written": "yesterday"}\n',
+        "docs/sitemap.xml": "yesterday\n",
+        "docs/llms.txt": "yesterday\n",
         "docs/predicts/front.csv": "stated,market\n",
         "docs/predicts/front-next.csv": "stated,market\n",
         "docs/predicts/our-guesses.csv": "market,statement\n",
@@ -246,7 +253,7 @@ def test_the_pages_are_merged_apart_from_the_triggers_log_and_no_front_is_propos
     assert "--merge triggers-" not in log
     pages = _git(job.job, "show", "--name-only", "--format=", "scoreboard-" + day).split()
     trigger = _git(job.job, "show", "--name-only", "--format=", "triggers-" + day).split()
-    assert pages == ["docs/scoreboard/data.json"]
+    assert pages == PAGES
     assert trigger == ["data/trigger-log.csv"]
     assert "--head front-" not in log and "notify" not in log
 
@@ -279,7 +286,7 @@ def test_the_big_moves_go_in_a_pull_request_of_their_own(tmp_path: Path) -> None
     moves = _git(job.job, "show", "--name-only", "--format=", "moves-2026-12-12").split()
     pages = _git(job.job, "show", "--name-only", "--format=", "scoreboard-2026-12-12").split()
     assert moves == ["data/big-moves.csv"]
-    assert pages == ["docs/scoreboard/data.json"]
+    assert pages == PAGES
     assert "--merge moves-2026-12-12" in log and "--merge scoreboard-2026-12-12" in log
 
 
@@ -508,7 +515,7 @@ def test_the_morning_reads_pump_prices_after_the_call_and_merges_their_page(
     assert "uv scoreboard key=none" in lines[pump + 1 :]
     day = next(w for w in log.split() if w.startswith("pump-")).removeprefix("pump-")
     shown = _git(job.job, "show", "--name-only", "--format=", "pump-" + day).split()
-    assert shown == ["docs/predicts/pump-today.csv", "docs/scoreboard/data.json"]
+    assert shown == sorted(["docs/predicts/pump-today.csv", *PAGES])
     assert "--merge pump-" + day in log
     assert "--merge calls-" not in log
 
@@ -1079,7 +1086,11 @@ def _runner_publishes(
     bin_dir.mkdir()
     _stub(bin_dir, "git", f'#!/usr/bin/env bash\nexec {GIT} "$@"\n')
     _stub(bin_dir, "gh", RUNNER_GH)
-    _stub(bin_dir, "uv", "#!/usr/bin/env bash\necho tonight >docs/scoreboard/data.json\n")
+    _stub(
+        bin_dir,
+        "uv",
+        "#!/usr/bin/env bash\necho tonight | tee docs/{scoreboard/data.json,sitemap.xml,llms.txt}\n",
+    )
     temp = tmp_path / "runner-temp"
     temp.mkdir()
     env = job.env | {
@@ -1120,7 +1131,7 @@ def test_the_runner_merges_the_score_on_passing_checks_and_asks_for_the_page(
     assert _files(clone, branch) == [
         "data/score.txt",
         "data/trigger-log.csv",
-        "docs/scoreboard/data.json",
+        *PAGES,
     ]
     head = _git(clone, "rev-parse", branch).strip()
     assert f"gh workflow run ci.yml -R a/b --ref {branch}" in log
@@ -1141,7 +1152,7 @@ def test_the_runner_with_nothing_to_score_leaves_the_triggers_for_a_person(tmp_p
     # then the page is merged alone, and the log waits in its own pull request
     clone = tmp_path / "clone"
     assert code == 0, log
-    assert _files(clone, f"scoreboard-{_today()}") == ["docs/scoreboard/data.json"]
+    assert _files(clone, f"scoreboard-{_today()}") == PAGES
     assert _files(clone, f"triggers-{_today()}") == ["data/trigger-log.csv"]
     assert f"scoreboard-{_today()}\n" in log[log.index("pr merge") :]
     assert "pr merge" not in log[log.index("pages/builds") :]

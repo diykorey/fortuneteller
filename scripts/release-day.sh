@@ -219,15 +219,15 @@ pump_today() {
         git -C "$job_tree" switch -q --discard-changes --detach origin/main
         return 0
     fi
-    [ -n "$(git -C "$job_tree" status --porcelain -- docs/predicts docs/scoreboard)" ] || return 0
+    [ -n "$(git -C "$job_tree" status --porcelain -- docs/predicts docs/scoreboard docs/sitemap.xml docs/llms.txt)" ] || return 0
     # An earlier day's pump pull request, left open, holds only the job's commit: today's replaces it.
     for old in $(gh pr list -R "$repo" --state open --json headRefName \
         --jq '.[].headRefName | select(startswith("pump-"))'); do
         gh pr close -R "$repo" --delete-branch "$old" || true
     done
     if git -C "$job_tree" switch -q -C "$pump" &&
-        git -C "$job_tree" add -- docs/predicts docs/scoreboard &&
-        git -C "$job_tree" commit -q -m "German pump prices on $day" -- docs/predicts docs/scoreboard &&
+        git -C "$job_tree" add -- docs/predicts docs/scoreboard docs/sitemap.xml docs/llms.txt &&
+        git -C "$job_tree" commit -q -m "German pump prices on $day" -- docs/predicts docs/scoreboard docs/sitemap.xml docs/llms.txt &&
         git -C "$job_tree" -c credential.helper= -c credential.helper='!gh auth git-credential' \
             push -q "https://github.com/$repo.git" "$pump" &&
         gh pr create -R "$repo" --base main --head "$pump" --title "German pump prices on $day" \
@@ -621,7 +621,7 @@ if ! git -C "$job_tree" diff --quiet -- "$file"; then
     # The scoreboard (docs/steps/scoreboard.md) is rewritten into the same pull request.
     FT_CALLS_PATH=data/calls.csv uv run --directory "$job_tree" fortuneteller scoreboard ||
         report "fortuneteller scoreboard exited $?"
-    files="$file docs/scoreboard docs/predicts"
+    files="$file docs/scoreboard docs/predicts docs/sitemap.xml docs/llms.txt"
     [ -z "$log_changed" ] || files="$files $log"
     open_pr "Score the calls on $evening" "score-$evening" \
         "Graded by the evening score at $(date -u +%H:%M:%SZ), after the closes."
@@ -638,12 +638,12 @@ else
     # reports ahead on it stay current; it goes with the triggers' log when that changed.
     FT_CALLS_PATH=data/calls.csv uv run --directory "$job_tree" fortuneteller scoreboard ||
         report "fortuneteller scoreboard exited $?"
-    page_changed=$(git -C "$job_tree" status --porcelain -- docs/scoreboard docs/predicts)
+    page_changed=$(git -C "$job_tree" status --porcelain -- docs/scoreboard docs/predicts docs/sitemap.xml docs/llms.txt)
     # The pages, the guess ledger among them, go in a pull request merged on passing checks; the
     # triggers' log in one of its own that waits for a person, so the evening's guesses never wait
     # with it (step 57, R11, docs/steps/technical-fixes.md; #433 held them on 2026-11-23).
     if [ -n "$page_changed" ]; then
-        files="docs/scoreboard docs/predicts"
+        files="docs/scoreboard docs/predicts docs/sitemap.xml docs/llms.txt"
         open_pr "Write the page on $evening" "scoreboard-$evening" \
             "Written by the evening score at $(date -u +%H:%M:%SZ), with nothing to score."
         if checks_pass "scoreboard-$evening"; then

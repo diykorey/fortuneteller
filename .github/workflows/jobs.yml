@@ -262,7 +262,7 @@ jobs:
           }
           log=data/trigger-log.csv
           FT_CALLS_PATH=data/calls.csv uv run fortuneteller scoreboard 2>&1 | tee out/scoreboard.txt
-          files=(docs/scoreboard docs/predicts)
+          files=(docs/scoreboard docs/predicts docs/sitemap.xml docs/llms.txt)
           log_changed=$(git status --porcelain -- "$log")
           branch=
           if ! git diff --quiet -- data/score.txt; then
