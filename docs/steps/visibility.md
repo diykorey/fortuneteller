@@ -148,3 +148,26 @@ owner's to do once the study pages are live, and gets its own step.
   reworded, if later, so it does not change daily.
 - **IndexNow's key** is public by design: a text file under `/fortuneteller/`, which covers the
   addresses beneath it. A page is submitted when its file changed since the last submission.
+
+## Results
+
+### The baseline (2026-12-31)
+
+**In plain words:** none of the 48 answers links to us, as expected. Google has the predictions page
+in all nine languages, so there it is a matter of being found but not chosen.
+
+| Tool | Answers that showed sources | Cited, questions 1 to 10 | Cited, controls |
+| --- | --- | --- | --- |
+| Google's AI Mode | 12 of 12 | 0 of 10 | 0 of 2 |
+| Bing's AI Mode | 12 of 12 | 0 of 10 | 0 of 2 |
+| ChatGPT | 11 of 12 | 0 of 10 | 0 of 2 |
+| Gemini | 8 of 12 | 0 of 10 | 0 of 2 |
+
+- **The evidence** is [every answer's sources](visibility-answers.csv). ChatGPT and Gemini fold some
+  sources behind "and one more"; those were opened only for ChatGPT's question 10, so a link to us
+  behind another fold would have been missed.
+- **ChatGPT's questions 1 and 2 were asked twice,** the first time before its source labels could be read.
+- **Indexed:** a `site:` search on Google lists nine pages, `predicts/` in each language, and neither
+  a stats page nor the scoreboard. Bing's showed an empty page, so nothing is known there.
+- **Found on the way:** Google calls the site "GitHub Pages documentation" in its results.
+- **Not read yet:** Search Console's count and Umami's visits.
