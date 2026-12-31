@@ -166,6 +166,9 @@ whether they are.
   chip's link is `<code>/`, or `./` for English, and a click on one keeps that language. The
   address's `#` part is kept on the page's own address, not the base's.
 
+*Amended 2026-12-31:* the audit also reads each study's own page in nine languages
+([step 106](visibility.md)), held to checks 0 to 9; the 19 pages and their bars stand as they were.
+
 ## The steps
 
 | # | Step | Done when |

@@ -630,5 +630,15 @@
   "basket.rose.prices": "Die Preise stiegen in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
   "basket.rose.index": "Der Index stieg in {up, plural, other {#}} von {years, plural, one {# Jahr} other {# Jahren}}.",
   "theme.dark": "Dunkles Design",
-  "top.score": "Unsere News-Tipps: {right} von {checked} geprüften richtig, Münzwurf: etwa {coin}.{luck, select, yes { Vielleicht nur Glück.} other {}}"
+  "top.score": "Unsere News-Tipps: {right} von {checked} geprüften richtig, Münzwurf: etwa {coin}.{luck, select, yes { Vielleicht nur Glück.} other {}}",
+  "study.sports.question": "Fallen die Aktienkurse eines Landes, wenn seine Nationalmannschaft verliert?",
+  "study.sports.answer": "Nein, dafür gibt es keine verlässlichen Belege. Wir haben 310 Niederlagen von Fußball-Nationalmannschaften bei Welt- und Europameisterschaften ausgewertet. Am nächsten Handelstag fielen die Aktienkurse im Land der unterlegenen Mannschaft 111-mal, 90-mal stiegen sie und 109-mal blieben sie ungefähr gleich. Es gab also etwas mehr Rückgänge als Anstiege, und das passt zu dem, was eine Studie aus dem Jahr 2007 festgestellt hat. Der Unterschied ist aber zu klein, um Zufall auszuschließen. Auch bei Basketball und Baseball zeigte sich kein Effekt. Beim Eishockey tauchte zwar ein Muster auf, doch es hielt sich nicht über die Zeit.",
+  "study.sports.sources": "Fußballergebnisse: der Datensatz <a href=\"https://github.com/martj42/international_results\">International football results</a>, der frei weiterverwendet werden darf. Andere Sportarten: Wikipedia, für die ältesten Spiele in Europa zusätzlich die FIBA, der internationale Basketballverband. Börsenindizes: Yahoo Finance. Studie von 2007: <a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a> von Alex Edmans, Diego García und Øyvind Norli.",
+  "studypage.found": "Was wir herausgefunden haben",
+  "studypage.checked": "So haben wir es geprüft",
+  "studypage.sources": "Woher die Zahlen stammen",
+  "studypage.measured": "Gemessen am {day}.",
+  "studypage.detail": "Die vorab festgelegten Regeln, alle Zählungen und der Programmcode sind <a href=\"{spec}\">öffentlich und für alle nachprüfbar</a>.",
+  "studypage.more": "Alle unsere Studien",
+  "studypage.link": "Auf eigener Seite öffnen"
 }

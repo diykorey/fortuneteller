@@ -626,5 +626,15 @@
   "basket.rose.prices": "これらの価格が上がったのは、過去{years, plural, other {#}}年のうち{up, plural, other {#}}年です。",
   "basket.rose.index": "過去{years, plural, other {#}}年のうち、指数が上がったのは{up, plural, other {#}}年でした。",
   "theme.dark": "ダークモード",
-  "top.score": "ニュースからの当サイト予想、判定済{checked}件中{right}件的中。コイン投げなら約{coin}件。{luck, select, yes {偶然かも。} other {}}"
+  "top.score": "ニュースからの当サイト予想、判定済{checked}件中{right}件的中。コイン投げなら約{coin}件。{luck, select, yes {偶然かも。} other {}}",
+  "study.sports.question": "代表チームが負けると、その国の株価は下がる？",
+  "study.sports.answer": "結論から言うと、そうしたことが起きるという信頼できる証拠は見つかりませんでした。ワールドカップと欧州選手権でのサッカー代表チームの敗戦310試合を調べたところ、負けた国の株価は次の取引日に111回下がり、90回上がり、109回はほとんど変わりませんでした。下がった回数が上がった回数をいくらか上回っており、これは2007年の研究の結果とも一致します。ただし、その差は小さく、偶然である可能性を否定できません。バスケットボールと野球でも影響は見られませんでした。アイスホッケーではある傾向が見られたものの、時間がたつと続きませんでした。",
+  "study.sports.sources": "サッカーの試合結果：<a href=\"https://github.com/martj42/international_results\">International football results</a>（自由に再利用できるデータセット）。その他の競技の結果：Wikipedia。最も古いヨーロッパの試合は、バスケットボールの国際連盟であるFIBAのデータも使用。株価指数：Yahoo Finance。2007年の研究：Alex Edmans、Diego García、Øyvind Norliによる論文<a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a>。",
+  "studypage.found": "私たちがわかったこと",
+  "studypage.checked": "私たちの調べ方",
+  "studypage.sources": "データの出典",
+  "studypage.measured": "{day}に測定しました。",
+  "studypage.detail": "データを見る前に決めたルール、すべての集計結果、プログラムのコードは、<a href=\"{spec}\">どなたでも確認できるよう公開しています</a>。",
+  "studypage.more": "私たちの研究をすべて見る",
+  "studypage.link": "個別ページで見る"
 }

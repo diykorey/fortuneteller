@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Step 99: the reader's kept theme, set before the page is painted. */
+try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept === 'dark') document.documentElement.setAttribute('data-theme', kept); } catch (e) { /* the device's theme */ }
+</script>
+<title>Fallen die Aktienkurse eines Landes, wenn seine Nationalmannschaft verliert?</title>
+<meta name="description" content="Nein, dafür gibt es keine verlässlichen Belege. Wir haben 310 Niederlagen von Fußball-Nationalmannschaften bei Welt- und Europameisterschaften ausgewertet. Am nächsten Handelstag fielen die Aktienkurse im Land der unterlegenen Mannschaft 111-mal, 90-mal stiegen sie und 109-mal blieben sie ungefähr gleich. Es gab also etwas mehr Rückgänge als Anstiege, und das passt zu dem, was eine Studie aus dem Jahr 2007 festgestellt hat. Der Unterschied ist aber zu klein, um Zufall auszuschließen. Auch bei Basketball und Baseball zeigte sich kein Effekt. Beim Eishockey tauchte zwar ein Muster auf, doch es hielt sich nicht über die Zeit.">
+<link rel="icon" href="../../../fonts/../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../fonts/../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../fonts/../apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ed3ca059-ba91-40f1-937c-ace5118ffcb0"
+  data-do-not-track="true" data-domains="diykorey.github.io"></script>
+<style>
+/* Step 97: two free typefaces (SIL Open Font License, fonts/OFL.txt) served beside the page,
+   Latin and Cyrillic subsets; Chinese and Japanese keep the reader's system fonts. */
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+:root {
+  --bg: #ffffff; --card: #ffffff; --line: #d9d9d9; --rule: #121212; --ink: #121212;
+  --text: #2a2a2a; --muted: #4d4d4d; --accent: #1a4a80; --accent-soft: #f5f5f5; --guess: #4d4d4d;
+  --guess-soft: transparent; --hunch: #f5f5f5; --chip: #f5f5f5; --up: #0a5c2b; --up-soft: #f5f5f5;
+  --down: #a3201f; --down-soft: #f5f5f5; --shadow: none;
+  --true: #257de0; --false: #f47230; --wait: #d1d5db; --share: #6a4ce2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 18px/1.55 "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+:lang(zh), :lang(ja) { font-family: ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3, .statement { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+:lang(zh) :is(h1, h2, h3, .statement), :lang(ja) :is(h1, h2, h3, .statement) { font-family: ui-serif, serif; }
+p, main > ul { max-width: 70ch; }
+main { max-width: 860px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { font-size: clamp(30px, 6vw, 42px); letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.15; }
+h2 { margin: 32px 0 10px; font-size: 24px; border-top: 2px solid var(--rule); padding-top: 10px; }
+.lede { color: var(--muted); }
+a { color: var(--accent); }
+.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+ol.all { list-style: none; padding: 0; display: grid; gap: 10px; }
+ol.all li { border-top: 1px solid var(--rule); padding: 14px 0; overflow-wrap: anywhere; }
+
+
+.meta { font-size: 15px; color: var(--muted); }
+.statement { font-weight: 600; font-size: 19px; margin: 6px 0; }
+ol.all p { margin: 6px 0; font-size: 16px; }
+.switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.switch button { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+section.kind h3 { margin: 18px 0 2px; font-size: 17px; }
+section.kind svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 4px 0 8px; overflow: visible; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .tick { fill: var(--muted); font-size: 14px; }
+svg .true { fill: var(--true); } svg .false { fill: var(--false); } svg .wait { fill: var(--wait); }
+svg .so-far { fill: none; stroke: var(--share); stroke-width: 2; }
+svg .day { fill: var(--card); stroke: var(--share); stroke-width: 2; }
+.legend { font-size: 15px; color: var(--muted); margin: 4px 0; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.key:first-child { margin-left: 0; }
+.key.true { background: var(--true); } .key.false { background: var(--false); } .key.wait { background: var(--wait); }
+.key.dot { border: 2px solid var(--share); border-radius: 50%; background: var(--card); }
+.key.line { height: 2px; vertical-align: 4px; background: var(--share); border-radius: 0; }
+details { font-size: 16px; margin-bottom: 8px; }
+.theme { flex: none; float: right; margin-left: 12px; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line);
+  border-radius: 50%; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+</style>
+<!-- step 103 -->
+<link rel="canonical" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/de/">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/" hreflang="en">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/fr/" hreflang="fr">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/de/" hreflang="de">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/it/" hreflang="it">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/es/" hreflang="es">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/nl/" hreflang="nl">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/zh-Hans/" hreflang="zh-Hans">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/ja/" hreflang="ja">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/uk/" hreflang="uk">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/" hreflang="x-default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fallen die Aktienkurse eines Landes, wenn seine Nationalmannschaft verliert?">
+<meta property="og:description" content="Nein, dafür gibt es keine verlässlichen Belege. Wir haben 310 Niederlagen von Fußball-Nationalmannschaften bei Welt- und Europameisterschaften ausgewertet. Am nächsten Handelstag fielen die Aktienkurse im Land der unterlegenen Mannschaft 111-mal, 90-mal stiegen sie und 109-mal blieben sie ungefähr gleich. Es gab also etwas mehr Rückgänge als Anstiege, und das passt zu dem, was eine Studie aus dem Jahr 2007 festgestellt hat. Der Unterschied ist aber zu klein, um Zufall auszuschließen. Auch bei Basketball und Baseball zeigte sich kein Effekt. Beim Eishockey tauchte zwar ein Muster auf, doch es hielt sich nicht über die Zeit.">
+<meta property="og:url" content="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/de/">
+<meta property="og:image" content="https://diykorey.github.io/fortuneteller/scoreboard/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fallen die Aktienkurse eines Landes, wenn seine Nationalmannschaft verliert?", "description": "Nein, dafür gibt es keine verlässlichen Belege. Wir haben 310 Niederlagen von Fußball-Nationalmannschaften bei Welt- und Europameisterschaften ausgewertet. Am nächsten Handelstag fielen die Aktienkurse im Land der unterlegenen Mannschaft 111-mal, 90-mal stiegen sie und 109-mal blieben sie ungefähr gleich. Es gab also etwas mehr Rückgänge als Anstiege, und das passt zu dem, was eine Studie aus dem Jahr 2007 festgestellt hat. Der Unterschied ist aber zu klein, um Zufall auszuschließen. Auch bei Basketball und Baseball zeigte sich kein Effekt. Beim Eishockey tauchte zwar ein Muster auf, doch es hielt sich nicht über die Zeit.", "url": "https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/de/", "inLanguage": "de"}</script>
+<!-- /step 103 -->
+</head>
+<body>
+<main>
+<button type="button" class="theme" id="theme" aria-label="Dunkles Design"></button>
+<p class="meta"><a href="../../../de/">FortuneTeller</a></p>
+<h1>Fallen die Aktienkurse eines Landes, wenn seine Nationalmannschaft verliert?</h1>
+<p class="statement">Nein, dafür gibt es keine verlässlichen Belege. Wir haben 310 Niederlagen von Fußball-Nationalmannschaften bei Welt- und Europameisterschaften ausgewertet. Am nächsten Handelstag fielen die Aktienkurse im Land der unterlegenen Mannschaft 111-mal, 90-mal stiegen sie und 109-mal blieben sie ungefähr gleich. Es gab also etwas mehr Rückgänge als Anstiege, und das passt zu dem, was eine Studie aus dem Jahr 2007 festgestellt hat. Der Unterschied ist aber zu klein, um Zufall auszuschließen. Auch bei Basketball und Baseball zeigte sich kein Effekt. Beim Eishockey tauchte zwar ein Muster auf, doch es hielt sich nicht über die Zeit.</p>
+<p class="meta">Gemessen am 9. Dezember 2026.</p>
+<h2>Was wir herausgefunden haben</h2>
+<ul><li><b>Kein Anzeichen dafür.</b> Nach Siegen, Unentschieden (Spielen, die gleich ausgingen) und Niederlagen im Fußball, Basketball und Baseball, nach Kanadas Finals und nach dem Super Bowl stiegen die Märkte, blieben etwa gleich oder fielen etwa so oft, wie sie es an diesem Wochentag gewöhnlich tun. Diese Seite zählt einen Unterschied nur, wenn der Zufall allein ihn seltener als 1-mal von 100 hervorbrächte. Bei 12 hier geprüften Gruppen von Ergebnissen ließe eine lockerere Grenze manche Zufallsergebnisse als Vorhersagen durchgehen. Keine dieser Gruppen kam durch. Am knappsten waren Fußballniederlagen: Nach 310 davon fielen die Märkte 111-mal, stiegen 90-mal und blieben 109-mal etwa gleich. Das neigt zu Verlusten, wie die Studie von 2007 fand, aber eine so große Neigung ergibt sich allein durch Zufall etwa 1,5-mal von 100.</li> <li><b>Eishockey: ein Muster, das nicht hielt.</b> Im Eishockey gab es 1.033 Niederlagen. Nach 669 davon stieg oder fiel der Markt des Landes deutlich, und nach 410 davon stieg er, also 61 %. An diesen Wochentagen steigt er, wenn man nur die Tage mit deutlichem Steigen oder Fallen zählt, gewöhnlich in etwa 53 % der Fälle. Also haben wir es so getestet, wie man eine Vorhersage nutzen würde. Wir sind die Niederlagen der Reihe nach durchgegangen und haben vor jeder nur auf die Niederlagen davor geschaut. Wo diese früheren Niederlagen die Neigung schon zeigten, haben wir auf „steigt“ getippt. Das ergab einen Tipp für 583 der 1.033 Niederlagen; bei den übrigen waren die früheren Niederlagen zu wenige oder zeigten die Neigung nicht. Diesmal jeden Tag gezählt, auch die Tage, an denen der Markt etwa gleich blieb, stieg er nach 229 dieser 583, 39 von 100. Das ist kaum mehr als die 35 von 100, mit denen er an jedem solchen Tag steigt, auf dieselbe Weise gezählt. Diese Seite verlangt, dass ein so getestetes Muster mindestens 60-mal von 100 richtig liegt. Zudem werden die meisten dieser Spiele in wenigen Wochen im Mai ausgetragen, viele am selben Tag, sodass dieselben Börsentage vielfach gezählt werden. Nach Eishockeysiegen blieben die Märkte etwas öfter als üblich etwa gleich, etwa 38-mal von 100 statt 34. Auf dieselbe Weise getestet, lag der Tipp 43-mal von 111 richtig, 39 von 100, also hielt auch das nicht.</li> <li><b>Nichts hier sagt, was ein Markt nach einem Spiel tun wird.</b></li></ul>
+<h2>So haben wir es geprüft</h2>
+<p>Verhält sich der Aktienmarkt eines Landes am nächsten Handelstag (dem nächsten Tag, an dem die Börse offen ist) anders, nachdem seine Nationalmannschaft ein großes Spiel gewonnen oder verloren hat? Eine Studie von 2007 fand, dass die Märkte nach einer Fußballniederlage fallen. Wir haben 15.213 Ergebnisse aus sechs Arten von Wettbewerben gesammelt, eines je Mannschaft und Spiel: Männerfußball bei Welt- und Europameisterschaften, seit 1974; Männer-Eishockey bei Olympischen Spielen und Weltmeisterschaften; Männer-Basketball bei Olympischen Spielen, Welt- und Europameisterschaften; die World Baseball Classic im Baseball; Finals der nordamerikanischen Eishockey-, Basketball- und Baseballligen zwischen einem kanadischen und einem US-Team; und der Super Bowl, einmal für die USA gezählt. 4.950 davon ließen sich prüfen. Die übrigen stammten aus Ländern, deren Aktienindex wir nicht lesen konnten, lagen vor dem Beginn der Aufzeichnungen des Index oder fielen auf einen bereits gezählten Börsentag. Für jedes Ergebnis haben wir den wichtigsten Aktienindex des Landes am nächsten Handelstag genommen. Der Index ist eine Zahl, die die Aktienkurse der größten Unternehmen des Landes zusammenfasst. Wir haben notiert, ob er stieg, fiel oder etwa gleich blieb. „Etwa gleich“ heißt eine kleine Bewegung: An einem gewöhnlichen Tag ist ein Drittel der Bewegungen dieses Index so klein oder kleiner. Das haben wir damit verglichen, wie sich derselbe Index an diesem Wochentag in den zwei Jahren davor entwickelt hat, denn Montage zum Beispiel verhalten sich anders als Freitage.</p>
+<h2>Woher die Zahlen stammen</h2>
+<p>Fußballergebnisse: der Datensatz <a href="https://github.com/martj42/international_results">International football results</a>, der frei weiterverwendet werden darf. Andere Sportarten: Wikipedia, für die ältesten Spiele in Europa zusätzlich die FIBA, der internationale Basketballverband. Börsenindizes: Yahoo Finance. Studie von 2007: <a href="https://doi.org/10.1111/j.1540-6261.2007.01262.x">Sports Sentiment and Stock Returns</a> von Alex Edmans, Diego García und Øyvind Norli.</p>
+<p>Die vorab festgelegten Regeln, alle Zählungen und der Programmcode sind <a href="https://github.com/diykorey/fortuneteller/blob/main/docs/steps/sports-results.md">öffentlich und für alle nachprüfbar</a>.</p>
+<p><a href="../../../de/#all-studies">Alle unsere Studien</a></p>
+<p class="meta"><a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/" lang="en" hreflang="en">English</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/fr/" lang="fr" hreflang="fr">Français</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/it/" lang="it" hreflang="it">Italiano</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/es/" lang="es" hreflang="es">Español</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/nl/" lang="nl" hreflang="nl">Nederlands</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/ja/" lang="ja" hreflang="ja">日本語</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/uk/" lang="uk" hreflang="uk">Українська</a></p>
+<p class="meta">Nur zur Unterhaltung, keine Finanzberatung. Ich habe in keinen der hier gezeigten Märkte Geld angelegt. Gemacht von <a href="https://www.linkedin.com/in/andriyandrunevchyn/">Andriy Andrunevchyn</a>, CTO und Co-Founder von <a href="https://soft-innovation.ch/">SSI</a>.</p>
+</main>
+<script>/* Step 99: the light and dark switch, the choice kept for the next visit. */
+(function () {
+  const button = document.getElementById('theme'); if (!button) return;
+  const root = document.documentElement; const device = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : device.matches);
+  const show = () => { const on = dark(); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? '\u2600' : '\u263E'; };
+  button.addEventListener('click', () => {
+    const theme = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* kept for this visit only */ }
+    show();
+  });
+  device.addEventListener('change', show); show();
+})();
+</script>
+</body>
+</html>

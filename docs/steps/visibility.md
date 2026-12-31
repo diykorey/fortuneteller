@@ -196,3 +196,15 @@ strings of 16 rewritten once: French and Spanish had dropped *prices*, Dutch *wh
 | zh-Hans | 价格会涨还是会跌？看新闻做预测，事后逐条核对 \| FortuneTeller | 免费预测股票、石油、食品、各国货币和Bitcoin的价格会涨还是会跌。每条预测都根据新闻做出，到期后核对是否猜对。仅供娱乐，不构成投资建议。 |
 | ja | 相場は上がる？下がる？ニュースから予想して結果を答え合わせ \| FortuneTeller | 株、原油、食料、外国のお金（通貨）、ビットコインの値段が上がるか下がるかを、ニュースをもとに無料で予想。期間が終わったら、当たったかどうかを毎回答え合わせします。お楽しみ用のサイトで、投資の助言ではありません。 |
 | uk | Ціни зростуть чи впадуть? Прогнози з новин і перевірка \| FortuneTeller | Безкоштовні прогнози за новинами: куди підуть ціни на акції, нафту, продукти, валюти й Bitcoin. Кожен перевіряємо, коли мине його строк. Лише для розваги, не фінансова порада. |
+
+### The first study page (2026-12-31)
+
+[Does the stock market fall when the national team loses?](https://diykorey.github.io/fortuneteller/predicts/studies/football-and-stock-markets/),
+about [step 94's sports study](sports-results.md), approved by the owner the same day.
+
+| Bar | Verdict | From |
+|---|---|---|
+| *Built right* | Met: 17 to 23 KB in nine languages; 0 of 288 page checks failing on 28 pages; the answer's numbers all in the study's words | `uv run fortuneteller found-online`; `tests/test_found_online.py` |
+| *Says what the study says* | Met for this page: a fresh checker found the direction and all six numbers in the results | the reader's answers, not kept |
+| *Read right* | Met for this page: a reader with no finance knowledge said what was found; they found the ice hockey paragraph hard | the same |
+| The eight other languages | 10 of 10 texts say the same in each, after one rewrite of one link in French and Chinese | `scripts/write_catalogs.py check` |
