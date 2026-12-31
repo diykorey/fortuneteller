@@ -199,14 +199,15 @@ new repository's.
 | 2026-12-24 | no release | | | | not a release day |
 | 2026-12-31, claims | yes, but only after a start by hand: pull request #52 opened 08:34:15 | 4 min 11 s (6 rows) | yes | 0 of 6 | **miss**, by the owner |
 
-*Added 2026-12-31, the morning of that day:* the outside timer did not ask for the 07:30 run, and
+*Added 2026-12-31, the morning of that day:* the outside timer's 07:30 request started no run, and
 GitHub showed no incident. The missing run was seen at 08:00 New York and started by hand
 (`gh run view 52969114970`), and it then did all the bar asks: the number read at 08:34:11, the six
 rows in #52 at 08:34:15, equal to the laptop's (*every row of 2026-12-31 is logged*,
 `data/logs/live-2026-12-31.log`). The owner counts it a miss: with nobody watching, the runner would have
 logged nothing. So the morning has one pass of two by its last day, and by the rule above **the
-laptop leads the morning through the gate of 2027-01-31**, the runner beside it. Why the timer
-did not ask is not known; its account is the owner's.
+laptop leads the morning through the gate of 2027-01-31**, the runner beside it. The timer did ask:
+its mail to the owner says the request of 12:30:09 UTC ended in *Timeout*, and no run followed. It
+asked once.
 
 *Added 2026-12-25, the morning of 2026-12-23:* the runner's run 51332593595 was asked at 07:30 New
 York (`gh run view 51332593595 -R diykorey/fortuneteller-old`) and opened #769 with the day's rows

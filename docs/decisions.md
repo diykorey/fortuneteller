@@ -15,7 +15,7 @@ owner* marks a choice the owner made over another on the table.
 
 - **What:** the runner's morning of 2026-12-31 counts as a miss, so the laptop stays open for the
   morning call until the gate of 2027-01-31, with the runner beside it.
-- **Why:** the outside timer did not start the run. Started by hand it was on time and right, but the
+- **Why:** the outside timer's one request to GitHub timed out and no run started. Started by hand it was on time and right, but the
   bar is for mornings nobody watches.
 - **Retires:** nothing; [2026-11-10's "the laptop stays open"](#2026-11-10-the-laptop-stays-open-by-the-owner)
   keeps holding for the morning.
