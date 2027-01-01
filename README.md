@@ -42,6 +42,9 @@ is in the [Legend](docs/legend.md); what comes next is in the [Roadmap](docs/roa
 
 ## New here?
 
+The counts of ten studies and every dated guess are free to download as
+[an open dataset](https://doi.org/10.5281/zenodo.25869877) (CC BY 4.0).
+
 Start at **[docs/README.md](docs/README.md)**. It gives a reading path of five documents, three
 commands to run, and one spec to study, and maps every other document.
 

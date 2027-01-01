@@ -139,6 +139,7 @@ says what changed first and when. Its six questions are also asked now, by its o
 No page per guess or per market, no FAQ blocks, no paid tools, no bought links, no more work on
 `llms.txt`, no Google Analytics. Posting elsewhere (an open dataset, Hacker News, Reddit) is the
 owner's to do once the study pages are live, and gets its own step.
+*Amended 2027-01-01, by the owner:* the dataset is out (Results, below), without a step of its own.
 
 ## Technical details
 
@@ -171,7 +172,10 @@ in all nine languages, so there it is a matter of being found but not chosen.
   a stats page nor the scoreboard. Bing's showed an empty page, so nothing is known there.
 - **Found on the way:** Google calls the site "GitHub Pages documentation" in its results.
 - **Step 103's six questions,** through web search by a fresh subagent: 0 of 6, an early reading.
-- **Not read yet:** Search Console's count and Umami's visits.
+- **Search Console,** read 2027-01-01: nine pages indexed and one not, as of 2026-12-28; over its last 28
+  days the site was shown 53 times in Google's results and clicked once.
+- **Umami,** the 28 days to 2026-12-30 in UTC, read 2027-01-01 through the share link's API
+  (`stats`, `metrics?type=referrer`): 45 visitors, one sent by Google and none by an AI tool.
 
 ### The words (2026-12-31)
 
@@ -234,3 +238,20 @@ Studies tab draws by script, are written out on their pages as they stood on the
 
 The runner's evening tells IndexNow which listed pages changed on `main` since the evening before (on a Monday, in three days), and
 prints the answer: *indexnow: N pages, answered CODE*. The laptop's weekend pages wait for Monday.
+
+### The webmaster tools and the root page (2027-01-01)
+
+- **Bing:** added by the owner's import from Search Console; the sitemap read the same day, 109 addresses found.
+- **Google:** the sitemap, sent 2026-12-15 and again on 2027-01-01, shows *Couldn't fetch*, though the live file answers 200
+  and Bing reads it. Indexing was requested by hand for the predictions page and nine of the ten English study
+  pages; the day's quota ended before the German petrol page.
+- **The root page:** `https://diykorey.github.io/` now holds a small page named FortuneTeller that links the
+  nine languages (repository `diykorey/diykorey.github.io`, approved by the owner), since Google called the
+  site "GitHub Pages documentation".
+
+### The open dataset (2027-01-01)
+
+Published by the owner on Zenodo, CC BY 4.0: [10.5281/zenodo.25869878](https://doi.org/10.5281/zenodo.25869878). The
+counts of the ten studies, from their evidence files, and the 1,095 guesses made by 2026-12-31, 52 of them graded;
+no price series. The five files there equal the ones built here (MD5). Each study page and the README link it by
+[the address of its newest version](https://doi.org/10.5281/zenodo.25869877).

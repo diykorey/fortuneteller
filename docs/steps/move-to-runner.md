@@ -213,7 +213,11 @@ asked once.
 first, carries `"backup": "true"` beside `step` in the body's `inputs`; the workflow's first step
 then does nothing if a run of the same step was asked for in the three hours before, whatever became of
 it (a failed one has its own issue), and does the work if none was. Two more jobs at cron-job.org,
-made by the owner, at 07:40 and 18:40 New York.
+set up at the owner's request, at 07:40 and 18:40 New York.
+*The first morning, 2027-01-01:* the first request ran; the backup did not stand down and repeated the morning
+(run 53139773913, *BACKUP: false*), harmlessly, as no release was due. Neither backup job had kept
+`backup` in its saved body. Both were saved again and read back, and a run asked by hand with `backup` stood down
+(run 53146952646).
 
 *Added 2026-12-25, the morning of 2026-12-23:* the runner's run 51332593595 was asked at 07:30 New
 York (`gh run view 51332593595 -R diykorey/fortuneteller-old`) and opened #769 with the day's rows

@@ -7660,6 +7660,8 @@ STUDY_PAGES = {
     "usda-food-price-forecasts": ("basket.usda", "2026-12-03", "usda-food-forecasts.md"),
 }
 REPOSITORY = "https://github.com/diykorey/fortuneteller"
+# The studies' counts and the guesses as open data, by the address of the newest version.
+DATASET = "https://doi.org/10.5281/zenodo.25869877"
 
 # llms.txt in the owner's approved English (2026-12-15), the addresses filled in.
 LLMS_TEXT = """# FortuneTeller
@@ -8022,7 +8024,7 @@ def study_page(kind: str, lang: str) -> str:
             f"<p>{escape(unescape(say(lang, f'study.{name}.hint')))}</p>",
             f"<h2>{escape(say(lang, 'studypage.sources'))}</h2>",
             f"<p>{say(lang, f'study.{name}.sources')}</p>",
-            f"<p>{detail}</p>",
+            f"<p>{detail} {say(lang, 'studypage.data', data=DATASET)}</p>",
             f'<p><a href="{home}#all-studies">{escape(say(lang, "studypage.more"))}</a></p>',
             f'<p class="meta">{others}</p>',
             f'<p class="meta">{escape(say(lang, "footer.fun"))} {say(lang, "footer.made_by")}</p>',
