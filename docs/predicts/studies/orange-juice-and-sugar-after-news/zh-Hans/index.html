@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Step 99: the reader's kept theme, set before the page is painted. */
+try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept === 'dark') document.documentElement.setAttribute('data-theme', kept); } catch (e) { /* the device's theme */ }
+</script>
+<title>飓风、霜冻和作物消息会影响橙汁价格吗？</title>
+<meta name="description" content="我们没有发现足够可靠的规律。11次飓风在佛罗里达登陆后的一周里，交易员买卖橙汁的价格上涨了8次，从未下跌。但我们一共做了12项检验，其中一项仅凭运气也可能显得这么明显；而且11场风暴数量太少，说明不了问题。在30次霜冻中，价格当天上涨11次、下跌11次。佛罗里达橙子产量预测同样看不出规律，全球糖产量预测之后的糖价也是如此。">
+<link rel="icon" href="../../../fonts/../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../fonts/../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../fonts/../apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ed3ca059-ba91-40f1-937c-ace5118ffcb0"
+  data-do-not-track="true" data-domains="diykorey.github.io"></script>
+<style>
+/* Step 97: two free typefaces (SIL Open Font License, fonts/OFL.txt) served beside the page,
+   Latin and Cyrillic subsets; Chinese and Japanese keep the reader's system fonts. */
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+:root {
+  --bg: #ffffff; --card: #ffffff; --line: #d9d9d9; --rule: #121212; --ink: #121212;
+  --text: #2a2a2a; --muted: #4d4d4d; --accent: #1a4a80; --accent-soft: #f5f5f5; --guess: #4d4d4d;
+  --guess-soft: transparent; --hunch: #f5f5f5; --chip: #f5f5f5; --up: #0a5c2b; --up-soft: #f5f5f5;
+  --down: #a3201f; --down-soft: #f5f5f5; --shadow: none;
+  --true: #257de0; --false: #f47230; --wait: #d1d5db; --share: #6a4ce2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 18px/1.55 "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+:lang(zh), :lang(ja) { font-family: ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3, .statement { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+:lang(zh) :is(h1, h2, h3, .statement), :lang(ja) :is(h1, h2, h3, .statement) { font-family: ui-serif, serif; }
+p, main > ul { max-width: 70ch; }
+main { max-width: 860px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { font-size: clamp(30px, 6vw, 42px); letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.15; }
+h2 { margin: 32px 0 10px; font-size: 24px; border-top: 2px solid var(--rule); padding-top: 10px; }
+.lede { color: var(--muted); }
+a { color: var(--accent); }
+.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+ol.all { list-style: none; padding: 0; display: grid; gap: 10px; }
+ol.all li { border-top: 1px solid var(--rule); padding: 14px 0; overflow-wrap: anywhere; }
+
+
+.meta { font-size: 15px; color: var(--muted); }
+.statement { font-weight: 600; font-size: 19px; margin: 6px 0; }
+ol.all p { margin: 6px 0; font-size: 16px; }
+.switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.switch button { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+section.kind h3 { margin: 18px 0 2px; font-size: 17px; }
+section.kind svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 4px 0 8px; overflow: visible; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .tick { fill: var(--muted); font-size: 14px; }
+svg .true { fill: var(--true); } svg .false { fill: var(--false); } svg .wait { fill: var(--wait); }
+svg .so-far { fill: none; stroke: var(--share); stroke-width: 2; }
+svg .day { fill: var(--card); stroke: var(--share); stroke-width: 2; }
+.legend { font-size: 15px; color: var(--muted); margin: 4px 0; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.key:first-child { margin-left: 0; }
+.key.true { background: var(--true); } .key.false { background: var(--false); } .key.wait { background: var(--wait); }
+.key.dot { border: 2px solid var(--share); border-radius: 50%; background: var(--card); }
+.key.line { height: 2px; vertical-align: 4px; background: var(--share); border-radius: 0; }
+details { font-size: 16px; margin-bottom: 8px; }
+.theme { flex: none; float: right; margin-left: 12px; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line);
+  border-radius: 50%; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+</style>
+<!-- step 103 -->
+<link rel="canonical" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/zh-Hans/">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/" hreflang="en">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/fr/" hreflang="fr">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/de/" hreflang="de">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/it/" hreflang="it">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/es/" hreflang="es">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/nl/" hreflang="nl">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/zh-Hans/" hreflang="zh-Hans">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/ja/" hreflang="ja">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/uk/" hreflang="uk">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/" hreflang="x-default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="飓风、霜冻和作物消息会影响橙汁价格吗？">
+<meta property="og:description" content="我们没有发现足够可靠的规律。11次飓风在佛罗里达登陆后的一周里，交易员买卖橙汁的价格上涨了8次，从未下跌。但我们一共做了12项检验，其中一项仅凭运气也可能显得这么明显；而且11场风暴数量太少，说明不了问题。在30次霜冻中，价格当天上涨11次、下跌11次。佛罗里达橙子产量预测同样看不出规律，全球糖产量预测之后的糖价也是如此。">
+<meta property="og:url" content="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/zh-Hans/">
+<meta property="og:image" content="https://diykorey.github.io/fortuneteller/scoreboard/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "飓风、霜冻和作物消息会影响橙汁价格吗？", "description": "我们没有发现足够可靠的规律。11次飓风在佛罗里达登陆后的一周里，交易员买卖橙汁的价格上涨了8次，从未下跌。但我们一共做了12项检验，其中一项仅凭运气也可能显得这么明显；而且11场风暴数量太少，说明不了问题。在30次霜冻中，价格当天上涨11次、下跌11次。佛罗里达橙子产量预测同样看不出规律，全球糖产量预测之后的糖价也是如此。", "url": "https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/zh-Hans/", "inLanguage": "zh-Hans"}</script>
+<!-- /step 103 -->
+</head>
+<body>
+<main>
+<button type="button" class="theme" id="theme" aria-label="深色模式"></button>
+<p class="meta"><a href="../../../zh-Hans/">FortuneTeller</a></p>
+<h1>飓风、霜冻和作物消息会影响橙汁价格吗？</h1>
+<p class="statement">我们没有发现足够可靠的规律。11次飓风在佛罗里达登陆后的一周里，交易员买卖橙汁的价格上涨了8次，从未下跌。但我们一共做了12项检验，其中一项仅凭运气也可能显得这么明显；而且11场风暴数量太少，说明不了问题。在30次霜冻中，价格当天上涨11次、下跌11次。佛罗里达橙子产量预测同样看不出规律，全球糖产量预测之后的糖价也是如此。</p>
+<p class="meta">数据统计于2026年12月7日。</p>
+<h2>我们的发现</h2>
+<ul><li><b>橙子收成预测：没有规律。</b>收成减少，按理会推高价格。预测被调低的当天，橙汁87次中上涨40次，比每3次1次更频繁；预测被调高的当天，53次中下跌24次。但这么强的倾向单凭运气大约每10次就会出现1次，太常见，不能算数。</li> <li><b>霜冻：没有规律。</b>30次霜冻中，橙汁当天上涨11次，下跌11次。</li> <li><b>食糖预测：没有规律，</b>无论看当天还是之后一周，也无论预计全球食糖产量增加还是减少。</li> <li><b>飓风：有一个规律，但次数太少，不可靠。</b>11次飓风在佛罗里达登陆后的一周里，橙汁上涨8次，基本持平3次，从未下跌。单凭运气，出现这种结果的概率约为每1,000次5次。但在12项检验中，可能有一项凭偶然看起来这么强，而11场飓风太少，看不出它是否持续有效，所以我们不据此预测。</li></ul>
+<h2>我们怎么验证的</h2>
+<p>交易员买卖数月后交割的橙汁和原糖，双方商定的价格每天都在变动。同一类消息之后，价格会朝同一方向变动吗？我们考察了2001年以来的四类消息：美国政府每月对佛罗里达橙子收成的预测；飓风在佛罗里达登陆；佛罗里达橙园遭遇严重霜冻；美国政府每年两次对全球食糖收成的预测。按收成预测调低或调高分开，再看之后一天和一周，共有12项检验。每次价格要么上涨，要么下跌，要么停留在我们称为“基本持平”的小区间内；在普通的一天，三种情况各约每3次出现1次。只有在至少10次事件中，运气带来同样强规律的概率低于每100次1次，规律才算数。我们没有考察可可：它的收成预测不免费。</p>
+<h2>数据来源</h2>
+<p>作物与产量预测：<a href="https://www.nass.usda.gov">美国农业部</a>。飓风：<a href="https://www.nhc.noaa.gov/data/">美国国家飓风中心</a>。霜冻：美国气象局的<a href="https://www.ncei.noaa.gov/stormevents/">风暴事件数据库（Storm Events Database）</a>。价格：Yahoo Finance。</p>
+<p>我们事先定好的规则、全部统计数字和程序代码都已公开，<a href="https://github.com/diykorey/fortuneteller/blob/main/docs/steps/softs-after-events.md">任何人都可以查验</a>。</p>
+<p><a href="../../../zh-Hans/#all-studies">查看我们的全部研究</a></p>
+<p class="meta"><a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/" lang="en" hreflang="en">English</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/fr/" lang="fr" hreflang="fr">Français</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/de/" lang="de" hreflang="de">Deutsch</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/it/" lang="it" hreflang="it">Italiano</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/es/" lang="es" hreflang="es">Español</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/nl/" lang="nl" hreflang="nl">Nederlands</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/ja/" lang="ja" hreflang="ja">日本語</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/orange-juice-and-sugar-after-news/uk/" lang="uk" hreflang="uk">Українська</a></p>
+<p class="meta">仅供娱乐，不构成投资建议。作者未在本页所列的任何市场投入资金。 由 <a href="https://soft-innovation.ch/">SSI</a> 首席技术官兼联合创始人 <a href="https://www.linkedin.com/in/andriyandrunevchyn/">Andriy Andrunevchyn</a> 制作</p>
+</main>
+<script>/* Step 99: the light and dark switch, the choice kept for the next visit. */
+(function () {
+  const button = document.getElementById('theme'); if (!button) return;
+  const root = document.documentElement; const device = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : device.matches);
+  const show = () => { const on = dark(); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? '\u2600' : '\u263E'; };
+  button.addEventListener('click', () => {
+    const theme = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* kept for this visit only */ }
+    show();
+  });
+  device.addEventListener('change', show); show();
+})();
+</script>
+</body>
+</html>

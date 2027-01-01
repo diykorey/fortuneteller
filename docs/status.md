@@ -278,8 +278,8 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
 - **Step 106: seen by search and AI tools** ([the spec](steps/visibility.md)): a page for each of ten
   studies, the sitemap kept current, and twelve fixed questions put to AI tools before and after.
   Chosen 2026-12-31 by the owner. The baseline, 2026-12-31: 0 of 48
-  answers cite us. The sitemap fix merged and the GitHub words set the same day. The first study
-  page, on national teams' games, in nine languages. Next: the other nine studies, and IndexNow.
+  answers cite us. The sitemap fix merged and the GitHub words set the same day. All ten study
+  pages in nine languages, 2027-01-01. Next: IndexNow, then the readings by 2027-02-05 and on 2027-02-28.
 - **Step 98: guesses from our studies** ([the spec](steps/study-guesses.md)): hockey losses and
   Florida landfalls, the studies' *up* answers, guessed on the event's day and scored apart. Asked
   2026-12-09 by the owner. Spec merged (#634); built in April 2027, by 2027-04-30.

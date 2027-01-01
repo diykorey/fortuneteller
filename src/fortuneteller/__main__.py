@@ -7649,6 +7649,15 @@ SITE = "https://diykorey.github.io/fortuneteller/"
 # predicts/studies/<folder>/: the study's catalog name, the day it was measured and its spec.
 STUDY_PAGES = {
     "football-and-stock-markets": ("sports", "2026-12-09", "sports-results.md"),
+    "hosting-the-olympics-or-world-cup": ("hosting", "2026-12-13", "hosting.md"),
+    "mortgage-rates-after-the-fed": ("mortgage", "2026-12-05", "mortgage-after-fed.md"),
+    "us-gas-prices-after-opec": ("pump", "2026-12-06", "pump-after-opec.md"),
+    "german-petrol-prices-after-opec": ("depump", "2026-12-07", "germany-pump-after-opec.md"),
+    "chocolate-sugar-and-orange-juice": ("sweets", "2026-12-07", "shop-after-world.md"),
+    "orange-juice-and-sugar-after-news": ("softs", "2026-12-07", "softs-after-events.md"),
+    "unemployment-after-layoff-news": ("layoffs", "2026-12-08", "unemployment-after-layoffs.md"),
+    "stock-market-sayings": ("sayings", "2026-12-05", "market-sayings.md"),
+    "usda-food-price-forecasts": ("basket.usda", "2026-12-03", "usda-food-forecasts.md"),
 }
 REPOSITORY = "https://github.com/diykorey/fortuneteller"
 
@@ -7981,7 +7990,7 @@ def predicts_lang_page(
 def study_page(kind: str, lang: str) -> str:
     """Step 106: one study's own page in ``lang``: its question, its answer, how it was checked and
     what was found as the Studies tab words them, its sources and its other languages."""
-    from html import escape
+    from html import escape, unescape
 
     from babel import Locale
     from babel.dates import format_date
@@ -8010,7 +8019,7 @@ def study_page(kind: str, lang: str) -> str:
             f"<h2>{escape(say(lang, 'studypage.found'))}</h2>",
             f"<ul>{say(lang, f'study.{name}.said')}</ul>",
             f"<h2>{escape(say(lang, 'studypage.checked'))}</h2>",
-            f"<p>{escape(say(lang, f'study.{name}.hint'))}</p>",
+            f"<p>{escape(unescape(say(lang, f'study.{name}.hint')))}</p>",
             f"<h2>{escape(say(lang, 'studypage.sources'))}</h2>",
             f"<p>{say(lang, f'study.{name}.sources')}</p>",
             f"<p>{detail}</p>",

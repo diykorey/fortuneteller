@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Step 99: the reader's kept theme, set before the page is painted. */
+try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept === 'dark') document.documentElement.setAttribute('data-theme', kept); } catch (e) { /* the device's theme */ }
+</script>
+<title>Ziehen die Ladenpreise nach, wenn Kakao, Zucker oder Orangen teurer werden?</title>
+<meta name="description" content="Einen verlässlichen Zusammenhang haben wir nicht gefunden. Unsere Vermutung: Die Ladenpreise in den USA bewegen sich in die Richtung, in die sich der Preis des Rohstoffs im Vorjahr bewegt hat. Bei Zucker lag sie in 17 von 31 Jahren richtig, bei Orangensaft in 21 von 33 Jahren. Ein solches Ergebnis liefert reines Glück etwa 8-mal von 100. Bei Schokolade lag sie 16-mal in 26 Jahren richtig – zu wenige Jahre für eine Aussage. Zum Vergleich: Wer einfach immer auf steigende Ladenpreise tippt, lag bei Zucker (27) und Schokolade (22) öfter richtig und bei Orangensaft (20) fast genauso oft.">
+<link rel="icon" href="../../../fonts/../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../fonts/../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../fonts/../apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ed3ca059-ba91-40f1-937c-ace5118ffcb0"
+  data-do-not-track="true" data-domains="diykorey.github.io"></script>
+<style>
+/* Step 97: two free typefaces (SIL Open Font License, fonts/OFL.txt) served beside the page,
+   Latin and Cyrillic subsets; Chinese and Japanese keep the reader's system fonts. */
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+:root {
+  --bg: #ffffff; --card: #ffffff; --line: #d9d9d9; --rule: #121212; --ink: #121212;
+  --text: #2a2a2a; --muted: #4d4d4d; --accent: #1a4a80; --accent-soft: #f5f5f5; --guess: #4d4d4d;
+  --guess-soft: transparent; --hunch: #f5f5f5; --chip: #f5f5f5; --up: #0a5c2b; --up-soft: #f5f5f5;
+  --down: #a3201f; --down-soft: #f5f5f5; --shadow: none;
+  --true: #257de0; --false: #f47230; --wait: #d1d5db; --share: #6a4ce2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 18px/1.55 "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+:lang(zh), :lang(ja) { font-family: ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3, .statement { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+:lang(zh) :is(h1, h2, h3, .statement), :lang(ja) :is(h1, h2, h3, .statement) { font-family: ui-serif, serif; }
+p, main > ul { max-width: 70ch; }
+main { max-width: 860px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { font-size: clamp(30px, 6vw, 42px); letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.15; }
+h2 { margin: 32px 0 10px; font-size: 24px; border-top: 2px solid var(--rule); padding-top: 10px; }
+.lede { color: var(--muted); }
+a { color: var(--accent); }
+.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+ol.all { list-style: none; padding: 0; display: grid; gap: 10px; }
+ol.all li { border-top: 1px solid var(--rule); padding: 14px 0; overflow-wrap: anywhere; }
+
+
+.meta { font-size: 15px; color: var(--muted); }
+.statement { font-weight: 600; font-size: 19px; margin: 6px 0; }
+ol.all p { margin: 6px 0; font-size: 16px; }
+.switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.switch button { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+section.kind h3 { margin: 18px 0 2px; font-size: 17px; }
+section.kind svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 4px 0 8px; overflow: visible; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .tick { fill: var(--muted); font-size: 14px; }
+svg .true { fill: var(--true); } svg .false { fill: var(--false); } svg .wait { fill: var(--wait); }
+svg .so-far { fill: none; stroke: var(--share); stroke-width: 2; }
+svg .day { fill: var(--card); stroke: var(--share); stroke-width: 2; }
+.legend { font-size: 15px; color: var(--muted); margin: 4px 0; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.key:first-child { margin-left: 0; }
+.key.true { background: var(--true); } .key.false { background: var(--false); } .key.wait { background: var(--wait); }
+.key.dot { border: 2px solid var(--share); border-radius: 50%; background: var(--card); }
+.key.line { height: 2px; vertical-align: 4px; background: var(--share); border-radius: 0; }
+details { font-size: 16px; margin-bottom: 8px; }
+.theme { flex: none; float: right; margin-left: 12px; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line);
+  border-radius: 50%; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+</style>
+<!-- step 103 -->
+<link rel="canonical" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/de/">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/" hreflang="en">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/fr/" hreflang="fr">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/de/" hreflang="de">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/it/" hreflang="it">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/es/" hreflang="es">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/nl/" hreflang="nl">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/zh-Hans/" hreflang="zh-Hans">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/ja/" hreflang="ja">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/uk/" hreflang="uk">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/" hreflang="x-default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ziehen die Ladenpreise nach, wenn Kakao, Zucker oder Orangen teurer werden?">
+<meta property="og:description" content="Einen verlässlichen Zusammenhang haben wir nicht gefunden. Unsere Vermutung: Die Ladenpreise in den USA bewegen sich in die Richtung, in die sich der Preis des Rohstoffs im Vorjahr bewegt hat. Bei Zucker lag sie in 17 von 31 Jahren richtig, bei Orangensaft in 21 von 33 Jahren. Ein solches Ergebnis liefert reines Glück etwa 8-mal von 100. Bei Schokolade lag sie 16-mal in 26 Jahren richtig – zu wenige Jahre für eine Aussage. Zum Vergleich: Wer einfach immer auf steigende Ladenpreise tippt, lag bei Zucker (27) und Schokolade (22) öfter richtig und bei Orangensaft (20) fast genauso oft.">
+<meta property="og:url" content="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/de/">
+<meta property="og:image" content="https://diykorey.github.io/fortuneteller/scoreboard/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ziehen die Ladenpreise nach, wenn Kakao, Zucker oder Orangen teurer werden?", "description": "Einen verlässlichen Zusammenhang haben wir nicht gefunden. Unsere Vermutung: Die Ladenpreise in den USA bewegen sich in die Richtung, in die sich der Preis des Rohstoffs im Vorjahr bewegt hat. Bei Zucker lag sie in 17 von 31 Jahren richtig, bei Orangensaft in 21 von 33 Jahren. Ein solches Ergebnis liefert reines Glück etwa 8-mal von 100. Bei Schokolade lag sie 16-mal in 26 Jahren richtig – zu wenige Jahre für eine Aussage. Zum Vergleich: Wer einfach immer auf steigende Ladenpreise tippt, lag bei Zucker (27) und Schokolade (22) öfter richtig und bei Orangensaft (20) fast genauso oft.", "url": "https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/de/", "inLanguage": "de"}</script>
+<!-- /step 103 -->
+</head>
+<body>
+<main>
+<button type="button" class="theme" id="theme" aria-label="Dunkles Design"></button>
+<p class="meta"><a href="../../../de/">FortuneTeller</a></p>
+<h1>Ziehen die Ladenpreise nach, wenn Kakao, Zucker oder Orangen teurer werden?</h1>
+<p class="statement">Einen verlässlichen Zusammenhang haben wir nicht gefunden. Unsere Vermutung: Die Ladenpreise in den USA bewegen sich in die Richtung, in die sich der Preis des Rohstoffs im Vorjahr bewegt hat. Bei Zucker lag sie in 17 von 31 Jahren richtig, bei Orangensaft in 21 von 33 Jahren. Ein solches Ergebnis liefert reines Glück etwa 8-mal von 100. Bei Schokolade lag sie 16-mal in 26 Jahren richtig – zu wenige Jahre für eine Aussage. Zum Vergleich: Wer einfach immer auf steigende Ladenpreise tippt, lag bei Zucker (27) und Schokolade (22) öfter richtig und bei Orangensaft (20) fast genauso oft.</p>
+<p class="meta">Gemessen am 7. Dezember 2026.</p>
+<h2>Was wir herausgefunden haben</h2>
+<ul><li><b>Zucker: kein Zusammenhang gefunden.</b> Zucker und Süßwaren im Laden wurden in 27 von 31 Jahren teurer, egal was Rohzucker tat. Der Tipp, dass sich der Ladenpreis im nächsten Jahr so entwickelt wie Rohzucker im Jahr davor, hätte nur in 17 dieser 31 Jahre gestimmt, gegenüber 27 für den Tipp, dass es immer nach oben geht.</li> <li><b>Orangensaft: kein Zusammenhang gefunden.</b> Der Ladenpreis für tiefgekühlten Orangensaft entwickelte sich in 21 von 33 Jahren so wie der Orangenpreis im Jahr davor, ein Jahr mehr als beim Tipp, dass er immer steigt (20). Der Zufall allein ergäbe 21 oder mehr etwa 8-mal von 100; ein Zusammenhang auf dieser Seite muss einer sein, den der Zufall seltener als 1-mal von 100 ergäbe.</li> <li><b>Schokolade: zu wenige Jahre für eine Aussage.</b> Die Ladenpreise für Süßwaren und Schokolade beginnen Ende 1997; geprüft werden können also nur 26 Jahre, weniger als die 30 Jahre, die wir von jedem Zusammenhang verlangen. Bisher lag der Tipp anhand von Kakao 16-mal richtig, der Tipp „immer steigend“ 22-mal.</li></ul>
+<h2>So haben wir es geprüft</h2>
+<p>Wenn Kakao, Zucker oder Orangen im Lauf eines Jahres teurer werden, kosten dann Schokolade und Süßwaren, Zucker oder Orangensaft in US-Läden im Jahr danach mehr? Wir haben jedes Jahr seit Anfang der 1990er-Jahre geprüft und dazu die monatlichen Preise für Kakao, Rohzucker und Orangen vom IWF (Internationaler Währungsfonds) mit den Ladenpreisen verglichen, die die US-Regierung erhebt. Bei Zucker haben wir den Preis für Rohzucker in den USA genommen, nicht den Weltmarktpreis, weil die USA Zuckerimporte begrenzen. Ladenpreise steigen ohnehin in den meisten Jahren; ein Zusammenhang muss also sowohl den Zufall schlagen als auch den einfachen Tipp, dass Ladenpreise immer steigen.</p>
+<h2>Woher die Zahlen stammen</h2>
+<p>Preise für Kakao, Rohzucker und Orangen: Internationaler Währungsfonds. Ladenpreise: US Bureau of Labor Statistics. Beides haben wir bei <a href="https://fred.stlouisfed.org">FRED</a> abgerufen, dem kostenlosen Datendienst der Federal Reserve Bank of St. Louis.</p>
+<p>Die vorab festgelegten Regeln, alle Zählungen und der Programmcode sind <a href="https://github.com/diykorey/fortuneteller/blob/main/docs/steps/shop-after-world.md">öffentlich und für alle nachprüfbar</a>.</p>
+<p><a href="../../../de/#all-studies">Alle unsere Studien</a></p>
+<p class="meta"><a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/" lang="en" hreflang="en">English</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/fr/" lang="fr" hreflang="fr">Français</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/it/" lang="it" hreflang="it">Italiano</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/es/" lang="es" hreflang="es">Español</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/nl/" lang="nl" hreflang="nl">Nederlands</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/ja/" lang="ja" hreflang="ja">日本語</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/uk/" lang="uk" hreflang="uk">Українська</a></p>
+<p class="meta">Nur zur Unterhaltung, keine Finanzberatung. Ich habe in keinen der hier gezeigten Märkte Geld angelegt. Gemacht von <a href="https://www.linkedin.com/in/andriyandrunevchyn/">Andriy Andrunevchyn</a>, CTO und Co-Founder von <a href="https://soft-innovation.ch/">SSI</a>.</p>
+</main>
+<script>/* Step 99: the light and dark switch, the choice kept for the next visit. */
+(function () {
+  const button = document.getElementById('theme'); if (!button) return;
+  const root = document.documentElement; const device = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : device.matches);
+  const show = () => { const on = dark(); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? '\u2600' : '\u263E'; };
+  button.addEventListener('click', () => {
+    const theme = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* kept for this visit only */ }
+    show();
+  });
+  device.addEventListener('change', show); show();
+})();
+</script>
+</body>
+</html>

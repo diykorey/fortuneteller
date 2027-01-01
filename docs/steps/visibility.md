@@ -209,6 +209,18 @@ about [step 94's sports study](sports-results.md), approved by the owner the sam
 | *Read right* | Met for this page: a reader with no finance knowledge said what was found; they found the ice hockey paragraph hard | the same |
 | The eight other languages | 10 of 10 texts say the same in each, after one rewrite of one link in French and Chinese | `scripts/write_catalogs.py check` |
 
+### The other nine (2027-01-01)
+
+At `predicts/studies/NAME/`, the names in `STUDY_PAGES`. The five sayings' and the USDA's findings, which the
+Studies tab draws by script, are written out on their pages as they stood on the day measured.
+
+| Bar | Verdict | From |
+|---|---|---|
+| *Built right* | Met on all ten: 0 of 1,098 page checks failing on 109 pages, the largest study page 24 KB; each answer's numbers all in its study | `uv run fortuneteller found-online`; `tests/test_found_online.py` |
+| *Says what the study says* | Met, ten of ten, after rewording: on the first text all nine matched, and eight answers were reworded on the checkers' advice; of those, hosting's then failed (it said 49 votes where the study counts 49 host countries) and passed when reworded | one fresh checker a page and round, answers not kept |
+| *Read right* | Met, ten of ten: each fresh reader with no finance knowledge answered as the findings do. Not understood, most often: *SSI* in the footer, *lean*, *smallest third of those moves*, what a share is | one fresh reader a page and round |
+| The eight other languages | 29 of 29 texts say the same in each after one round of rewrites (six texts), but for one flag in French that stands: the checker reads *essence* as any fuel; it is petrol | `scripts/write_catalogs.py check` |
+
 ### The sitemap, evening by evening
 
 *Current*, read on the live site: `curl -s https://diykorey.github.io/fortuneteller/sitemap.xml` for
