@@ -171,7 +171,10 @@ in all nine languages, so there it is a matter of being found but not chosen.
   a stats page nor the scoreboard. Bing's showed an empty page, so nothing is known there.
 - **Found on the way:** Google calls the site "GitHub Pages documentation" in its results.
 - **Step 103's six questions,** through web search by a fresh subagent: 0 of 6, an early reading.
-- **Not read yet:** Search Console's count and Umami's visits.
+- **Search Console,** read 2027-01-01: nine pages indexed and one not, as of 2026-12-28; over its last 28
+  days the site was shown 53 times in Google's results and clicked once.
+- **Umami,** the 28 days to 2026-12-30 in UTC, read 2027-01-01 through the share link's API
+  (`stats`, `metrics?type=referrer`): 45 visitors, one sent by Google and none by an AI tool.
 
 ### The words (2026-12-31)
 
@@ -234,3 +237,13 @@ Studies tab draws by script, are written out on their pages as they stood on the
 
 The runner's evening tells IndexNow which listed pages changed on `main` since the evening before (on a Monday, in three days), and
 prints the answer: *indexnow: N pages, answered CODE*. The laptop's weekend pages wait for Monday.
+
+### The webmaster tools and the root page (2027-01-01)
+
+- **Bing:** added by the owner's import from Search Console; the sitemap read the same day, 109 addresses found.
+- **Google:** the sitemap, sent 2026-12-15 and again on 2027-01-01, shows *Couldn't fetch*, though the live file answers 200
+  and Bing reads it. Indexing was requested by hand for the predictions page and nine of the ten English study
+  pages; the day's quota ended before the German petrol page.
+- **The root page:** `https://diykorey.github.io/` now holds a small page named FortuneTeller that links the
+  nine languages (repository `diykorey/diykorey.github.io`, approved by the owner), since Google called the
+  site "GitHub Pages documentation".
