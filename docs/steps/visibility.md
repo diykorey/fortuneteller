@@ -216,7 +216,7 @@ Studies tab draws by script, are written out on their pages as they stood on the
 
 | Bar | Verdict | From |
 |---|---|---|
-| *Built right* | Met on all ten: 0 of 1,098 page checks failing on 109 pages, the largest study page 24 KB; each answer's numbers all in its study | `uv run fortuneteller found-online`; `tests/test_found_online.py` |
+| *Built right* | Met on all ten: 0 of 1,098 page checks failing on 109 pages, the largest study page 23 KB; each answer's numbers all in its study | `uv run fortuneteller found-online`; `tests/test_found_online.py` |
 | *Says what the study says* | Met, ten of ten, after rewording: on the first text all nine matched, and eight answers were reworded on the checkers' advice; of those, hosting's then failed (it said 49 votes where the study counts 49 host countries) and passed when reworded | one fresh checker a page and round, answers not kept |
 | *Read right* | Met, ten of ten: each fresh reader with no finance knowledge answered as the findings do. Not understood, most often: *SSI* in the footer, *lean*, *smallest third of those moves*, what a share is | one fresh reader a page and round |
 | The eight other languages | 29 of 29 texts say the same in each after one round of rewrites (six texts), but for one flag in French that stands: the checker reads *essence* as any fuel; it is petrol | `scripts/write_catalogs.py check` |
@@ -229,3 +229,8 @@ Studies tab draws by script, are written out on their pages as they stood on the
 | Evening | The sitemap's date | The page's | |
 |---|---|---|---|
 | 2026-12-31 | 2026-12-31 | 2026-12-31 | met |
+
+### IndexNow (2027-01-01)
+
+The runner's evening tells IndexNow which listed pages changed on `main` since the evening before (on a Monday, in three days), and
+prints the answer: *indexnow: N pages, answered CODE*. The laptop's weekend pages wait for Monday.
