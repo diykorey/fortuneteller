@@ -390,47 +390,6 @@
   }
  },
  "XLE|down|2027-02-05|news": {
-  "front": {
-   "en_hash": "4432c852a462eddcf8b1e5e05dae9cdfef50a92e75f9a12bfe953b08b792a563",
-   "texts": {
-    "de": {
-     "statement": "Unsere Einschätzung: Wir erwarten, dass US-Energieaktien (der Fonds XLE) am 5. Februar 2027 tiefer schließen als am 31. Dezember 2026.",
-     "why": "Am 31. Dezember 2026 stieg der Ölpreis um 7 von 100, nachdem berichtet worden war, die USA könnten den Iran angreifen, was Energieaktien Auftrieb gibt. Die Aktien der Energiekonzerne schlossen an diesem Tag dennoch nahezu unverändert. Der breite US-Aktienmarkt gab am selben Tag nach. Das Ölangebot hat sich nicht verändert, was gegen steigende Kurse spricht. Über einen US-Angriff auf den Iran ist noch nicht entschieden, auch das belastet die Kurse. Wir erwarten, dass die Angst hinter dem Ölpreissprung in den nächsten 5 Wochen nachlässt und Ölpreise und Energieaktien mit nach unten zieht. Diese Einschätzung passt zu unserer Erwartung, dass Brent bis zum 23. März 2027 billiger wird, was ebenfalls für fallende Kurse spricht. Falsch liegen wir, wenn es tatsächlich zu Kämpfen mit dem Iran kommt und der Fonds über seinem Schlusskurs zum Jahresende bleibt; das würde die Kurse stützen. Ebenso liegen wir falsch, wenn Öl bis in den Februar hinein über 90 Dollar je Barrel bleibt und den Fonds über seinem Jahresschlusskurs hält; auch das würde die Kurse nach oben treiben."
-    },
-    "en": {
-     "statement": "US energy company stocks (XLE fund) will close lower on February 5, 2027 than on December 31, 2026.",
-     "why": "On December 31, oil jumped 7 in 100 after a report that the US may strike Iran. Energy shares closed almost unchanged, while the wider US stock market fell. The supply of oil has not changed, and the strike is not decided. We expect the fear behind the jump to fade over the next five weeks, taking oil prices and energy shares down with it. This guess goes with our guess that Brent will be cheaper by March 23. We are wrong if fighting with Iran actually starts, or oil stays above 90 dollars a barrel into February, keeping the fund above its year-end close."
-    },
-    "es": {
-     "statement": "Nuestra apuesta es que las acciones de las empresas energéticas de Estados Unidos (el fondo XLE) cerrarán el 5 de febrero de 2027 más bajas que el 31 de diciembre de 2026.",
-     "why": "El 31 de diciembre de 2026 el petróleo subió 7 de cada 100 tras una noticia según la cual Estados Unidos podría atacar Irán, lo que empujó estas acciones al alza. Ese día, las acciones de las empresas energéticas cerraron casi sin cambios. La bolsa estadounidense en su conjunto cayó ese mismo día. El suministro de petróleo no ha cambiado, lo que presiona estas acciones a la baja. El ataque de Estados Unidos contra Irán no está decidido, otro factor a la baja. Esperamos que el miedo que hay detrás del salto del petróleo se disipe en las próximas 5 semanas y arrastre a la baja tanto el precio del crudo como las acciones energéticas. Esta apuesta va de la mano de nuestra otra apuesta: que el Brent estará más barato el 23 de marzo de 2027, lo que también apunta a la baja. Nos equivocaremos si estallan de verdad los combates con Irán, algo que empujaría el fondo al alza y lo mantendría por encima de su cierre de fin de año. También nos equivocaremos si el petróleo se mantiene por encima de 90 dólares por barril hasta entrado febrero, lo que empujaría el fondo al alza y lo dejaría por encima de ese cierre."
-    },
-    "fr": {
-     "statement": "Selon notre pronostic, les actions des compagnies énergétiques américaines (fonds XLE) clôtureront plus bas le 5 février 2027 que le 31 décembre 2026.",
-     "why": "Le 31 décembre 2026, le pétrole a gagné 7 pour 100 après un article selon lequel les États-Unis pourraient frapper l'Iran, ce qui soutient le fonds. Les actions des compagnies énergétiques ont pourtant terminé la séance quasiment inchangées ce jour-là. L'ensemble de la Bourse américaine a reculé le même jour. L'offre de pétrole n'a pas changé, ce qui pèse sur le fonds. La frappe américaine contre l'Iran n'est pas décidée, ce qui pèse aussi sur lui. Nous nous attendons à ce que la peur à l'origine de la flambée du pétrole se dissipe au cours des 5 prochaines semaines, entraînant à la baisse les cours du pétrole et, avec eux, les actions des compagnies énergétiques. Ce pronostic va de pair avec notre autre pronostic d'un Brent moins cher d'ici le 23 mars 2027, ce qui va aussi dans le sens de la baisse. Nous aurions tort si des combats avec l'Iran éclataient réellement, ce qui pousserait le fonds à la hausse et le maintiendrait au-dessus de sa clôture de fin d'année. Nous aurions également tort si le pétrole restait au-dessus de 90 dollars le baril jusqu'en février, ce qui soutiendrait le fonds au-dessus de sa clôture de fin d'année."
-    },
-    "it": {
-     "statement": "Secondo la nostra previsione, il 5 febbraio 2027 le azioni delle società energetiche americane (fondo XLE) chiuderanno più in basso rispetto al 31 dicembre 2026.",
-     "why": "Il 31 dicembre il petrolio è salito di 7 su 100 dopo la notizia di un possibile attacco degli Stati Uniti contro l'Iran, un fattore che spinge il fondo al rialzo. Quel giorno le azioni delle società energetiche hanno chiuso quasi invariate. Nello stesso giorno il resto della Borsa americana è sceso. L'offerta di petrolio non è cambiata, e questo spinge il fondo verso il basso. L'attacco contro l'Iran non è stato deciso, un altro elemento al ribasso. Ci aspettiamo che la paura dietro il balzo del petrolio si attenui nelle prossime 5 settimane, trascinando al ribasso il prezzo del petrolio e, con esso, le azioni energetiche. Questa previsione va di pari passo con quella secondo cui il Brent costerà meno entro il 23 marzo, anche questo un segnale al ribasso. Sbagliamo se gli scontri con l'Iran cominceranno davvero, tenendo il fondo sopra la chiusura di fine anno: un rischio al rialzo. Sbagliamo anche se il petrolio resterà sopra 90 dollari al barile fino a febbraio, con lo stesso effetto al rialzo sul fondo."
-    },
-    "ja": {
-     "statement": "米国のエネルギー関連株（ETF「XLE」）は、2027年2月5日の終値が2026年12月31日の終値を下回ると私たちは予想しています。",
-     "why": "12月31日、米国がイランを攻撃するかもしれないとの報道を受けて、原油価格は100分の7上昇しました。これはエネルギー株を押し上げる材料です。エネルギー企業の株は12月31日、ほぼ横ばいで取引を終えました。同じ日、米国株全体は下落しました。原油の供給は変わっておらず、これはエネルギー株の下げ材料です。米国によるイラン攻撃はまだ決まっておらず、これも下げ材料です。私たちは、原油急騰の背景にある不安が今後5週間で薄れ、原油価格とともにエネルギー株も下がると予想しています。この予想は、ブレント原油が3月23日までに値下がりするという私たちの別の予想とも結びついており、下げ方向の材料です。もしイランとの戦闘が実際に始まり、XLEが年末の終値を上回ったままなら、この予想は外れです。その場合は押し上げ要因となります。また、原油が2月に入ってもバレル当たり90ドルを上回り続け、XLEが年末の終値を上回ったままの場合も予想は外れで、これも押し上げ要因です。"
-    },
-    "nl": {
-     "statement": "Wij verwachten dat Amerikaanse energieaandelen (het XLE-fonds) op 5 februari 2027 lager sluiten dan op 31 december 2026.",
-     "why": "Op 31 december 2026 steeg olie met 7 op de 100 na een bericht dat de VS Iran mogelijk aanvallen, wat het fonds omhoog duwt. Energieaandelen sloten die dag vrijwel onveranderd. De bredere Amerikaanse aandelenmarkt daalde op 31 december 2026. Het olieaanbod is niet veranderd, wat het fonds drukt. Over een Amerikaanse aanval op Iran is nog niet besloten, wat eveneens drukt. Wij verwachten dat de angst achter de oliesprong de komende 5 weken wegebt en olieprijzen en energieaandelen mee omlaag trekt. Deze verwachting hoort bij onze verwachting dat Brent uiterlijk 23 maart 2027 goedkoper is, wat ook op een daling wijst. We zitten fout als de strijd met Iran echt losbarst, waardoor het fonds boven zijn slotkoers van eind 2026 blijft; dat duwt het fonds omhoog. Ook als olie tot in februari 2027 boven 90 dollar per vat blijft, waardoor het fonds boven die slotkoers blijft, zitten we fout; dat duwt het fonds eveneens omhoog."
-    },
-    "uk": {
-     "statement": "Ми очікуємо, що акції американських енергетичних компаній (фонд XLE) 5 лютого 2027 року закриються нижче, ніж 31 грудня 2026 року.",
-     "why": "31 грудня нафта подорожчала на 7 зі 100 (тобто на 7 %) після повідомлення, що США можуть ударити по Ірану, і це штовхало ціну фонду вгору. Акції енергетичних компаній 31 грудня закрилися майже без змін. Ширший американський фондовий ринок того дня впав. Постачання нафти не змінилося, і це тисне на ціну фонду вниз. Рішення про удар США по Ірану не ухвалене, і це теж тягне ціну вниз. Ми очікуємо, що страх, який стояв за стрибком нафти, згасне протягом наступних 5 тижнів і потягне вниз і ціни на нафту, і акції енергетичних компаній. Цей прогноз узгоджується з нашим прогнозом, що Brent подешевшає до 23 березня, тож він теж на користь зниження. Ми помилимося, якщо бойові дії з Іраном справді почнуться і фонд залишиться вище свого закриття на кінець року; це штовхало б ціну вгору. Так само ми помилимося, якщо нафта й у лютому триматиметься вище 90 доларів за барель і фонд залишиться вище закриття на кінець року; це теж штовхало б ціну вгору."
-    },
-    "zh-Hans": {
-     "statement": "我们预计，美国能源股（XLE基金）2027年2月5日的收盘价将低于2026年12月31日的收盘价。",
-     "why": "12月31日，有报道称美国可能空袭伊朗，油价每100美元涨了7美元，这对能源股是利好；当天能源公司股票收盘几乎没变；美国大盘当天下跌；石油供应并没有变化，这对能源股不利；美国是否空袭伊朗还没有定下来，这也对能源股不利；我们预计，推动这轮油价急涨的担忧会在接下来5周内消退，油价和能源股都会随之走低；这与我们对布伦特原油的判断相呼应：我们认为到3月23日布伦特原油会更便宜，这同样会拖累能源股。如果与伊朗真的打起来，使该基金高于年末收盘价，能源股就会被推高，那就说明我们猜错了；如果油价到2月还守在每桶90美元以上，使该基金高于年末收盘价，能源股也会被推高，那同样说明我们猜错了。"
-    }
-   }
-  },
   "ledger": {
    "en_hash": "cb491ec423a394468edbb5c1569d2b9874bcd08000d18599808924285d04f3be",
    "texts": {
