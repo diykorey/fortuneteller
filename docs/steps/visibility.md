@@ -139,6 +139,7 @@ says what changed first and when. Its six questions are also asked now, by its o
 No page per guess or per market, no FAQ blocks, no paid tools, no bought links, no more work on
 `llms.txt`, no Google Analytics. Posting elsewhere (an open dataset, Hacker News, Reddit) is the
 owner's to do once the study pages are live, and gets its own step.
+*Amended 2027-01-01, by the owner:* the dataset is out (Results, below), without a step of its own.
 
 ## Technical details
 
@@ -247,3 +248,10 @@ prints the answer: *indexnow: N pages, answered CODE*. The laptop's weekend page
 - **The root page:** `https://diykorey.github.io/` now holds a small page named FortuneTeller that links the
   nine languages (repository `diykorey/diykorey.github.io`, approved by the owner), since Google called the
   site "GitHub Pages documentation".
+
+### The open dataset (2027-01-01)
+
+Published by the owner on Zenodo, CC BY 4.0: [10.5281/zenodo.25869878](https://doi.org/10.5281/zenodo.25869878). The
+counts of the ten studies, from their evidence files, and the 1,095 guesses made by 2026-12-31, 52 of them graded;
+no price series. The five files there equal the ones built here (MD5). Each study page and the README link it by
+[the address of its newest version](https://doi.org/10.5281/zenodo.25869877).

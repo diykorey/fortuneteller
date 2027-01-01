@@ -670,6 +670,7 @@
   "studypage.sources": "Where the numbers come from",
   "studypage.measured": "Measured on {day}.",
   "studypage.detail": "The rules we set before looking, every count and the code are <a href=\"{spec}\">open for anyone to check</a>.",
+  "studypage.data": "The counts behind all our studies are <a href=\"{data}\">free to download in one place</a>.",
   "studypage.more": "All our studies",
   "studypage.link": "This study on a page of its own"
 }
