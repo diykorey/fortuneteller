@@ -90,6 +90,13 @@ as that file's tests do, and the stand-ins able to fail the fetch, the push or `
    asking failing, the run goes on as before. The tests, with the merged pull request stood in:
    the run does not run `guess` and still reads the front page's proposal; with the asking
    failing, it guesses as before.
+9. *Amended 2026-12-31, after the second real outage, before the fix:* a run that adds no row to
+   the ledger keeps nothing, even when it graded an older one: at 21:00 Kyiv that day the network was down, the model
+   failed on an older guess's review, and `guess` exited 0 with one grade written and no
+   guess made. That was kept as the day's guesses, and the next run would have published it and made none. Seen by hand at 21:35 and set aside; the day's guesses were
+   then made by a run started by hand, since the laptop had restarted and lost the 15-minute try. And a grade a kept run wrote on an
+   older row is left to `main`: only rows added at the end are published, so no guess is listed twice.
+   Two tests, each failing on the script before.
 
 And the unit: after the change is merged, the installed units are reloaded
 (`XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user daemon-reload`) and `systemctl --user show

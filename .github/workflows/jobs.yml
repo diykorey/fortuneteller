@@ -4,6 +4,8 @@
 # second. The day's rows and the evening's files are uploaded as the run's artifact. The store
 # travels as an encrypted release asset (docs/decisions.md, 2026-11-14).
 name: Jobs
+# The step in the run's title, for a backup ask to find the first one by.
+run-name: "Jobs: ${{ inputs.step }}"
 
 on:
   # Started only on demand: by the outside timer at 07:30 and 18:30 New York (docs/decisions.md,
@@ -15,6 +17,10 @@ on:
         type: choice
         options: [live, score]
         default: live
+      backup:
+        description: "the outside timer's second ask: does nothing when the first one started"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,7 +54,23 @@ jobs:
         id: plan
         env:
           ASKED: ${{ inputs.step }}
+          BACKUP: ${{ inputs.backup }}
         run: |
+          # The outside timer asks again ten minutes later (docs/steps/move-to-runner.md): with a
+          # run of the same step asked for in the three hours before, this one does nothing. A list that
+          # cannot be read counts as none: the steps bear being run twice.
+          if [ "$BACKUP" = true ]; then
+            since=$(date -u -d "-3 hours" +%Y-%m-%dT%H:%M:%SZ)
+            first=$(gh run list -R "$REPO" -w jobs.yml -e workflow_dispatch -L 20 \
+              --json databaseId,displayTitle,createdAt --jq ".[] | select(.displayTitle == \"Jobs: $ASKED\"
+                and .createdAt >= \"$since\" and .databaseId < $GITHUB_RUN_ID) | .databaseId" | head -1) || first=
+            if [ -n "$first" ]; then
+              echo "step=" >>"$GITHUB_OUTPUT"
+              echo "backup: run $first was already asked for $ASKED; nothing to do"
+              exit 0
+            fi
+            echo "backup: no run was asked for $ASKED; this one does it"
+          fi
           echo "step=$ASKED" >>"$GITHUB_OUTPUT"
           echo "step: $ASKED, asked at $(TZ=America/New_York date +%H:%M) New York"
 

@@ -135,8 +135,9 @@ publish_kept() {
         d=${b#kept-}
         timeout 120 git -C "$main_checkout" fetch -q origin || break
         git -C "$job_tree" switch -q --discard-changes -C "guesses-$d" origin/main || break
-        git -C "$job_tree" show "$b:$ledger" | grep -vxFf <(git -C "$job_tree" show "$b^:$ledger") \
-            >>"$job_tree/$ledger"
+        # New rows are only ever added at the end; an older one the kept run graded is main's to grade.
+        git -C "$job_tree" show "$b:$ledger" |
+            tail -n "+$(($(git -C "$job_tree" show "$b^:$ledger" | wc -l) + 1))" >>"$job_tree/$ledger"
         # An earlier day's proposal is past; main's stands.
         [ "$d" != "$day" ] ||
             git -C "$job_tree" show "$b:docs/predicts/front-next.csv" >"$kept_proposal"
@@ -356,6 +357,13 @@ if [ "$step" = draft ]; then
         status=$?
         if [ "$status" -ne 0 ]; then
             [ -n "$offline" ] || report "fortuneteller guess exited $status"
+            notify_once nothing "No guesses on $day yet" "GitHub and the guesses cannot be reached; the draft tries again in 15 minutes."
+            outage_exit "no guesses made"
+        fi
+        # Offline the model fails too, and `guess` then exits 0 having only graded older rows
+        # (2026-12-31): no row added is nothing made, so nothing is kept and the next run guesses.
+        if [ -n "$offline" ] && [ "$(wc -l <"$job_tree/$ledger")" -le \
+            "$(git -C "$job_tree" show "HEAD:$ledger" | wc -l)" ]; then
             notify_once nothing "No guesses on $day yet" "GitHub and the guesses cannot be reached; the draft tries again in 15 minutes."
             outage_exit "no guesses made"
         fi
