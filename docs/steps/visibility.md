@@ -208,3 +208,12 @@ about [step 94's sports study](sports-results.md), approved by the owner the sam
 | *Says what the study says* | Met for this page: a fresh checker found the direction and all six numbers in the results | the reader's answers, not kept |
 | *Read right* | Met for this page: a reader with no finance knowledge said what was found; they found the ice hockey paragraph hard | the same |
 | The eight other languages | 10 of 10 texts say the same in each, after one rewrite of one link in French and Chinese | `scripts/write_catalogs.py check` |
+
+### The sitemap, evening by evening
+
+*Current*, read on the live site: `curl -s https://diykorey.github.io/fortuneteller/sitemap.xml` for
+`predicts/`, and the live page's `data-front-day`.
+
+| Evening | The sitemap's date | The page's | |
+|---|---|---|---|
+| 2026-12-31 | 2026-12-31 | 2026-12-31 | met |
