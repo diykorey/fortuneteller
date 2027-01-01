@@ -630,5 +630,15 @@
   "basket.rose.prices": "I prezzi sono saliti in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}.",
   "basket.rose.index": "L'indice è salito in {up, plural, one {# anno} many {# anni} other {# anni}} su {years, plural, other {#}}.",
   "theme.dark": "Tema scuro",
-  "top.score": "Le nostre stime dalle notizie: {right} giuste su {checked} verificate. A caso, circa {coin}.{luck, select, yes { Forse è fortuna.} other {}}"
+  "top.score": "Le nostre stime dalle notizie: {right} giuste su {checked} verificate. A caso, circa {coin}.{luck, select, yes { Forse è fortuna.} other {}}",
+  "study.sports.question": "Le azioni di un Paese scendono quando la sua nazionale perde?",
+  "study.sports.answer": "Non ci sono prove affidabili che succeda. Abbiamo esaminato 310 sconfitte delle nazionali di calcio ai Mondiali e agli Europei. Nel giorno di Borsa successivo, le azioni del Paese sconfitto sono scese 111 volte, sono salite 90 volte e sono rimaste più o meno invariate 109 volte. I cali sono stati quindi qualcuno in più dei rialzi, come aveva già notato uno studio del 2007, ma la differenza è troppo piccola per escludere che sia solo un caso. Anche nel basket e nel baseball non si è visto alcun effetto. Nell'hockey su ghiaccio è emerso uno schema, che però non ha retto nel tempo.",
+  "study.sports.sources": "Risultati delle partite di calcio: <a href=\"https://github.com/martj42/international_results\">International football results</a>, una raccolta di dati riutilizzabile gratuitamente. Risultati degli altri sport: Wikipedia e, per le partite europee più vecchie, la FIBA, la federazione internazionale di pallacanestro. Valori degli indici di Borsa: Yahoo Finance. Studio del 2007: <a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a>, di Alex Edmans, Diego García e Øyvind Norli.",
+  "studypage.found": "Cosa abbiamo scoperto",
+  "studypage.checked": "Come abbiamo verificato",
+  "studypage.sources": "Da dove vengono i dati",
+  "studypage.measured": "Dati rilevati il {day}.",
+  "studypage.detail": "Le regole che abbiamo fissato prima di vedere i dati, tutti i conteggi e il codice del programma sono pubblici: <a href=\"{spec}\">chiunque può controllarli</a>.",
+  "studypage.more": "Tutti i nostri studi",
+  "studypage.link": "Apri in una pagina a parte"
 }

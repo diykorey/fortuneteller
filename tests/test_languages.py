@@ -98,9 +98,9 @@ def _arguments(message: str) -> list[str]:
 def _number_words(message: str, words: list[str]) -> list[str]:
     """The language's number words in a message, as whole words, or anywhere for a CJK numeral; a
     CJK month's name (五月, May) is a name, not a count, and left out, as ``_digits`` leaves 5月;
-    so is salmon's (三文鱼), whose 三 is a sound (row 3c)."""
+    so is salmon's (三文鱼), whose 三 is a sound (row 3c), and Wikipedia's (维基百科)."""
     plain = re.sub(r"\{\s*\w+\s*\}", " ", message)
-    plain = re.sub(r"[一二三四五六七八九十]+月|三文鱼", " ", plain)
+    plain = re.sub(r"[一二三四五六七八九十]+月|三文鱼|维基百科", " ", plain)
     return [
         w
         for w in words

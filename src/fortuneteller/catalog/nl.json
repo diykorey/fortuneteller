@@ -629,5 +629,15 @@
   "basket.rose.prices": "De prijzen stegen in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
   "basket.rose.index": "De index steeg in {up, plural, other {#}} van de {years, plural, one {# afgelopen jaar} other {# afgelopen jaren}}.",
   "theme.dark": "Donker thema",
-  "top.score": "Uitgekomen: {right} van onze {checked} nagekeken nieuwsgokken. Kop of munt: zo'n {coin}.{luck, select, yes { Dat kan geluk zijn.} other {}}"
+  "top.score": "Uitgekomen: {right} van onze {checked} nagekeken nieuwsgokken. Kop of munt: zo'n {coin}.{luck, select, yes { Dat kan geluk zijn.} other {}}",
+  "study.sports.question": "Dalen de aandelenkoersen in een land als de nationale ploeg verliest?",
+  "study.sports.answer": "Nee, daar is geen betrouwbaar bewijs voor. We bekeken 310 nederlagen van nationale voetbalploegen op WK's en EK's. Op de eerstvolgende handelsdag daalden de aandelenkoersen in het verliezende land 111 keer, stegen ze 90 keer en bleven ze 109 keer ongeveer gelijk. Dat zijn dus net iets meer dalingen dan stijgingen, en dat past bij wat een onderzoek uit 2007 vond. Maar het verschil is te klein om toeval uit te sluiten. Ook bij basketbal en honkbal zagen we geen effect. Bij ijshockey leek er wel een patroon te zijn, maar dat hield op de lange duur geen stand.",
+  "study.sports.sources": "Voetbaluitslagen: de dataset <a href=\"https://github.com/martj42/international_results\">International football results</a>, die je gratis mag hergebruiken. Uitslagen van de andere sporten: Wikipedia, en voor de oudste Europese wedstrijden FIBA, de internationale basketbalbond. Koersen van aandelenindexen: Yahoo Finance. Het onderzoek uit 2007: <a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a> van Alex Edmans, Diego García en Øyvind Norli.",
+  "studypage.found": "Wat we ontdekten",
+  "studypage.checked": "Hoe we het hebben getest",
+  "studypage.sources": "Waar de cijfers vandaan komen",
+  "studypage.measured": "Gemeten op {day}.",
+  "studypage.detail": "De regels die we vooraf vastlegden, nog voordat we de gegevens zagen, alle tellingen en de programmacode: <a href=\"{spec}\">alles is openbaar, zodat iedereen het kan controleren</a>.",
+  "studypage.more": "Al onze onderzoeken",
+  "studypage.link": "Bekijk op een aparte pagina"
 }

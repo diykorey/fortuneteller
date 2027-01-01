@@ -92,6 +92,21 @@ def test_the_site_files_written_are_the_ones_both_jobs_commit(tmp_path: Path) ->
         assert pages and all(written in line for line in pages), job
 
 
+@pytest.mark.parametrize("lang", cli.LANGUAGES)
+def test_a_study_pages_answer_holds_only_numbers_its_study_gives(lang: str) -> None:
+    # given each study with a page of its own
+    for kind, (name, _, _) in cli.STUDY_PAGES.items():
+        # when the numbers of its answer are looked for in its findings and method
+        answer = cli.say(lang, f"study.{name}.answer")
+        study = cli.say(lang, f"study.{name}.said") + cli.say(lang, f"study.{name}.hint")
+        said = set(re.findall(r"\d+(?:[.,\u202f\u00a0]\d+)*", study))
+
+        # then each is there, and the page is light
+        assert set(re.findall(r"\d+(?:[.,\u202f\u00a0]\d+)*", answer)) <= said, kind
+        path = cli.page_folder(kind) + ("" if lang == "en" else lang + "/") + "index.html"
+        assert (DOCS / path).stat().st_size <= 60_000
+
+
 def test_the_head_block_is_written_once() -> None:
     # given a page written with its head block
     html = "<html><head><title>T</title></head><body></body></html>"
@@ -147,7 +162,9 @@ def test_each_language_page_shows_its_language_when_its_script_runs() -> None:
 
         # then each language's own address shows its language, and predicts/ follows the browser
         want = "fr" if path == "predicts/index.html" else lang
-        key = "head.h1" if kind == "predicts" else "sub.title"
+        key = {"predicts": "head.h1", "stats": "sub.title"}.get(kind) or (
+            f"study.{cli.STUDY_PAGES[kind][0]}.question"
+        )
         assert lang_shown and lang_shown.group(1) == want, path
         assert heading and heading.group(1).strip() == cli.say(want, key), path
 
