@@ -7,6 +7,8 @@ import re
 import shutil
 import subprocess
 import threading
+from concurrent.futures import ThreadPoolExecutor
+from html import unescape
 from pathlib import Path
 
 import pytest
@@ -147,11 +149,12 @@ def test_each_language_page_shows_its_language_when_its_script_runs() -> None:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         port = server.server_address[1]
-        shown = {
-            (path, lang, kind): _shown(port, path.removesuffix("index.html"), "fr")
-            for path, lang, kind in cli.site_pages()
-            if kind != "scoreboard"
-        }
+        pages = [page for page in cli.site_pages() if page[2] != "scoreboard"]
+        with ThreadPoolExecutor(4) as browsers:
+            doms = browsers.map(
+                lambda page: _shown(port, page[0].removesuffix("index.html"), "fr"), pages
+            )
+            shown = dict(zip(pages, doms, strict=True))
     finally:
         server.shutdown()
 
@@ -166,7 +169,7 @@ def test_each_language_page_shows_its_language_when_its_script_runs() -> None:
             f"study.{cli.STUDY_PAGES[kind][0]}.question"
         )
         assert lang_shown and lang_shown.group(1) == want, path
-        assert heading and heading.group(1).strip() == cli.say(want, key), path
+        assert heading and unescape(heading.group(1)).strip() == cli.say(want, key), path
 
 
 def test_every_page_names_its_icons_and_each_is_there() -> None:

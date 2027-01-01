@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Step 99: the reader's kept theme, set before the page is painted. */
+try { var kept = localStorage.getItem('theme'); if (kept === 'light' || kept === 'dark') document.documentElement.setAttribute('data-theme', kept); } catch (e) { /* the device's theme */ }
+</script>
+<title>Worden producten in de winkel duurder als cacao, suiker of sinaasappels duurder worden?</title>
+<meta name="description" content="We vonden geen verband waar je op kunt bouwen. Onze gok was dat de winkelprijzen in de VS dezelfde kant op zouden gaan als de prijs van de grondstof het jaar ervoor. Voor suiker klopte dat in 17 van de 31 jaar, voor sinaasappelsap in 21 van de 33 jaar. Zo&#x27;n uitkomst geeft toeval alleen ongeveer 8 keer op 100. Voor chocolade klopte het 16 keer in 26 jaar; dat zijn te weinig jaren om iets te zeggen. Ter vergelijking: gewoon altijd gokken dat winkelprijzen stijgen, klopte vaker voor suiker (27) en chocolade (22), en bijna even vaak voor sinaasappelsap (20).">
+<link rel="icon" href="../../../fonts/../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../fonts/../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../fonts/../apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ed3ca059-ba91-40f1-937c-ace5118ffcb0"
+  data-do-not-track="true" data-domains="diykorey.github.io"></script>
+<style>
+/* Step 97: two free typefaces (SIL Open Font License, fonts/OFL.txt) served beside the page,
+   Latin and Cyrillic subsets; Chinese and Japanese keep the reader's system fonts. */
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; src: url(../../../fonts/source-serif-4-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Sans 3"; src: url(../../../fonts/source-sans-3-cyrillic.woff2) format("woff2"); font-weight: 200 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+:root {
+  --bg: #ffffff; --card: #ffffff; --line: #d9d9d9; --rule: #121212; --ink: #121212;
+  --text: #2a2a2a; --muted: #4d4d4d; --accent: #1a4a80; --accent-soft: #f5f5f5; --guess: #4d4d4d;
+  --guess-soft: transparent; --hunch: #f5f5f5; --chip: #f5f5f5; --up: #0a5c2b; --up-soft: #f5f5f5;
+  --down: #a3201f; --down-soft: #f5f5f5; --shadow: none;
+  --true: #257de0; --false: #f47230; --wait: #d1d5db; --share: #6a4ce2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #191919; --card: #222222; --line: #3a3a3a; --rule: #e8e8e8; --ink: #e8e8e8;
+    --text: #e8e8e8; --muted: #b3b3b3; --accent: #9ab4d8; --accent-soft: #262626; --guess: #b3b3b3;
+    --guess-soft: transparent; --hunch: #262626; --chip: #262626; --up: #6fcf8c; --up-soft: #262626;
+    --down: #ff9c90; --down-soft: #262626; --shadow: none;
+    --true: #338ced; --false: #e76624; --wait: #4b5160; --share: #9887ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 18px/1.55 "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+:lang(zh), :lang(ja) { font-family: ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3, .statement { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+:lang(zh) :is(h1, h2, h3, .statement), :lang(ja) :is(h1, h2, h3, .statement) { font-family: ui-serif, serif; }
+p, main > ul { max-width: 70ch; }
+main { max-width: 860px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { font-size: clamp(30px, 6vw, 42px); letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.15; }
+h2 { margin: 32px 0 10px; font-size: 24px; border-top: 2px solid var(--rule); padding-top: 10px; }
+.lede { color: var(--muted); }
+a { color: var(--accent); }
+.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+ol.all { list-style: none; padding: 0; display: grid; gap: 10px; }
+ol.all li { border-top: 1px solid var(--rule); padding: 14px 0; overflow-wrap: anywhere; }
+
+
+.meta { font-size: 15px; color: var(--muted); }
+.statement { font-weight: 600; font-size: 19px; margin: 6px 0; }
+ol.all p { margin: 6px 0; font-size: 16px; }
+.switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.switch button { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+section.kind h3 { margin: 18px 0 2px; font-size: 17px; }
+section.kind svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 4px 0 8px; overflow: visible; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .tick { fill: var(--muted); font-size: 14px; }
+svg .true { fill: var(--true); } svg .false { fill: var(--false); } svg .wait { fill: var(--wait); }
+svg .so-far { fill: none; stroke: var(--share); stroke-width: 2; }
+svg .day { fill: var(--card); stroke: var(--share); stroke-width: 2; }
+.legend { font-size: 15px; color: var(--muted); margin: 4px 0; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.key:first-child { margin-left: 0; }
+.key.true { background: var(--true); } .key.false { background: var(--false); } .key.wait { background: var(--wait); }
+.key.dot { border: 2px solid var(--share); border-radius: 50%; background: var(--card); }
+.key.line { height: 2px; vertical-align: 4px; background: var(--share); border-radius: 0; }
+details { font-size: 16px; margin-bottom: 8px; }
+.theme { flex: none; float: right; margin-left: 12px; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line);
+  border-radius: 50%; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+</style>
+<!-- step 103 -->
+<link rel="canonical" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/nl/">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/" hreflang="en">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/fr/" hreflang="fr">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/de/" hreflang="de">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/it/" hreflang="it">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/es/" hreflang="es">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/nl/" hreflang="nl">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/zh-Hans/" hreflang="zh-Hans">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/ja/" hreflang="ja">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/uk/" hreflang="uk">
+<link rel="alternate" href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/" hreflang="x-default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Worden producten in de winkel duurder als cacao, suiker of sinaasappels duurder worden?">
+<meta property="og:description" content="We vonden geen verband waar je op kunt bouwen. Onze gok was dat de winkelprijzen in de VS dezelfde kant op zouden gaan als de prijs van de grondstof het jaar ervoor. Voor suiker klopte dat in 17 van de 31 jaar, voor sinaasappelsap in 21 van de 33 jaar. Zo&#x27;n uitkomst geeft toeval alleen ongeveer 8 keer op 100. Voor chocolade klopte het 16 keer in 26 jaar; dat zijn te weinig jaren om iets te zeggen. Ter vergelijking: gewoon altijd gokken dat winkelprijzen stijgen, klopte vaker voor suiker (27) en chocolade (22), en bijna even vaak voor sinaasappelsap (20).">
+<meta property="og:url" content="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/nl/">
+<meta property="og:image" content="https://diykorey.github.io/fortuneteller/scoreboard/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Worden producten in de winkel duurder als cacao, suiker of sinaasappels duurder worden?", "description": "We vonden geen verband waar je op kunt bouwen. Onze gok was dat de winkelprijzen in de VS dezelfde kant op zouden gaan als de prijs van de grondstof het jaar ervoor. Voor suiker klopte dat in 17 van de 31 jaar, voor sinaasappelsap in 21 van de 33 jaar. Zo'n uitkomst geeft toeval alleen ongeveer 8 keer op 100. Voor chocolade klopte het 16 keer in 26 jaar; dat zijn te weinig jaren om iets te zeggen. Ter vergelijking: gewoon altijd gokken dat winkelprijzen stijgen, klopte vaker voor suiker (27) en chocolade (22), en bijna even vaak voor sinaasappelsap (20).", "url": "https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/nl/", "inLanguage": "nl"}</script>
+<!-- /step 103 -->
+</head>
+<body>
+<main>
+<button type="button" class="theme" id="theme" aria-label="Donker thema"></button>
+<p class="meta"><a href="../../../nl/">FortuneTeller</a></p>
+<h1>Worden producten in de winkel duurder als cacao, suiker of sinaasappels duurder worden?</h1>
+<p class="statement">We vonden geen verband waar je op kunt bouwen. Onze gok was dat de winkelprijzen in de VS dezelfde kant op zouden gaan als de prijs van de grondstof het jaar ervoor. Voor suiker klopte dat in 17 van de 31 jaar, voor sinaasappelsap in 21 van de 33 jaar. Zo&#x27;n uitkomst geeft toeval alleen ongeveer 8 keer op 100. Voor chocolade klopte het 16 keer in 26 jaar; dat zijn te weinig jaren om iets te zeggen. Ter vergelijking: gewoon altijd gokken dat winkelprijzen stijgen, klopte vaker voor suiker (27) en chocolade (22), en bijna even vaak voor sinaasappelsap (20).</p>
+<p class="meta">Gemeten op 7 december 2026.</p>
+<h2>Wat we ontdekten</h2>
+<ul><li><b>Suiker: geen verband gevonden.</b> Suiker en snoep werden in de winkel in 27 van de 31 jaren duurder, wat ruwe suiker ook deed. Je kunt gokken dat de winkelprijs het jaar erna dezelfde kant op gaat als ruwe suiker het jaar ervoor. Die gok was in maar 17 van die 31 jaren goed geweest. Altijd omhoog gokken was 27 keer goed geweest.</li> <li><b>Sinaasappelsap: geen verband gevonden.</b> De winkelprijs van diepvriessinaasappelsap ging in 21 van de 33 jaren dezelfde kant op als de prijs van sinaasappels het jaar ervoor. Dat is één keer meer dan altijd omhoog gokken (20). Toeval alleen geeft 21 of meer ongeveer 8 keer op 100. Een verband op deze pagina moet er een zijn dat toeval minder dan 1 keer op 100 zou geven.</li> <li><b>Chocolade: te weinig jaren om iets te zeggen.</b> De winkelprijzen van snoep en chocolade beginnen eind 1997. Er zijn dus maar 26 jaren te toetsen, minder dan de 30 jaren die we van elk verband vragen. Tot nu toe was gokken op basis van cacao 16 keer goed, en altijd omhoog gokken 22 keer.</li></ul>
+<h2>Hoe we het hebben getest</h2>
+<p>Als cacao, suiker of sinaasappels in een jaar duurder worden, worden chocolade en snoep, suiker of sinaasappelsap dan in het jaar daarna ook duurder in Amerikaanse winkels? We hebben elk jaar sinds het begin van de jaren 1990 bekeken. Daarvoor vergeleken we de maandprijzen van cacao, ruwe suiker en sinaasappels die het IMF (het Internationaal Monetair Fonds) publiceert met de winkelprijzen die de Amerikaanse overheid verzamelt. Voor suiker namen we de prijs van ruwe suiker in de VS en niet de wereldprijs, omdat de VS de invoer van suiker beperken. Winkelprijzen stijgen in de meeste jaren toch al, dus een verband moet het beter doen dan toeval én dan de simpele gok dat winkelprijzen altijd stijgen.</p>
+<h2>Waar de cijfers vandaan komen</h2>
+<p>Prijzen van cacao, ruwe suiker en sinaasappels: het Internationaal Monetair Fonds. Winkelprijzen: het US Bureau of Labor Statistics. Beide opgehaald uit <a href="https://fred.stlouisfed.org">FRED</a>, de gratis datadienst van de Federal Reserve Bank of St. Louis.</p>
+<p>De regels die we vooraf vastlegden, nog voordat we de gegevens zagen, alle tellingen en de programmacode: <a href="https://github.com/diykorey/fortuneteller/blob/main/docs/steps/shop-after-world.md">alles is openbaar, zodat iedereen het kan controleren</a>.</p>
+<p><a href="../../../nl/#all-studies">Al onze onderzoeken</a></p>
+<p class="meta"><a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/" lang="en" hreflang="en">English</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/fr/" lang="fr" hreflang="fr">Français</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/de/" lang="de" hreflang="de">Deutsch</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/it/" lang="it" hreflang="it">Italiano</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/es/" lang="es" hreflang="es">Español</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/ja/" lang="ja" hreflang="ja">日本語</a> · <a href="https://diykorey.github.io/fortuneteller/predicts/studies/chocolate-sugar-and-orange-juice/uk/" lang="uk" hreflang="uk">Українська</a></p>
+<p class="meta">Puur voor de lol, geen financieel advies. De maker heeft in geen van de getoonde markten geld gestoken. Gemaakt door <a href="https://www.linkedin.com/in/andriyandrunevchyn/">Andriy Andrunevchyn</a>, CTO en medeoprichter van <a href="https://soft-innovation.ch/">SSI</a>.</p>
+</main>
+<script>/* Step 99: the light and dark switch, the choice kept for the next visit. */
+(function () {
+  const button = document.getElementById('theme'); if (!button) return;
+  const root = document.documentElement; const device = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : device.matches);
+  const show = () => { const on = dark(); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? '\u2600' : '\u263E'; };
+  button.addEventListener('click', () => {
+    const theme = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* kept for this visit only */ }
+    show();
+  });
+  device.addEventListener('change', show); show();
+})();
+</script>
+</body>
+</html>
