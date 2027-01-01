@@ -150,4 +150,45 @@ every measurement reads weekdays ([step 59](crypto-weekends.md)).
 
 ## Results
 
-Not yet measured.
+**DRAFT, 2027-01-01: waits for the 31 December row and the links still unread.**
+
+December 2026, read from `data/big-moves.csv` and `data/news-moves.csv`. All 23 weekdays were
+scanned. The big moves were worked out a second time from the stored closes to 30 December, by a
+separate calculation: the same five rows.
+
+| Expected | Found | Right? |
+| --- | --- | --- |
+| 10 to 40 big moves | 5 to 30 December: bitcoin 12-03 and 12-04, ether 12-04, US energy shares 12-11, US natural gas 12-28. A sixth is due from 31 December: the 5-year US yield, +16 basis points, 3.08 deviations | Wrong: fewer |
+| At least half covered | 5 of 5 | Right |
+| 35% to 65% of the covered point the right way | 5 of 5 | Wrong: more |
+| *measured* at most a third | 2 of 5 | PENDING the sixth row |
+| *unscheduled* and *nothing found* at least half | 3 of 5, all *unscheduled* | PENDING the sixth row |
+| At least 3 untracked markets named on 3 or more days | 7 | Right |
+
+**Covered says little.** Of the 783 market-days of December with a move, big or small, 762 (97%)
+were covered: 360 by rows pointing both ways, 202 the right way, 200 the wrong way. On ordinary
+days our rows were right as often as wrong. The five big moves were all falls, in markets where
+every open guess said *down*, three of them on two days and for one story. That is not five
+separate successes.
+
+**Bar on the reasons: not met, and it could not have been.** It asks for 8 passes and the month has
+fewer than 8 big moves, a case the rule did not foresee. So the reasons are *unchecked* and their
+tally is not a finding. Read by hand, all rows:
+
+| Row | Passes? | Why |
+| --- | --- | --- |
+| BTC 12-03 | Yes | Names the warning about encryption; gives the fall as 12% |
+| BTC 12-04 | No | The page gives the fear about encryption, not the rumor our reason names |
+| ETH 12-04 | Yes | Names the same fear, beside a fall in technology shares and weak jobs data |
+| XLE 12-11 | Yes | Names the fall in oil and its two causes, for the sector's largest companies |
+| UNG 12-28 | UNREAD | The site refused the reader |
+
+**Bar on the scan: PENDING.** 7 of 10 pass (rows 1, 37, 54, 72, 90, 108, 125 of the month's 161 by
+day and market); the euro's link (143) now leads to the site's front page and fails; ether (19)
+and silver (161) are UNREAD, refused.
+
+**Markets to add** (named on 3 or more days, with 10 years of free daily closes on Yahoo): the
+Philippine peso (5 days, closes from 2003), the Dow Jones Industrial Average (3, from 1992),
+South Korea's Kospi (3, from 1996), and the shares of Micron (3, from 1984), Nvidia (3, from
+1999) and Palo Alto Networks (3, from 2012). Anthropic was named on 6 days ("Anthropic" and
+"Anthropic shares" read as one) but has no free daily history. Adding any is the owner's choice.
