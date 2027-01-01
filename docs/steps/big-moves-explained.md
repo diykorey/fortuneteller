@@ -150,7 +150,7 @@ every measurement reads weekdays ([step 59](crypto-weekends.md)).
 
 ## Results
 
-**DRAFT, 2027-01-01: waits for the 31 December row and the links still unread.**
+**DRAFT, 2027-01-01: waits for the 31 December row.**
 
 December 2026, read from `data/big-moves.csv` and `data/news-moves.csv`. All 23 weekdays were
 scanned. The big moves were worked out a second time from the stored closes to 30 December, by a
@@ -181,11 +181,12 @@ tally is not a finding. Read by hand, all rows:
 | BTC 12-04 | No | The page gives the fear about encryption, not the rumor our reason names |
 | ETH 12-04 | Yes | Names the same fear, beside a fall in technology shares and weak jobs data |
 | XLE 12-11 | Yes | Names the fall in oil and its two causes, for the sector's largest companies |
-| UNG 12-28 | UNREAD | The site refused the reader |
+| UNG 12-28 | Yes | Its headline, read by the owner, gives the fall and the warm weather; the date is the address's |
 
-**Bar on the scan: PENDING.** 7 of 10 pass (rows 1, 37, 54, 72, 90, 108, 125 of the month's 161 by
-day and market); the euro's link (143) now leads to the site's front page and fails; ether (19)
-and silver (161) are UNREAD, refused.
+**Bar on the scan: met, 8 of 10.** Rows 1, 19, 37, 54, 72, 90, 108 and 125 of the month's 161, by
+day and market, pass; ether's (19) was read by the owner, who gave its text and not its date. The
+euro's link (143) now leads to the site's front page, and silver's (161) opened neither for the
+reader nor for the owner; both fail.
 
 **Markets to add** (named on 3 or more days, with 10 years of free daily closes on Yahoo): the
 Philippine peso (5 days, closes from 2003), the Dow Jones Industrial Average (3, from 1992),
