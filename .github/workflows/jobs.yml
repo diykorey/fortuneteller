@@ -329,6 +329,28 @@ jobs:
           echo "page: merged, but GitHub took no request to build the site"
           exit 1
 
+      # Step 106 (docs/steps/visibility.md): the pages changed since the evening before, told to the
+      # search engines that take IndexNow (Bing among them). The key is public: it is the name of a
+      # file on the site, which shows the site is ours. A refusal is printed and fails nothing.
+      - name: The changed pages, told to search engines
+        if: ${{ !cancelled() && steps.plan.outputs.step == 'score' }}
+        run: |
+          key=910a69e03a3dfb1f16fcca03a649cf27
+          site=https://diykorey.github.io/fortuneteller/
+          days=1
+          [ "$(TZ=America/New_York date +%u)" != 1 ] || days=3
+          git fetch -q origin main || echo "indexnow: main as it was fetched before"
+          git log --since="$days days ago" --first-parent -m --name-only --format= origin/main -- docs |
+            sed -n "s|^docs/\(.*\)index\.html$|$site\1|p" | sort -u >changed.txt
+          git show origin/main:docs/sitemap.xml | grep -o '<loc>[^<]*' | cut -c6- | sort -u >listed.txt
+          comm -12 changed.txt listed.txt >told.txt
+          [ -s told.txt ] || { echo "indexnow: no page changed"; exit 0; }
+          jq -Rn --arg key "$key" --arg at "$site$key.txt" \
+            '{host: "diykorey.github.io", key: $key, keyLocation: $at, urlList: [inputs]}' told.txt >told.json
+          code=$(curl -s -m 60 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary @told.json https://api.indexnow.org/indexnow) || true
+          echo "indexnow: $(wc -l <told.txt) pages, answered $code"
+
       - name: An evening that failed
         if: ${{ (failure() || cancelled()) && steps.plan.outputs.step == 'score' }}
         run: |

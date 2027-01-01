@@ -1268,6 +1268,49 @@ def test_the_timer_s_second_ask_does_nothing_when_the_first_one_started(
     assert (tmp_path / "output").read_text() == f"step={step}\n"
 
 
+def test_the_evening_tells_search_engines_only_of_listed_pages_that_changed(tmp_path: Path) -> None:
+    # given a site whose sitemap lists two pages, one and an unlisted page changed today
+    site = "https://diykorey.github.io/fortuneteller/"
+    repo = tmp_path / "repo"
+    subprocess.run([GIT, "init", "-q", "-b", "main", str(repo)], check=True)
+    _git(repo, "config", "user.name", "job")
+    _git(repo, "config", "user.email", "job@example.com")
+    for name, day in (("old", "2020-01-01T00:00:00Z"), ("new", None), ("unlisted", None)):
+        page = repo / "docs" / name / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_text(name)
+        listed = f"<url><loc>{site}old/</loc></url>\n<url><loc>{site}new/</loc></url>\n"
+        (repo / "docs" / "sitemap.xml").write_text(listed)
+        _git(repo, "add", ".")
+        when = {} if day is None else {"GIT_AUTHOR_DATE": day, "GIT_COMMITTER_DATE": day}
+        subprocess.run(
+            [GIT, "-C", str(repo), "commit", "-q", "-m", name],
+            check=True,
+            env={**os.environ, **when},
+        )
+    _git(repo, "remote", "add", "origin", str(repo))
+    _stub(tmp_path, "curl", '#!/usr/bin/env bash\nprintf "%s\\n" "$@" >"$ASKED_WITH"; printf 202\n')
+    env = {
+        **os.environ,
+        "PATH": f"{tmp_path}:{os.environ['PATH']}",
+        "ASKED_WITH": str(tmp_path / "asked"),
+    }
+
+    # when the evening's step runs
+    step = _step("The changed pages, told to search engines")
+    run = subprocess.run(
+        ["bash", "-e", "-c", step], cwd=repo, env=env, capture_output=True, text=True, check=True
+    )
+
+    # then it tells of the changed, listed page, and its key is a file on the site
+    told = json.loads((repo / "told.json").read_text())
+    assert told["urlList"] == [f"{site}new/"]
+    assert told["host"] == "diykorey.github.io"
+    assert told["keyLocation"] == f"{site}{told['key']}.txt"
+    assert (SCRIPT.parents[1] / "docs" / f"{told['key']}.txt").read_text() == told["key"]
+    assert "indexnow: 1 pages, answered 202" in run.stdout
+
+
 def test_the_runner_keeps_the_python_nasdaq_answers() -> None:
     # given the runner's jobs
     jobs = (SCRIPT.parents[1] / ".github" / "workflows" / "jobs.yml").read_text()
