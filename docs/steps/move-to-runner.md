@@ -209,6 +209,12 @@ laptop leads the morning through the gate of 2027-01-31**, the runner beside it.
 its mail to the owner says the request of 12:30:09 UTC ended in *Timeout*, and no run followed. It
 asked once.
 
+*Added 2026-12-31, by the owner:* the timer asks twice. A second request for each step, ten minutes after the
+first, carries `"backup": "true"` beside `step` in the body's `inputs`; the workflow's first step
+then does nothing if a run of the same step was asked for in the three hours before, whatever became of
+it (a failed one has its own issue), and does the work if none was. Two more jobs at cron-job.org,
+made by the owner, at 07:40 and 18:40 New York.
+
 *Added 2026-12-25, the morning of 2026-12-23:* the runner's run 51332593595 was asked at 07:30 New
 York (`gh run view 51332593595 -R diykorey/fortuneteller-old`) and opened #769 with the day's rows
 (`gh pr view 769 -R diykorey/fortuneteller-old`: created 13:33:34 UTC). The numbers came at 08:33:26 and

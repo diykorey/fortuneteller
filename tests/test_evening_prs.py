@@ -6,6 +6,7 @@ the release-day job reading German pump prices after the day's call. Step 100 (d
 outage-guesses.md): the draft through a network outage. The real script runs against a local
 origin, with gh, uv, git push and notify-send stood in for."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -68,6 +69,8 @@ case "$5" in
     big-moves) [ -z "${BIG:-}" ] || echo "day,market" > "$dir/data/big-moves.csv" ;;
     guess)
         [ -z "${GUESS_FAILS:-}" ] || exit 1
+        [ -z "${GRADES:-}" ] || sed -i 's/old guess$/old guess,right/' "$dir/docs/predicts/our-guesses.csv"
+        [ -z "${MODEL_FAILS:-}" ] || exit 0
         echo "BTC,a guess${MADE:+,$MADE}" >> "$dir/docs/predicts/our-guesses.csv"
         echo "guess: news: dropped BRN to 2027-01-15: a paywalled source" >&2
         echo "guess: news: 1 kept, 1 dropped" ;;
@@ -777,6 +780,42 @@ def test_with_the_network_down_altogether_nothing_is_kept_and_it_is_said_once(
     assert log.count("notify ") == 1 and "No guesses" in log
 
 
+def test_an_offline_run_that_only_grades_an_older_guess_keeps_nothing_and_the_next_one_guesses(
+    tmp_path: Path,
+) -> None:
+    # given GitHub unreachable, the model failing and an older guess whose day has come (2026-12-31)
+    job = _job(tmp_path)
+    _main_moves(job, tmp_path, "market,statement\nETH,old guess\n")
+    _git(Path(job.env["FT_MAIN_CHECKOUT"]), "fetch", "-q")
+
+    # when the draft runs, then runs again with both back
+    code, log = _run_code(job, "draft", FETCH_FAILS="1", GRADES="1", MODEL_FAILS="1")
+    kept = _branches(job, "kept-*")
+    after = _run(job, "draft")
+
+    # then nothing is kept, another try is asked for, and that one makes the day's guesses
+    assert code == 75, log
+    assert kept == [] and "No guesses" in log
+    assert "uv guess" in after and f"--merge guesses-{_today()}" in after
+
+
+def test_a_kept_run_s_grade_of_an_older_guess_is_not_added_as_a_second_row(tmp_path: Path) -> None:
+    # given guesses kept offline by a run that also graded an older one
+    job = _job(tmp_path)
+    _main_moves(job, tmp_path, "market,statement\nETH,old guess\n")
+    _git(Path(job.env["FT_MAIN_CHECKOUT"]), "fetch", "-q")
+    code, _ = _run_code(job, "draft", FETCH_FAILS="1", GRADES="1")
+    assert code == 75
+
+    # when the next run publishes them
+    _run(job, "draft")
+
+    # then main's row stands once, beside the new guess
+    checkout = Path(job.env["FT_MAIN_CHECKOUT"])
+    ledger = _git(checkout, "show", f"guesses-{_today()}:docs/predicts/our-guesses.csv")
+    assert ledger == "market,statement\nETH,old guess\nBTC,a guess\n"
+
+
 def test_from_23_00_the_draft_stops_trying_and_the_next_run_online_reports_the_miss(
     tmp_path: Path,
 ) -> None:
@@ -1182,6 +1221,51 @@ def test_the_runner_merges_only_on_a_passing_run_of_its_last_commit(
     assert ("gh pr merge" in log) is merged
     assert (code == 0) is merged
     assert f"--head score-{_today()}" in log
+
+
+@pytest.mark.parametrize(
+    ("backup", "runs", "step"),
+    [
+        ("false", [(5, "live", 0)], "live"),
+        ("true", [(5, "live", 0)], ""),
+        ("true", [(5, "score", 0)], "live"),
+        ("true", [(5, "live", 20)], "live"),
+        ("true", [(9, "live", 0)], "live"),
+        ("true", None, "live"),
+    ],
+)
+def test_the_timer_s_second_ask_does_nothing_when_the_first_one_started(
+    tmp_path: Path, backup: str, runs: list[tuple[int, str, int]] | None, step: str
+) -> None:
+    # given run 9 of the morning, the list of runs (id, step, hours ago) or its reading failing
+    now = datetime.now(UTC)
+    listed = [
+        {
+            "databaseId": number,
+            "displayTitle": f"Jobs: {asked}",
+            "createdAt": f"{now - timedelta(hours=ago):%Y-%m-%dT%H:%M:%SZ}",
+        }
+        for number, asked, ago in runs or []
+    ]
+    (tmp_path / "runs.json").write_text(json.dumps(listed))
+    answer = 'jq -r "${@: -1}" "$RUNS"' if runs is not None else "exit 1"
+    _stub(tmp_path, "gh", f"#!/usr/bin/env bash\n{answer}\n")
+    env = {
+        **os.environ,
+        "PATH": f"{tmp_path}:{os.environ['PATH']}",
+        "RUNS": str(tmp_path / "runs.json"),
+        "GITHUB_OUTPUT": str(tmp_path / "output"),
+        "GITHUB_RUN_ID": "9",
+        "REPO": "a/b",
+        "ASKED": "live",
+        "BACKUP": backup,
+    }
+
+    # when its first step decides
+    subprocess.run(["bash", "-e", "-c", _step("Which step")], env=env, check=True, timeout=30)
+
+    # then a second ask stands down only for an earlier run of its own step in the last hours
+    assert (tmp_path / "output").read_text() == f"step={step}\n"
 
 
 def test_the_runner_keeps_the_python_nasdaq_answers() -> None:
