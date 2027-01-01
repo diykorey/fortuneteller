@@ -627,5 +627,15 @@
   "basket.rose.prices": "过去{years, plural, other {#}}年中，这类商品的价格有{up, plural, other {#}}年上涨。",
   "basket.rose.index": "过去{years, plural, other {#}}年中，该指数有{up, plural, other {#}}年上涨。",
   "theme.dark": "深色模式",
-  "top.score": "我们根据新闻做的猜测已核对{checked}次，猜中{right}次；抛硬币约中{coin}次。{luck, select, yes {可能只是运气。} other {}}"
+  "top.score": "我们根据新闻做的猜测已核对{checked}次，猜中{right}次；抛硬币约中{coin}次。{luck, select, yes {可能只是运气。} other {}}",
+  "study.sports.question": "国家队输球后，这个国家的股价会跌吗？",
+  "study.sports.answer": "没有可靠的证据表明会这样。我们查看了国家队在世界杯和欧洲杯上的310场足球败仗。在这些败仗后的下一个交易日，输球国家的股价下跌了111次，上涨了90次，基本持平的有109次。下跌的次数比上涨略多一些，这和2007年的一项研究发现相符。但这点差距太小，无法排除纯属巧合。篮球和棒球同样没有显示出这种影响。冰球中曾出现过某种规律，但时间一长就站不住脚了。",
+  "study.sports.sources": "足球比赛结果：数据集<a href=\"https://github.com/martj42/international_results\">International football results</a>，可免费使用。其他项目的比赛结果：维基百科；最早的欧洲比赛另参考国际篮球联合会（FIBA）。股指数据：雅虎财经（Yahoo Finance）。文中提到的2007年研究：Alex Edmans、Diego García 和 Øyvind Norli 撰写的论文<a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a>。",
+  "studypage.found": "我们的发现",
+  "studypage.checked": "我们怎么验证的",
+  "studypage.sources": "数据来源",
+  "studypage.measured": "数据统计于{day}。",
+  "studypage.detail": "我们事先定好的规则、全部统计数字和程序代码都已公开，<a href=\"{spec}\">任何人都可以查验</a>。",
+  "studypage.more": "查看我们的全部研究",
+  "studypage.link": "在单独页面查看本研究"
 }

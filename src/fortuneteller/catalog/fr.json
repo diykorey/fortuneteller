@@ -631,5 +631,15 @@
   "basket.rose.prices": "Les prix ont augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.",
   "basket.rose.index": "L’indice a augmenté {up, plural, one {# année} many {# années} other {# années}} sur {years, plural, other {#}}.",
   "theme.dark": "Thème sombre",
-  "top.score": "Nos {checked} prévisions d'actu vérifiées : {right} justes. Au hasard : env. {coin}.{luck, select, yes { Peut-être la chance.} other {}}"
+  "top.score": "Nos {checked} prévisions d'actu vérifiées : {right} justes. Au hasard : env. {coin}.{luck, select, yes { Peut-être la chance.} other {}}",
+  "study.sports.question": "La Bourse d'un pays baisse-t-elle quand son équipe nationale perd ?",
+  "study.sports.answer": "Non : rien de fiable ne montre que cela arrive. Nous avons examiné 310 défaites d'équipes nationales de football en Coupe du monde et au championnat d'Europe. Le jour de Bourse suivant, les actions du pays battu ont baissé 111 fois, monté 90 fois et sont restées à peu près stables 109 fois. Il y a donc quelques baisses de plus que de hausses, ce qui rejoint ce qu'avait constaté une étude de 2007. Mais l'écart est trop faible pour exclure le hasard. Le basket et le baseball ne montrent aucun effet non plus. Au hockey sur glace, une tendance est apparue, mais elle ne s'est pas maintenue dans le temps.",
+  "study.sports.sources": "Résultats de football : jeu de données <a href=\"https://github.com/martj42/international_results\">International football results</a>, réutilisable librement. Autres sports : Wikipédia, ainsi que la FIBA, la fédération internationale de basket, pour les matchs européens les plus anciens. Indices boursiers : Yahoo Finance. Étude de 2007 : <a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a>, d'Alex Edmans, Diego García et Øyvind Norli.",
+  "studypage.found": "Ce que nous avons découvert",
+  "studypage.checked": "Comment nous avons vérifié",
+  "studypage.sources": "D'où viennent les chiffres",
+  "studypage.measured": "Mesures effectuées le {day}.",
+  "studypage.detail": "Les règles fixées avant de voir les données, tous les comptages et le code du programme sont publics : <a href=\"{spec}\">chacun peut tout vérifier</a>.",
+  "studypage.more": "Toutes nos études",
+  "studypage.link": "Cette étude sur une page à part"
 }

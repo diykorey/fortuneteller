@@ -631,5 +631,15 @@
   "basket.rose.prices": "Sus precios subieron en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
   "basket.rose.index": "El índice subió en {up, plural, other {#}} de {years, plural, one {# año} many {# años} other {# años}}.",
   "theme.dark": "Modo oscuro",
-  "top.score": "Acertamos {right} de {checked} previsiones por noticias ya comprobadas. Al azar, unas {coin}.{luck, select, yes { Puede ser suerte.} other {}}"
+  "top.score": "Acertamos {right} de {checked} previsiones por noticias ya comprobadas. Al azar, unas {coin}.{luck, select, yes { Puede ser suerte.} other {}}",
+  "study.sports.question": "¿Bajan las acciones de un país cuando pierde su selección nacional?",
+  "study.sports.answer": "No hay pruebas fiables de que ocurra. Revisamos 310 derrotas de selecciones nacionales de fútbol en Mundiales y Eurocopas. En la siguiente sesión de bolsa, las acciones del país que perdió bajaron 111 veces, subieron 90 veces y se quedaron más o menos igual 109 veces. Hubo algunas bajadas más que subidas, lo mismo que encontró un estudio de 2007, pero la diferencia es demasiado pequeña para descartar la casualidad. En baloncesto y béisbol tampoco vimos ningún efecto. En hockey sobre hielo apareció un patrón, pero no se mantuvo con el tiempo.",
+  "study.sports.sources": "Resultados de fútbol: <a href=\"https://github.com/martj42/international_results\">International football results</a>, un conjunto de datos que se puede reutilizar gratis. Otros deportes: Wikipedia y, para los partidos europeos más antiguos, la FIBA, la federación internacional de baloncesto. Índices bursátiles: Yahoo Finance. Estudio de 2007: <a href=\"https://doi.org/10.1111/j.1540-6261.2007.01262.x\">Sports Sentiment and Stock Returns</a>, de Alex Edmans, Diego García y Øyvind Norli.",
+  "studypage.found": "Lo que descubrimos",
+  "studypage.checked": "Cómo lo comprobamos",
+  "studypage.sources": "De dónde salen los datos",
+  "studypage.measured": "Datos medidos el {day}.",
+  "studypage.detail": "Las reglas que fijamos antes de ver los datos, todos los recuentos y el código del programa son públicos: <a href=\"{spec}\">cualquiera puede comprobarlos</a>.",
+  "studypage.more": "Ver todos nuestros estudios",
+  "studypage.link": "Abrir en su propia página"
 }

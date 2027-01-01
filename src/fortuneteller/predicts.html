@@ -350,6 +350,7 @@ ol#predictions, ol.cards { gap: 28px; }
       <h2 data-t="study.sports.title"></h2>
       <p class="hint" data-t="study.sports.hint"></p>
       <ul class="said" data-t-html="study.sports.said"></ul>
+      <p class="links"><a href="studies/football-and-stock-markets/" data-study="football-and-stock-markets" data-t="studypage.link"></a></p>
     </section>
     <section id="hosting" class="basket" hidden>
       <h2 data-t="study.hosting.title"></h2>
@@ -723,6 +724,8 @@ const pumpFresh = (read, now) => now - Date.parse(read) <= 4 * 86400000;
     root.querySelectorAll('[data-t-content]').forEach((n) => { n.setAttribute('content', say(n.dataset.tContent)); });
   };
   translate(document);
+  // Step 106: a study's own page, in the language being read.
+  document.querySelectorAll('a[data-study]').forEach((a) => { a.href = 'studies/' + a.dataset.study + '/' + (LANG === 'en' ? '' : LANG + '/'); });
   // The logo and title lead to the front page, All and Today, in the language being read.
   document.getElementById('home').href = LANG === 'en' ? './' : LANG + '/';
   const langs = document.getElementById('langs');
