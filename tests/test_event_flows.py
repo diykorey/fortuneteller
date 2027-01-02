@@ -1244,6 +1244,31 @@ def test_a_claims_actual_is_freds_first_print_of_its_week_not_tradingviews_revis
     ]
 
 
+def test_a_claims_first_print_fred_dates_a_day_late_is_still_its_actual(
+    tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # given two Wednesdays' reports TradingView shows as revised, 182k: FRED dates the first print of
+    # one the next day, as it did 2026-12-23's, and of the other two days later
+    title = sources.TRADINGVIEW_ROWS[sources.INITIAL_CLAIMS].title
+    rows = [
+        _flash_row(title, "2025-02-05T13:30:00.000Z", 182.0, 190.0, country="US"),
+        _flash_row(title, "2025-02-12T13:30:00.000Z", 182.0, 190.0, country="US"),
+    ]
+    for row, week in zip(rows, ("2025-02-01", "2025-02-08"), strict=True):
+        row["referenceDate"] = f"{week}T00:00:00Z"
+    _tradingview_quarter(monkeypatch, tmp_path, "US", rows)
+    _claims_first_prints(
+        monkeypatch,
+        [("2025-02-01", "2025-02-06", "181000"), ("2025-02-08", "2025-02-14", "181000")],
+    )
+
+    # when the flow's events are stored and their actuals read
+    _, actuals, _ = _stored_with_surprises(flows.CLAIMS_FLOW)
+
+    # then the day-late first print is taken, the later one is not
+    assert [a.value for a in actuals] == [181.0, 182.0]
+
+
 def test_a_claims_report_is_stored_on_its_thursday_with_its_week_and_surprise(
     tmp_db: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

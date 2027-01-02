@@ -1689,8 +1689,9 @@ class TradingViewFlow:
         return EventBatch(events, report)
 
     def actuals(self, events: Sequence[EventInstance], api_key: str) -> list[Actual]:
-        """Each event's actual from TradingView, or FRED's first print of the same week on the
-        same day where the flow has ``first_prints`` and FRED published one."""
+        """Each event's actual from TradingView, or FRED's first print of the same week where the
+        flow has ``first_prints`` and FRED dates one that day or the next (the claims of Wednesday
+        2026-12-23 are dated the 24th)."""
         ids = {(release_date(event), event_month(event)): event.event_id for event in events}
         first: dict[tuple[date, date], float] = {}
         if self.first_prints is not None:
@@ -1698,7 +1699,11 @@ class TradingViewFlow:
             releases, _ = sources.parse_first_releases(
                 sources.fetch_first_releases(api_key, series_id), series_id
             )
-            first = {(r.released, r.reference_month): r.value / per_unit for r in releases}
+            for late in (1, 0):
+                first |= {
+                    (r.released - timedelta(days=late), r.reference_month): r.value / per_unit
+                    for r in releases
+                }
         return [
             Actual(
                 event_id,
