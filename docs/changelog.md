@@ -7,6 +7,7 @@ taken, see [Decisions](decisions.md); for what a step found, its spec's Results.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2027-01-02 | Step 62: December's big moves read: six, all covered, as nearly every market-day is; two of the six reasons pass the hand check; the news scan passes 8 of 10 and names six markets to add | [results](steps/big-moves-explained.md#results) |
 | 2027-01-02 | The evening of 2027-01-01 failed on the laptop and the runner: FRED dates the jobless claims of Wednesday 2026-12-23 a day late, so their revised figure was read; a first print dated the next day is now taken, which changes that week alone of 722 | [#69](https://github.com/diykorey/fortuneteller/pull/69) |
 | 2026-12-31 | Step 105: our score at the top of the predictions page, and the languages and regions as two menus, live in nine languages | [results](steps/page-top.md#results) |
 | 2026-12-31 | Step 21, step 3: the runner's second morning is a miss, its timer did not start it; the laptop leads the morning through the gate | [the morning](steps/move-to-runner.md#the-morning) |

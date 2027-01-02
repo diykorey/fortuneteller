@@ -150,4 +150,63 @@ every measurement reads weekdays ([step 59](crypto-weekends.md)).
 
 ## Results
 
-Not yet measured.
+**In plain words:** December had six big moves in our markets, fewer than expected. An open guess
+covered every one, but that says little: our guesses cover nearly every market every day, most often
+pointing both ways at once, and otherwise right about as often as wrong. The reasons the model found did
+not pass our check: two of six did. The news scan just passed its own, and names six markets to add.
+
+Read 2027-01-02 from `data/big-moves.csv` and `data/news-moves.csv`, filled by `fortuneteller
+big-moves`; the counts of market-days come from a one-off script on the stored closes, kept in the pull request. All 23
+weekdays were scanned, and no big move was left *not asked*. Worked out again from the stored closes, the big moves are the same six. The
+yuan's closes of 28 to 31 December had not been published yet.
+
+| Expected | Found | Right? |
+| --- | --- | --- |
+| 10 to 40 big moves | 6: bitcoin 12-03 and 12-04, ether 12-04, US energy shares 12-11, US natural gas 12-28, the 5-year US yield 12-31 | Wrong: fewer |
+| About 1 in 100 market-days, many on the same few days | 6 of 813, 0.7 in 100, on 5 days; only 12-04 had two | Right on the share, wrong on the days |
+| At least half covered | 6 of 6 | Right |
+| 35% to 65% of the covered point the right way | 5 of 6; the sixth had rows pointing both ways | Wrong: more |
+| *measured* at most a third | 2 of 6 as the model sorted them, 0 as the hand check does | Right |
+| *unscheduled* and *nothing found* at least half | 4 of 6 as the model sorted them, 6 by hand, all *unscheduled* | Right |
+| At least 3 untracked markets named on 3 or more days | 7 | Right |
+
+The two rows on kinds rest on reasons that stay *unchecked* (below), so they are no finding.
+
+**Covered says little.** Of the 813 market-days of December with a move, big or small, 791 (97%)
+were covered: 377 by rows pointing both ways, 208 the right way, 206 the wrong way. On ordinary
+days our rows were right as often as wrong. The five pointing the right way were all falls, in markets
+where every open guess said *down*, three of them on two days and for one story. That is not five
+separate successes.
+
+**Bar on the reasons: not met, and it could not have been.** It asks for 8 passes and the month has
+fewer than 8 big moves, a case the rule did not foresee. So the reasons are *unchecked* and their
+tally is not a finding. Read by hand, all rows:
+
+| Row | Passes? | Why |
+| --- | --- | --- |
+| BTC 12-03 | Yes | Names the warning about encryption; gives the fall as 12% |
+| BTC 12-04 | No | The page gives the fear about encryption, not the rumor our reason names |
+| ETH 12-04 | Yes | Names the same fear, beside a fall in technology shares and weak jobs data |
+| XLE 12-11 | No | Names the fall in oil and its two causes, for the sector's largest companies, but the kind is wrong: a vote and a change of prime minister are not the [violent act](war.md) that *war* measures |
+| UNG 12-28 | No | Its headline, read by the owner, gives the fall and the warm weather, but the kind is wrong: *weather* measures [hurricane landfalls](weather.md), not a warm forecast |
+| UST5Y / ZF 12-31 | No | Names the report on Iran and oil's rise of over 5%, but for US yields of 2, 10 and 30 years, not 5 |
+
+Two of six pass. Both *measured* rows are wrong in the same way: the model is given the names of our flows
+and not what each one measures. The last row's move is real: the US Treasury's [daily
+table](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026)
+has the 5-year at 4.87% on 30 December and 5.04% on 31 December.
+
+**Bar on the scan: met, 8 of 10.** Rows 1, 19, 37, 54, 72, 90, 108 and 125 of the month's 161, by
+day and market, pass; ether's (19) was read by the
+owner, who gave its text and not its date, so the date rests on [another copy of the same
+report](https://www.kitco.com/news/off-the-wire/2026-12-03/crypto-market-value-plunges-below-2-trillion-after-big-tech-encryption),
+of 3 December; without that row it is 7, a miss. The
+euro's link (143) now leads to the site's front page, and silver's (161) opened neither for the
+reader nor for the owner; both fail.
+
+**Markets to add** (named on 3 or more days, with 10 years of free daily closes on Yahoo): the
+Philippine peso (5 days, closes from 2003), the Dow Jones Industrial Average (3, from 1992),
+South Korea's Kospi (3, from 1996), and the shares of Micron (3, from 1984), Nvidia (3, from
+1999) and Palo Alto Networks (3, from 2012). Anthropic was named on 6 days (two days as "Anthropic", four as "Anthropic shares") but has no free daily history. Names read as one: *Nvidia*, *Micron
+Technology* and *Palo Alto Networks*, each with and without *shares*; *Kospi*, *KOSPI* and *KOSPI (South
+Korea)*. Without that, only the peso, the Dow and Anthropic's shares reach 3 days. Adding any is the owner's choice.
