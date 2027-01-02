@@ -247,3 +247,7 @@ day,market,symbol,move,link,model
 2026-12-31,Freeport-McMoRan,,up 12.5%,https://cnbc.com/2026/12/31/copper-prices-trump-tariff.html,claude-opus-5-5
 2026-12-31,silver,,"surges 7% (spot $43.86, up 7.26%)",https://usagold.com/daily-precious-metals-market-report-december-31-2026,claude-opus-5-5
 2026-12-31,Bitcoin,BTC,"surges over 7% intraday past $51,000 to a one-month high",https://www.tradingkey.com/analysis/cryptocurrencies/btc/262366002-crypto-bitcoin-btc-price-etf-fed-xau-gold-tradingkey,claude-opus-5-5
+2027-01-01,copper,,"jumped as much as 9% on the LME before paring gains to trade 1.9% higher, after the US put a 15% tariff on refined copper imports",https://www.euronews.com/2027/01/01/january-effect-could-gold-and-copper-lead-markets-higher-in-2027,claude-opus-5-5
+2027-01-01,bitcoin,BTC,"down 4.01% to US$47,346, its lowest close since 23 December",https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-january-1-2027/,claude-opus-5-5
+2027-01-01,crude oil (offshore Hyperliquid perpetuals),BRN,surged more than 7% to about $86 a barrel after US-Israeli strikes on Iran,https://news.futunn.com/en/post/1008735916/us-israeli-raid-on-iran-sparks-the-first-battle-of,claude-opus-5-5
+2027-01-01,gold,GC / XAU,"worst year since 2013, down 17% in 2026 and 32% below its January record close",https://www.fool.com/investing/2027/01/01/gold-just-had-its-worst-year-since-2013-last-time-it-kept-falling-for-2-more-years/,claude-opus-5-5
