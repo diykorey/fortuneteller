@@ -14,7 +14,7 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 **Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md#results)), done
 2027-01-02: December had six big moves in our markets, all covered by an open guess, as are 97% of
-all market-days; too few to count reasons by. The news named six markets to add, the owner's choice.
+all market-days; two of the six reasons found pass the hand check. The news named six markets to add, the owner's choice.
 
 **Step 105: the top of the predictions page** ([the spec](steps/page-top.md#results)), done
 2026-12-31: our score on the first screen and the language and region rows as two menus, live in nine
