@@ -233,11 +233,18 @@ Studies tab draws by script, are written out on their pages as they stood on the
 | Evening | The sitemap's date | The page's | |
 |---|---|---|---|
 | 2026-12-31 | 2026-12-31 | 2026-12-31 | met |
+| 2027-01-01 | 2027-01-01 | 2027-01-01 | met, read 2027-01-02 at 11:00 Kyiv: the evening failed on both machines ([#69](https://github.com/diykorey/fortuneteller/pull/69)) and the laptop's rerun published the page that morning |
 
 ### IndexNow (2027-01-01)
 
 The runner's evening tells IndexNow which listed pages changed on `main` since the evening before (on a Monday, in three days), and
 prints the answer: *indexnow: N pages, answered CODE*. The laptop's weekend pages wait for Monday.
+
+*Told*, from the runner's log (`gh run view RUN --log`):
+
+| Evening | Pages | Answer | |
+|---|---|---|---|
+| 2027-01-01 | 109 | 202 (run 53216535797, which failed at another step); 200 on the rerun (run 53275382272) | met, 1 of 5 |
 
 ### The webmaster tools and the root page (2027-01-01)
 
