@@ -150,25 +150,31 @@ every measurement reads weekdays ([step 59](crypto-weekends.md)).
 
 ## Results
 
-**DRAFT, 2027-01-01: waits for the 31 December row.**
+**In plain words:** December had six big moves in our markets, fewer than expected. An open guess
+covered every one, but that says little, as our guesses cover nearly every market every day, and point
+the right way about as often as the wrong one. Six are too few to count reasons by. The news scan passed
+its check and names six markets to add.
 
-December 2026, read from `data/big-moves.csv` and `data/news-moves.csv`. All 23 weekdays were
-scanned. The big moves were worked out a second time from the stored closes to 30 December, by a
-separate calculation: the same five rows.
+Read 2027-01-02 from `data/big-moves.csv` and `data/news-moves.csv`, filled by `fortuneteller
+big-moves`; the other counts come from a one-off script on the stored closes, not kept. All 23
+weekdays were scanned. Worked out again from the stored closes, the big moves are the same six. The
+yuan's closes of 28 to 31 December had not been published yet.
 
 | Expected | Found | Right? |
 | --- | --- | --- |
-| 10 to 40 big moves | 5 to 30 December: bitcoin 12-03 and 12-04, ether 12-04, US energy shares 12-11, US natural gas 12-28. A sixth is due from 31 December: the 5-year US yield, +16 basis points, 3.08 deviations | Wrong: fewer |
-| At least half covered | 5 of 5 | Right |
-| 35% to 65% of the covered point the right way | 5 of 5 | Wrong: more |
-| *measured* at most a third | 2 of 5 | PENDING the sixth row |
-| *unscheduled* and *nothing found* at least half | 3 of 5, all *unscheduled* | PENDING the sixth row |
+| 10 to 40 big moves | 6: bitcoin 12-03 and 12-04, ether 12-04, US energy shares 12-11, US natural gas 12-28, the 5-year US yield 12-31 | Wrong: fewer |
+| At least half covered | 6 of 6 | Right |
+| 35% to 65% of the covered point the right way | 5 of 6; the sixth had rows pointing both ways | Wrong: more |
+| *measured* at most a third | 2 of 6 | Right, at the limit |
+| *unscheduled* and *nothing found* at least half | 4 of 6, all *unscheduled* | Right |
 | At least 3 untracked markets named on 3 or more days | 7 | Right |
 
-**Covered says little.** Of the 783 market-days of December with a move, big or small, 762 (97%)
-were covered: 360 by rows pointing both ways, 202 the right way, 200 the wrong way. On ordinary
-days our rows were right as often as wrong. The five big moves were all falls, in markets where
-every open guess said *down*, three of them on two days and for one story. That is not five
+The two rows on kinds rest on reasons that stay *unchecked* (below), so they are no finding.
+
+**Covered says little.** Of the 813 market-days of December with a move, big or small, 791 (97%)
+were covered: 377 by rows pointing both ways, 208 the right way, 206 the wrong way. On ordinary
+days our rows were right as often as wrong. The five pointing the right way were all falls, in markets
+where every open guess said *down*, three of them on two days and for one story. That is not five
 separate successes.
 
 **Bar on the reasons: not met, and it could not have been.** It asks for 8 passes and the month has
@@ -182,6 +188,10 @@ tally is not a finding. Read by hand, all rows:
 | ETH 12-04 | Yes | Names the same fear, beside a fall in technology shares and weak jobs data |
 | XLE 12-11 | Yes | Names the fall in oil and its two causes, for the sector's largest companies |
 | UNG 12-28 | Yes | Its headline, read by the owner, gives the fall and the warm weather; the date is the address's |
+| UST5Y / ZF 12-31 | Yes | Names the report on Iran and oil's rise of over 5%, for US yields of 2, 10 and 30 years, not 5; says *Thursday*, with no date. Our reason's thin trading is not on the page |
+
+Five of six pass. The page for the last row, written during the day, gives rises of 7 to 8 basis points;
+the US Treasury's own table has the 5-year at 4.87% on 30 December and 5.04% on 31 December, so the move is real.
 
 **Bar on the scan: met, 8 of 10.** Rows 1, 19, 37, 54, 72, 90, 108 and 125 of the month's 161, by
 day and market, pass; ether's (19) was read by the owner, who gave its text and not its date. The

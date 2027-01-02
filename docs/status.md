@@ -12,6 +12,10 @@ Where the work is and what comes next: the task last finished, the tasks in prog
 
 ## Last completed
 
+**Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md#results)), done
+2027-01-02: December had six big moves in our markets, all covered by an open guess, as are 97% of
+all market-days; too few to count reasons by. The news named six markets to add, the owner's choice.
+
 **Step 105: the top of the predictions page** ([the spec](steps/page-top.md#results)), done
 2026-12-31: our score on the first screen and the language and region rows as two menus, live in nine
 languages; the first card starts 41 to 67 px higher on a phone.
@@ -343,11 +347,6 @@ the hand check against Yahoo passed, and no answer or verdict on the page change
   done: the day's headlines in the prompt (41 on 2026-12-02). Step 2 done 2026-12-13: 44 of
   the first week's 52 guesses rest on a Bloomberg item (bar 18), but 9 link Bloomberg, 8 where a
   free report existed (bar 0). Next: step 3, when each version has 30 graded guesses.
-- **Step 62: big moves, explained** ([the spec](steps/big-moves-explained.md)): each weekday's
-  big moves in our markets checked against our calls and guesses and explained from the news; the
-  news scanned for big moves in markets we do not track. Asked for by the owner 2026-11-26. Spec merged (#476);
-  built, run by the evening from its next full run. Next: December's rows read in the first week
-  of January, with the two hand checks.
 - **Step 55: guesses against the base rate** ([the spec](steps/guesses-vs-base-rate.md)): each
   guess carries its base rate; a grounded guesser, given the record, runs beside today's news
   guesser as the control. Asked for 2026-11-23 by the owner. Spec merged (#420); step 1, the
