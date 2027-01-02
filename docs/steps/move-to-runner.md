@@ -218,6 +218,8 @@ set up at the owner's request, at 07:40 and 18:40 New York.
 (run 53139773913, *BACKUP: false*), harmlessly, as no release was due. Neither backup job had kept
 `backup` in its saved body. Both were saved again and read back, and a run asked by hand with `backup` stood down
 (run 53146952646).
+*The first evening, 2027-01-01:* the first request ran and failed (run 53216535797, mended by
+[#69](https://github.com/diykorey/fortuneteller/pull/69)); the backup stood down ten minutes later (run 53217670626), as designed.
 
 *Added 2026-12-25, the morning of 2026-12-23:* the runner's run 51332593595 was asked at 07:30 New
 York (`gh run view 51332593595 -R diykorey/fortuneteller-old`) and opened #769 with the day's rows
