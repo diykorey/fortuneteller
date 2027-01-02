@@ -166,7 +166,7 @@ Its fourth quarter of 2026 comes from a new feed ([jobless claims](steps/jobless
 
 | Choice | Now | More precise | Trigger |
 | --- | --- | --- | --- |
-| Revised figures | A week's claims are revised once the next week is out; the actual is FRED's `ICSA` first print where FRED has the same week on the same day, else TradingView's. Other flows' actuals are still TradingView's as shown | Each flow's first print from its own agency, or TradingView's figure kept as first seen | Another flow's stored actual differs from its first print |
+| Revised figures | A week's claims are revised once the next week is out; the actual is FRED's `ICSA` first print where FRED dates the same week that day or the next, else TradingView's. Other flows' actuals are still TradingView's as shown | Each flow's first print from its own agency, or TradingView's figure kept as first seen | Another flow's stored actual differs from its first print |
 | Forecasts after the release | ISM's forecast for 2026-11-02 was 54.6 that evening and 54.5 on 2026-11-05; each rebuild takes the forecast as shown that day | The forecast kept as first seen before the release | A second forecast changes after its release, or one changes a graded call |
 
 ## Nasdaq's refusals kept before step 57
